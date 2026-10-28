@@ -135,7 +135,7 @@
   font: inherit; transition: color var(--baseui-duration-fast) var(--baseui-ease-standard);
 }
 @media (hover: hover) { .bui-breadcrumbs__link:hover { color: var(--baseui-Text-and-Icon-Primary); text-decoration: underline; } }
-.bui-breadcrumbs__current { color: var(--baseui-Text-and-Icon-Primary); font-weight: 600; }
+.bui-breadcrumbs__current { color: var(--baseui-Text-and-Icon-Secondary); }
 
 /* ---------- Button ---------- */
 /* the height is fixed by the size; only the width is flexible (a button is never squeezed below its height); a label that does not fit is cut with an ellipsis */
