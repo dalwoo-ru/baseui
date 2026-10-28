@@ -288,6 +288,11 @@ export interface BreadcrumbsProps {
    */
   items?: Array<{ label: ReactNode; href?: string; onClick?: () => void }>;
   /**
+   * Show the current page, the last item. Off, the trail ends at its parent
+   * @default true
+   */
+  showCurrent?: boolean;
+  /**
    * Accessible name
    * @default 'Breadcrumbs'
    */
@@ -2220,7 +2225,7 @@ export interface SwitchProps {
    */
   label?: ReactNode;
   /**
-   * Size: the track is 36×20, 44×24 or 52×28, the thumb a circle
+   * Size: the track is 32×20, 40×24 or 48×28, the thumb a circle 4px from the edge
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg';

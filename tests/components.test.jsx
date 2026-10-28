@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -190,5 +190,19 @@ describe('Rating', () => {
     expect(screen.getByRole('group', { name: 'Rate' })).toBeInTheDocument();
     await userEvent.click(screen.getAllByRole('button')[3]);
     expect(onValueChange).toHaveBeenCalledWith(4);
+  });
+});
+
+describe('Breadcrumbs', () => {
+  const items = [{ label: 'Home', href: '/' }, { label: 'Catalog', href: '/c' }, { label: 'Item' }];
+  test('marks the last item as the current page', () => {
+    render(<Breadcrumbs items={items} />);
+    expect(screen.getByText('Item')).toHaveAttribute('aria-current', 'page');
+  });
+  test('showCurrent=false ends the trail at the parent, which stays a link', () => {
+    render(<Breadcrumbs items={items} showCurrent={false} />);
+    expect(screen.queryByText('Item')).toBeNull();
+    expect(screen.getByText('Catalog').closest('a')).toHaveAttribute('href', '/c');
+    expect(document.querySelector('[aria-current]')).toBeNull();
   });
 });
