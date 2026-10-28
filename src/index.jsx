@@ -4,7 +4,7 @@ export { Avatar, AvatarGroup, AvatarGroupOverflow, AvatarStatusDot } from './com
 export { Badge } from './components/Badge.jsx';
 export { Banner } from './components/Banner.jsx';
 export { ConstitutionBanner } from './components/ConstitutionBanner.jsx';
-export { RULES, CATEGORIES, AGENT_PROTOCOL, CONSTITUTION_VERSION, rule, ruleText, dontBody } from './constitution/rules.js';
+export { RULES, CATEGORIES, AGENT_PROTOCOL, AGENT_DEFAULTS, CONSTITUTION_VERSION, rule, ruleText, dontBody } from './constitution/rules.js';
 export { auditConstitution, contrastRatio } from './constitution/audit.js';
 export { Breadcrumbs } from './components/Breadcrumbs.jsx';
 export { Button, IconButton } from './components/Button.jsx';

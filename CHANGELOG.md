@@ -1,5 +1,11 @@
 # Changelog
 
+## Radius page and custom radii
+
+- The Foundations page Shape is now **Radius** (`#/foundations/radius`); the Shape setting of the theme keeps its name. The page has Radius Scale, Custom Radius, Concentric Radius and For Agents.
+- The sizes without a Tailwind name moved to a Custom group and are named `radius-custom-10 · 14 · 20 · 28` (they were `radius-10 · 14 · 20 · 28`); they follow the radius scale factor like the rest, and `tailwind.css` maps them (`rounded-custom-10`).
+- Agents: by default only the named scale is used when generating. A custom radius is used in two cases: the person asks, or rule D4 (concentric corners) needs it, for the background around an entity (the entity's radius plus the padding; an inner one is the outer minus the padding) when that is not on the named scale. The text is `AGENT_DEFAULTS` in `src/constitution/rules.js`, printed in `CONSTITUTION.md`, `AGENTS.md` and on the Radius page; D4 now says it too.
+
 ## Tailwind defaults
 
 Breaking renames, as with spacing; product CSS maps old to new:

@@ -14,6 +14,15 @@ A **must** protects people and is always reported. A **should** is a strong defa
 3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner.
 - Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto.
 
+## For agents: defaults when you generate
+
+### Radius
+
+- Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default.
+- Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value.
+
+## For agents: the banner
+
 ```jsx
 import { ConstitutionBanner } from 'baseui-kit';
 
@@ -256,10 +265,10 @@ The interface is made of the system, not next to it.
 
 ### D4 Concentric corners (should)
 
-- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check-radii.mjs).
+- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check-radii.mjs). When the result is not on the radius scale, take the custom radius (10, 14, 20 or 28).
 - **Don't:** put a large radius inside a small one, or mix sharp and round on one surface.
 - **Why:** Mismatched corners look unfinished.
-- **Source:** baseui Shape; found by a script (`tools/check-radii.mjs`)
+- **Source:** baseui Radius; found by a script (`tools/check-radii.mjs`)
 - **Requests that lead here:** same radius for everything; round the inner box more
 
 ### D5 Same thing, same look, same name (must)

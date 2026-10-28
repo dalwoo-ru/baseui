@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES, dontBody } from '../src/constitution/rules.js';
+import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES, dontBody } from '../src/constitution/rules.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = { auto: 'found by `auditConstitution()`', tool: 'found by a script', review: 'needs a review' };
@@ -23,6 +23,11 @@ const md = [
   '## For agents: when a request breaks a rule',
   '',
   ...AGENT_PROTOCOL.map((step) => (/^\d\./.test(step) ? step : `- ${step}`)),
+  '',
+  '## For agents: defaults when you generate',
+  '',
+  ...AGENT_DEFAULTS.flatMap((d) => [`### ${d.title}`, '', ...d.text.map((t) => `- ${t}`), '']),
+  '## For agents: the banner',
   '',
   '```jsx',
   "import { ConstitutionBanner } from 'baseui-kit';",
@@ -69,6 +74,10 @@ const agents = [
   '3. Follow the constitution protocol:',
   '',
   ...AGENT_PROTOCOL.map((step) => (/^\d\./.test(step) ? `   ${step}` : `   - ${step}`)),
+  '',
+  '4. Defaults when you generate:',
+  '',
+  ...AGENT_DEFAULTS.flatMap((d) => d.text.map((t) => `   - **${d.title}.** ${t}`)),
   '',
 ];
 await writeFile(join(root, 'AGENTS.md'), `${agents.join('\n')}\n`);

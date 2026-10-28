@@ -75,8 +75,8 @@ src/foundations/Focus.stories.js
 src/foundations/Icons.stories.js
 src/foundations/Layout.stories.js
 src/foundations/Motion.stories.js
+src/foundations/Radius.stories.js
 src/foundations/Shadow.stories.js
-src/foundations/Shape.stories.js
 src/foundations/Spacing.stories.js
 src/foundations/Typography.stories.js
 src/foundations/_kit.js

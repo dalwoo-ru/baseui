@@ -110,7 +110,7 @@ The banner is not dismissible and stays while a rule is broken; `<ConstitutionBa
 |---|---|
 | Color | baseui names: `Text-and-Icon-*`, `Background-*`, `Border-*`, `Accent-Colors-*`, `Extensions-*` |
 | Spacing | `spacing-0, 0-5, 1 … 20`: 1 gap = 4px, a token is its number of gaps (`spacing-4` is 16px) |
-| Radius | Tailwind's names: `radius-none · sm · md · lg · xl · 2xl · 3xl · 4xl · full` (4, 6, 8, 12, 16, 24, 32px), plus `radius-10 · 14 · 20 · 28` which Tailwind has no name for |
+| Radius | Tailwind's names: `radius-none · sm · md · lg · xl · 2xl · 3xl · 4xl · full` (4, 6, 8, 12, 16, 24, 32px), plus the custom radii `radius-custom-10 · 14 · 20 · 28`: agents do not use them by default, only on request or to keep corners concentric (see Foundations / Radius) |
 | Shadow | `shadow-sm · md · lg` |
 | Focus | `focus-outline-width · style · color · offset` |
 | Motion | `duration-150 · 300 · 500` (0 when motion is off), `ease-in · out · in-out` (Tailwind's curves) |

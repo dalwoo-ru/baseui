@@ -36,10 +36,10 @@ describe('radius', () => {
       expect(tw).toContain(`--radius-${key}: var(--baseui-radius-${key});`);
     }
   });
-  test('the only sizes without a Tailwind name are 10, 14, 20 and 28, and they keep their number', () => {
+  test('the sizes without a Tailwind name are the custom radii 10, 14, 20 and 28', () => {
     const named = new Set(['none', 'full', 'scale', ...Object.keys(TAILWIND_RADIUS)]);
     const rest = [...tokens.matchAll(/^\s*--baseui-radius-([\w-]+):\s*[\d.]+px/gm)].map((m) => m[1]).filter((n) => !named.has(n));
-    expect([...new Set(rest)].sort()).toEqual(['10', '14', '20', '28']);
+    expect([...new Set(rest)].sort()).toEqual(['custom-10', 'custom-14', 'custom-20', 'custom-28']);
   });
   test('Tailwind’s own default for those names is that size', async () => {
     const out = await css(Object.keys(TAILWIND_RADIUS).map((k) => `rounded-${k}`));

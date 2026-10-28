@@ -23,8 +23,8 @@
 - [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline.
 - [Layout](docs/foundations/layout.md)
 - [Motion](docs/foundations/motion.md)
+- [Radius](docs/foundations/radius.md): Corner radii: the named scale, and the custom radii that make nested corners concentric.
 - [Shadow](docs/foundations/shadow.md)
-- [Shape](docs/foundations/shape.md)
 - [Spacing](docs/foundations/spacing.md)
 - [Typography](docs/foundations/typography.md): Type styles for headings and text.
 

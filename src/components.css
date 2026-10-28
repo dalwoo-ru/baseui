@@ -145,7 +145,7 @@
   height: var(--btn-h); min-height: var(--btn-h); padding-inline: var(--btn-px); border-radius: var(--btn-radius);
   font: var(--baseui-Typography-Text-16-Semi-Bold); cursor: pointer; background-color: var(--baseui-Background-Secondary); color: var(--baseui-Text-and-Icon-Primary);
 }
-.bui-button[data-size="xsm"] { --btn-h: 32px; --btn-px: var(--baseui-spacing-3); --btn-radius: var(--baseui-radius-10); --btn-icon: 16px; font: var(--baseui-Typography-Text-14-Semi-Bold); }
+.bui-button[data-size="xsm"] { --btn-h: 32px; --btn-px: var(--baseui-spacing-3); --btn-radius: var(--baseui-radius-custom-10); --btn-icon: 16px; font: var(--baseui-Typography-Text-14-Semi-Bold); }
 .bui-button[data-size="sm"] { --btn-h: 40px; --btn-px: var(--baseui-spacing-4); --btn-radius: var(--baseui-radius-xl); }
 .bui-button[data-size="lg"] { --btn-h: 56px; --btn-px: var(--baseui-spacing-6); --btn-icon: 24px; --btn-gap: var(--baseui-spacing-3); }
 .bui-button[data-slot="icon-button"] { width: var(--btn-h); padding-inline: 0; }
@@ -217,11 +217,11 @@
 .bui-datepicker .bui-popover__trigger { display: block; width: 100%; }
 .bui-datepicker__field { display: block; width: 100%; cursor: pointer; }
 /* the same surface as the Selector / Typeahead dropdown */
-.bui-datepicker__panel.bui-popover__panel { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; padding: var(--baseui-spacing-4); border-radius: var(--baseui-radius-20); box-shadow: 0 4px 28px color-mix(in srgb, var(--baseui-Extensions-Text-and-Icon-AlwaysDark) 12%, transparent); }
+.bui-datepicker__panel.bui-popover__panel { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; padding: var(--baseui-spacing-4); border-radius: var(--baseui-radius-custom-20); box-shadow: 0 4px 28px color-mix(in srgb, var(--baseui-Extensions-Text-and-Icon-AlwaysDark) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) { .bui-calendar__day, .bui-calendar__nav { transition: none; } }
 
 /* ---------- Card ---------- */
-.bui-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; border-radius: var(--baseui-radius-20); color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
+.bui-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; border-radius: var(--baseui-radius-custom-20); color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .bui-card--default { background: var(--baseui-Background-Secondary); }
 .bui-card--transparent { background: transparent; }
 .bui-card--muted { background: color-mix(in srgb, var(--baseui-Background-Secondary) 50%, var(--baseui-Background-Primary)); }
@@ -623,7 +623,7 @@
   max-width: var(--baseui-layout-dialog-width);
   max-height: calc(100vh - var(--baseui-spacing-4));
   max-height: calc(var(--modal-visual-viewport-height, 100dvh) - var(--baseui-spacing-4));
-  border-radius: var(--baseui-radius-28) var(--baseui-radius-28) 0 0;
+  border-radius: var(--baseui-radius-custom-28) var(--baseui-radius-custom-28) 0 0;
   background-color: var(--baseui-Background-Primary);
   min-height: 0;
   box-shadow: var(--baseui-shadow-lg);
@@ -782,7 +782,7 @@
     width: var(--baseui-layout-dialog-width);
     max-height: min(640px, 100vh - var(--baseui-spacing-8));
     max-height: min(640px, var(--modal-visual-viewport-height, 100dvh) - var(--baseui-spacing-8));
-    border-radius: var(--baseui-radius-28);
+    border-radius: var(--baseui-radius-custom-28);
   }
   .bui-modal__popup[data-height="viewport"] {
     height: min(640px, 100vh - var(--baseui-spacing-8));
@@ -937,7 +937,7 @@
   [data-slot="modal-viewport"] { padding-top: var(--baseui-spacing-3); }
   [data-slot="modal"] { max-height: 100%; }
   [data-slot="modal"][data-height="viewport"] { height: 100%; }
-  .bui-dialog--floating { width: calc(100% - 2 * var(--baseui-spacing-3)); margin: 0 var(--baseui-spacing-3) calc(var(--baseui-spacing-3) + env(safe-area-inset-bottom, 0px)); border-radius: var(--baseui-radius-28); max-height: calc(100% - var(--baseui-spacing-3)); }
+  .bui-dialog--floating { width: calc(100% - 2 * var(--baseui-spacing-3)); margin: 0 var(--baseui-spacing-3) calc(var(--baseui-spacing-3) + env(safe-area-inset-bottom, 0px)); border-radius: var(--baseui-radius-custom-28); max-height: calc(100% - var(--baseui-spacing-3)); }
   .bui-dialog--floating[data-height="viewport"] { height: calc(100% - var(--baseui-spacing-3)); }
   .bui-dialog--floating[data-ending-style] { transform: translateY(calc(100% + var(--baseui-spacing-6))); }
 }
@@ -980,7 +980,7 @@
   padding: var(--baseui-spacing-1);
   background-color: var(--baseui-Extensions-Background-Surface);
   color: var(--baseui-Text-and-Icon-Primary);
-  border-radius: var(--baseui-radius-20);
+  border-radius: var(--baseui-radius-custom-20);
   box-shadow: 0 4px 28px color-mix(in srgb, var(--baseui-Extensions-Text-and-Icon-AlwaysDark) 12%, transparent);
   font: var(--baseui-Typography-Text-16-Regular);
   outline: none;
@@ -1317,7 +1317,7 @@
   }
 }
 .bui-list-group__group {
-  border-radius: var(--baseui-radius-20);
+  border-radius: var(--baseui-radius-custom-20);
   flex-direction: column;
   gap: var(--baseui-spacing-0-5);
   display: flex;
@@ -1666,16 +1666,16 @@
 .bui-segmented--full { display: flex; width: 100%; }
 .bui-segmented--full .bui-segmented__item { flex: 1 1 0; min-width: 0; }
 .bui-segmented__thumb {
-  position: absolute; top: 0; left: 0; border-radius: var(--baseui-radius-14); background: var(--baseui-Extensions-Background-Surface); pointer-events: none;
+  position: absolute; top: 0; left: 0; border-radius: var(--baseui-radius-custom-14); background: var(--baseui-Extensions-Background-Surface); pointer-events: none;
 }
 .bui-segmented--ready .bui-segmented__thumb { transition: transform calc(var(--baseui-duration-300) * var(--bui-fx)) var(--baseui-ease-out), width calc(var(--baseui-duration-300) * var(--bui-fx)) var(--baseui-ease-out), height calc(var(--baseui-duration-300) * var(--bui-fx)) var(--baseui-ease-out); }
 .bui-segmented__item {
   all: unset; box-sizing: border-box; position: relative; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--baseui-spacing-2); text-align: center; white-space: nowrap;
-  border-radius: var(--baseui-radius-14); padding-inline: var(--baseui-spacing-4);
+  border-radius: var(--baseui-radius-custom-14); padding-inline: var(--baseui-spacing-4);
   font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Primary);
   transition: background-color var(--baseui-duration-150) var(--baseui-ease-out);
 }
-.bui-segmented--sm { --seg-item: 32px; border-radius: var(--baseui-radius-14); }
+.bui-segmented--sm { --seg-item: 32px; border-radius: var(--baseui-radius-custom-14); }
 .bui-segmented--sm .bui-segmented__item { height: var(--seg-item); border-radius: var(--baseui-radius-xl); }
 .bui-segmented--sm .bui-segmented__thumb { border-radius: var(--baseui-radius-xl); }
 .bui-segmented--md .bui-segmented__item { height: var(--seg-item); font: var(--baseui-Typography-Text-16-Regular); }
@@ -2135,7 +2135,7 @@
   color: var(--baseui-Text-and-Icon-Primary);
   box-shadow: 0 4px 28px color-mix(in srgb, var(--baseui-Extensions-Text-and-Icon-AlwaysDark) 12%, transparent);
   transform-origin: var(--transform-origin);
-  border-radius: var(--baseui-radius-20);
+  border-radius: var(--baseui-radius-custom-20);
   outline: none;
   padding: var(--baseui-spacing-2);
   transition:
@@ -2269,7 +2269,7 @@
   flex: 0 0 32px;
   margin-left: calc(var(--baseui-spacing-3) - var(--baseui-spacing-1));
   margin-right: calc(var(--baseui-spacing-1) * -1);
-  border-radius: var(--baseui-radius-10);
+  border-radius: var(--baseui-radius-custom-10);
   transition: background-color var(--baseui-duration-150) var(--baseui-ease-out);
 }
 @media (hover: hover) {
@@ -2638,7 +2638,7 @@ textarea.bui-input {
   color: inherit;
   padding: var(--baseui-spacing-1);
   margin: calc(var(--baseui-spacing-1) * var(--baseui-spacing-negative));
-  border-radius: var(--baseui-radius-10);
+  border-radius: var(--baseui-radius-custom-10);
   transition: background-color var(--baseui-duration-150) var(--baseui-ease-out);
 }
 .bui-field-action svg {
@@ -2719,7 +2719,7 @@ textarea.bui-input {
 @media (hover: hover) { .bui-toast--inverse .bui-toast__action:hover:not(:disabled), .bui-toast--inverse .bui-toast__close:hover { background: var(--baseui-Extensions-Background-InversePrimary-Hover); } }
 .bui-toast__text { flex: 1; min-width: 0; }
 .bui-toast .bui-toast__action { flex: none; font: var(--baseui-Typography-Text-16-Semi-Bold); }
-.bui-toast__close { padding: var(--baseui-spacing-1); margin: 0; border-radius: var(--baseui-radius-10); flex: none; }
+.bui-toast__close { padding: var(--baseui-spacing-1); margin: 0; border-radius: var(--baseui-radius-custom-10); flex: none; }
 /* Each toast sits in a wrapper that collapses smoothly when it leaves, so the stack closes up instead of jumping */
 .bui-toast-item {
   display: grid; grid-template-rows: 1fr; margin-top: var(--baseui-spacing-2); opacity: 1;
@@ -2797,6 +2797,6 @@ textarea.bui-input {
 .bui-shape-circle, .bui-shape-circle .bui-segmented__item, .bui-shape-circle .bui-segmented__thumb { border-radius: var(--baseui-radius-full); }
 /* Switch: the theme shape, or the shape prop on the switch itself (a rounded prop wins over a circle theme) */
 /* shape="rounded": the track is a rounded rectangle and the thumb an oval (the classic round switch is the default) */
-.bui-switch__field.bui-shape-rounded { --sw-w: 52px; --sw-thumb-w: 28px; --sw-radius: var(--baseui-radius-10); }
+.bui-switch__field.bui-shape-rounded { --sw-w: 52px; --sw-thumb-w: 28px; --sw-radius: var(--baseui-radius-custom-10); }
 .bui-switch__field.bui-shape-rounded[data-size="sm"] { --sw-w: 44px; --sw-thumb-w: 24px; --sw-radius: var(--baseui-radius-lg); }
 .bui-switch__field.bui-shape-rounded[data-size="lg"] { --sw-w: 60px; --sw-thumb-w: 32px; --sw-radius: var(--baseui-radius-xl); }

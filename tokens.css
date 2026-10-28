@@ -314,20 +314,24 @@
 
 /* ---------- Radius ---------- */
 :root {
+  /* Scale */
   --baseui-radius-none: 0;
   --baseui-radius-sm: 4px;
   --baseui-radius-md: 6px;
   --baseui-radius-lg: 8px;
-  --baseui-radius-10: 10px;
   --baseui-radius-xl: 12px;
-  --baseui-radius-14: 14px;
   --baseui-radius-2xl: 16px;
-  --baseui-radius-20: 20px;
   --baseui-radius-3xl: 24px;
-  --baseui-radius-28: 28px;
   --baseui-radius-4xl: 32px;
   --baseui-radius-full: 9999px;
-  /* the whole radius scale follows one number: 1 is the scale above, 0.5 halves every radius, 0 makes square corners */
+
+  /* Custom */
+  --baseui-radius-custom-10: 10px;
+  --baseui-radius-custom-14: 14px;
+  --baseui-radius-custom-20: 20px;
+  --baseui-radius-custom-28: 28px;
+
+  /* Scale factor */
   --baseui-radius-scale: 1;
 }
 @supports (width: round(1px, 1px)) {
@@ -335,14 +339,14 @@
     --baseui-radius-sm: round(calc(4px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-md: round(calc(6px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-lg: round(calc(8px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-10: round(calc(10px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-xl: round(calc(12px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-14: round(calc(14px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-2xl: round(calc(16px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-20: round(calc(20px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-3xl: round(calc(24px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-28: round(calc(28px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-4xl: round(calc(32px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-custom-10: round(calc(10px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-custom-14: round(calc(14px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-custom-20: round(calc(20px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-custom-28: round(calc(28px * var(--baseui-radius-scale)), 0.5px);
   }
 }
 

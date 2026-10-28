@@ -18,9 +18,9 @@ exports[`src/foundations/Layout.stories.js > renders 1`] = `{}`;
 
 exports[`src/foundations/Motion.stories.js > renders 1`] = `{}`;
 
-exports[`src/foundations/Shadow.stories.js > renders 1`] = `{}`;
+exports[`src/foundations/Radius.stories.js > renders 1`] = `{}`;
 
-exports[`src/foundations/Shape.stories.js > renders 1`] = `{}`;
+exports[`src/foundations/Shadow.stories.js > renders 1`] = `{}`;
 
 exports[`src/foundations/Spacing.stories.js > renders 1`] = `{}`;
 

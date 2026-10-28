@@ -110,15 +110,15 @@
   --radius-sm: var(--baseui-radius-sm);
   --radius-md: var(--baseui-radius-md);
   --radius-lg: var(--baseui-radius-lg);
-  --radius-10: var(--baseui-radius-10);
   --radius-xl: var(--baseui-radius-xl);
-  --radius-14: var(--baseui-radius-14);
   --radius-2xl: var(--baseui-radius-2xl);
-  --radius-20: var(--baseui-radius-20);
   --radius-3xl: var(--baseui-radius-3xl);
-  --radius-28: var(--baseui-radius-28);
   --radius-4xl: var(--baseui-radius-4xl);
   --radius-full: var(--baseui-radius-full);
+  --radius-custom-10: var(--baseui-radius-custom-10);
+  --radius-custom-14: var(--baseui-radius-custom-14);
+  --radius-custom-20: var(--baseui-radius-custom-20);
+  --radius-custom-28: var(--baseui-radius-custom-28);
 
   --shadow-sm: var(--baseui-shadow-sm);
   --shadow-md: var(--baseui-shadow-md);

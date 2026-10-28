@@ -70,12 +70,12 @@ h3 { font: var(--baseui-Typography-Header-20); margin: 0 0 var(--baseui-spacing-
 .stage { margin-top: var(--baseui-spacing-4); display: grid; gap: var(--baseui-spacing-4); }
 .canvas {
   min-width: 0; padding: var(--baseui-spacing-6); overflow: auto;
-  border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-20);
+  border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-custom-20);
   background: var(--baseui-Background-Primary);
 }
 .controls {
   display: flex; flex-direction: column; gap: var(--baseui-spacing-4); align-items: stretch;
-  padding: var(--baseui-spacing-4) var(--baseui-spacing-6); border-radius: var(--baseui-radius-20);
+  padding: var(--baseui-spacing-4) var(--baseui-spacing-6); border-radius: var(--baseui-radius-custom-20);
   border: 1px solid var(--baseui-Border-Primary); background: var(--baseui-Background-Primary);
 }
 .controls > button { align-self: flex-start; }
@@ -177,7 +177,7 @@ code.val { background: none; padding: 0; color: var(--baseui-Text-and-Icon-Secon
 .page { padding-top: var(--baseui-spacing-6); }
 
 /* focus page */
-.focus-demo { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-6); align-items: center; padding: var(--baseui-spacing-6); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-20); margin-bottom: var(--baseui-spacing-6); }
+.focus-demo { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-6); align-items: center; padding: var(--baseui-spacing-6); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-custom-20); margin-bottom: var(--baseui-spacing-6); }
 .focus-demo__field { width: 260px; }
 .focus-demo__list { max-width: 320px; }
 
@@ -374,7 +374,7 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 
 /* Constitution page */
 .const-rules { display: grid; gap: var(--baseui-spacing-4); }
-.const-rule { padding: var(--baseui-spacing-5) var(--baseui-spacing-6); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-20); scroll-margin-top: 80px; }
+.const-rule { padding: var(--baseui-spacing-5) var(--baseui-spacing-6); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-custom-20); scroll-margin-top: 80px; }
 .const-rule__head { display: flex; align-items: center; gap: var(--baseui-spacing-3); margin-bottom: var(--baseui-spacing-3); }
 .const-rule__head h3 { margin: 0; font: var(--baseui-Typography-Text-20-Semi-Bold); }
 .const-rule__id { min-width: 40px; padding: var(--baseui-spacing-0-5) var(--baseui-spacing-2); border-radius: var(--baseui-radius-lg); background: var(--baseui-Background-Secondary); font: var(--baseui-Typography-Text-14-Semi-Bold); text-align: center; font-variant-numeric: tabular-nums; }
