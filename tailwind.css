@@ -4,6 +4,7 @@
  *   @import "baseui-kit/styles.css";      (tokens.css + components)
  *   @import "baseui-kit/tailwind.css";    (this file)
  *
+ * Defaults are Tailwind's: spacing steps (p-4 is spacing-4), the radius names (rounded-xl is radius-12), breakpoints sm to 2xl, durations 150 / 300 / 500.
  * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-4, 16px; p-6 is spacing-6, 24px; spacing-0-5 is p-0.5). */
 
 @theme inline {
@@ -118,6 +119,15 @@
   --radius-28: var(--baseui-radius-28);
   --radius-32: var(--baseui-radius-32);
   --radius-full: var(--baseui-radius-full);
+
+  /* the names Tailwind gives its radii, over the tokens of the same size, so that rounded-xl follows the theme shape and the radius scale */
+  --radius-sm: var(--baseui-radius-4);
+  --radius-md: var(--baseui-radius-6);
+  --radius-lg: var(--baseui-radius-8);
+  --radius-xl: var(--baseui-radius-12);
+  --radius-2xl: var(--baseui-radius-16);
+  --radius-3xl: var(--baseui-radius-24);
+  --radius-4xl: var(--baseui-radius-32);
 
   --shadow-low: var(--baseui-shadow-low);
   --shadow-med: var(--baseui-shadow-med);

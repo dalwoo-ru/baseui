@@ -11,6 +11,8 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = await readFile(join(root, 'tokens.css'), 'utf8');
 const names = [...new Set([...css.matchAll(/^\s*--baseui-([A-Za-z0-9-]+)\s*:/gm)].map((m) => m[1]))];
+// Tailwind v4 default radii in px (sm .25rem ... 4xl 2rem); the ones baseui has a token for are aliased
+export const TAILWIND_RADIUS = { sm: 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24, '4xl': 32 };
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 const valueOf = (n) => css.match(new RegExp(`--baseui-${n}\\s*:\\s*([^;]+);`))[1].trim();
@@ -40,6 +42,7 @@ const lines = [
   ' *   @import "baseui-kit/styles.css";      (tokens.css + components)',
   ' *   @import "baseui-kit/tailwind.css";    (this file)',
   ' *',
+  ' * Defaults are Tailwind\'s: spacing steps (p-4 is spacing-4), the radius names (rounded-xl is radius-12), breakpoints sm to 2xl, durations 150 / 300 / 500.',
   ' * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-4, 16px; p-6 is spacing-6, 24px; spacing-0-5 is p-0.5). */',
   '',
   '@theme inline {',
@@ -48,6 +51,9 @@ const lines = [
   ...[...colors].map(([c, n]) => `  --color-${c}: var(--baseui-${n});`),
   '',
   ...pick(/^radius-(?!scale)/).map((n) => `  --radius-${n.slice(7)}: var(--baseui-${n});`),
+  '',
+  '  /* the names Tailwind gives its radii, over the tokens of the same size, so that rounded-xl follows the theme shape and the radius scale */',
+  ...Object.entries(TAILWIND_RADIUS).filter(([, px]) => names.includes(`radius-${px}`)).map(([key, px]) => `  --radius-${key}: var(--baseui-radius-${px});`),
   '',
   ...pick(/^shadow-(low|med|high)$/).map((n) => `  --shadow-${n.slice(7)}: var(--baseui-${n});`),
   '',
