@@ -28,8 +28,8 @@ function Demo({ rows }) {
   );
 }
 
-const EASE = 'var(--baseui-ease-standard)';
-const SLOW = 'var(--baseui-duration-slow)';
+const EASE = 'var(--baseui-ease-out)';
+const SLOW = 'var(--baseui-duration-500)';
 
 export function page() {
   const s = section('Duration & easing', useTokens());

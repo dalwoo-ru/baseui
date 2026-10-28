@@ -102,7 +102,7 @@ function SingleControl({ prefix, suffix, ...input }) {
 
 /**
  * A typeahead: a text field that suggests options as you type. The Base UI Combobox in the shared field shell (the shell sits outside the root
- * so that the filled state reaches the Field). The text you type and the selected value are separate states. Up to 1200px the list is a bottom sheet with a search.
+ * so that the filled state reaches the Field). The text you type and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.
  */
 export function Autocomplete({
   options,
@@ -276,7 +276,7 @@ export function Autocomplete({
 }
 describe(
   Autocomplete,
-  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Up to 1200px the list is a bottom sheet with a search.',
+  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.',
   {
     options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
@@ -307,7 +307,7 @@ describe(
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
     openOnInputClick: ['boolean', 'true', 'Open the list when the input is clicked'],
-    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown up to 1200px inclusive'],
+    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown below 1280px'],
     mobileSearchPlaceholder: ['string', "'Type'", 'Placeholder of the search input inside the sheet'],
     mobileSearchLabel: ['string', "'Search'", 'Accessible name of the search input inside the sheet'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],

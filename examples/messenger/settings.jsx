@@ -347,7 +347,7 @@ function Appearance({ settings, update }) {
         <div
           className="mm-wallpaper"
           data-wallpaper={settings.wallpaper}
-          style={{ padding: 16, borderRadius: 'var(--baseui-radius-16)', display: 'flex', flexDirection: 'column', gap: 4, fontSize: `${settings.textSize}%` }}
+          style={{ padding: 16, borderRadius: 'var(--baseui-radius-2xl)', display: 'flex', flexDirection: 'column', gap: 4, fontSize: `${settings.textSize}%` }}
         >
           <div className="mm-msg" data-first>
             <div className="mm-bubble">Hi! How do you like the new look?</div>

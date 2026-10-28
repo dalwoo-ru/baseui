@@ -289,7 +289,7 @@
 }
 
 /* ---------- Layout ---------- */
-/* Page and container geometry. Media queries cannot read variables, so the breakpoints are mirrored in CSS. */
+/* Page and container geometry. The breakpoints are Tailwind's; media queries cannot read variables, so they are written out in CSS: below md (767px) is mobile, below xl (1279px) a dialog or a list is a sheet. */
 :root {
   /* Margins */
   --baseui-layout-margin-mobile: 20px;
@@ -303,51 +303,55 @@
   --baseui-layout-dialog-width: 520px;
   --baseui-layout-mobile-preview-width: 360px;
 
-  /* Breakpoints */
-  --baseui-layout-breakpoint-mobile: 860px;
-  --baseui-layout-breakpoint-sheet: 1200px;
+  /* Breakpoints (Tailwind's) */
+  --baseui-breakpoint-sm: 640px;
+  --baseui-breakpoint-md: 768px;
+  --baseui-breakpoint-lg: 1024px;
+  --baseui-breakpoint-xl: 1280px;
+  --baseui-breakpoint-2xl: 1536px;
+
 }
 
 /* ---------- Radius ---------- */
 :root {
   --baseui-radius-none: 0;
-  --baseui-radius-4: 4px;
-  --baseui-radius-6: 6px;
-  --baseui-radius-8: 8px;
+  --baseui-radius-sm: 4px;
+  --baseui-radius-md: 6px;
+  --baseui-radius-lg: 8px;
   --baseui-radius-10: 10px;
-  --baseui-radius-12: 12px;
+  --baseui-radius-xl: 12px;
   --baseui-radius-14: 14px;
-  --baseui-radius-16: 16px;
+  --baseui-radius-2xl: 16px;
   --baseui-radius-20: 20px;
-  --baseui-radius-24: 24px;
+  --baseui-radius-3xl: 24px;
   --baseui-radius-28: 28px;
-  --baseui-radius-32: 32px;
+  --baseui-radius-4xl: 32px;
   --baseui-radius-full: 9999px;
   /* the whole radius scale follows one number: 1 is the scale above, 0.5 halves every radius, 0 makes square corners */
   --baseui-radius-scale: 1;
 }
 @supports (width: round(1px, 1px)) {
   :root {
-    --baseui-radius-4: round(calc(4px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-6: round(calc(6px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-8: round(calc(8px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-sm: round(calc(4px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-md: round(calc(6px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-lg: round(calc(8px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-10: round(calc(10px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-12: round(calc(12px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-xl: round(calc(12px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-14: round(calc(14px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-16: round(calc(16px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-2xl: round(calc(16px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-20: round(calc(20px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-24: round(calc(24px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-3xl: round(calc(24px * var(--baseui-radius-scale)), 0.5px);
     --baseui-radius-28: round(calc(28px * var(--baseui-radius-scale)), 0.5px);
-    --baseui-radius-32: round(calc(32px * var(--baseui-radius-scale)), 0.5px);
+    --baseui-radius-4xl: round(calc(32px * var(--baseui-radius-scale)), 0.5px);
   }
 }
 
 /* ---------- Shadow ---------- */
 :root {
   --baseui-Shadow-Color: rgb(from var(--baseui-Extensions-Background-AlwaysDark) r g b / 12%);
-  --baseui-shadow-low: 0 2px 8px 0 var(--baseui-Shadow-Color);
-  --baseui-shadow-med: 0 6px 20px 0 var(--baseui-Shadow-Color);
-  --baseui-shadow-high: 0 4px 28px 0 var(--baseui-Shadow-Color);
+  --baseui-shadow-sm: 0 2px 8px 0 var(--baseui-Shadow-Color);
+  --baseui-shadow-md: 0 6px 20px 0 var(--baseui-Shadow-Color);
+  --baseui-shadow-lg: 0 4px 28px 0 var(--baseui-Shadow-Color);
 }
 
 /* ---------- Focus ---------- */
@@ -360,37 +364,55 @@
 
 /* ---------- Duration & easing (instant under prefers-reduced-motion) ---------- */
 :root {
-  --baseui-duration-fast: 150ms;
-  --baseui-duration-medium: 300ms;
-  --baseui-duration-slow: 500ms;
-  --baseui-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --baseui-ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --baseui-duration-150: 150ms;
+  --baseui-duration-300: 300ms;
+  --baseui-duration-500: 500ms;
+  /* Tailwind's easings */
+  --baseui-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --baseui-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --baseui-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 /* data-motion="off" on <html> does the same for the whole page; "basic" drops the extra effects of "enhanced" (the default) */
 [data-motion="off"] {
-  --baseui-duration-fast: 0ms;
-  --baseui-duration-medium: 0ms;
-  --baseui-duration-slow: 0ms;
+  --baseui-duration-150: 0ms;
+  --baseui-duration-300: 0ms;
+  --baseui-duration-500: 0ms;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --baseui-duration-fast: 0ms;
-    --baseui-duration-medium: 0ms;
-    --baseui-duration-slow: 0ms;
+    --baseui-duration-150: 0ms;
+    --baseui-duration-300: 0ms;
+    --baseui-duration-500: 0ms;
   }
 }
 
 /* ---------- Z-index ---------- */
 :root {
-  --baseui-z-index-100: 100;
-  --baseui-z-index-200: 200;
-  --baseui-z-index-300: 300;
-  --baseui-z-index-400: 400;
-  --baseui-z-index-500: 500;
+  --baseui-z-index-10: 10;
+  --baseui-z-index-20: 20;
+  --baseui-z-index-30: 30;
+  --baseui-z-index-40: 40;
+  --baseui-z-index-50: 50;
 }
 
 /* Typography */
 :root {
+  /* Tailwind's text sizes and weights (text-sm, font-semibold ...); the composite styles below are built from these numbers */
+  --baseui-text-xs: 12px;
+  --baseui-text-xs--line-height: 16px;
+  --baseui-text-sm: 14px;
+  --baseui-text-sm--line-height: 20px;
+  --baseui-text-base: 16px;
+  --baseui-text-base--line-height: 24px;
+  --baseui-text-xl: 20px;
+  --baseui-text-xl--line-height: 28px;
+  --baseui-text-2xl: 24px;
+  --baseui-text-2xl--line-height: 32px;
+  --baseui-font-weight-normal: 400;
+  --baseui-font-weight-medium: 500;
+  --baseui-font-weight-semibold: 600;
+  --baseui-font-weight-bold: 700;
+
   --baseui-Typography-Font-Family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
   --baseui-Typography-Font-Family-Mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --baseui-Typography-Header-48:700 48px / 64px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
@@ -399,11 +421,11 @@
   --baseui-Typography-Header-28:700 28px / 34px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
   --baseui-Typography-Header-24:700 24px / 32px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
   --baseui-Typography-Header-20:700 20px / 24px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Text-20-Semi-Bold:600 20px / 26px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-20-Regular:400 20px / 26px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Bold:700 16px / 22px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Semi-Bold:600 16px / 22px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Regular:400 16px / 22px var(--baseui-Typography-Font-Family);
+  --baseui-Typography-Text-20-Semi-Bold:600 20px / 28px var(--baseui-Typography-Font-Family);
+  --baseui-Typography-Text-20-Regular:400 20px / 28px var(--baseui-Typography-Font-Family);
+  --baseui-Typography-Text-16-Bold:700 16px / 24px var(--baseui-Typography-Font-Family);
+  --baseui-Typography-Text-16-Semi-Bold:600 16px / 24px var(--baseui-Typography-Font-Family);
+  --baseui-Typography-Text-16-Regular:400 16px / 24px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-14-Bold:700 14px / 20px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-14-Semi-Bold:600 14px / 20px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-14-Regular:400 14px / 20px var(--baseui-Typography-Font-Family);

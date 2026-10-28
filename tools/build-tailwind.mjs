@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const css = await readFile(join(root, 'tokens.css'), 'utf8');
 const names = [...new Set([...css.matchAll(/^\s*--baseui-([A-Za-z0-9-]+)\s*:/gm)].map((m) => m[1]))];
-// Tailwind v4 default radii in px (sm .25rem ... 4xl 2rem); the ones baseui has a token for are aliased
+// Tailwind v4 default radii in px (sm .25rem ... 4xl 2rem): the baseui radius tokens carry the same names
 export const TAILWIND_RADIUS = { sm: 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24, '4xl': 32 };
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
@@ -42,7 +42,7 @@ const lines = [
   ' *   @import "baseui-kit/styles.css";      (tokens.css + components)',
   ' *   @import "baseui-kit/tailwind.css";    (this file)',
   ' *',
-  ' * Defaults are Tailwind\'s: spacing steps (p-4 is spacing-4), the radius names (rounded-xl is radius-12), breakpoints sm to 2xl, durations 150 / 300 / 500.',
+  ' * Defaults are Tailwind\'s: spacing steps (p-4 is spacing-4), the names and values of the radii (rounded-xl is radius-xl, 12px), easings, breakpoints sm to 2xl and durations 150 / 300 / 500.',
   ' * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-4, 16px; p-6 is spacing-6, 24px; spacing-0-5 is p-0.5). */',
   '',
   '@theme inline {',
@@ -52,24 +52,22 @@ const lines = [
   '',
   ...pick(/^radius-(?!scale)/).map((n) => `  --radius-${n.slice(7)}: var(--baseui-${n});`),
   '',
-  '  /* the names Tailwind gives its radii, over the tokens of the same size, so that rounded-xl follows the theme shape and the radius scale */',
-  ...Object.entries(TAILWIND_RADIUS).filter(([, px]) => names.includes(`radius-${px}`)).map(([key, px]) => `  --radius-${key}: var(--baseui-radius-${px});`),
-  '',
-  ...pick(/^shadow-(low|med|high)$/).map((n) => `  --shadow-${n.slice(7)}: var(--baseui-${n});`),
+  ...pick(/^shadow-(sm|md|lg)$/).map((n) => `  --shadow-${n.slice(7)}: var(--baseui-${n});`),
   '',
   ...pick(/^ease-/).map((n) => `  --ease-${n.slice(5)}: var(--baseui-${n});`),
+  '',
+  ...pick(/^text-(xs|sm|base|xl|2xl)(--line-height)?$/).map((n) => `  --${n.replace(/^text-/, 'text-')}: var(--baseui-${n});`),
+  ...pick(/^font-weight-/).map((n) => `  --${n}: var(--baseui-${n});`),
   '',
   '  --font-sans: var(--baseui-Typography-Font-Family);',
   '  --font-mono: var(--baseui-Typography-Font-Family-Mono);',
   '',
-  // a media query cannot read var(), so the breakpoints are the literal values of the tokens
-  ...pick(/^layout-breakpoint-/).map((n) => `  --breakpoint-${n.slice(18)}: ${valueOf(n)};`),
   '}',
   '',
   '/* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */',
   ...pick(/^Typography-(Text|Header)-/).flatMap((n) => [`@utility type-${n.slice(11).toLowerCase()} {`, `  font: var(--baseui-${n});`, '}']),
   '',
-  '/* Durations of the theme (0 under data-motion="off" and prefers-reduced-motion) */',
+  '/* Tailwind\'s duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */',
   ...pick(/^duration-/).flatMap((n) => [`@utility ${n} {`, `  transition-duration: var(--baseui-${n});`, '}']),
   '',
   '/* The focus ring of the system */',

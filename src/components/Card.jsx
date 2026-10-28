@@ -2,7 +2,7 @@ import { cx, useControllable } from '../react.js';
 import { describe } from '../doc.js';
 
 const px = (v) => (typeof v === 'number' ? `${v}px` : v);
-const SHADOW = { none: 'none', low: 'var(--baseui-shadow-low)', med: 'var(--baseui-shadow-med)', high: 'var(--baseui-shadow-high)' };
+const SHADOW = { none: 'none', low: 'var(--baseui-shadow-sm)', med: 'var(--baseui-shadow-md)', high: 'var(--baseui-shadow-lg)' };
 const CARD_DOC = {
   variant: ["'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red'", "'default'", 'Background'],
   padding: ['number', '4', 'Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],

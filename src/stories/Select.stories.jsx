@@ -94,7 +94,7 @@ export const Opened = story(
 );
 export const MobileSheet = story(
   'Mobile Sheet',
-  'On viewports up to 1200px the dropdown is replaced by a bottom sheet.',
+  'On viewports below 1280px the dropdown is replaced by a bottom sheet.',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Select label="Team" options={OPTIONS} />

@@ -4,7 +4,7 @@
  *   @import "baseui-kit/styles.css";      (tokens.css + components)
  *   @import "baseui-kit/tailwind.css";    (this file)
  *
- * Defaults are Tailwind's: spacing steps (p-4 is spacing-4), the radius names (rounded-xl is radius-12), breakpoints sm to 2xl, durations 150 / 300 / 500.
+ * Defaults are Tailwind's: spacing steps (p-4 is spacing-4), the names and values of the radii (rounded-xl is radius-xl, 12px), easings, breakpoints sm to 2xl and durations 150 / 300 / 500.
  * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-4, 16px; p-6 is spacing-6, 24px; spacing-0-5 is p-0.5). */
 
 @theme inline {
@@ -107,40 +107,45 @@
   --color-border-success-hover: var(--baseui-Extensions-Border-Success-Hover);
 
   --radius-none: var(--baseui-radius-none);
-  --radius-4: var(--baseui-radius-4);
-  --radius-6: var(--baseui-radius-6);
-  --radius-8: var(--baseui-radius-8);
+  --radius-sm: var(--baseui-radius-sm);
+  --radius-md: var(--baseui-radius-md);
+  --radius-lg: var(--baseui-radius-lg);
   --radius-10: var(--baseui-radius-10);
-  --radius-12: var(--baseui-radius-12);
+  --radius-xl: var(--baseui-radius-xl);
   --radius-14: var(--baseui-radius-14);
-  --radius-16: var(--baseui-radius-16);
+  --radius-2xl: var(--baseui-radius-2xl);
   --radius-20: var(--baseui-radius-20);
-  --radius-24: var(--baseui-radius-24);
+  --radius-3xl: var(--baseui-radius-3xl);
   --radius-28: var(--baseui-radius-28);
-  --radius-32: var(--baseui-radius-32);
+  --radius-4xl: var(--baseui-radius-4xl);
   --radius-full: var(--baseui-radius-full);
 
-  /* the names Tailwind gives its radii, over the tokens of the same size, so that rounded-xl follows the theme shape and the radius scale */
-  --radius-sm: var(--baseui-radius-4);
-  --radius-md: var(--baseui-radius-6);
-  --radius-lg: var(--baseui-radius-8);
-  --radius-xl: var(--baseui-radius-12);
-  --radius-2xl: var(--baseui-radius-16);
-  --radius-3xl: var(--baseui-radius-24);
-  --radius-4xl: var(--baseui-radius-32);
+  --shadow-sm: var(--baseui-shadow-sm);
+  --shadow-md: var(--baseui-shadow-md);
+  --shadow-lg: var(--baseui-shadow-lg);
 
-  --shadow-low: var(--baseui-shadow-low);
-  --shadow-med: var(--baseui-shadow-med);
-  --shadow-high: var(--baseui-shadow-high);
+  --ease-in: var(--baseui-ease-in);
+  --ease-out: var(--baseui-ease-out);
+  --ease-in-out: var(--baseui-ease-in-out);
 
-  --ease-standard: var(--baseui-ease-standard);
-  --ease-emphasized: var(--baseui-ease-emphasized);
+  --text-xs: var(--baseui-text-xs);
+  --text-xs--line-height: var(--baseui-text-xs--line-height);
+  --text-sm: var(--baseui-text-sm);
+  --text-sm--line-height: var(--baseui-text-sm--line-height);
+  --text-base: var(--baseui-text-base);
+  --text-base--line-height: var(--baseui-text-base--line-height);
+  --text-xl: var(--baseui-text-xl);
+  --text-xl--line-height: var(--baseui-text-xl--line-height);
+  --text-2xl: var(--baseui-text-2xl);
+  --text-2xl--line-height: var(--baseui-text-2xl--line-height);
+  --font-weight-normal: var(--baseui-font-weight-normal);
+  --font-weight-medium: var(--baseui-font-weight-medium);
+  --font-weight-semibold: var(--baseui-font-weight-semibold);
+  --font-weight-bold: var(--baseui-font-weight-bold);
 
   --font-sans: var(--baseui-Typography-Font-Family);
   --font-mono: var(--baseui-Typography-Font-Family-Mono);
 
-  --breakpoint-mobile: 860px;
-  --breakpoint-sheet: 1200px;
 }
 
 /* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */
@@ -190,15 +195,15 @@
   font: var(--baseui-Typography-Text-12-Regular);
 }
 
-/* Durations of the theme (0 under data-motion="off" and prefers-reduced-motion) */
-@utility duration-fast {
-  transition-duration: var(--baseui-duration-fast);
+/* Tailwind's duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */
+@utility duration-150 {
+  transition-duration: var(--baseui-duration-150);
 }
-@utility duration-medium {
-  transition-duration: var(--baseui-duration-medium);
+@utility duration-300 {
+  transition-duration: var(--baseui-duration-300);
 }
-@utility duration-slow {
-  transition-duration: var(--baseui-duration-slow);
+@utility duration-500 {
+  transition-duration: var(--baseui-duration-500);
 }
 
 /* The focus ring of the system */

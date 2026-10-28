@@ -22,7 +22,7 @@ export function Runner({ id, preview }) {
   const [answers, setAnswers] = useState({});
   const started = useRef(Date.now());
   const saved = useRef(false);
-  const isMobile = useMedia('(max-width: 859px)');
+  const isMobile = useMedia('(max-width: 767px)');
   const back = preview ? `/study/${id}/build` : `/study/${id}/results`;
 
   const blocks = study?.blocks || [];

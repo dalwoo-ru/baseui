@@ -8,7 +8,7 @@ import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
 /** Up to this width a Selector and a Typeahead open a bottom sheet instead of a dropdown. */
-export const SHEET_QUERY = '(max-width: 1200px)';
+export const SHEET_QUERY = '(max-width: 1279px)';
 
 /** Focus leaving the field for its own list (the popup or the sheet) is not a blur: the host gets `onBlur` only when the focus really goes elsewhere. */
 export function useChoiceBlur(onBlur) {
@@ -94,7 +94,7 @@ const PARTS = {
 
 /**
  * A selector: a field, or any element, that opens a list of options. The Base UI Select inside the shared field shell (the shell sits outside
- * Select.Root so that the filled state reaches the Field). Single and multiple selection. Up to 1200px the list is a bottom sheet.
+ * Select.Root so that the filled state reaches the Field). Single and multiple selection. Below 1280px the list is a bottom sheet.
  * For searching the options use the Typeahead.
  */
 export function Select({
@@ -266,7 +266,7 @@ export function Select({
 }
 describe(
   Select,
-  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; up to 1200px the list is a bottom sheet.',
+  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet.',
   {
     options: [
       "Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? } | { type: 'group'; label } | { type: 'divider' }>",
@@ -307,7 +307,7 @@ describe(
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
-    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown up to 1200px inclusive'],
+    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown below 1280px'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],
     ref: ['Ref<HTMLButtonElement>', null, 'Ref to the trigger button (`<button role="combobox">`)'],
   },

@@ -29,12 +29,17 @@ describe('spacing', () => {
 });
 
 describe('radius', () => {
-  test('the radii Tailwind names are the same size in baseui, and tailwind.css aliases them', () => {
+  test('the radius tokens carry Tailwind\u2019s names and sizes, and tailwind.css maps them', () => {
     const tw = readFileSync('tailwind.css', 'utf8');
     for (const [key, size] of Object.entries(TAILWIND_RADIUS)) {
-      expect(px(`radius-${size}`), `radius-${size}`).toBe(size);
-      expect(tw).toContain(`--radius-${key}: var(--baseui-radius-${size});`);
+      expect(px(`radius-${key}`), `radius-${key}`).toBe(size);
+      expect(tw).toContain(`--radius-${key}: var(--baseui-radius-${key});`);
     }
+  });
+  test('the only sizes without a Tailwind name are 10, 14, 20 and 28, and they keep their number', () => {
+    const named = new Set(['none', 'full', 'scale', ...Object.keys(TAILWIND_RADIUS)]);
+    const rest = [...tokens.matchAll(/^\s*--baseui-radius-([\w-]+):\s*[\d.]+px/gm)].map((m) => m[1]).filter((n) => !named.has(n));
+    expect([...new Set(rest)].sort()).toEqual(['10', '14', '20', '28']);
   });
   test('Tailwind’s own default for those names is that size', async () => {
     const out = await css(Object.keys(TAILWIND_RADIUS).map((k) => `rounded-${k}`));
@@ -46,6 +51,6 @@ describe('radius', () => {
 
 describe('motion', () => {
   test('the durations are Tailwind’s duration-150, 300 and 500', () => {
-    expect([tokens.match(/--baseui-duration-fast:\s*(\d+)ms/)[1], tokens.match(/--baseui-duration-medium:\s*(\d+)ms/)[1], tokens.match(/--baseui-duration-slow:\s*(\d+)ms/)[1]]).toEqual(['150', '300', '500']);
+    expect([tokens.match(/--baseui-duration-150:\s*(\d+)ms/)[1], tokens.match(/--baseui-duration-300:\s*(\d+)ms/)[1], tokens.match(/--baseui-duration-500:\s*(\d+)ms/)[1]]).toEqual(['150', '300', '500']);
   });
 });

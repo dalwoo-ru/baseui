@@ -418,9 +418,9 @@ function PageSkeleton({ entry }) {
         ))}
       </div>
       <Skeleton variant="text" width={160} height={28} className="skel-title" />
-      <Skeleton variant="rect" height={96} style={{ borderRadius: 'var(--baseui-radius-16)' }} />
+      <Skeleton variant="rect" height={96} style={{ borderRadius: 'var(--baseui-radius-2xl)' }} />
       <Skeleton variant="text" width={120} height={28} className="skel-title" />
-      <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--baseui-radius-16)' }} />
+      <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--baseui-radius-2xl)' }} />
     </article>
   );
 }

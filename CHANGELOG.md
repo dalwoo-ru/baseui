@@ -1,5 +1,17 @@
 # Changelog
 
+## Tailwind defaults
+
+Breaking renames, as with spacing; product CSS maps old to new:
+
+- Radius: `radius-4 · 6 · 8 · 12 · 16 · 24 · 32` are `radius-sm · md · lg · xl · 2xl · 3xl · 4xl` (Tailwind's names and sizes). `radius-10 · 14 · 20 · 28` have no Tailwind name and keep their number; `none` and `full` stay.
+- Shadow: `shadow-low · med · high` are `shadow-sm · md · lg`.
+- Z-index: `z-index-100 … 500` are `z-index-10 … 50` (Tailwind's z-10 … z-50).
+- Motion: `duration-fast · medium · slow` are `duration-150 · 300 · 500`; the easings are Tailwind's curves: `ease-in`, `ease-out` (was `standard`), `ease-in-out` (was `emphasized`).
+- Breakpoints: `layout-breakpoint-mobile / sheet` are gone; `breakpoint-sm · md · lg · xl · 2xl` are Tailwind's 640 · 768 · 1024 · 1280 · 1536. Mobile is now below md (767px, was 859px) and the sheets of the Dialog, Selector, Typeahead and Date Picker are below xl (1279px, was 1200px).
+- Type: new `text-xs · sm · base · xl · 2xl` (with `--line-height`) and `font-weight-normal · medium · semibold · bold` are Tailwind's; the 16px text now has a line height of 24px (was 22px) and the 20px text 28px (was 26px). The Header styles and the 28, 32, 40px sizes have no Tailwind step and stay.
+- `tailwind.css` maps all of them, so `rounded-xl`, `shadow-md`, `ease-out`, `text-sm`, `font-semibold`, `duration-150` follow the tokens; `tests/tailwind-conformance.test.js` checks the tokens against Tailwind's own defaults.
+
 ## Negative spacing and the rest of the spacing
 
 - `--baseui-spacing-negative` (`-1`): multiply any spacing token by it for a negative value, `calc(var(--baseui-spacing-4) * var(--baseui-spacing-negative))` is -16px. `spacing-0` is now `0px` so that this also works for it. New `--baseui-spacing-1-5` (6px).

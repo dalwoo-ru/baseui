@@ -71,7 +71,7 @@ or register it once in `components.json` and use the short form:
 npx shadcn@latest add @baseui/select @baseui/modal
 ```
 
-**With Tailwind v4** — the tokens become utilities (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, `rounded-12`, `shadow-med`, `type-text-14-regular`, `mobile:` and `sheet:` breakpoints); the Tailwind spacing scale in steps of 4px is the baseui scale (`p-4` = `spacing-4` = 16px, `p-0.5` = `spacing-0-5` = 2px):
+**With Tailwind v4** — the tokens become utilities (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, `rounded-xl`, `shadow-md`, `type-text-14-regular`; the breakpoints, radius names, easings and durations are Tailwind's own); the Tailwind spacing scale in steps of 4px is the baseui scale (`p-4` = `spacing-4` = 16px, `p-0.5` = `spacing-0-5` = 2px):
 
 ```css
 @import "tailwindcss";
@@ -110,11 +110,12 @@ The banner is not dismissible and stays while a rule is broken; `<ConstitutionBa
 |---|---|
 | Color | baseui names: `Text-and-Icon-*`, `Background-*`, `Border-*`, `Accent-Colors-*`, `Extensions-*` |
 | Spacing | `spacing-0, 0-5, 1 … 20`: 1 gap = 4px, a token is its number of gaps (`spacing-4` is 16px) |
-| Radius | `radius-none · 4 · 6 · 8 · 10 · 12 · 14 · 16 … 32 · full`, named by pixels |
-| Shadow | `shadow-low · med · high` |
+| Radius | Tailwind's names: `radius-none · sm · md · lg · xl · 2xl · 3xl · 4xl · full` (4, 6, 8, 12, 16, 24, 32px), plus `radius-10 · 14 · 20 · 28` which Tailwind has no name for |
+| Shadow | `shadow-sm · md · lg` |
 | Focus | `focus-outline-width · style · color · offset` |
-| Motion | `duration-fast · medium · slow`, `ease-standard · emphasized` |
-| Z-index | `z-index-100 … 500` |
+| Motion | `duration-150 · 300 · 500` (0 when motion is off), `ease-in · out · in-out` (Tailwind's curves) |
+| Z-index | `z-index-10 … 50` |
+| Breakpoints | `breakpoint-sm · md · lg · xl · 2xl` (640, 768, 1024, 1280, 1536px): mobile below md, sheets below xl |
 | Typography | `Typography-Text-*`, `Typography-Header-*` |
 
 ## Conventions

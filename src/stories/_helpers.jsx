@@ -33,7 +33,7 @@ export const Box = ({ children, style }) => (
   <div
     style={{
       padding: 'var(--baseui-spacing-3) var(--baseui-spacing-4)',
-      borderRadius: 'var(--baseui-radius-12)',
+      borderRadius: 'var(--baseui-radius-xl)',
       background: 'var(--baseui-Background-Secondary)',
       font: 'var(--baseui-Typography-Text-14-Regular)',
       ...style,
@@ -59,7 +59,7 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
     width: 375,
     maxWidth: '100%',
     height,
-    borderRadius: 'var(--baseui-radius-24, 24px)',
+    borderRadius: 'var(--baseui-radius-3xl, 24px)',
     overflow: 'hidden',
     background: 'var(--baseui-Background-Primary)',
   };
@@ -67,7 +67,7 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
     flex: 1,
     margin: '0 var(--baseui-spacing-2)',
     padding: 'var(--baseui-spacing-4)',
-    borderRadius: 'var(--baseui-radius-16, 16px)',
+    borderRadius: 'var(--baseui-radius-2xl, 16px)',
     background: 'var(--baseui-Background-Secondary)',
     font: 'var(--baseui-Typography-Text-14-Regular)',
     color: 'var(--baseui-Text-and-Icon-Secondary)',

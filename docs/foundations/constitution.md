@@ -344,7 +344,7 @@ It moves with care and fits the screen it is on.
 
 ### M2 Fits the screen (must)
 
-- **Do:** Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the 860 and 1200px breakpoints.
+- **Do:** Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile below md, 768px; sheets below xl, 1280px).
 - **Don't:** design only for a desktop width, or let content run off the screen.
 - **Why:** Most visits start on a phone.
 - **Source:** baseui Layout; found by `auditConstitution()`

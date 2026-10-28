@@ -90,7 +90,7 @@ const FILTERS = ['all', 'live', 'draft', 'paused', 'done'];
 export function Dashboard() {
   const store = useStore();
   const { toast } = useToast();
-  const isMobile = useMedia('(max-width: 859px)');
+  const isMobile = useMedia('(max-width: 767px)');
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [del, setDel] = useState(null);

@@ -69,7 +69,7 @@ function Messenger() {
   const [newChat, setNewChat] = useState(false);
   const [deleteMsg, setDeleteMsg] = useState(null);
   const [infoMobile, setInfoMobile] = useState(false);
-  const isMobile = useMedia('(max-width: 859px)');
+  const isMobile = useMedia('(max-width: 767px)');
   const isWide = useMedia('(min-width: 1180px)');
   const paneRef = useRef(pane);
   paneRef.current = pane;

@@ -29,7 +29,7 @@ export const PhoneDemo = () => {
         maxWidth: '100%',
         height: 360,
         overflow: 'hidden',
-        borderRadius: 'var(--baseui-radius-24)',
+        borderRadius: 'var(--baseui-radius-3xl)',
         background: 'linear-gradient(135deg, var(--baseui-Accent-Colors-Blue-Light), var(--baseui-Accent-Colors-Pink) 55%, var(--baseui-Accent-Colors-Orange))',
       }}
     >

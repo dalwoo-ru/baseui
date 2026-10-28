@@ -150,7 +150,7 @@ function InviteModal({ open, ids, onClose }) {
 
 export function People({ recruitFor }) {
   const store = useStore();
-  const isMobile = useMedia('(max-width: 859px)');
+  const isMobile = useMedia('(max-width: 767px)');
   const [device, setDevice] = useState('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState([]);

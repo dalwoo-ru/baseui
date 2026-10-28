@@ -116,7 +116,7 @@ function ResultsPage({ study }) {
 
 function Shell({ route }) {
   const store = useStore();
-  const isMobile = useMedia('(max-width: 859px)');
+  const isMobile = useMedia('(max-width: 767px)');
   const [scenarios, setScenarios] = useState(false);
   const section = sectionOf(route.parts);
   const study = route.parts[0] === 'study' ? store.study(route.parts[1]) : null;

@@ -14,8 +14,8 @@ describe('tailwind.css', () => {
   });
   test('has color, radius and shadow keys and the type utilities', () => {
     expect(tw).toContain('--color-bg-accent:');
-    expect(tw).toContain('--radius-12:');
-    expect(tw).toContain('--shadow-med:');
+    expect(tw).toContain('--radius-xl:');
+    expect(tw).toContain('--shadow-md:');
     expect(tw).toContain('@utility type-text-14-regular');
   });
 });

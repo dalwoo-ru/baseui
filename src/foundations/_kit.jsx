@@ -114,6 +114,6 @@ export const Loading = () => (
   <div className="doc-block" aria-busy="true" aria-label="Loading tokens">
     <Skeleton variant="text" width={160} height={28} />
     <div style={{ height: 16 }} />
-    <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--baseui-radius-16)' }} />
+    <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--baseui-radius-2xl)' }} />
   </div>
 );
