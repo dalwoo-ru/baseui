@@ -944,7 +944,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Selects a number in a range.",
+      "description": "Selects a number in a range, or with `range` two numbers: a lower and an upper bound.",
       "dependencies": [
         "@base-ui/react"
       ],

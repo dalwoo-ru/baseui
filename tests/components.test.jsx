@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, ProgressBar, RangeSlider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, ProgressBar, Slider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -207,10 +207,10 @@ describe('Breadcrumbs', () => {
   });
 });
 
-describe('RangeSlider', () => {
+describe('Slider range', () => {
   test('two thumbs with names; keyboard moves one bound', async () => {
     const onValueChange = vi.fn();
-    render(<RangeSlider label="Price" defaultValue={[20, 60]} step={5} onValueChange={onValueChange} showValue />);
+    render(<Slider range label="Price" defaultValue={[20, 60]} step={5} onValueChange={onValueChange} showValue />);
     const [lo, hi] = screen.getAllByRole('slider');
     expect(lo).toHaveAccessibleName('Minimum');
     expect(hi).toHaveAccessibleName('Maximum');
@@ -221,7 +221,7 @@ describe('RangeSlider', () => {
   });
   test('the thumbs cannot cross', async () => {
     const onValueChange = vi.fn();
-    render(<RangeSlider defaultValue={[50, 55]} step={5} onValueChange={onValueChange} />);
+    render(<Slider range defaultValue={[50, 55]} step={5} onValueChange={onValueChange} />);
     const [lo] = screen.getAllByRole('slider');
     lo.focus();
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');

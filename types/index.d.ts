@@ -1702,74 +1702,6 @@ export interface RadioGroupProps {
 /** A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red. */
 export function RadioGroup(props: RadioGroupProps): ReactElement | null;
 
-export interface RangeSliderProps {
-  /**
-   * The bounds (controlled)
-   */
-  value?: [number, number];
-  /**
-   * Initial bounds
-   * @default [25, 75]
-   */
-  defaultValue?: [number, number];
-  /**
-   * Called when a bound changes
-   */
-  onValueChange?: (value: [number, number]) => void;
-  /**
-   * Minimum
-   * @default 0
-   */
-  min?: number;
-  /**
-   * Maximum
-   * @default 100
-   */
-  max?: number;
-  /**
-   * Step
-   * @default 1
-   */
-  step?: number;
-  /**
-   * The least number of steps between the two thumbs
-   * @default 0
-   */
-  minStepsBetweenValues?: number;
-  /**
-   * Label above the track; also the accessible name
-   */
-  label?: ReactNode;
-  /**
-   * Show the bounds as "lower – upper"
-   * @default false
-   */
-  showValue?: boolean;
-  /**
-   * Accessible names of the two thumbs
-   * @default ['Minimum', 'Maximum']
-   */
-  thumbLabels?: [string, string];
-  /**
-   * Disabled state
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Name in a native form
-   */
-  name?: string;
-  /**
-   * Extra class on the root
-   */
-  className?: string;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** Selects a range of numbers with two thumbs: a lower and an upper bound. */
-export function RangeSlider(props: RangeSliderProps): ReactElement | null;
-
 export interface RatingProps {
   /**
    * Selected stars (controlled)
@@ -2149,42 +2081,57 @@ export function Skeleton(props: SkeletonProps): ReactElement | null;
 
 export interface SliderProps {
   /**
-   * Value
+   * Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider
+   * @default false
    */
-  value?: number;
+  range?: boolean;
   /**
-   * Initial value
+   * Value; a pair with `range`
+   */
+  value?: number | [number, number];
+  /**
+   * Initial value; with `range` a pair, [25, 75] by default
    * @default 0
    */
-  defaultValue?: number;
+  defaultValue?: number | [number, number];
   /**
    * Called when the value changes
    */
-  onValueChange?: (value: number) => void;
+  onValueChange?: (value: number | [number, number]) => void;
   /**
    * Minimum
    * @default 0
    */
   min?: number;
   /**
-   * Maximum.
+   * Maximum
    * @default 100
    */
   max?: number;
   /**
-   * Step.
+   * Step
    * @default 1
    */
   step?: number;
+  /**
+   * Range only: the least number of steps between the two thumbs
+   * @default 0
+   */
+  minStepsBetweenValues?: number;
   /**
    * Label above the track
    */
   label?: ReactNode;
   /**
-   * Show the current value
+   * Show the current value; a range shows "lower – upper"
    * @default false
    */
   showValue?: boolean;
+  /**
+   * Range only: accessible names of the two thumbs
+   * @default ['Minimum', 'Maximum']
+   */
+  thumbLabels?: [string, string];
   /**
    * Disabled state
    * @default false
@@ -2194,7 +2141,7 @@ export interface SliderProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Selects a number in a range. */
+/** Selects a number in a range, or with `range` two numbers: a lower and an upper bound. */
 export function Slider(props: SliderProps): ReactElement | null;
 
 export interface SpinnerProps {

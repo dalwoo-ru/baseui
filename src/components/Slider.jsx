@@ -2,7 +2,7 @@ import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { cx, useControllable, useId } from '../react.js';
 import { describe } from '../doc.js';
 
-export function Slider({
+function SingleSlider({
   value,
   defaultValue = 0,
   onValueChange,
@@ -41,23 +41,8 @@ export function Slider({
     </div>
   );
 }
-describe(Slider, 'Selects a number in a range.', {
-  value: ['number', null, 'Value'],
-  defaultValue: ['number', '0', 'Initial value'],
-  onValueChange: ['(value: number) => void', null, 'Called when the value changes'],
-  min: ['number', '0', 'Minimum'],
-  max: ['number', '100', 'Maximum.'],
-  step: ['number', '1', 'Step.'],
-  label: ['ReactNode', null, 'Label above the track'],
-  showValue: ['boolean', 'false', 'Show the current value'],
-  disabled: ['boolean', 'false', 'Disabled state'],
-});
-
-/**
- * A slider with two thumbs: it selects a range. Built on the Base UI Slider, which keeps the thumbs apart,
- * moves them by keyboard and gives each one its own input for a form.
- */
-export function RangeSlider({
+/** Two thumbs: built on the Base UI Slider, which keeps them apart, moves them by keyboard and gives each its own input for a form. */
+function RangeSlider({
   value,
   defaultValue = [25, 75],
   onValueChange,
@@ -109,18 +94,21 @@ export function RangeSlider({
     </BaseSlider.Root>
   );
 }
-describe(RangeSlider, 'Selects a range of numbers with two thumbs: a lower and an upper bound.', {
-  value: ['[number, number]', null, 'The bounds (controlled)'],
-  defaultValue: ['[number, number]', '[25, 75]', 'Initial bounds'],
-  onValueChange: ['(value: [number, number]) => void', null, 'Called when a bound changes'],
+
+export function Slider({ range = false, ...props }) {
+  return range ? <RangeSlider {...props} /> : <SingleSlider {...props} />;
+}
+describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lower and an upper bound.', {
+  range: ['boolean', 'false', 'Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider'],
+  value: ['number | [number, number]', null, 'Value; a pair with `range`'],
+  defaultValue: ['number | [number, number]', '0', 'Initial value; with `range` a pair, [25, 75] by default'],
+  onValueChange: ['(value: number | [number, number]) => void', null, 'Called when the value changes'],
   min: ['number', '0', 'Minimum'],
   max: ['number', '100', 'Maximum'],
   step: ['number', '1', 'Step'],
-  minStepsBetweenValues: ['number', '0', 'The least number of steps between the two thumbs'],
-  label: ['ReactNode', null, 'Label above the track; also the accessible name'],
-  showValue: ['boolean', 'false', 'Show the bounds as "lower – upper"'],
-  thumbLabels: ['[string, string]', "['Minimum', 'Maximum']", 'Accessible names of the two thumbs'],
+  minStepsBetweenValues: ['number', '0', 'Range only: the least number of steps between the two thumbs'],
+  label: ['ReactNode', null, 'Label above the track'],
+  showValue: ['boolean', 'false', 'Show the current value; a range shows "lower – upper"'],
+  thumbLabels: ['[string, string]', "['Minimum', 'Maximum']", 'Range only: accessible names of the two thumbs'],
   disabled: ['boolean', 'false', 'Disabled state'],
-  name: ['string', null, 'Name in a native form'],
-  className: ['string', null, 'Extra class on the root'],
 });
