@@ -2,7 +2,7 @@
 
 ## Switch
 
-- The Switch is the classic one by default: a pill track and a round thumb (tracks 36×20, 44×24, 52×28, thumb 4px from the edge). `shape="rounded"` keeps the previous look, a rounded-rectangle track with an oval thumb.
+- The Switch is the classic one by default: a pill track and a round thumb (tracks 32×20, 40×24, 48×28, thumb 4px from the edge). `shape="rounded"` keeps the previous look, a rounded-rectangle track with an oval thumb.
 
 ## Standard tooling: shadcn registry, Tailwind
 

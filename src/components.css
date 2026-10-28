@@ -1729,9 +1729,9 @@
 
 /* ---------- Switch ---------- */
 /* the track and the thumb sit 2px apart on every side; the radius of the track follows the size, the thumb is 2px less (concentric) */
-.bui-switch__field { --sw-w: 44px; --sw-h: 24px; --sw-thumb-w: calc(var(--sw-h) - 8px); --sw-radius: var(--baseui-radius-full); display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--baseui-spacing-4); vertical-align: middle; }
-.bui-switch__field[data-size="sm"] { --sw-w: 36px; --sw-h: 20px; }
-.bui-switch__field[data-size="lg"] { --sw-w: 52px; --sw-h: 28px; }
+.bui-switch__field { --sw-w: 40px; --sw-h: 24px; --sw-thumb-w: calc(var(--sw-h) - 8px); --sw-radius: var(--baseui-radius-full); display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--baseui-spacing-4); vertical-align: middle; }
+.bui-switch__field[data-size="sm"] { --sw-w: 32px; --sw-h: 20px; }
+.bui-switch__field[data-size="lg"] { --sw-w: 48px; --sw-h: 28px; }
 .bui-switch { display: inline-flex; align-items: center; gap: var(--baseui-spacing-12); cursor: pointer; user-select: none; color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .bui-switch__field[data-size="sm"] .bui-switch { gap: var(--baseui-spacing-8); font: var(--baseui-Typography-Text-14-Regular); }
 .bui-switch__field[data-size="lg"] .bui-switch { font: var(--baseui-Typography-Text-20-Regular); }
