@@ -20,7 +20,7 @@ export function page() {
   // Non-themed sections are one flat list: the groups are told apart by token name.
   const all = s.groups.flatMap((g) => g.tokens);
   const group = (title) =>
-    all.filter((t) => (title === 'Margins' ? /-margin-/ : title === 'Breakpoints' ? /-breakpoint-/ : /-(height|width|max-width)$/).test(t.name));
+    all.filter((t) => (title === 'Margins' ? /-margin-/ : title === 'Breakpoints' ? /^breakpoint-/ : /-(height|width|max-width)$/).test(t.name));
   const value = (name) => all.find((t) => t.name === name)?.value;
   return (
     <>

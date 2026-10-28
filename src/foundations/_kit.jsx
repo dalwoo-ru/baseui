@@ -53,7 +53,9 @@ function parse(css) {
           .map((g) => ({ ...g, tokens: g.tokens.map((t) => ({ name: t.name, light: t.value, dark: darkBy[t.name] })) })),
       };
     }
-    const tokens = blocks.flatMap((b) => groupsOf(b.body).flatMap((g) => g.tokens));
+    // a token set again for another mode (motion off) is listed once, with its first value
+    const seen = new Set();
+    const tokens = blocks.flatMap((b) => groupsOf(b.body).flatMap((g) => g.tokens)).filter((t) => !seen.has(t.name) && seen.add(t.name));
     return { title, themed: false, groups: [{ title: '', tokens }] };
   });
 }
