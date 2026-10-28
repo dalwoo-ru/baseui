@@ -16,6 +16,8 @@ This repository is the baseui design system. When you build an interface or a pr
 
 4. Defaults when you generate:
 
+   - **Text color.** Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title.
+   - **Text color.** When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important.
    - **Radius.** Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default.
    - **Radius.** Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value.
 

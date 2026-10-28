@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 45 rules in 6 groups (29 must, 16 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 46 rules in 6 groups (30 must, 16 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -15,6 +15,11 @@ A **must** protects people and is always reported. A **should** is a strong defa
 - Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto.
 
 ## For agents: defaults when you generate
+
+### Text color
+
+- Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title.
+- When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important.
 
 ### Radius
 
@@ -266,6 +271,14 @@ The eye knows where to go first and what belongs together.
 - **Why:** Long or tight lines are tiring to follow.
 - **Source:** Design critique: accessibility; needs a review
 - **Requests that lead here:** full-width paragraph; tight line height; wall of text
+
+### H5 Primary text for the main text (must)
+
+- **Do:** Set the main text, the paragraphs, lists and descriptions a person has to read, in Text-and-Icon-Primary. Use Text-and-Icon-Secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title.
+- **Don't:** set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls.
+- **Why:** Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads.
+- **Source:** baseui Typography; WCAG 1.4.3; found by `auditConstitution()`
+- **Requests that lead here:** make the text gray; softer text color; secondary color for the body text; muted paragraphs; light gray description
 
 ## Design system
 

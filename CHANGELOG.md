@@ -1,5 +1,11 @@
 # Changelog
 
+## Primary text for the main text
+
+- New rule H5 (must): the main text, what a person has to read, is set in `Text-and-Icon-Primary`; `Secondary` is for supporting text only (a caption, a hint, metadata, a timestamp, the helper line under a title); `Disabled` is for disabled controls. 46 rules now (30 must, 16 should). `auditConstitution()` finds it: 70 characters or more of text at 14px or larger in the Secondary color, outside captions and details.
+- Typography page: a Text Color block with a do and a don't, and the agent default (when unsure, Primary).
+- Fixed where main text was Secondary: the documentation prose and paragraphs, the Usage lists and the props descriptions, the rule explanations, the collapsible content, the Probe question description, the phone frame, the font sample in Theme Settings. The audit over all 67 pages of the site and both examples is clean for H5.
+
 ## Usage guidance and eight more rules
 
 - Component pages have a **Usage** block (Do and Don't) for 50 components, from `src/usage.js`, attached by `describe()` and written to `docs/components/<name>.md`. It is the guidance an agent reads before it builds: one primary button per view, Cards for discrete things, Badges for exceptions, Select vs Radio vs SegmentedControl, Skeleton vs Spinner, Toast vs Banner and so on. Shaped by the usage guidelines of Astryx and reworded for baseui's components and props; what depends on Astryx-only parts (StyleX, `xstyle`, `disabledMessage`, Drawer, Stepper) is left out.

@@ -594,7 +594,7 @@
 .bui-collapsible__panel[data-open] { grid-template-rows: 1fr; }
 .bui-collapsible__content { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility var(--baseui-duration-300); }
 .bui-collapsible__panel[data-open] .bui-collapsible__content { visibility: visible; }
-.bui-collapsible__inner { padding-bottom: var(--baseui-spacing-4); font: var(--baseui-Typography-Text-16-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
+.bui-collapsible__inner { padding-bottom: var(--baseui-spacing-4); font: var(--baseui-Typography-Text-16-Regular); }
 
 /* ---------- Dialog ---------- */
 .bui-modal__backdrop {

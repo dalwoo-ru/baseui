@@ -40,7 +40,7 @@ export function ThemePreview(theme) {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--baseui-spacing-4)', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: 220 }}>
             <div style={{ font: 'var(--baseui-Typography-Text-16-Bold)' }}>See it in a real product</div>
-            <div style={{ color: 'var(--baseui-Text-and-Icon-Secondary)', font: 'var(--baseui-Typography-Text-14-Regular)' }}>
+            <div style={{ font: 'var(--baseui-Typography-Text-14-Regular)' }}>
               A messenger built from the components. It opens with the theme you set here, and keeps every setting.
             </div>
           </div>
@@ -51,7 +51,7 @@ export function ThemePreview(theme) {
       </Card>
       <div>
         <div style={{ font: 'var(--baseui-Typography-Header-32)' }}>Headline font</div>
-        <p style={{ margin: '8px 0 0', font: 'var(--baseui-Typography-Text-16-Regular)', color: 'var(--baseui-Text-and-Icon-Secondary)' }}>
+        <p style={{ margin: '8px 0 0', font: 'var(--baseui-Typography-Text-16-Regular)' }}>
           The quick brown fox jumps over the lazy dog. Съешь же ещё этих мягких французских булок.
         </p>
       </div>

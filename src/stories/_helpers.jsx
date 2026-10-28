@@ -70,7 +70,6 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
     borderRadius: 'var(--baseui-radius-2xl, 16px)',
     background: 'var(--baseui-Background-Secondary)',
     font: 'var(--baseui-Typography-Text-14-Regular)',
-    color: 'var(--baseui-Text-and-Icon-Secondary)',
   };
   if (!overlay)
     return (

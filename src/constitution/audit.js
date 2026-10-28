@@ -82,17 +82,32 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     found.set(id, entry);
   };
   const all = [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-constitution-banner], script, style'));
+  // the Secondary text color of the page, for H5; null when the tokens are not loaded (jsdom, a page without tokens.css)
+  const secondaryColor = (() => {
+    const raw = win.getComputedStyle(doc.documentElement).getPropertyValue('--baseui-Text-and-Icon-Secondary').trim();
+    if (!raw) return null;
+    // the token's own value, put through a probe so that it is in the form the computed style of text has
+    const probe = doc.createElement('span');
+    probe.style.color = raw;
+    doc.body.append(probe);
+    const c = win.getComputedStyle(probe).color;
+    probe.remove();
+    return c;
+  })();
   const touch = options.touch ?? (win.innerWidth > 0 && win.innerWidth <= 860);
 
   for (const el of /** @type {any[]} */ (all)) {
     if (!visible(el, win)) continue;
     const cs = win.getComputedStyle(el);
-    const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim();
+    const hasText = own.length > 0;
 
     if (hasText) {
-      // A1 contrast, H2 size
       // jsdom leaves em and keyword sizes unresolved; a browser always returns px
       const size = cs.fontSize.endsWith('px') ? parseFloat(cs.fontSize) : NaN;
+      // H5: a sentence or more of main-size text in Secondary is main text set too quiet
+      if (secondaryColor && cs.color === secondaryColor && size >= 14 && own.length >= 70 && !el.closest('[data-constitution-example], [data-slot*="caption"], [class*="caption"], [class*="details"], [class*="muted"], small, figcaption, label, [role="tooltip"]')) add('H5', el, `${describeEl(el)} sets ${own.length} characters of main text in Secondary`);
+      // A1 contrast, H2 size
       if (size < MIN_FONT) add('H2', el, `${describeEl(el)} is ${size}px`);
       const fg = parseColor(cs.color);
       const bg = backgroundOf(el, win);

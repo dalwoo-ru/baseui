@@ -89,7 +89,7 @@ html[data-floating="on"] .pb-side { border-inline-end-color: transparent; }
 .pb-qhead { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); }
 .pb-eyebrow { font: var(--baseui-Typography-Text-14-Semi-Bold); color: var(--baseui-Background-Brand); }
 .pb-q { margin: 0; font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); }
-.pb-qdesc { margin: 0; color: var(--baseui-Text-and-Icon-Secondary); }
+.pb-qdesc { margin: 0; }
 .pb-scale { display: flex; flex-direction: column; gap: var(--baseui-spacing-3); }
 .pb-scale__ends { display: flex; justify-content: space-between; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
 .pb-options { display: flex; flex-direction: column; gap: var(--baseui-spacing-3); }

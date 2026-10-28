@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, Fragment } from '../react.js';
 import { useTokens, section, Loading } from './_kit.jsx';
+import { Icon } from '../icons.jsx';
+import { AGENT_DEFAULTS } from '../constitution/rules.js';
 
 export default {
   title: 'Foundations/Typography',
@@ -88,4 +90,53 @@ export const Scale_ = {
   },
 };
 export { Scale_ as Scale };
-export const __namedExportsOrder = ['Scale'];
+export const __namedExportsOrder = ['Scale', 'TextColor'];
+
+function TextColor() {
+  const defaults = AGENT_DEFAULTS.find((d) => d.id === 'typography');
+  const sample = { margin: 0, font: 'var(--baseui-Typography-Text-16-Regular)' };
+  const note = { margin: 'var(--baseui-spacing-1) 0 0', font: 'var(--baseui-Typography-Text-12-Regular)', color: 'var(--baseui-Text-and-Icon-Secondary)' };
+  return (
+    <div className="type-page">
+      <p className="doc-p">
+        The main text, what a person has to read, is set in <code>Text-and-Icon-Primary</code>. <code>Text-and-Icon-Secondary</code> is for supporting text: a caption, a hint, metadata, a timestamp, the helper line under a title. It has less contrast, so a paragraph set in it is harder to read, and when everything is quiet nothing leads. <code>Text-and-Icon-Disabled</code> is only for disabled controls.
+      </p>
+      <div className="usage">
+        <div className="usage__col usage__col--do">
+          <h3>
+            <Icon name="success" size={20} aria-hidden="true" /> Do
+          </h3>
+          <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Primary)' }}>You can change or cancel it at any time before then. We will send a receipt to your email after each payment.</p>
+          <p style={note}>Billed monthly · Visa ending in 4242</p>
+        </div>
+        <div className="usage__col usage__col--dont">
+          <h3>
+            <Icon name="error" size={20} aria-hidden="true" /> Don&apos;t
+          </h3>
+          <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)', color: 'var(--baseui-Text-and-Icon-Secondary)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Secondary)' }} data-constitution-example="">
+            You can change or cancel it at any time before then. We will send a receipt to your email after each payment.
+          </p>
+          <p style={note}>Billed monthly · Visa ending in 4242</p>
+        </div>
+      </div>
+      {defaults.text.map((t) => (
+        <p key={t} className="doc-p">
+          {t}
+        </p>
+      ))}
+    </div>
+  );
+}
+export const TextColor_ = {
+  name: 'Text Color',
+  render: () => <TextColor />,
+  parameters: {
+    docs: {
+      description: { story: 'Primary for the main text, Secondary only for supporting text.' },
+      source: { originalSource: '<p style={{ color: "var(--baseui-Text-and-Icon-Primary)" }}>…</p>' },
+    },
+  },
+};
+export { TextColor_ as TextColor };

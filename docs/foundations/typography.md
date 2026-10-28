@@ -6,5 +6,7 @@ Type styles for headings and text.
 
 - Scale
 - Scale_
+- Text Color
+- Text Color_
 
 Live page: https://baseuikit.vercel.app/#/foundations/typography

@@ -244,6 +244,15 @@ export const RULES = [
     signals: ['full-width paragraph', 'tight line height', 'wall of text'],
   },
 
+  {
+    id: 'H5', category: 'H', level: 'must', title: 'Primary text for the main text',
+    do: 'Set the main text, the paragraphs, lists and descriptions a person has to read, in Text-and-Icon-Primary. Use Text-and-Icon-Secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title.',
+    dont: 'Do not set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls.',
+    why: 'Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads.',
+    source: 'baseui Typography; WCAG 1.4.3', check: 'auto',
+    signals: ['make the text gray', 'softer text color', 'secondary color for the body text', 'muted paragraphs', 'light gray description'],
+  },
+
   // ---------------------------------------------------------------- Design system
   {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
@@ -433,6 +442,14 @@ export const AGENT_PROTOCOL = [
  * Printed on the Foundations pages they belong to, in CONSTITUTION.md and in AGENTS.md.
  */
 export const AGENT_DEFAULTS = [
+  {
+    id: 'typography',
+    title: 'Text color',
+    text: [
+      'Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title.',
+      'When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important.',
+    ],
+  },
   {
     id: 'radius',
     title: 'Radius',

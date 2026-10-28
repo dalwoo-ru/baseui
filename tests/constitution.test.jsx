@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test } from 'vitest';
-import { AGENT_PROTOCOL, CATEGORIES, RULES, RULES_BY_ID, rule } from '../src/constitution/rules.js';
+import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, RULES, RULES_BY_ID, rule } from '../src/constitution/rules.js';
 import { auditConstitution, contrastRatio } from '../src/constitution/audit.js';
 import { Button, ConstitutionBanner } from '../src/index.jsx';
 
@@ -170,5 +170,34 @@ describe('usage guidance', () => {
     for (const n of ['Button', 'IconButton', 'Card', 'Banner', 'Badge', 'Modal', 'AlertDialog', 'Select', 'TextField', 'Switch', 'Table', 'Tabs', 'Toast'.replace('Toast', 'ToastProvider'), 'Tooltip', 'ProgressBar']) {
       expect(lib[n].__docgenInfo.usage, n).toBeTruthy();
     }
+  });
+});
+
+describe('H5: primary for the main text', () => {
+  // jsdom does not resolve var(); the token is set on the page and the text uses its value, as the browser computes it
+  const withTokens = (html) => {
+    document.documentElement.style.setProperty('--baseui-Text-and-Icon-Secondary', 'rgb(95, 104, 119)');
+    document.documentElement.style.setProperty('--baseui-Text-and-Icon-Primary', 'rgb(23, 23, 23)');
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  const long = 'You can change or cancel it at any time before then. We will send a receipt to your email after each payment.';
+  test('finds a paragraph set in Secondary', () => {
+    const found = withTokens(`<p style="color: rgb(95, 104, 119); font-size: 16px">${long}</p>`);
+    expect(found.H5.note).toMatch(/main text in Secondary/);
+  });
+  test('accepts the same paragraph in Primary, and a short note or a caption in Secondary', () => {
+    expect(withTokens(`<p style="color: rgb(23, 23, 23); font-size: 16px">${long}</p>`).H5).toBeUndefined();
+    expect(withTokens('<p style="color: rgb(95, 104, 119); font-size: 14px">Billed monthly</p>').H5).toBeUndefined();
+    expect(withTokens(`<p style="color: rgb(95, 104, 119); font-size: 12px">${long}</p>`).H5).toBeUndefined();
+    expect(withTokens(`<span class="field-caption" style="color: rgb(95, 104, 119); font-size: 14px">${long}</span>`).H5).toBeUndefined();
+  });
+  test('the rule and the agent default exist', () => {
+    expect(RULES_BY_ID.H5.level).toBe('must');
+    expect(AGENT_DEFAULTS.some((d) => d.id === 'typography')).toBe(true);
   });
 });
