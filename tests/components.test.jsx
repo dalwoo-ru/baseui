@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, RangeSlider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, ProgressBar, RangeSlider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -227,5 +227,26 @@ describe('RangeSlider', () => {
     await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
     const last = onValueChange.mock.calls.at(-1)[0];
     expect(last[0]).toBeLessThanOrEqual(last[1]);
+  });
+});
+
+describe('ProgressBar', () => {
+  test('sections: the value fills them one after another', () => {
+    const { container } = render(<ProgressBar value={50} sections={4} label="Steps" />);
+    const fills = [...container.querySelectorAll('.bui-progress__fill')].map((f) => f.style.width);
+    expect(fills).toEqual(['100%', '100%', '0%', '0%']);
+  });
+  test('a part of a section is a part of its fill', () => {
+    const { container } = render(<ProgressBar value={30} sections={4} />);
+    expect([...container.querySelectorAll('.bui-progress__fill')].map((f) => f.style.width)).toEqual(['100%', '20%', '0%', '0%']);
+  });
+  test('sections are limited to 8', () => {
+    const { container } = render(<ProgressBar value={10} sections={20} />);
+    expect(container.querySelectorAll('.bui-progress__section')).toHaveLength(8);
+  });
+  test('color is a data attribute; the bar stays one progressbar', () => {
+    render(<ProgressBar value={40} color="success" sections={2} label="Upload" />);
+    expect(screen.getByRole('progressbar', { name: 'Upload' })).toHaveAttribute('aria-valuenow', '40');
+    expect(document.querySelector('.bui-progress')).toHaveAttribute('data-color', 'success');
   });
 });

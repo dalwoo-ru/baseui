@@ -1578,6 +1578,16 @@ export interface ProgressBarProps {
    */
   size?: 'sm' | 'md';
   /**
+   * Color of the fill, a color of the design system: the brand and accent backgrounds, the status colors or an accent color
+   * @default 'brand'
+   */
+  color?: 'brand' | 'accent' | 'success' | 'warning' | 'error' | 'blue' | 'blue-light' | 'green' | 'green-light' | 'orange' | 'pink' | 'red';
+  /**
+   * Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split
+   * @default 1
+   */
+  sections?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  /**
    * Label above the bar
    */
   label?: ReactNode;

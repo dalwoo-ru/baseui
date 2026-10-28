@@ -1499,8 +1499,25 @@
 .bui-progress__track { position: relative; overflow: hidden; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Secondary); }
 .bui-progress--sm .bui-progress__track { height: 4px; }
 .bui-progress--md .bui-progress__track { height: 8px; }
+.bui-progress { --bui-progress-color: var(--baseui-Background-Brand); }
+.bui-progress[data-color="accent"] { --bui-progress-color: var(--baseui-Background-Accent); }
+.bui-progress[data-color="success"] { --bui-progress-color: var(--baseui-Extensions-Background-Success); }
+.bui-progress[data-color="warning"] { --bui-progress-color: var(--baseui-Extensions-Background-Warning); }
+.bui-progress[data-color="error"] { --bui-progress-color: var(--baseui-Extensions-Background-Error); }
+.bui-progress[data-color="blue"] { --bui-progress-color: var(--baseui-Accent-Colors-Blue); }
+.bui-progress[data-color="blue-light"] { --bui-progress-color: var(--baseui-Accent-Colors-Blue-Light); }
+.bui-progress[data-color="green"] { --bui-progress-color: var(--baseui-Accent-Colors-Green); }
+.bui-progress[data-color="green-light"] { --bui-progress-color: var(--baseui-Accent-Colors-Green-Light); }
+.bui-progress[data-color="orange"] { --bui-progress-color: var(--baseui-Accent-Colors-Orange); }
+.bui-progress[data-color="pink"] { --bui-progress-color: var(--baseui-Accent-Colors-Pink); }
+.bui-progress[data-color="red"] { --bui-progress-color: var(--baseui-Accent-Colors-Red); }
+/* sections: equal parts with a gap, each its own small track */
+.bui-progress__section .bui-progress__fill { display: block; }
+.bui-progress__track--sections { display: flex; gap: var(--baseui-spacing-4); overflow: visible; background: none; }
+.bui-progress--sm .bui-progress__track--sections { gap: var(--baseui-spacing-2, 2px); }
+.bui-progress__section { position: relative; display: block; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Secondary); }
 .bui-progress__fill {
-  height: 100%; border-radius: inherit; background: var(--baseui-Background-Brand);
+  height: 100%; border-radius: inherit; background: var(--bui-progress-color);
   transition: width var(--baseui-duration-slow) var(--baseui-ease-standard);
 }
 .bui-progress__track--indeterminate .bui-progress__fill {

@@ -1,5 +1,10 @@
 # Changelog
 
+## Progress Bar
+
+- `color`: the fill takes a color of the design system (`brand` by default, `accent`, `success`, `warning`, `error` and the accent colors `blue`, `blue-light`, `green`, `green-light`, `orange`, `pink`, `red`); it is a `data-color` attribute that sets `--bui-progress-color`.
+- `sections` (1 to 8): the bar is split into equal sections with a gap and the value fills them one after another. Indeterminate bars are not split. Examples: Colors and Sections.
+
 ## Range Slider
 
 - New `RangeSlider`: a slider with two thumbs (lower and upper bound) on the Base UI Slider: `value`/`defaultValue` as `[low, high]`, `minStepsBetweenValues`, `showValue` ("20 – 70"), `thumbLabels`, `disabled`. Page Components / Range Slider.
