@@ -29,7 +29,7 @@ describe(
   'An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.',
   {
     label: ['ReactNode', null, 'Text label to the right of the switch. Without it pass `aria-label` or `aria-labelledby`'],
-    size: ["'sm' | 'md' | 'lg'", "'md'", 'Size: the track is 36×20, 44×24 or 52×28, the thumb a circle'],
+    size: ["'sm' | 'md' | 'lg'", "'md'", 'Size: the track is 36×20, 44×24 or 52×28, the thumb a circle 4px from the edge'],
     shape: [
       "'rounded' | 'circle'",
       "'circle'",
