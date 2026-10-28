@@ -1,6 +1,6 @@
 # Typeahead
 
-A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Up to 1200px the list is a bottom sheet with a search.
+A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.
 
 A text field that suggests options as you type.
 
@@ -33,7 +33,7 @@ A text field that suggests options as you type.
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
 | `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
-| `mobileModalProps` | `object` | — | Settings of the Modal used instead of the dropdown up to 1200px inclusive |
+| `mobileModalProps` | `object` | — | Settings of the Modal used instead of the dropdown below 1280px |
 | `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
 | `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |

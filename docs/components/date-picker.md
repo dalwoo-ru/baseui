@@ -12,7 +12,7 @@ A date field that opens the calendar in a popover, or in a Dialog sheet on small
 | `defaultValue` | `ISODateString \| { start, end } \| null` | — | Initial selection (uncontrolled) |
 | `onValueChange` | `(value) => void` | — | Called when a date (or a complete range) is chosen |
 | `mode` | `'single' \| 'range'` | `'single'` | One date or a range of two |
-| `presentation` | `'auto' \| 'popover' \| 'dialog'` | `'auto'` | Where the calendar opens: auto uses the dialog up to 1200px |
+| `presentation` | `'auto' \| 'popover' \| 'dialog'` | `'auto'` | Where the calendar opens: auto uses the dialog below 1280px |
 | `confirmLabel` | `string` | `'Apply'` | Dialog apply button text |
 | `cancelLabel` | `string` | `'Cancel'` | Dialog cancel button text |
 | `min` | `ISODateString` | — | Earliest selectable date |
