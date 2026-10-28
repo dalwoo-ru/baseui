@@ -4,6 +4,19 @@ A vertical list of rows with an optional title and divider.
 
 A vertical list of rows with an optional title and divider. Text, titles and dividers line up with the content edge; hover reaches beyond it.
 
+## Usage
+
+**Do**
+
+- Give the list a header or a name that says what it holds.
+- Use the start and end slots for icons, avatars and badges.
+
+**Don't**
+
+- Put interactive elements inside an interactive row.
+- Use a list for a single item.
+- Mix clickable and plain rows without telling them apart.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -2,6 +2,17 @@
 
 A card that acts as one link or button.
 
+## Usage
+
+**Do**
+
+- Give the card one action (`href` or `onClick`) and a `label` that names it.
+- Make the whole card the target.
+
+**Don't**
+
+- Put buttons or links inside a clickable card: two competing click targets.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -4,6 +4,16 @@ A list row: an icon or an avatar, a title with a caption, details and a control.
 
 A row with an icon or avatar, text, details and a control: the Avatar, Switch, Checkbox and Badge of the design system.
 
+## Usage
+
+**Do**
+
+- Make the whole row the target when it is clickable.
+
+**Don't**
+
+- Put buttons or links inside a clickable row.
+
 ## Props
 
 | Prop | Type | Default | Description |

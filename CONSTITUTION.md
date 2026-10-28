@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 37 rules in 6 groups (26 must, 11 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 45 rules in 6 groups (29 must, 16 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -199,6 +199,38 @@ A person can finish what they came for, without guessing.
 - **Source:** Design critique: usability; needs a review
 - **Requests that lead here:** no navigation; no back button; dead-end screen
 
+### U7 Links navigate, buttons act (must)
+
+- **Do:** Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog.
+- **Don't:** make a button that only navigates, a link that performs an action, or a clickable div for either.
+- **Why:** People and assistive technology expect a link to take them somewhere and a button to change something.
+- **Source:** WCAG 4.1.2; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** a button that goes to another page; a link that deletes; clickable text that submits
+
+### U8 The right control for the choice (should)
+
+- **Do:** Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select for one of many, Typeahead for a long or remote list, Dropdown for actions.
+- **Don't:** use a Select for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list.
+- **Why:** The shape of the control tells people how many choices there are and when the choice takes effect.
+- **Source:** Astryx guidelines (adapted); design critique: usability; needs a review
+- **Requests that lead here:** a dropdown for yes or no; a toggle in a form with a save button; radio buttons for twenty countries; a select with two options
+
+### U9 Feedback in the right place (must)
+
+- **Do:** Put a message where it belongs: validation next to the field, a short outcome in a Toast, a problem that needs action in a Banner, the state of a whole view in Status. Show Skeleton when the layout of what loads is known and Spinner when it is not.
+- **Don't:** show form errors as toasts, block a person with a toast, stack banners of one status, or show a skeleton and a spinner on the same area.
+- **Why:** A toast disappears before it is read; a banner that stays is for what has to be dealt with.
+- **Source:** UX writing: error messages; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** show a toast for form errors; toast for a critical error; several banners at once; spinner on top of skeleton
+
+### U10 Tooltips are hints (must)
+
+- **Do:** Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface.
+- **Don't:** put links, buttons or required information in a tooltip, or explain a disabled control only in a tooltip.
+- **Why:** A tooltip needs a hover, which touch screens do not have, and disabled controls ignore it.
+- **Source:** WCAG 1.4.13; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** explain it in a tooltip; a link in a tooltip; hide the instructions in a tooltip; tooltip on a disabled button as the explanation
+
 ## Hierarchy and layout
 
 The eye knows where to go first and what belongs together.
@@ -295,6 +327,30 @@ The interface is made of the system, not next to it.
 - **Source:** Design system: tokens; needs a review
 - **Requests that lead here:** make it colorful; rainbow; red for emphasis; a different color for each card
 
+### D8 Cards are for discrete things (should)
+
+- **Do:** Use a Card for one thing you could reorder or remove on its own: a profile, a notification, a metric. Group everything else with spacing, a heading and a Section, and show dense data as rows (Table, List) edge to edge.
+- **Don't:** wrap page sections or form groups in cards, nest cards, or repeat identical cards of icon, heading and text.
+- **Why:** A border around everything flattens the hierarchy; whitespace and type group better.
+- **Source:** Design critique: visual hierarchy; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** put everything in cards; a card for each section; nested cards; a grid of identical feature cards
+
+### D9 Badges mark exceptions (should)
+
+- **Do:** Badge only what a person must notice or act on. Use the success, warning and error variants for system status, and the color variants to categorize. Keep a label to one or two words.
+- **Don't:** badge every healthy item, use a badge for metadata such as a date or a duration, repeat one badge in every row, or make a badge clickable.
+- **Why:** When every row has a badge, none of them is seen.
+- **Source:** Design critique: visual hierarchy; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** add an Active badge to every row; badge everything; a clickable badge; a status badge on each item
+
+### D10 Elevation shows stacking (should)
+
+- **Do:** Leave flat content without a shadow. Use shadow-sm for something in the flow that must stand apart, shadow-md for a surface over content, shadow-lg for one over the whole interface, and one level per surface.
+- **Don't:** use a shadow as a decorative border, raise a surface that overlaps nothing, or stack shadows on one element.
+- **Why:** A shadow says "this is above that"; used for decoration it says nothing.
+- **Source:** baseui Shadow; Astryx guidelines (adapted); needs a review
+- **Requests that lead here:** add shadows to everything; drop shadow for depth on every card; a bigger shadow; two shadows
+
 ## Copy
 
 Words that say what happens and what to do.
@@ -358,4 +414,12 @@ It moves with care and fits the screen it is on.
 - **Why:** Most visits start on a phone.
 - **Source:** baseui Layout; found by `auditConstitution()`
 - **Requests that lead here:** desktop only; fixed 1440px width; horizontal scroll
+
+### M3 Motion explains, never delays (should)
+
+- **Do:** Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once.
+- **Don't:** delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go.
+- **Why:** Motion is there to show what changed; any that gets in the way of the next action is an obstacle.
+- **Source:** Astryx motion guidelines (adapted); WCAG 2.3.3; needs a review
+- **Requests that lead here:** slow hover animations; animate everything; wait for the intro; a delay on every transition
 

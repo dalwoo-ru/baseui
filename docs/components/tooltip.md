@@ -2,6 +2,18 @@
 
 A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.
 
+## Usage
+
+**Do**
+
+- Keep it short, under about 140 characters of plain text.
+- Use it to name icon-only controls.
+
+**Don't**
+
+- Put links or buttons in a tooltip: use Popover.
+- Put in it what a person needs to finish the task.
+
 ## Props
 
 | Prop | Type | Default | Description |

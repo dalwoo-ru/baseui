@@ -2,6 +2,17 @@
 
 A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container.
 
+## Usage
+
+**Do**
+
+- Keep it to one task or one piece of information.
+- Give it a clear way to close.
+
+**Don't**
+
+- Open a popover from inside a popover.
+
 ## Props
 
 | Prop | Type | Default | Description |

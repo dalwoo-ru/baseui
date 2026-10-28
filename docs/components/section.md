@@ -2,6 +2,17 @@
 
 A padded block with an optional maximum width.
 
+## Usage
+
+**Do**
+
+- Use it for a region of a page: a settings panel, a form group, a sidebar part.
+- Pair it with a heading and a Stack.
+
+**Don't**
+
+- Use a Card when you mean a page region.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -2,6 +2,16 @@
 
 A month grid for picking a date or a date range.
 
+## Usage
+
+**Do**
+
+- Limit the dates with `min`, `max` and constraints when only some are valid.
+
+**Don't**
+
+- Use it for something that is not a date.
+
 ## Props
 
 | Prop | Type | Default | Description |

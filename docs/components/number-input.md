@@ -2,6 +2,17 @@
 
 A text input for numbers.
 
+## Usage
+
+**Do**
+
+- Set `min`, `max` and `step` to guide toward valid values.
+- Show the unit.
+
+**Don't**
+
+- Use it for free text that has numbers in it: use TextField.
+
 ## Props
 
 | Prop | Type | Default | Description |

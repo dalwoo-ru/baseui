@@ -2,6 +2,18 @@
 
 A control for switching between a few exclusive options.
 
+## Usage
+
+**Do**
+
+- Use it to switch between 2–5 views or modes where all options should stay visible.
+- Give it a label.
+
+**Don't**
+
+- Use it for navigation between pages: use Tabs.
+- Use it for a single on and off: use Switch.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -396,3 +396,12 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 /* Spacing page: the negative spacing demo */
 .space-negative__box { padding: var(--baseui-spacing-4); border-radius: var(--baseui-radius-2xl); background: var(--baseui-Background-Secondary); max-width: 480px; }
 .space-negative__bleed { margin-inline: calc(var(--baseui-spacing-4) * var(--baseui-spacing-negative)); padding: var(--baseui-spacing-3) var(--baseui-spacing-4); background: var(--baseui-Background-Accent); color: var(--baseui-Extensions-Text-and-Icon-OnColor); font: var(--baseui-Typography-Text-14-Semi-Bold); }
+
+/* Usage block of a component page: do and don't */
+.usage { display: grid; grid-template-columns: 1fr 1fr; gap: var(--baseui-spacing-4); }
+.usage__col { padding: var(--baseui-spacing-5) var(--baseui-spacing-6); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-3xl); }
+.usage__col h3 { display: flex; align-items: center; gap: var(--baseui-spacing-2); margin: 0 0 var(--baseui-spacing-3); font: var(--baseui-Typography-Text-16-Semi-Bold); }
+.usage__col--do h3 svg { color: var(--baseui-Extensions-Text-and-Icon-Success); }
+.usage__col--dont h3 svg { color: var(--baseui-Extensions-Text-and-Icon-Error); }
+.usage__col ul { display: grid; gap: var(--baseui-spacing-2); margin: 0; padding-left: var(--baseui-spacing-5); font: var(--baseui-Typography-Text-14-Regular); }
+@media (max-width: 767px) { .usage { grid-template-columns: 1fr; } }

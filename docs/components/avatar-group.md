@@ -2,6 +2,16 @@
 
 A row of overlapping avatars.
 
+## Usage
+
+**Do**
+
+- Use it to show a few people at once, with an overflow count for the rest.
+
+**Don't**
+
+- Use it for more than a handful of people without the overflow.
+
 ## Props
 
 | Prop | Type | Default | Description |

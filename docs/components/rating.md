@@ -4,6 +4,16 @@ Collects a rating as stars. Only whole values can be chosen.
 
 Stars the user picks to leave a rating.
 
+## Usage
+
+**Do**
+
+- Give it a label.
+
+**Don't**
+
+- Use stars for something that is not a rating.
+
 ## Props
 
 | Prop | Type | Default | Description |

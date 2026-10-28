@@ -9,6 +9,7 @@ import { LOGO_PATHS } from './logo.js';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Slider } from '../src/components/Slider.jsx';
 import { Skeleton } from '../src/components/Skeleton.jsx';
+import { Icon } from '../src/icons.jsx';
 import { Table, pixel, proportional } from '../src/components/Table.jsx';
 import { composeStory, StoryCanvas, Boundary } from './story.jsx';
 import { startTheme } from './theme.js';
@@ -354,6 +355,42 @@ const brief = (text = '', max = 110) =>
     .replace(/\s+/g, ' ')
     .replace(/\.$/, '')
     .slice(0, max);
+/** What to do and what not to do with a component (src/usage.js), the guidance an agent reads before it builds with it. */
+function UsageBlock({ component }) {
+  const usage = component && component.__docgenInfo && component.__docgenInfo.usage;
+  if (!usage) return null;
+  return (
+    <section className="section" id="usage" data-anchor="Usage">
+      <h2>Usage</h2>
+      <div className="usage">
+        <div className="usage__col usage__col--do">
+          <h3>
+            <Icon name="success" size={20} aria-hidden="true" /> Do
+          </h3>
+          <ul>
+            {usage.do.map((t) => (
+              <li key={t}>
+                <Md text={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="usage__col usage__col--dont">
+          <h3>
+            <Icon name="error" size={20} aria-hidden="true" /> Don&apos;t
+          </h3>
+          <ul>
+            {usage.dont.map((t) => (
+              <li key={t}>
+                <Md text={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 function PropsTable({ component, title = 'Props', id = 'props' }) {
   const props = component && component.__docgenInfo && component.__docgenInfo.props;
   const rows = props
@@ -477,6 +514,7 @@ function Page({ entry }) {
       {playground && (
         <Example key={entry.slug + 'pg'} meta={meta} story={playground.story} name={playground.name} id={playground.id} controls overlay={overlay} />
       )}
+      {!isFoundation && <UsageBlock component={meta.component} />}
       {!isFoundation && <PropsTable component={meta.component} />}
       {entry.examples.map(
         (e, i) => e.props && <PropsTable key={e.title} component={states[i + 1].default.component} title={`${e.title} Props`} id={`props-${kebab(e.title)}`} />,

@@ -167,6 +167,11 @@
           "target": "~/baseui/src/theme-flags.js"
         },
         {
+          "path": "src/usage.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/usage.js"
+        },
+        {
           "path": "src/constitution/audit.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/audit.js"

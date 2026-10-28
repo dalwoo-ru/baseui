@@ -4,6 +4,18 @@ A date field. It opens the calendar in a popover, and in a Dialog sheet on small
 
 A date field that opens the calendar in a popover, or in a Dialog sheet on small screens.
 
+## Usage
+
+**Do**
+
+- Give it a label that says which date is meant.
+- Limit the dates with `min` and `max` when only some are valid.
+
+**Don't**
+
+- Hide the label without context that makes the field obvious.
+- Use it for free text that is not a date.
+
 ## Props
 
 | Prop | Type | Default | Description |

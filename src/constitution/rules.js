@@ -177,6 +177,39 @@ export const RULES = [
     signals: ['no navigation', 'no back button', 'dead-end screen'],
   },
 
+  {
+    id: 'U7', category: 'U', level: 'must', title: 'Links navigate, buttons act',
+    do: 'Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog.',
+    dont: 'Do not make a button that only navigates, a link that performs an action, or a clickable div for either.',
+    why: 'People and assistive technology expect a link to take them somewhere and a button to change something.',
+    source: 'WCAG 4.1.2; Astryx guidelines (adapted)', check: 'review',
+    signals: ['a button that goes to another page', 'a link that deletes', 'clickable text that submits'],
+  },
+  {
+    id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
+    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select for one of many, Typeahead for a long or remote list, Dropdown for actions.',
+    dont: 'Do not use a Select for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list.',
+    why: 'The shape of the control tells people how many choices there are and when the choice takes effect.',
+    source: 'Astryx guidelines (adapted); design critique: usability', check: 'review',
+    signals: ['a dropdown for yes or no', 'a toggle in a form with a save button', 'radio buttons for twenty countries', 'a select with two options'],
+  },
+  {
+    id: 'U9', category: 'U', level: 'must', title: 'Feedback in the right place',
+    do: 'Put a message where it belongs: validation next to the field, a short outcome in a Toast, a problem that needs action in a Banner, the state of a whole view in Status. Show Skeleton when the layout of what loads is known and Spinner when it is not.',
+    dont: 'Do not show form errors as toasts, block a person with a toast, stack banners of one status, or show a skeleton and a spinner on the same area.',
+    why: 'A toast disappears before it is read; a banner that stays is for what has to be dealt with.',
+    source: 'UX writing: error messages; Astryx guidelines (adapted)', check: 'review',
+    signals: ['show a toast for form errors', 'toast for a critical error', 'several banners at once', 'spinner on top of skeleton'],
+  },
+  {
+    id: 'U10', category: 'U', level: 'must', title: 'Tooltips are hints',
+    do: 'Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface.',
+    dont: 'Do not put links, buttons or required information in a tooltip, or explain a disabled control only in a tooltip.',
+    why: 'A tooltip needs a hover, which touch screens do not have, and disabled controls ignore it.',
+    source: 'WCAG 1.4.13; Astryx guidelines (adapted)', check: 'review',
+    signals: ['explain it in a tooltip', 'a link in a tooltip', 'hide the instructions in a tooltip', 'tooltip on a disabled button as the explanation'],
+  },
+
   // ---------------------------------------------------------------- Hierarchy and layout
   {
     id: 'H1', category: 'H', level: 'should', title: 'One focal point',
@@ -269,6 +302,31 @@ export const RULES = [
     signals: ['make it colorful', 'rainbow', 'red for emphasis', 'a different color for each card'],
   },
 
+  {
+    id: 'D8', category: 'D', level: 'should', title: 'Cards are for discrete things',
+    do: 'Use a Card for one thing you could reorder or remove on its own: a profile, a notification, a metric. Group everything else with spacing, a heading and a Section, and show dense data as rows (Table, List) edge to edge.',
+    dont: 'Do not wrap page sections or form groups in cards, nest cards, or repeat identical cards of icon, heading and text.',
+    why: 'A border around everything flattens the hierarchy; whitespace and type group better.',
+    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'review',
+    signals: ['put everything in cards', 'a card for each section', 'nested cards', 'a grid of identical feature cards'],
+  },
+  {
+    id: 'D9', category: 'D', level: 'should', title: 'Badges mark exceptions',
+    do: 'Badge only what a person must notice or act on. Use the success, warning and error variants for system status, and the color variants to categorize. Keep a label to one or two words.',
+    dont: 'Do not badge every healthy item, use a badge for metadata such as a date or a duration, repeat one badge in every row, or make a badge clickable.',
+    why: 'When every row has a badge, none of them is seen.',
+    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'review',
+    signals: ['add an Active badge to every row', 'badge everything', 'a clickable badge', 'a status badge on each item'],
+  },
+  {
+    id: 'D10', category: 'D', level: 'should', title: 'Elevation shows stacking',
+    do: 'Leave flat content without a shadow. Use shadow-sm for something in the flow that must stand apart, shadow-md for a surface over content, shadow-lg for one over the whole interface, and one level per surface.',
+    dont: 'Do not use a shadow as a decorative border, raise a surface that overlaps nothing, or stack shadows on one element.',
+    why: 'A shadow says "this is above that"; used for decoration it says nothing.',
+    source: 'baseui Shadow; Astryx guidelines (adapted)', check: 'review',
+    signals: ['add shadows to everything', 'drop shadow for depth on every card', 'a bigger shadow', 'two shadows'],
+  },
+
   // ---------------------------------------------------------------- Copy
   {
     id: 'C1', category: 'C', level: 'must', title: 'Buttons say the action',
@@ -327,6 +385,14 @@ export const RULES = [
     why: 'Most visits start on a phone.',
     source: 'baseui Layout', check: 'auto',
     signals: ['desktop only', 'fixed 1440px width', 'horizontal scroll'],
+  },
+  {
+    id: 'M3', category: 'M', level: 'should', title: 'Motion explains, never delays',
+    do: 'Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once.',
+    dont: 'Do not delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go.',
+    why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle.',
+    source: 'Astryx motion guidelines (adapted); WCAG 2.3.3', check: 'review',
+    signals: ['slow hover animations', 'animate everything', 'wait for the intro', 'a delay on every transition'],
   },
 ];
 

@@ -4,6 +4,21 @@ A field, or any element, that opens a list of options: the Base UI Select in the
 
 A field, or any element, that opens a list of options.
 
+## Usage
+
+**Do**
+
+- Give it a visible label and a placeholder that says what to choose ("Choose a country").
+- Group the options in sections when there are more than about 8.
+- Use `multiple` when several can be chosen.
+
+**Don't**
+
+- Use it for a menu of actions: use Dropdown.
+- Use it for two options: use SegmentedControl or Radio.
+- Use it for yes or no: use Switch or Checkbox.
+- Put more than about 20 options in without sections: use Typeahead.
+
 ## Props
 
 | Prop | Type | Default | Description |

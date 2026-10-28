@@ -4,6 +4,17 @@ A one-time code field. It checks the code through onComplete and shows the state
 
 A field for entering a one-time code.
 
+## Usage
+
+**Do**
+
+- Match the number of cells to the code that was sent.
+- Show an error next to the cells when the code is wrong.
+
+**Don't**
+
+- Mask the digits unless the code is secret.
+
 ## Props
 
 | Prop | Type | Default | Description |

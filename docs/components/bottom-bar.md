@@ -4,6 +4,17 @@ The bar at the bottom of a mobile screen for switching between 2 to 6 top-level 
 
 The bar at the bottom of a mobile screen for switching sections.
 
+## Usage
+
+**Do**
+
+- Use 2–6 top-level destinations, each with an icon and a short label.
+- Use a filled icon for the active one.
+
+**Don't**
+
+- Use it for actions, or for more than six destinations.
+
 ## Props
 
 | Prop | Type | Default | Description |

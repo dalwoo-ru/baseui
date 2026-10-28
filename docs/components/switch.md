@@ -4,6 +4,18 @@ An instant on/off of an independent setting: a track, a thumb and an optional la
 
 A control that turns a setting on or off immediately.
 
+## Usage
+
+**Do**
+
+- Use it for a setting that applies at once, with no save.
+- Give it a short label that names the setting.
+
+**Don't**
+
+- Use it for an option that needs a form to be submitted: use Checkbox.
+- Use it for more than on and off.
+
 ## Props
 
 | Prop | Type | Default | Description |

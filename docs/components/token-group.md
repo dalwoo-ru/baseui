@@ -4,6 +4,17 @@ A group of chips: a title, a wrapping container and a caption or an error. With 
 
 A group of tokens with single or multiple selection.
 
+## Usage
+
+**Do**
+
+- Use it for filters and tags a person can pick or remove.
+- Keep a group to a handful of chips; beyond that give it a search.
+
+**Don't**
+
+- Mix chips that do different things (filter, remove, status) in one group.
+
 ## Props
 
 | Prop | Type | Default | Description |

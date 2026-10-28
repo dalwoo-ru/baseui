@@ -4,6 +4,18 @@ A text field that suggests options as you type: the Base UI Combobox in the shar
 
 A text field that suggests options as you type.
 
+## Usage
+
+**Do**
+
+- Use it for long lists and remote search, with a placeholder that says what can be searched.
+- Keep the typed text and the chosen value as separate things.
+
+**Don't**
+
+- Use it for a short fixed list: use Select.
+- Place several of them side by side without clear labels.
+
 ## Props
 
 | Prop | Type | Default | Description |

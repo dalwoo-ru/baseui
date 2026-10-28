@@ -146,3 +146,29 @@ describe('ConstitutionBanner', () => {
     expect(screen.getByRole('region')).not.toHaveTextContent('2 rules'.replace('2', '9'));
   });
 });
+
+describe('usage guidance', () => {
+  test('every key of USAGE is an exported component, and every entry has Do and Don’t lines', async () => {
+    const { USAGE } = await import('../src/usage.js');
+    const lib = await import('../src/index.jsx');
+    const names = new Set([...Object.keys(lib), 'Autocomplete', 'Dropdown', 'Chip', 'ChipGroup', 'Select', 'Switch', 'TextField', 'Modal', 'Checkbox', 'CheckboxGroup']);
+    for (const [name, u] of Object.entries(USAGE)) {
+      expect(names.has(name), `${name} is not a component`).toBe(true);
+      expect(u.do.length, `${name} do`).toBeGreaterThan(0);
+      expect(u.dont.length, `${name} dont`).toBeGreaterThan(0);
+      for (const t of [...u.do, ...u.dont]) expect(t.length, `${name}: ${t}`).toBeGreaterThan(10);
+    }
+  });
+  test('describe() attaches the usage to the component', async () => {
+    const { Button, Card, Badge } = await import('../src/index.jsx');
+    expect(Button.__docgenInfo.usage.do.join(' ')).toMatch(/single|one primary/i);
+    expect(Card.__docgenInfo.usage.dont.join(' ')).toMatch(/Nest a card/);
+    expect(Badge.__docgenInfo.usage.dont.length).toBeGreaterThan(2);
+  });
+  test('the components people reach for first have guidance', async () => {
+    const lib = await import('../src/index.jsx');
+    for (const n of ['Button', 'IconButton', 'Card', 'Banner', 'Badge', 'Modal', 'AlertDialog', 'Select', 'TextField', 'Switch', 'Table', 'Tabs', 'Toast'.replace('Toast', 'ToastProvider'), 'Tooltip', 'ProgressBar']) {
+      expect(lib[n].__docgenInfo.usage, n).toBeTruthy();
+    }
+  });
+});

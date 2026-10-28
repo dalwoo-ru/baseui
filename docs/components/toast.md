@@ -2,6 +2,20 @@
 
 Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.
 
+## Usage
+
+**Do**
+
+- Keep it to a few words that say what happened: "Changes saved".
+- Add a short undo for a reversible action.
+- Use the error type for failures that need attention but not at once: it stays until closed.
+
+**Don't**
+
+- Use a toast for an error that blocks the person: use Banner.
+- Put long or multi-line content in it: it goes away before it is read.
+- Show form validation errors as toasts: show them next to the field.
+
 ## Props
 
 | Prop | Type | Default | Description |

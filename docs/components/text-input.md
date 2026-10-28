@@ -4,6 +4,21 @@ A single-line or multi-line text field with a floating label, built on the Base 
 
 A single-line or multi-line text field with a floating label.
 
+## Usage
+
+**Do**
+
+- Give every field a visible label.
+- Explain a validation error in words, next to the field: "Email must include @", with `status="error"` and a caption.
+- Size the field to the expected input.
+- Mark as required only what is.
+
+**Don't**
+
+- Use the placeholder in place of a label.
+- Use a single-line field for long text: use the multi-line one.
+- Mark every field as required.
+
 ## Props
 
 | Prop | Type | Default | Description |

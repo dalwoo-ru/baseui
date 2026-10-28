@@ -4,6 +4,18 @@ A menu of options that opens from any trigger. It opens over the page (drawn in 
 
 The list that opens under a Selector or a Typeahead.
 
+## Usage
+
+**Do**
+
+- Keep items short and about an action.
+- Group related items in sections when there are many.
+
+**Don't**
+
+- Use a menu for navigation.
+- Put more than 10–12 items in one menu without sections.
+
 ## Props
 
 | Prop | Type | Default | Description |

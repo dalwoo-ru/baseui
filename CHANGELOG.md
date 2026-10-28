@@ -1,5 +1,10 @@
 # Changelog
 
+## Usage guidance and eight more rules
+
+- Component pages have a **Usage** block (Do and Don't) for 50 components, from `src/usage.js`, attached by `describe()` and written to `docs/components/<name>.md`. It is the guidance an agent reads before it builds: one primary button per view, Cards for discrete things, Badges for exceptions, Select vs Radio vs SegmentedControl, Skeleton vs Spinner, Toast vs Banner and so on. Shaped by the usage guidelines of Astryx and reworded for baseui's components and props; what depends on Astryx-only parts (StyleX, `xstyle`, `disabledMessage`, Drawer, Stepper) is left out.
+- Eight new constitution rules from the same source: D8 cards are for discrete things, D9 badges mark exceptions, D10 elevation shows stacking, U7 links navigate and buttons act, U8 the right control for the choice, U9 feedback in the right place, U10 tooltips are hints, M3 motion explains and never delays. 45 rules now (29 must, 16 should).
+
 ## Radius page and custom radii
 
 - The Foundations page Shape is now **Radius** (`#/foundations/radius`); the Shape setting of the theme keeps its name. The page has Radius Scale, Custom Radius, Concentric Radius and For Agents.

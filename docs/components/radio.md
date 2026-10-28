@@ -4,6 +4,20 @@ A group of radio buttons: the value is the `value` of the selected option. The e
 
 Radio buttons for choosing one option from a list.
 
+## Usage
+
+**Do**
+
+- Keep it to 2–7 options.
+- Pre-select a sensible default.
+- Use clear labels that differ at a glance.
+
+**Don't**
+
+- Use it when several can be chosen: use CheckboxGroup.
+- Use it for a long list: use Select.
+- Lay out more than 4 options in a row.
+
 ## Props
 
 | Prop | Type | Default | Description |

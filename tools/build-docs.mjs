@@ -33,7 +33,7 @@ const data = await page.evaluate(async () => {
       const m = await import(abs);
       const c = m.default && m.default.component;
       const info = c && c.__docgenInfo;
-      if (info) docs = { description: info.description || '', props: Object.entries(info.props || {}).map(([name, p]) => ({ name, type: (p.tsType && (p.tsType.raw || p.tsType.name)) || '', def: p.defaultValue ? p.defaultValue.value : '', text: (p.description || '').replace(/\s+/g, ' ').trim() })) };
+      if (info) docs = { description: info.description || '', usage: info.usage || null, props: Object.entries(info.props || {}).map(([name, p]) => ({ name, type: (p.tsType && (p.tsType.raw || p.tsType.name)) || '', def: p.defaultValue ? p.defaultValue.value : '', text: (p.description || '').replace(/\s+/g, ' ').trim() })) };
       examples = Object.keys(m).filter((k) => !['default', '__namedExportsOrder', 'page', 'Playground'].includes(k)).map((k) => k.replace(/([a-z])([A-Z])/g, '$1 $2'));
     } catch { /* a page that is not a component */ }
     const slug = kebab(item.title);
@@ -58,6 +58,9 @@ for (const r of data) {
   const desc = (r.docs && r.docs.description) || r.lead;
   if (desc) lines.push(desc, '');
   if (r.lead && r.docs && r.docs.description && r.lead !== r.docs.description) lines.push(r.lead, '');
+  if (r.docs && r.docs.usage) {
+    lines.push('## Usage', '', '**Do**', '', ...r.docs.usage.do.map((t) => `- ${t}`), '', '**Don\'t**', '', ...r.docs.usage.dont.map((t) => `- ${t}`), '');
+  }
   if (r.docs && r.docs.props.length) {
     lines.push('## Props', '', '| Prop | Type | Default | Description |', '| --- | --- | --- | --- |');
     for (const p of r.docs.props) lines.push(`| \`${p.name}\` | \`${cell(p.type)}\` | ${p.def ? `\`${cell(p.def)}\`` : '—'} | ${cell(p.text)} |`);

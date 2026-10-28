@@ -2,6 +2,19 @@
 
 A person or entity shown as an image, initials or a placeholder.
 
+## Usage
+
+**Do**
+
+- Always pass the name: it makes the initials when the picture fails and is what a screen reader says.
+- Choose the size for the place: xsm or sm inline, md or lg in lists and cards, xl in a profile header.
+- Add a status dot when availability matters, like in chat.
+
+**Don't**
+
+- Use an avatar for a logo or a product picture: use an image or an icon.
+- Override its shape with CSS: use the `shape` prop.
+
 ## Props
 
 | Prop | Type | Default | Description |

@@ -2,6 +2,18 @@
 
 A card that can be selected, like a checkbox.
 
+## Usage
+
+**Do**
+
+- Use it to choose from a few rich options, like plans, with a clear selected state.
+- Name the group for what is being chosen.
+
+**Don't**
+
+- Use it for a long list of choices: use a list with Checkbox or Radio.
+- Put interactive elements inside it.
+
 ## Props
 
 | Prop | Type | Default | Description |

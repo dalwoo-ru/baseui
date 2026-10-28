@@ -2,6 +2,18 @@
 
 A placeholder shown while content loads.
 
+## Usage
+
+**Do**
+
+- Match the size and shape of the content that is loading.
+
+**Don't**
+
+- Use it when the size of the content is unknown: use Spinner.
+- Use it together with a Spinner on the same area.
+- Show it for ever: after a while show an error or an empty state.
+
 ## Props
 
 | Prop | Type | Default | Description |
