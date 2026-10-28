@@ -1729,9 +1729,9 @@
 
 /* ---------- Switch ---------- */
 /* the track and the thumb sit 2px apart on every side; the radius of the track follows the size, the thumb is 2px less (concentric) */
-.bui-switch__field { --sw-w: 52px; --sw-h: 24px; --sw-thumb-w: 28px; --sw-radius: var(--baseui-radius-10); display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--baseui-spacing-4); vertical-align: middle; }
-.bui-switch__field[data-size="sm"] { --sw-w: 44px; --sw-h: 20px; --sw-thumb-w: 24px; --sw-radius: var(--baseui-radius-8); }
-.bui-switch__field[data-size="lg"] { --sw-w: 60px; --sw-h: 28px; --sw-thumb-w: 32px; --sw-radius: var(--baseui-radius-12); }
+.bui-switch__field { --sw-w: 44px; --sw-h: 24px; --sw-thumb-w: calc(var(--sw-h) - 4px); --sw-radius: var(--baseui-radius-full); display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--baseui-spacing-4); vertical-align: middle; }
+.bui-switch__field[data-size="sm"] { --sw-w: 36px; --sw-h: 20px; }
+.bui-switch__field[data-size="lg"] { --sw-w: 52px; --sw-h: 28px; }
 .bui-switch { display: inline-flex; align-items: center; gap: var(--baseui-spacing-12); cursor: pointer; user-select: none; color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .bui-switch__field[data-size="sm"] .bui-switch { gap: var(--baseui-spacing-8); font: var(--baseui-Typography-Text-14-Regular); }
 .bui-switch__field[data-size="lg"] .bui-switch { font: var(--baseui-Typography-Text-20-Regular); }
@@ -2756,7 +2756,7 @@ textarea.bui-input {
 [data-shape="circle"] .bui-segmented, [data-shape="circle"] .bui-segmented__item, [data-shape="circle"] .bui-segmented__thumb,
 .bui-shape-circle, .bui-shape-circle .bui-segmented__item, .bui-shape-circle .bui-segmented__thumb { border-radius: var(--baseui-radius-full); }
 /* Switch: the theme shape, or the shape prop on the switch itself (a rounded prop wins over a circle theme) */
-:is([data-shape="circle"] .bui-switch__field, .bui-switch__field.bui-shape-circle) { --sw-radius: var(--baseui-radius-full); }
-.bui-switch__field.bui-shape-rounded { --sw-radius: var(--baseui-radius-10); }
-.bui-switch__field.bui-shape-rounded[data-size="sm"] { --sw-radius: var(--baseui-radius-8); }
-.bui-switch__field.bui-shape-rounded[data-size="lg"] { --sw-radius: var(--baseui-radius-12); }
+/* shape="rounded": the track is a rounded rectangle and the thumb an oval (the classic round switch is the default) */
+.bui-switch__field.bui-shape-rounded { --sw-w: 52px; --sw-thumb-w: 28px; --sw-radius: var(--baseui-radius-10); }
+.bui-switch__field.bui-shape-rounded[data-size="sm"] { --sw-w: 44px; --sw-thumb-w: 24px; --sw-radius: var(--baseui-radius-8); }
+.bui-switch__field.bui-shape-rounded[data-size="lg"] { --sw-w: 60px; --sw-thumb-w: 32px; --sw-radius: var(--baseui-radius-12); }

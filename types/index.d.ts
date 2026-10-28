@@ -2220,13 +2220,13 @@ export interface SwitchProps {
    */
   label?: ReactNode;
   /**
-   * Size: the track is 44×20, 52×24 or 60×28
+   * Size: the track is 36×20, 44×24 or 52×28, the thumb a circle
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg';
   /**
-   * rounded gives the track and the thumb a radius that follows the size; circle makes them pills. By default the Shape setting of the theme
-   * @default theme
+   * circle (default) is the classic switch: a pill track and a round thumb; rounded gives a rounded rectangle and an oval thumb
+   * @default 'circle'
    */
   shape?: 'rounded' | 'circle';
   /**

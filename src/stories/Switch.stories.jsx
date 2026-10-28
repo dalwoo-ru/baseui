@@ -4,11 +4,11 @@ import { meta, playground, example, Row, Stack } from './_helpers.jsx';
 export default meta({
   title: 'Components/Switch',
   component: Switch,
-  args: { label: 'Label', size: 'md', shape: 'theme', defaultChecked: false, disabled: false, error: '' },
+  args: { label: 'Label', size: 'md', shape: 'circle', defaultChecked: false, disabled: false, error: '' },
   argTypes: {
     label: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    shape: { control: 'inline-radio', options: ['theme', 'rounded', 'circle'], mapping: { theme: undefined } },
+    shape: { control: 'inline-radio', options: ['circle', 'rounded'] },
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
     error: { control: 'text' },

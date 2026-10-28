@@ -1,5 +1,9 @@
 # Changelog
 
+## Switch
+
+- The Switch is the classic one by default: a pill track and a round thumb (tracks 36×20, 44×24, 52×28). `shape="rounded"` keeps the previous look, a rounded-rectangle track with an oval thumb.
+
 ## Standard tooling: shadcn registry, Tailwind
 
 - The registry is the shadcn format (`registry.json`, `r/<name>.json` with the file contents): `npx shadcn@latest add https://baseuikit.vercel.app/r/<name>.json` installs a component with the shared code (`baseui-core`), the styles (`baseui-styles`) and the icons (`baseui-icons`) it needs. The own `baseui` CLI is removed.
