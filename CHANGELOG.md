@@ -1,5 +1,9 @@
 # Changelog
 
+## Range Slider
+
+- New `RangeSlider`: a slider with two thumbs (lower and upper bound) on the Base UI Slider: `value`/`defaultValue` as `[low, high]`, `minStepsBetweenValues`, `showValue` ("20 – 70"), `thumbLabels`, `disabled`. Page Components / Range Slider.
+
 ## Switch
 
 - The Switch is the classic one by default: a pill track and a round thumb (tracks 32×20, 40×24, 48×28, thumb 4px from the edge). `shape="rounded"` keeps the previous look, a rounded-rectangle track with an oval thumb.

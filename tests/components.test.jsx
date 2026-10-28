@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, RangeSlider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -204,5 +204,28 @@ describe('Breadcrumbs', () => {
     expect(screen.queryByText('Item')).toBeNull();
     expect(screen.getByText('Catalog').closest('a')).toHaveAttribute('href', '/c');
     expect(document.querySelector('[aria-current]')).toBeNull();
+  });
+});
+
+describe('RangeSlider', () => {
+  test('two thumbs with names; keyboard moves one bound', async () => {
+    const onValueChange = vi.fn();
+    render(<RangeSlider label="Price" defaultValue={[20, 60]} step={5} onValueChange={onValueChange} showValue />);
+    const [lo, hi] = screen.getAllByRole('slider');
+    expect(lo).toHaveAccessibleName('Minimum');
+    expect(hi).toHaveAccessibleName('Maximum');
+    expect(screen.getByText('20 – 60')).toBeInTheDocument();
+    lo.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(onValueChange.mock.calls.at(-1)[0]).toEqual([25, 60]);
+  });
+  test('the thumbs cannot cross', async () => {
+    const onValueChange = vi.fn();
+    render(<RangeSlider defaultValue={[50, 55]} step={5} onValueChange={onValueChange} />);
+    const [lo] = screen.getAllByRole('slider');
+    lo.focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+    const last = onValueChange.mock.calls.at(-1)[0];
+    expect(last[0]).toBeLessThanOrEqual(last[1]);
   });
 });

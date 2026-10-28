@@ -22,7 +22,7 @@ export { ProgressBar } from './components/ProgressBar.jsx';
 export { SegmentedControl } from './components/SegmentedControl.jsx';
 export { Rating, RatingDisplay } from './components/Rating.jsx';
 export { Skeleton } from './components/Skeleton.jsx';
-export { Slider } from './components/Slider.jsx';
+export { Slider, RangeSlider } from './components/Slider.jsx';
 export { Spinner } from './components/Spinner.jsx';
 export { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell, pixel, proportional } from './components/Table.jsx';
 export { Tabs, TabList, Tab, TabPanel } from './components/Tabs.jsx';

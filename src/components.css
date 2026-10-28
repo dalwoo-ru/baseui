@@ -1704,6 +1704,15 @@
 .bui-slider input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 0; background: var(--baseui-Background-Brand); box-shadow: var(--baseui-shadow-low); }
 .bui-slider--disabled { opacity: .5; }
 .bui-slider--disabled input { cursor: not-allowed; }
+/* Range slider (two thumbs) */
+.bui-range { display: flex; flex-direction: column; font: var(--baseui-Typography-Text-14-Regular); }
+.bui-range__control { position: relative; display: flex; align-items: center; width: 100%; height: 24px; cursor: pointer; touch-action: none; user-select: none; }
+.bui-range__track { position: relative; width: 100%; height: 6px; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Tertiary); }
+.bui-range__indicator { height: 100%; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Brand); }
+.bui-range__thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--baseui-Background-Brand); box-shadow: var(--baseui-shadow-low); }
+.bui-range__thumb:has(input:focus-visible) { outline: var(--baseui-focus-outline-width) var(--baseui-focus-outline-style) var(--baseui-focus-outline-color); outline-offset: var(--baseui-focus-outline-offset); }
+.bui-range[data-disabled] { opacity: .5; }
+.bui-range[data-disabled] .bui-range__control { cursor: not-allowed; }
 
 /* ---------- Spinner ---------- */
 .bui-spinner { display: inline-flex; flex: none; color: inherit; }

@@ -945,7 +945,9 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "Selects a number in a range.",
-      "dependencies": [],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json"

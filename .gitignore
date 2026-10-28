@@ -118,6 +118,7 @@ src/stories/Popover.stories.js
 src/stories/ProgressBar.stories.js
 src/stories/Radio.stories.js
 src/stories/RadioGroup.stories.js
+src/stories/RangeSlider.stories.js
 src/stories/Rating.stories.js
 src/stories/RatingDisplay.stories.js
 src/stories/Section.stories.js
