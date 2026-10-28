@@ -1,9 +1,6 @@
 import { Fragment } from '../react.js';
 import { useTokens, section, Block, TokenTable, Loading } from './_kit.jsx';
 
-// 16px is 4 gaps
-const gapsOf = (value) => (value === '0' ? '0 gap' : `${parseFloat(value) / 4} gap${parseFloat(value) === 4 ? '' : 's'}`);
-
 export default {
   title: 'Foundations/Spacing',
   parameters: { docs: { description: { component: 'Spacing for padding, gap and margin. The unit is 1 gap = 4px; a token is named by its number of gaps, so spacing-1 is 4px, spacing-4 is 16px and spacing-0-5 is half a gap, 2px.' } } },
@@ -24,11 +21,22 @@ export function page() {
                 <span className="tok-bar" style={{ width: t.value === '0' ? 1 : t.value }} />
               </span>
               <span className="val">{t.value}</span>
-              <span className="val">{gapsOf(t.value)}</span>
             </div>
           ))}
         </div>
         <TokenTable tokens={tokens} />
+      </Block>
+      <Block title="Negative Spacing">
+        <p className="doc-p">
+          There is one more token, <code>--baseui-spacing-negative</code>, a plain <code>-1</code>. Multiply any spacing token by it to get the same step as a negative value, for example to let a block bleed into the padding of its container.
+        </p>
+        <pre className="const-code">{`margin-inline: calc(var(--baseui-spacing-4) * var(--baseui-spacing-negative));   /* -16px */`}</pre>
+        <div className="space-negative">
+          <div className="space-negative__box">
+            <div className="space-negative__bleed">margin-inline: -4 gaps</div>
+          </div>
+        </div>
+        <p className="doc-p">In Tailwind the same is <code>-mx-4</code>.</p>
       </Block>
     </>
   );

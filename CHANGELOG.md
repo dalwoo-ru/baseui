@@ -1,10 +1,16 @@
 # Changelog
 
+## Negative spacing and the rest of the spacing
+
+- `--baseui-spacing-negative` (`-1`): multiply any spacing token by it for a negative value, `calc(var(--baseui-spacing-4) * var(--baseui-spacing-negative))` is -16px. `spacing-0` is now `0px` so that this also works for it. New `--baseui-spacing-1-5` (6px).
+- The paddings, margins and gaps in `components.css` and `site.css` that were written in pixels use the tokens (71 values; negative ones through `spacing-negative`). Left in pixels on purpose: the Badge paddings of 9, 7, 5 and 3px and the floating-label offset of the Text Input, which are fitted to the heights and the 1px strokes of those components.
+- The spacing balance tool reports gaps next to pixels (`16px (4 gaps)`).
+
 ## Spacing in gaps
 
 - The spacing unit is **1 gap = 4px** and a token is named by its number of gaps: `--baseui-spacing-1` is 4px, `-2` 8px, `-3` 12px, `-4` 16px, `-5` 20px, `-6` 24px, `-8` 32px, `-10` 40px, `-12` 48px, `-16` 64px, `-20` 80px (it was named by pixels, so `spacing-16` is now `spacing-4`). New: `--baseui-spacing-0-5`, half a gap, 2px (a dot is not allowed in a custom property name, so 0.5 is written `0-5`). This is also the Tailwind scale: `p-4` is `spacing-4`, `p-0.5` is `spacing-0-5`.
 - `gap` of Stack, HStack, VStack and Grid, `padding` of Section and of the Cards, count in gaps too (`gap={4}` is 16px); the defaults are the same as before.
-- The Spacing page shows the number of gaps next to the pixels. Migration for product CSS: pixels / 4 (`var(--baseui-spacing-12)` becomes `var(--baseui-spacing-3)`).
+- Migration for product CSS: pixels / 4 (`var(--baseui-spacing-12)` becomes `var(--baseui-spacing-3)`).
 
 ## Constitution
 
