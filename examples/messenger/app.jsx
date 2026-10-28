@@ -29,7 +29,7 @@ function ContactPane({ id, isMobile, onBack, onMessage, onCall }) {
       </div>
       <div className="mm-scroll">
         <div className="mm-page">
-          <Card padding={24}>
+          <Card padding={6}>
             <div className="mm-center">
               <PersonAvatar id={id} size="xl" />
               <div className="mm-center__name">

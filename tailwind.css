@@ -4,7 +4,7 @@
  *   @import "baseui-kit/styles.css";      (tokens.css + components)
  *   @import "baseui-kit/tailwind.css";    (this file)
  *
- * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-16, p-6 is spacing-24). */
+ * Spacing: the Tailwind scale in steps of 4px is the baseui scale (p-4 is spacing-4, 16px; p-6 is spacing-6, 24px; spacing-0-5 is p-0.5). */
 
 @theme inline {
   --spacing: 4px;

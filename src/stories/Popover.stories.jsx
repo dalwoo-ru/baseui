@@ -24,7 +24,7 @@ export const Playground = {
           </Button>
         )}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-8)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-2)' }}>
           <strong>Share this page</strong>
           <span style={{ color: 'var(--baseui-Text-and-Icon-Secondary)' }}>Anyone with the link can view.</span>
         </div>

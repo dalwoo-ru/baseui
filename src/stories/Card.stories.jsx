@@ -5,10 +5,10 @@ const VARIANTS = ['default', 'transparent', 'muted', 'blue', 'green', 'orange', 
 export default meta({
   title: 'Components/Card',
   component: Card,
-  args: { variant: 'default', padding: 16, elevation: 'none', children: 'Card content' },
+  args: { variant: 'default', padding: 4, elevation: 'none', children: 'Card content' },
   argTypes: {
     variant: { control: 'select', options: VARIANTS },
-    padding: { control: 'inline-radio', options: [8, 12, 16, 24, 32] },
+    padding: { control: 'inline-radio', options: [2, 3, 4, 6, 8] },
     elevation: { control: 'inline-radio', options: ['none', 'low', 'med', 'high'] },
     children: { control: 'text' },
   },

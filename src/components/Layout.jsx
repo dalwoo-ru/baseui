@@ -1,11 +1,12 @@
 import { cx } from '../react.js';
 import { describe } from '../doc.js';
 
+// a step of the spacing scale in gaps (1 gap = 4px): 4 is 16px
 const sp = (n) => (n === undefined ? undefined : `var(--baseui-spacing-${n})`);
 const ALIGN = { start: 'flex-start', end: 'flex-end', center: 'center', stretch: 'stretch', baseline: 'baseline' };
 const JUSTIFY = { start: 'flex-start', end: 'flex-end', center: 'center', between: 'space-between', around: 'space-around' };
 
-export function Stack({ direction = 'column', gap = 16, align, justify, wrap = false, as = 'div', className, style, children, ...rest }) {
+export function Stack({ direction = 'column', gap = 4, align, justify, wrap = false, as = 'div', className, style, children, ...rest }) {
   const Tag = as;
   return (
     <Tag
@@ -37,7 +38,7 @@ export function Center({ as = 'div', className, children, ...rest }) {
   );
 }
 
-export function Grid({ columns = 2, gap = 16, as = 'div', className, style, children, ...rest }) {
+export function Grid({ columns = 2, gap = 4, as = 'div', className, style, children, ...rest }) {
   const template = typeof columns === 'number' ? `repeat(${columns}, minmax(0, 1fr))` : columns;
   const Tag = as;
   return (
@@ -47,7 +48,7 @@ export function Grid({ columns = 2, gap = 16, as = 'div', className, style, chil
   );
 }
 
-export function Section({ as = 'section', padding = 24, maxWidth, className, style, children, ...rest }) {
+export function Section({ as = 'section', padding = 6, maxWidth, className, style, children, ...rest }) {
   const Tag = as;
   return (
     <Tag data-slot="section" className={cx('bui-section', className)} style={{ padding: sp(padding), maxWidth, ...style }} {...rest}>
@@ -58,20 +59,20 @@ export function Section({ as = 'section', padding = 24, maxWidth, className, sty
 
 describe(Stack, 'A flex container with a consistent gap.', {
   direction: ["'row' | 'column'", "'column'", 'Main axis'],
-  gap: ['number', '16', 'Gap in px, from the spacing scale'],
+  gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
   align: ["'start' | 'center' | 'end' | 'stretch' | 'baseline'", null, 'Cross-axis alignment'],
   justify: ["'start' | 'center' | 'end' | 'between' | 'around'", null, 'Main-axis distribution'],
   wrap: ['boolean', 'false', 'Allow items to wrap'],
   as: ['ElementType', "'div'", 'HTML tag'],
 });
-describe(HStack, 'A horizontal Stack.', { gap: ['number', '16', 'Gap in px (spacing token).'] });
-describe(VStack, 'A vertical Stack.', { gap: ['number', '16', 'Gap in px (spacing token).'] });
+describe(HStack, 'A horizontal Stack.', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale.'] });
+describe(VStack, 'A vertical Stack.', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale.'] });
 describe(Center, 'Centers its content.', { as: ['ElementType', "'div'", 'HTML tag.'] });
 describe(Grid, 'A CSS grid with equal columns.', {
   columns: ['number | string', '2', 'Number of columns or a template string'],
-  gap: ['number', '16', 'Gap in px, from the spacing scale'],
+  gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
 });
 describe(Section, 'A padded block with an optional maximum width.', {
-  padding: ['number', '24', 'Padding in px, from the spacing scale'],
+  padding: ['number', '6', 'Padding in gaps (1 gap = 4px), a step of the spacing scale: 6 is 24px'],
   maxWidth: ['number | string', null, 'Maximum width'],
 });

@@ -44,7 +44,7 @@ export function InfoContent({ chat, onToggle, onDelete, onCall, toast }) {
           </AvatarGroup>
         )}
       </div>
-      <Grid columns={3} gap={8}>
+      <Grid columns={3} gap={2}>
         <Button variant="secondary" icon={<I.Phone />} onClick={() => onCall(chat)} width="100%">
           Call
         </Button>

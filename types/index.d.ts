@@ -472,8 +472,8 @@ export interface CardProps {
    */
   variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in px (spacing token)
-   * @default 16
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
    */
   padding?: number;
   /**
@@ -762,8 +762,8 @@ export interface ClickableCardProps {
    */
   variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in px (spacing token)
-   * @default 16
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
    */
   padding?: number;
   /**
@@ -984,8 +984,8 @@ export interface GridProps {
    */
   columns?: number | string;
   /**
-   * Gap in px, from the spacing scale
-   * @default 16
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
    */
   gap?: number;
   children?: ReactNode;
@@ -997,8 +997,8 @@ export function Grid(props: GridProps): ReactElement | null;
 
 export interface HStackProps {
   /**
-   * Gap in px (spacing token).
-   * @default 16
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale.
+   * @default 4
    */
   gap?: number;
   children?: ReactNode;
@@ -1831,8 +1831,8 @@ export function rule(...args: any[]): any;
 export function ruleText(...args: any[]): any;
 export interface SectionProps {
   /**
-   * Padding in px, from the spacing scale
-   * @default 24
+   * Padding in gaps (1 gap = 4px), a step of the spacing scale: 6 is 24px
+   * @default 6
    */
   padding?: number;
   /**
@@ -2064,8 +2064,8 @@ export interface SelectableCardProps {
    */
   variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in px (spacing token)
-   * @default 16
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
    */
   padding?: number;
   /**
@@ -2215,8 +2215,8 @@ export interface StackProps {
    */
   direction?: 'row' | 'column';
   /**
-   * Gap in px, from the spacing scale
-   * @default 16
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
    */
   gap?: number;
   /**
@@ -2772,8 +2772,8 @@ export function Tooltip(props: TooltipProps): ReactElement | null;
 export function useToast(...args: any[]): any;
 export interface VStackProps {
   /**
-   * Gap in px (spacing token).
-   * @default 16
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale.
+   * @default 4
    */
   gap?: number;
   children?: ReactNode;

@@ -25,7 +25,7 @@ const questionsOf = (study) => study.blocks.filter((b) => !['welcome', 'thanks']
 
 function Metric({ label, value, note, children }) {
   return (
-    <Card padding={16} variant="muted">
+    <Card padding={4} variant="muted">
       <div className="pb-metric">
         <span className="pb-muted">{label}</span>
         <b className="pb-metric__value">{value}</b>
@@ -110,7 +110,7 @@ function TaskResult({ block, list }) {
   const clicks = values.flatMap((v) => v.clicks);
   return (
     <div className="pb-stack">
-      <Grid columns={3} gap={12}>
+      <Grid columns={3} gap={3}>
         <Metric label="Success" value={`${pct(ok.length, values.length)}%`} note={`${ok.length} of ${values.length}`} />
         <Metric label="Avg. time" value={duration(avg(ok.map((v) => v.secs)))} />
         <Metric label="Misclicks" value={avg(values.map((v) => v.misses)).toFixed(1)} note="per person" />
@@ -295,7 +295,7 @@ export function Results({ study }) {
         </TabList>
         <TabPanel value="overview">
           <div className="pb-stack pb-stack--lg">
-            <Grid columns="repeat(auto-fit, minmax(190px, 1fr))" gap={12}>
+            <Grid columns="repeat(auto-fit, minmax(190px, 1fr))" gap={3}>
               <Metric label="Responses" value={String(list.length)} note={`Goal ${study.goal}`}>
                 <ProgressBar value={Math.min(100, pct(total, study.goal))} size="sm" aria-label="Progress to goal" />
               </Metric>
@@ -307,7 +307,7 @@ export function Results({ study }) {
                 note={scores.length ? 'out of 100' : 'No scale questions'}
               />
             </Grid>
-            <Card padding={16}>
+            <Card padding={4}>
               <div className="pb-stack">
                 <b>Where people drop off</b>
                 {questions.map((b, i) => (
@@ -315,7 +315,7 @@ export function Results({ study }) {
                 ))}
               </div>
             </Card>
-            <Card padding={16} variant="blue">
+            <Card padding={4} variant="blue">
               <div className="pb-stack">
                 <div className="pb-row">
                   <I.Stars01 size={20} />

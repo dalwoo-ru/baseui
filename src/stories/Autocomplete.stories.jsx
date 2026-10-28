@@ -58,7 +58,7 @@ export const States = story(
     </>
   ),
   `<Autocomplete label="Team" options={options} status="error" caption="Choose a team" />`,
-  'var(--baseui-spacing-12)',
+  'var(--baseui-spacing-3)',
 );
 export const IconAndLoading = story(
   'Icon and Loading',
@@ -84,7 +84,7 @@ export const Multiple = story(
   'Multiple',
   'One, a few, a counter and many chips.',
   () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-12)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
       <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />
       <Autocomplete multiple label="Teams" options={OPTIONS} multipleDisplay="counter" defaultValue={OPTIONS.map((o) => o.value)} />
@@ -97,7 +97,7 @@ export const MobileSheet = story(
   'Mobile Sheet',
   'On viewports up to 1200px the search moves to a separate input inside a bottom sheet.',
   () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-12)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Autocomplete label="Team" options={OPTIONS} />
       <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
     </div>

@@ -23,16 +23,16 @@ export const example = ({ name, render, description, source }) => ({
   parameters: { controls: { disable: true }, docs: { description: { story: description }, source: { originalSource: source } } },
 });
 
-export const Stack = ({ gap = 'var(--baseui-spacing-16)', width, children }) => (
+export const Stack = ({ gap = 'var(--baseui-spacing-4)', width, children }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap, width, maxWidth: '100%' }}>{children}</div>
 );
-export const Row = ({ gap = 'var(--baseui-spacing-16)', align = 'center', children }) => (
+export const Row = ({ gap = 'var(--baseui-spacing-4)', align = 'center', children }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap, alignItems: align }}>{children}</div>
 );
 export const Box = ({ children, style }) => (
   <div
     style={{
-      padding: 'var(--baseui-spacing-12) var(--baseui-spacing-16)',
+      padding: 'var(--baseui-spacing-3) var(--baseui-spacing-4)',
       borderRadius: 'var(--baseui-radius-12)',
       background: 'var(--baseui-Background-Secondary)',
       font: 'var(--baseui-Typography-Text-14-Regular)',
@@ -65,8 +65,8 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
   };
   const content = {
     flex: 1,
-    margin: '0 var(--baseui-spacing-8)',
-    padding: 'var(--baseui-spacing-16)',
+    margin: '0 var(--baseui-spacing-2)',
+    padding: 'var(--baseui-spacing-4)',
     borderRadius: 'var(--baseui-radius-16, 16px)',
     background: 'var(--baseui-Background-Secondary)',
     font: 'var(--baseui-Typography-Text-14-Regular)',
@@ -89,7 +89,7 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
       <div
         style={{
           flex: 1,
-          padding: 'var(--baseui-spacing-16)',
+          padding: 'var(--baseui-spacing-4)',
           paddingTop: 72,
           font: 'var(--baseui-Typography-Text-14-Regular)',
           color: 'var(--baseui-Text-and-Icon-Primary)',

@@ -16,7 +16,7 @@ export const Playground = playground({ source: '{}' });
 export const Sizes = example({
   name: 'Sizes',
   render: () => (
-    <Row gap="var(--baseui-spacing-24)">
+    <Row gap="var(--baseui-spacing-6)">
       {['xsm', 'sm', 'md', 'lg'].map((z) => (
         <Spinner key={z} size={z} />
       ))}
@@ -29,7 +29,7 @@ export const Sizes = example({
 export const Colors = example({
   name: 'Colors',
   render: () => (
-    <Row gap="var(--baseui-spacing-24)">
+    <Row gap="var(--baseui-spacing-6)">
       {COLORS.filter((c) => c !== 'on-color').map((c) => (
         <Spinner key={c} color={c} />
       ))}

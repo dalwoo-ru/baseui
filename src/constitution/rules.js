@@ -230,7 +230,7 @@ export const RULES = [
   },
   {
     id: 'D3', category: 'D', level: 'must', title: 'The spacing scale',
-    do: 'Use the spacing tokens: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80.',
+    do: 'Use the spacing tokens, counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px).',
     dont: 'Do not use 5px, 7px, 15px or 18px gaps.',
     why: 'A scale makes rhythm; off-scale values make noise.',
     source: 'Design system: spacing', check: 'tool', tool: 'tools/check-spacing.mjs',

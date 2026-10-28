@@ -3,7 +3,7 @@ import { Slider } from '../components/Slider.jsx';
 
 /** A progress bar and a slider: both take the brand color. */
 export const Progress = () => (
-  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-16)', maxWidth: 360 }}>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-4)', maxWidth: 360 }}>
     <ProgressBar value={60} label="Uploading" showValue />
     <Slider defaultValue={40} label="Volume" showValue />
   </div>

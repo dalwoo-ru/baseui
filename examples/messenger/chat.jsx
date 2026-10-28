@@ -323,7 +323,7 @@ function ScheduleModal({ open, onClose, draft, onConfirm }) {
       }
     >
       <div className="mm-stack">
-        <Card padding={12}>{draft || 'Your message'}</Card>
+        <Card padding={3}>{draft || 'Your message'}</Card>
         <DatePicker size="sm" label="Date" value={date} onValueChange={setDate} min={new Date().toISOString().slice(0, 10)} weekStartsOn={1} locale="en-US" />
         <Select size="sm" label="Time" options={times} value={time} onValueChange={setTime} />
       </div>

@@ -248,7 +248,7 @@ The interface is made of the system, not next to it.
 
 ### D3 The spacing scale (must)
 
-- **Do:** Use the spacing tokens: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80.
+- **Do:** Use the spacing tokens, counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px).
 - **Don't:** use 5px, 7px, 15px or 18px gaps.
 - **Why:** A scale makes rhythm; off-scale values make noise.
 - **Source:** Design system: spacing; found by a script (`tools/check-spacing.mjs`)

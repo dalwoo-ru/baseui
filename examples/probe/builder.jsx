@@ -401,7 +401,7 @@ export function Builder({ study }) {
               </Button>
             )}
           />
-          <Card padding={16} variant="muted">
+          <Card padding={4} variant="muted">
             <div className="pb-stack">
               <b>Study settings</b>
               <TextField size="sm" label="Name" value={study.name} onChange={(e) => store.update(study.id, { name: e.target.value })} />

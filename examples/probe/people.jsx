@@ -67,7 +67,7 @@ function RecruitModal({ open, studyId, onClose }) {
     >
       <div className="pb-stack">
         <Select size="sm" label="Study" value={study} onValueChange={setStudy} options={studyOptions(store)} />
-        <Card padding={16} variant={matches.length ? 'green' : 'orange'}>
+        <Card padding={4} variant={matches.length ? 'green' : 'orange'}>
           <div className="pb-row">
             <I.Users01 size={20} />
             <div className="pb-grow">

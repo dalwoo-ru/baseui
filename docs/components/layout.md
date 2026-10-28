@@ -9,7 +9,7 @@ Containers that arrange content with consistent spacing.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `direction` | `'row' \| 'column'` | `'column'` | Main axis |
-| `gap` | `number` | `16` | Gap in px, from the spacing scale |
+| `gap` | `number` | `4` | Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px |
 | `align` | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'` | — | Cross-axis alignment |
 | `justify` | `'start' \| 'center' \| 'end' \| 'between' \| 'around'` | — | Main-axis distribution |
 | `wrap` | `boolean` | `false` | Allow items to wrap |

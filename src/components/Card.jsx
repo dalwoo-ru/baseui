@@ -5,7 +5,7 @@ const px = (v) => (typeof v === 'number' ? `${v}px` : v);
 const SHADOW = { none: 'none', low: 'var(--baseui-shadow-low)', med: 'var(--baseui-shadow-med)', high: 'var(--baseui-shadow-high)' };
 const CARD_DOC = {
   variant: ["'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red'", "'default'", 'Background'],
-  padding: ['number', '16', 'Inner padding in px (spacing token)'],
+  padding: ['number', '4', 'Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
   elevation: ["'none' | 'low' | 'med' | 'high'", "'none'", 'Shadow depth'],
   width: ['number | string', null, 'Number is px'],
   height: ['number | string', null, 'Number is px'],
@@ -13,7 +13,7 @@ const CARD_DOC = {
   children: ['ReactNode', null, 'Card content'],
 };
 
-function cardProps({ variant = 'default', padding = 16, elevation = 'none', width, height, maxWidth, minHeight, className, style }, extra) {
+function cardProps({ variant = 'default', padding = 4, elevation = 'none', width, height, maxWidth, minHeight, className, style }, extra) {
   return {
     'data-slot': 'card',
     'data-variant': variant,

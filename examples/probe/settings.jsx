@@ -169,7 +169,7 @@ export function Settings() {
         </TabPanel>
         <TabPanel value="plan">
           <div className="pb-stack pb-stack--lg">
-            <Card padding={16} variant="muted">
+            <Card padding={4} variant="muted">
               <div className="pb-stack">
                 <b>Usage this month</b>
                 <ProgressBar value={62} size="md" label="Responses · 310 of 500" aria-label="Responses" />
@@ -186,7 +186,7 @@ export function Settings() {
                     setPlan(p.id);
                     toast({ message: `Switched to the ${p.name} plan`, status: 'success', duration: 2500 });
                   }}
-                  padding={20}
+                  padding={5}
                 >
                   <div className="pb-stack pb-stack--tight">
                     <div className="pb-row">

@@ -63,7 +63,7 @@ export function Templates() {
       {shown.length ? (
         <div className="pb-cards pb-cards--wide">
           {shown.map((t) => (
-            <ClickableCard key={t.id} label={`Use ${t.name}`} onClick={() => choose(t)} padding={20}>
+            <ClickableCard key={t.id} label={`Use ${t.name}`} onClick={() => choose(t)} padding={5}>
               <div className="pb-stack">
                 <div className="pb-row">
                   <span className="pb-tile">

@@ -71,7 +71,7 @@ or register it once in `components.json` and use the short form:
 npx shadcn@latest add @baseui/select @baseui/modal
 ```
 
-**With Tailwind v4** — the tokens become utilities (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, `rounded-12`, `shadow-med`, `type-text-14-regular`, `mobile:` and `sheet:` breakpoints); the Tailwind spacing scale in steps of 4px is the baseui scale (`p-4` = spacing-16):
+**With Tailwind v4** — the tokens become utilities (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, `rounded-12`, `shadow-med`, `type-text-14-regular`, `mobile:` and `sheet:` breakpoints); the Tailwind spacing scale in steps of 4px is the baseui scale (`p-4` = `spacing-4` = 16px, `p-0.5` = `spacing-0-5` = 2px):
 
 ```css
 @import "tailwindcss";
@@ -109,7 +109,7 @@ The banner is not dismissible and stays while a rule is broken; `<ConstitutionBa
 | Group | Names |
 |---|---|
 | Color | baseui names: `Text-and-Icon-*`, `Background-*`, `Border-*`, `Accent-Colors-*`, `Extensions-*` |
-| Spacing | `spacing-0 … 80`, named by pixels |
+| Spacing | `spacing-0, 0-5, 1 … 20`: 1 gap = 4px, a token is its number of gaps (`spacing-4` is 16px) |
 | Radius | `radius-none · 4 · 6 · 8 · 10 · 12 · 14 · 16 … 32 · full`, named by pixels |
 | Shadow | `shadow-low · med · high` |
 | Focus | `focus-outline-width · style · color · offset` |

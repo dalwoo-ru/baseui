@@ -58,7 +58,7 @@ export const States = story(
     </>
   ),
   `<Select label="Team" options={options} status="error" caption="Choose a team" />`,
-  'var(--baseui-spacing-12)',
+  'var(--baseui-spacing-3)',
 );
 export const IconAndLoading = story(
   'Icon and Loading',
@@ -96,7 +96,7 @@ export const MobileSheet = story(
   'Mobile Sheet',
   'On viewports up to 1200px the dropdown is replaced by a bottom sheet.',
   () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-12)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Select label="Team" options={OPTIONS} />
       <Select multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
     </div>

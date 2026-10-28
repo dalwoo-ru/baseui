@@ -70,7 +70,7 @@ export function ScenarioCards() {
       </div>
       <div className="pb-cards">
         {SCENARIOS.map((s) => (
-          <ClickableCard key={s.id} label={s.title} onClick={() => s.run(store)} variant="muted" padding={16}>
+          <ClickableCard key={s.id} label={s.title} onClick={() => s.run(store)} variant="muted" padding={4}>
             <div className="pb-stack pb-stack--tight">
               <span className="pb-tile">
                 <s.icon size={20} />

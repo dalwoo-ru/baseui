@@ -46,7 +46,7 @@ export const Slots = example({
   name: 'Slots',
   description: 'An icon, an avatar, a counter, or no label (needs `aria-label`).',
   render: () => (
-    <Stack gap="var(--baseui-spacing-12)">
+    <Stack gap="var(--baseui-spacing-3)">
       <Row>
         <Chip>Label</Chip>
         <Chip icon={<Heart />}>Label</Chip>

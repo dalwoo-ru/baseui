@@ -5,10 +5,10 @@ import { meta, playground, example, Row } from './_helpers.jsx';
 export default meta({
   title: 'Components/Selectable Card',
   component: SelectableCard,
-  args: { label: 'Pro plan', disabled: false, variant: 'default', padding: 16, elevation: 'none' },
+  args: { label: 'Pro plan', disabled: false, variant: 'default', padding: 4, elevation: 'none' },
   argTypes: {
     variant: { control: 'select', options: ['default', 'transparent', 'muted', 'blue', 'green', 'orange', 'pink', 'red'] },
-    padding: { control: 'inline-radio', options: [8, 12, 16, 24, 32] },
+    padding: { control: 'inline-radio', options: [2, 3, 4, 6, 8] },
     elevation: { control: 'inline-radio', options: ['none', 'low', 'med', 'high'] },
     disabled: { control: 'boolean' },
   },

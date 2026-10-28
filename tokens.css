@@ -269,18 +269,20 @@
 
 /* ---------- Spacing ---------- */
 :root {
+  /* A step is 1 gap = 4px: spacing-1 is 1 gap, spacing-0-5 is half a gap, spacing-4 is 4 gaps. */
   --baseui-spacing-0: 0;
-  --baseui-spacing-4: 4px;
-  --baseui-spacing-8: 8px;
-  --baseui-spacing-12: 12px;
-  --baseui-spacing-16: 16px;
-  --baseui-spacing-20: 20px;
-  --baseui-spacing-24: 24px;
-  --baseui-spacing-32: 32px;
-  --baseui-spacing-40: 40px;
-  --baseui-spacing-48: 48px;
-  --baseui-spacing-64: 64px;
-  --baseui-spacing-80: 80px;
+  --baseui-spacing-0-5: 2px;
+  --baseui-spacing-1: 4px;
+  --baseui-spacing-2: 8px;
+  --baseui-spacing-3: 12px;
+  --baseui-spacing-4: 16px;
+  --baseui-spacing-5: 20px;
+  --baseui-spacing-6: 24px;
+  --baseui-spacing-8: 32px;
+  --baseui-spacing-10: 40px;
+  --baseui-spacing-12: 48px;
+  --baseui-spacing-16: 64px;
+  --baseui-spacing-20: 80px;
 }
 
 /* ---------- Layout ---------- */

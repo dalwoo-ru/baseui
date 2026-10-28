@@ -33,11 +33,11 @@ export function ThemePreview(theme) {
     { value: 'week', label: 'Week' },
     { value: 'month', label: 'Month' },
   ];
-  const row = { display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-12)', alignItems: 'center' };
+  const row = { display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-3)', alignItems: 'center' };
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-24)', width: '100%' }}>
-      <Card padding={16}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--baseui-spacing-16)', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-6)', width: '100%' }}>
+      <Card padding={4}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--baseui-spacing-4)', flexWrap: 'wrap' }}>
           <div style={{ flex: 1, minWidth: 220 }}>
             <div style={{ font: 'var(--baseui-Typography-Text-16-Bold)' }}>See it in a real product</div>
             <div style={{ color: 'var(--baseui-Text-and-Icon-Secondary)', font: 'var(--baseui-Typography-Text-14-Regular)' }}>
@@ -61,7 +61,7 @@ export function ThemePreview(theme) {
         <Button variant="ghost" label="Ghost" />
         <IconButton label="Add" icon={<Plus size={24} />} />
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-16)', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-4)', alignItems: 'flex-start' }}>
         <div style={{ width: 240 }}>
           <TextField label="Email" defaultValue="name@example.com" />
         </div>

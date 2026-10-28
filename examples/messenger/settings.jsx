@@ -297,7 +297,7 @@ function Appearance({ settings, update }) {
         />
       </Group>
       <Group title="Design system theme" caption="Brand color, shape, fonts, animations, floating bars and glass">
-        <Card padding={16}>
+        <Card padding={4}>
           <div className="mm-row">
             <I.Palette size={24} />
             <div className="mm-grow">Open Theme settings to restyle this app. Your choices are kept on this device.</div>
@@ -315,7 +315,7 @@ function Appearance({ settings, update }) {
               label={w.label}
               checked={settings.wallpaper === w.value}
               onCheckedChange={() => update({ wallpaper: w.value })}
-              padding={12}
+              padding={3}
             >
               <div className="mm-wall" style={{ background: WALL[w.value] }} />
               {w.label}
