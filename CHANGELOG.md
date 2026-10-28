@@ -1,5 +1,9 @@
 # Changelog
 
+## Mobile navigation
+
+- No pressed highlight in the Navbar buttons and the Bottom Bar icons (there was a tint on tap); the active destination keeps its pill.
+
 ## Progress Bar
 
 - `color`: the fill takes a color of the design system (`brand` by default, `accent`, `success`, `warning`, `error` and the accent colors `blue`, `blue-light`, `green`, `green-light`, `orange`, `pink`, `red`); it is a `data-color` attribute that sets `--bui-progress-color`.
