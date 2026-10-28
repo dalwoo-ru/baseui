@@ -36,4 +36,4 @@ A month grid for picking a date or a date range.
 - Two Months
 - Week Numbers
 
-Live page: http://localhost:8765/#/components/calendar
+Live page: https://baseuikit.vercel.app/#/components/calendar

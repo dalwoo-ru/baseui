@@ -1,0 +1,354 @@
+# baseui design constitution
+
+Version 1.0. 37 rules in 6 groups (26 must, 11 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+
+A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
+
+## For agents: when a request breaks a rule
+
+- Before you build, read the request against the rules of the constitution. A request breaks a rule when doing exactly what it asks produces something a rule forbids (see `signals` on each rule), or when the first version you would write would break one.
+- If it does not, build as usual and do not mention the constitution.
+- If it does, do the following. Build what was asked: the person decides, so do not refuse and do not quietly "fix" it. And in the same turn:
+1. In your answer, begin with a warning. For each broken rule give its id and title and quote its Do and Don't lines, then say in one sentence how the request breaks it and what the compliant version would be.
+2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: 'A1', note: 'Body text is #bbb on white' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken.
+3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner.
+- Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto.
+
+```jsx
+import { ConstitutionBanner } from 'baseui-kit';
+
+<ConstitutionBanner violations={[
+  { id: 'A1', note: 'Body text is #bbbbbb on white' },
+  { id: 'H2', note: 'Captions are 10px' },
+]} />
+```
+
+The warning in the answer follows this shape:
+
+> **Design constitution: this request breaks 2 rules.**
+> - **A1 Text contrast** — Do: keep text at 4.5:1 against its background. Don’t: set light gray text on white. Light gray (#bbb) on white is 1.9:1.
+> - **H2 Readable type** — Do: body text 14px or more, 12px is the floor. Don’t: set text below 12px. The captions are 10px.
+> I built it as asked and put a banner across the top of the prototype. Compliant version: …
+
+## Accessibility
+
+Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA.
+
+### A1 Text contrast (must)
+
+- **Do:** Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use Text-and-Icon-Primary or Secondary on Background-Primary or Secondary.
+- **Don't:** set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception.
+- **Why:** Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it.
+- **Source:** WCAG 1.4.3; found by `auditConstitution()`
+- **Requests that lead here:** light gray text; faint or subtle text; low contrast; text over an image without overlay; pale text on white
+
+### A2 Contrast of controls and graphics (must)
+
+- **Do:** Give borders of inputs, icons that carry meaning and chart marks 3:1 against what is behind them.
+- **Don't:** draw a field or a button with a border or a fill so faint that its edge cannot be seen.
+- **Why:** A control that cannot be seen cannot be found.
+- **Source:** WCAG 1.4.11; needs a review
+- **Requests that lead here:** invisible border; ghost inputs; barely visible outline; very light icons
+
+### A3 Touch targets (must)
+
+- **Do:** Make every tappable element at least 44×44 CSS px on a touch screen. In mobile layouts use Button size md or lg and 48px list rows.
+- **Don't:** use xsm or sm buttons, small icon buttons or tight text links as the only way to act on a phone.
+- **Why:** Small targets are missed, especially with a thumb or a tremor.
+- **Source:** WCAG 2.5.5; found by `auditConstitution()`
+- **Requests that lead here:** tiny buttons; small icons to tap; compact mobile controls; dense mobile toolbar
+
+### A4 Keyboard (must)
+
+- **Do:** Make everything that works with a pointer work with the keyboard, in an order that follows the reading order. Use real buttons, links and inputs.
+- **Don't:** build clickable divs or spans, positive tabindex, or hover-only actions.
+- **Why:** Keyboard and screen reader users, and switch users, depend on it.
+- **Source:** WCAG 2.1.1, 2.4.3; needs a review
+- **Requests that lead here:** clickable div; hover-only menu; actions that appear only on hover; custom control without keyboard support
+
+### A5 Visible focus (must)
+
+- **Do:** Leave the focus ring of the system (2px, 2px offset) on every interactive element.
+- **Don't:** write outline: none, or restyle the ring so that it disappears on a background.
+- **Why:** Without it a keyboard user does not know where they are.
+- **Source:** WCAG 2.4.7; needs a review
+- **Requests that lead here:** remove the outline; hide the focus ring; no focus styles; outline none
+
+### A6 Labels on inputs (must)
+
+- **Do:** Give every input a visible label (the Text Input floating label counts) or at least an accessible name. Group radios and checkboxes under a legend.
+- **Don't:** use the placeholder as the only label, and do not leave an icon-only button without an aria-label.
+- **Why:** A placeholder disappears when typing; a nameless control is announced as just "button".
+- **Source:** WCAG 3.3.2, 4.1.2; found by `auditConstitution()`
+- **Requests that lead here:** placeholder instead of a label; no labels on the form; inputs without labels; icon buttons without text or names
+
+### A7 Images (must)
+
+- **Do:** Describe meaningful images with alt text; give decorative ones an empty alt.
+- **Don't:** leave img without alt, put text in images, or use a filename as alt.
+- **Why:** A screen reader cannot read a picture.
+- **Source:** WCAG 1.1.1; found by `auditConstitution()`
+- **Requests that lead here:** text inside an image; images without alt; screenshot of text
+
+### A8 Not by color alone (must)
+
+- **Do:** Pair color with text, an icon or a shape: an error has a message, a status has a word, a chart series has a label.
+- **Don't:** tell success from failure, or one chart series from another, by hue alone.
+- **Why:** About one in twelve men cannot tell some hues apart.
+- **Source:** WCAG 1.4.1; needs a review
+- **Requests that lead here:** red and green only; color-coded without labels; status shown only by color
+
+### A9 Structure (must)
+
+- **Do:** Use one h1 per page, headings in order without skipping levels, landmarks (header, nav, main) and lists for lists.
+- **Don't:** pick a heading level by its size, or build a table out of divs.
+- **Why:** Assistive technology navigates by structure.
+- **Source:** WCAG 1.3.1; found by `auditConstitution()`
+- **Requests that lead here:** h4 under h1; no page heading; everything in divs
+
+### A10 Dialogs (must)
+
+- **Do:** Use the system Dialog: it moves focus in, keeps it inside, closes on Escape and gives focus back.
+- **Don't:** build a modal from a positioned div, or open one on page load.
+- **Why:** A hand-made modal traps keyboard users or lets them fall behind it.
+- **Source:** WCAG 2.4.3, 3.2.1; needs a review
+- **Requests that lead here:** custom modal; popup on page load; modal that cannot be closed; fullscreen overlay with no close
+
+### A11 Errors are described (must)
+
+- **Do:** Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field).
+- **Don't:** show only a red border, or one generic "Something went wrong" at the top.
+- **Why:** A person has to know what to fix.
+- **Source:** WCAG 3.3.1; needs a review
+- **Requests that lead here:** only a red outline for errors; generic error banner for a form; no error text
+
+### A12 Media and time (should)
+
+- **Do:** Start media only on request, give it controls, and let people extend or switch off any time limit.
+- **Don't:** autoplay sound or video, and do not move a carousel on a timer without a pause.
+- **Why:** Moving or timed content cannot be read at one’s own pace.
+- **Source:** WCAG 1.4.2, 2.2.1, 2.2.2; needs a review
+- **Requests that lead here:** autoplay; auto-advancing carousel; countdown that cannot be extended
+
+### A13 Zoom and reflow (should)
+
+- **Do:** Let the layout survive 200% zoom and a 320px width: text reflows, nothing is cut off.
+- **Don't:** lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text.
+- **Why:** Low-vision users magnify the page.
+- **Source:** WCAG 1.4.4, 1.4.10; needs a review
+- **Requests that lead here:** disable zoom; fixed height text box; pixel-perfect only at one size
+
+## Usability
+
+A person can finish what they came for, without guessing.
+
+### U1 One primary action (must)
+
+- **Do:** Give a screen, a card or a dialog one primary action (Button variant primary). Other actions are secondary or ghost.
+- **Don't:** put several primary buttons side by side, or make every action look equally loud.
+- **Why:** When everything shouts, a person cannot tell what to do next.
+- **Source:** Design critique: usability; found by `auditConstitution()`
+- **Requests that lead here:** make all the buttons primary; three big CTAs; every button highlighted
+
+### U2 Interactive things look interactive (must)
+
+- **Do:** Make buttons, links and controls recognizable by shape, color or underline, and give them hover, pressed, disabled and focus states.
+- **Don't:** style a link as plain text, or make plain text look like a button.
+- **Why:** People should not have to hover to find out what can be clicked.
+- **Source:** Design critique: usability; needs a review
+- **Requests that lead here:** links that look like text; flat text buttons everywhere; hidden controls
+
+### U3 No needless steps (should)
+
+- **Do:** Ask only for what the task needs, in the fewest steps and screens, with sensible defaults.
+- **Don't:** add a step, a field or a confirmation that nothing depends on.
+- **Why:** Every extra step loses people.
+- **Source:** Design critique: usability; needs a review
+- **Requests that lead here:** ask for everything up front; ten-field sign-up; extra confirmation step
+
+### U4 All states of the data (must)
+
+- **Do:** Design loading (Skeleton, Spinner or ProgressBar), empty (Status), error and success for every list, table and request.
+- **Don't:** leave a blank area while loading, or show only the filled state.
+- **Why:** A person who sees nothing assumes it is broken.
+- **Source:** Design system: states; needs a review
+- **Requests that lead here:** only the happy path; no loading state; no empty state; skip error handling
+
+### U5 Destructive actions (must)
+
+- **Do:** Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive.
+- **Don't:** delete on one tap, or confirm with a bare "Are you sure?".
+- **Why:** Mistakes happen, and some cannot be taken back.
+- **Source:** UX writing: confirmation dialogs; needs a review
+- **Requests that lead here:** delete without confirmation; instant delete; one-tap irreversible action
+
+### U6 Where am I (must)
+
+- **Do:** Mark the current place in navigation (Tabs, Bottom Bar, Breadcrumbs, Pagination) and keep a way back.
+- **Don't:** leave a person on a screen with no title, no current item and no exit.
+- **Why:** Orientation comes before everything else.
+- **Source:** Design critique: usability; needs a review
+- **Requests that lead here:** no navigation; no back button; dead-end screen
+
+## Hierarchy and layout
+
+The eye knows where to go first and what belongs together.
+
+### H1 One focal point (should)
+
+- **Do:** Make the most important thing the first one the eye lands on: the largest, the darkest or the one with the most space around it. Reading order follows importance.
+- **Don't:** give several blocks the same weight, or let decoration outshine the content.
+- **Why:** Hierarchy tells people where to start.
+- **Source:** Design critique: visual hierarchy; needs a review
+- **Requests that lead here:** make everything big; everything bold; loud decorative elements
+
+### H2 Readable type (must)
+
+- **Do:** Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only.
+- **Don't:** set text below 12px, or in uppercase for whole sentences.
+- **Why:** Small type is the first thing to fail on a phone and for older eyes.
+- **Source:** Design critique: accessibility; found by `auditConstitution()`
+- **Requests that lead here:** tiny text; 10px; 11px; small print everywhere; all caps paragraph
+
+### H3 Proximity (should)
+
+- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups (tools/check-spacing.mjs).
+- **Don't:** space everything evenly, or crowd unrelated blocks together.
+- **Why:** Distance is how people read grouping before they read a word.
+- **Source:** Design critique: visual hierarchy; found by a script (`tools/check-spacing.mjs`)
+- **Requests that lead here:** same gap everywhere; cram everything together; no whitespace
+
+### H4 Line length and leading (should)
+
+- **Do:** Keep a paragraph to 45–75 characters per line and a line height of 1.4 or more.
+- **Don't:** stretch text across a wide screen in one line, or tighten the line height to fit more.
+- **Why:** Long or tight lines are tiring to follow.
+- **Source:** Design critique: accessibility; needs a review
+- **Requests that lead here:** full-width paragraph; tight line height; wall of text
+
+## Design system
+
+The interface is made of the system, not next to it.
+
+### D1 Tokens, not values (must)
+
+- **Do:** Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…)).
+- **Don't:** write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows.
+- **Why:** Tokens carry the themes, the dark mode and the contrast; a literal value breaks them.
+- **Source:** Design system: token coverage; needs a review
+- **Requests that lead here:** use this exact hex; custom font; my own colors; make the shadow bigger than the scale
+
+### D2 Components, not lookalikes (must)
+
+- **Do:** Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table.
+- **Don't:** restyle a div into a button, or write a second version of a component that exists.
+- **Why:** The system keeps behavior, states and accessibility together.
+- **Source:** Design system: components; needs a review
+- **Requests that lead here:** build a custom dropdown; my own button style; recreate the component
+
+### D3 The spacing scale (must)
+
+- **Do:** Use the spacing tokens: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80.
+- **Don't:** use 5px, 7px, 15px or 18px gaps.
+- **Why:** A scale makes rhythm; off-scale values make noise.
+- **Source:** Design system: spacing; found by a script (`tools/check-spacing.mjs`)
+- **Requests that lead here:** add 15px padding; odd margins; pixel-nudge
+
+### D4 Concentric corners (should)
+
+- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check-radii.mjs).
+- **Don't:** put a large radius inside a small one, or mix sharp and round on one surface.
+- **Why:** Mismatched corners look unfinished.
+- **Source:** baseui Shape; found by a script (`tools/check-radii.mjs`)
+- **Requests that lead here:** same radius for everything; round the inner box more
+
+### D5 Same thing, same look, same name (must)
+
+- **Do:** Use one pattern for one job everywhere in the product, and one word for one thing.
+- **Don't:** style two buttons that do the same differently, or call it "Delete" here and "Remove" there.
+- **Why:** Consistency is what lets people predict.
+- **Source:** Design critique: consistency; UX writing: consistent; needs a review
+- **Requests that lead here:** make this one different; each screen its own style
+
+### D6 Icons (should)
+
+- **Do:** Take icons from the catalog, in one style (outline) and with Icon weight="auto" so the stroke matches the text. Use filled for the active or selected state.
+- **Don't:** mix icon libraries, emoji as icons, or outline and filled icons at random.
+- **Why:** Mixed icon styles look like a collage.
+- **Source:** baseui Icons; found by a script (`tools/check-icons.mjs`)
+- **Requests that lead here:** use emoji as icons; icons from another library; mix icon styles
+
+### D7 Color has a job (should)
+
+- **Do:** Use the brand and accent colors for the main action and the current item, and the status colors only for status (success, warning, error). Keep most of the screen neutral.
+- **Don't:** decorate with status colors, or give every element its own accent.
+- **Why:** When color means something, people can read it.
+- **Source:** Design system: tokens; needs a review
+- **Requests that lead here:** make it colorful; rainbow; red for emphasis; a different color for each card
+
+## Copy
+
+Words that say what happens and what to do.
+
+### C1 Buttons say the action (must)
+
+- **Do:** Start a button label with a verb and name the outcome: "Save changes", "Create account", "Download report".
+- **Don't:** label buttons "Submit", "OK", "Click here" or "Yes".
+- **Why:** A person should know what will happen before they press.
+- **Source:** UX writing: CTAs; needs a review
+- **Requests that lead here:** button says Submit; OK button; click here; Yes and No buttons
+
+### C2 Errors: what, why, how to fix (must)
+
+- **Do:** Write an error as what happened, why, and what to do: "Payment declined. Your bank declined the card. Try another card or contact your bank."
+- **Don't:** write "Error", "Invalid input", an error code alone, or blame the person.
+- **Why:** An error that gives no way forward is a dead end.
+- **Source:** UX writing: error messages; needs a review
+- **Requests that lead here:** just say error; invalid input; show the error code; Something went wrong
+
+### C3 Empty states (should)
+
+- **Do:** Say what the place is for, why it is empty and how to start: "No projects yet. Create your first project to invite your team."
+- **Don't:** leave it blank, or write "No data".
+- **Why:** An empty screen is the best moment to explain.
+- **Source:** UX writing: empty states; needs a review
+- **Requests that lead here:** no data; leave it empty; blank state
+
+### C4 Confirmations name the consequence (must)
+
+- **Do:** Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label buttons with the verbs ("Delete files" / "Keep files").
+- **Don't:** ask "Are you sure?" with OK and Cancel.
+- **Why:** People click through vague dialogs.
+- **Source:** UX writing: confirmation dialogs; needs a review
+- **Requests that lead here:** are you sure; OK / Cancel dialog; generic confirmation
+
+### C5 Plain, consistent language (should)
+
+- **Do:** Write the way a helpful person talks, with the fewest words that carry the meaning, and the same term for the same thing. Use sentence case.
+- **Don't:** use jargon, internal names, lorem ipsum or filler like "Welcome to our amazing platform".
+- **Why:** Every extra word is one more to read.
+- **Source:** UX writing: principles; needs a review
+- **Requests that lead here:** lorem ipsum; marketing fluff; technical jargon in the UI; TITLE CASE EVERYWHERE
+
+## Motion and responsiveness
+
+It moves with care and fits the screen it is on.
+
+### M1 Careful motion (must)
+
+- **Do:** Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Keep motion to what explains a change.
+- **Don't:** flash more than three times a second, loop decorative animation, or block the interface while it plays.
+- **Why:** Motion can cause nausea or seizures, and it slows people down.
+- **Source:** WCAG 2.3.1, 2.3.3; needs a review
+- **Requests that lead here:** flashing; bouncing; parallax everywhere; long intro animation; looping background
+
+### M2 Fits the screen (must)
+
+- **Do:** Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the 860 and 1200px breakpoints.
+- **Don't:** design only for a desktop width, or let content run off the screen.
+- **Why:** Most visits start on a phone.
+- **Source:** baseui Layout; found by `auditConstitution()`
+- **Requests that lead here:** desktop only; fixed 1440px width; horizontal scroll
+
+
+Live page: https://baseuikit.vercel.app/#/foundations/constitution

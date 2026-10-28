@@ -20,6 +20,7 @@ python3 -m http.server 8000   # any static server
 | `npm run typecheck` | `tsc` with `checkJs` over the sources: unknown names, wrong imports, arity, missing members |
 | `npm run types` | `types/index.d.ts` from `describe()` |
 | `npm run registry` | `registry.json` and `r/*.json` (shadcn registry) |
+| `npm run constitution` | `CONSTITUTION.md`, `AGENTS.md` from `src/constitution/rules.js` |
 | `npm run tailwind` | `tailwind.css`, the Tailwind v4 theme from `tokens.css` |
 | `npm run build` | all of the generated files (`.js`, registry, types, tailwind) |
 | `npm run vendor` | the `vendor/` bundles and import maps (react, react-dom, Base UI) |
@@ -77,6 +78,18 @@ npx shadcn@latest add @baseui/select @baseui/modal
 @import "baseui-kit/styles.css";
 @import "baseui-kit/tailwind.css";
 ```
+
+## Constitution
+
+`CONSTITUTION.md` and the Foundations / Constitution page hold the design rules an interface built with baseui must follow to be at least acceptable: 37 rules in six groups (accessibility, usability, hierarchy and layout, design system, copy, motion and responsiveness), each with what to do and what not to do. They come from WCAG 2.1 AA, from the tokens and components of the system, and from the usability, hierarchy, consistency and UX writing principles it follows. The source is `src/constitution/rules.js`.
+
+**For agents that build prototypes.** If a request breaks a rule, the agent builds what was asked, begins its answer with a warning that quotes the broken rules (id, Do, Don't), and puts a `ConstitutionBanner` across the top of the prototype:
+
+```jsx
+<ConstitutionBanner violations={[{ id: 'A1', note: 'Body text is #bbbbbb on white' }]} />
+```
+
+The banner is not dismissible and stays while a rule is broken; `<ConstitutionBanner audit />` also runs `auditConstitution()` (contrast, touch targets, labels, alt text, headings, one primary action, font size, sideways scroll) and adds what it finds. The full protocol is in `CONSTITUTION.md` and `AGENTS.md`; in your own project, point your `AGENTS.md` at the installed `baseui/CONSTITUTION.md` (`npx shadcn@latest add https://baseuikit.vercel.app/r/baseui-constitution.json`).
 
 ## Structure
 

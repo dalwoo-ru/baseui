@@ -15,4 +15,4 @@ A text input for numbers.
 | `label` | `string` | — | Floating label |
 | `size` | `'sm' \| 'md'` | — | Input size (same as Text Input) |
 
-Live page: http://localhost:8765/#/components/number-input
+Live page: https://baseuikit.vercel.app/#/components/number-input

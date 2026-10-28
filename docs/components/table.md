@@ -44,4 +44,4 @@ Tabular data with sorting, selection and several looks.
 - Sticky Header
 - Striped
 
-Live page: http://localhost:8765/#/components/table
+Live page: https://baseuikit.vercel.app/#/components/table

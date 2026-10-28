@@ -1,12 +1,6 @@
 # Typeahead
 
-Autocomplete: Base UI Combobox on the shared field shell `FieldShell`. The search text and the
-selected value have independent states (`inputValue`/`value`). The shell
-(Field.Root) sits outside Combobox.Root so that Combobox.setFilled finds the Field context
-(otherwise data-filled/floating label do not work). The input group fills the cell;
-the popup is anchored to the cell (full field width). Outline/label follow focus (like text).
-
-The field (label, size, variant, status, caption, prefix/suffix, loading) is Text Input's own shell, so those settings and their docs come from Text Input. The list is the shared Dropdown.
+A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Up to 1200px the list is a bottom sheet with a search.
 
 A text field that suggests options as you type.
 
@@ -14,25 +8,36 @@ A text field that suggests options as you type.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `emptyText` | `ReactNode` | `'Nothing found'` | Content of the empty state after filtering. |
-| `multipleDisplay` | `'chips' \| 'counter'` | `'chips'` | How selected values are shown in multiple mode. |
-| `mobileModalProps` | `ChoiceFieldMobileModalProps` | — | Settings of the Modal used instead of the dropdown up to 1200px inclusive. |
-| `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the mobile sheet. @default 'Type' |
-| `mobileSearchLabel` | `string` | — | Accessible name of the search input inside the mobile sheet. @default 'Search' |
-| `ref` | `Ref<HTMLInputElement>` | — | Ref to the visible search input. |
-| `floatingLabel` | `boolean` | `true` | Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered. @default true |
-| `multiple` | `` | `false` |  |
-| `disabled` | `` | `false` |  |
-| `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked. |
-| `modal` | `` | `true` |  |
-| `defaultOpen` | `` | `false` |  |
-| `openOnInputClick` | `` | `true` |  |
-| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example chat). @default 'filled' |
-| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text. @default 'md' |
-| `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller (the RHF wrapper does it itself). |
-| `status` | `FieldStatus` | — | Validation status: `error` is a red outline/caption + `aria-invalid`; `warning` is amber; `success` is green (no `aria-invalid`). |
-| `prefix` | `ReactNode` | — | Prefix before the value (for example, a currency). Visible on focus or value. |
-| `suffix` | `ReactNode` | — | Suffix after the value. Visible on focus or value. |
+| `options` | `Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>` | — | Options |
+| `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
+| `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
+| `onValueChange` | `(value) => void` | — | Called when the selection changes |
+| `label` | `ReactNode` | — | Field label (a single field only; a multiple field shows chips) |
+| `placeholder` | `string` | — | Placeholder of the search input |
+| `floatingLabel` | `boolean` | `true` | Label behavior on focus/value: true floats it up in small text, false works like a placeholder |
+| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none |
+| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it |
+| `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message |
+| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
+| `prefix` | `ReactNode` | — | Prefix before the value (a single field) |
+| `suffix` | `ReactNode` | — | Suffix after the value (a single field) |
+| `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
+| `multiple` | `boolean` | `false` | Several options can be selected |
+| `multipleDisplay` | `'chips' \| 'counter'` | `'chips'` | How the selected values are shown in multiple mode |
+| `selectAll` | `boolean` | `false` | Multiple only: a "Select all" / "Remove all" row above the options |
+| `emptyText` | `ReactNode` | `'Nothing found'` | Content of the empty state after filtering |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
+| `modal` | `boolean` | `true` | Block the page behind the open list |
+| `open` | `boolean` | — | Open state (controlled) |
+| `defaultOpen` | `boolean` | `false` | Initially open |
+| `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
+| `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
+| `mobileModalProps` | `object` | — | Settings of the Modal used instead of the dropdown up to 1200px inclusive |
+| `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
+| `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
+| `className` | `string` | — | Extra class on the outer wrapper (merged) |
+| `ref` | `Ref<HTMLInputElement>` | — | Ref to the visible search input |
 
 ## Examples
 
@@ -42,4 +47,4 @@ A text field that suggests options as you type.
 - Opened
 - States
 
-Live page: http://localhost:8765/#/components/typeahead
+Live page: https://baseuikit.vercel.app/#/components/typeahead

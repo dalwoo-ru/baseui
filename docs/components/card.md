@@ -19,4 +19,4 @@ A container that groups related content.
 - Elevation
 - Variants
 
-Live page: http://localhost:8765/#/components/card
+Live page: https://baseuikit.vercel.app/#/components/card

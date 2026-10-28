@@ -15,4 +15,4 @@ Navigation between pages. The number of items is always the same (the first and 
 | `loop` | `boolean` | `true` | Auto scroll: after the last page go back to the first; off stops on the last page |
 | `label` | `string` | `'Pagination'` | Accessible name |
 
-Live page: http://localhost:8765/#/components/pagination
+Live page: https://baseuikit.vercel.app/#/components/pagination

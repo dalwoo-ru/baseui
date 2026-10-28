@@ -10,4 +10,4 @@ A hyperlink.
 | `external` | `boolean` | `false` | Open in a new tab |
 | `underline` | `'hover' \| 'always' \| 'none'` | `'hover'` | When to underline |
 
-Live page: http://localhost:8765/#/components/link
+Live page: https://baseuikit.vercel.app/#/components/link

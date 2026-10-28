@@ -42,6 +42,6 @@ describe('registry', () => {
   test('every component source is an item', () => {
     const files = readdirSync('src/components').filter((f) => /\.jsx?$/.test(f));
     const sources = files.filter((f) => !(f.endsWith('.js') && files.includes(`${f}x`)));
-    expect(sources.length + 3).toBe(index.items.length);
+    expect(sources.length + 4).toBe(index.items.length);
   });
 });

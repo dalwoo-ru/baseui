@@ -38,4 +38,4 @@ A field for entering a one-time code.
 - Verified
 - Verifying
 
-Live page: http://localhost:8765/#/components/otp-input
+Live page: https://baseuikit.vercel.app/#/components/otp-input

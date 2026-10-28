@@ -21,4 +21,4 @@ Tells the user the state of a view: nothing to show, information, success, a war
 - Custom Content
 - Statuses
 
-Live page: http://localhost:8765/#/components/status
+Live page: https://baseuikit.vercel.app/#/components/status

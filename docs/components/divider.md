@@ -15,4 +15,4 @@ A line that separates content.
 - Vertical
 - With Label
 
-Live page: http://localhost:8765/#/components/divider
+Live page: https://baseuikit.vercel.app/#/components/divider

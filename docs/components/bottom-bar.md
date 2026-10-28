@@ -23,4 +23,4 @@ The bar at the bottom of a mobile screen for switching sections.
 - Floating
 - Without Labels
 
-Live page: http://localhost:8765/#/components/bottom-bar
+Live page: https://baseuikit.vercel.app/#/components/bottom-bar

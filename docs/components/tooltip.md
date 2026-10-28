@@ -15,4 +15,4 @@ A short hint on hover or focus. It is never shown on a touch screen (no hover th
 
 - Placements
 
-Live page: http://localhost:8765/#/components/tooltip
+Live page: https://baseuikit.vercel.app/#/components/tooltip

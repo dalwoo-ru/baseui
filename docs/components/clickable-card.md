@@ -22,4 +22,4 @@ A card that acts as one link or button.
 
 - Nested Action
 
-Live page: http://localhost:8765/#/components/clickable-card
+Live page: https://baseuikit.vercel.app/#/components/clickable-card

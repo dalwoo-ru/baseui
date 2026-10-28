@@ -9,4 +9,4 @@ A padded block with an optional maximum width.
 | `padding` | `number` | `24` | Padding in px, from the spacing scale |
 | `maxWidth` | `number \| string` | — | Maximum width |
 
-Live page: http://localhost:8765/#/components/section
+Live page: https://baseuikit.vercel.app/#/components/section

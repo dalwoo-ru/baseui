@@ -22,4 +22,4 @@ A compact label for a status, category or count.
 - Variants
 - With Icon
 
-Live page: http://localhost:8765/#/components/badge
+Live page: https://baseuikit.vercel.app/#/components/badge

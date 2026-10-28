@@ -30,4 +30,4 @@ The list that opens under a Selector or a Typeahead.
 - Icons
 - Multiple
 
-Live page: http://localhost:8765/#/components/dropdown
+Live page: https://baseuikit.vercel.app/#/components/dropdown

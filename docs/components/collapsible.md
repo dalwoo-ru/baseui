@@ -13,4 +13,4 @@ A section that expands and collapses.
 | `disabled` | `boolean` | `false` | Prevent toggling |
 | `children` | `ReactNode` | — | Collapsible content |
 
-Live page: http://localhost:8765/#/components/collapsible
+Live page: https://baseuikit.vercel.app/#/components/collapsible

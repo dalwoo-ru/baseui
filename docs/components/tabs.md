@@ -24,4 +24,4 @@ Switches between related views.
 - Sizes
 - Slide
 
-Live page: http://localhost:8765/#/components/tabs
+Live page: https://baseuikit.vercel.app/#/components/tabs

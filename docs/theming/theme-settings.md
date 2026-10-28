@@ -23,4 +23,4 @@ Pick a ready theme, the brand color, the shape, the base radius and the fonts. E
 
 - Theme Preview
 
-Live page: http://localhost:8765/#/theming/theme-settings
+Live page: https://baseuikit.vercel.app/#/theming/theme-settings

@@ -16,4 +16,4 @@ A dialog that asks the user to confirm or cancel.
 | `onConfirm` | `() => void` | — | Called when confirmed |
 | `destructive` | `boolean` | `false` | Style the confirm button as destructive |
 
-Live page: http://localhost:8765/#/components/alert-dialog
+Live page: https://baseuikit.vercel.app/#/components/alert-dialog

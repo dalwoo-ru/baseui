@@ -21,4 +21,4 @@ Stars the user picks to leave a rating.
 
 - Sizes
 
-Live page: http://localhost:8765/#/components/rating
+Live page: https://baseuikit.vercel.app/#/components/rating

@@ -11,6 +11,8 @@ import { dirname, join } from 'node:path';
 
 const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+// the site is read from `base`, but the links in the files point to the published site
+const publicBase = (process.env.PUBLIC_URL || 'https://baseuikit.vercel.app').replace(/\/$/, '');
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch { console.error('Playwright is not installed: npm i -D playwright'); process.exit(2); }
 
@@ -62,14 +64,14 @@ for (const r of data) {
     lines.push('');
   }
   if (r.examples.length) lines.push('## Examples', '', ...r.examples.map((e) => `- ${e}`), '');
-  lines.push(`Live page: ${base}/${r.route}`, '');
+  lines.push(`Live page: ${publicBase}/${r.route}`, '');
   const file = join(out, r.section.toLowerCase(), `${r.slug}.md`);
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, lines.join('\n'));
 }
 
 const index = ['# baseui', '', '> A design system on Base UI: foundations, components and a documentation site built from its own components. Zero build, ES modules, tokens in CSS variables.', '',
-  '## Use', '', '- Load `tokens.css` and `src/components.css`; set `data-theme="light|dark"` on `<html>`.', '- Import components from `src/index.js`.', '- Every component documents its props with `describe()`; the pages below are generated from it.', ''];
+  '## Use', '', '- Read `CONSTITUTION.md` before building a prototype: the design rules, and what to do when a request breaks one (warn in the answer and put a ConstitutionBanner across the top of the prototype).', '- Load `tokens.css` and `src/components.css`; set `data-theme="light|dark"` on `<html>`.', '- Import components from `src/index.js`.', '- Every component documents its props with `describe()`; the pages below are generated from it.', ''];
 let section = '';
 for (const r of data) {
   if (r.section !== section) { section = r.section; index.push('', `## ${section}`, ''); }
@@ -78,3 +80,5 @@ for (const r of data) {
 }
 await writeFile(join(root, 'llms.txt'), `${index.join('\n')}\n`);
 console.log(`${data.length} pages -> llms.txt and docs/`);
+// the Constitution page is a long list of rules: its markdown is the whole constitution
+await import('./build-constitution.mjs');

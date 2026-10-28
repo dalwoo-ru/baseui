@@ -1,15 +1,6 @@
 # Checkbox
 
-A checkbox on top of the headless Base UI Checkbox.
-A box plus an optional label; checked/disabled/indeterminate states
-come from Base UI data attributes. Styles use semantic `--baseui-*` tokens
-(checked colors invert by theme).
-
-If `label` is not set, pass an accessible name through `aria-label`
-or `aria-labelledby`, otherwise the checkbox stays unnamed for screen readers.
-
-The component renders the error itself (the `error` text, no outline), so it works without
-react-hook-form; in forms `CheckboxField` sets `error` automatically.
+A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.
 
 A box that turns one option on or off.
 
@@ -17,10 +8,21 @@ A box that turns one option on or off.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `ReactNode` | — | Text label to the right of the checkbox. |
-| `error` | `ReactNode` | — | Error text under the checkbox. The box has no outline (the design has none): only the text and `aria-invalid` for screen readers. Works without react-hook-form too. |
-| `className` | `string` | — | Extra class on the wrapper (merged). |
-| `ref` | `Ref<HTMLElement>` | — | Ref to the checkbox element (Base UI renders `<span role="checkbox">`). |
+| `label` | `ReactNode` | — | Text label to the right of the checkbox. Without it pass `aria-label` or `aria-labelledby` |
+| `error` | `ReactNode` | — | Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text |
+| `size` | `'sm' \| 'md'` | `'md'` | sm is a 20px control with a 14px label; md is 24px with a 16px label |
+| `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animations: off, basic (the state changes at once), or enhanced (the check mark is drawn, the box and the dot pop); by default the Animations setting of the theme |
+| `checked` | `boolean` | — | Checked state (controlled) |
+| `defaultChecked` | `boolean` | `false` | Initial state (uncontrolled) |
+| `onCheckedChange` | `(checked: boolean, event) => void` | — | Called when the state changes |
+| `indeterminate` | `boolean` | `false` | A mixed state, drawn as a dash |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `readOnly` | `boolean` | `false` | The state cannot be changed |
+| `required` | `boolean` | `false` | Required in a form |
+| `name` | `string` | — | Name in a native form |
+| `value` | `string` | — | Value submitted when the box is checked |
+| `className` | `string` | — | Extra class on the wrapper (merged) |
+| `ref` | `Ref<HTMLElement>` | — | Ref to the box (a `span role="checkbox"`) |
 
 ## Examples
 
@@ -28,4 +30,4 @@ A box that turns one option on or off.
 - With Error
 - With Label
 
-Live page: http://localhost:8765/#/components/checkbox
+Live page: https://baseuikit.vercel.app/#/components/checkbox

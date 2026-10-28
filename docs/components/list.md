@@ -13,6 +13,8 @@ A vertical list of rows with an optional title and divider. Text, titles and div
 | `title` | `ReactNode` | — | Group title above the list, aligned with the text of the rows; it gives the list its accessible name |
 | `divider` | `boolean` | `false` | A divider below the group, as wide as the text of the rows: it separates the group from the next one |
 | `children` | `ReactNode` | — | `ListItem` rows |
+| `className` | `string` | — | Extra class on the group wrapper (merged) |
+| `ref` | `Ref<HTMLUListElement>` | — | Ref to the `<ul>` |
 
 ## Examples
 
@@ -21,4 +23,4 @@ A vertical list of rows with an optional title and divider. Text, titles and div
 - Sizes
 - Spacing
 
-Live page: http://localhost:8765/#/components/list
+Live page: https://baseuikit.vercel.app/#/components/list

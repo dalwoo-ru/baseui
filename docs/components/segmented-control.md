@@ -27,4 +27,4 @@ A control for switching between a few exclusive options.
 - Icons Only
 - Item
 
-Live page: http://localhost:8765/#/components/segmented-control
+Live page: https://baseuikit.vercel.app/#/components/segmented-control

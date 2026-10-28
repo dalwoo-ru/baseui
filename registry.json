@@ -108,6 +108,22 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "baseui-constitution",
+      "type": "registry:file",
+      "title": "baseui constitution",
+      "description": "The design rules and the protocol for agents that build prototypes: warn in the answer and put a ConstitutionBanner across the top when a request breaks a rule. Point your AGENTS.md at it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "CONSTITUTION.md",
+          "type": "registry:file",
+          "target": "~/baseui/CONSTITUTION.md"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "baseui-core",
       "type": "registry:lib",
       "title": "baseui core",
@@ -149,6 +165,16 @@
           "path": "src/theme-flags.js",
           "type": "registry:lib",
           "target": "~/baseui/src/theme-flags.js"
+        },
+        {
+          "path": "src/constitution/audit.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/audit.js"
+        },
+        {
+          "path": "src/constitution/rules.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/rules.js"
         }
       ]
     },
@@ -509,6 +535,26 @@
           "path": "src/components/Collapsible.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/Collapsible.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "constitution-banner",
+      "type": "registry:ui",
+      "title": "ConstitutionBanner",
+      "description": "A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/baseui-constitution.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ConstitutionBanner.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ConstitutionBanner.jsx"
         }
       ]
     },

@@ -1,18 +1,6 @@
 # Switch
 
-A switch on top of the headless Base UI Switch: an instant on/off of an
-independent setting. A track + a thumb + an optional label; checked/disabled
-states come from Base UI data attributes. Styles use semantic
-`--baseui-*` tokens (inverted by theme).
-
-There is no switch group on purpose: several switches are independent
-boolean fields, not one array field (for choosing N of M use CheckboxGroup).
-
-If `label` is not set, pass an accessible name through `aria-label`
-or `aria-labelledby`, otherwise the switch stays unnamed for screen readers.
-
-The component renders the error itself (the `error` text), so it works without
-react-hook-form; in forms `SwitchField` sets `error` automatically.
+An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.
 
 A control that turns a setting on or off immediately.
 
@@ -20,11 +8,20 @@ A control that turns a setting on or off immediately.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `ReactNode` | — | Text label to the right of the switch. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size. @default 'md' |
-| `error` | `ReactNode` | — | Error text under the switch. There is no outline (the design has none): only the text and `aria-invalid` for screen readers. Works without react-hook-form too. |
-| `className` | `string` | — | Extra class on the wrapper (merged). |
-| `ref` | `Ref<HTMLElement>` | — | Ref to the switch element (Base UI renders `<span role="switch">`). |
+| `label` | `ReactNode` | — | Text label to the right of the switch. Without it pass `aria-label` or `aria-labelledby` |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size: the track is 32×20, 40×24 or 48×28, the thumb a circle 4px from the edge |
+| `shape` | `'rounded' \| 'circle'` | `'circle'` | circle (default) is the classic switch: a pill track and a round thumb; rounded gives a rounded rectangle and an oval thumb |
+| `error` | `ReactNode` | — | Error text under the switch; marks it invalid for screen readers. There is no outline: only the text |
+| `checked` | `boolean` | — | Checked state (controlled) |
+| `defaultChecked` | `boolean` | `false` | Initial state (uncontrolled) |
+| `onCheckedChange` | `(checked: boolean, event) => void` | — | Called when the state changes |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `readOnly` | `boolean` | `false` | The state cannot be changed |
+| `required` | `boolean` | `false` | Required in a form |
+| `name` | `string` | — | Name in a native form |
+| `value` | `string` | — | Value submitted when the switch is on |
+| `className` | `string` | — | Extra class on the wrapper (merged) |
+| `ref` | `Ref<HTMLElement>` | — | Ref to the track (a `span role="switch"`) |
 
 ## Examples
 
@@ -32,4 +29,4 @@ A control that turns a setting on or off immediately.
 - With Error
 - With Label
 
-Live page: http://localhost:8765/#/components/switch
+Live page: https://baseuikit.vercel.app/#/components/switch

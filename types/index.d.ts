@@ -51,6 +51,7 @@ export interface AlertDialogProps {
 /** A dialog that asks the user to confirm or cancel. */
 export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
+export function auditConstitution(...args: any[]): any;
 export interface AvatarProps {
   /**
    * Source of the initials and the default alt text
@@ -855,6 +856,44 @@ export interface CollapsibleGroupProps {
 /** A set of collapsibles. */
 export function CollapsibleGroup(props: CollapsibleGroupProps): ReactElement | null;
 
+export interface ConstitutionBannerProps {
+  /**
+   * The broken rules by id (`A1`), each with an optional note on where it is broken. With none (and no audit) nothing renders
+   * @default []
+   */
+  violations?: Array<string | { id: string; note?: string }>;
+  /**
+   * Also run auditConstitution() on the page and add what it finds; repeats when the page changes
+   * @default false
+   */
+  audit?: boolean;
+  /**
+   * Where "Read the constitution" leads
+   * @default the Constitution page
+   */
+  href?: string;
+  /**
+   * Show the details of every rule at first
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Stay at the top of the screen while the page scrolls
+   * @default true
+   */
+  sticky?: boolean;
+  /**
+   * Extra class
+   */
+  className?: string;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible. */
+export function ConstitutionBanner(props: ConstitutionBannerProps): ReactElement | null;
+
+export function contrastRatio(...args: any[]): any;
 export interface DatePickerProps {
   /**
    * Selected date or range (controlled)
@@ -937,6 +976,7 @@ export interface DividerProps {
 /** A line that separates content. */
 export function Divider(props: DividerProps): ReactElement | null;
 
+export function dontBody(...args: any[]): any;
 export interface GridProps {
   /**
    * Number of columns or a template string
@@ -1787,6 +1827,8 @@ export interface RatingDisplayProps {
 /** Shows a rating as stars, for example an average score. It cannot be changed. */
 export function RatingDisplay(props: RatingDisplayProps): ReactElement | null;
 
+export function rule(...args: any[]): any;
+export function ruleText(...args: any[]): any;
 export interface SectionProps {
   /**
    * Padding in px, from the spacing scale

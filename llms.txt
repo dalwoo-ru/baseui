@@ -4,7 +4,8 @@
 
 ## Use
 
-- Load `tokens.css`, `lib/components.css` and `src/components.css`; set `data-theme="light|dark"` on `<html>`.
+- Read `CONSTITUTION.md` before building a prototype: the design rules, and what to do when a request breaks one (warn in the answer and put a ConstitutionBanner across the top of the prototype).
+- Load `tokens.css` and `src/components.css`; set `data-theme="light|dark"` on `<html>`.
 - Import components from `src/index.js`.
 - Every component documents its props with `describe()`; the pages below are generated from it.
 
@@ -17,6 +18,7 @@
 
 - [All Tokens](docs/foundations/all-tokens.md)
 - [Color](docs/foundations/color.md)
+- [Constitution](docs/foundations/constitution.md): The design rules to follow so that an interface is at least acceptable: what to do and what not to do.
 - [Focus](docs/foundations/focus.md)
 - [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline.
 - [Layout](docs/foundations/layout.md)
@@ -32,6 +34,7 @@
 - [Avatar Group](docs/components/avatar-group.md): A row of overlapping avatars.
 - [Badge](docs/components/badge.md): A compact label for a status, category or count.
 - [Banner](docs/components/banner.md): An inline message with a status.
+- [Constitution Banner](docs/components/constitution-banner.md): A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.
 - [Breadcrumbs](docs/components/breadcrumbs.md): Links that show where the user is in a hierarchy.
 - [Button](docs/components/button.md): Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.
 - [Icon Button](docs/components/icon-button.md): A button with only an icon.
@@ -39,23 +42,23 @@
 - [Clickable Card](docs/components/clickable-card.md): A card that acts as one link or button.
 - [Selectable Card](docs/components/selectable-card.md): A card that can be selected, like a checkbox.
 - [Collapsible](docs/components/collapsible.md): A section that expands and collapses.
-- [Dialog](docs/components/dialog.md): A universal modal window on top of Base UI Dialog. On mobile it sticks to the bottom, on desktop it centers automatically.
+- [Dialog](docs/components/dialog.md): The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to clo
 - [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel.
 - [Divider](docs/components/divider.md): A line that separates content.
 - [Dropdown](docs/components/dropdown.md): A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets cl
 - [Calendar](docs/components/calendar.md): A month grid for picking a date or a date range.
 - [Date Picker](docs/components/date-picker.md): A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come
-- [Checkbox](docs/components/checkbox.md): A checkbox on top of the headless Base UI Checkbox. A box plus an optional label; checked/disabled/indeterminate states come from Base UI data attributes. Style
-- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes on top of the Base UI CheckboxGroup: the value is an array of checked `value`s. The error is a message under the group (the boxes do not t
+- [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.
+- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.
 - [Number Input](docs/components/number-input.md): A text input for numbers.
 - [OTP Input](docs/components/otp-input.md): A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced anim
-- [Radio](docs/components/radio.md): A group of radio buttons on top of Base UI RadioGroup: the value is the `value` of the selected option. The error is a message under the group (the circles do n
+- [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.
 - [Rating](docs/components/rating.md): Collects a rating as stars. Only whole values can be chosen.
-- [Selector](docs/components/selector.md): Select: Base UI Select on the shared field shell `FieldShell`. Supports single and multiple selection. The shell (Field.Root) sits outside Select.Root so that S
-- [Slider](docs/components/slider.md): Selects a number in a range.
-- [Switch](docs/components/switch.md): A switch on top of the headless Base UI Switch: an instant on/off of an independent setting. A track + a thumb + an optional label; checked/disabled states come
-- [Text Input](docs/components/text-input.md): A text field on the shared shell `FieldShell` (Base UI Field): the shell gives the box, floating label, caption and a11y wiring, TextField is the input/textarea
-- [Typeahead](docs/components/typeahead.md): Autocomplete: Base UI Combobox on the shared field shell `FieldShell`. The search text and the selected value have independent states (`inputValue`/`value`). Th
+- [Selector](docs/components/selector.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; up to 1200px the list is a b
+- [Slider](docs/components/slider.md): Selects a number in a range, or with `range` two numbers: a lower and an upper bound.
+- [Switch](docs/components/switch.md): An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Che
+- [Text Input](docs/components/text-input.md): A single-line or multi-line text field with a floating label, built on the Base UI Input.
+- [Typeahead](docs/components/typeahead.md): A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Up to
 - [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.
 - [Bottom Bar](docs/components/bottom-bar.md): The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, li
 - [Layout](docs/components/layout.md): A flex container with a consistent gap.
@@ -76,8 +79,8 @@
 - [Table](docs/components/table.md): Tabular data with sorting, selection and several looks.
 - [Tabs](docs/components/tabs.md): Switches between related views.
 - [Toast](docs/components/toast.md): Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.
-- [Token](docs/components/token.md): A chip on top of the headless Base UI Toggle: an interactive element “for selection or indication”. `size` (`md` / `sm`), the selected state comes from Base UI 
-- [Token Group](docs/components/token-group.md): A group of chips: a title, a wrapping container and a caption/error. With `options`, a managed set on Base UI ToggleGroup (the value is an array of selected `va
+- [Token](docs/components/token.md): A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.
+- [Token Group](docs/components/token-group.md): A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `ch
 - [Tooltip](docs/components/tooltip.md): A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.
 
 ## Tools

@@ -15,4 +15,4 @@ A loading indicator.
 - Colors
 - Sizes
 
-Live page: http://localhost:8765/#/components/spinner
+Live page: https://baseuikit.vercel.app/#/components/spinner

@@ -20,4 +20,4 @@ Stars that show a rating, such as an average score.
 
 - Colors
 
-Live page: http://localhost:8765/#/components/rating-display
+Live page: https://baseuikit.vercel.app/#/components/rating-display

@@ -1,3 +1,3 @@
 # Shadow
 
-Live page: http://localhost:8765/#/foundations/shadow
+Live page: https://baseuikit.vercel.app/#/foundations/shadow

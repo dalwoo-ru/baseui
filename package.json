@@ -39,7 +39,8 @@
     "./styles.css": "./styles.css",
     "./registry.json": "./registry.json",
     "./package.json": "./package.json",
-    "./tailwind.css": "./tailwind.css"
+    "./tailwind.css": "./tailwind.css",
+    "./constitution.md": "./CONSTITUTION.md"
   },
   "files": [
     "src",
@@ -55,7 +56,8 @@
     "registry.json",
     "README.md",
     "CHANGELOG.md",
-    "tailwind.css"
+    "tailwind.css",
+    "CONSTITUTION.md"
   ],
   "peerDependencies": {
     "react": ">=18",
@@ -68,12 +70,13 @@
     "vendor": "node tools/build-vendor.mjs",
     "registry": "node tools/build-registry.mjs",
     "types": "node tools/build-types.mjs",
-    "build": "npm run build:js && npm run registry && npm run types && npm run tailwind",
+    "build": "npm run build:js && npm run constitution && npm run registry && npm run types && npm run tailwind",
     "test": "vitest run",
     "build:js": "node tools/build-js.mjs",
     "dev": "node tools/build-js.mjs --watch",
     "prepack": "npm run build",
     "typecheck": "node tools/typecheck.mjs",
-    "tailwind": "node tools/build-tailwind.mjs"
+    "tailwind": "node tools/build-tailwind.mjs",
+    "constitution": "node tools/build-constitution.mjs"
   }
 }

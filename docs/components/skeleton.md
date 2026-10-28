@@ -15,4 +15,4 @@ A placeholder shown while content loads.
 
 - Card Loading
 
-Live page: http://localhost:8765/#/components/skeleton
+Live page: https://baseuikit.vercel.app/#/components/skeleton

@@ -1,0 +1,363 @@
+// The design constitution: the rules an interface built with baseui must follow to be at least acceptable.
+// One source for the Foundations page, the banner, the audit, CONSTITUTION.md and the agents that build prototypes.
+//
+// level   'must'   a violation makes the interface worse for people: it is always reported.
+//         'should' a strong default: a violation is reported, a reason to keep it is welcome.
+// check   'auto'   found by auditConstitution() in the browser (src/constitution/audit.js)
+//         'tool'   found by a script in tools/ (named in `tool`)
+//         'review' needs a person or an agent to look at the screen
+// signals phrases in a request that lead to a violation; an agent matches them in any language.
+// source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
+
+export const CONSTITUTION_VERSION = '1.0';
+
+export const CATEGORIES = [
+  { id: 'A', title: 'Accessibility', lead: 'Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA.' },
+  { id: 'U', title: 'Usability', lead: 'A person can finish what they came for, without guessing.' },
+  { id: 'H', title: 'Hierarchy and layout', lead: 'The eye knows where to go first and what belongs together.' },
+  { id: 'D', title: 'Design system', lead: 'The interface is made of the system, not next to it.' },
+  { id: 'C', title: 'Copy', lead: 'Words that say what happens and what to do.' },
+  { id: 'M', title: 'Motion and responsiveness', lead: 'It moves with care and fits the screen it is on.' },
+];
+
+export const RULES = [
+  // ---------------------------------------------------------------- Accessibility
+  {
+    id: 'A1', category: 'A', level: 'must', title: 'Text contrast',
+    do: 'Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use Text-and-Icon-Primary or Secondary on Background-Primary or Secondary.',
+    dont: 'Do not set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception.',
+    why: 'Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it.',
+    source: 'WCAG 1.4.3', check: 'auto',
+    signals: ['light gray text', 'faint or subtle text', 'low contrast', 'text over an image without overlay', 'pale text on white'],
+  },
+  {
+    id: 'A2', category: 'A', level: 'must', title: 'Contrast of controls and graphics',
+    do: 'Give borders of inputs, icons that carry meaning and chart marks 3:1 against what is behind them.',
+    dont: 'Do not draw a field or a button with a border or a fill so faint that its edge cannot be seen.',
+    why: 'A control that cannot be seen cannot be found.',
+    source: 'WCAG 1.4.11', check: 'review',
+    signals: ['invisible border', 'ghost inputs', 'barely visible outline', 'very light icons'],
+  },
+  {
+    id: 'A3', category: 'A', level: 'must', title: 'Touch targets',
+    do: 'Make every tappable element at least 44×44 CSS px on a touch screen. In mobile layouts use Button size md or lg and 48px list rows.',
+    dont: 'Do not use xsm or sm buttons, small icon buttons or tight text links as the only way to act on a phone.',
+    why: 'Small targets are missed, especially with a thumb or a tremor.',
+    source: 'WCAG 2.5.5', check: 'auto',
+    signals: ['tiny buttons', 'small icons to tap', 'compact mobile controls', 'dense mobile toolbar'],
+  },
+  {
+    id: 'A4', category: 'A', level: 'must', title: 'Keyboard',
+    do: 'Make everything that works with a pointer work with the keyboard, in an order that follows the reading order. Use real buttons, links and inputs.',
+    dont: 'Do not build clickable divs or spans, positive tabindex, or hover-only actions.',
+    why: 'Keyboard and screen reader users, and switch users, depend on it.',
+    source: 'WCAG 2.1.1, 2.4.3', check: 'review',
+    signals: ['clickable div', 'hover-only menu', 'actions that appear only on hover', 'custom control without keyboard support'],
+  },
+  {
+    id: 'A5', category: 'A', level: 'must', title: 'Visible focus',
+    do: 'Leave the focus ring of the system (2px, 2px offset) on every interactive element.',
+    dont: 'Do not write outline: none, or restyle the ring so that it disappears on a background.',
+    why: 'Without it a keyboard user does not know where they are.',
+    source: 'WCAG 2.4.7', check: 'review',
+    signals: ['remove the outline', 'hide the focus ring', 'no focus styles', 'outline none'],
+  },
+  {
+    id: 'A6', category: 'A', level: 'must', title: 'Labels on inputs',
+    do: 'Give every input a visible label (the Text Input floating label counts) or at least an accessible name. Group radios and checkboxes under a legend.',
+    dont: 'Do not use the placeholder as the only label, and do not leave an icon-only button without an aria-label.',
+    why: 'A placeholder disappears when typing; a nameless control is announced as just "button".',
+    source: 'WCAG 3.3.2, 4.1.2', check: 'auto',
+    signals: ['placeholder instead of a label', 'no labels on the form', 'inputs without labels', 'icon buttons without text or names'],
+  },
+  {
+    id: 'A7', category: 'A', level: 'must', title: 'Images',
+    do: 'Describe meaningful images with alt text; give decorative ones an empty alt.',
+    dont: 'Do not leave img without alt, put text in images, or use a filename as alt.',
+    why: 'A screen reader cannot read a picture.',
+    source: 'WCAG 1.1.1', check: 'auto',
+    signals: ['text inside an image', 'images without alt', 'screenshot of text'],
+  },
+  {
+    id: 'A8', category: 'A', level: 'must', title: 'Not by color alone',
+    do: 'Pair color with text, an icon or a shape: an error has a message, a status has a word, a chart series has a label.',
+    dont: 'Do not tell success from failure, or one chart series from another, by hue alone.',
+    why: 'About one in twelve men cannot tell some hues apart.',
+    source: 'WCAG 1.4.1', check: 'review',
+    signals: ['red and green only', 'color-coded without labels', 'status shown only by color'],
+  },
+  {
+    id: 'A9', category: 'A', level: 'must', title: 'Structure',
+    do: 'Use one h1 per page, headings in order without skipping levels, landmarks (header, nav, main) and lists for lists.',
+    dont: 'Do not pick a heading level by its size, or build a table out of divs.',
+    why: 'Assistive technology navigates by structure.',
+    source: 'WCAG 1.3.1', check: 'auto',
+    signals: ['h4 under h1', 'no page heading', 'everything in divs'],
+  },
+  {
+    id: 'A10', category: 'A', level: 'must', title: 'Dialogs',
+    do: 'Use the system Dialog: it moves focus in, keeps it inside, closes on Escape and gives focus back.',
+    dont: 'Do not build a modal from a positioned div, or open one on page load.',
+    why: 'A hand-made modal traps keyboard users or lets them fall behind it.',
+    source: 'WCAG 2.4.3, 3.2.1', check: 'review',
+    signals: ['custom modal', 'popup on page load', 'modal that cannot be closed', 'fullscreen overlay with no close'],
+  },
+  {
+    id: 'A11', category: 'A', level: 'must', title: 'Errors are described',
+    do: 'Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field).',
+    dont: 'Do not show only a red border, or one generic "Something went wrong" at the top.',
+    why: 'A person has to know what to fix.',
+    source: 'WCAG 3.3.1', check: 'review',
+    signals: ['only a red outline for errors', 'generic error banner for a form', 'no error text'],
+  },
+  {
+    id: 'A12', category: 'A', level: 'should', title: 'Media and time',
+    do: 'Start media only on request, give it controls, and let people extend or switch off any time limit.',
+    dont: 'Do not autoplay sound or video, and do not move a carousel on a timer without a pause.',
+    why: 'Moving or timed content cannot be read at one’s own pace.',
+    source: 'WCAG 1.4.2, 2.2.1, 2.2.2', check: 'review',
+    signals: ['autoplay', 'auto-advancing carousel', 'countdown that cannot be extended'],
+  },
+  {
+    id: 'A13', category: 'A', level: 'should', title: 'Zoom and reflow',
+    do: 'Let the layout survive 200% zoom and a 320px width: text reflows, nothing is cut off.',
+    dont: 'Do not lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text.',
+    why: 'Low-vision users magnify the page.',
+    source: 'WCAG 1.4.4, 1.4.10', check: 'review',
+    signals: ['disable zoom', 'fixed height text box', 'pixel-perfect only at one size'],
+  },
+
+  // ---------------------------------------------------------------- Usability
+  {
+    id: 'U1', category: 'U', level: 'must', title: 'One primary action',
+    do: 'Give a screen, a card or a dialog one primary action (Button variant primary). Other actions are secondary or ghost.',
+    dont: 'Do not put several primary buttons side by side, or make every action look equally loud.',
+    why: 'When everything shouts, a person cannot tell what to do next.',
+    source: 'Design critique: usability', check: 'auto',
+    signals: ['make all the buttons primary', 'three big CTAs', 'every button highlighted'],
+  },
+  {
+    id: 'U2', category: 'U', level: 'must', title: 'Interactive things look interactive',
+    do: 'Make buttons, links and controls recognizable by shape, color or underline, and give them hover, pressed, disabled and focus states.',
+    dont: 'Do not style a link as plain text, or make plain text look like a button.',
+    why: 'People should not have to hover to find out what can be clicked.',
+    source: 'Design critique: usability', check: 'review',
+    signals: ['links that look like text', 'flat text buttons everywhere', 'hidden controls'],
+  },
+  {
+    id: 'U3', category: 'U', level: 'should', title: 'No needless steps',
+    do: 'Ask only for what the task needs, in the fewest steps and screens, with sensible defaults.',
+    dont: 'Do not add a step, a field or a confirmation that nothing depends on.',
+    why: 'Every extra step loses people.',
+    source: 'Design critique: usability', check: 'review',
+    signals: ['ask for everything up front', 'ten-field sign-up', 'extra confirmation step'],
+  },
+  {
+    id: 'U4', category: 'U', level: 'must', title: 'All states of the data',
+    do: 'Design loading (Skeleton, Spinner or ProgressBar), empty (Status), error and success for every list, table and request.',
+    dont: 'Do not leave a blank area while loading, or show only the filled state.',
+    why: 'A person who sees nothing assumes it is broken.',
+    source: 'Design system: states', check: 'review',
+    signals: ['only the happy path', 'no loading state', 'no empty state', 'skip error handling'],
+  },
+  {
+    id: 'U5', category: 'U', level: 'must', title: 'Destructive actions',
+    do: 'Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive.',
+    dont: 'Do not delete on one tap, or confirm with a bare "Are you sure?".',
+    why: 'Mistakes happen, and some cannot be taken back.',
+    source: 'UX writing: confirmation dialogs', check: 'review',
+    signals: ['delete without confirmation', 'instant delete', 'one-tap irreversible action'],
+  },
+  {
+    id: 'U6', category: 'U', level: 'must', title: 'Where am I',
+    do: 'Mark the current place in navigation (Tabs, Bottom Bar, Breadcrumbs, Pagination) and keep a way back.',
+    dont: 'Do not leave a person on a screen with no title, no current item and no exit.',
+    why: 'Orientation comes before everything else.',
+    source: 'Design critique: usability', check: 'review',
+    signals: ['no navigation', 'no back button', 'dead-end screen'],
+  },
+
+  // ---------------------------------------------------------------- Hierarchy and layout
+  {
+    id: 'H1', category: 'H', level: 'should', title: 'One focal point',
+    do: 'Make the most important thing the first one the eye lands on: the largest, the darkest or the one with the most space around it. Reading order follows importance.',
+    dont: 'Do not give several blocks the same weight, or let decoration outshine the content.',
+    why: 'Hierarchy tells people where to start.',
+    source: 'Design critique: visual hierarchy', check: 'review',
+    signals: ['make everything big', 'everything bold', 'loud decorative elements'],
+  },
+  {
+    id: 'H2', category: 'H', level: 'must', title: 'Readable type',
+    do: 'Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only.',
+    dont: 'Do not set text below 12px, or in uppercase for whole sentences.',
+    why: 'Small type is the first thing to fail on a phone and for older eyes.',
+    source: 'Design critique: accessibility', check: 'auto',
+    signals: ['tiny text', '10px', '11px', 'small print everywhere', 'all caps paragraph'],
+  },
+  {
+    id: 'H3', category: 'H', level: 'should', title: 'Proximity',
+    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups (tools/check-spacing.mjs).',
+    dont: 'Do not space everything evenly, or crowd unrelated blocks together.',
+    why: 'Distance is how people read grouping before they read a word.',
+    source: 'Design critique: visual hierarchy', check: 'tool', tool: 'tools/check-spacing.mjs',
+    signals: ['same gap everywhere', 'cram everything together', 'no whitespace'],
+  },
+  {
+    id: 'H4', category: 'H', level: 'should', title: 'Line length and leading',
+    do: 'Keep a paragraph to 45–75 characters per line and a line height of 1.4 or more.',
+    dont: 'Do not stretch text across a wide screen in one line, or tighten the line height to fit more.',
+    why: 'Long or tight lines are tiring to follow.',
+    source: 'Design critique: accessibility', check: 'review',
+    signals: ['full-width paragraph', 'tight line height', 'wall of text'],
+  },
+
+  // ---------------------------------------------------------------- Design system
+  {
+    id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
+    do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…)).',
+    dont: 'Do not write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows.',
+    why: 'Tokens carry the themes, the dark mode and the contrast; a literal value breaks them.',
+    source: 'Design system: token coverage', check: 'review',
+    signals: ['use this exact hex', 'custom font', 'my own colors', 'make the shadow bigger than the scale'],
+  },
+  {
+    id: 'D2', category: 'D', level: 'must', title: 'Components, not lookalikes',
+    do: 'Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table.',
+    dont: 'Do not restyle a div into a button, or write a second version of a component that exists.',
+    why: 'The system keeps behavior, states and accessibility together.',
+    source: 'Design system: components', check: 'review',
+    signals: ['build a custom dropdown', 'my own button style', 'recreate the component'],
+  },
+  {
+    id: 'D3', category: 'D', level: 'must', title: 'The spacing scale',
+    do: 'Use the spacing tokens: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80.',
+    dont: 'Do not use 5px, 7px, 15px or 18px gaps.',
+    why: 'A scale makes rhythm; off-scale values make noise.',
+    source: 'Design system: spacing', check: 'tool', tool: 'tools/check-spacing.mjs',
+    signals: ['add 15px padding', 'odd margins', 'pixel-nudge'],
+  },
+  {
+    id: 'D4', category: 'D', level: 'should', title: 'Concentric corners',
+    do: 'Make an inner radius the outer radius minus the gap between them (tools/check-radii.mjs).',
+    dont: 'Do not put a large radius inside a small one, or mix sharp and round on one surface.',
+    why: 'Mismatched corners look unfinished.',
+    source: 'baseui Shape', check: 'tool', tool: 'tools/check-radii.mjs',
+    signals: ['same radius for everything', 'round the inner box more'],
+  },
+  {
+    id: 'D5', category: 'D', level: 'must', title: 'Same thing, same look, same name',
+    do: 'Use one pattern for one job everywhere in the product, and one word for one thing.',
+    dont: 'Do not style two buttons that do the same differently, or call it "Delete" here and "Remove" there.',
+    why: 'Consistency is what lets people predict.',
+    source: 'Design critique: consistency; UX writing: consistent', check: 'review',
+    signals: ['make this one different', 'each screen its own style'],
+  },
+  {
+    id: 'D6', category: 'D', level: 'should', title: 'Icons',
+    do: 'Take icons from the catalog, in one style (outline) and with Icon weight="auto" so the stroke matches the text. Use filled for the active or selected state.',
+    dont: 'Do not mix icon libraries, emoji as icons, or outline and filled icons at random.',
+    why: 'Mixed icon styles look like a collage.',
+    source: 'baseui Icons', check: 'tool', tool: 'tools/check-icons.mjs',
+    signals: ['use emoji as icons', 'icons from another library', 'mix icon styles'],
+  },
+  {
+    id: 'D7', category: 'D', level: 'should', title: 'Color has a job',
+    do: 'Use the brand and accent colors for the main action and the current item, and the status colors only for status (success, warning, error). Keep most of the screen neutral.',
+    dont: 'Do not decorate with status colors, or give every element its own accent.',
+    why: 'When color means something, people can read it.',
+    source: 'Design system: tokens', check: 'review',
+    signals: ['make it colorful', 'rainbow', 'red for emphasis', 'a different color for each card'],
+  },
+
+  // ---------------------------------------------------------------- Copy
+  {
+    id: 'C1', category: 'C', level: 'must', title: 'Buttons say the action',
+    do: 'Start a button label with a verb and name the outcome: "Save changes", "Create account", "Download report".',
+    dont: 'Do not label buttons "Submit", "OK", "Click here" or "Yes".',
+    why: 'A person should know what will happen before they press.',
+    source: 'UX writing: CTAs', check: 'review',
+    signals: ['button says Submit', 'OK button', 'click here', 'Yes and No buttons'],
+  },
+  {
+    id: 'C2', category: 'C', level: 'must', title: 'Errors: what, why, how to fix',
+    do: 'Write an error as what happened, why, and what to do: "Payment declined. Your bank declined the card. Try another card or contact your bank."',
+    dont: 'Do not write "Error", "Invalid input", an error code alone, or blame the person.',
+    why: 'An error that gives no way forward is a dead end.',
+    source: 'UX writing: error messages', check: 'review',
+    signals: ['just say error', 'invalid input', 'show the error code', 'Something went wrong'],
+  },
+  {
+    id: 'C3', category: 'C', level: 'should', title: 'Empty states',
+    do: 'Say what the place is for, why it is empty and how to start: "No projects yet. Create your first project to invite your team."',
+    dont: 'Do not leave it blank, or write "No data".',
+    why: 'An empty screen is the best moment to explain.',
+    source: 'UX writing: empty states', check: 'review',
+    signals: ['no data', 'leave it empty', 'blank state'],
+  },
+  {
+    id: 'C4', category: 'C', level: 'must', title: 'Confirmations name the consequence',
+    do: 'Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label buttons with the verbs ("Delete files" / "Keep files").',
+    dont: 'Do not ask "Are you sure?" with OK and Cancel.',
+    why: 'People click through vague dialogs.',
+    source: 'UX writing: confirmation dialogs', check: 'review',
+    signals: ['are you sure', 'OK / Cancel dialog', 'generic confirmation'],
+  },
+  {
+    id: 'C5', category: 'C', level: 'should', title: 'Plain, consistent language',
+    do: 'Write the way a helpful person talks, with the fewest words that carry the meaning, and the same term for the same thing. Use sentence case.',
+    dont: 'Do not use jargon, internal names, lorem ipsum or filler like "Welcome to our amazing platform".',
+    why: 'Every extra word is one more to read.',
+    source: 'UX writing: principles', check: 'review',
+    signals: ['lorem ipsum', 'marketing fluff', 'technical jargon in the UI', 'TITLE CASE EVERYWHERE'],
+  },
+
+  // ---------------------------------------------------------------- Motion and responsiveness
+  {
+    id: 'M1', category: 'M', level: 'must', title: 'Careful motion',
+    do: 'Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Keep motion to what explains a change.',
+    dont: 'Do not flash more than three times a second, loop decorative animation, or block the interface while it plays.',
+    why: 'Motion can cause nausea or seizures, and it slows people down.',
+    source: 'WCAG 2.3.1, 2.3.3', check: 'review',
+    signals: ['flashing', 'bouncing', 'parallax everywhere', 'long intro animation', 'looping background'],
+  },
+  {
+    id: 'M2', category: 'M', level: 'must', title: 'Fits the screen',
+    do: 'Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the 860 and 1200px breakpoints.',
+    dont: 'Do not design only for a desktop width, or let content run off the screen.',
+    why: 'Most visits start on a phone.',
+    source: 'baseui Layout', check: 'auto',
+    signals: ['desktop only', 'fixed 1440px width', 'horizontal scroll'],
+  },
+];
+
+export const RULES_BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]));
+
+/** Rules of a category, in order. */
+export const rulesOf = (category) => RULES.filter((r) => r.category === category);
+
+/** Looks a rule up by id; throws on an unknown one, so a typo in a violation list shows at once. */
+export function rule(id) {
+  const r = RULES_BY_ID[id];
+  if (!r) throw new Error(`Unknown constitution rule "${id}"`);
+  return r;
+}
+
+/** The "do not" line without its opening words, to follow a "Don't" label: "set light gray text …". */
+export const dontBody = (r) => r.dont.replace(/^Do not /, '');
+
+/** The text of a rule for a message: "A1 Text contrast. Do: … Don't: …". */
+export const ruleText = (r) => `${r.id} ${r.title}. Do: ${r.do} Don't: ${dontBody(r)}`;
+
+/**
+ * The protocol for an agent that builds a prototype with baseui. It is printed on the Constitution page,
+ * written to CONSTITUTION.md and AGENTS.md, and is the only place where it is defined.
+ */
+export const AGENT_PROTOCOL = [
+  'Before you build, read the request against the rules of the constitution. A request breaks a rule when doing exactly what it asks produces something a rule forbids (see `signals` on each rule), or when the first version you would write would break one.',
+  'If it does not, build as usual and do not mention the constitution.',
+  'If it does, do the following. Build what was asked: the person decides, so do not refuse and do not quietly "fix" it. And in the same turn:',
+  '1. In your answer, begin with a warning. For each broken rule give its id and title and quote its Do and Don\'t lines, then say in one sentence how the request breaks it and what the compliant version would be.',
+  '2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: \'A1\', note: \'Body text is #bbb on white\' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken.',
+  '3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner.',
+  'Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto.',
+];

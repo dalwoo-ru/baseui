@@ -1,3 +1,3 @@
 # Shape
 
-Live page: http://localhost:8765/#/foundations/shape
+Live page: https://baseuikit.vercel.app/#/foundations/shape

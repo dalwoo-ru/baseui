@@ -5,5 +5,6 @@ Type styles for headings and text.
 ## Examples
 
 - Scale
+- Scale_
 
-Live page: http://localhost:8765/#/foundations/typography
+Live page: https://baseuikit.vercel.app/#/foundations/typography

@@ -20,6 +20,7 @@ export default [
     items: [
       { title: 'All Tokens', file: F('AllTokens'), icon: 'Hash01' },
       { title: 'Color', file: F('Color'), icon: 'Droplets01' },
+      { title: 'Constitution', file: F('Constitution'), icon: 'Scales01', lead: 'The design rules to follow so that an interface is at least acceptable: what to do and what not to do.' },
       { title: 'Focus', file: F('Focus'), icon: 'Scan' },
       { title: 'Icons', file: F('Icons'), icon: 'Star01', lead: 'The icon catalog. Choose outline or filled, and the stroke width for outline.' },
       { title: 'Layout', file: F('Layout'), icon: 'LayoutGrid01' },
@@ -36,6 +37,7 @@ export default [
       { title: 'Avatar', file: N('Avatar'), examples: [{ title: 'Avatar Status Dot', file: N('AvatarStatusDot') }], children: [{ title: 'Avatar Group', file: N('AvatarGroup'), examples: [{ title: 'Avatar Group Overflow', file: N('AvatarGroupOverflow') }] }] },
       { title: 'Badge', file: N('Badge') },
       { title: 'Banner', file: N('Banner') },
+      { title: 'Constitution Banner', file: N('ConstitutionBanner'), lead: 'The strip across the top of a prototype that warns it breaks the design constitution.' },
       { title: 'Breadcrumbs', file: N('Breadcrumbs') },
       { title: 'Button', file: N('Button'), children: [{ title: 'Icon Button', file: N('IconButton') }] },
       { title: 'Card', file: N('Card'), children: [{ title: 'Clickable Card', file: N('ClickableCard') }, { title: 'Selectable Card', file: N('SelectableCard') }] },

@@ -16,4 +16,4 @@ A floating panel anchored to a trigger. It opens over the page (drawn in the bod
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animation of opening and closing: off, basic (a quick fade), or enhanced (the panel grows from its trigger and plays out when it closes); by default the Animations setting of the theme |
 | `glass` | `boolean` | `theme` | Translucent, blurred panel; true or false overrides the Glass setting of the theme |
 
-Live page: http://localhost:8765/#/components/popover
+Live page: https://baseuikit.vercel.app/#/components/popover

@@ -18,4 +18,4 @@ A button with only an icon.
 
 - Variants
 
-Live page: http://localhost:8765/#/components/icon-button
+Live page: https://baseuikit.vercel.app/#/components/icon-button

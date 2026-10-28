@@ -1,0 +1,151 @@
+// auditConstitution(): finds the violations of the constitution that a script can see in a rendered page
+// (the rules with check: 'auto' in rules.js). It reads computed styles and geometry, so run it in a browser,
+// or in jsdom for the rules that do not need layout. It is a floor, not a review: a clean audit does not mean a good interface.
+import { RULES_BY_ID } from './rules.js';
+
+const INTERACTIVE = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+const MIN_TARGET = 44;
+const MIN_FONT = 12;
+
+function parseColor(value) {
+  if (!value || value === 'transparent') return null;
+  let m = value.match(/^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
+  if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : +m[4] };
+  m = value.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/);
+  if (m) return { r: +m[1] * 255, g: +m[2] * 255, b: +m[3] * 255, a: m[4] === undefined ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : +m[4] };
+  return null;
+}
+const over = (top, under) => {
+  const a = top.a + under.a * (1 - top.a);
+  if (a === 0) return { r: 0, g: 0, b: 0, a: 0 };
+  const mix = (t, u) => (t * top.a + u * under.a * (1 - top.a)) / a;
+  return { r: mix(top.r, under.r), g: mix(top.g, under.g), b: mix(top.b, under.b), a };
+};
+const luminance = ({ r, g, b }) => {
+  const f = (v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+export const contrastRatio = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+/** The color behind an element: its ancestors' backgrounds laid over each other. null when an image or a gradient is behind it. */
+function backgroundOf(el, win) {
+  const layers = [];
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    const cs = win.getComputedStyle(node);
+    if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+    const c = parseColor(cs.backgroundColor);
+    if (c && c.a > 0) { layers.push(c); if (c.a === 1) break; }
+  }
+  let base = { r: 255, g: 255, b: 255, a: 1 };
+  for (const layer of layers.reverse()) base = over(layer, base);
+  return base;
+}
+
+const visible = (el, win) => {
+  for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+    const cs = win.getComputedStyle(node);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+  }
+  return true;
+};
+const isDisabled = (el) => el.closest('[disabled], [aria-disabled="true"], [data-disabled], .bui-switch--disabled') !== null;
+const describeEl = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${typeof el.className === 'string' && el.className ? `.${el.className.trim().split(/\s+/)[0]}` : ''}`;
+const nameOf = (el) => {
+  if (el.getAttribute('aria-label')?.trim()) return true;
+  const by = el.getAttribute('aria-labelledby');
+  if (by && by.split(/\s+/).some((id) => el.ownerDocument.getElementById(id)?.textContent.trim())) return true;
+  if (el.labels && [...el.labels].some((l) => l.textContent.trim())) return true;
+  if (el.closest('label')?.textContent.trim()) return true;
+  if (el.getAttribute('title')?.trim()) return true;
+  return false;
+};
+
+/**
+ * Audits a rendered page (or a subtree) and returns one entry per broken rule:
+ * [{ id, note, count, elements }] where note is ready for a ConstitutionBanner.
+ * options.touch: check touch targets (default: when the viewport is 860px wide or less).
+ */
+export function auditConstitution(root = typeof document === 'undefined' ? null : document.body, options = {}) {
+  if (!root) return [];
+  /** @type {Document} */
+  const doc = /** @type {any} */ (root.ownerDocument || root);
+  const win = doc.defaultView;
+  const found = new Map();
+  const add = (id, el, note) => {
+    if (!RULES_BY_ID[id]) throw new Error(`Unknown rule ${id}`);
+    const entry = found.get(id) || { id, notes: [], elements: [] };
+    entry.elements.push(el);
+    if (entry.notes.length < 3) entry.notes.push(note);
+    found.set(id, entry);
+  };
+  const all = [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-constitution-banner], script, style'));
+  const touch = options.touch ?? (win.innerWidth > 0 && win.innerWidth <= 860);
+
+  for (const el of /** @type {any[]} */ (all)) {
+    if (!visible(el, win)) continue;
+    const cs = win.getComputedStyle(el);
+    const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+
+    if (hasText) {
+      // A1 contrast, H2 size
+      // jsdom leaves em and keyword sizes unresolved; a browser always returns px
+      const size = cs.fontSize.endsWith('px') ? parseFloat(cs.fontSize) : NaN;
+      if (size < MIN_FONT) add('H2', el, `${describeEl(el)} is ${size}px`);
+      const fg = parseColor(cs.color);
+      const bg = backgroundOf(el, win);
+      if (fg && bg && !isDisabled(el)) {
+        const solid = fg.a < 1 ? over(fg, bg) : fg;
+        const ratio = contrastRatio(solid, bg);
+        const large = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700);
+        const need = large ? 3 : 4.5;
+        if (ratio < need) add('A1', el, `${describeEl(el)} has contrast ${ratio.toFixed(1)}:1, needs ${need}:1`);
+      }
+    }
+
+    // A7 images
+    if (el.tagName === 'IMG' && !el.hasAttribute('alt')) add('A7', el, `${describeEl(el)} has no alt`);
+
+    // A6 names
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|submit|button|reset|image)$/.test(el.type || '') && !nameOf(el)) {
+      add('A6', el, `${describeEl(el)} has no label${el.getAttribute('placeholder') ? ' (the placeholder is not one)' : ''}`);
+    }
+    if ((el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') && !el.textContent.trim() && !nameOf(el)) add('A6', el, `${describeEl(el)} has no name`);
+
+    // A3 touch targets
+    if (touch && el.matches(INTERACTIVE) && !isDisabled(el)) {
+      // a field's input sits inside a larger tappable cell (a label, or the system's field cell): that is the target
+      const hit = /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? el.closest('label, [data-slot$="-cell"]') || el : el;
+      const r = hit.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && (r.width < MIN_TARGET || r.height < MIN_TARGET) && !(el.type === 'checkbox' || el.type === 'radio') && !el.closest('label')) {
+        add('A3', el, `${describeEl(el)} is ${Math.round(r.width)}×${Math.round(r.height)}px`);
+      }
+    }
+  }
+
+  // A9 structure: one h1, no skipped levels
+  const headings = [...root.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => visible(h, win));
+  const level = (h) => Number(h.tagName[1]) || Number(h.getAttribute('aria-level')) || 2;
+  if (headings.filter((h) => level(h) === 1).length > 1) add('A9', headings.find((h) => level(h) === 1), 'More than one h1');
+  headings.forEach((h, i) => {
+    const prev = i ? level(headings[i - 1]) : 0;
+    if (i && level(h) > prev + 1) add('A9', h, `h${prev} is followed by h${level(h)}`);
+  });
+
+  // U1 one primary action per container
+  const groups = new Map();
+  for (const b of root.querySelectorAll('[data-variant="primary"]')) {
+    if (!visible(b, win) || isDisabled(b)) continue;
+    const scope = b.closest('[role="dialog"], .bui-card, form, section, article, main') || root;
+    groups.set(scope, [...(groups.get(scope) || []), b]);
+  }
+  for (const [, buttons] of groups) if (buttons.length > 1) add('U1', buttons[1], `${buttons.length} primary buttons in one place`);
+
+  // M2 horizontal scroll
+  const scroller = doc.documentElement;
+  if (root === doc.body && scroller.scrollWidth > scroller.clientWidth + 1) add('M2', scroller, `the page scrolls sideways (${scroller.scrollWidth}px in ${scroller.clientWidth}px)`);
+
+  return [...found.values()].map(({ id, notes, elements }) => ({ id, note: notes.join('; ') + (elements.length > notes.length ? ` and ${elements.length - notes.length} more` : ''), count: elements.length, elements }));
+}

@@ -24,6 +24,8 @@ A row with an icon or avatar, text, details and a control: the Avatar, Switch, C
 | `active` | `boolean` | `false` | The current item: a filled background and `aria-current` on an interactive row |
 | `disabled` | `boolean` | `false` | An inactive row: muted texts, no clicks, the control is inert |
 | `onClick` | `(event) => void` | — | Click handler: makes the row a button; with `items` it is called before expanding |
+| `className` | `string` | — | Extra class on the root `<li>` (merged) |
+| `ref` | `Ref<HTMLLIElement>` | — | Ref to the root `<li>` |
 
 ## Examples
 
@@ -33,4 +35,4 @@ A row with an icon or avatar, text, details and a control: the Avatar, Switch, C
 - States
 - Trailing
 
-Live page: http://localhost:8765/#/components/list-item
+Live page: https://baseuikit.vercel.app/#/components/list-item

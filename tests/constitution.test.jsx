@@ -1,0 +1,148 @@
+// The constitution: its data is consistent, the audit finds what it claims to, the banner shows it.
+import { existsSync } from 'node:fs';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, test } from 'vitest';
+import { AGENT_PROTOCOL, CATEGORIES, RULES, RULES_BY_ID, rule } from '../src/constitution/rules.js';
+import { auditConstitution, contrastRatio } from '../src/constitution/audit.js';
+import { Button, ConstitutionBanner } from '../src/index.jsx';
+
+describe('rules', () => {
+  test('ids are unique and belong to a category', () => {
+    expect(new Set(RULES.map((r) => r.id)).size).toBe(RULES.length);
+    for (const r of RULES) expect(CATEGORIES.some((c) => c.id === r.category && r.id.startsWith(c.id))).toBe(true);
+  });
+  test('every rule says what to do and what not to do, and why', () => {
+    for (const r of RULES) {
+      expect(['must', 'should']).toContain(r.level);
+      expect(['auto', 'tool', 'review']).toContain(r.check);
+      for (const key of ['title', 'do', 'dont', 'why', 'source']) expect(r[key], `${r.id}.${key}`).toBeTruthy();
+      expect(r.dont.startsWith('Do not ') || r.dont.startsWith('Do not'), `${r.id} dont starts with "Do not"`).toBe(true);
+      expect(r.signals.length, `${r.id} signals`).toBeGreaterThan(0);
+    }
+  });
+  test('a rule checked by a tool names a tool that exists', () => {
+    for (const r of RULES.filter((x) => x.check === 'tool')) expect(existsSync(r.tool), r.tool).toBe(true);
+  });
+  test('rule() throws on an unknown id', () => {
+    expect(rule('A1').title).toBe('Text contrast');
+    expect(() => rule('Z9')).toThrow(/Unknown/);
+  });
+  test('the protocol asks for an answer warning, a banner at the top and no refusal', () => {
+    const text = AGENT_PROTOCOL.join(' ');
+    expect(text).toMatch(/begin with a warning/);
+    expect(text).toMatch(/ConstitutionBanner/);
+    expect(text).toMatch(/at the very top/);
+    expect(text).toMatch(/do not refuse/);
+  });
+});
+
+describe('contrastRatio', () => {
+  test('black on white is 21:1, same color is 1:1', () => {
+    expect(contrastRatio({ r: 0, g: 0, b: 0 }, { r: 255, g: 255, b: 255 })).toBeCloseTo(21, 0);
+    expect(contrastRatio({ r: 9, g: 9, b: 9 }, { r: 9, g: 9, b: 9 })).toBe(1);
+  });
+});
+
+describe('auditConstitution', () => {
+  const audit = (html, options) => {
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = auditConstitution(host, { touch: false, ...options });
+    host.remove();
+    return Object.fromEntries(found.map((f) => [f.id, f]));
+  };
+  test('finds light gray text on white (A1) and tiny text (H2)', () => {
+    const found = audit('<p style="color:#bbbbbb;font-size:16px">Faint</p><p style="color:#171717;font-size:10px">Tiny</p>');
+    expect(found.A1.note).toMatch(/contrast 1\.\d:1/);
+    expect(found.H2.note).toMatch(/10px/);
+  });
+  test('accepts text with enough contrast, large text at 3:1 and disabled text', () => {
+    const found = audit('<p style="color:#5f6877">Secondary</p><h2 style="color:#8a8f99;font-size:28px">Large</h2><button disabled style="color:#babfca">Off</button>');
+    expect(found.A1).toBeUndefined();
+  });
+  test('uses the background behind the text', () => {
+    expect(audit('<div style="background:#171717"><p style="color:#ffffff">On dark</p></div>').A1).toBeUndefined();
+    expect(audit('<div style="background:#171717"><p style="color:#222222">Dark on dark</p></div>').A1).toBeDefined();
+  });
+  test('finds an image without alt (A7) and accepts an empty alt', () => {
+    expect(audit('<img src="a.png">').A7).toBeDefined();
+    expect(audit('<img src="a.png" alt="">').A7).toBeUndefined();
+  });
+  test('finds an input without a label (A6); a label, aria-label or wrapping label is enough', () => {
+    expect(audit('<input placeholder="Email">').A6.note).toMatch(/placeholder is not one/);
+    expect(audit('<label for="e">Email</label><input id="e">').A6).toBeUndefined();
+    expect(audit('<input aria-label="Email">').A6).toBeUndefined();
+    expect(audit('<label>Email <input></label>').A6).toBeUndefined();
+  });
+  test('finds a button with no name (A6)', () => {
+    expect(audit('<button><svg></svg></button>').A6).toBeDefined();
+    expect(audit('<button aria-label="Close"><svg></svg></button>').A6).toBeUndefined();
+  });
+  test('finds a skipped heading level and a second h1 (A9)', () => {
+    expect(audit('<h1>A</h1><h3>B</h3>').A9.note).toMatch(/h1 is followed by h3/);
+    expect(audit('<h1>A</h1><h1>B</h1>').A9.note).toMatch(/More than one h1/);
+    expect(audit('<h1>A</h1><h2>B</h2><h3>C</h3>').A9).toBeUndefined();
+  });
+  test('finds several primary buttons in one place (U1)', () => {
+    expect(audit('<section><button data-variant="primary">A</button><button data-variant="primary">B</button></section>').U1).toBeDefined();
+    expect(audit('<section><button data-variant="primary">A</button><button data-variant="secondary">B</button></section>').U1).toBeUndefined();
+  });
+  test('entries carry the elements and a count', () => {
+    const found = audit('<img src="a"><img src="b">');
+    expect(found.A7.count).toBe(2);
+    expect(found.A7.elements).toHaveLength(2);
+  });
+  test('a page made of the system passes the rules it can check', () => {
+    const { container } = render(
+      <main>
+        <h1>Title</h1>
+        <Button variant="primary" label="Save changes" />
+        <Button variant="secondary" label="Cancel" />
+      </main>,
+    );
+    const found = auditConstitution(container, { touch: false });
+    expect(found.map((f) => f.id)).toEqual([]);
+  });
+});
+
+describe('ConstitutionBanner', () => {
+  test('renders nothing without violations', () => {
+    const { container } = render(<ConstitutionBanner violations={[]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+  test('names the rules and links to the constitution', () => {
+    render(<ConstitutionBanner violations={['A1', { id: 'H2', note: 'Captions are 10px' }]} />);
+    const banner = screen.getByRole('region', { name: 'Design constitution warning' });
+    expect(banner).toHaveTextContent('2 rules of the design constitution are broken');
+    expect(banner).toHaveTextContent('A1 · H2');
+    expect(screen.getByRole('link', { name: 'Read the constitution' })).toHaveAttribute('href', expect.stringContaining('constitution'));
+  });
+  test('details open to the Do and Don’t lines and the note', async () => {
+    render(<ConstitutionBanner violations={[{ id: 'A5', note: 'outline: none on buttons' }]} />);
+    expect(screen.queryByText(/outline: none on buttons/)).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Details' }));
+    expect(screen.getByText('outline: none on buttons')).toBeInTheDocument();
+    expect(screen.getByText(RULES_BY_ID.A5.do)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hide details' })).toHaveAttribute('aria-expanded', 'true');
+  });
+  test('cannot be dismissed: there is no close button', () => {
+    render(<ConstitutionBanner violations={['A1']} defaultOpen />);
+    expect(screen.queryByRole('button', { name: /close|dismiss/i })).toBeNull();
+  });
+  test('an unknown id is an error', () => {
+    expect(() => render(<ConstitutionBanner violations={['Z9']} />)).toThrow(/Unknown/);
+  });
+  test('audit adds what the page breaks, without the banner auditing itself', async () => {
+    render(
+      <div>
+        <ConstitutionBanner audit violations={['D1']} />
+        <img src="x.png" />
+      </div>,
+    );
+    await waitFor(() => expect(screen.getByRole('region')).toHaveTextContent('A7'), { timeout: 3000 });
+    expect(screen.getByRole('region')).toHaveTextContent('D1');
+    expect(screen.getByRole('region')).not.toHaveTextContent('2 rules'.replace('2', '9'));
+  });
+});

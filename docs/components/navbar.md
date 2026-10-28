@@ -21,4 +21,4 @@ The bar at the top of a mobile screen.
 
 - Variants
 
-Live page: http://localhost:8765/#/components/navbar
+Live page: https://baseuikit.vercel.app/#/components/navbar

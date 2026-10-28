@@ -29,4 +29,4 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 - Variants
 - Width
 
-Live page: http://localhost:8765/#/components/button
+Live page: https://baseuikit.vercel.app/#/components/button

@@ -25,4 +25,4 @@ A person or entity shown as an image, initials or a placeholder.
 - Sizes
 - Status
 
-Live page: http://localhost:8765/#/components/avatar
+Live page: https://baseuikit.vercel.app/#/components/avatar

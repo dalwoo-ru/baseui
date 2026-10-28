@@ -20,4 +20,4 @@ Containers that arrange content with consistent spacing.
 - Horizontal Stack
 - Vertical Stack
 
-Live page: http://localhost:8765/#/components/layout
+Live page: https://baseuikit.vercel.app/#/components/layout

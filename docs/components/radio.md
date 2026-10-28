@@ -1,8 +1,6 @@
 # Radio
 
-A group of radio buttons on top of Base UI RadioGroup: the value is the `value` of the selected option.
-The error is a message under the group (the circles do not turn red, like the Group node in Figma).
-In forms the props are set by `RadioGroupField` from `@baseui/ui/rhf/RadioGroup`.
+A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.
 
 Radio buttons for choosing one option from a list.
 
@@ -10,21 +8,24 @@ Radio buttons for choosing one option from a list.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` | — | Group title. |
-| `options` | `RadioGroupOption[]` | — | Group options. |
-| `caption` | `ReactNode` | — | Caption under the group (Caption). |
-| `error` | `ReactNode` | — | Error text under the group (overrides `caption`). The circles do NOT turn red: only the message. |
-| `value` | `string \| null` | — | Selected value (controlled mode). `null` means nothing is selected. |
-| `defaultValue` | `string` | — | Initial value (uncontrolled mode). |
-| `onValueChange` | `(value: string) => void` | — | Called with the value of the selected option. |
-| `className` | `string` | — | Extra class on the wrapper (merged). |
-| `ref` | `Ref<HTMLDivElement>` | — | Ref to the group root element (`<div role="radiogroup">`). |
+| `title` | `ReactNode` | — | Group title |
+| `options` | `Array<{ value: string; label: ReactNode; disabled?: boolean }>` | — | The radio buttons of the group |
+| `value` | `string \| null` | — | Selected value (controlled); null means nothing is selected |
+| `defaultValue` | `string` | — | Initial value (uncontrolled) |
+| `onValueChange` | `(value: string) => void` | — | Called with the value of the selected option |
+| `caption` | `ReactNode` | — | Caption under the group |
+| `error` | `ReactNode` | — | Error text under the group (replaces the caption). The circles do not turn red: only the message |
+| `size` | `'sm' \| 'md'` | `'md'` | sm is a 20px control with a 14px label; md is 24px with a 16px label |
+| `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animations: off, basic (the state changes at once), or enhanced (the check mark is drawn, the box and the dot pop); by default the Animations setting of the theme |
+| `disabled` | `boolean` | `false` | Disables every radio of the group |
+| `className` | `string` | — | Extra class on the wrapper (merged) |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref to the group (`<div role="radiogroup">`) |
 
 ## Examples
 
-- Disabled Checked
+- Locked
 - States
 - With Caption
 - With Error
 
-Live page: http://localhost:8765/#/components/radio
+Live page: https://baseuikit.vercel.app/#/components/radio

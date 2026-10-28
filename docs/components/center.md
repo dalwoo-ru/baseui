@@ -8,4 +8,4 @@ Centers its content.
 | --- | --- | --- | --- |
 | `as` | `ElementType` | `'div'` | HTML tag. |
 
-Live page: http://localhost:8765/#/components/center
+Live page: https://baseuikit.vercel.app/#/components/center

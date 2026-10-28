@@ -17,4 +17,4 @@ An inline message with a status.
 - Dismissable
 - Statuses
 
-Live page: http://localhost:8765/#/components/banner
+Live page: https://baseuikit.vercel.app/#/components/banner

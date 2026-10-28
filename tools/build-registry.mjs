@@ -34,7 +34,7 @@ const sourceFiles = async (dir) => {
   return names.filter((f) => !(f.endsWith('.js') && names.includes(`${f}x`))).sort().map((f) => `${dir}/${f}`);
 };
 const components = await sourceFiles('src/components');
-const shared = (await sourceFiles('src')).filter((f) => !['src/index.js', 'src/index.jsx', 'src/base.js', 'src/base.jsx'].includes(f));
+const shared = [...(await sourceFiles('src')), ...(await sourceFiles('src/constitution'))].filter((f) => !['src/index.js', 'src/index.jsx', 'src/base.js', 'src/base.jsx'].includes(f));
 const iconChunks = new Set();
 for (const entry of ['lib/line-HpXc8B8J.js', 'lib/solid-BKvSM0yD.js']) {
   const stack = [entry];
@@ -50,9 +50,10 @@ for (const entry of ['lib/line-HpXc8B8J.js', 'lib/solid-BKvSM0yD.js']) {
 }
 const icons = [...iconChunks].sort();
 const core = shared;
+const constitution = ['CONSTITUTION.md'];
 const styles = ['tokens.css', 'src/components.css', 'tailwind.css'];
 
-const groupOf = (file) => (components.includes(file) ? nameOf(file.split('/').pop()) : icons.includes(file) ? 'baseui-icons' : styles.includes(file) ? 'baseui-styles' : 'baseui-core');
+const groupOf = (file) => (components.includes(file) ? nameOf(file.split('/').pop()) : icons.includes(file) ? 'baseui-icons' : styles.includes(file) ? 'baseui-styles' : constitution.includes(file) ? 'baseui-constitution' : 'baseui-core');
 const fileEntry = async (path, type) => ({ path, type, target: `~/baseui/${path}`, content: await readFile(join(root, path), 'utf8') });
 
 async function item(name, type, files, extra = {}) {
@@ -83,13 +84,14 @@ const emit = async (it) => {
 await emit(await item('baseui-core', 'registry:lib', core, { title: 'baseui core', description: 'The shared code every component imports: React access, describe(), theme flags, floating and highlight hooks, the icon weight rule.' }));
 await emit(await item('baseui-styles', 'registry:file', styles, { title: 'baseui styles', description: 'Tokens, component styles and the Tailwind v4 theme (tailwind.css). Import tokens.css and src/components.css once and set data-theme="light|dark" on <html>. Fonts: the tokens use Geist; load it yourself.' }));
 await emit(await item('baseui-icons', 'registry:lib', icons, { title: 'baseui icons', description: 'The icon catalog: outline (line) and filled (solid) bundles used by Icon.' }));
+await emit(await item('baseui-constitution', 'registry:file', constitution, { title: 'baseui constitution', description: 'The design rules and the protocol for agents that build prototypes: warn in the answer and put a ConstitutionBanner across the top when a request breaks a rule. Point your AGENTS.md at it.' }));
 for (const f of components) {
   const src = await readFile(join(root, f), 'utf8');
   const exported = [...src.matchAll(/export (?:function|const|class) ([A-Z]\w*)/g)].map((m) => m[1]);
   const base = f.split('/').pop().replace(/\.jsx?$/, '');
   const description = (src.match(/describe\(\s*\w+,\s*(['"`])((?:\\.|(?!\1).)*)\1/) || [])[2] || '';
   const it = await item(nameOf(base), 'registry:ui', [f], { title: exported.find((n) => n === base) || exported[0] || base, description: description.replace(/\\'/g, "'") });
-  it.registryDependencies = [...new Set([url('baseui-core'), url('baseui-styles'), ...it.registryDependencies])];
+  it.registryDependencies = [...new Set([url('baseui-core'), url('baseui-styles'), ...it.registryDependencies, ...(base === 'ConstitutionBanner' ? [url('baseui-constitution')] : [])])];
   await emit(it);
 }
 const registry = { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'baseui', homepage: 'https://baseuikit.vercel.app', items: index.sort((a, b) => a.name.localeCompare(b.name)) };

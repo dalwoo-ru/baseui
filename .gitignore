@@ -37,6 +37,7 @@ src/components/Chip.js
 src/components/ChipGroup.js
 src/components/ChoiceSheet.js
 src/components/Collapsible.js
+src/components/ConstitutionBanner.js
 src/components/Divider.js
 src/components/Dropdown.js
 src/components/FieldShell.js
@@ -69,6 +70,7 @@ src/components/Tooltip.js
 src/components/dropdown-parts.js
 src/foundations/AllTokens.stories.js
 src/foundations/Color.stories.js
+src/foundations/Constitution.stories.js
 src/foundations/Focus.stories.js
 src/foundations/Icons.stories.js
 src/foundations/Layout.stories.js
@@ -101,6 +103,7 @@ src/stories/ChipGroup.stories.js
 src/stories/ClickableCard.stories.js
 src/stories/Collapsible.stories.js
 src/stories/CollapsibleGroup.stories.js
+src/stories/ConstitutionBanner.stories.js
 src/stories/DatePicker.stories.js
 src/stories/Divider.stories.js
 src/stories/Dropdown.stories.js

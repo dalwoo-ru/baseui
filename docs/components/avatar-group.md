@@ -14,4 +14,4 @@ A row of overlapping avatars.
 
 - Sizes
 
-Live page: http://localhost:8765/#/components/avatar-group
+Live page: https://baseuikit.vercel.app/#/components/avatar-group

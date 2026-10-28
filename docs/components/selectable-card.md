@@ -23,4 +23,4 @@ A card that can be selected, like a checkbox.
 
 - Group
 
-Live page: http://localhost:8765/#/components/selectable-card
+Live page: https://baseuikit.vercel.app/#/components/selectable-card

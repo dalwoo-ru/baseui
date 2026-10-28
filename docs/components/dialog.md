@@ -1,7 +1,6 @@
 # Dialog
 
-A universal modal window on top of Base UI Dialog.
-On mobile it sticks to the bottom, on desktop it centers automatically.
+The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.
 
 A modal window for focused content. On small screens it becomes a bottom sheet.
 
@@ -9,27 +8,30 @@ A modal window for focused content. On small screens it becomes a bottom sheet.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` | — | Modal window title. |
-| `subtitle` | `ReactNode` | — | Subtitle. Shown only together with title and always takes one line. |
-| `header` | `(typeof MODAL_HEADER)[keyof typeof MODAL_HEADER] \| false` | `'close'` | Header variant. @default 'close' |
-| `height` | `'content' \| 'viewport'` | `'content'` | Height by content or the whole available viewport. @default 'content' |
-| `children` | `ReactNode` | — | Main content of the modal window. |
-| `primaryAction` | `ReactNode` | — | Any primary action button, usually Button variant="primary". |
-| `secondaryAction` | `ReactNode` | — | Any secondary action button, usually Button variant="secondary". |
-| `onBack` | `() => void` | — | Handler of the “Back” button for header="close-and-back". |
-| `swipeToClose` | `boolean` | `true` | Swipe down on the header to close the bottom sheet (touch and mouse drag, narrow screens only). @default true |
-| `closeLabel` | `string` | `'Close'` | Accessible name of the close button. @default 'Close' |
-| `backLabel` | `string` | `'Back'` | Accessible name of the “Back” button. @default 'Back' |
-| `aria-label` | `string` | — | Accessible name of the dialog when there is no visual title. |
-| `className` | `string` | — | Extra class of the popup. |
-| `contentClassName` | `string` | — | Extra class of the content part. |
-| `portalContainer` | `Dialog.Portal.Props['container']` | — | Container for the React Portal. body by default. |
-| `keepMounted` | `boolean` | — | Keep the Portal mounted after closing. @default false |
-| `initialFocus` | `Dialog.Popup.Props['initialFocus']` | — | Initial focus after opening. |
-| `finalFocus` | `Dialog.Popup.Props['finalFocus']` | — | Focus after closing. |
-| `ref` | `Ref<HTMLDivElement>` | — | Ref to the popup. |
-| `defaultOpen` | `` | `false` |  |
-| `modal` | `` | `true` |  |
+| `open` | `boolean` | — | Open state (controlled) |
+| `defaultOpen` | `boolean` | `false` | Initially open (uncontrolled) |
+| `onOpenChange` | `(open: boolean, details) => void` | — | Called when the dialog opens or closes |
+| `title` | `ReactNode` | — | Title of the window |
+| `subtitle` | `ReactNode` | — | Subtitle. Shown only together with the title and always takes one line |
+| `header` | `'close' \| 'close-and-back' \| 'title-only' \| false` | `'close'` | Header variant: close, back and close, title only, or no header |
+| `height` | `'content' \| 'viewport'` | `'content'` | Height by content or the whole available viewport |
+| `floating` | `boolean` | `theme` | A floating sheet on small screens: margins at the bottom and the sides, rounded on every side; by default it follows the Floating setting of the theme. On a wide screen the dialog already floats in the middle |
+| `children` | `ReactNode` | — | Main content of the window |
+| `primaryAction` | `ReactNode` | — | The primary action, usually a Button with variant="primary" |
+| `secondaryAction` | `ReactNode` | — | The secondary action, usually a Button with variant="secondary" |
+| `onBack` | `() => void` | — | Handler of the back button for header="close-and-back" |
+| `swipeToClose` | `boolean` | `true` | Swipe down on the header to close the bottom sheet (touch and mouse drag, narrow screens only) |
+| `closeLabel` | `string` | `'Close'` | Accessible name of the close button |
+| `backLabel` | `string` | `'Back'` | Accessible name of the back button |
+| `aria-label` | `string` | — | Accessible name of the dialog when there is no visual title |
+| `className` | `string` | — | Extra class of the popup |
+| `contentClassName` | `string` | — | Extra class of the content part |
+| `portalContainer` | `HTMLElement` | — | Container of the portal; the body by default |
+| `keepMounted` | `boolean` | — | Keep the portal mounted after closing |
+| `initialFocus` | `RefObject \| boolean \| function` | — | Initial focus after opening |
+| `finalFocus` | `RefObject \| boolean \| function` | — | Focus after closing |
+| `modal` | `boolean` | `true` | Block the page behind the dialog |
+| `ref` | `Ref<HTMLDivElement>` | — | Ref to the popup |
 
 ## Examples
 
@@ -40,4 +42,4 @@ A modal window for focused content. On small screens it becomes a bottom sheet.
 - Viewport
 - Without Header
 
-Live page: http://localhost:8765/#/components/dialog
+Live page: https://baseuikit.vercel.app/#/components/dialog
