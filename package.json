@@ -5,11 +5,19 @@
   "type": "module",
   "license": "UNLICENSED",
   "devDependencies": {
+    "@babel/parser": "^8.0.8",
+    "@babel/types": "^8.0.8",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
+    "jsdom": "^29.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^5.9.3"
+    "recast": "^0.24.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
   },
   "main": "./src/index.js",
   "module": "./src/index.js",
@@ -61,6 +69,7 @@
     "vendor": "node tools/build-vendor.mjs",
     "registry": "node tools/build-registry.mjs",
     "types": "node tools/build-types.mjs",
-    "build": "npm run registry && npm run types"
+    "build": "npm run registry && npm run types",
+    "test": "vitest run"
   }
 }

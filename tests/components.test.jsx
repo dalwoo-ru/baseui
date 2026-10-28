@@ -1,0 +1,194 @@
+// Behaviour of the main components: what a user does and what the component reports.
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, test, vi } from 'vitest';
+import { Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.js';
+
+describe('Switch', () => {
+  test('toggles and reports', async () => {
+    const onCheckedChange = vi.fn();
+    render(<Switch label="Notifications" onCheckedChange={onCheckedChange} />);
+    const sw = screen.getByRole('switch', { name: 'Notifications' });
+    expect(sw).toHaveAttribute('aria-checked', 'false');
+    await userEvent.click(sw);
+    expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
+    expect(sw).toHaveAttribute('aria-checked', 'true');
+  });
+  test('disabled does not toggle', async () => {
+    const onCheckedChange = vi.fn();
+    render(<Switch label="Off" disabled onCheckedChange={onCheckedChange} />);
+    await userEvent.click(screen.getByRole('switch'));
+    expect(onCheckedChange).not.toHaveBeenCalled();
+  });
+  test('controlled state follows checked', () => {
+    const { rerender } = render(<Switch aria-label="x" checked={false} onCheckedChange={() => {}} />);
+    expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'false');
+    rerender(<Switch aria-label="x" checked onCheckedChange={() => {}} />);
+    expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
+  });
+  test('size and shape are data attributes', () => {
+    render(<Switch aria-label="x" size="lg" shape="circle" />);
+    const sw = screen.getByRole('switch');
+    expect(sw.closest('[data-size]')).toHaveAttribute('data-size', 'lg');
+  });
+});
+
+describe('Checkbox', () => {
+  test('checks by the label', async () => {
+    const onCheckedChange = vi.fn();
+    render(<Checkbox label="Accept" onCheckedChange={onCheckedChange} />);
+    await userEvent.click(screen.getByText('Accept'));
+    expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
+    expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'true');
+  });
+});
+
+describe('Button', () => {
+  test('click calls onClick', async () => {
+    const onClick = vi.fn();
+    render(<Button label="Save" onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+  test('loading blocks the click', async () => {
+    const onClick = vi.fn();
+    render(<Button label="Save" loading onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button'));
+    expect(onClick).not.toHaveBeenCalled();
+  });
+  test('clickAction shows loading until it settles', async () => {
+    let done;
+    render(<Button label="Go" clickAction={() => new Promise((r) => { done = r; })} />);
+    await userEvent.click(screen.getByRole('button'));
+    await waitFor(() => expect(screen.getByRole('button')).toHaveAttribute('data-loading'));
+    done();
+    await waitFor(() => expect(screen.getByRole('button')).not.toHaveAttribute('data-loading'));
+  });
+  test('href renders a link', () => {
+    render(<Button label="Docs" href="/docs" />);
+    expect(screen.getByText('Docs').closest('a')).toHaveAttribute('href', '/docs');
+  });
+});
+
+describe('Tabs', () => {
+  const tabs = (props) => (
+    <Tabs defaultValue="a" {...props}>
+      <TabList label="Demo"><Tab value="a">First</Tab><Tab value="b">Second</Tab></TabList>
+      <TabPanel value="a">First panel</TabPanel>
+      <TabPanel value="b">Second panel</TabPanel>
+    </Tabs>
+  );
+  test('selecting a tab shows its panel', async () => {
+    render(tabs());
+    expect(screen.getByRole('tab', { name: 'First' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
+    expect(screen.getByRole('tab', { name: 'Second' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Second panel')).toBeVisible();
+  });
+  test('onValueChange reports the tab', async () => {
+    const onValueChange = vi.fn();
+    render(tabs({ onValueChange }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
+    expect(onValueChange).toHaveBeenCalledWith('b');
+  });
+  test('arrow keys move between tabs', async () => {
+    render(tabs());
+    screen.getByRole('tab', { name: 'First' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Second' })).toHaveFocus();
+  });
+});
+
+describe('Modal', () => {
+  test('opens, shows content, closes on Escape', async () => {
+    const onOpenChange = vi.fn();
+    render(<Modal open title="Rename" onOpenChange={onOpenChange}>Body text</Modal>);
+    expect(await screen.findByRole('dialog', { name: /Rename/ })).toBeInTheDocument();
+    expect(screen.getByText('Body text')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+  test('the close button asks to close', async () => {
+    const onOpenChange = vi.fn();
+    render(<Modal open title="T" onOpenChange={onOpenChange}>x</Modal>);
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+  test('actions are rendered', async () => {
+    render(<Modal open title="T" primaryAction={<Button label="Confirm" variant="primary" />} secondaryAction={<Button label="Cancel" />}>x</Modal>);
+    expect(await screen.findByRole('button', { name: 'Confirm' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
+  });
+});
+
+describe('Select', () => {
+  const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
+  test('picks an option', async () => {
+    const onValueChange = vi.fn();
+    render(<Select label="Letter" options={options} onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
+    expect(onValueChange).toHaveBeenCalledWith('b');
+  });
+  test('shows the chosen label', () => {
+    render(<Select label="Letter" options={options} defaultValue="a" />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Alpha');
+  });
+  test('disabled does not open', async () => {
+    render(<Select label="Letter" options={options} disabled />);
+    await userEvent.click(screen.getByRole('combobox'));
+    expect(screen.queryByRole('option')).toBeNull();
+  });
+});
+
+describe('TextField', () => {
+  test('types and reports the value', async () => {
+    const onChange = vi.fn();
+    render(<TextField label="Name" onChange={onChange} />);
+    await userEvent.type(screen.getByLabelText('Name'), 'Ann');
+    expect(screen.getByLabelText('Name')).toHaveValue('Ann');
+    expect(onChange).toHaveBeenCalled();
+  });
+  test('status error marks the input invalid and shows the caption', () => {
+    render(<TextField label="Email" status="error" caption="Wrong address" />);
+    expect(screen.getByLabelText('Email')).toBeInvalid();
+    expect(screen.getByText('Wrong address')).toBeInTheDocument();
+  });
+});
+
+describe('OtpInput', () => {
+  test('fills cells and completes', async () => {
+    const onComplete = vi.fn();
+    render(<OtpInput length={4} label="Code" onComplete={onComplete} />);
+    const first = screen.getAllByRole('textbox')[0];
+    first.focus();
+    await userEvent.keyboard('1234');
+    await waitFor(() => expect(onComplete).toHaveBeenCalledWith('1234'));
+  });
+  test('rejects letters in numeric mode', async () => {
+    const onValueChange = vi.fn();
+    render(<OtpInput length={4} label="Code" onValueChange={onValueChange} />);
+    screen.getAllByRole('textbox')[0].focus();
+    await userEvent.keyboard('ab');
+    expect(onValueChange).not.toHaveBeenCalledWith('a');
+  });
+});
+
+describe('Pagination', () => {
+  test('next page', async () => {
+    const onPageChange = vi.fn();
+    render(<Pagination page={2} total={5} onPageChange={onPageChange} />);
+    await userEvent.click(screen.getByRole('button', { name: /3/ }));
+    expect(onPageChange).toHaveBeenCalledWith(3);
+  });
+});
+
+describe('Rating', () => {
+  test('choosing a star reports its number', async () => {
+    const onValueChange = vi.fn();
+    render(<Rating label="Rate" onValueChange={onValueChange} />);
+    expect(screen.getByRole('group', { name: 'Rate' })).toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole('button')[3]);
+    expect(onValueChange).toHaveBeenCalledWith(4);
+  });
+});

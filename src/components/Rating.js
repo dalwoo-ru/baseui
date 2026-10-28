@@ -25,7 +25,7 @@ function Star({ fill }) {
     fill > 0 && h('span', { className: 'bui-rating__star-fill', style: fill < 1 ? { clipPath: `inset(0 ${(1 - fill) * 100}% 0 0)` } : undefined }, h(StarShape)));
 }
 
-/** The stars of Rating and RatingDisplay: a radiogroup of star buttons when it can change, an image when it cannot. */
+/** The stars of Rating and RatingDisplay: a group of star toggle buttons when it can change, an image when it cannot. */
 function Stars({ value = 0, max = 5, size = 'lg', color = 'accent', disabled = false, readOnly = false, label, caption, precision = 1, round = true, onChange, className, name, 'aria-label': ariaLabel, ref }) {
   const labelId = useId();
   const [hover, setHover] = useState(null);
@@ -48,7 +48,7 @@ function Stars({ value = 0, max = 5, size = 'lg', color = 'accent', disabled = f
   const clear = () => setHover(null);
   return h('div', {
     ref, 'data-slot': 'rating', 'data-size': size, className: cx('bui-rating', `bui-rating__${SIZE_CLASS[size]}`, `bui-rating__${color}`, `bui-rating--${size}`, className),
-    role: interactive ? 'radiogroup' : 'img', 'aria-label': ariaLabel, 'aria-labelledby': label ? labelId : undefined, 'data-disabled': disabled || undefined,
+    role: interactive ? 'group' : 'img', 'aria-label': ariaLabel, 'aria-labelledby': label ? labelId : undefined, 'data-disabled': disabled || undefined,
     ...(interactive && { onMouseLeave: clear, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) clear(); } }),
   },
   label && h('span', { id: labelId, 'data-slot': 'rating-label', className: 'bui-rating__label' }, label),
