@@ -1,1231 +1,1125 @@
 {
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "baseui",
   "homepage": "https://baseuikit.vercel.app",
   "items": [
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "alert-dialog",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "AlertDialog",
       "description": "A dialog that asks the user to confirm or cancel.",
-      "exports": [
-        "AlertDialog"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json"
       ],
       "files": [
         {
           "path": "src/components/AlertDialog.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/AlertDialog.jsx"
         }
-      ],
-      "registryDependencies": [
-        "button"
-      ],
-      "sharedFiles": [
-        "src/base.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "autocomplete",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Autocomplete",
       "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Up to 1200px the list is a bottom sheet with a search.",
-      "exports": [
-        "Autocomplete"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/choice-sheet.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json",
+        "https://baseuikit.vercel.app/r/field-shell.json",
+        "https://baseuikit.vercel.app/r/select.json"
       ],
       "files": [
         {
           "path": "src/components/Autocomplete.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Autocomplete.jsx"
         }
-      ],
-      "registryDependencies": [
-        "field-shell",
-        "choice-sheet",
-        "select"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/theme-flags.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "avatar",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Avatar",
       "description": "A person or entity shown as an image, initials or a placeholder.",
-      "exports": [
-        "AvatarGroupContext",
-        "Avatar",
-        "AvatarGroup",
-        "AvatarGroupOverflow",
-        "AvatarStatusDot"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
           "path": "src/components/Avatar.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Avatar.jsx"
         }
-      ],
-      "registryDependencies": [
-        "tooltip"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "badge",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Badge",
       "description": "A compact label for a status, category or count.",
-      "exports": [
-        "Badge"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Badge.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Badge.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "banner",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Banner",
       "description": "An inline message with a status.",
-      "exports": [
-        "Banner"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Banner.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Banner.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "baseui-core",
+      "type": "registry:lib",
+      "title": "baseui core",
+      "description": "The shared code every component imports: React access, describe(), theme flags, floating and highlight hooks, the icon weight rule.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/doc.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/doc.js"
+        },
+        {
+          "path": "src/floating.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/floating.js"
+        },
+        {
+          "path": "src/highlight.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/highlight.js"
+        },
+        {
+          "path": "src/icon-weight.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/icon-weight.js"
+        },
+        {
+          "path": "src/icons.jsx",
+          "type": "registry:lib",
+          "target": "~/baseui/src/icons.jsx"
+        },
+        {
+          "path": "src/react.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/react.js"
+        },
+        {
+          "path": "src/theme-flags.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/theme-flags.js"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "baseui-icons",
+      "type": "registry:lib",
+      "title": "baseui icons",
+      "description": "The icon catalog: outline (line) and filled (solid) bundles used by Icon.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/ArrowLeft-B7XqU14o.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/ArrowLeft-B7XqU14o.js"
+        },
+        {
+          "path": "lib/Check-C6Isogov.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Check-C6Isogov.js"
+        },
+        {
+          "path": "lib/ChevronDown-CsoSvrmv.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/ChevronDown-CsoSvrmv.js"
+        },
+        {
+          "path": "lib/Eye-DxPYJkJm.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Eye-DxPYJkJm.js"
+        },
+        {
+          "path": "lib/Heart-BORkdOe6.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Heart-BORkdOe6.js"
+        },
+        {
+          "path": "lib/Heart-U_NNoxhN.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Heart-U_NNoxhN.js"
+        },
+        {
+          "path": "lib/Image01-YDzYIzmq.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Image01-YDzYIzmq.js"
+        },
+        {
+          "path": "lib/InfoCircle-D0kJp3Py.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/InfoCircle-D0kJp3Py.js"
+        },
+        {
+          "path": "lib/Minus-B7gq3V7m.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Minus-B7gq3V7m.js"
+        },
+        {
+          "path": "lib/SearchLg-BL46VJpk.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/SearchLg-BL46VJpk.js"
+        },
+        {
+          "path": "lib/Settings02-DkQkzz9X.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Settings02-DkQkzz9X.js"
+        },
+        {
+          "path": "lib/Star01-DjlfnUbY.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Star01-DjlfnUbY.js"
+        },
+        {
+          "path": "lib/Tag01-kYA9H03z.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/Tag01-kYA9H03z.js"
+        },
+        {
+          "path": "lib/XClose-CNl-BV31.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/XClose-CNl-BV31.js"
+        },
+        {
+          "path": "lib/line-HpXc8B8J.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/line-HpXc8B8J.js"
+        },
+        {
+          "path": "lib/react-BZJXY1be.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/react-BZJXY1be.js"
+        },
+        {
+          "path": "lib/rolldown-runtime-DkW27tQK.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/rolldown-runtime-DkW27tQK.js"
+        },
+        {
+          "path": "lib/solid-BKvSM0yD.js",
+          "type": "registry:lib",
+          "target": "~/baseui/lib/solid-BKvSM0yD.js"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "baseui-styles",
+      "type": "registry:file",
+      "title": "baseui styles",
+      "description": "Tokens, component styles and the Tailwind v4 theme (tailwind.css). Import tokens.css and src/components.css once and set data-theme=\"light|dark\" on <html>. Fonts: the tokens use Geist; load it yourself.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "tokens.css",
+          "type": "registry:file",
+          "target": "~/baseui/tokens.css"
+        },
+        {
+          "path": "src/components.css",
+          "type": "registry:file",
+          "target": "~/baseui/src/components.css"
+        },
+        {
+          "path": "tailwind.css",
+          "type": "registry:file",
+          "target": "~/baseui/tailwind.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "breadcrumbs",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Breadcrumbs",
       "description": "Links that show where the user is in a hierarchy.",
-      "exports": [
-        "Breadcrumbs"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Breadcrumbs.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Breadcrumbs.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "button",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Button",
       "description": "Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.",
-      "exports": [
-        "Button",
-        "IconButton"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/spinner.json",
+        "https://baseuikit.vercel.app/r/tooltip.json"
       ],
       "files": [
         {
           "path": "src/components/Button.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Button.jsx"
         }
-      ],
-      "registryDependencies": [
-        "tooltip",
-        "spinner"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "calendar",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Calendar",
       "description": "A month grid for picking a date or a date range.",
-      "exports": [
-        "Calendar",
-        "DatePicker"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/popover.json"
       ],
       "files": [
         {
           "path": "src/components/Calendar.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Calendar.jsx"
         }
-      ],
-      "registryDependencies": [
-        "button",
-        "popover"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/base.jsx",
-        "src/doc.js",
-        "src/theme-flags.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "card",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Card",
       "description": "A container that groups related content.",
-      "exports": [
-        "Card",
-        "ClickableCard",
-        "SelectableCard"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Card.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Card.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checkbox",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Checkbox",
       "description": "A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.",
-      "exports": [
-        "SIZE_DOC",
-        "MOTION_DOC",
-        "Checkbox"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Checkbox.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Checkbox.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checkbox-group",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "CheckboxGroup",
       "description": "A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.",
-      "exports": [
-        "CheckboxGroup"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/checkbox.json"
       ],
       "files": [
         {
           "path": "src/components/CheckboxGroup.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/CheckboxGroup.jsx"
         }
-      ],
-      "registryDependencies": [
-        "checkbox"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "checks",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Checks",
       "description": "",
-      "exports": [],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/checkbox-group.json",
+        "https://baseuikit.vercel.app/r/radio.json",
+        "https://baseuikit.vercel.app/r/radio-group.json"
+      ],
       "files": [
         {
           "path": "src/components/Checks.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Checks.jsx"
         }
-      ],
-      "registryDependencies": [
-        "checkbox",
-        "checkbox-group",
-        "radio",
-        "radio-group"
-      ],
-      "sharedFiles": [],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "chip",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Chip",
       "description": "A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.",
-      "exports": [
-        "Chip"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Chip.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Chip.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "chip-group",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "ChipGroup",
       "description": "A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout.",
-      "exports": [
-        "ChipGroup"
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/chip.json"
       ],
       "files": [
         {
           "path": "src/components/ChipGroup.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ChipGroup.jsx"
         }
-      ],
-      "registryDependencies": [
-        "chip"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "choice-sheet",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "ChoiceSheet",
       "description": "",
-      "exports": [
-        "ChoiceSheet"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
       ],
       "files": [
         {
           "path": "src/components/ChoiceSheet.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ChoiceSheet.jsx"
         }
-      ],
-      "registryDependencies": [
-        "modal",
-        "text-field",
-        "button"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "collapsible",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Collapsible",
       "description": "A section that expands and collapses.",
-      "exports": [
-        "Collapsible",
-        "CollapsibleGroup"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Collapsible.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Collapsible.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "divider",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Divider",
       "description": "A line that separates content.",
-      "exports": [
-        "Divider"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/Divider.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Divider.jsx"
         }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dropdown",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "Dropdown",
       "description": "A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers.",
-      "exports": [
-        "Dropdown"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json"
       ],
       "files": [
         {
           "path": "src/components/Dropdown.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Dropdown.jsx"
         }
-      ],
-      "registryDependencies": [
-        "button"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js",
-        "src/theme-flags.js",
-        "src/floating.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
       ]
     },
     {
-      "name": "field-shell",
-      "type": "registry:component",
-      "title": "FieldShell",
-      "description": "",
-      "exports": [
-        "FieldShell"
-      ],
-      "files": [
-        {
-          "path": "src/components/FieldShell.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "icon",
-      "type": "registry:component",
-      "title": "Icon",
-      "description": "An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon.",
-      "exports": [
-        "ICON_NAMES",
-        "Icon"
-      ],
-      "files": [
-        {
-          "path": "src/components/Icon.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/doc.js",
-        "src/../lib/line-HpXc8B8J.js",
-        "src/../lib/solid-BKvSM0yD.js",
-        "src/icon-weight.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "layout",
-      "type": "registry:component",
-      "title": "Stack",
-      "description": "A flex container with a consistent gap.",
-      "exports": [
-        "Stack",
-        "HStack",
-        "VStack",
-        "Center",
-        "Grid",
-        "Section"
-      ],
-      "files": [
-        {
-          "path": "src/components/Layout.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "link",
-      "type": "registry:component",
-      "title": "Link",
-      "description": "A hyperlink.",
-      "exports": [
-        "Link"
-      ],
-      "files": [
-        {
-          "path": "src/components/Link.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "list",
-      "type": "registry:component",
-      "title": "List",
-      "description": "A vertical list of rows with an optional title and divider.",
-      "exports": [
-        "List",
-        "ListItem"
-      ],
-      "files": [
-        {
-          "path": "src/components/List.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "mobile-navigation",
-      "type": "registry:component",
-      "title": "Navbar",
-      "description": "The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.",
-      "exports": [
-        "Navbar",
-        "BottomBar"
-      ],
-      "files": [
-        {
-          "path": "src/components/MobileNavigation.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "button",
-        "badge"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js",
-        "src/theme-flags.js",
-        "src/highlight.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "modal",
-      "type": "registry:component",
-      "title": "Modal",
-      "description": "The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.",
-      "exports": [
-        "MODAL_HEADER",
-        "Modal"
-      ],
-      "files": [
-        {
-          "path": "src/components/Modal.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/theme-flags.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "number-input",
-      "type": "registry:component",
-      "title": "NumberInput",
-      "description": "A text input for numbers.",
-      "exports": [
-        "NumberInput"
-      ],
-      "files": [
-        {
-          "path": "src/components/NumberInput.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/base.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "otp-input",
-      "type": "registry:component",
-      "title": "OtpInput",
-      "description": "A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells.",
-      "exports": [
-        "OtpInput"
-      ],
-      "files": [
-        {
-          "path": "src/components/OtpInput.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js",
-        "src/theme-flags.js",
-        "src/highlight.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "pagination",
-      "type": "registry:component",
-      "title": "Pagination",
-      "description": "Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself.",
-      "exports": [
-        "Pagination"
-      ],
-      "files": [
-        {
-          "path": "src/components/Pagination.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "popover",
-      "type": "registry:component",
-      "title": "Popover",
-      "description": "A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container.",
-      "exports": [
-        "Popover"
-      ],
-      "files": [
-        {
-          "path": "src/components/Popover.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js",
-        "src/theme-flags.js",
-        "src/floating.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "progress-bar",
-      "type": "registry:component",
-      "title": "ProgressBar",
-      "description": "A linear progress indicator.",
-      "exports": [
-        "ProgressBar"
-      ],
-      "files": [
-        {
-          "path": "src/components/ProgressBar.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "radio",
-      "type": "registry:component",
-      "title": "Radio",
-      "description": "A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own.",
-      "exports": [
-        "Radio"
-      ],
-      "files": [
-        {
-          "path": "src/components/Radio.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "checkbox"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "radio-group",
-      "type": "registry:component",
-      "title": "RadioGroup",
-      "description": "A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.",
-      "exports": [
-        "RadioGroup"
-      ],
-      "files": [
-        {
-          "path": "src/components/RadioGroup.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "radio",
-        "checkbox"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "rating",
-      "type": "registry:component",
-      "title": "Rating",
-      "description": "Collects a rating as stars. Only whole values can be chosen.",
-      "exports": [
-        "Rating",
-        "RatingDisplay"
-      ],
-      "files": [
-        {
-          "path": "src/components/Rating.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "segmented-control",
-      "type": "registry:component",
-      "title": "SegmentedControl",
-      "description": "A control for switching between a few exclusive options.",
-      "exports": [
-        "SegmentedControl"
-      ],
-      "files": [
-        {
-          "path": "src/components/SegmentedControl.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "badge"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/theme-flags.js",
-        "src/highlight.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:component",
-      "title": "Select",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; up to 1200px the list is a bottom sheet.",
-      "exports": [
-        "SHEET_QUERY",
-        "Select"
-      ],
-      "files": [
-        {
-          "path": "src/components/Select.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "field-shell",
-        "choice-sheet"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/theme-flags.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "skeleton",
-      "type": "registry:component",
-      "title": "Skeleton",
-      "description": "A placeholder shown while content loads.",
-      "exports": [
-        "Skeleton"
-      ],
-      "files": [
-        {
-          "path": "src/components/Skeleton.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:component",
-      "title": "Slider",
-      "description": "Selects a number in a range.",
-      "exports": [
-        "Slider"
-      ],
-      "files": [
-        {
-          "path": "src/components/Slider.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "spinner",
-      "type": "registry:component",
-      "title": "Spinner",
-      "description": "A loading indicator.",
-      "exports": [
-        "Spinner"
-      ],
-      "files": [
-        {
-          "path": "src/components/Spinner.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "status",
-      "type": "registry:component",
-      "title": "Status",
-      "description": "Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content.",
-      "exports": [
-        "Status"
-      ],
-      "files": [
-        {
-          "path": "src/components/Status.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "button"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:component",
-      "title": "Switch",
-      "description": "An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.",
-      "exports": [
-        "Switch"
-      ],
-      "files": [
-        {
-          "path": "src/components/Switch.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "table",
-      "type": "registry:component",
-      "title": "Table",
-      "description": "Tabular data with sorting, selection and several looks.",
-      "exports": [
-        "Table",
-        "TableHeader",
-        "TableBody",
-        "TableRow",
-        "TableHeaderCell",
-        "TableCell"
-      ],
-      "files": [
-        {
-          "path": "src/components/Table.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "checks",
-        "skeleton"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:component",
-      "title": "Tabs",
-      "description": "Switches between related views.",
-      "exports": [
-        "Tabs",
-        "TabList",
-        "Tab",
-        "TabPanel"
-      ],
-      "files": [
-        {
-          "path": "src/components/Tabs.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "badge",
-        "button"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js",
-        "src/theme-flags.js",
-        "src/highlight.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "text-field",
-      "type": "registry:component",
-      "title": "TextField",
-      "description": "A single-line or multi-line text field with a floating label, built on the Base UI Input.",
-      "exports": [
-        "TextField"
-      ],
-      "files": [
-        {
-          "path": "src/components/TextField.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "field-shell"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "toast",
-      "type": "registry:component",
-      "title": "ToastProvider",
-      "description": "Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.",
-      "exports": [
-        "ToastProvider"
-      ],
-      "files": [
-        {
-          "path": "src/components/Toast.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [
-        "button",
-        "spinner"
-      ],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx",
-        "src/doc.js",
-        "src/theme-flags.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:component",
-      "title": "Tooltip",
-      "description": "A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.",
-      "exports": [
-        "Tooltip"
-      ],
-      "files": [
-        {
-          "path": "src/components/Tooltip.jsx",
-          "type": "registry:component"
-        }
-      ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/doc.js",
-        "src/theme-flags.js"
-      ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
-      ]
-    },
-    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dropdown-parts",
-      "type": "registry:component",
+      "type": "registry:ui",
       "title": "CheckMark",
       "description": "",
-      "exports": [
-        "CheckMark",
-        "DropdownItemContent",
-        "DropdownGroup",
-        "DropdownDivider",
-        "DropdownSelectAll",
-        "DropdownList"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
       "files": [
         {
           "path": "src/components/dropdown-parts.jsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/dropdown-parts.jsx"
         }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field-shell",
+      "type": "registry:ui",
+      "title": "FieldShell",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react"
       ],
-      "registryDependencies": [],
-      "sharedFiles": [
-        "src/react.js",
-        "src/icons.jsx"
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
       ],
-      "css": [
-        "tokens.css",
-        "src/components.css"
+      "files": [
+        {
+          "path": "src/components/FieldShell.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/FieldShell.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "icon",
+      "type": "registry:ui",
+      "title": "Icon",
+      "description": "An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/baseui-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Icon.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Icon.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "layout",
+      "type": "registry:ui",
+      "title": "Stack",
+      "description": "A flex container with a consistent gap.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Layout.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Layout.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A hyperlink.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Link.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Link.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "A vertical list of rows with an optional title and divider.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/List.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/List.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "mobile-navigation",
+      "type": "registry:ui",
+      "title": "Navbar",
+      "description": "The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/MobileNavigation.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/MobileNavigation.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Modal.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Modal.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "NumberInput",
+      "description": "A text input for numbers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/NumberInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/NumberInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OtpInput",
+      "description": "A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/OtpInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/OtpInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Pagination.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Pagination.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Popover.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Popover.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress-bar",
+      "type": "registry:ui",
+      "title": "ProgressBar",
+      "description": "A linear progress indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ProgressBar.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ProgressBar.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/checkbox.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Radio.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Radio.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "RadioGroup",
+      "description": "A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/radio.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/RadioGroup.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/RadioGroup.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "Collects a rating as stars. Only whole values can be chosen.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Rating.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Rating.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "SegmentedControl",
+      "description": "A control for switching between a few exclusive options.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/SegmentedControl.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/SegmentedControl.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; up to 1200px the list is a bottom sheet.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/choice-sheet.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Select.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Select.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Skeleton.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Skeleton.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Selects a number in a range.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Slider.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Slider.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Spinner.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Spinner.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status",
+      "type": "registry:ui",
+      "title": "Status",
+      "description": "Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Status.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Status.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Switch.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Switch.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Tabular data with sorting, selection and several looks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Table.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Table.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switches between related views.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Tabs.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Tabs.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-field",
+      "type": "registry:ui",
+      "title": "TextField",
+      "description": "A single-line or multi-line text field with a floating label, built on the Base UI Input.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/TextField.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/TextField.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "ToastProvider",
+      "description": "Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Toast.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Toast.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Tooltip.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Tooltip.jsx"
+        }
       ]
     }
   ]

@@ -1,5 +1,10 @@
 # Changelog
 
+## Standard tooling: shadcn registry, Tailwind
+
+- The registry is the shadcn format (`registry.json`, `r/<name>.json` with the file contents): `npx shadcn@latest add https://baseuikit.vercel.app/r/<name>.json` installs a component with the shared code (`baseui-core`), the styles (`baseui-styles`) and the icons (`baseui-icons`) it needs. The own `baseui` CLI is removed.
+- `tailwind.css`: a Tailwind v4 theme generated from `tokens.css` (`npm run tailwind`): colors (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, accent colors), `rounded-<n>`, `shadow-low|med|high`, `ease-*`, `mobile:`/`sheet:` breakpoints, `type-*` text styles, `duration-*`, `focus-ring`. All values are `var()` of the tokens, so themes, shape and radius settings keep working.
+
 ## JSX, tests, type check
 
 - Sources are JSX: every `h()` call became JSX (a codemod; the render snapshot of all 67 pages stayed identical). `npm run build:js` (esbuild) writes the `.js` next to each `.jsx`; the generated files are not committed (listed in `.gitignore`). Vercel runs the build (`vercel.json`). A few dynamic tags stay `h(Component, props)`.

@@ -19,7 +19,9 @@ python3 -m http.server 8000   # any static server
 | `npm test` | vitest on jsdom: a render snapshot of every story and behaviour tests of the main components |
 | `npm run typecheck` | `tsc` with `checkJs` over the sources: unknown names, wrong imports, arity, missing members |
 | `npm run types` | `types/index.d.ts` from `describe()` |
-| `npm run registry` | `registry.json` |
+| `npm run registry` | `registry.json` and `r/*.json` (shadcn registry) |
+| `npm run tailwind` | `tailwind.css`, the Tailwind v4 theme from `tokens.css` |
+| `npm run build` | all of the generated files (`.js`, registry, types, tailwind) |
 | `npm run vendor` | the `vendor/` bundles and import maps (react, react-dom, Base UI) |
 
 Vercel runs `node tools/build-js.mjs` (see `vercel.json`).
@@ -39,7 +41,7 @@ import { Button, Card, Tabs, TabList, Tab, TabPanel } from './src/index.js';
 
 ## Install
 
-As a package (React ≥ 18 and `@base-ui/react` are not bundled: the app brings its own React, so hooks and context are shared):
+**As a package** (React ≥ 18 and `@base-ui/react` are not bundled: the app brings its own React, so hooks and context are shared):
 
 ```sh
 npm i baseui-kit react react-dom
@@ -50,14 +52,30 @@ import { Button, Switch, Select } from 'baseui-kit';
 import 'baseui-kit/styles.css';              // tokens + components
 ```
 
-TypeScript types ship in `types/index.d.ts`; they are generated from `describe()` (`npm run types`), so the props are documented once.
+Types ship in `types/index.d.ts`, generated from `describe()` (`npm run types`).
 
-Or copy sources into your project, shadcn style (a component with everything it imports):
+**As sources, with the shadcn CLI** (`registry.json` and `r/*.json` are a standard shadcn registry; files land in `baseui/`, shared code and styles come along):
 
 ```sh
-npx baseui list
-npx baseui init
-npx baseui add button text-field select      # --dir baseui, --force
+npx shadcn@latest add https://baseuikit.vercel.app/r/button.json
+```
+
+or register it once in `components.json` and use the short form:
+
+```json
+{ "registries": { "@baseui": "https://baseuikit.vercel.app/r/{name}.json" } }
+```
+
+```sh
+npx shadcn@latest add @baseui/select @baseui/modal
+```
+
+**With Tailwind v4** — the tokens become utilities (`bg-bg-accent`, `text-fg-primary`, `border-border-primary`, `rounded-12`, `shadow-med`, `type-text-14-regular`, `mobile:` and `sheet:` breakpoints); the Tailwind spacing scale in steps of 4px is the baseui scale (`p-4` = spacing-16):
+
+```css
+@import "tailwindcss";
+@import "baseui-kit/styles.css";
+@import "baseui-kit/tailwind.css";
 ```
 
 ## Structure
