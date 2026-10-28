@@ -1,5 +1,11 @@
 # Changelog
 
+## JSX, tests, type check
+
+- Sources are JSX: every `h()` call became JSX (a codemod; the render snapshot of all 67 pages stayed identical). `npm run build:js` (esbuild) writes the `.js` next to each `.jsx`; the generated files are not committed (listed in `.gitignore`). Vercel runs the build (`vercel.json`). A few dynamic tags stay `h(Component, props)`.
+- Tests (`npm test`): vitest + Testing Library on jsdom: a markup snapshot of every story and behaviour tests (Switch, Checkbox, Button, Tabs, Modal, Select, Text Input, OTP, Pagination, Rating). Rating's star row is now a `group` of toggle buttons, not a `radiogroup` without radios.
+- `npm run typecheck`: `tsc` with `checkJs` over `src`, `site` and `examples`.
+
 ## Package, types, sources
 
 - No compiled core: Button, Text Input, Select, Typeahead, Dialog, Switch, Checkbox, Radio, Token, Rating, List and OTP Input are readable `h()` sources on `@base-ui/react`; classes are `bui-<component>__<part>`. `lib/components.css` and the compiled chunks are gone (`lib/` keeps the icon bundles).

@@ -6,7 +6,8 @@ import { cleanup, render as mount } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 
 const dirs = ['src/stories', 'src/foundations', 'src/theming'];
-const files = dirs.flatMap((d) => readdirSync(d).filter((f) => /\.stories\.jsx?$/.test(f)).map((f) => `${d}/${f}`)).sort();
+// sources are .jsx; a .js beside one is its build output
+const files = dirs.flatMap((d) => readdirSync(d).filter((f) => /\.stories\.jsx?$/.test(f)).map((f) => `${d}/${f}`)).filter((f, _, all) => f.endsWith('.jsx') || !all.includes(`${f}x`)).sort();
 
 function renderStory(meta, story) {
   const args = { ...meta.args, ...story.args };
@@ -21,7 +22,7 @@ function renderStory(meta, story) {
   return html;
 }
 
-describe.each(files)('%s', (file) => {
+describe.each(files.map((f) => [f.replace(/x$/, ''), f]))('%s', (_, file) => {
   test('renders', async () => {
     const mod = await import(/* @vite-ignore */ `../${file}`);
     const meta = mod.default;

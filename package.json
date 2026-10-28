@@ -13,6 +13,7 @@
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
     "jsdom": "^29.1.1",
+    "prettier": "^3.9.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recast": "^0.24.0",
@@ -70,6 +71,10 @@
     "registry": "node tools/build-registry.mjs",
     "types": "node tools/build-types.mjs",
     "build": "npm run registry && npm run types",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:js": "node tools/build-js.mjs",
+    "dev": "node tools/build-js.mjs --watch",
+    "prepack": "node tools/build-js.mjs && npm run registry && npm run types",
+    "typecheck": "node tools/typecheck.mjs"
   }
 }

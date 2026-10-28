@@ -9,21 +9,23 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'src', 'components');
-const files = (await readdir(dir)).filter((f) => f.endsWith('.js')).sort();
-const nameOf = (f) => f.replace(/\.js$/, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+// sources are .jsx (or plain .js); a .js beside a .jsx is its build output
+const all = await readdir(dir);
+const files = all.filter((f) => /\.jsx?$/.test(f) && !(f.endsWith('.js') && all.includes(`${f}x`))).sort();
+const nameOf = (f) => f.replace(/\.jsx?$/, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 const items = [];
 for (const f of files) {
   const src = await readFile(join(dir, f), 'utf8');
   const imports = [...src.matchAll(/from\s+'([^']+)'/g)].map((m) => m[1]);
-  const registryDependencies = [...new Set(imports.filter((i) => /^\.\/[A-Z]/.test(i)).map((i) => nameOf(i.replace(/^\.\/|\.js$/g, ''))))].filter((n) => n !== nameOf(f));
+  const registryDependencies = [...new Set(imports.filter((i) => /^\.\/[A-Z]/.test(i)).map((i) => nameOf(i.replace(/^\.\//, ''))))].filter((n) => n !== nameOf(f));
   const shared = [...new Set(imports.filter((i) => /^\.\.\/(?!stories)/.test(i)).map((i) => i.replace(/^\.\.\//, 'src/')))];
   const exported = [...src.matchAll(/export (?:function|const) ([A-Z]\w*)/g)].map((m) => m[1]);
-  const description = (src.match(/describe\(\w+,\s*(['"`])((?:\\.|(?!\1).)*)\1/) || [])[2] || '';
+  const description = (src.match(/describe\(\s*\w+,\s*(['"`])((?:\\.|(?!\1).)*)\1/) || [])[2] || '';
   items.push({
     name: nameOf(f),
     type: 'registry:component',
-    title: exported.find((n) => n === f.replace(/\.js$/, '')) || exported[0] || f.replace(/\.js$/, ''),
+    title: exported.find((n) => n === f.replace(/\.jsx?$/, '')) || exported[0] || f.replace(/\.jsx?$/, ''),
     description: description.replace(/\\'/g, "'"),
     exports: exported,
     files: [{ path: `src/components/${f}`, type: 'registry:component' }],

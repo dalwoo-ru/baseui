@@ -6,9 +6,23 @@ Documentation structure, names and order follow [Astryx](https://astryx.atmeta.c
 
 ## Run
 
+Sources are JSX (`.jsx`); the site and the examples run the `.js` built from them (not committed):
+
 ```sh
+npm install
+npm run build:js              # .jsx -> .js next to each source (npm run dev rebuilds on change)
 python3 -m http.server 8000   # any static server
 ```
+
+| Script | What it does |
+| --- | --- |
+| `npm test` | vitest on jsdom: a render snapshot of every story and behaviour tests of the main components |
+| `npm run typecheck` | `tsc` with `checkJs` over the sources: unknown names, wrong imports, arity, missing members |
+| `npm run types` | `types/index.d.ts` from `describe()` |
+| `npm run registry` | `registry.json` |
+| `npm run vendor` | the `vendor/` bundles and import maps (react, react-dom, Base UI) |
+
+Vercel runs `node tools/build-js.mjs` (see `vercel.json`).
 
 ## Use
 
@@ -88,7 +102,7 @@ npx baseui add button text-field select      # --dir baseui, --force
 
 ## Add a component
 
-1. `src/components/Name.js`, ending with `describe(Name, 'One sentence.', { prop: [type, default, 'Short fragment'] })`.
+1. `src/components/Name.jsx`, ending with `describe(Name, 'One sentence.', { prop: [type, default, 'Short fragment'] })`.
 2. Styles in `src/components.css`, prefix `.bui-`, tokens only.
-3. `src/stories/Name.stories.js` with `meta()`, `Playground` and a few examples.
+3. `src/stories/Name.stories.jsx` with `meta()`, `Playground` and a few examples.
 4. An entry in `site/manifest.js`.

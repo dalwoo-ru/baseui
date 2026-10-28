@@ -28,7 +28,7 @@ export const useFloating = (floating) => { const root = useRootAttr('floating') 
 export const motionOf = (el) => el?.closest?.('[data-motion]')?.dataset.motion || 'basic';
 
 /** The data attributes of the per-component overrides, written the way the theme writes them on <html>. */
-export const themeAttrs = ({ motion, glass } = {}) => ({
+export const themeAttrs = ({ motion, glass } = /** @type {{ motion?: string, glass?: boolean | string }} */ ({})) => ({
   'data-motion': motion || undefined,
   'data-glass': glass === true ? 'on' : glass === false ? 'off' : undefined,
 });

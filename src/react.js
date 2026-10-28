@@ -2,7 +2,8 @@
 import * as ReactModule from 'react';
 
 // react comes from the page: an import map in the documentation site, node_modules in an application (never a second copy)
-export const React = ReactModule.default && ReactModule.default.createElement ? ReactModule.default : ReactModule;
+const Interop = /** @type {any} */ (ReactModule);
+export const React = Interop.default && Interop.default.createElement ? Interop.default : ReactModule;
 export const h = React.createElement;
 export const {
   Children, Fragment, cloneElement, createContext, forwardRef, isValidElement, memo, useCallback, useDeferredValue, useContext, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore,

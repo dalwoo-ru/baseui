@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.js';
+import { Button, Checkbox, Modal, OtpInput, Pagination, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
