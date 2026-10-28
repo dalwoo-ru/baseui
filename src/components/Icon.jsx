@@ -23,7 +23,7 @@ export function Icon({ name, size = 24, weight = 'auto', filled, ...rest }) {
     </span>
   );
 }
-describe(Icon, 'An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon.', {
+describe(Icon, 'An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon', {
   name: ['string', null, 'Name in the catalog, for example `Star01`'],
   size: ['number', '24', 'Size in px'],
   weight: [

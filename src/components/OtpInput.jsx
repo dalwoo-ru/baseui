@@ -266,7 +266,7 @@ export function OtpInput({
 
 describe(
   OtpInput,
-  'A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells.',
+  'A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells',
   {
     length: ['4 | 5 | 6', '6', 'Number of cells'],
     grouped: ['boolean', 'false', 'Split the cells into groups with a separator: 2 + 2, 2 + 3 or 3 + 3, depending on the length'],

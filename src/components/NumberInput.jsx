@@ -42,13 +42,13 @@ export function NumberInput({ value, defaultValue, onValueChange, min = -Infinit
     />
   );
 }
-describe(NumberInput, 'A text input for numbers.', {
+describe(NumberInput, 'A text input for numbers', {
   value: ['number | string', null, 'Value'],
   defaultValue: ['number', null, 'Initial value'],
   onValueChange: ['(value: number | string) => void', null, 'Called when the value changes'],
   min: ['number', null, 'Minimum'],
-  max: ['number', null, 'Maximum.'],
-  step: ['number', '1', 'Step.'],
+  max: ['number', null, 'Maximum'],
+  step: ['number', '1', 'Step'],
   label: ['string', null, 'Floating label'],
   size: ["'sm' | 'md'", null, 'Input size (same as Text Input)'],
 });

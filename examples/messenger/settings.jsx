@@ -238,13 +238,13 @@ function Privacy({ settings, update, toast }) {
       </Group>
       <CollapsibleGroup
         items={[
-          { value: 'blocked', title: 'Blocked users', content: <span className="mm-muted">You have not blocked anyone.</span> },
+          { value: 'blocked', title: 'Blocked users', content: <span className="mm-muted">You have not blocked anyone</span> },
           {
             value: 'data',
             title: 'My data',
             content: (
               <div className="mm-stack">
-                <span className="mm-muted">Download a copy of everything this demo keeps for you in this browser.</span>
+                <span className="mm-muted">Download a copy of everything this demo keeps for you in this browser</span>
                 <Button
                   variant="secondary"
                   size="sm"
@@ -263,7 +263,7 @@ function Privacy({ settings, update, toast }) {
         onOpenChange={(o) => !o && setEnding(null)}
         destructive
         title="End this session?"
-        description={ending ? `${ending.device} will be signed out.` : ''}
+        description={ending ? `${ending.device} will be signed out` : ''}
         confirmLabel="End session"
         onConfirm={() => {
           setSessions((s) => s.filter((x) => x.id !== ending.id));
@@ -300,7 +300,7 @@ function Appearance({ settings, update }) {
         <Card padding={4}>
           <div className="mm-row">
             <I.Palette size={24} />
-            <div className="mm-grow">Open Theme settings to restyle this app. Your choices are kept on this device.</div>
+            <div className="mm-grow">Open Theme settings to restyle this app. Your choices are kept on this device</div>
             <Button variant="primary" size="sm" href="../../#/theming/theme-settings">
               Open
             </Button>
@@ -405,7 +405,7 @@ function Storage({ toast }) {
         onOpenChange={setConfirm}
         destructive
         title="Clear selected data?"
-        description="Cached files will be downloaded again when needed."
+        description='Cached files will be downloaded again when needed'
         confirmLabel="Clear"
         onConfirm={() => {
           setConfirm(false);
@@ -433,12 +433,12 @@ function Help({ toast }) {
           {
             value: 'a',
             title: 'How do I start a group chat?',
-            content: 'Press “New chat” in the Chats list, pick two or more people and give the group a name.',
+            content: 'Press “New chat” in the Chats list, pick two or more people and give the group a name',
           },
           {
             value: 'b',
             title: 'Where is my data stored?',
-            content: 'Only in this browser. The messenger is an example without a server: chats are mock data and the settings sit in localStorage.',
+            content: 'Only in this browser. The messenger is an example without a server: chats are mock data and the settings sit in localStorage',
           },
           {
             value: 'c',
@@ -447,7 +447,7 @@ function Help({ toast }) {
               <span>
                 {'Open '}
                 <Link href="../../#/theming/theme-settings">Theme settings</Link>
-                {' of the design system: brand color, shape, fonts and animations apply here as well.'}
+                {' of the design system: brand color, shape, fonts and animations apply here as well'}
               </span>
             ),
           },

@@ -225,7 +225,7 @@ export function Modal({
 }
 describe(
   Modal,
-  'The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.',
+  'The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close',
   {
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open (uncontrolled)'],

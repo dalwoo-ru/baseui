@@ -33,7 +33,7 @@ export function Banner({ status = 'info', title, children, onClose, closeLabel =
   );
 }
 
-describe(Banner, 'An inline message with a status.', {
+describe(Banner, 'An inline message with a status', {
   status: ["'info' | 'success' | 'warning' | 'error'", "'info'", 'Message type'],
   title: ['ReactNode', null, 'Heading'],
   children: ['ReactNode', null, 'Message text'],

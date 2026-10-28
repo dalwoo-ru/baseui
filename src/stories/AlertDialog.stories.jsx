@@ -8,7 +8,7 @@ export default meta({
   component: AlertDialog,
   args: {
     title: 'Delete project?',
-    description: 'This permanently removes the project and its files.',
+    description: 'This permanently removes the project and its files',
     confirmLabel: 'Delete',
     cancelLabel: 'Cancel',
     destructive: true,

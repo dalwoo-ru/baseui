@@ -41,7 +41,7 @@ export function RadioGroup({ title, options, caption, error, size = 'md', motion
 }
 describe(
   RadioGroup,
-  'A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.',
+  'A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red',
   {
     title: ['ReactNode', null, 'Group title'],
     options: ['Array<{ value: string; label: ReactNode; disabled?: boolean }>', null, 'The radio buttons of the group'],

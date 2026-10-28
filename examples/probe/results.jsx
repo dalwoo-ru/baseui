@@ -86,7 +86,7 @@ function YesNoResult({ block, list }) {
 function TextResult({ block, list }) {
   const [all, setAll] = useState(false);
   const rows = list.filter((r) => typeof r.answers[block.id] === 'string');
-  if (!rows.length) return <Status status="neutral" title="No answers yet" description="Answers will appear here as people respond." />;
+  if (!rows.length) return <Status status="neutral" title="No answers yet" description='Answers will appear here as people respond' />;
   return (
     <div className="pb-stack">
       <List size="md" spacing="sm" aria-label="Answers">
@@ -131,7 +131,7 @@ function FiveSecResult({ block, list }) {
     <div className="pb-stack">
       <div className="pb-row">
         <Badge variant="primary" size="md" label={`${plural(seen, 'person', 'people')} saw it for 5 seconds`} />
-        <span className="pb-muted">What they remembered is in the next question.</span>
+        <span className="pb-muted">What they remembered is in the next question</span>
       </div>
       <div className="pb-proto pb-proto--map">
         <Screen screen={block.screen} label={screenLabel(block.screen)} />
@@ -209,8 +209,8 @@ export function Results({ study }) {
         title="No responses yet"
         description={
           study.status === 'draft'
-            ? 'Publish the study and share the link: results appear here as people respond.'
-            : 'Share the link or recruit participants from the panel.'
+            ? 'Publish the study and share the link: results appear here as people respond'
+            : 'Share the link or recruit participants from the panel'
         }
         actionLabel={study.status === 'draft' ? 'Open the builder' : 'Share the study'}
         onAction={() => go(study.status === 'draft' ? `/study/${study.id}/build` : `/study/${study.id}/build?share=1`)}
@@ -323,9 +323,9 @@ export function Results({ study }) {
                 </div>
                 <ul className="pb-list">
                   {task && taskVals.length > 0 && (
-                    <li>{`${pct(taskVals.filter((v) => v.success).length, taskVals.length)}% completed “${task.title}”, ${avg(taskVals.map((v) => v.misses)).toFixed(1)} misclicks on average.`}</li>
+                    <li>{`${pct(taskVals.filter((v) => v.success).length, taskVals.length)}% completed “${task.title}”, ${avg(taskVals.map((v) => v.misses)).toFixed(1)} misclicks on average`}</li>
                   )}
-                  {worst && <li>{`“${worst.b.title}” is the lowest rated question (${Math.round(worst.m * 100)}% of the maximum).`}</li>}
+                  {worst && <li>{`“${worst.b.title}” is the lowest rated question (${Math.round(worst.m * 100)}% of the maximum)`}</li>}
                   <li>{`${pct(done.length, list.length)}% finished the study; the median takes ${duration(avg(done.map((r) => r.secs)))}.`}</li>
                 </ul>
               </div>

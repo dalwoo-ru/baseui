@@ -1,19 +1,19 @@
 # Checkbox
 
-A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.
+A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline
 
-A box that turns one option on or off.
+A box that turns one option on or off
 
 ## Usage
 
 **Do**
 
-- Use it for an independent yes or no, or an option in a form.
-- Write the label as the statement that is true when checked.
+- Use it for an independent yes or no, or an option in a form
+- Write the label as the statement that is true when checked
 
 **Don't**
 
-- Use one when only one choice is possible: use Radio.
+- Use one when only one choice is possible: use Radio
 
 ## Props
 

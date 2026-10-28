@@ -103,7 +103,7 @@ export function Button({
   const tip = tooltip === false ? undefined : tooltip || (iconOnly ? label : undefined);
   return tip ? <Tooltip content={tip}>{node}</Tooltip> : node;
 }
-describe(Button, 'Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.', {
+describe(Button, 'Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped', {
   label: ['string', null, 'Visible text and accessible name'],
   children: ['ReactNode', null, 'Visible content in place of `label`'],
   variant: ["'primary' | 'secondary' | 'ghost' | 'destructive'", "'secondary'", 'Visual style'],
@@ -127,7 +127,7 @@ describe(Button, 'Triggers an action or navigates. A label that does not fit in 
 export function IconButton({ icon, ...props }) {
   return <Button {...props} icon={icon} iconOnly />;
 }
-describe(IconButton, 'A button with only an icon.', {
+describe(IconButton, 'A button with only an icon', {
   icon: ['ReactNode', null, 'Icon element'],
   label: ['string', null, 'Accessible name and tooltip'],
   variant: ["'primary' | 'secondary' | 'ghost' | 'destructive'", "'secondary'", 'Visual style'],

@@ -1,19 +1,19 @@
 # Slider
 
-Selects a number in a range, or with `range` two numbers: a lower and an upper bound.
+Selects a number in a range, or with `range` two numbers: a lower and an upper bound
 
 ## Usage
 
 **Do**
 
-- Give it a label.
-- Show the value with its unit ("$50", "75%").
-- Use `range` to choose from and to.
+- Give it a label
+- Show the value with its unit ("$50", "75%")
+- Use `range` to choose from and to
 
 **Don't**
 
-- Use it to enter an exact number: use NumberInput.
-- Give it so large a step that only a few positions exist: use SegmentedControl.
+- Use it to enter an exact number: use NumberInput
+- Give it so large a step that only a few positions exist: use SegmentedControl
 
 ## Props
 

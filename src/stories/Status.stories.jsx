@@ -50,7 +50,7 @@ export const CustomContent = example({
       <Status
         icon={<Search size={28} />}
         title="Nothing found"
-        description="Try changing the query or resetting the filters."
+        description='Try changing the query or resetting the filters'
         actionLabel="Reset filters"
         actionVariant="secondary"
       />

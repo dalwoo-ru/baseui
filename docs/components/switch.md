@@ -1,20 +1,20 @@
 # Switch
 
-An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.
+An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group
 
-A control that turns a setting on or off immediately.
+A control that turns a setting on or off immediately
 
 ## Usage
 
 **Do**
 
-- Use it for a setting that applies at once, with no save.
-- Give it a short label that names the setting.
+- Use it for a setting that applies at once, with no save
+- Give it a short label that names the setting
 
 **Don't**
 
-- Use it for an option that needs a form to be submitted: use Checkbox.
-- Use it for more than on and off.
+- Use it for an option that needs a form to be submitted: use Checkbox
+- Use it for more than on and off
 
 ## Props
 

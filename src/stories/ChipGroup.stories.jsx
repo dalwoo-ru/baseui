@@ -26,32 +26,32 @@ const story = (name, text, args, source) => ({ name, args, parameters: { docs: {
 export const Playground = playground({ source: '{}' });
 export const Single = story(
   'Single',
-  'Single selection: `multiple` is off.',
+  'Single selection: `multiple` is off',
   { multiple: false, defaultValue: ['design'] },
   `<ChipGroup options={options} defaultValue={['design']} />`,
 );
 export const CaptionAndError = story(
   'Caption and Error',
-  'A caption, or an error that replaces it.',
+  'A caption, or an error that replaces it',
   { caption: 'Pick the topics you follow', error: '' },
   `<ChipGroup options={options} error="Pick at least one topic" />`,
 );
-export const Small = story('Small', 'Size `sm`.', { size: 'sm' }, `<ChipGroup size="sm" options={options} />`);
+export const Small = story('Small', 'Size `sm`', { size: 'sm' }, `<ChipGroup size="sm" options={options} />`);
 export const WithIcons = story(
   'With Icons',
-  'Options with icons.',
+  'Options with icons',
   { options: options.map((o) => ({ ...o, icon: <Heart /> })) },
   `<ChipGroup options={[{ value: 'a', label: 'A', icon: <Heart /> }]} />`,
 );
 export const WithAvatars = story(
   'With Avatars',
-  'Options with avatars, for example a filter by people.',
+  'Options with avatars, for example a filter by people',
   { options: ['Maya Chen', 'Leo Fischer', 'Nora Haddad'].map((n) => ({ value: n, label: n, avatar: <Avatar name={n} size="sm" tooltip={false} /> })) },
   `<ChipGroup options={people} />`,
 );
 export const FreeLayout = example({
   name: 'Free Layout',
-  description: 'A free layout through `children`: you control the chips.',
+  description: 'A free layout through `children`: you control the chips',
   render: () => (
     <ChipGroup title="Tags">
       <Chip action actionLabel="Remove design" onAction={() => {}}>

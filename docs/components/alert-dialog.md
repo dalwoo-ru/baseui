@@ -1,19 +1,19 @@
 # Alert Dialog
 
-A dialog that asks the user to confirm or cancel.
+A dialog that asks the user to confirm or cancel
 
 ## Usage
 
 **Do**
 
-- Label the confirm button with the action: "Delete project", not "OK".
-- Say in the text what will happen and what cannot be undone.
-- Keep Cancel as the safe default.
+- Label the confirm button with the action: "Delete project", not "OK"
+- Say in the text what will happen and what cannot be undone
+- Keep Cancel as the safe default
 
 **Don't**
 
-- Use it for an action that is not destructive: use Modal.
-- Signal danger by color alone: the label has to say it.
+- Use it for an action that is not destructive: use Modal
+- Signal danger by color alone: the label has to say it
 
 ## Props
 

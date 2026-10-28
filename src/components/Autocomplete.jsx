@@ -276,7 +276,7 @@ export function Autocomplete({
 }
 describe(
   Autocomplete,
-  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.',
+  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search',
   {
     options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],

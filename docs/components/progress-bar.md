@@ -1,21 +1,21 @@
 # Progress Bar
 
-A linear progress indicator.
+A linear progress indicator
 
 ## Usage
 
 **Do**
 
-- Use a determinate bar when the amount of work is known, and an indeterminate one when it is not.
-- Choose the color for the context: brand or accent for progress, success for done, warning or error for trouble.
-- Use `sections` for a process with named steps, like a password strength or a step 2 of 4.
-- Give it a label.
+- Use a determinate bar when the amount of work is known, and an indeterminate one when it is not
+- Choose the color for the context: brand or accent for progress, success for done, warning or error for trouble
+- Use `sections` for a process with named steps, like a password strength or a step 2 of 4
+- Give it a label
 
 **Don't**
 
-- Use it for an action that is instant.
-- Stack several bars for one operation: use one bar with a value.
-- Put text or icons inside the bar.
+- Use it for an action that is instant
+- Stack several bars for one operation: use one bar with a value
+- Put text or icons inside the bar
 
 ## Props
 

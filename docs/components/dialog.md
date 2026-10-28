@@ -1,22 +1,22 @@
 # Dialog
 
-The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.
+The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close
 
-A modal window for focused content. On small screens it becomes a bottom sheet.
+A modal window for focused content. On small screens it becomes a bottom sheet
 
 ## Usage
 
 **Do**
 
-- Give it a clear title, so that a person knows at once what it asks.
-- Keep it to a single task, with a primary and a secondary action.
-- Use it for content that needs focus: a form, a choice, a detail.
+- Give it a clear title, so that a person knows at once what it asks
+- Keep it to a single task, with a primary and a secondary action
+- Use it for content that needs focus: a form, a choice, a detail
 
 **Don't**
 
-- Use it for a simple message: show it inline or as a Toast.
-- Open a dialog from inside a dialog: make it steps in one dialog.
-- Let it grow into a page: if the content is long or complex, use a page.
+- Use it for a simple message: show it inline or as a Toast
+- Open a dialog from inside a dialog: make it steps in one dialog
+- Let it grow into a page: if the content is long or complex, use a page
 
 ## Props
 

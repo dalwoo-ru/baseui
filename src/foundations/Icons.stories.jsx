@@ -68,7 +68,7 @@ function Gallery({ variant, strokeWidth, size }) {
     const q = norm(deferred);
     return q ? icons.filter(([n]) => norm(n).includes(q)) : deferred.trim() ? [] : icons;
   }, [icons, deferred]);
-  if (failed) return <p className="icon-status">Could not load the icons. Refresh the page.</p>;
+  if (failed) return <p className="icon-status">Could not load the icons. Refresh the page</p>;
   if (!icons || !shown) return <p className="icon-status">Loading icons…</p>;
   return (
     <div className="icon-gallery">
@@ -122,7 +122,7 @@ export default {
       size: { control: { type: 'range', min: 16, max: 64, step: 4 }, description: 'Icon size in px' },
     },
     description:
-      'A single icon catalog. The style is chosen with `variant`: `outline` (a contour whose stroke width is set with `strokeWidth` from 1 to 2.5, 2 by default) or `filled`. Click an icon to copy its import. The `Icon` component matches the stroke to the text beside it.',
+      'A single icon catalog. The style is chosen with `variant`: `outline` (a contour whose stroke width is set with `strokeWidth` from 1 to 2.5, 2 by default) or `filled`. Click an icon to copy its import. The `Icon` component matches the stroke to the text beside it',
   }),
   tags: ['!autodocs'],
 };
@@ -134,7 +134,7 @@ export const Playground = {
   ),
   parameters: {
     docs: {
-      description: { story: 'Switch `variant` (outline or filled), the stroke width `strokeWidth` (outline) and the size `size`.' },
+      description: { story: 'Switch `variant` (outline or filled), the stroke width `strokeWidth` (outline) and the size `size`' },
       source: { originalSource: '<IconGallery variant="outline" strokeWidth={2} size={24} />' },
     },
   },

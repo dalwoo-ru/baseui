@@ -10,7 +10,7 @@ const one = (props, group) => (
 );
 export const States = example({
   name: 'States',
-  description: 'States: unchecked, checked, disabled, disabled and checked. A Radio is checked by the value of its group.',
+  description: 'States: unchecked, checked, disabled, disabled and checked. A Radio is checked by the value of its group',
   render: () => (
     <Row>
       <BaseRadioGroup>
@@ -31,7 +31,7 @@ export const States = example({
 });
 export const WithLabel = example({
   name: 'With Label',
-  description: 'With and without a label.',
+  description: 'With and without a label',
   render: () => (
     <BaseRadioGroup defaultValue="a" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Radio value="a" label="With a label" />

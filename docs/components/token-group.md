@@ -1,19 +1,19 @@
 # Token Group
 
-A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout.
+A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout
 
-A group of tokens with single or multiple selection.
+A group of tokens with single or multiple selection
 
 ## Usage
 
 **Do**
 
-- Use it for filters and tags a person can pick or remove.
-- Keep a group to a handful of chips; beyond that give it a search.
+- Use it for filters and tags a person can pick or remove
+- Keep a group to a handful of chips; beyond that give it a search
 
 **Don't**
 
-- Mix chips that do different things (filter, remove, status) in one group.
+- Mix chips that do different things (filter, remove, status) in one group
 
 ## Props
 

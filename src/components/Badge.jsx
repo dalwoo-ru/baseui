@@ -51,7 +51,7 @@ export function Badge({ variant = 'secondary', size = 'md', type = 'label', max 
     </span>
   );
 }
-describe(Badge, 'A compact label for a status, category or count.', {
+describe(Badge, 'A compact label for a status, category or count', {
   variant: [
     "'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error' | 'blue' | 'blue-light' | 'green' | 'green-light' | 'orange' | 'pink' | 'red'",
     "'secondary'",

@@ -270,7 +270,7 @@ function Messenger() {
           status="accent"
           icon={<I.MessageChatCircle size={32} />}
           title="Select a chat"
-          description="Pick a conversation on the left or start a new one."
+          description='Pick a conversation on the left or start a new one'
           actionLabel="New chat"
           onAction={() => setNewChat(true)}
         />
@@ -305,8 +305,8 @@ function Messenger() {
       {settings.offline && (
         <div className="mm-banner">
           <Banner status="warning" title="You are offline" onClose={() => update({ offline: false })}>
-            Messages are kept on this device and replies are paused.
-          </Banner>
+                      Messages are kept on this device and replies are paused
+                    </Banner>
         </div>
       )}
       <Sidebar section={section} setSection={go} unread={unread} missed={missed}>
@@ -332,7 +332,7 @@ function Messenger() {
         onOpenChange={(o) => !o && setDeleteMsg(null)}
         destructive
         title="Delete this message?"
-        description="It will be removed from this device."
+        description='It will be removed from this device'
         confirmLabel="Delete"
         onConfirm={() => {
           const m = deleteMsg;

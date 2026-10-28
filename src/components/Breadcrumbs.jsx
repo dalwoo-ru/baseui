@@ -41,7 +41,7 @@ export function Breadcrumbs({ items: all, showCurrent = true, label = 'Breadcrum
   );
 }
 
-describe(Breadcrumbs, 'Links that show where the user is in a hierarchy.', {
+describe(Breadcrumbs, 'Links that show where the user is in a hierarchy', {
   items: ['Array<{ label: ReactNode; href?: string; onClick?: () => void }>', null, 'Breadcrumb items in order'],
   showCurrent: ['boolean', 'true', 'Show the current page, the last item. Off, the trail ends at its parent'],
   label: ['string', "'Breadcrumbs'", 'Accessible name'],

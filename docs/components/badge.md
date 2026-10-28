@@ -1,22 +1,22 @@
 # Badge
 
-A compact label for a status, category or count.
+A compact label for a status, category or count
 
 ## Usage
 
 **Do**
 
-- Badge only what a person needs to notice or act on: errors, warnings, items that wait for them.
-- Use success, warning and error variants only for system status; use the color variants to categorize (team, type, priority).
-- Keep the label to one or two words.
-- Put a text label next to any icon.
+- Badge only what a person needs to notice or act on: errors, warnings, items that wait for them
+- Use success, warning and error variants only for system status; use the color variants to categorize (team, type, priority)
+- Keep the label to one or two words
+- Put a text label next to any icon
 
 **Don't**
 
-- Put a success badge on every healthy item: when every row says "Active", none stands out.
-- Use a badge for metadata (a duration, a date, a description): use supporting text. A counter on a tab or an icon is what the counter type is for.
-- Repeat the same badge in every row of a table.
-- Make a badge clickable: it is a read-only indicator.
+- Put a success badge on every healthy item: when every row says "Active", none stands out
+- Use a badge for metadata (a duration, a date, a description): use supporting text. A counter on a tab or an icon is what the counter type is for
+- Repeat the same badge in every row of a table
+- Make a badge clickable: it is a read-only indicator
 
 ## Props
 

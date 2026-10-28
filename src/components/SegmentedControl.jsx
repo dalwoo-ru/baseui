@@ -121,7 +121,7 @@ export function SegmentedControl({
     </div>
   );
 }
-describe(SegmentedControl, 'A control for switching between a few exclusive options.', {
+describe(SegmentedControl, 'A control for switching between a few exclusive options', {
   items: [
     'Array<{ value: string; label: string; icon?: ReactNode; counter?: number | string; badge?: ReactNode | string; disabled?: boolean }>',
     null,

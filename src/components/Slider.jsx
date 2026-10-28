@@ -98,7 +98,7 @@ function RangeSlider({
 export function Slider({ range = false, ...props }) {
   return range ? <RangeSlider {...props} /> : <SingleSlider {...props} />;
 }
-describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lower and an upper bound.', {
+describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lower and an upper bound', {
   range: ['boolean', 'false', 'Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider'],
   value: ['number | [number, number]', null, 'Value; a pair with `range`'],
   defaultValue: ['number | [number, number]', '0', 'Initial value; with `range` a pair, [25, 75] by default'],

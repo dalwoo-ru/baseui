@@ -157,7 +157,7 @@ export function Dropdown({
 }
 describe(
   Dropdown,
-  'A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers.',
+  'A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers',
   {
     trigger: ['ReactNode | (props) => ReactElement', null, 'What opens the menu; a render function receives the trigger props. Default: an Open button'],
     options: [

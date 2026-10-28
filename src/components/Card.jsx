@@ -37,7 +37,7 @@ export function Card({ variant, padding, elevation, width, height, maxWidth, min
     </div>
   );
 }
-describe(Card, 'A container that groups related content.', CARD_DOC);
+describe(Card, 'A container that groups related content', CARD_DOC);
 
 export function ClickableCard({
   label,
@@ -90,7 +90,7 @@ export function ClickableCard({
     </div>
   );
 }
-describe(ClickableCard, 'A card that acts as one link or button.', {
+describe(ClickableCard, 'A card that acts as one link or button', {
   label: ['string', null, 'Accessible name'],
   onClick: ['(event) => void', null, 'Click handler'],
   href: ['string', null, 'Renders a link'],
@@ -141,7 +141,7 @@ export function SelectableCard({
     </div>
   );
 }
-describe(SelectableCard, 'A card that can be selected, like a checkbox.', {
+describe(SelectableCard, 'A card that can be selected, like a checkbox', {
   label: ['string', null, 'Accessible name'],
   checked: ['boolean', null, 'Selected (controlled)'],
   defaultChecked: ['boolean', 'false', 'Initially selected (uncontrolled)'],

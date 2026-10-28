@@ -299,7 +299,7 @@ export function Calendar({
     </div>
   );
 }
-describe(Calendar, 'A month grid for picking a date or a date range.', {
+describe(Calendar, 'A month grid for picking a date or a date range', {
   value: [
     'ISODateString | { start: ISODateString | null; end: ISODateString | null } | null',
     null,
@@ -449,7 +449,7 @@ export function DatePicker({
 }
 describe(
   DatePicker,
-  'A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input.',
+  'A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input',
   {
     value: ['ISODateString | { start, end } | null', null, 'Selected date or range (controlled)'],
     defaultValue: ['ISODateString | { start, end } | null', null, 'Initial selection (uncontrolled)'],

@@ -68,7 +68,7 @@ export function Runner({ id, preview }) {
   if (!study)
     return (
       <div className="pb-run">
-        <Status status="neutral" title="Study not found" description="It may have been deleted." actionLabel="Back to studies" onAction={() => go('/')} />
+        <Status status="neutral" title="Study not found" description='It may have been deleted' actionLabel="Back to studies" onAction={() => go('/')} />
       </div>
     );
   if (!blocks.length)
@@ -77,7 +77,7 @@ export function Runner({ id, preview }) {
         <Status
           status="neutral"
           title="This study is empty"
-          description="Add a few blocks in the builder first."
+          description='Add a few blocks in the builder first'
           actionLabel="Open the builder"
           onAction={() => go(back)}
         />
@@ -96,8 +96,8 @@ export function Runner({ id, preview }) {
     <div className="pb-run" data-slot="runner">
       {preview && (
         <Banner status="info" title="Preview" onClose={undefined}>
-          This is what participants see. Nothing you answer here is saved.
-        </Banner>
+                  This is what participants see. Nothing you answer here is saved
+                </Banner>
       )}
       <header className="pb-run__bar">
         <IconButton variant="ghost" size="md" label={preview ? 'Close the preview' : 'Leave the test'} icon={<I.XClose />} onClick={() => go(back)} />

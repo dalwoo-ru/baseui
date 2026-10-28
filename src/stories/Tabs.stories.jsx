@@ -34,9 +34,9 @@ const list = (listProps) => (
         </Tab>
       ))}
     </TabList>
-    <TabPanel value="overview">General project information.</TabPanel>
-    <TabPanel value="activity">Recent activity.</TabPanel>
-    <TabPanel value="settings">Project settings.</TabPanel>
+    <TabPanel value="overview">General project information</TabPanel>
+    <TabPanel value="activity">Recent activity</TabPanel>
+    <TabPanel value="settings">Project settings</TabPanel>
   </Tabs>
 );
 export const Playground = {

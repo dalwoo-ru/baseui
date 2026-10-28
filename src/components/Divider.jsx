@@ -19,7 +19,7 @@ export function Divider({ orientation = 'horizontal', label, className, ...rest 
   );
 }
 
-describe(Divider, 'A line that separates content.', {
+describe(Divider, 'A line that separates content', {
   orientation: ["'horizontal' | 'vertical'", "'horizontal'", 'Line direction'],
   label: ['ReactNode', null, 'Centered label (horizontal only)'],
   className: ['string', null, 'Extra class name'],

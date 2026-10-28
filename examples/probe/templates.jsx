@@ -37,7 +37,7 @@ export function Templates() {
     <div className="pb-stack pb-stack--lg">
       <div className="pb-stack pb-stack--tight">
         <h1 className="pb-h1">Templates</h1>
-        <span className="pb-muted">Start from a proven set of blocks and change anything.</span>
+        <span className="pb-muted">Start from a proven set of blocks and change anything</span>
       </div>
       <div className="pb-toolbar">
         <SegmentedControl
@@ -88,7 +88,7 @@ export function Templates() {
         <Status
           status="neutral"
           title="No templates found"
-          description="Try another category or a different word."
+          description='Try another category or a different word'
           actionLabel="Show all"
           actionVariant="secondary"
           onAction={() => {

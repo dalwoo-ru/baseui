@@ -75,9 +75,9 @@ function RecruitModal({ open, studyId, onClose }) {
               <div className="pb-muted">
                 {matches.length
                   ? matches.length < n
-                    ? `Only ${matches.length} of ${n} can be invited, widen the audience for more.`
-                    : `${money(price)} for ${plural(n, 'participant')}, about ${target?.minutes || 5} min each.`
-                  : 'Widen the age range or pick more countries.'}
+                    ? `Only ${matches.length} of ${n} can be invited, widen the audience for more`
+                    : `${money(price)} for ${plural(n, 'participant')}, about ${target?.minutes || 5} min each`
+                  : 'Widen the age range or pick more countries'}
               </div>
             </div>
           </div>
@@ -115,7 +115,7 @@ function InviteModal({ open, ids, onClose }) {
   const store = useStore();
   const { toast } = useToast();
   const [study, setStudy] = useState();
-  const [note, setNote] = useState('Hi! We would love your feedback on a short study (about 5 minutes).');
+  const [note, setNote] = useState('Hi! We would love your feedback on a short study (about 5 minutes)');
   useEffect(() => {
     if (open) setStudy(store.studies.find((s) => s.status !== 'done')?.id);
   }, [open]);
@@ -209,7 +209,7 @@ export function People({ recruitFor }) {
       <div className="pb-titlebar">
         <div className="pb-grow pb-stack pb-stack--tight">
           <h1 className="pb-h1">Panel</h1>
-          <span className="pb-muted">{`${PANEL.length} vetted participants. ${store.invites.length ? `${plural(store.invites.length, 'invitation')} sent.` : 'Nobody is invited yet.'}`}</span>
+          <span className="pb-muted">{`${PANEL.length} vetted participants. ${store.invites.length ? `${plural(store.invites.length, 'invitation')} sent` : 'Nobody is invited yet'}`}</span>
         </div>
         <div className="pb-actions">
           <Button variant="primary" icon={<I.UsersPlus />} onClick={() => setRecruit(true)}>
@@ -219,8 +219,8 @@ export function People({ recruitFor }) {
       </div>
       {store.invites.length > 0 && (
         <Banner status="success" title="Invitations are on their way">
-          Participants usually respond within a few hours.
-        </Banner>
+                  Participants usually respond within a few hours
+                </Banner>
       )}
       <div className="pb-toolbar">
         <SegmentedControl
@@ -263,7 +263,7 @@ export function People({ recruitFor }) {
         <Status
           status="neutral"
           title="Nobody found"
-          description="Try another name or device."
+          description='Try another name or device'
           actionLabel="Clear filters"
           actionVariant="secondary"
           onAction={() => {

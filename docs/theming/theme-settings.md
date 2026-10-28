@@ -1,8 +1,8 @@
 # Theme Settings
 
-The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device.
+The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
 
-Pick a ready theme, the brand color, the shape, the base radius and the fonts. Everything is applied at once to this site and stored in a cookie on your device.
+Pick a ready theme, the brand color, the shape, the base radius and the fonts. Everything is applied at once to this site and stored in a cookie on your device
 
 ## Props
 

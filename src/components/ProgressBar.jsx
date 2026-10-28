@@ -42,7 +42,7 @@ export function ProgressBar({ value, size = 'md', color = 'brand', sections = 1,
   );
 }
 
-describe(ProgressBar, 'A linear progress indicator.', {
+describe(ProgressBar, 'A linear progress indicator', {
   value: ['number', null, 'Progress from 0 to 100; omit for indeterminate'],
   size: ["'sm' | 'md'", "'md'", 'Bar thickness'],
   color: [

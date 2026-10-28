@@ -21,7 +21,7 @@ export default meta({
   title: 'Components/Autocomplete',
   component: Autocomplete,
   description:
-    'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. It filters the options by label and supports single and multiple selection.',
+    'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. It filters the options by label and supports single and multiple selection',
   args: { label: 'Team', options: OPTIONS, floatingLabel: true, emptyText: 'Nothing found', disabled: false },
   argTypes: {
     label: { control: 'text' },
@@ -46,7 +46,7 @@ const story = (name, text, render, source, gap) => ({
 export const Playground = playground({ source: '{}' });
 export const States = story(
   'States',
-  'Empty, filled, disabled and validation.',
+  'Empty, filled, disabled and validation',
   () => (
     <>
       <Autocomplete label="Team" options={OPTIONS} />
@@ -76,13 +76,13 @@ export const IconAndLoading = story(
 );
 export const Opened = story(
   'Opened',
-  'The input filters the options by label.',
+  'The input filters the options by label',
   () => <Autocomplete label="Team" options={OPTIONS} defaultOpen />,
   `<Autocomplete label="Team" options={options} defaultOpen />`,
 );
 export const Multiple = story(
   'Multiple',
-  'One, a few, a counter and many chips.',
+  'One, a few, a counter and many chips',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
@@ -95,7 +95,7 @@ export const Multiple = story(
 );
 export const MobileSheet = story(
   'Mobile Sheet',
-  'On viewports below 1280px the search moves to a separate input inside a bottom sheet.',
+  'On viewports below 1280px the search moves to a separate input inside a bottom sheet',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Autocomplete label="Team" options={OPTIONS} />

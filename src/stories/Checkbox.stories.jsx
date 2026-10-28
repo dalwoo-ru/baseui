@@ -18,7 +18,7 @@ export default meta({
 export const Playground = playground({ source: '{}' });
 export const States = example({
   name: 'States',
-  description: 'Box states: unchecked, checked, indeterminate, disabled, disabled and checked.',
+  description: 'Box states: unchecked, checked, indeterminate, disabled, disabled and checked',
   render: () => (
     <Stack>
       {['md', 'sm'].map((s) => (
@@ -36,7 +36,7 @@ export const States = example({
 });
 export const WithLabel = example({
   name: 'With Label',
-  description: 'With and without a label. For a group of checkboxes see Checkbox Group.',
+  description: 'With and without a label. For a group of checkboxes see Checkbox Group',
   render: () => (
     <Stack gap="var(--baseui-spacing-3)">
       <Checkbox label="With a label" defaultChecked />
@@ -47,7 +47,7 @@ export const WithLabel = example({
 });
 export const WithError = example({
   name: 'With Error',
-  description: 'The error is text under the field; the box has no outline.',
+  description: 'The error is text under the field; the box has no outline',
   render: () => <Checkbox label="I agree to the terms" error="Required field" />,
   source: `<Checkbox label="I agree to the terms" error="Required field" />`,
 });

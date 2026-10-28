@@ -117,7 +117,7 @@ export function InfoContent({ chat, onToggle, onDelete, onCall, toast }) {
           {
             value: 'privacy',
             title: 'Privacy',
-            content: <span className="mm-muted">Messages in this chat are end-to-end encrypted (a demo, nothing leaves your browser).</span>,
+            content: <span className="mm-muted">Messages in this chat are end-to-end encrypted (a demo, nothing leaves your browser)</span>,
           },
         ]}
       />
@@ -129,7 +129,7 @@ export function InfoContent({ chat, onToggle, onDelete, onCall, toast }) {
         onOpenChange={setConfirm}
         destructive
         title="Delete this chat?"
-        description={`The conversation with ${chatTitle(chat)} will be removed from this device.`}
+        description={`The conversation with ${chatTitle(chat)} will be removed from this device`}
         confirmLabel="Delete"
         onConfirm={() => {
           setConfirm(false);
@@ -301,7 +301,7 @@ export function NewChatModal({ open, onClose, onCreate }) {
               ))}
             </List>
           ) : (
-            <Status status="neutral" title="No contacts found" description="Try a different name." />
+            <Status status="neutral" title="No contacts found" description='Try a different name' />
           )}
         </div>
       </div>

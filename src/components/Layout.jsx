@@ -57,7 +57,7 @@ export function Section({ as = 'section', padding = 6, maxWidth, className, styl
   );
 }
 
-describe(Stack, 'A flex container with a consistent gap.', {
+describe(Stack, 'A flex container with a consistent gap', {
   direction: ["'row' | 'column'", "'column'", 'Main axis'],
   gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
   align: ["'start' | 'center' | 'end' | 'stretch' | 'baseline'", null, 'Cross-axis alignment'],
@@ -65,14 +65,14 @@ describe(Stack, 'A flex container with a consistent gap.', {
   wrap: ['boolean', 'false', 'Allow items to wrap'],
   as: ['ElementType', "'div'", 'HTML tag'],
 });
-describe(HStack, 'A horizontal Stack.', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale.'] });
-describe(VStack, 'A vertical Stack.', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale.'] });
-describe(Center, 'Centers its content.', { as: ['ElementType', "'div'", 'HTML tag.'] });
-describe(Grid, 'A CSS grid with equal columns.', {
+describe(HStack, 'A horizontal Stack', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale'] });
+describe(VStack, 'A vertical Stack', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale'] });
+describe(Center, 'Centers its content', { as: ['ElementType', "'div'", 'HTML tag'] });
+describe(Grid, 'A CSS grid with equal columns', {
   columns: ['number | string', '2', 'Number of columns or a template string'],
   gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
 });
-describe(Section, 'A padded block with an optional maximum width.', {
+describe(Section, 'A padded block with an optional maximum width', {
   padding: ['number', '6', 'Padding in gaps (1 gap = 4px), a step of the spacing scale: 6 is 24px'],
   maxWidth: ['number | string', null, 'Maximum width'],
 });

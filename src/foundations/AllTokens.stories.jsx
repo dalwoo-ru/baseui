@@ -3,7 +3,7 @@ import { useTokens, Block, TokenTable, colorPreview, Loading } from './_kit.jsx'
 
 export default {
   title: 'Foundations/All Tokens',
-  parameters: { docs: { description: { component: 'Every design token, read from tokens.css.' } } },
+  parameters: { docs: { description: { component: 'Every design token, read from tokens.css' } } },
 };
 
 const PREVIEW = {

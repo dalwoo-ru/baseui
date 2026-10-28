@@ -1,19 +1,19 @@
 # Bottom Bar
 
-The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS.
+The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS
 
-The bar at the bottom of a mobile screen for switching sections.
+The bar at the bottom of a mobile screen for switching sections
 
 ## Usage
 
 **Do**
 
-- Use 2–6 top-level destinations, each with an icon and a short label.
-- Use a filled icon for the active one.
+- Use 2–6 top-level destinations, each with an icon and a short label
+- Use a filled icon for the active one
 
 **Don't**
 
-- Use it for actions, or for more than six destinations.
+- Use it for actions, or for more than six destinations
 
 ## Props
 

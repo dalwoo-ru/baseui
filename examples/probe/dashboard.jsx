@@ -24,35 +24,35 @@ export const SCENARIOS = [
     id: 'build',
     icon: I.Edit05,
     title: 'Build a study from a template',
-    desc: 'Pick a template, edit its blocks, preview and publish.',
+    desc: 'Pick a template, edit its blocks, preview and publish',
     run: () => go('/templates'),
   },
   {
     id: 'take',
     icon: I.PlayCircle,
     title: 'Take a test as a participant',
-    desc: 'Try the checkout prototype. Your response lands in the results.',
+    desc: 'Try the checkout prototype. Your response lands in the results',
     run: () => go('/run/s1'),
   },
   {
     id: 'analyze',
     icon: I.BarChart01,
     title: 'Analyze a finished study',
-    desc: 'Completion, scores, click maps and every single response.',
+    desc: 'Completion, scores, click maps and every single response',
     run: () => go('/study/s2/results'),
   },
   {
     id: 'recruit',
     icon: I.UsersPlus,
     title: 'Recruit from the panel',
-    desc: 'Set the audience, see the price and invite people.',
+    desc: 'Set the audience, see the price and invite people',
     run: () => go('/people?recruit=s1'),
   },
   {
     id: 'empty',
     icon: I.FolderPlus,
     title: 'Start from an empty workspace',
-    desc: 'See the first-run experience, then bring the demo data back.',
+    desc: 'See the first-run experience, then bring the demo data back',
     run: (store) => {
       store.setEmpty(true);
       go('/');
@@ -190,7 +190,7 @@ export function Dashboard() {
           status="accent"
           icon={<I.FolderPlus size={32} />}
           title="Your workspace is empty"
-          description="Create a study from a template, or bring the demo studies back to look around."
+          description='Create a study from a template, or bring the demo studies back to look around'
           action={
             <div className="pb-row pb-row--center">
               <Button variant="primary" icon={<I.Plus />} onClick={() => go('/templates')}>
@@ -255,7 +255,7 @@ export function Dashboard() {
           <Status
             status="neutral"
             title="No studies found"
-            description={query ? `Nothing matches “${query}”.` : 'There are no studies with this status.'}
+            description={query ? `Nothing matches “${query}”.` : 'There are no studies with this status'}
             actionLabel="Show all"
             actionVariant="secondary"
             onAction={() => {
@@ -294,7 +294,7 @@ export function Dashboard() {
         onOpenChange={(o) => !o && setDel(null)}
         destructive
         title="Delete this study?"
-        description={del ? `“${del.name}” and its ${store.countOf(del)} responses will be removed.` : ''}
+        description={del ? `“${del.name}” and its ${store.countOf(del)} responses will be removed` : ''}
         confirmLabel="Delete"
         onConfirm={() => remove(del)}
       />
@@ -310,7 +310,7 @@ function Greeting() {
     <div className="pb-stack pb-stack--tight">
       <h1 className="pb-h1">{`${hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'}, ${ME.name.split(' ')[0]}`}</h1>
       <span className="pb-muted">
-        {store.studies.length ? `${live} ${live === 1 ? 'study is' : 'studies are'} collecting responses right now.` : 'Run your first study in a few minutes.'}
+        {store.studies.length ? `${live} ${live === 1 ? 'study is' : 'studies are'} collecting responses right now` : 'Run your first study in a few minutes'}
       </span>
     </div>
   );

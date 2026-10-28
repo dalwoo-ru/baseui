@@ -87,7 +87,7 @@ export function Settings() {
     <div className="pb-stack pb-stack--lg">
       <div className="pb-stack pb-stack--tight">
         <h1 className="pb-h1">Settings</h1>
-        <span className="pb-muted">Workspace, team and plan.</span>
+        <span className="pb-muted">Workspace, team and plan</span>
       </div>
       <Tabs defaultValue="general">
         <TabList label="Settings" size="md">
@@ -129,7 +129,7 @@ export function Settings() {
               </div>
             </Section>
             <Divider />
-            <Section title="Notifications" hint="Choose what lands in your inbox.">
+            <Section title="Notifications" hint='Choose what lands in your inbox'>
               <Switch size="md" label="Email me when a study gets a new response" checked={prefs.emailNew} onCheckedChange={(v) => setPrefs({ emailNew: v })} />
               <Switch size="md" label="Weekly digest of all studies" checked={prefs.emailDigest} onCheckedChange={(v) => setPrefs({ emailDigest: v })} />
               <Switch size="md" label="Post updates to Slack" checked={prefs.slack} onCheckedChange={(v) => setPrefs({ slack: v })} />
@@ -139,7 +139,7 @@ export function Settings() {
               <Switch size="md" label="Hide participant names from viewers" checked={prefs.anonymize} onCheckedChange={(v) => setPrefs({ anonymize: v })} />
             </Section>
             <Divider />
-            <Section title="Appearance" hint="The brand color, shape, fonts, animations, floating bars and glass follow the design system theme.">
+            <Section title="Appearance" hint='The brand color, shape, fonts, animations, floating bars and glass follow the design system theme'>
               <div>
                 <Button variant="secondary" href="../../#/theming/theme-settings" icon={<I.Settings01 />}>
                   Open the theme settings
@@ -147,7 +147,7 @@ export function Settings() {
               </div>
             </Section>
             <Divider />
-            <Section title="Demo data" hint="Everything here is mock data kept in this browser.">
+            <Section title="Demo data" hint='Everything here is mock data kept in this browser'>
               <div>
                 <Button variant="destructive" icon={<I.ClockRewind />} onClick={() => setReset(true)}>
                   Reset the demo
@@ -247,7 +247,7 @@ export function Settings() {
         onOpenChange={setReset}
         destructive
         title="Reset the demo?"
-        description="Your changes and the studies you created will be removed, the demo data comes back."
+        description='Your changes and the studies you created will be removed, the demo data comes back'
         confirmLabel="Reset"
         onConfirm={() => {
           store.reset();

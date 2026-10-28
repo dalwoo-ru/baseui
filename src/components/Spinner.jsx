@@ -33,7 +33,7 @@ export function Spinner({ size = 'md', customSize, color = 'primary', className,
   );
 }
 
-describe(Spinner, 'A loading indicator.', {
+describe(Spinner, 'A loading indicator', {
   size: ["'xsm' | 'sm' | 'md' | 'lg' | 'custom' | number", "'md'", 'Size: 16 / 24 / 40 / 56 px; custom takes the size from `customSize`; a number is px'],
   customSize: ['number | string', null, 'Any size: a number in px or a CSS length (`1.5rem`); used only with `size="custom"`'],
   color: [

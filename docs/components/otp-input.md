@@ -1,19 +1,19 @@
 # OTP Input
 
-A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells.
+A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells
 
-A field for entering a one-time code.
+A field for entering a one-time code
 
 ## Usage
 
 **Do**
 
-- Match the number of cells to the code that was sent.
-- Show an error next to the cells when the code is wrong.
+- Match the number of cells to the code that was sent
+- Show an error next to the cells when the code is wrong
 
 **Don't**
 
-- Mask the digits unless the code is secret.
+- Mask the digits unless the code is secret
 
 ## Props
 

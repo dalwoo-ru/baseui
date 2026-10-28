@@ -94,7 +94,7 @@ export function Avatar({
   const tip = tooltip === true ? name : tooltip || undefined;
   return tip ? <Tooltip content={tip}>{node}</Tooltip> : node;
 }
-describe(Avatar, 'A person or entity shown as an image, initials or a placeholder.', {
+describe(Avatar, 'A person or entity shown as an image, initials or a placeholder', {
   name: ['string', null, 'Source of the initials and the default alt text'],
   src: ['string', null, 'Image URL'],
   fallbackSrc: ['string', null, 'Used when `src` fails; if it fails too, initials are shown'],
@@ -118,7 +118,7 @@ export function AvatarGroup({ children, size = 'md', shape = 'circle', className
     </AvatarGroupContext.Provider>
   );
 }
-describe(AvatarGroup, 'A row of overlapping avatars.', {
+describe(AvatarGroup, 'A row of overlapping avatars', {
   children: ['ReactNode', null, 'Avatars, optionally followed by one `AvatarGroupOverflow`'],
   size: ["'xsm' | 'sm' | 'md' | 'lg' | 'xl' | number", "'md'", 'Applied to every avatar'],
   shape: ["'circle' | 'rounded' | 'square'", "'circle'", 'Applied to every avatar'],
@@ -147,7 +147,7 @@ export function AvatarGroupOverflow({ count, onClick, children, className, style
     </Tag>
   );
 }
-describe(AvatarGroupOverflow, 'The “+N” indicator at the end of an Avatar Group.', {
+describe(AvatarGroupOverflow, 'The “+N” indicator at the end of an Avatar Group', {
   count: ['number', null, 'Hidden avatars: total minus visible'],
   onClick: ['() => void', null, 'Makes the indicator a button'],
   children: ['ReactNode', null, 'Replaces the default “+N”'],
@@ -179,7 +179,7 @@ export function AvatarStatusDot({ variant = 'success', label, icon, className, s
     </span>
   );
 }
-describe(AvatarStatusDot, 'A presence indicator on an avatar.', {
+describe(AvatarStatusDot, 'A presence indicator on an avatar', {
   variant: ["'success' | 'neutral' | 'error'", "'success'", 'Online, away, busy'],
   label: ['string', null, 'Accessible label, e.g. “Online”'],
   icon: ['ReactNode', null, 'Replaces the built-in glyph; hidden at the smallest size'],

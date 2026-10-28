@@ -8,7 +8,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
-      "description": "A dialog that asks the user to confirm or cancel.",
+      "description": "A dialog that asks the user to confirm or cancel",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -28,7 +28,7 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
-      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.",
+      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -53,7 +53,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "A person or entity shown as an image, initials or a placeholder.",
+      "description": "A person or entity shown as an image, initials or a placeholder",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -73,7 +73,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A compact label for a status, category or count.",
+      "description": "A compact label for a status, category or count",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -92,7 +92,7 @@
       "name": "banner",
       "type": "registry:ui",
       "title": "Banner",
-      "description": "An inline message with a status.",
+      "description": "An inline message with a status",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -315,7 +315,7 @@
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
-      "description": "Links that show where the user is in a hierarchy.",
+      "description": "Links that show where the user is in a hierarchy",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -334,7 +334,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.",
+      "description": "Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -357,7 +357,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A month grid for picking a date or a date range.",
+      "description": "A month grid for picking a date or a date range",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -378,7 +378,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A container that groups related content.",
+      "description": "A container that groups related content",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -397,7 +397,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.",
+      "description": "A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -418,7 +418,7 @@
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "CheckboxGroup",
-      "description": "A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.",
+      "description": "A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -463,7 +463,7 @@
       "name": "chip",
       "type": "registry:ui",
       "title": "Chip",
-      "description": "A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.",
+      "description": "A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -484,7 +484,7 @@
       "name": "chip-group",
       "type": "registry:ui",
       "title": "ChipGroup",
-      "description": "A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout.",
+      "description": "A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -529,7 +529,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "A section that expands and collapses.",
+      "description": "A section that expands and collapses",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -548,7 +548,7 @@
       "name": "constitution-banner",
       "type": "registry:ui",
       "title": "ConstitutionBanner",
-      "description": "A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.",
+      "description": "A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -568,7 +568,7 @@
       "name": "divider",
       "type": "registry:ui",
       "title": "Divider",
-      "description": "A line that separates content.",
+      "description": "A line that separates content",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -587,7 +587,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers.",
+      "description": "A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -648,7 +648,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon.",
+      "description": "An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -668,7 +668,7 @@
       "name": "layout",
       "type": "registry:ui",
       "title": "Stack",
-      "description": "A flex container with a consistent gap.",
+      "description": "A flex container with a consistent gap",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -687,7 +687,7 @@
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
-      "description": "A hyperlink.",
+      "description": "A hyperlink",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -706,7 +706,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List",
-      "description": "A vertical list of rows with an optional title and divider.",
+      "description": "A vertical list of rows with an optional title and divider",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -727,7 +727,7 @@
       "name": "mobile-navigation",
       "type": "registry:ui",
       "title": "Navbar",
-      "description": "The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.",
+      "description": "The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -748,7 +748,7 @@
       "name": "modal",
       "type": "registry:ui",
       "title": "Modal",
-      "description": "The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close.",
+      "description": "The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -769,7 +769,7 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "NumberInput",
-      "description": "A text input for numbers.",
+      "description": "A text input for numbers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -788,7 +788,7 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OtpInput",
-      "description": "A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells.",
+      "description": "A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -809,7 +809,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself.",
+      "description": "Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -828,7 +828,7 @@
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container.",
+      "description": "A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -847,7 +847,7 @@
       "name": "progress-bar",
       "type": "registry:ui",
       "title": "ProgressBar",
-      "description": "A linear progress indicator.",
+      "description": "A linear progress indicator",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -866,7 +866,7 @@
       "name": "radio",
       "type": "registry:ui",
       "title": "Radio",
-      "description": "A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own.",
+      "description": "A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -888,7 +888,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "RadioGroup",
-      "description": "A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.",
+      "description": "A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -911,7 +911,7 @@
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
-      "description": "Collects a rating as stars. Only whole values can be chosen.",
+      "description": "Collects a rating as stars. Only whole values can be chosen",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -932,7 +932,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "SegmentedControl",
-      "description": "A control for switching between a few exclusive options.",
+      "description": "A control for switching between a few exclusive options",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -952,7 +952,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet.",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -976,7 +976,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "A placeholder shown while content loads.",
+      "description": "A placeholder shown while content loads",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -995,7 +995,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Selects a number in a range, or with `range` two numbers: a lower and an upper bound.",
+      "description": "Selects a number in a range, or with `range` two numbers: a lower and an upper bound",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1016,7 +1016,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "A loading indicator.",
+      "description": "A loading indicator",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1035,7 +1035,7 @@
       "name": "status",
       "type": "registry:ui",
       "title": "Status",
-      "description": "Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content.",
+      "description": "Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1055,7 +1055,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group.",
+      "description": "An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1076,7 +1076,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabular data with sorting, selection and several looks.",
+      "description": "Tabular data with sorting, selection and several looks",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1097,7 +1097,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Switches between related views.",
+      "description": "Switches between related views",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1118,7 +1118,7 @@
       "name": "text-field",
       "type": "registry:ui",
       "title": "TextField",
-      "description": "A single-line or multi-line text field with a floating label, built on the Base UI Input.",
+      "description": "A single-line or multi-line text field with a floating label, built on the Base UI Input",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1140,7 +1140,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "ToastProvider",
-      "description": "Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.",
+      "description": "Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1161,7 +1161,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.",
+      "description": "A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",

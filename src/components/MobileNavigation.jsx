@@ -32,7 +32,7 @@ export function Navbar({ title, subtitle, showBack = true, onBack, backLabel = '
     </header>
   );
 }
-describe(Navbar, 'The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.', {
+describe(Navbar, 'The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right', {
   title: ['string', null, 'Screen title, centered; a long one is truncated'],
   subtitle: ['string', null, 'A second line under the title'],
   showBack: ['boolean', 'true', 'Show the back button'],
@@ -143,7 +143,7 @@ export function BottomBar({
 }
 describe(
   BottomBar,
-  'The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS.',
+  'The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS',
   {
     items: [
       'Array<{ value: string; label: string; icon: ReactNode; activeIcon?: ReactNode; badge?: number | string | true; disabled?: boolean }>',

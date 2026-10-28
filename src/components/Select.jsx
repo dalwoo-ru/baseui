@@ -266,7 +266,7 @@ export function Select({
 }
 describe(
   Select,
-  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet.',
+  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet',
   {
     options: [
       "Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? } | { type: 'group'; label } | { type: 'divider' }>",

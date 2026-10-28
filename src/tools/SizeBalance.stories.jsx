@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'Measures a screen from the 16px body text: one ladder of text sizes and one ladder of control heights, so nothing is small here and too big there.',
+          'Measures a screen from the 16px body text: one ladder of text sizes and one ladder of control heights, so nothing is small here and too big there',
       },
     },
   },
@@ -47,7 +47,7 @@ export function page() {
   ];
   return (
     <>
-      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one.</p>
+      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one</p>
       <Block title="The ladder">
         <p className="doc-p">
           {'Everything is measured from '}
@@ -58,7 +58,7 @@ export function page() {
           {TEXT_LADDER.join(' · ')}
           {'; controls go '}
           {TIERS.map((t, i) => `${t} ${[32, 40, 48, 56][i]}`).join(' · ')}
-          {' px high. Use md by default, sm for a row inside a list, xsm inside a message; lg is for a single call to action.'}
+          {' px high. Use md by default, sm for a row inside a list, xsm inside a message; lg is for a single call to action'}
         </p>
         <div ref={examples} data-size-ignore="" style={{ display: 'grid', gap: 12 }}>
           <div style={card}>
@@ -98,7 +98,7 @@ export function page() {
           <b>anchor</b>
           {' (a label bigger than the 16px body) and '}
           <b>hierarchy</b>
-          {' (a secondary text not smaller than its title).'}
+          {' (a secondary text not smaller than its title)'}
         </p>
       </Block>
       <Block title="Run it">
@@ -111,7 +111,7 @@ export function page() {
           </Button>
         </div>
         {rows === null ? null : rows.length === 0 ? (
-          <Status status="success" title="Balanced" description={`Everything on ${scope} is on the ladder.`} />
+          <Status status="success" title="Balanced" description={`Everything on ${scope} is on the ladder`} />
         ) : (
           <Table data={rows} columns={columns} density="compact" caption={`Findings on ${scope}`} />
         )}
@@ -135,7 +135,7 @@ export function page() {
         <p className="doc-p">
           <code>tools/check-sizes.mjs</code>
           {
-            ' opens the example products on a wide and a narrow screen (and the first row of a list) and prints what is off the ladder. The pages of this documentation are galleries that show every size on purpose, so they are not swept.'
+            ' opens the example products on a wide and a narrow screen (and the first row of a list) and prints what is off the ladder. The pages of this documentation are galleries that show every size on purpose, so they are not swept'
           }
         </p>
         <pre>

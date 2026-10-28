@@ -98,7 +98,7 @@ function Body({ route }) {
   if (first === 'study') {
     const study = store.study(second);
     if (!study)
-      return <Status status="neutral" title="Study not found" description="It may have been deleted." actionLabel="Back to studies" onAction={() => go('/')} />;
+      return <Status status="neutral" title="Study not found" description='It may have been deleted' actionLabel="Back to studies" onAction={() => go('/')} />;
     return third === 'results' ? <ResultsPage study={study} /> : <Builder study={study} />;
   }
   return <Status status="neutral" title="Page not found" actionLabel="Back to studies" onAction={() => go('/')} />;
@@ -194,7 +194,7 @@ function Shell({ route }) {
             </div>
           </div>
           <span className="pb-muted pb-small">
-            {'A baseui example with mock data. '}
+            {'A baseui example with mock data '}
             <Link href="../../#/">Back to the docs</Link>
           </span>
         </div>

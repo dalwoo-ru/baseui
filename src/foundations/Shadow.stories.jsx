@@ -3,7 +3,7 @@ import { useTokens, section, Block, TokenTable, Loading } from './_kit.jsx';
 
 export default {
   title: 'Foundations/Shadow',
-  parameters: { docs: { description: { component: 'Three shadow levels for raised surfaces.' } } },
+  parameters: { docs: { description: { component: 'Three shadow levels for raised surfaces' } } },
 };
 
 export function page() {

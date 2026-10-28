@@ -17,7 +17,7 @@ export function Radio({ label, size = 'md', motion, className, ref, ...rest }) {
     </label>
   );
 }
-describe(Radio, 'A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own.', {
+describe(Radio, 'A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own', {
   value: ['string', null, 'The value of this option in the group'],
   label: ['ReactNode', null, 'Text label to the right of the radio button. Without it pass `aria-label` or `aria-labelledby`'],
   size: ["'sm' | 'md'", "'md'", SIZE_DOC],

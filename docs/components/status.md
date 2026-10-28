@@ -1,18 +1,18 @@
 # Status
 
-Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content.
+Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content
 
 ## Usage
 
 **Do**
 
-- Give an empty state a title that says what is empty and why, and a button (`actionLabel`) that says what to do next.
-- Pick the status that fits: neutral for empty, accent for news, and success, warning, error for outcomes.
+- Give an empty state a title that says what is empty and why, and a button (`actionLabel`) that says what to do next
+- Pick the status that fits: neutral for empty, accent for news, and success, warning, error for outcomes
 
 **Don't**
 
-- Write "No data".
-- Use it for an error that needs action at once: use Banner.
+- Write "No data"
+- Use it for an error that needs action at once: use Banner
 
 ## Props
 

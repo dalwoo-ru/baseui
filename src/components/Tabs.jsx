@@ -21,7 +21,7 @@ export function Tabs({ value, defaultValue, onValueChange, children, className, 
     </TabsContext.Provider>
   );
 }
-describe(Tabs, 'Switches between related views.', {
+describe(Tabs, 'Switches between related views', {
   value: ['string', null, 'Selected tab'],
   defaultValue: ['string', null, 'Initially selected tab'],
   onValueChange: ['(value: string) => void', null, 'Called when the selected tab changes'],
@@ -143,7 +143,7 @@ export function TabList({
     </TabListContext.Provider>
   );
 }
-describe(TabList, 'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons.', {
+describe(TabList, 'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons', {
   size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
   fullWidth: ['boolean', 'false', 'The divider fills the container width; the tabs stay hugging their content'],
   showIcon: ['boolean', 'true', 'Show the tab icons'],
@@ -201,7 +201,7 @@ export function Tab({ value, icon, counter, badge, disabled = false, children, c
     </button>
   );
 }
-describe(Tab, 'A tab button.', {
+describe(Tab, 'A tab button', {
   value: ['string', null, 'Identifier matching a `TabPanel`'],
   icon: ['ReactNode', null, 'Icon before the label'],
   counter: ['number | string', null, 'Counter after the label'],
@@ -226,4 +226,4 @@ export function TabPanel({ value, children, className, ...rest }) {
     </div>
   );
 }
-describe(TabPanel, 'The content of a tab.', { value: ['string', null, 'Identifier of its `Tab`.'] });
+describe(TabPanel, 'The content of a tab', { value: ['string', null, 'Identifier of its `Tab`'] });

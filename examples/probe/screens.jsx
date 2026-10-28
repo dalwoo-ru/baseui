@@ -37,7 +37,7 @@ export const SCREENS = {
       { k: 'bar', x: 0, y: 0, w: 100, h: 9, label: 'Beacon' },
       { k: 'link bartext', x: 66, y: 3, w: 30, h: 3.4, label: 'Product   Docs   Pricing   Log in' },
       { k: 'title', x: 18, y: 14, w: 64, h: 8, label: 'Plans that grow with your team', center: true },
-      { k: 'muted', x: 22, y: 24, w: 56, h: 4, label: 'Start free. Upgrade when you need more seats.', center: true },
+      { k: 'muted', x: 22, y: 24, w: 56, h: 4, label: 'Start free. Upgrade when you need more seats', center: true },
       { k: 'card', x: 8, y: 33, w: 26, h: 55 },
       { k: 'text', x: 11, y: 36, w: 20, h: 4, label: 'Free' },
       { k: 'title', x: 11, y: 43, w: 20, h: 6, label: '$0' },

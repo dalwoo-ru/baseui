@@ -1,18 +1,18 @@
 # Pagination
 
-Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself.
+Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself
 
 ## Usage
 
 **Do**
 
-- Place it below the content it controls.
-- Pass the total so people see how much is left.
+- Place it below the content it controls
+- Pass the total so people see how much is left
 
 **Don't**
 
-- Show it when everything fits on one page.
-- Place it above the content.
+- Show it when everything fits on one page
+- Place it above the content
 
 ## Props
 

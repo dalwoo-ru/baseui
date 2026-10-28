@@ -56,7 +56,7 @@ export function Popover({
 }
 describe(
   Popover,
-  'A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container.',
+  'A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container',
   {
     trigger: ['(props) => ReactElement', null, 'Render function that receives the trigger props'],
     children: ['ReactNode', null, 'Panel content'],

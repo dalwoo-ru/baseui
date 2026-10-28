@@ -18,7 +18,7 @@ export default meta({
 export const Playground = playground({ source: '{}' });
 export const States = example({
   name: 'States',
-  description: 'Enabled, selected, disabled, disabled and selected.',
+  description: 'Enabled, selected, disabled, disabled and selected',
   render: () => (
     <Row>
       <Chip>Enabled</Chip>
@@ -33,7 +33,7 @@ export const States = example({
 });
 export const Status = example({
   name: 'Status',
-  description: 'Success and error colour the fill.',
+  description: 'Success and error colour the fill',
   render: () => (
     <Row>
       <Chip status="success">Success</Chip>
@@ -44,7 +44,7 @@ export const Status = example({
 });
 export const Slots = example({
   name: 'Slots',
-  description: 'An icon, an avatar, a counter, or no label (needs `aria-label`).',
+  description: 'An icon, an avatar, a counter, or no label (needs `aria-label`)',
   render: () => (
     <Stack gap="var(--baseui-spacing-3)">
       <Row>
@@ -71,7 +71,7 @@ export const Slots = example({
 });
 export const Removable = example({
   name: 'Removable',
-  description: '`action`: a click anywhere on the chip removes it; the cross is decorative.',
+  description: '`action`: a click anywhere on the chip removes it; the cross is decorative',
   render: () => (
     <Row>
       <Chip action actionLabel="Remove design" onAction={() => {}}>

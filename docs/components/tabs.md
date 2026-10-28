@@ -1,18 +1,18 @@
 # Tabs
 
-Switches between related views.
+Switches between related views
 
 ## Usage
 
 **Do**
 
-- Use tabs to move between views of the same thing, with short labels.
-- Use a counter or a badge for what is waiting in a tab.
+- Use tabs to move between views of the same thing, with short labels
+- Use a counter or a badge for what is waiting in a tab
 
 **Don't**
 
-- Use tabs for actions, or for the steps of a form.
-- Hide critical content in a tab nobody opens.
+- Use tabs for actions, or for the steps of a form
+- Hide critical content in a tab nobody opens
 
 ## Props
 

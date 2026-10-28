@@ -3,7 +3,7 @@ import { useTokens, section, Block, TokenTable, Loading } from './_kit.jsx';
 
 export default {
   title: 'Foundations/Spacing',
-  parameters: { docs: { description: { component: 'Spacing for padding, gap and margin. A token is named by its step: spacing-1 is 4px, spacing-4 is 16px, spacing-0-5 is 2px.' } } },
+  parameters: { docs: { description: { component: 'Spacing for padding, gap and margin. A token is named by its step: spacing-1 is 4px, spacing-4 is 16px, spacing-0-5 is 2px' } } },
 };
 
 export function page() {
@@ -28,8 +28,8 @@ export function page() {
       </Block>
       <Block title="Negative Spacing">
         <p className="doc-p">
-          There is one more token, <code>--baseui-spacing-negative</code>, a plain <code>-1</code>. Multiply any spacing token by it to get the same step as a negative value, for example to let a block bleed into the padding of its container.
-        </p>
+          There is one more token, <code>--baseui-spacing-negative</code>, a plain <code>-1</code>. Multiply any spacing token by it to get the same step as a negative value, for example to let a block bleed into the padding of its container
+                </p>
         <pre className="const-code">{`margin-inline: calc(var(--baseui-spacing-4) * var(--baseui-spacing-negative));   /* -16px */`}</pre>
         <div className="space-negative">
           <div className="space-negative__box">

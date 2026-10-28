@@ -1,8 +1,8 @@
 # Constitution Banner
 
-A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.
+A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible
 
-The strip across the top of a prototype that warns it breaks the design constitution.
+The strip across the top of a prototype that warns it breaks the design constitution
 
 ## Props
 

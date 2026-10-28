@@ -4,11 +4,11 @@ import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 
 const PRESETS = {
-  neutral: { icon: 'inbox', title: 'Nothing here yet', description: 'When something is added, it will show up here.' },
-  accent: { icon: 'info', title: 'Good to know', description: 'Some information about this view.' },
-  success: { icon: 'success', title: 'All done', description: 'Everything went through.' },
-  warning: { icon: 'warning', title: 'Heads up', description: 'Check this before you continue.' },
-  error: { icon: 'error', title: 'Something went wrong', description: 'Try again in a moment.' },
+  neutral: { icon: 'inbox', title: 'Nothing here yet', description: 'When something is added, it will show up here' },
+  accent: { icon: 'info', title: 'Good to know', description: 'Some information about this view' },
+  success: { icon: 'success', title: 'All done', description: 'Everything went through' },
+  warning: { icon: 'warning', title: 'Heads up', description: 'Check this before you continue' },
+  error: { icon: 'error', title: 'Something went wrong', description: 'Try again in a moment' },
 };
 
 export function Status({ status = 'neutral', icon, title, description, action, actionLabel, actionVariant = 'primary', onAction, className, ...rest }) {
@@ -36,7 +36,7 @@ export function Status({ status = 'neutral', icon, title, description, action, a
 
 describe(
   Status,
-  'Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content.',
+  'Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content',
   {
     status: [
       "'neutral' | 'accent' | 'success' | 'warning' | 'error'",

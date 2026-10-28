@@ -32,7 +32,7 @@ export function Collapsible({ title, open, defaultOpen = false, onOpenChange, di
     </div>
   );
 }
-describe(Collapsible, 'A section that expands and collapses.', {
+describe(Collapsible, 'A section that expands and collapses', {
   title: ['ReactNode', null, 'Heading that toggles the content'],
   open: ['boolean', null, 'Open state'],
   defaultOpen: ['boolean', 'false', 'Initial state'],
@@ -54,7 +54,7 @@ export function CollapsibleGroup({ items, multiple = false, value, defaultValue 
     </div>
   );
 }
-describe(CollapsibleGroup, 'A set of collapsibles.', {
+describe(CollapsibleGroup, 'A set of collapsibles', {
   items: ['Array<{ value: string; title: ReactNode; content: ReactNode; disabled?: boolean }>', null, 'Sections'],
   multiple: ['boolean', 'false', 'Allow several open sections'],
   value: ['string[]', null, 'Open sections'],

@@ -26,7 +26,7 @@ export function List({ size = 'md', spacing = 'sm', title, divider = false, chil
     </div>
   );
 }
-describe(List, 'A vertical list of rows with an optional title and divider.', {
+describe(List, 'A vertical list of rows with an optional title and divider', {
   size: ["'sm' | 'md'", "'md'", 'Row height of every `ListItem` inside: `sm` (40px, 14px text) or `md` (48px); a row can set its own'],
   spacing: ["'sm' | 'md' | 'lg'", "'sm'", 'The space between the rows: sm is compact, md adds 4px to each row, lg adds 8px'],
   title: ['ReactNode', null, 'Group title above the list, aligned with the text of the rows; it gives the list its accessible name'],
@@ -155,7 +155,7 @@ export function ListItem({
 }
 describe(
   ListItem,
-  'A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text.',
+  'A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text',
   {
     size: ["'sm' | 'md'", null, 'Row height: `sm` (40px) or `md` (48px); by default the `size` of the `List`'],
     children: ['ReactNode', null, 'Main text of the row'],

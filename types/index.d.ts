@@ -48,7 +48,7 @@ export interface AlertDialogProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A dialog that asks the user to confirm or cancel. */
+/** A dialog that asks the user to confirm or cancel */
 export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
@@ -100,7 +100,7 @@ export interface AvatarProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A person or entity shown as an image, initials or a placeholder. */
+/** A person or entity shown as an image, initials or a placeholder */
 export function Avatar(props: AvatarProps): ReactElement | null;
 
 export interface AvatarGroupProps {
@@ -121,7 +121,7 @@ export interface AvatarGroupProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A row of overlapping avatars. */
+/** A row of overlapping avatars */
 export function AvatarGroup(props: AvatarGroupProps): ReactElement | null;
 
 export interface AvatarGroupOverflowProps {
@@ -140,7 +140,7 @@ export interface AvatarGroupOverflowProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The “+N” indicator at the end of an Avatar Group. */
+/** The “+N” indicator at the end of an Avatar Group */
 export function AvatarGroupOverflow(props: AvatarGroupOverflowProps): ReactElement | null;
 
 export interface AvatarStatusDotProps {
@@ -161,7 +161,7 @@ export interface AvatarStatusDotProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A presence indicator on an avatar. */
+/** A presence indicator on an avatar */
 export function AvatarStatusDot(props: AvatarStatusDotProps): ReactElement | null;
 
 export interface BadgeProps {
@@ -202,7 +202,7 @@ export interface BadgeProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A compact label for a status, category or count. */
+/** A compact label for a status, category or count */
 export function Badge(props: BadgeProps): ReactElement | null;
 
 export interface BannerProps {
@@ -231,7 +231,7 @@ export interface BannerProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** An inline message with a status. */
+/** An inline message with a status */
 export function Banner(props: BannerProps): ReactElement | null;
 
 export interface BottomBarProps {
@@ -280,7 +280,7 @@ export interface BottomBarProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS. */
+/** The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, like the tab bar in iOS */
 export function BottomBar(props: BottomBarProps): ReactElement | null;
 
 export interface BreadcrumbsProps {
@@ -302,7 +302,7 @@ export interface BreadcrumbsProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Links that show where the user is in a hierarchy. */
+/** Links that show where the user is in a hierarchy */
 export function Breadcrumbs(props: BreadcrumbsProps): ReactElement | null;
 
 export interface ButtonProps {
@@ -370,7 +370,7 @@ export interface ButtonProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped. */
+/** Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped */
 export function Button(props: ButtonProps): ReactElement | null;
 
 export interface CalendarProps {
@@ -462,7 +462,7 @@ export interface CalendarProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A month grid for picking a date or a date range. */
+/** A month grid for picking a date or a date range */
 export function Calendar(props: CalendarProps): ReactElement | null;
 
 export interface CardProps {
@@ -500,12 +500,12 @@ export interface CardProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A container that groups related content. */
+/** A container that groups related content */
 export function Card(props: CardProps): ReactElement | null;
 
 export interface CenterProps {
   /**
-   * HTML tag.
+   * HTML tag
    * @default 'div'
    */
   as?: ElementType;
@@ -513,7 +513,7 @@ export interface CenterProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Centers its content. */
+/** Centers its content */
 export function Center(props: CenterProps): ReactElement | null;
 
 export interface CheckboxProps {
@@ -588,7 +588,7 @@ export interface CheckboxProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline. */
+/** A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline */
 export function Checkbox(props: CheckboxProps): ReactElement | null;
 
 export interface CheckboxGroupProps {
@@ -660,7 +660,7 @@ export interface CheckboxGroupProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red. */
+/** A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red */
 export function CheckboxGroup(props: CheckboxGroupProps): ReactElement | null;
 
 export interface ChipProps {
@@ -735,7 +735,7 @@ export interface ChipProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain. */
+/** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain */
 export function Chip(props: ChipProps): ReactElement | null;
 
 export interface ClickableCardProps {
@@ -790,7 +790,7 @@ export interface ClickableCardProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A card that acts as one link or button. */
+/** A card that acts as one link or button */
 export function ClickableCard(props: ClickableCardProps): ReactElement | null;
 
 export interface CollapsibleProps {
@@ -823,7 +823,7 @@ export interface CollapsibleProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A section that expands and collapses. */
+/** A section that expands and collapses */
 export function Collapsible(props: CollapsibleProps): ReactElement | null;
 
 export interface CollapsibleGroupProps {
@@ -853,7 +853,7 @@ export interface CollapsibleGroupProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A set of collapsibles. */
+/** A set of collapsibles */
 export function CollapsibleGroup(props: CollapsibleGroupProps): ReactElement | null;
 
 export interface ConstitutionBannerProps {
@@ -890,7 +890,7 @@ export interface ConstitutionBannerProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible. */
+/** A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible */
 export function ConstitutionBanner(props: ConstitutionBannerProps): ReactElement | null;
 
 export function contrastRatio(...args: any[]): any;
@@ -952,7 +952,7 @@ export interface DatePickerProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input. */
+/** A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input */
 export function DatePicker(props: DatePickerProps): ReactElement | null;
 
 export interface DividerProps {
@@ -973,7 +973,7 @@ export interface DividerProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A line that separates content. */
+/** A line that separates content */
 export function Divider(props: DividerProps): ReactElement | null;
 
 export function dontBody(...args: any[]): any;
@@ -992,12 +992,12 @@ export interface GridProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A CSS grid with equal columns. */
+/** A CSS grid with equal columns */
 export function Grid(props: GridProps): ReactElement | null;
 
 export interface HStackProps {
   /**
-   * Gap in gaps (1 gap = 4px), a step of the spacing scale.
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale
    * @default 4
    */
   gap?: number;
@@ -1005,7 +1005,7 @@ export interface HStackProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A horizontal Stack. */
+/** A horizontal Stack */
 export function HStack(props: HStackProps): ReactElement | null;
 
 export interface IconProps {
@@ -1031,7 +1031,7 @@ export interface IconProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon. */
+/** An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon */
 export function Icon(props: IconProps): ReactElement | null;
 
 export interface IconButtonProps {
@@ -1071,7 +1071,7 @@ export interface IconButtonProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A button with only an icon. */
+/** A button with only an icon */
 export function IconButton(props: IconButtonProps): ReactElement | null;
 
 export interface LinkProps {
@@ -1093,7 +1093,7 @@ export interface LinkProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A hyperlink. */
+/** A hyperlink */
 export function Link(props: LinkProps): ReactElement | null;
 
 export interface ListProps {
@@ -1131,7 +1131,7 @@ export interface ListProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A vertical list of rows with an optional title and divider. */
+/** A vertical list of rows with an optional title and divider */
 export function List(props: ListProps): ReactElement | null;
 
 export interface ListItemProps {
@@ -1214,7 +1214,7 @@ export interface ListItemProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text. */
+/** A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text */
 export function ListItem(props: ListItemProps): ReactElement | null;
 
 export interface ModalProps {
@@ -1325,7 +1325,7 @@ export interface ModalProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close. */
+/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close */
 export function Modal(props: ModalProps): ReactElement | null;
 
 export interface NavbarProps {
@@ -1370,7 +1370,7 @@ export interface NavbarProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right. */
+/** The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right */
 export function Navbar(props: NavbarProps): ReactElement | null;
 
 export interface NumberInputProps {
@@ -1391,11 +1391,11 @@ export interface NumberInputProps {
    */
   min?: number;
   /**
-   * Maximum.
+   * Maximum
    */
   max?: number;
   /**
-   * Step.
+   * Step
    * @default 1
    */
   step?: number;
@@ -1411,7 +1411,7 @@ export interface NumberInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers. */
+/** A text input for numbers */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {
@@ -1511,7 +1511,7 @@ export interface OtpInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells. */
+/** A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced animations the digits arrive with a short animation and the focus ring slides between the cells */
 export function OtpInput(props: OtpInputProps): ReactElement | null;
 
 export interface PaginationProps {
@@ -1556,7 +1556,7 @@ export interface PaginationProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself. */
+/** Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself */
 export function Pagination(props: PaginationProps): ReactElement | null;
 
 export function pixel(...args: any[]): any;
@@ -1604,7 +1604,7 @@ export interface PopoverProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. */
+/** A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container */
 export function Popover(props: PopoverProps): ReactElement | null;
 
 export interface ProgressBarProps {
@@ -1640,7 +1640,7 @@ export interface ProgressBarProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A linear progress indicator. */
+/** A linear progress indicator */
 export function ProgressBar(props: ProgressBarProps): ReactElement | null;
 
 export function proportional(...args: any[]): any;
@@ -1680,7 +1680,7 @@ export interface RadioProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own. */
+/** A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own */
 export function Radio(props: RadioProps): ReactElement | null;
 
 export interface RadioGroupProps {
@@ -1739,7 +1739,7 @@ export interface RadioGroupProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red. */
+/** A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red */
 export function RadioGroup(props: RadioGroupProps): ReactElement | null;
 
 export interface RatingProps {
@@ -1783,7 +1783,7 @@ export interface RatingProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Collects a rating as stars. Only whole values can be chosen. */
+/** Collects a rating as stars. Only whole values can be chosen */
 export function Rating(props: RatingProps): ReactElement | null;
 
 export interface RatingDisplayProps {
@@ -1824,7 +1824,7 @@ export interface RatingDisplayProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Shows a rating as stars, for example an average score. It cannot be changed. */
+/** Shows a rating as stars, for example an average score. It cannot be changed */
 export function RatingDisplay(props: RatingDisplayProps): ReactElement | null;
 
 export function rule(...args: any[]): any;
@@ -1843,7 +1843,7 @@ export interface SectionProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A padded block with an optional maximum width. */
+/** A padded block with an optional maximum width */
 export function Section(props: SectionProps): ReactElement | null;
 
 export interface SegmentedControlProps {
@@ -1911,7 +1911,7 @@ export interface SegmentedControlProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A control for switching between a few exclusive options. */
+/** A control for switching between a few exclusive options */
 export function SegmentedControl(props: SegmentedControlProps): ReactElement | null;
 
 export interface SelectProps {
@@ -2032,7 +2032,7 @@ export interface SelectProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet. */
+/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet */
 export function Select(props: SelectProps): ReactElement | null;
 
 export interface SelectableCardProps {
@@ -2092,7 +2092,7 @@ export interface SelectableCardProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A card that can be selected, like a checkbox. */
+/** A card that can be selected, like a checkbox */
 export function SelectableCard(props: SelectableCardProps): ReactElement | null;
 
 export interface SkeletonProps {
@@ -2118,7 +2118,7 @@ export interface SkeletonProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A placeholder shown while content loads. */
+/** A placeholder shown while content loads */
 export function Skeleton(props: SkeletonProps): ReactElement | null;
 
 export interface SliderProps {
@@ -2183,7 +2183,7 @@ export interface SliderProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Selects a number in a range, or with `range` two numbers: a lower and an upper bound. */
+/** Selects a number in a range, or with `range` two numbers: a lower and an upper bound */
 export function Slider(props: SliderProps): ReactElement | null;
 
 export interface SpinnerProps {
@@ -2205,7 +2205,7 @@ export interface SpinnerProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A loading indicator. */
+/** A loading indicator */
 export function Spinner(props: SpinnerProps): ReactElement | null;
 
 export interface StackProps {
@@ -2241,7 +2241,7 @@ export interface StackProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A flex container with a consistent gap. */
+/** A flex container with a consistent gap */
 export function Stack(props: StackProps): ReactElement | null;
 
 export interface StatusProps {
@@ -2283,7 +2283,7 @@ export interface StatusProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content. */
+/** Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content */
 export function Status(props: StatusProps): ReactElement | null;
 
 export interface SwitchProps {
@@ -2353,7 +2353,7 @@ export interface SwitchProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group. */
+/** An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group */
 export function Switch(props: SwitchProps): ReactElement | null;
 
 export interface TabProps {
@@ -2382,7 +2382,7 @@ export interface TabProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A tab button. */
+/** A tab button */
 export function Tab(props: TabProps): ReactElement | null;
 
 export interface TableProps {
@@ -2495,7 +2495,7 @@ export interface TableProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Tabular data with sorting, selection and several looks. */
+/** Tabular data with sorting, selection and several looks */
 export function Table(props: TableProps): ReactElement | null;
 
 export const TableBody: ComponentType<any>;
@@ -2542,19 +2542,19 @@ export interface TabListProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons. */
+/** The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons */
 export function TabList(props: TabListProps): ReactElement | null;
 
 export interface TabPanelProps {
   /**
-   * Identifier of its `Tab`.
+   * Identifier of its `Tab`
    */
   value?: string;
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The content of a tab. */
+/** The content of a tab */
 export function TabPanel(props: TabPanelProps): ReactElement | null;
 
 export interface TabsProps {
@@ -2574,7 +2574,7 @@ export interface TabsProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Switches between related views. */
+/** Switches between related views */
 export function Tabs(props: TabsProps): ReactElement | null;
 
 export interface TextFieldProps {
@@ -2687,7 +2687,7 @@ export interface TextFieldProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line or multi-line text field with a floating label, built on the Base UI Input. */
+/** A single-line or multi-line text field with a floating label, built on the Base UI Input */
 export function TextField(props: TextFieldProps): ReactElement | null;
 
 export interface ToastProviderProps {
@@ -2741,7 +2741,7 @@ export interface ToastProviderProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one. */
+/** Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one */
 export function ToastProvider(props: ToastProviderProps): ReactElement | null;
 
 export interface TooltipProps {
@@ -2766,13 +2766,13 @@ export interface TooltipProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way. */
+/** A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way */
 export function Tooltip(props: TooltipProps): ReactElement | null;
 
 export function useToast(...args: any[]): any;
 export interface VStackProps {
   /**
-   * Gap in gaps (1 gap = 4px), a step of the spacing scale.
+   * Gap in gaps (1 gap = 4px), a step of the spacing scale
    * @default 4
    */
   gap?: number;
@@ -2780,6 +2780,6 @@ export interface VStackProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A vertical Stack. */
+/** A vertical Stack */
 export function VStack(props: VStackProps): ReactElement | null;
 

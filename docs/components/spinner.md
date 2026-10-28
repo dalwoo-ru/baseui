@@ -1,17 +1,17 @@
 # Spinner
 
-A loading indicator.
+A loading indicator
 
 ## Usage
 
 **Do**
 
-- Give it a label that says what is loading.
+- Give it a label that says what is loading
 
 **Don't**
 
-- Use it for content whose size you know: use Skeleton.
-- Show several spinners in one view.
+- Use it for content whose size you know: use Skeleton
+- Show several spinners in one view
 
 ## Props
 

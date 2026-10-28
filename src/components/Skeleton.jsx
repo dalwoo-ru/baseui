@@ -22,7 +22,7 @@ export function Skeleton({ variant = 'text', width, height, lines = 1, className
   );
 }
 
-describe(Skeleton, 'A placeholder shown while content loads.', {
+describe(Skeleton, 'A placeholder shown while content loads', {
   variant: ["'text' | 'rect' | 'circle'", "'text'", 'Placeholder shape'],
   width: ['number | string', null, 'Width'],
   height: ['number | string', null, 'Height (rect and circle)'],

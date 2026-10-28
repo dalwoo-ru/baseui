@@ -89,7 +89,7 @@ export function ConstitutionBanner({ violations = [], audit = false, href = CONS
 }
 describe(
   ConstitutionBanner,
-  'A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.',
+  'A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible',
   {
     violations: ["Array<string | { id: string; note?: string }>", '[]', 'The broken rules by id (`A1`), each with an optional note on where it is broken. With none (and no audit) nothing renders'],
     audit: ['boolean', 'false', 'Also run auditConstitution() on the page and add what it finds; repeats when the page changes'],

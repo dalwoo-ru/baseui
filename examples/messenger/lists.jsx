@@ -129,7 +129,7 @@ export function ChatsSection({ chats, typing, activeId, onOpen, onNew, onReadAll
             <Status
               status="neutral"
               title="Nothing found"
-              description={q ? `No chats match “${query}”.` : 'No chats in this filter.'}
+              description={q ? `No chats match “${query}”.` : 'No chats in this filter'}
               actionLabel={q ? 'Clear search' : 'New chat'}
               actionVariant="secondary"
               onAction={q ? () => setQuery('') : onNew}
@@ -226,7 +226,7 @@ export function CallsSection({ onCall }) {
               })}
             </List>
           ) : (
-            <Status status="success" title="No missed calls" description="You are all caught up." />
+            <Status status="success" title="No missed calls" description='You are all caught up' />
           )}
         </div>
       </div>
@@ -293,7 +293,7 @@ export function ContactsSection({ onOpenContact, onMessage, onNew }) {
               ))}
             </List>
           ) : (
-            <Status status="neutral" title="No contacts found" description={`Nobody is called “${query}”.`} />
+            <Status status="neutral" title="No contacts found" description={`Nobody is called “${query}”`} />
           )}
           {pages > 1 && (
             <div style={{ display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
@@ -336,7 +336,7 @@ export function SettingsSection({ page, onOpen, profile }) {
               Design system theme
             </Button>
             <span className="mm-muted" style={{ font: 'var(--baseui-Typography-Text-14-Regular)' }}>
-              {'The brand color, shape, fonts, animations, floating bars and glass apply to this app as well. '}
+              {'The brand color, shape, fonts, animations, floating bars and glass apply to this app as well '}
               <Link href="../../#/">Back to the documentation</Link>.
             </span>
           </div>

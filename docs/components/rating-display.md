@@ -1,8 +1,8 @@
 # Rating Display
 
-Shows a rating as stars, for example an average score. It cannot be changed.
+Shows a rating as stars, for example an average score. It cannot be changed
 
-Stars that show a rating, such as an average score.
+Stars that show a rating, such as an average score
 
 ## Props
 

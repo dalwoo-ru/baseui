@@ -1,5 +1,10 @@
 # Changelog
 
+## No period after the last sentence
+
+- New rule C6 (should): the last sentence of any text has no period (a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph); the periods between sentences stay, and so do `?`, `!` and an ellipsis. 47 rules now (30 must, 17 should). `auditConstitution()` finds it in a rendered page (a line of text that ends with a period, outside code and marked examples). Typography page: a Final Period block; agent default added.
+- Applied everywhere in the system: about 700 texts lost their final period: the descriptions and the prop docs of every component, the Usage and the rule texts, the story descriptions, the leads of the pages (the site no longer adds one), the Foundations pages, and the copy of both examples. The audit over all 67 pages and the two examples is clean for C6, and a test keeps the rules, the usage and the component docs clean.
+
 ## Primary text for the main text
 
 - New rule H5 (must): the main text, what a person has to read, is set in `Text-and-Icon-Primary`; `Secondary` is for supporting text only (a caption, a hint, metadata, a timestamp, the helper line under a title); `Disabled` is for disabled controls. 46 rules now (30 must, 16 should). `auditConstitution()` finds it: 70 characters or more of text at 14px or larger in the Secondary color, outside captions and details.

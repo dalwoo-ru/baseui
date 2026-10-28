@@ -12,79 +12,79 @@
 
 ## Theming
 
-- [Theme Settings](docs/theming/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device.
+- [Theme Settings](docs/theming/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
 
 ## Foundations
 
 - [All Tokens](docs/foundations/all-tokens.md)
 - [Color](docs/foundations/color.md)
-- [Constitution](docs/foundations/constitution.md): The design rules to follow so that an interface is at least acceptable: what to do and what not to do.
+- [Constitution](docs/foundations/constitution.md): The design rules to follow so that an interface is at least acceptable: what to do and what not to do
 - [Focus](docs/foundations/focus.md)
-- [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline.
+- [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline
 - [Layout](docs/foundations/layout.md)
 - [Motion](docs/foundations/motion.md)
-- [Radius](docs/foundations/radius.md): Corner radii: the named scale, and the custom radii that make nested corners concentric.
+- [Radius](docs/foundations/radius.md): Corner radii: the named scale, and the custom radii that make nested corners concentric
 - [Shadow](docs/foundations/shadow.md)
 - [Spacing](docs/foundations/spacing.md)
-- [Typography](docs/foundations/typography.md): Type styles for headings and text.
+- [Typography](docs/foundations/typography.md): Type styles for headings and text
 
 ## Components
 
-- [Avatar](docs/components/avatar.md): A person or entity shown as an image, initials or a placeholder.
-- [Avatar Group](docs/components/avatar-group.md): A row of overlapping avatars.
-- [Badge](docs/components/badge.md): A compact label for a status, category or count.
-- [Banner](docs/components/banner.md): An inline message with a status.
-- [Constitution Banner](docs/components/constitution-banner.md): A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible.
-- [Breadcrumbs](docs/components/breadcrumbs.md): Links that show where the user is in a hierarchy.
-- [Button](docs/components/button.md): Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.
-- [Icon Button](docs/components/icon-button.md): A button with only an icon.
-- [Card](docs/components/card.md): A container that groups related content.
-- [Clickable Card](docs/components/clickable-card.md): A card that acts as one link or button.
-- [Selectable Card](docs/components/selectable-card.md): A card that can be selected, like a checkbox.
-- [Collapsible](docs/components/collapsible.md): A section that expands and collapses.
+- [Avatar](docs/components/avatar.md): A person or entity shown as an image, initials or a placeholder
+- [Avatar Group](docs/components/avatar-group.md): A row of overlapping avatars
+- [Badge](docs/components/badge.md): A compact label for a status, category or count
+- [Banner](docs/components/banner.md): An inline message with a status
+- [Constitution Banner](docs/components/constitution-banner.md): A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible
+- [Breadcrumbs](docs/components/breadcrumbs.md): Links that show where the user is in a hierarchy
+- [Button](docs/components/button.md): Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped
+- [Icon Button](docs/components/icon-button.md): A button with only an icon
+- [Card](docs/components/card.md): A container that groups related content
+- [Clickable Card](docs/components/clickable-card.md): A card that acts as one link or button
+- [Selectable Card](docs/components/selectable-card.md): A card that can be selected, like a checkbox
+- [Collapsible](docs/components/collapsible.md): A section that expands and collapses
 - [Dialog](docs/components/dialog.md): The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to clo
-- [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel.
-- [Divider](docs/components/divider.md): A line that separates content.
+- [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel
+- [Divider](docs/components/divider.md): A line that separates content
 - [Dropdown](docs/components/dropdown.md): A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets cl
-- [Calendar](docs/components/calendar.md): A month grid for picking a date or a date range.
+- [Calendar](docs/components/calendar.md): A month grid for picking a date or a date range
 - [Date Picker](docs/components/date-picker.md): A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come
-- [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.
-- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.
-- [Number Input](docs/components/number-input.md): A text input for numbers.
+- [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline
+- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red
+- [Number Input](docs/components/number-input.md): A text input for numbers
 - [OTP Input](docs/components/otp-input.md): A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced anim
-- [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red.
-- [Rating](docs/components/rating.md): Collects a rating as stars. Only whole values can be chosen.
+- [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red
+- [Rating](docs/components/rating.md): Collects a rating as stars. Only whole values can be chosen
 - [Selector](docs/components/selector.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a b
-- [Slider](docs/components/slider.md): Selects a number in a range, or with `range` two numbers: a lower and an upper bound.
+- [Slider](docs/components/slider.md): Selects a number in a range, or with `range` two numbers: a lower and an upper bound
 - [Switch](docs/components/switch.md): An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Che
-- [Text Input](docs/components/text-input.md): A single-line or multi-line text field with a floating label, built on the Base UI Input.
+- [Text Input](docs/components/text-input.md): A single-line or multi-line text field with a floating label, built on the Base UI Input
 - [Typeahead](docs/components/typeahead.md): A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below
-- [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.
+- [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right
 - [Bottom Bar](docs/components/bottom-bar.md): The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, li
-- [Layout](docs/components/layout.md): A flex container with a consistent gap.
-- [Center](docs/components/center.md): Centers its content.
-- [Grid](docs/components/grid.md): A CSS grid with equal columns.
-- [Section](docs/components/section.md): A padded block with an optional maximum width.
-- [Link](docs/components/link.md): A hyperlink.
-- [List](docs/components/list.md): A vertical list of rows with an optional title and divider.
-- [List Item](docs/components/list-item.md): A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text.
+- [Layout](docs/components/layout.md): A flex container with a consistent gap
+- [Center](docs/components/center.md): Centers its content
+- [Grid](docs/components/grid.md): A CSS grid with equal columns
+- [Section](docs/components/section.md): A padded block with an optional maximum width
+- [Link](docs/components/link.md): A hyperlink
+- [List](docs/components/list.md): A vertical list of rows with an optional title and divider
+- [List Item](docs/components/list-item.md): A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text
 - [Pagination](docs/components/pagination.md): Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so 
 - [Popover](docs/components/popover.md): A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped b
-- [Progress Bar](docs/components/progress-bar.md): A linear progress indicator.
-- [Rating Display](docs/components/rating-display.md): Shows a rating as stars, for example an average score. It cannot be changed.
-- [Segmented Control](docs/components/segmented-control.md): A control for switching between a few exclusive options.
-- [Skeleton](docs/components/skeleton.md): A placeholder shown while content loads.
-- [Spinner](docs/components/spinner.md): A loading indicator.
+- [Progress Bar](docs/components/progress-bar.md): A linear progress indicator
+- [Rating Display](docs/components/rating-display.md): Shows a rating as stars, for example an average score. It cannot be changed
+- [Segmented Control](docs/components/segmented-control.md): A control for switching between a few exclusive options
+- [Skeleton](docs/components/skeleton.md): A placeholder shown while content loads
+- [Spinner](docs/components/spinner.md): A loading indicator
 - [Status](docs/components/status.md): Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and cent
-- [Table](docs/components/table.md): Tabular data with sorting, selection and several looks.
-- [Tabs](docs/components/tabs.md): Switches between related views.
-- [Toast](docs/components/toast.md): Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.
-- [Token](docs/components/token.md): A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.
+- [Table](docs/components/table.md): Tabular data with sorting, selection and several looks
+- [Tabs](docs/components/tabs.md): Switches between related views
+- [Toast](docs/components/toast.md): Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one
+- [Token](docs/components/token.md): A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain
 - [Token Group](docs/components/token-group.md): A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `ch
-- [Tooltip](docs/components/tooltip.md): A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.
+- [Tooltip](docs/components/tooltip.md): A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way
 
 ## Tools
 
-- [Radius Check](docs/tools/radius-check.md): Checks that nested rounded corners are concentric: the inner radius is the outer radius minus the inset.
-- [Size Balance](docs/tools/size-balance.md): Measures a screen from the 16px body text: one ladder of text sizes and one of control heights, so nothing is small here and too big there.
-- [Spacing Balance](docs/tools/spacing-balance.md): Checks proximity: things that belong together sit closer than things that do not.
+- [Radius Check](docs/tools/radius-check.md): Checks that nested rounded corners are concentric: the inner radius is the outer radius minus the inset
+- [Size Balance](docs/tools/size-balance.md): Measures a screen from the 16px body text: one ladder of text sizes and one of control heights, so nothing is small here and too big there
+- [Spacing Balance](docs/tools/spacing-balance.md): Checks proximity: things that belong together sit closer than things that do not

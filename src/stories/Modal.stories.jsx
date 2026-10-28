@@ -5,7 +5,7 @@ import { TextField } from '../components/TextField.jsx';
 import { meta } from './_helpers.jsx';
 
 const TEXT =
-  'The morning began without any particular promise, which was perhaps why it felt unusually open. A pale light rested on the rooftops, turning windows into small sheets of silver, and the street below moved at the unhurried pace of people who had nowhere urgent to be.';
+  'The morning began without any particular promise, which was perhaps why it felt unusually open. A pale light rested on the rooftops, turning windows into small sheets of silver, and the street below moved at the unhurried pace of people who had nowhere urgent to be';
 const PARAGRAPHS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 
 // the example opens on top of the page; closing it leaves a button to open it again
@@ -21,7 +21,7 @@ function Demo({ initialOpen = true, ...props }) {
 export default meta({
   title: 'Components/Modal',
   component: Modal,
-  description: 'The dialog: a bottom sheet below 1280px and a centered 480px window on a desktop, built on the Base UI Dialog.',
+  description: 'The dialog: a bottom sheet below 1280px and a centered 480px window on a desktop, built on the Base UI Dialog',
   args: {
     title: 'A Simple and Neutral Two-Line Title',
     subtitle: 'Subtitle',

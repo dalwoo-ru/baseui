@@ -21,7 +21,7 @@ export default meta({
   title: 'Components/Select',
   component: Select,
   description:
-    'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection, validation, keyboard navigation.',
+    'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection, validation, keyboard navigation',
   args: { label: 'Team', options: OPTIONS, floatingLabel: true, disabled: false },
   argTypes: {
     label: { control: 'text' },
@@ -45,7 +45,7 @@ const story = (name, text, render, source, gap) => ({
 export const Playground = playground({ source: '{}' });
 export const States = story(
   'States',
-  'Empty, filled, multiple, disabled and validation. A single value has no outline; a multiple selection has the selected outline.',
+  'Empty, filled, multiple, disabled and validation. A single value has no outline; a multiple selection has the selected outline',
   () => (
     <>
       <Select label="Team" options={OPTIONS} />
@@ -76,25 +76,25 @@ export const IconAndLoading = story(
 );
 export const Multiple = story(
   'Multiple',
-  'Selecting several values.',
+  'Selecting several values',
   () => <Select multiple selectAll label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />,
   `<Select multiple selectAll label="Teams" options={options} />`,
 );
 export const WithoutFloatingLabel = story(
   'Without Floating Label',
-  'The label does not float: the selected value stays centered.',
+  'The label does not float: the selected value stays centered',
   () => <Select label="Team" floatingLabel={false} options={OPTIONS} defaultValue="design" />,
   `<Select label="Team" floatingLabel={false} options={options} />`,
 );
 export const Opened = story(
   'Opened',
-  'The menu is open right away.',
+  'The menu is open right away',
   () => <Select label="Team" options={OPTIONS} defaultOpen />,
   `<Select label="Team" options={options} defaultOpen />`,
 );
 export const MobileSheet = story(
   'Mobile Sheet',
-  'On viewports below 1280px the dropdown is replaced by a bottom sheet.',
+  'On viewports below 1280px the dropdown is replaced by a bottom sheet',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Select label="Team" options={OPTIONS} />

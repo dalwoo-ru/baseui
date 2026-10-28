@@ -147,7 +147,7 @@ export function ToastProvider({ children, placement = 'bottom-right', limit = 4,
   );
 }
 
-describe(ToastProvider, 'Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one.', {
+describe(ToastProvider, 'Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one', {
   placement: ["'bottom-right' | 'bottom-center' | 'top-right' | 'top-center'", "'bottom-right'", 'Where the stack appears'],
   limit: ['number', '4', 'Maximum simultaneous toasts'],
   glass: ['boolean', 'theme', 'Translucent, blurred base toasts; also a toast() option; true or false overrides the Glass setting of the theme'],

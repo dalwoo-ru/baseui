@@ -1,9 +1,11 @@
 # Typography
 
-Type styles for headings and text.
+Type styles for headings and text
 
 ## Examples
 
+- Periods
+- Periods_
 - Scale
 - Scale_
 - Text Color

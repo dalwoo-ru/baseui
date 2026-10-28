@@ -298,7 +298,7 @@ function Example({ meta, story, name, id, controls, overlay }) {
               <StoryCanvas meta={meta} story={story} args={current} />
             </Boundary>
           ) : (
-            <div className="gate">This example opens on top of the page.</div>
+            <div className="gate">This example opens on top of the page</div>
           )}
           {gated && (
             <div className="gate-actions">
@@ -508,7 +508,7 @@ function Page({ entry }) {
         {entry.parent ? `${entry.section} · ${entry.parent.title}` : entry.group ? `${entry.section} · ${entry.group}` : entry.section}
       </div>
       <h1>{entry.title}</h1>
-      <Md text={entry.lead || brief(desc && desc.component, 240) + '.'} className="prose lead" />
+      <Md text={entry.lead || brief(desc && desc.component, 240)} className="prose lead" />
       {anchors.length > 1 && <Toc items={anchors} />}
       {state.page && <state.page />}
       {playground && (
@@ -542,7 +542,7 @@ function Home() {
       <p className="prose lead">
         {'A universal design system: foundations and components built on Base UI. Light and dark themes switch with the '}
         <code>data-theme</code>
-        {' attribute.'}
+        {' attribute'}
       </p>
       {manifest.map((s) => (
         <section className="section" key={s.section}>

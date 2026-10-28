@@ -1,18 +1,18 @@
 # Rating
 
-Collects a rating as stars. Only whole values can be chosen.
+Collects a rating as stars. Only whole values can be chosen
 
-Stars the user picks to leave a rating.
+Stars the user picks to leave a rating
 
 ## Usage
 
 **Do**
 
-- Give it a label.
+- Give it a label
 
 **Don't**
 
-- Use stars for something that is not a rating.
+- Use stars for something that is not a rating
 
 ## Props
 

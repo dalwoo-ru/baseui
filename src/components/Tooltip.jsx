@@ -36,7 +36,7 @@ export function Tooltip({ content, placement = 'top', delay = 300, children, cla
   );
 }
 
-describe(Tooltip, 'A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way.', {
+describe(Tooltip, 'A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way', {
   content: ['ReactNode', null, 'Hint text'],
   placement: ["'top' | 'bottom' | 'left' | 'right'", "'top'", 'Side it appears on'],
   delay: ['number', '300', 'Show delay, ms'],

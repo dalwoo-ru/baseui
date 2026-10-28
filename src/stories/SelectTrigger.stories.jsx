@@ -11,7 +11,7 @@ const options = [
 ];
 const labelOf = (v) => (options.find((o) => o.value === v) || {}).label;
 
-export default meta({ title: 'Components/Selector Trigger', component: Select, args: {}, argTypes: {}, description: 'The list can open from any element.' });
+export default meta({ title: 'Components/Selector Trigger', component: Select, args: {}, argTypes: {}, description: 'The list can open from any element' });
 
 function IconDemo() {
   const [v, setV] = useState('name');
@@ -59,8 +59,8 @@ function DialogDemo() {
         </div>
       </Modal>
       <Modal open={b} onOpenChange={setB} title="More options" primaryAction={<Button onClick={() => setB(false)}>Close</Button>}>
-        Dialogs stack: Escape or Close dismisses this one first.
-      </Modal>
+              Dialogs stack: Escape or Close dismisses this one first
+            </Modal>
     </div>
   );
 }

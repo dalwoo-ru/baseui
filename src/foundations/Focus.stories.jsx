@@ -8,7 +8,7 @@ import { Heart } from '../stories/_ui.jsx';
 
 export default {
   title: 'Foundations/Focus',
-  parameters: { docs: { description: { component: 'The keyboard focus ring: black in the light theme, white in the dark one.' } } },
+  parameters: { docs: { description: { component: 'The keyboard focus ring: black in the light theme, white in the dark one' } } },
 };
 
 export function page() {
@@ -17,7 +17,7 @@ export function page() {
   return (
     <>
       <Block title="Focus Ring">
-        <p className="doc-p">A 2px solid ring in the primary text color, 2px away from the element. It appears on keyboard focus (Tab), not on click.</p>
+        <p className="doc-p">A 2px solid ring in the primary text color, 2px away from the element. It appears on keyboard focus (Tab), not on click</p>
         <div className="focus-demo">
           <Button variant="primary">Button</Button>
           <Button variant="secondary">Button</Button>
@@ -41,9 +41,9 @@ export function page() {
       </Block>
       <Block title="Text Fields">
         <p className="doc-p">
-          Text Input and Selector draw the ring flush against the field, with no gap. Validation outlines (error, warning, success) are also drawn outside the
-          field, so only one outline is visible at a time.
-        </p>
+                  Text Input and Selector draw the ring flush against the field, with no gap. Validation outlines (error, warning, success) are also drawn outside the
+                  field, so only one outline is visible at a time
+                </p>
         <div className="focus-demo">
           <div className="focus-demo__field">
             <TextField label="Focused" defaultValue="Tab here" />
@@ -58,10 +58,10 @@ export function page() {
       </Block>
       <Block title="Inside Clipped Containers">
         <p className="doc-p">
-          Where a container clips its content (list rows, dropdown options, the dialog close button), the ring is drawn inside the element, with the same width
-          and color.
-        </p>
-        <p className="doc-p">Scrolling containers (the dialog content) keep a 4px gutter at their edges, so the outer ring of an input is never cut off.</p>
+                  Where a container clips its content (list rows, dropdown options, the dialog close button), the ring is drawn inside the element, with the same width
+                  and color
+                </p>
+        <p className="doc-p">Scrolling containers (the dialog content) keep a 4px gutter at their edges, so the outer ring of an input is never cut off</p>
         <div className="focus-demo__list">
           <List size="md">
             <ListItem onClick={() => {}}>Item</ListItem>

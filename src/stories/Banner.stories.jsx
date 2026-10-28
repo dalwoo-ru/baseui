@@ -6,7 +6,7 @@ import { meta, playground, example, Stack, W } from './_helpers.jsx';
 export default meta({
   title: 'Components/Banner',
   component: Banner,
-  args: { status: 'info', title: 'Update available', children: 'The new version will install on the next launch.' },
+  args: { status: 'info', title: 'Update available', children: 'The new version will install on the next launch' },
   argTypes: {
     status: { control: 'inline-radio', options: ['info', 'success', 'warning', 'error'] },
     title: { control: 'text' },
@@ -19,17 +19,17 @@ export const Statuses = example({
   render: () => (
     <Stack width={480}>
       <Banner status="info" title="Information">
-        A neutral message.
-      </Banner>
+              A neutral message
+            </Banner>
       <Banner status="success" title="Done">
-        Changes saved.
-      </Banner>
+              Changes saved
+            </Banner>
       <Banner status="warning" title="Heads up">
-        Your subscription ends in 3 days.
-      </Banner>
+              Your subscription ends in 3 days
+            </Banner>
       <Banner status="error" title="Error">
-        Could not save. Try again.
-      </Banner>
+              Could not save. Try again
+            </Banner>
     </Stack>
   ),
   source: `<Banner status="info" title="Information">A neutral message.</Banner>
@@ -41,8 +41,8 @@ function Dismissible() {
   const [open, setOpen] = useState(true);
   return open ? (
     <Banner status="info" title="Dismissible" onClose={() => setOpen(false)}>
-      Use the close button on the right.
-    </Banner>
+          Use the close button on the right
+        </Banner>
   ) : (
     <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
       Show again

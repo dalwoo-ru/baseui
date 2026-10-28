@@ -201,3 +201,43 @@ describe('H5: primary for the main text', () => {
     expect(AGENT_DEFAULTS.some((d) => d.id === 'typography')).toBe(true);
   });
 });
+
+describe('C6: no period after the last sentence', () => {
+  const audit = (html) => {
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  test('finds a line of text that ends with a period', () => {
+    expect(audit('<p>Changes saved.</p>').C6.count).toBe(1);
+    expect(audit('<ul><li>One thing.</li><li>Another thing.</li></ul>').C6.count).toBe(2);
+  });
+  test('accepts periods between sentences, a question mark, an ellipsis and an abbreviation', () => {
+    expect(audit('<p>Your plan renews on 1 March. You can cancel at any time</p>').C6).toBeUndefined();
+    expect(audit('<p>Delete this file?</p><p>Loading…</p><p>Wait...</p><p>Things like e.g.</p><p>1 октября 2026 г.</p>').C6).toBeUndefined();
+  });
+  test('leaves code, preformatted text and marked examples alone', () => {
+    expect(audit('<pre>npm install.</pre><code>a.b.</code><p data-constitution-example="">Changes saved.</p>').C6).toBeUndefined();
+  });
+  test('the rule and its agent default exist', () => {
+    expect(RULES_BY_ID.C6.check).toBe('auto');
+    expect(AGENT_DEFAULTS.some((d) => d.id === 'punctuation')).toBe(true);
+  });
+  test('no text of the rules, the usage guidance or the component docs ends with a period', async () => {
+    const { RULES } = await import('../src/constitution/rules.js');
+    const { USAGE } = await import('../src/usage.js');
+    const ends = (t) => /[^.\s]\.$/.test(t.trim()) && !/(\be\.g|\bi\.e|\betc|\.\.)\.?$/i.test(t.trim());
+    for (const r of RULES) for (const k of ['do', 'dont', 'why']) expect(ends(r[k]), `${r.id}.${k}`).toBe(false);
+    for (const [name, u] of Object.entries(USAGE)) for (const t of [...u.do, ...u.dont]) expect(ends(t), `${name}: ${t}`).toBe(false);
+    const lib = await import('../src/index.jsx');
+    for (const [name, c] of Object.entries(lib)) {
+      const info = c && c.__docgenInfo;
+      if (!info) continue;
+      expect(ends(info.description), `${name} description`).toBe(false);
+      for (const [p, v] of Object.entries(info.props)) expect(ends(v.description || ''), `${name}.${p}`).toBe(false);
+    }
+  });
+});

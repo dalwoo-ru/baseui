@@ -1,18 +1,18 @@
 # Navbar
 
-The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right.
+The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right
 
-The bar at the top of a mobile screen.
+The bar at the top of a mobile screen
 
 ## Usage
 
 **Do**
 
-- Use a short title; put the back button on the left and the actions on the right.
+- Use a short title; put the back button on the left and the actions on the right
 
 **Don't**
 
-- Put more than two or three actions in it: group them in a menu.
+- Put more than two or three actions in it: group them in a menu
 
 ## Props
 

@@ -1,20 +1,20 @@
 # Typeahead
 
-A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search.
+A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search
 
-A text field that suggests options as you type.
+A text field that suggests options as you type
 
 ## Usage
 
 **Do**
 
-- Use it for long lists and remote search, with a placeholder that says what can be searched.
-- Keep the typed text and the chosen value as separate things.
+- Use it for long lists and remote search, with a placeholder that says what can be searched
+- Keep the typed text and the chosen value as separate things
 
 **Don't**
 
-- Use it for a short fixed list: use Select.
-- Place several of them side by side without clear labels.
+- Use it for a short fixed list: use Select
+- Place several of them side by side without clear labels
 
 ## Props
 

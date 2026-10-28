@@ -4,7 +4,7 @@ import { Button } from '../components/Button.jsx';
 
 export default {
   title: 'Foundations/Motion',
-  parameters: { docs: { description: { component: 'Duration and easing tokens for transitions.' } } },
+  parameters: { docs: { description: { component: 'Duration and easing tokens for transitions' } } },
 };
 
 function Demo({ rows }) {

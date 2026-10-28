@@ -51,7 +51,7 @@ const fixed = (name, props, description) =>
   });
 export const Lengths = example({
   name: 'Lengths',
-  description: '4, 5 or 6 cells.',
+  description: '4, 5 or 6 cells',
   render: () => (
     <Stack>
       {[4, 5, 6].map((n) => (
@@ -69,9 +69,9 @@ export const Grouped = fixed(
 export const Verifying = fixed(
   'Verifying',
   { defaultValue: '123456', status: 'verifying' },
-  'While onComplete runs the cells pulse as a wave, input is locked and screen readers hear "Verifying your code…".',
+  'While onComplete runs the cells pulse as a wave, input is locked and screen readers hear "Verifying your code…"',
 );
-export const Failed = fixed('Error', { defaultValue: '123456', status: 'error' }, 'A wrong code: the row shakes (enhanced animations), the cells turn red.');
+export const Failed = fixed('Error', { defaultValue: '123456', status: 'error' }, 'A wrong code: the row shakes (enhanced animations), the cells turn red');
 export const Verified = fixed('Success', { defaultValue: '123456', status: 'success' });
 export const Masked = fixed('Masked', { defaultValue: '1234', length: 4, mask: true });
 export const __namedExportsOrder = ['Playground', 'Lengths', 'Grouped', 'Verifying', 'Failed', 'Verified', 'Masked'];

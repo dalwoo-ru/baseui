@@ -1,20 +1,20 @@
 # Dropdown
 
-A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers.
+A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers
 
-The list that opens under a Selector or a Typeahead.
+The list that opens under a Selector or a Typeahead
 
 ## Usage
 
 **Do**
 
-- Keep items short and about an action.
-- Group related items in sections when there are many.
+- Keep items short and about an action
+- Group related items in sections when there are many
 
 **Don't**
 
-- Use a menu for navigation.
-- Put more than 10–12 items in one menu without sections.
+- Use a menu for navigation
+- Put more than 10–12 items in one menu without sections
 
 ## Props
 

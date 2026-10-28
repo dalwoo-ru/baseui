@@ -14,7 +14,7 @@ export function Link({ href, external = false, underline = 'hover', className, c
     </a>
   );
 }
-describe(Link, 'A hyperlink.', {
+describe(Link, 'A hyperlink', {
   href: ['string', null, 'Destination'],
   external: ['boolean', 'false', 'Open in a new tab'],
   underline: ["'hover' | 'always' | 'none'", "'hover'", 'When to underline'],

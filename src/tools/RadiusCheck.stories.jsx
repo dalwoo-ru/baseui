@@ -9,7 +9,7 @@ export default {
   title: 'Tools/Radius Check',
   parameters: {
     docs: {
-      description: { component: 'Checks that nested rounded corners are concentric: the inner radius is the outer radius minus the inset between them.' },
+      description: { component: 'Checks that nested rounded corners are concentric: the inner radius is the outer radius minus the inset between them' },
     },
   },
 };
@@ -53,13 +53,13 @@ export function page() {
   ];
   return (
     <>
-      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one.</p>
+      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one</p>
       <Block title="The rule">
         <p className="doc-p">
           {'A rounded element inside a rounded surface follows its corner: '}
           <b>inner radius = outer radius − inset</b>, where the inset is the distance between the two edges (the padding). With a 24px surface and 8px of
-          padding the inner corner is 16px. Then the gap between the two curves is the same all the way round.
-        </p>
+                  padding the inner corner is 16px. Then the gap between the two curves is the same all the way round
+                </p>
         <div ref={examples} data-radius-ignore="" style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
           <div>
             <Nested radius={16} label="inner 16: concentric" />
@@ -88,7 +88,7 @@ export function page() {
           </Button>
         </div>
         {rows === null ? null : rows.length === 0 ? (
-          <Status status="success" title="All concentric" description={`Every nested corner on ${scope} follows the rule.`} />
+          <Status status="success" title="All concentric" description={`Every nested corner on ${scope} follows the rule`} />
         ) : (
           <Table data={rows} columns={columns} density="compact" caption={`Corners that break the rule on ${scope}`} />
         )}

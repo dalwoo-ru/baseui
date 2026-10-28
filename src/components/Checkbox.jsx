@@ -40,7 +40,7 @@ export function Checkbox({ label, error, size = 'md', motion, className, ref, ..
     </span>
   );
 }
-describe(Checkbox, 'A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline.', {
+describe(Checkbox, 'A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline', {
   label: ['ReactNode', null, 'Text label to the right of the checkbox. Without it pass `aria-label` or `aria-labelledby`'],
   error: ['ReactNode', null, 'Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text'],
   size: ["'sm' | 'md'", "'md'", SIZE_DOC],

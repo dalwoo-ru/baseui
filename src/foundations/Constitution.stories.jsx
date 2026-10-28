@@ -12,7 +12,7 @@ export default {
     docs: {
       description: {
         component:
-          'The design rules an interface built with baseui must follow to be at least acceptable. Each rule says what to do and what not to do. An agent that builds a prototype against a request that breaks a rule warns in its answer and puts a banner across the top of the prototype.',
+          'The design rules an interface built with baseui must follow to be at least acceptable. Each rule says what to do and what not to do. An agent that builds a prototype against a request that breaks a rule warns in its answer and puts a banner across the top of the prototype',
       },
     },
   },
@@ -61,11 +61,11 @@ export function page() {
     <>
       <Block title="How it works">
         <p className="doc-p">
-          {RULES.length} rules in {CATEGORIES.length} groups ({musts} must, {RULES.length - musts} should), version {CONSTITUTION_VERSION}. They come from WCAG 2.1 AA, from the tokens and components of this system, and from the usability, visual hierarchy, consistency and UX writing principles it follows. A <b>must</b> protects people and is always reported. A <b>should</b> is a strong default: keep it, or say why not.
-        </p>
+          {RULES.length} rules in {CATEGORIES.length} groups ({musts} must, {RULES.length - musts} should), version {CONSTITUTION_VERSION}. They come from WCAG 2.1 AA, from the tokens and components of this system, and from the usability, visual hierarchy, consistency and UX writing principles it follows. A <b>must</b> protects people and is always reported. A <b>should</b> is a strong default: keep it, or say why not
+                </p>
         <p className="doc-p">
-          Anyone may choose to break a rule, but it must be visible. When a prototype is built against a request that breaks a rule, the agent says so in its answer and the prototype carries a banner across the top (below).
-        </p>
+                  Anyone may choose to break a rule, but it must be visible. When a prototype is built against a request that breaks a rule, the agent says so in its answer and the prototype carries a banner across the top (below)
+                </p>
         <SegmentedControl
           label="Show rules"
           value={level}
@@ -94,19 +94,19 @@ export function page() {
       })}
       <Block title="For agents">
         <p className="doc-p">
-          This is the protocol for an agent that builds prototypes with baseui (also in <code>CONSTITUTION.md</code> and <code>AGENTS.md</code>).
-        </p>
+          This is the protocol for an agent that builds prototypes with baseui (also in <code>CONSTITUTION.md</code> and <code>AGENTS.md</code>)
+                </p>
         <ol className="const-protocol">
           {AGENT_PROTOCOL.map((step, i) => (
             <li key={i}>{step.replace(/^\d\.\s/, '')}</li>
           ))}
         </ol>
         <Banner status="info" title="The banner">
-          Put it before any other content of the prototype.
-        </Banner>
+                  Put it before any other content of the prototype
+                </Banner>
       </Block>
       <Block title="The banner">
-        <p className="doc-p">It stretches across the full width, lists the rules by id, opens to show what each one asks for, and cannot be closed.</p>
+        <p className="doc-p">It stretches across the full width, lists the rules by id, opens to show what each one asks for, and cannot be closed</p>
         <div className="const-demo">
           <ConstitutionBanner sticky={false} defaultOpen violations={[{ id: 'A1', note: 'Body text is #bbbbbb on white (1.9:1)' }, { id: 'H2', note: 'Captions are 10px' }, 'D1']} />
         </div>
@@ -115,8 +115,8 @@ export function page() {
   { id: 'H2', note: 'Captions are 10px' },
 ]} />`}</pre>
         <p className="doc-p">
-          <code>auditConstitution()</code> finds the rules marked “Found by the audit” in a rendered page (contrast, touch targets, labels, alt text, headings, one primary action, font size, sideways scroll). <code>{'<ConstitutionBanner audit />'}</code> runs it and adds what it finds.
-        </p>
+          <code>auditConstitution()</code> finds the rules marked “Found by the audit” in a rendered page (contrast, touch targets, labels, alt text, headings, one primary action, font size, sideways scroll). <code>{'<ConstitutionBanner audit />'}</code> runs it and adds what it finds
+                </p>
       </Block>
     </>
   );

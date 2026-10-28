@@ -3,7 +3,7 @@ import { useTokens, section, Block, colorPreview, TokenTable, Loading } from './
 
 export default {
   title: 'Foundations/Color',
-  parameters: { docs: { description: { component: 'Color tokens for text, backgrounds, borders and accents. Each has a light and a dark value.' } } },
+  parameters: { docs: { description: { component: 'Color tokens for text, backgrounds, borders and accents. Each has a light and a dark value' } } },
 };
 
 export function page() {

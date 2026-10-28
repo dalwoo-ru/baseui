@@ -98,7 +98,7 @@ export function Chip({
     </Toggle>
   );
 }
-describe(Chip, 'A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.', {
+describe(Chip, 'A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain', {
   size: ["'md' | 'sm'", "'md'", 'Size'],
   status: ["'success' | 'error'", null, 'Semantic status: colors the fill'],
   icon: ['ReactNode', null, 'Leading icon; it follows the text color'],

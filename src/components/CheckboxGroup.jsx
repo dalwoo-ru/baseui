@@ -79,7 +79,7 @@ export function CheckboxGroup({
 }
 describe(
   CheckboxGroup,
-  'A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.',
+  'A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red',
   {
     title: ['ReactNode', null, 'Group title'],
     options: ['Array<{ value: string; label: ReactNode; disabled?: boolean }>', null, 'The checkboxes of the group'],

@@ -64,7 +64,7 @@ export function ChipGroup({
 }
 describe(
   ChipGroup,
-  'A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout.',
+  'A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout',
   {
     title: ['ReactNode', null, 'Group title'],
     options: ['Array<{ value: string; label: ReactNode; disabled?: boolean; icon?; avatar?; counter? }>', null, 'The chips of a managed group'],

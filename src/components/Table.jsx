@@ -277,7 +277,7 @@ export const TableCell = ({ children, align, ...rest }) => (
   </td>
 );
 
-describe(Table, 'Tabular data with sorting, selection and several looks.', {
+describe(Table, 'Tabular data with sorting, selection and several looks', {
   data: ['object[]', null, 'Row data; without it the table renders its children'],
   columns: [
     "Array<{ key: string; header?: ReactNode; width?: number | pixel() | proportional(); align?: 'start' | 'center' | 'end'; sortable?: boolean | { sortKey }; sortValue?: (row) => any; renderCell?: (row) => ReactNode }>",

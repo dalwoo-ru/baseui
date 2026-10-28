@@ -7,7 +7,7 @@ import { spacingBalance } from '../../tools/spacing-balance.js';
 
 export default {
   title: 'Tools/Spacing Balance',
-  parameters: { docs: { description: { component: 'Checks proximity: things that belong together sit closer than things that do not.' } } },
+  parameters: { docs: { description: { component: 'Checks proximity: things that belong together sit closer than things that do not' } } },
 };
 
 const card = { background: 'var(--baseui-Background-Secondary)', borderRadius: 16, padding: 16, width: 220 };
@@ -52,7 +52,7 @@ export function page() {
   ];
   return (
     <>
-      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one.</p>
+      <p className="doc-p">Small scripts that look after the system. They are not components: you run them while you work on one</p>
       <Block title="The rule">
         <p className="doc-p">
           {'The markup is the grouping. What sits in one container belongs together, so the gaps '}
@@ -60,7 +60,7 @@ export function page() {
           {' a container are smaller than the gaps '}
           <b>around</b>
           {
-            ' it, level by level: the deeper the nesting, the tighter the gap. The tool knows no component and no tag; it measures the gap between what is drawn (text, icons, surfaces), not between the boxes with their padding.'
+            ' it, level by level: the deeper the nesting, the tighter the gap. The tool knows no component and no tag; it measures the gap between what is drawn (text, icons, surfaces), not between the boxes with their padding'
           }
         </p>
         <div ref={examples} data-spacing-ignore="" style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
@@ -78,7 +78,7 @@ export function page() {
           {' (one container holds gaps that differ 2x: it is really two groups, wrap them) and '}
           <b>weaker</b>
           {
-            ' (a text that is visually weaker than the one above it is farther from it than that text is from what is above it). A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked.'
+            ' (a text that is visually weaker than the one above it is farther from it than that text is from what is above it). A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked'
           }
         </p>
       </Block>
@@ -92,7 +92,7 @@ export function page() {
           </Button>
         </div>
         {rows === null ? null : rows.length === 0 ? (
-          <Status status="success" title="Grouped" description={`Related things on ${scope} sit closer than unrelated ones.`} />
+          <Status status="success" title="Grouped" description={`Related things on ${scope} sit closer than unrelated ones`} />
         ) : (
           <Table data={rows} columns={columns} density="compact" caption={`Gaps that break the rule on ${scope}`} />
         )}
@@ -115,7 +115,7 @@ export function page() {
       <Block title="A product">
         <p className="doc-p">
           <code>tools/check-spacing.mjs</code>
-          {' opens the example products on a wide and a narrow screen (and the first row of a list) and prints the groups that are not separated enough.'}
+          {' opens the example products on a wide and a narrow screen (and the first row of a list) and prints the groups that are not separated enough'}
         </p>
         <pre>
           <code>{'python3 -m http.server 8000 &\nnode tools/check-spacing.mjs http://localhost:8000 [path …]'}</code>

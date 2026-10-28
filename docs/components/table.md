@@ -1,19 +1,19 @@
 # Table
 
-Tabular data with sorting, selection and several looks.
+Tabular data with sorting, selection and several looks
 
 ## Usage
 
 **Do**
 
-- Use dense data as rows: a Table or a List with dividers, edge to edge, rather than a card per row.
-- Compose rich cells from Badge, Avatar and Status.
-- Set widths with `proportional()` and `pixel()`; give a text-heavy column a `minWidth`.
+- Use dense data as rows: a Table or a List with dividers, edge to edge, rather than a card per row
+- Compose rich cells from Badge, Avatar and Status
+- Set widths with `proportional()` and `pixel()`; give a text-heavy column a `minWidth`
 
 **Don't**
 
-- Use a table for content without consistent columns.
-- Turn every feature on at once.
+- Use a table for content without consistent columns
+- Turn every feature on at once
 
 ## Props
 

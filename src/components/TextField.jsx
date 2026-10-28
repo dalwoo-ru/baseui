@@ -110,7 +110,7 @@ export function TextField({
     </FieldShell>
   );
 }
-describe(TextField, 'A single-line or multi-line text field with a floating label, built on the Base UI Input.', {
+describe(TextField, 'A single-line or multi-line text field with a floating label, built on the Base UI Input', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",

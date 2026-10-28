@@ -42,7 +42,7 @@ export function AlertDialog({
     </Modal>
   );
 }
-describe(AlertDialog, 'A dialog that asks the user to confirm or cancel.', {
+describe(AlertDialog, 'A dialog that asks the user to confirm or cancel', {
   open: ['boolean', null, 'Open state'],
   floating: [
     'boolean',

@@ -1,21 +1,21 @@
 # Token
 
-A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain.
+A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain
 
-A small chip that can be selected or removed.
+A small chip that can be selected or removed
 
 ## Usage
 
 **Do**
 
-- Use it for a filter or a tag a person switches on (`pressed`) or takes away (`action`).
-- Keep the label to one to three words.
-- Use `status` only for a real state, success or error.
+- Use it for a filter or a tag a person switches on (`pressed`) or takes away (`action`)
+- Keep the label to one to three words
+- Use `status` only for a real state, success or error
 
 **Don't**
 
-- Use a chip for a main action or for navigation: use Button or Link.
-- Hide the label unless the icon is universally understood.
+- Use a chip for a main action or for navigation: use Button or Link
+- Hide the label unless the icon is universally understood
 
 ## Props
 

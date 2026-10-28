@@ -1,18 +1,18 @@
 # Grid
 
-A CSS grid with equal columns.
+A CSS grid with equal columns
 
 ## Usage
 
 **Do**
 
-- Use columns that reflow, like `repeat(auto-fit, minmax(240px, 1fr))`, for anything that must work on a phone.
-- Use `gap` for the space between cells.
+- Use columns that reflow, like `repeat(auto-fit, minmax(240px, 1fr))`, for anything that must work on a phone
+- Use `gap` for the space between cells
 
 **Don't**
 
-- Use `columns={4}` for a row that must survive a narrow screen: a number never reflows.
-- Write your own CSS grid when Grid does it.
+- Use `columns={4}` for a row that must survive a narrow screen: a number never reflows
+- Write your own CSS grid when Grid does it
 
 ## Props
 

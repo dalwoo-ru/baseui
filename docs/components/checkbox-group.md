@@ -1,19 +1,19 @@
 # Checkbox Group
 
-A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red.
+A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red
 
-A list of checkboxes with a title, a caption, an error and nested subgroups with a parent checkbox.
+A list of checkboxes with a title, a caption, an error and nested subgroups with a parent checkbox
 
 ## Usage
 
 **Do**
 
-- Keep it to 3–7 options; beyond that use Select with `multiple`.
-- Give the group a label that says what the choices are: "Export formats", not "Options".
+- Keep it to 3–7 options; beyond that use Select with `multiple`
+- Give the group a label that says what the choices are: "Export formats", not "Options"
 
 **Don't**
 
-- Use it when only one thing can be chosen: use RadioGroup.
+- Use it when only one thing can be chosen: use RadioGroup
 
 ## Props
 

@@ -120,6 +120,11 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
       }
     }
 
+    // C6: a leaf of text that ends with a period (the last sentence of a piece of text has none)
+    if (hasText && el.children.length === 0 && /^(P|LI|SPAN|DIV|TD|TH|BUTTON|A|LABEL|H[1-6]|FIGCAPTION|CAPTION|DD|DT|SMALL|STRONG|EM|B|OUTPUT)$/.test(el.tagName) && /[^.\s]\.$/.test(own) && !/(\b(e\.g|i\.e|etc|vs)|\.\.)\.?$/i.test(own) && !/\s\p{L}\.$/u.test(own) && !el.closest('pre, code, kbd, textarea, [contenteditable], [data-constitution-example]')) {
+      add('C6', el, `${describeEl(el)} ends with a period`);
+    }
+
     // A7 images
     if (el.tagName === 'IMG' && !el.hasAttribute('alt')) add('A7', el, `${describeEl(el)} has no alt`);
 

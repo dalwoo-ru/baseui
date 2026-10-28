@@ -1,17 +1,17 @@
 # Number Input
 
-A text input for numbers.
+A text input for numbers
 
 ## Usage
 
 **Do**
 
-- Set `min`, `max` and `step` to guide toward valid values.
-- Show the unit.
+- Set `min`, `max` and `step` to guide toward valid values
+- Show the unit
 
 **Don't**
 
-- Use it for free text that has numbers in it: use TextField.
+- Use it for free text that has numbers in it: use TextField
 
 ## Props
 
@@ -21,8 +21,8 @@ A text input for numbers.
 | `defaultValue` | `number` | — | Initial value |
 | `onValueChange` | `(value: number \| string) => void` | — | Called when the value changes |
 | `min` | `number` | — | Minimum |
-| `max` | `number` | — | Maximum. |
-| `step` | `number` | `1` | Step. |
+| `max` | `number` | — | Maximum |
+| `step` | `number` | `1` | Step |
 | `label` | `string` | — | Floating label |
 | `size` | `'sm' \| 'md'` | — | Input size (same as Text Input) |
 

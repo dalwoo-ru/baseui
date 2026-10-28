@@ -1,19 +1,19 @@
 # Layout
 
-A flex container with a consistent gap.
+A flex container with a consistent gap
 
-Containers that arrange content with consistent spacing.
+Containers that arrange content with consistent spacing
 
 ## Usage
 
 **Do**
 
-- Use `gap` for the space between items, never margins on the children.
-- Let items flow with `wrap` when they do not fit.
+- Use `gap` for the space between items, never margins on the children
+- Let items flow with `wrap` when they do not fit
 
 **Don't**
 
-- Nest stacks inside stacks to get a grid: use Grid.
+- Nest stacks inside stacks to get a grid: use Grid
 
 ## Props
 

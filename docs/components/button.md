@@ -1,22 +1,22 @@
 # Button
 
-Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped.
+Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped
 
 ## Usage
 
 **Do**
 
-- Give one primary button to the most important action of a view; use secondary or ghost for the rest.
-- Label it with the action: "Save changes", "Delete account", "Send invite".
-- Show progress for an action that takes time: `loading`, or `clickAction` for an async handler.
-- Use IconButton for a button with only an icon.
+- Give one primary button to the most important action of a view; use secondary or ghost for the rest
+- Label it with the action: "Save changes", "Delete account", "Send invite"
+- Show progress for an action that takes time: `loading`, or `clickAction` for an async handler
+- Use IconButton for a button with only an icon
 
 **Don't**
 
-- Put more than one primary button in the same view.
-- Use the destructive variant for something irreversible without a confirmation step (AlertDialog).
-- Use a button to go to another page: pass `href`, or use Link. Buttons act, links navigate.
-- Label it "OK", "Submit" or "Click here".
+- Put more than one primary button in the same view
+- Use the destructive variant for something irreversible without a confirmation step (AlertDialog)
+- Use a button to go to another page: pass `href`, or use Link. Buttons act, links navigate
+- Label it "OK", "Submit" or "Click here"
 
 ## Props
 

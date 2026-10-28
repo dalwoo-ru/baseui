@@ -97,7 +97,7 @@ export function StudyHeader({ study, tab, onShare, children }) {
         open={confirm === 'publish'}
         onOpenChange={(o) => !o && setConfirm(null)}
         title="Publish this study?"
-        description="People with the link can start taking it right away. You can pause it at any time."
+        description='People with the link can start taking it right away. You can pause it at any time'
         confirmLabel="Publish"
         onConfirm={() => {
           setConfirm(null);
@@ -165,7 +165,7 @@ export function ShareModal({ study, open, onClose }) {
         >
           Take it yourself
         </Button>
-        <span className="pb-muted">Taking it yourself adds a real response to the results.</span>
+        <span className="pb-muted">Taking it yourself adds a real response to the results</span>
       </div>
     </Modal>
   );
@@ -387,7 +387,7 @@ export function Builder({ study }) {
               ))}
             </List>
           ) : (
-            <Status status="neutral" title="No blocks yet" description="Add a screen, a task or a question." />
+            <Status status="neutral" title="No blocks yet" description='Add a screen, a task or a question' />
           )}
           <Dropdown
             size="md"
@@ -430,7 +430,7 @@ export function Builder({ study }) {
           {block ? (
             <Editor block={block} patch={patch} key={block.id} />
           ) : (
-            <Status status="neutral" title="Nothing selected" description="Choose a block on the left to edit it." />
+            <Status status="neutral" title="Nothing selected" description='Choose a block on the left to edit it' />
           )}
         </section>
         {wide && (
@@ -455,7 +455,7 @@ export function Builder({ study }) {
         onOpenChange={(o) => !o && setDel(null)}
         destructive
         title="Delete this block?"
-        description={del ? `“${del.title || 'Untitled'}” will be removed from the study.` : ''}
+        description={del ? `“${del.title || 'Untitled'}” will be removed from the study` : ''}
         confirmLabel="Delete"
         onConfirm={() => remove(del)}
       />
