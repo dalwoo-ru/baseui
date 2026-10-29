@@ -556,6 +556,14 @@ function StoryPage({ entry }) {
   );
 }
 
+// sections without a heading in the menu make one block on the home page: their cards stand in one row
+const blocks = manifest.reduce((out, s) => {
+  const last = out[out.length - 1];
+  if (last && last[0].hideTitle && s.hideTitle) last.push(s);
+  else out.push([s]);
+  return out;
+}, []);
+
 function Home() {
   return (
     <article className="page">
@@ -566,12 +574,12 @@ function Home() {
         <code>data-theme</code>
         {' attribute'}
       </p>
-      {manifest.map((s) => (
-        <section className="section" key={s.section}>
-          <h2>{s.section}</h2>
+      {blocks.map((block) => (
+        <section className="section" key={block.map((s) => s.section).join()}>
+          {!block[0].hideTitle && <h2>{block[0].section}</h2>}
           <div className="cards">
             {pages
-              .filter((p) => p.section === s.section && !p.parent && (!p.group || s.section !== 'Templates'))
+              .filter((p) => block.some((s) => s.section === p.section) && !p.parent && !p.hidden)
               .map((p) => (
                 <a className="card" key={p.title} href={routeOf(p)}>
                   {pageIcon(p, 24) && (
@@ -651,7 +659,7 @@ function Nav({ entry, query }) {
   return (
     <nav aria-label="Documentation">
       {sections.map(({ section, shown }, i) => (
-        <List key={section} title={manifest.find((m) => m.section === section).hideTitle ? undefined : section} size="sm" divider={i < sections.length - 1}>
+        <List key={section} title={manifest.find((m) => m.section === section).hideTitle ? undefined : section} size="sm" divider={i < sections.length - 1 && !(manifest.find((m) => m.section === section).hideTitle && manifest.find((m) => m.section === sections[i + 1].section).hideTitle)}>
           {shown.map((e) =>
             e.p ? (
               <ListItem key={e.p.title} active={entry === e.p} icon={pageIcon(e.p, 20)} onClick={go(e.p)}>
