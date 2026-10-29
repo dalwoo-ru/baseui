@@ -7,8 +7,8 @@ import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
-import { GAMES, OFFERS, REVIEWS, CATEGORIES } from './data.js';
-import { Page, Section, GameTile, OfferCard, OfferTile, Stars } from './ui.jsx';
+import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
+import { Page, Section, GameTile, GameChip, OfferCard, OfferTile, Stars } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
@@ -104,11 +104,17 @@ export function Home() {
   const [playing, setPlaying] = useTakeTurns(3);
   const turn = (i) => ({ playing: playing === i, onPlay: () => setPlaying(i), onEnd: () => setPlaying(-1) });
   const [category, setCategory] = useState('All games');
-  const list = GAMES.filter((g) => category === 'All games' || g.category === category);
-  const gamesMore = useShowMore(list.length, 8, 8, category);
-  // Best deals never end: the same offers come again
-  const dealsMore = useShowMore(Infinity, 8, 8, 'deals');
-  const games = list.slice(0, gamesMore.shown);
+  // the products of different games take turns, so the first screen is varied
+  const products = (() => {
+    const by = new Map();
+    for (const o of OFFERS) if (category === 'All games' || gameOf(o.game).category === category) by.set(o.game, [...(by.get(o.game) || []), o]);
+    const lists = [...by.values()];
+    const out = [];
+    for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
+    return out;
+  })();
+  // Popular products never end: the same products come again
+  const dealsMore = useShowMore(Infinity, 8, 8, category);
   return (
     <Page>
       <div className="og-hero">
@@ -125,6 +131,17 @@ export function Home() {
         <p className="og-text"><Orders start={2318976} /> orders completed</p>
       </div>
       <section className="og-section" aria-label="Games">
+        <div className="og-gscroll">
+          <div className="og-grows">
+            {TILE_ROWS.map((row, i) => (
+              <div key={i} className="og-grow">
+                {row.map(([slug, label, art, width]) => <GameChip key={slug} slug={slug} label={label} art={art} width={width} />)}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
         <ChipGroup
           size="sm"
           aria-label="Category"
@@ -133,20 +150,11 @@ export function Home() {
           options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
         />
         <div className="og-stack og-stack--snug">
-          <div className="og-grid og-grid--games" aria-busy={gamesMore.loading || undefined}>
-            {games.map((g) => <GameTile key={g.slug} game={g} />)}
-            {gamesMore.loading && Array.from({ length: gamesMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--game" />)}
-          </div>
-          {!gamesMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={gamesMore.loading} loading={gamesMore.loading} onClick={gamesMore.more} />}
-        </div>
-      </section>
-      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Best deals</span>} close>
-        <div className="og-stack og-stack--snug">
           <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
-            {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={i} offer={OFFERS[i % OFFERS.length]} />)}
+            {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}
             {dealsMore.loading && Array.from({ length: dealsMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
           </div>
-          {!dealsMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />}
+          <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />
         </div>
       </Section>
       <Section title="How it works">

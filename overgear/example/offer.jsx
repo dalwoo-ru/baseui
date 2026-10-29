@@ -39,7 +39,7 @@ export function Offer({ id }) {
   const k = DIFFICULTY.find((d) => d.value === difficulty).k;
   const extra = extras.reduce((n, e) => n + EXTRAS.find((x) => x.value === e).price, 0);
   const unit = +(offer.price * k + extra + (mode === 'self' ? -offer.price * 0.1 : 0)).toFixed(2);
-  const service = SERVICES.find((s) => s.id === offer.service);
+  const service = SERVICES.find((s) => s.id === offer.service) || { id: offer.service, label: 'Services' };
   const add = (buy) => {
     store.add({ key: `${offer.id}-${mode}-${difficulty}-${extras.join()}`, title: offer.title, sub: `${MODES.find((m) => m.value === mode).label}, ${difficulty}${extras.length ? `, ${extras.length} extras` : ''}`, price: unit, qty });
     if (buy) go('/checkout');
@@ -48,7 +48,7 @@ export function Offer({ id }) {
   const related = OFFERS.filter((o) => o.service === offer.service && o.id !== offer.id).slice(0, 3);
   return (
     <Page>
-      <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: game.name, href: '#/games/wow' }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} />
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--xl">
           <div className="og-art og-art--lg" role="img" aria-label={offer.title}><Icon name="Image01" size={48} /></div>

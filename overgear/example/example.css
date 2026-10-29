@@ -137,3 +137,18 @@ a { color: inherit; }
 
 .og-tile-offer__art img, .og-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .og-art { position: relative; overflow: hidden; }
+
+/* the games block: two rows of light tiles of different widths that scroll sideways together, out to the edges of the page */
+.og-gscroll { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--og-pad, 24px) * -1); padding-inline: var(--og-pad, 24px); }
+.og-gscroll::-webkit-scrollbar { display: none; }
+.og-grows { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); width: max-content; }
+.og-grow { display: flex; gap: var(--baseui-spacing-2); }
+.og-gchip { position: relative; display: block; height: 104px; overflow: hidden; border-radius: var(--baseui-radius-2xl); }
+.og-gchip__name { position: absolute; top: var(--baseui-spacing-4); left: var(--baseui-spacing-4); right: 64px; font: var(--baseui-Typography-Text-16-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary); text-align: start; }
+.og-gchip__art { position: absolute; right: -6px; bottom: -8px; width: 76px; height: 76px; object-fit: contain; pointer-events: none; }
+.og-wrap { --og-pad: var(--baseui-spacing-6); }
+.og--mobile .og-wrap { --og-pad: var(--baseui-spacing-4); }
+/* a product that is a 3D object stands on the color of its game */
+.og-tile-offer__art[data-object] { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c, #6a72ff) 55%, transparent) 0, transparent 70%), var(--baseui-Background-Tertiary); }
+.og-tile-offer__art[data-tone="red"] { --c: #e0483f; } .og-tile-offer__art[data-tone="orange"] { --c: #e8903a; } .og-tile-offer__art[data-tone="green"] { --c: #3fae6a; } .og-tile-offer__art[data-tone="pink"] { --c: #d65aa8; } .og-tile-offer__art[data-tone="blue-light"] { --c: #3fa4dd; }
+.og-tile-offer__art img.og-tile-offer__object { inset: 12%; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%)); }

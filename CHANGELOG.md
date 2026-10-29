@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the games block and Popular products
+
+- The games on the home page are a block of two rows of light tiles of different widths: the name at the top and a 3D object in the corner (Microsoft Fluent Emoji, MIT, linked), only some of the games and the All games tile. The rows scroll sideways together, out to the edges of the page.
+- Best deals became Popular products: the category filters (All Games, World of Warcraft, Action RPG, MMO, Shooters, Other) moved here and filter the products. There are 38 products now, from many games (Diablo 4, Path of Exile 2, Final Fantasy XIV, Valorant, Genshin Impact and others); the products of different games take turns, so the first screen is varied. A product of another game shows a 3D object on the color of its game. Show more stays endless.
+
 ## Overgear: the font Apfel Grotezk, and a Typography page
 
 - Apfel Grotezk by Collletttivo (SIL Open Font License 1.1) is the heading font and the text font of the Overgear pages only, the showcase and the example. Three weights (Regular, Mittel, Fett) are in `overgear/fonts/`, the three the family is used in: Regular 400, Mittel 500 (Semi-Bold, 500 to 600) and Fett 700 (Bold); Satt is left out with the license, the authors and the font log; `overgear/overgear.css` sets them, with `!important` because the theme settings of the documentation site write the fonts inline. The rest of the site keeps its own fonts.

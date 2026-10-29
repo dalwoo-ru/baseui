@@ -7,7 +7,7 @@ import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
-import { money, gameOf } from './data.js';
+import { money, gameOf, GAME_TILES, EMOJI } from './data.js';
 
 const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'info', Bundle: 'info', Seasonal: 'warning' };
@@ -39,6 +39,21 @@ export function Section({ title, action, close, children }) {
       )}
       {children}
     </section>
+  );
+}
+
+/** A tile of the games block: a light card with the name of the game and a 3D object in its corner. */
+export function GameChip({ slug, label, art, width }) {
+  const game = gameOf(slug);
+  const name = label || game.name;
+  const src = art ? EMOJI(art) : GAME_TILES[slug];
+  return (
+    <ClickableCard label={name} variant="default" padding={0} onClick={() => go(slug === 'all' ? '/games' : `/games/${slug}`)} style={{ width, flex: 'none' }}>
+      <span className="og-gchip">
+        <span className="og-gchip__name">{name}</span>
+        {src && <img className="og-gchip__art" src={src} alt="" loading="lazy" draggable="false" />}
+      </span>
+    </ClickableCard>
   );
 }
 
@@ -105,8 +120,8 @@ export function OfferTile({ offer }) {
   return (
     <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
-        <span className="og-tile-offer__art" role="img" aria-label={`${game.name}: ${offer.title}`}>
-          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : <Icon name="Image01" size={32} />}
+        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
+          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : offer.art ? <img className="og-tile-offer__object" src={EMOJI(offer.art)} alt="" loading="lazy" draggable="false" /> : <Icon name="Image01" size={32} />}
           {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
         </span>
         <span className="og-tile-offer__body" data-spacing-ignore="">

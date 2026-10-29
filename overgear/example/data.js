@@ -68,6 +68,30 @@ export const GAMES = [
   g("warframe", "Warframe", "Action RPG", "green", "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/files/f3b3cd90-760f-48fc-83b4-1efb0ba44ba8"),
   g("fortnite", "Fortnite", "Shooters", "blue", "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/files/8bd44aca-1b4f-47a4-ba38-a2d8325919a7"),
 ];
+
+// The tiles of the games block on the home page: a 3D object for each game (Microsoft Fluent Emoji, MIT, linked) and the width of the tile.
+export const GAME_TILES = {
+  "wow": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Dragon/3D/dragon_3d.png",
+  "diablo-4": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Smiling%20face%20with%20horns/3D/smiling_face_with_horns_3d.png",
+  "poe-2": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gem%20stone/3D/gem_stone_3d.png",
+  "call-of-duty": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Military%20helmet/3D/military_helmet_3d.png",
+  "d2": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ringed%20planet/3D/ringed_planet_3d.png",
+  "ffxiv": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Crossed%20swords/3D/crossed_swords_3d.png",
+  "valorant": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bullseye/3D/bullseye_3d.png",
+  "cs2": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bomb/3D/bomb_3d.png",
+  "fortnite": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Rocket/3D/rocket_3d.png",
+  "lost-ark": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Shield/3D/shield_3d.png",
+  "genshin-impact": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magic%20wand/3D/magic_wand_3d.png",
+  "lol": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Crown/3D/crown_3d.png",
+  "last-epoch": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hourglass%20not%20done/3D/hourglass_not_done_3d.png",
+  "ea-sports-fc": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Soccer%20ball/3D/soccer_ball_3d.png"
+};
+export const TILE_ROWS = [
+  [['all', 'All games', 'Video game', 150], ['wow', null, null, 210], ['diablo-4', null, null, 170], ['poe-2', null, null, 210], ['ffxiv', null, null, 230], ['lost-ark', null, null, 170]],
+  [['call-of-duty', null, null, 190], ['d2', null, null, 170], ['valorant', null, null, 160], ['cs2', null, null, 220], ['fortnite', null, null, 160], ['genshin-impact', null, null, 210]],
+];
+export const EMOJI = (name) => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${name.replace(/ /g, '%20')}/3D/${name.toLowerCase().replace(/ /g, '_')}_3d.png`;
+
 export const gameOf = (slug) => GAMES.find((x) => x.slug === slug);
 
 export const WOW_VERSIONS = ['Midnight', 'Forever', 'TBC Anniversary', 'Classic Era', 'Season of Discovery', 'MoP Classic'];
@@ -112,6 +136,37 @@ const IMAGES = {
   "reputation": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/a8708c128f32fe0f4602163b398078cb.jpeg",
 };
 OFFERS.forEach((o) => { o.image = IMAGES[o.id]; });
+
+// Offers of the other games. `art` is a 3D object (Microsoft Fluent Emoji, MIT, linked) shown on the color of the game.
+const extra = (id, game, service, title, price, eta, bullets, badge, rating, reviews, art) => ({ id, game, service, title, price, eta, bullets, badge, rating, reviews, art });
+export const MORE_OFFERS = [
+  extra("diablo-4-season-leveling-to-60", "diablo-4", "leveling", "Season Leveling to 60", 39, "6 hours", ["Fast, safe leveling", "Gear kept in your stash", "Choose your class"], "Hot Offer", 4.9, 214, "Skull"),
+  extra("diablo-4-uber-lilith-kill", "diablo-4", "boss", "Uber Lilith Kill", 59, "1 hour", ["Done by a top player", "All drops are yours", "Self-play available"], undefined, 4.8, 96, "Smiling face with horns"),
+  extra("diablo-4-mythic-gear-farm", "diablo-4", "gear", "Mythic Gear Farm", 79, "2 days", ["Targeted farming", "Choose the item", "No shared accounts"], "Bundle", 4.7, 58, "Axe"),
+  extra("poe-2-divine-orbs-100", "poe-2", "currency", "Divine Orbs, 100", 42, "15 minutes", ["Delivered in game", "Safe trade", "24/7 support"], "Sale", 4.9, 321, "Gem stone"),
+  extra("poe-2-atlas-completion", "poe-2", "atlas", "Atlas Completion", 69, "3 days", ["All maps cleared", "Your build, our hands", "Progress report"], undefined, 4.8, 77, "Compass"),
+  extra("poe-2-boss-carry-pack", "poe-2", "boss", "Boss Carry Pack", 55, "4 hours", ["Five bosses", "Any difficulty", "Loot goes to you"], "Save More", 4.8, 103, "Crossed swords"),
+  extra("last-epoch-empowered-monolith-push", "last-epoch", "monolith", "Empowered Monolith Push", 29, "3 hours", ["Up to the max echo", "Faction rewards", "Keep your gear"], undefined, 4.7, 44, "Hourglass not done"),
+  extra("ffxiv-savage-raid-clear", "ffxiv", "raid", "Savage Raid Clear", 64, "3 hours", ["Full clear with a static", "Weekly lockout", "Voice optional"], "Hot Offer", 4.9, 167, "Crossed swords"),
+  extra("ffxiv-gil-100m", "ffxiv", "currency", "Gil, 100M", 19, "10 minutes", ["Mail or trade", "Fast delivery", "Region of your choice"], undefined, 4.8, 402, "Coin"),
+  extra("ffxiv-crafting-levels", "ffxiv", "crafting", "Crafting Levels", 24, "1 day", ["All crafting jobs", "No account sharing", "Materials included"], undefined, 4.6, 38, "Wrench"),
+  extra("lost-ark-gold-100k", "lost-ark", "currency", "Gold, 100K", 18, "10 minutes", ["Safe delivery", "Any server", "Fast support"], "Sale", 4.9, 288, "Money bag"),
+  extra("lost-ark-hone-to-+20", "lost-ark", "gear", "Hone to +20", 45, "2 days", ["No broken stones", "Your character", "Daily progress"], undefined, 4.7, 61, "Hammer"),
+  extra("call-of-duty-camo-unlock-pack", "call-of-duty", "camo", "Camo Unlock Pack", 34, "1 day", ["All gold camos", "Pick the weapons", "Safe methods"], "Seasonal", 4.7, 120, "Military helmet"),
+  extra("call-of-duty-rank-boost-to-prestige", "call-of-duty", "rank", "Rank Boost to Prestige", 49, "2 days", ["Played by a pro", "Duo or solo", "Keep your stats"], undefined, 4.8, 85, "Trophy"),
+  extra("d2-raid-clear-day-one", "d2", "raid", "Raid Clear, Day One", 74, "4 hours", ["Flawless option", "All the loot", "Sherpa quality"], "Hot Offer", 4.9, 142, "Ringed planet"),
+  extra("d2-exotic-catalyst-pack", "d2", "exotic", "Exotic Catalyst Pack", 28, "1 day", ["Five catalysts", "Pick the weapons", "Self-play"], undefined, 4.7, 52, "Star"),
+  extra("valorant-rank-boost-to-ascendant", "valorant", "rank", "Rank Boost to Ascendant", 59, "3 days", ["Played on your account", "VPN protected", "Live stream"], "Bundle", 4.8, 239, "Bullseye"),
+  extra("valorant-coaching-session", "valorant", "coaching", "Coaching Session", 25, "1 hour", ["One-on-one", "VOD review", "Aim routines"], undefined, 4.9, 67, "Headphone"),
+  extra("cs2-premier-rating-boost", "cs2", "rank", "Premier Rating Boost", 49, "2 days", ["To the rating you choose", "Duo option", "No cheating, ever"], undefined, 4.7, 111, "Bomb"),
+  extra("genshin-impact-abyss-36-stars", "genshin-impact", "abyss", "Abyss 36 Stars", 14, "1 day", ["Every floor", "Your team", "Screenshots as proof"], "Sale", 4.9, 310, "Sparkles"),
+  extra("genshin-impact-primogems-top-up", "genshin-impact", "topup", "Primogems Top-up", 29, "15 minutes", ["Official channels", "Instant", "All regions"], undefined, 4.8, 198, "Crystal ball"),
+  extra("lol-duo-queue-boost", "lol", "rank", "Duo Queue Boost", 34, "2 days", ["With a top player", "Choose the roles", "Safe"], undefined, 4.8, 150, "Crown"),
+  extra("lol-placement-matches", "lol", "placement", "Placement Matches", 17, "1 day", ["Ten games", "High win rate", "Fast start"], undefined, 4.7, 95, "Chess pawn"),
+  extra("ea-sports-fc-coins-1m", "ea-sports-fc", "coins", "Coins, 1M", 27, "20 minutes", ["Safe transfer", "Console or PC", "Fast support"], "Hot Offer", 4.8, 330, "Soccer ball"),
+];
+
+OFFERS.push(...MORE_OFFERS);
 export const offerOf = (id) => OFFERS.find((x) => x.id === id);
 
 export const REGIONS = ['EU', 'US'];
