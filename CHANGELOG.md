@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: 3D icons in the headline
+
+- The headline of the home page is 8px lower and has a small 3D icon after each of the words items (a gem), currency (a coin) and skills (a trophy): Microsoft Fluent Emoji (MIT license), linked from a CDN, decorative (empty alt). Each word keeps its icon on one line.
+
 ## Overgear: the games of the real service
 
 - The games of the Overgear example are the 61 games of the real home page, in its order, with their covers linked from the server of the real service (not copied into the repository). A game without a cover gets a gradient of its tone. The covers need a network connection and depend on that server.

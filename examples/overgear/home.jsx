@@ -9,6 +9,9 @@ import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES } from './data.js';
 import { Page, Section, GameTile, OfferCard, Stars } from './ui.jsx';
 
+// 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
+const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
+
 const BENEFITS = [
   ['Coins01', 'Best value for your money', 'Fixed prices with no hidden fees. What you see on the offer is what you pay'],
   ['ShieldTick', '100% moneyback guarantee', 'If an order is not done as described, the money goes back to where it came from'],
@@ -30,7 +33,11 @@ export function Home() {
     <Page>
       <div className="og-hero">
         <div className="og-stack og-stack--tight og-hero__head">
-          <h1>Save your time getting items, currency and skills</h1>
+          <h1>
+            Save your time getting <span className="og-nowrap">items<img className="og-hero__ico" src={`${ART}/Gem%20stone/3D/gem_stone_3d.png`} alt="" width="44" height="44" />,</span>{' '}
+            <span className="og-nowrap">currency<img className="og-hero__ico" src={`${ART}/Coin/3D/coin_3d.png`} alt="" width="44" height="44" /></span> and{' '}
+            <span className="og-nowrap">skills<img className="og-hero__ico" src={`${ART}/Trophy/3D/trophy_3d.png`} alt="" width="44" height="44" /></span>
+          </h1>
           <p className="og-text">2,318,976 orders completed</p>
         </div>
         <p className="og-hero__rating">
