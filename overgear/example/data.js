@@ -86,9 +86,10 @@ export const GAME_TILES = {
   "last-epoch": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hourglass%20not%20done/3D/hourglass_not_done_3d.png",
   "ea-sports-fc": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Soccer%20ball/3D/soccer_ball_3d.png"
 };
+// the widths differ from row to row, so the edges of the tiles do not line up: the rows stagger
 export const TILE_ROWS = [
-  [['wow', 170], ['diablo-4', 150], ['poe-2', 180], ['ffxiv', 190], ['lost-ark', 150], ['last-epoch', 160], ['genshin-impact', 180]],
-  [['call-of-duty', 170], ['d2', 150], ['valorant', 150], ['cs2', 190], ['fortnite', 150], ['apex', 170], ['eft', 190]],
+  [['wow', 200], ['diablo-4', 140], ['poe-2', 190], ['ffxiv', 160], ['lost-ark', 130], ['last-epoch', 180], ['genshin-impact', 150]],
+  [['call-of-duty', 150], ['d2', 190], ['valorant', 140], ['cs2', 170], ['fortnite', 210], ['apex', 140], ['eft', 160]],
 ];
 export const EMOJI = (name) => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${name.replace(/ /g, '%20')}/3D/${name.toLowerCase().replace(/ /g, '_')}_3d.png`;
 

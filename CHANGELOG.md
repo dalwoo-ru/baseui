@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the game rows stagger
+
+- The two rows of the games block have different tile widths, so the edges of the tiles do not line up from row to row.
+
 ## Overgear: smaller game tiles with game pictures
 
 - The tiles of the games block are smaller (76px high, the name in 12px) and show the picture of the game on the right, fading into the card (the covers of the real service, linked). The All games tile is gone; there are 14 games in the two rows.
