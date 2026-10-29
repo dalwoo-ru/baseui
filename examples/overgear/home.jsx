@@ -1,11 +1,12 @@
 import { useState } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
+import { ChipGroup } from '../../src/components/ChipGroup.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
-import { GAMES, OFFERS, REVIEWS } from './data.js';
+import { GAMES, OFFERS, REVIEWS, CATEGORIES } from './data.js';
 import { Page, Section, GameTile, OfferCard, Stars } from './ui.jsx';
 
 const BENEFITS = [
@@ -22,7 +23,9 @@ const STEPS = [
 
 export function Home() {
   const [all, setAll] = useState(false);
-  const games = all ? GAMES : GAMES.slice(0, 12);
+  const [category, setCategory] = useState('All games');
+  const list = GAMES.filter((g) => category === 'All games' || g.category === category);
+  const games = all ? list : list.slice(0, 8);
   return (
     <Page>
       <div className="og-hero">
@@ -35,9 +38,17 @@ export function Home() {
           <span className="og-text">4.9 out of 5 from our clients</span>
         </p>
       </div>
-      <Section title="Choose a game" action={<Button variant="ghost" label={all ? 'Show less' : `Show all ${GAMES.length}`} onClick={() => setAll(!all)} />}>
+      <section className="og-section" aria-label="Games">
+        <ChipGroup
+          size="sm"
+          aria-label="Category"
+          value={[category]}
+          onValueChange={(v) => v.length && (setCategory(v[v.length - 1]), setAll(false))}
+          options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
+        />
         <div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div>
-      </Section>
+        {list.length > 8 && <Button variant="primary" size="lg" textSize={16} width="100%" label={all ? 'Show less' : `Show all ${list.length}`} onClick={() => setAll(!all)} />}
+      </section>
       <Section title="Best deals" action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
         <div className="og-scroller">{OFFERS.filter((o) => o.badge).slice(0, 8).map((o) => <OfferCard key={o.id} offer={o} />)}</div>
       </Section>

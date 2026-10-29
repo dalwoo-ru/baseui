@@ -42,13 +42,12 @@ export function Section({ title, action, children }) {
   );
 }
 
-/** A game tile: a card in the color of the game. */
+/** A game tile: a cover with the name of the game over it. The cover is drawn from the tone of the game; `game.cover` (an image url) replaces it. */
 export function GameTile({ game }) {
   return (
-    <ClickableCard label={game.name} variant={CARD_TONE[game.tone] || 'muted'} padding={4} onClick={() => go(`/games/${game.slug}`)}>
-      <span className="og-tile">
-        <Icon name="Dice1" size={28} />
-        <span className="og-h3">{game.name}</span>
+    <ClickableCard label={game.name} variant="transparent" padding={0} onClick={() => go(`/games/${game.slug}`)}>
+      <span className="og-cover" data-tone={game.tone} style={game.cover ? { backgroundImage: `url(${game.cover})` } : undefined}>
+        <span className="og-cover__title">{game.name}</span>
       </span>
     </ClickableCard>
   );

@@ -32,7 +32,7 @@ a { color: inherit; }
 .og-hero__head { align-items: center; }
 .og-hero__rating { margin: 0; display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-grid { display: grid; gap: var(--baseui-spacing-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--og-min, 220px)), 1fr)); }
-.og-grid--games { --og-min: 168px; }
+.og-grid--games { --og-min: 156px; }
 .og-grid--cards { --og-min: 260px; }
 .og-grid--three { --og-min: 280px; }
 .og-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--baseui-spacing-8); align-items: start; }
@@ -82,3 +82,14 @@ a { color: inherit; }
 .og-login__social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--baseui-spacing-3); }
 .og-login__code { display: flex; }
 .og-login__legal { margin: 0; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
+
+/* a game cover: a gradient of the tone of the game with soft shapes, a scrim under the name; an image url on the game replaces it */
+.og-cover { --c1: #3b3f8f; --c2: #151a4a; position: relative; display: flex; align-items: flex-end; aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); overflow: hidden; background: radial-gradient(circle at 78% 28%, color-mix(in srgb, var(--c1) 80%, white) 0, transparent 34%), radial-gradient(circle at 22% 80%, var(--c1) 0, transparent 52%), linear-gradient(135deg, var(--c1), var(--c2)); background-size: cover; background-position: center; }
+.og-cover[data-tone="red"] { --c1: #a3262a; --c2: #2a0b0d; }
+.og-cover[data-tone="orange"] { --c1: #b8661d; --c2: #2c1608; }
+.og-cover[data-tone="green"] { --c1: #2d7d4f; --c2: #0c2216; }
+.og-cover[data-tone="pink"] { --c1: #a83a85; --c2: #2a0f22; }
+.og-cover[data-tone="blue-light"] { --c1: #2b7fb0; --c2: #0b2433; }
+.og-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent 60%); }
+.og-cover__title { position: relative; z-index: 1; padding: var(--baseui-spacing-4); font: var(--baseui-Typography-Text-20-Semi-Bold); color: #fff; text-align: start; }
+.og--mobile .og-cover__title { font: var(--baseui-Typography-Text-16-Semi-Bold); padding: var(--baseui-spacing-3); }
