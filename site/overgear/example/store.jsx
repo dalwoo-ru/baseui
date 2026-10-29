@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useCallback } from '../../src/react.js';
+import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
 import { SEED_ORDERS } from './data.js';
 

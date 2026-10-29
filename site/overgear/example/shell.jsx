@@ -1,17 +1,17 @@
 // The frame of every page: header with search, categories, cart and account; footer; and the bottom bar on a phone.
-import { useState } from '../../src/react.js';
-import { TextField } from '../../src/components/TextField.jsx';
-import { Button, IconButton } from '../../src/components/Button.jsx';
-import { Badge } from '../../src/components/Badge.jsx';
-import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
-import { Dropdown } from '../../src/components/Dropdown.jsx';
-import { Avatar } from '../../src/components/Avatar.jsx';
-import { Divider } from '../../src/components/Divider.jsx';
-import { Modal } from '../../src/components/Modal.jsx';
-import { Link } from '../../src/components/Link.jsx';
-import { OtpInput } from '../../src/components/OtpInput.jsx';
-import { BottomBar } from '../../src/components/MobileNavigation.jsx';
-import { Icon } from '../../src/components/Icon.jsx';
+import { useState } from '../../../src/react.js';
+import { TextField } from '../../../src/components/TextField.jsx';
+import { Button, IconButton } from '../../../src/components/Button.jsx';
+import { Badge } from '../../../src/components/Badge.jsx';
+import { Tabs, TabList, Tab } from '../../../src/components/Tabs.jsx';
+import { Dropdown } from '../../../src/components/Dropdown.jsx';
+import { Avatar } from '../../../src/components/Avatar.jsx';
+import { Divider } from '../../../src/components/Divider.jsx';
+import { Modal } from '../../../src/components/Modal.jsx';
+import { Link } from '../../../src/components/Link.jsx';
+import { OtpInput } from '../../../src/components/OtpInput.jsx';
+import { BottomBar } from '../../../src/components/MobileNavigation.jsx';
+import { Icon } from '../../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
 import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
@@ -196,7 +196,7 @@ export function Footer() {
         <Divider />
         <div className="og-row og-row--between">
           <p className="og-meta">{PAYMENTS.join(' · ')}</p>
-          <p className="og-meta">A baseui example with mock data, not the real service</p>
+          <p className="og-meta">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
         </div>
       </div>
     </footer>

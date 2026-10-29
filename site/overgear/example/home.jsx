@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from '../../src/react.js';
-import { Button } from '../../src/components/Button.jsx';
-import { Card } from '../../src/components/Card.jsx';
-import { ChipGroup } from '../../src/components/ChipGroup.jsx';
-import { Avatar } from '../../src/components/Avatar.jsx';
-import { Icon } from '../../src/components/Icon.jsx';
-import { Banner } from '../../src/components/Banner.jsx';
+import { useState, useRef, useEffect } from '../../../src/react.js';
+import { Button } from '../../../src/components/Button.jsx';
+import { Card } from '../../../src/components/Card.jsx';
+import { ChipGroup } from '../../../src/components/ChipGroup.jsx';
+import { Avatar } from '../../../src/components/Avatar.jsx';
+import { Icon } from '../../../src/components/Icon.jsx';
+import { Banner } from '../../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES } from './data.js';
 import { Page, Section, GameTile, OfferCard, OfferTile, Stars } from './ui.jsx';

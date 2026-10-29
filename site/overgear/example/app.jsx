@@ -1,9 +1,9 @@
 import { createRoot } from 'react-dom/client';
-import { cx, useState, useEffect } from '../../src/react.js';
-import { ToastProvider } from '../../src/components/Toast.jsx';
-import { Status } from '../../src/components/Status.jsx';
+import { cx, useState, useEffect } from '../../../src/react.js';
+import { ToastProvider } from '../../../src/components/Toast.jsx';
+import { Status } from '../../../src/components/Status.jsx';
 import { Page } from './ui.jsx';
-import { startTheme } from '../../site/theme.js';
+import { startTheme } from '../../../site/theme.js';
 import { StoreProvider } from './store.jsx';
 import { useRoute, useMedia, go } from './util.js';
 import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';

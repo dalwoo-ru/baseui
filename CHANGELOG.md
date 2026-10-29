@@ -1,5 +1,11 @@
 # Changelog
 
+## site/overgear: a showcase for Overgear
+
+- New `site/overgear/`, a separate showcase that affects only Overgear. For now it has one section, Colors: the light and the dark palette side by side with real components in them, and a table of what the dark theme changes against the default one. The colors live in `site/overgear/overgear.css`, which only the showcase and the example load, so the rest of the site is not touched. The dark theme of Overgear leans to blue: a night-blue ground (#0b1024), blue-gray layers, a soft blue-white text.
+- The example moved to `site/overgear/example/`. The entry points: the showcase has an Open the example button, and the footer of the example has an Overgear colors link. Neither is linked from the menu or the README: they open by the direct address.
+- Fixed: on a phone the footer of the example was under the bottom bar.
+
 ## Overgear: Best deals as marketplace tiles
 
 - Best deals on the home page is a grid of marketplace tiles, two to a row on a phone and more on a wide screen: a square picture with the badge over it, the price, the title in two lines, and a line with the rating and the time.
