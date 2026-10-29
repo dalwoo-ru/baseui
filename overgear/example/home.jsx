@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { ChipGroup } from '../../src/components/ChipGroup.jsx';
+import { Skeleton } from '../../src/components/Skeleton.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
@@ -58,6 +59,19 @@ function Orders({ start }) {
   return <span className={`og-orders${bump ? ' is-bump' : ''}`}>{text.toLocaleString('en-US')}</span>;
 }
 
+/** "Show more": a first batch, then a batch at a time after a short load that shows skeletons in the places of the tiles to come. */
+function useShowMore(total, first, step, resetKey) {
+  const [count, setCount] = useState(first);
+  const [loading, setLoading] = useState(false);
+  useEffect(() => { setCount(first); setLoading(false); }, [resetKey, first]);
+  useEffect(() => {
+    if (!loading) return undefined;
+    const t = setTimeout(() => { setCount((c) => Math.min(total, c + step)); setLoading(false); }, 800);
+    return () => clearTimeout(t);
+  }, [loading, total, step]);
+  return { shown: Math.min(count, total), loading, more: () => setLoading(true), done: count >= total, coming: Math.min(step, total - count) };
+}
+
 /** Which icon plays now: one after another every few seconds, unless the animations are off. */
 function useTakeTurns(count, every = 3600) {
   const [now, setNow] = useState(-1);
@@ -89,10 +103,11 @@ const STEPS = [
 export function Home() {
   const [playing, setPlaying] = useTakeTurns(3);
   const turn = (i) => ({ playing: playing === i, onPlay: () => setPlaying(i), onEnd: () => setPlaying(-1) });
-  const [all, setAll] = useState(false);
   const [category, setCategory] = useState('All games');
   const list = GAMES.filter((g) => category === 'All games' || g.category === category);
-  const games = all ? list : list.slice(0, 8);
+  const gamesMore = useShowMore(list.length, 8, 8, category);
+  const dealsMore = useShowMore(OFFERS.length, 8, 8, 'deals');
+  const games = list.slice(0, gamesMore.shown);
   return (
     <Page>
       <div className="og-hero">
@@ -113,16 +128,25 @@ export function Home() {
           size="sm"
           aria-label="Category"
           value={[category]}
-          onValueChange={(v) => v.length && (setCategory(v[v.length - 1]), setAll(false))}
+          onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
           options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
         />
         <div className="og-stack og-stack--snug">
-          <div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div>
-          {list.length > 8 && <Button variant="secondary" size="lg" textSize={16} width="100%" label={all ? 'Show less' : 'Show all'} onClick={() => setAll(!all)} />}
+          <div className="og-grid og-grid--games" aria-busy={gamesMore.loading || undefined}>
+            {games.map((g) => <GameTile key={g.slug} game={g} />)}
+            {gamesMore.loading && Array.from({ length: gamesMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--game" />)}
+          </div>
+          {!gamesMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={gamesMore.loading} loading={gamesMore.loading} onClick={gamesMore.more} />}
         </div>
       </section>
       <Section title="Best deals" action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
-        <div className="og-grid og-grid--tiles">{OFFERS.slice(0, 8).map((o) => <OfferTile key={o.id} offer={o} />)}</div>
+        <div className="og-stack og-stack--snug">
+          <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
+            {OFFERS.slice(0, dealsMore.shown).map((o) => <OfferTile key={o.id} offer={o} />)}
+            {dealsMore.loading && Array.from({ length: dealsMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
+          </div>
+          {!dealsMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />}
+        </div>
       </Section>
       <Section title="How it works">
         <ol className="og-steps">

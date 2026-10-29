@@ -16,7 +16,7 @@ a { color: inherit; }
 .og-stack { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); min-width: 0; }
 .og-stack--lg { gap: var(--baseui-spacing-6); }
 .og-stack--xl { gap: var(--baseui-spacing-8); }
-.og-stack--snug { gap: var(--baseui-spacing-2); }
+.og-stack--snug { gap: var(--baseui-spacing-4); }
 .og-stack--tight { gap: var(--baseui-spacing-3); }
 .og-row { display: flex; align-items: center; gap: var(--baseui-spacing-3); flex-wrap: wrap; min-width: 0; }
 .og-row--between { justify-content: space-between; }
@@ -125,3 +125,8 @@ a { color: inherit; }
 .og-tile-offer__meta .og-meta { overflow: hidden; text-overflow: ellipsis; }
 .og-tile-offer__rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Primary); }
 .og--mobile .og-footer { padding-bottom: calc(var(--og-bottom) + var(--baseui-spacing-10)); }
+
+/* skeletons of the tiles that are loading: the shape of the tile to come */
+.og-skel { width: 100%; }
+.og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
+.og-skel--deal { aspect-ratio: 3 / 4; border-radius: var(--baseui-radius-2xl); }
