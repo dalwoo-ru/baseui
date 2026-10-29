@@ -85,7 +85,13 @@ function stackOf(parent) {
     const a = AXES[axis];
     const ok = boxes.every((b, i) => i === 0 || (b[a.start] >= boxes[i - 1][a.end] - 1
       && Math.min(b[a.cross[1]], boxes[i - 1][a.cross[1]]) - Math.max(b[a.cross[0]], boxes[i - 1][a.cross[0]]) > 0));
-    if (ok) return { axis, spread: spreads(parent, kids, axis), kids, boxes, gaps: boxes.slice(1).map((b, i) => b[a.start] - boxes[i][a.end]) };
+    if (ok) {
+      // side by side in a grid or a row with a gap: the gap of the design is that gap; the ink of text columns is narrower than its cells
+      const cs = getComputedStyle(parent);
+      const spread = spreads(parent, kids, axis);
+      const layout = axis === 'x' && !spread && /grid|flex/.test(cs.display) ? parseFloat(cs.columnGap) : NaN;
+      return { axis, spread, kids, boxes, gaps: boxes.slice(1).map((b, i) => (layout > 0 ? layout : b[a.start] - boxes[i][a.end])) };
+    }
   }
   return null;
 }

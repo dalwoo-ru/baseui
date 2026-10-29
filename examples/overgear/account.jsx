@@ -1,0 +1,62 @@
+import { useState } from '../../src/react.js';
+import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
+import { Button } from '../../src/components/Button.jsx';
+import { Card } from '../../src/components/Card.jsx';
+import { Badge } from '../../src/components/Badge.jsx';
+import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
+import { Table, proportional } from '../../src/components/Table.jsx';
+import { TextField } from '../../src/components/TextField.jsx';
+import { Switch } from '../../src/components/Switch.jsx';
+import { Status } from '../../src/components/Status.jsx';
+import { Collapsible } from '../../src/components/Collapsible.jsx';
+import { Icon } from '../../src/components/Icon.jsx';
+import { go } from './util.js';
+import { money, OFFERS, offerOf } from './data.js';
+import { Page, PageHead, OfferCard } from './ui.jsx';
+import { useStore } from './store.jsx';
+
+const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
+const dateOf = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+/** The account: orders, the wishlist and the settings. */
+export function Account({ tab = 'orders', onLogin }) {
+  const store = useStore();
+  const [name, setName] = useState(store.user?.name || '');
+  const [mail, setMail] = useState(true);
+  if (!store.user) {
+    return <Page><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /></Page>;
+  }
+  const wished = store.wishlist.map(offerOf).filter(Boolean);
+  return (
+    <Page>
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account' }]} title={`Hello, ${store.user.name}`} />
+      <Tabs value={tab} onValueChange={(v) => go(`/account?tab=${v}`)}>
+        <TabList label="Account"><Tab value="orders" counter={store.orders.length}>Orders</Tab><Tab value="wishlist" counter={wished.length}>Wishlist</Tab><Tab value="settings">Settings</Tab></TabList>
+        <TabPanel value="orders">
+          <div className="og-table-wrap">
+            <Table data={store.orders} rowKey="id" caption="Orders" columns={[
+              { key: 'id', header: 'Order', width: proportional(1, { minWidth: 110 }) },
+              { key: 'date', header: 'Date', width: proportional(1, { minWidth: 110 }), renderCell: (o) => dateOf(o.date) },
+              { key: 'items', header: 'Items', width: proportional(3, { minWidth: 180 }), renderCell: (o) => o.items.map((i) => i.title).join(', ') },
+              { key: 'status', header: 'Status', width: proportional(1, { minWidth: 100 }), renderCell: (o) => <Badge variant={STATUS[o.status] || 'secondary'} label={o.status} /> },
+              { key: 'total', header: 'Total', width: proportional(1, { minWidth: 90 }), renderCell: (o) => money(o.total) },
+            ]} />
+          </div>
+        </TabPanel>
+        <TabPanel value="wishlist">
+          {wished.length ? <div className="og-grid og-grid--cards">{wished.map((o) => <OfferCard key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />}
+        </TabPanel>
+        <TabPanel value="settings">
+          <Card variant="surface" padding={5}>
+            <div className="og-stack" style={{ maxWidth: 480 }}>
+              <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+              <TextField label="Email" value={store.user.email} disabled />
+              <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
+              <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={() => { store.logout(); go('/'); }} /></div>
+            </div>
+          </Card>
+        </TabPanel>
+      </Tabs>
+    </Page>
+  );
+}

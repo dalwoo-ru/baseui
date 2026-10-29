@@ -6,6 +6,16 @@ examples/messenger/chat.js
 examples/messenger/dialogs.js
 examples/messenger/lists.js
 examples/messenger/settings.js
+examples/overgear/account.js
+examples/overgear/app.js
+examples/overgear/cart.js
+examples/overgear/games.js
+examples/overgear/home.js
+examples/overgear/info.js
+examples/overgear/offer.js
+examples/overgear/shell.js
+examples/overgear/store.js
+examples/overgear/ui.js
 examples/probe/app.js
 examples/probe/blocks.js
 examples/probe/builder.js

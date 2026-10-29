@@ -1,0 +1,103 @@
+// Small shared pieces of the Overgear example, built from the baseui components.
+import { ClickableCard } from '../../src/components/Card.jsx';
+import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
+import { Badge } from '../../src/components/Badge.jsx';
+import { RatingDisplay } from '../../src/components/Rating.jsx';
+import { IconButton } from '../../src/components/Button.jsx';
+import { Icon } from '../../src/components/Icon.jsx';
+import { useStore } from './store.jsx';
+import { go, href } from './util.js';
+import { money, gameOf } from './data.js';
+
+const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
+const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'info', Bundle: 'info', Seasonal: 'warning' };
+
+/** The head of a page: breadcrumbs, then the title with its line under it as one group. */
+export function PageHead({ crumbs, title, meta, children }) {
+  return (
+    <div className="og-stack og-stack--lg">
+      {crumbs && <Breadcrumbs items={crumbs} />}
+      <div className="og-stack og-stack--tight">
+        <h1 className="og-title">{title}</h1>
+        {meta && <p className="og-meta">{meta}</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export const Page = ({ children }) => <div className="og-page">{children}</div>;
+
+export function Section({ title, action, children }) {
+  return (
+    <section className="og-section">
+      {(title || action) && (
+        <div className="og-section__head">
+          {title && <h2 className="og-h2">{title}</h2>}
+          {action}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+/** A game tile: a card in the color of the game. */
+export function GameTile({ game }) {
+  return (
+    <ClickableCard label={game.name} variant={CARD_TONE[game.tone] || 'muted'} padding={4} onClick={() => go(`/games/${game.slug}`)}>
+      <span className="og-tile">
+        <Icon name="Dice1" size={28} />
+        <span className="og-h3">{game.name}</span>
+      </span>
+    </ClickableCard>
+  );
+}
+
+export const Stars = ({ value, reviews }) => (
+  <span className="og-row">
+    <RatingDisplay value={Math.round(value)} size="sm" />
+    <span className="og-meta">{reviews ? `${value.toFixed(1)} (${reviews})` : value.toFixed(1)}</span>
+  </span>
+);
+
+export function WishButton({ id }) {
+  const store = useStore();
+  const on = store.wishlist.includes(id);
+  return <IconButton variant="ghost" size="md" label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={<Icon name="Heart" size={24} filled={on} />} onClick={(e) => { e.stopPropagation(); store.toggleWish(id); }} />;
+}
+
+/** An offer of a game: art, badge, title, three points, the price and the time. */
+export function OfferCard({ offer }) {
+  const game = gameOf(offer.game);
+  return (
+    <ClickableCard label={offer.title} variant="surface" padding={3} onClick={() => go(`/offer/${offer.id}`)}>
+      <span className="og-stack og-stack--lg">
+        <span className="og-art" role="img" aria-label={`${game.name}: ${offer.title}`}>
+          <Icon name="Image01" size={32} />
+        </span>
+        <span className="og-stack--tight og-stack">
+          <span className="og-row og-row--between">
+            {offer.badge ? <Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} label={offer.badge} /> : <span />}
+            <span className="og-meta">{offer.eta}</span>
+          </span>
+          <span className="og-h3">{offer.title}</span>
+          <ul className="og-bullets">
+            {offer.bullets.map((b) => (
+              <li key={b}>
+                <Icon name="Check" size={16} />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </span>
+        <span className="og-row og-row--between og-row--nowrap">
+          <span className="og-price">{`From ${money(offer.price)}`}</span>
+          <Stars value={offer.rating} />
+        </span>
+      </span>
+    </ClickableCard>
+  );
+}
+
+export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;

@@ -3,7 +3,7 @@
 // Needs Playwright (npm i -D playwright) and the repository served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/check-spacing.mjs http://localhost:8000 [path …]      # default: examples/messenger/ examples/probe/ and every template
+//   node tools/check-spacing.mjs http://localhost:8000 [path …]      # default: examples/messenger/ examples/probe/ examples/overgear/ and every template
 //
 // The pages of the documentation are galleries, so they are not swept; check a product, a template frame, or any page you pass.
 // Each page is checked on a wide and a narrow screen; the first row of a list is opened, so a chat or a detail view is checked too.
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
 const { TEMPLATES } = await import('../src/templates/registry.js');
-const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['examples/messenger/', 'examples/probe/', ...TEMPLATES.map((t) => `templates/frame/?t=${t.id}`)];
+const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['examples/messenger/', 'examples/probe/', 'examples/overgear/', ...TEMPLATES.map((t) => `templates/frame/?t=${t.id}`)];
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch { console.error('Playwright is not installed: npm i -D playwright'); process.exit(2); }
 const source = await readFile(fileURLToPath(new URL('./spacing-balance.js', import.meta.url)), 'utf8');
