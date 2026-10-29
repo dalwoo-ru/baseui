@@ -148,7 +148,7 @@ export function MobileHeader({ route, onLogin }) {
             <span className="og-brand__mark" aria-hidden="true"><img src={LOGO} alt="" width="24" height="26" /></span>
           </a>
           <Search query={route.query.q} />
-          <div className="og-actions"><Account onLogin={onLogin} /></div>
+          {!store.user && <div className="og-actions"><Account onLogin={onLogin} /></div>}
         </div>
       </div>
     </header>
