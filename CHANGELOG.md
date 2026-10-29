@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the sign-in sheet
+
+- The sign-in dialog follows the real one: a centered title “Enter your email to get started”, an email field with a mail icon, Continue, an “Or” divider, three buttons to continue with Google, Discord or Facebook, and the terms and privacy line with links. Continue stays active: an empty or wrong email shows the error and puts focus in the field. A valid email leads to a step with a six-digit code (any code works in the demo) and a way back to another email.
+
 ## Sheet spacing, and no disabled button for empty fields
 
 - Dialog title is one step larger in the scale (Header 24). In a bottom sheet there is more room under the last control for the home indicator of a phone: 32px plus the safe area.
