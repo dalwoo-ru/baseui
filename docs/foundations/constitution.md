@@ -262,11 +262,11 @@ The eye knows where to go first and what belongs together
 
 ### H3 Proximity (should)
 
-- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups (tools/check-spacing.mjs)
-- **Don't:** space everything evenly, or crowd unrelated blocks together
+- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container (tools/check-spacing.mjs)
+- **Don't:** space everything evenly, put a heading as close to the block above as to its own text, or crowd unrelated blocks together
 - **Why:** Distance is how people read grouping before they read a word
 - **Source:** Design critique: visual hierarchy; found by a script (`tools/check-spacing.mjs`)
-- **Requests that lead here:** same gap everywhere; cram everything together; no whitespace
+- **Requests that lead here:** same gap everywhere; cram everything together; no whitespace; a heading in a flat list of blocks
 
 ### H4 Line length and leading (should)
 

@@ -419,11 +419,11 @@
 
   --baseui-Typography-Font-Family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
   --baseui-Typography-Font-Family-Mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --baseui-Typography-Header-48:700 48px / 64px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-40:700 40px / 52px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-32:700 32px / 40px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
+  --baseui-Typography-Header-48:700 48px / 58px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
+  --baseui-Typography-Header-40:700 40px / 48px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
+  --baseui-Typography-Header-32:700 32px / 38px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
   --baseui-Typography-Header-28:700 28px / 34px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-24:700 24px / 32px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
+  --baseui-Typography-Header-24:700 24px / 28px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
   --baseui-Typography-Header-20:700 20px / 24px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
   --baseui-Typography-Text-20-Semi-Bold:600 20px / 28px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-20-Regular:400 20px / 28px var(--baseui-Typography-Font-Family);
