@@ -70,7 +70,7 @@ for (const p of parts) {
   importMap[`@base-ui/react/${p}`] = `./vendor/base-ui/${p}.js`;
 }
 // write the import map into the pages between the markers, with the paths of each page
-const pages = ['index.html', 'examples/messenger/index.html', 'examples/probe/index.html'];
+const pages = ['index.html', 'examples/messenger/index.html', 'examples/probe/index.html', 'templates/frame/index.html'];
 for (const page of pages) {
   const depth = page.split('/').length - 1;
   const prefix = depth ? '../'.repeat(depth) : './';

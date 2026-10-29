@@ -13,6 +13,7 @@ import { Icon } from '../src/icons.jsx';
 import { Table, pixel, proportional } from '../src/components/Table.jsx';
 import { composeStory, StoryCanvas, Boundary } from './story.jsx';
 import { startTheme } from './theme.js';
+import { AppContext, TemplatesGallery, TemplatePage, ThemePage } from './templates-ui.jsx';
 
 startTheme();
 const icons = await import('../lib/line-HpXc8B8J.js');
@@ -39,6 +40,9 @@ const pages = [];
 for (const { section, items } of manifest) {
   const add = (item, parent, group) => {
     const page = {
+      template: item.template,
+      theme: item.theme,
+      gallery: item.page === 'templates',
       section,
       group,
       parent,
@@ -462,8 +466,27 @@ function PageSkeleton({ entry }) {
   );
 }
 
-/** Every page has the same structure: title, lead, anchors, Playground, Props, Examples. */
+/** A page is a story file (components, foundations), a template, a theme or the gallery of templates. */
 function Page({ entry }) {
+  if (entry.gallery) return <GalleryPage entry={entry} />;
+  if (entry.template) return <TemplatePage entry={entry} routeOf={routeOf} pages={pages} />;
+  if (entry.theme) return <ThemePage entry={entry} />;
+  return <StoryPage entry={entry} />;
+}
+
+function GalleryPage({ entry }) {
+  return (
+    <article className="page page--template">
+      <div className="eyebrow">Templates</div>
+      <h1>{entry.title}</h1>
+      <p className="prose lead">{entry.lead}</p>
+      <TemplatesGallery routeOf={routeOf} find={(id) => pages.find((p) => p.template === id)} />
+    </article>
+  );
+}
+
+/** Every story page has the same structure: title, lead, anchors, Playground, Props, Examples. */
+function StoryPage({ entry }) {
   const files = [entry.file, ...entry.examples.map((e) => e.file)];
   const [states, setStates] = useState(null);
   const [anchors, setAnchors] = useState([]);
@@ -549,7 +572,7 @@ function Home() {
           <h2>{s.section}</h2>
           <div className="cards">
             {pages
-              .filter((p) => p.section === s.section && !p.parent)
+              .filter((p) => p.section === s.section && !p.parent && (!p.group || s.section !== 'Templates'))
               .map((p) => (
                 <a className="card" key={p.title} href={routeOf(p)}>
                   {pageIcon(p, 24) && (
@@ -607,7 +630,7 @@ function Nav({ entry, query }) {
   };
   const entries = (section) => {
     const out = [];
-    for (const item of manifest.find((m) => m.section === section).items) {
+    for (const item of /** @type {any[]} */ (manifest.find((m) => m.section === section).items)) {
       if (item.group) {
         const list = pages.filter((p) => p.section === section && p.group === item.group).filter((p) => match(p) || (p.parent && match(p.parent)));
         if (list.length) out.push({ name: item.group, list });
@@ -628,7 +651,7 @@ function Nav({ entry, query }) {
   return (
     <nav aria-label="Documentation">
       {sections.map(({ section, shown }, i) => (
-        <List key={section} title={section} size="sm" divider={i < sections.length - 1}>
+        <List key={section} title={manifest.find((m) => m.section === section).hideTitle ? undefined : section} size="sm" divider={i < sections.length - 1}>
           {shown.map((e) =>
             e.p ? (
               <ListItem key={e.p.title} active={entry === e.p} icon={pageIcon(e.p, 20)} onClick={go(e.p)}>
@@ -735,6 +758,7 @@ function App() {
   ];
   return (
     <SettingsContext.Provider value={setSettings}>
+      <AppContext.Provider value={{ theme, viewport, setTheme }}>
       <div className="shell">
         <a className="skip" href="#main" onClick={skip}>
           Skip to content
@@ -808,6 +832,7 @@ function App() {
           )}
         </Modal>
       </div>
+      </AppContext.Provider>
     </SettingsContext.Provider>
   );
 }

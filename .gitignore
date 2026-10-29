@@ -20,6 +20,7 @@ examples/probe/store.js
 examples/probe/templates.js
 site/app.js
 site/story.js
+site/templates-ui.js
 src/base.js
 src/components/AlertDialog.js
 src/components/Autocomplete.js
@@ -142,6 +143,11 @@ src/stories/Tooltip.stories.js
 src/stories/_helpers.js
 src/stories/_listkit.js
 src/stories/_ui.js
+src/templates/_kit.js
+src/templates/dashboard.js
+src/templates/frame.js
+src/templates/index.js
+src/templates/theme-preview.js
 src/theming/ThemeSettings.stories.js
 src/theming/_preview.js
 src/tools/RadiusCheck.stories.js
