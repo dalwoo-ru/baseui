@@ -8,7 +8,6 @@ import { Progress, PhoneDemo } from './_preview.jsx';
 import { TextField, Switch, Chip } from '../base.jsx';
 import { Plus } from '../stories/_ui.jsx';
 import { Card } from '../components/Card.jsx';
-const { MessageChatCircle } = await import('../../lib/line-HpXc8B8J.js');
 import {
   applyTheme,
   saveTheme,
@@ -36,19 +35,6 @@ export function ThemePreview(theme) {
   const row = { display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-3)', alignItems: 'center' };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-6)', width: '100%' }}>
-      <Card padding={4}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--baseui-spacing-4)', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: 220 }}>
-            <div style={{ font: 'var(--baseui-Typography-Text-16-Bold)' }}>See it in a real product</div>
-            <div style={{ font: 'var(--baseui-Typography-Text-14-Regular)' }}>
-                          A messenger built from the components. It opens with the theme you set here, and keeps every setting
-                        </div>
-          </div>
-          <Button variant="primary" href="examples/messenger/" icon={<MessageChatCircle />}>
-            Open the messenger example
-          </Button>
-        </div>
-      </Card>
       <div>
         <div style={{ font: 'var(--baseui-Typography-Header-32)' }}>Headline font</div>
         <p style={{ margin: '8px 0 0', font: 'var(--baseui-Typography-Text-16-Regular)' }}>

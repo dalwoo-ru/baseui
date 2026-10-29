@@ -3149,7 +3149,8 @@
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/field-shell.json"
+        "https://baseuikit.vercel.app/r/field-shell.json",
+        "https://baseuikit.vercel.app/r/icon.json"
       ],
       "files": [
         {

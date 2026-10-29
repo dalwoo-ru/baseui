@@ -4,7 +4,7 @@
 // Needs Playwright and the site served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/check-icons.mjs http://localhost:8000 [path …]      # default: every page of the docs, examples/messenger/ examples/probe/
+//   node tools/check-icons.mjs http://localhost:8000 [path …]      # default: every page of the docs, examples/overgear/
 //
 // Icons of the catalog page are skipped on purpose. The exit code is 1 when something is found.
 const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
@@ -15,7 +15,7 @@ const page = await browser.newPage({ viewport: { width: 1300, height: 1000 } });
 await page.goto(`${base}/`);
 await page.waitForTimeout(1500);
 const given = process.argv.slice(3);
-const pages = given.length ? given : [...await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute('href')))]), 'examples/messenger/', 'examples/probe/'];
+const pages = given.length ? given : [...await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#/"]')].map((a) => a.getAttribute('href')))]), 'examples/overgear/'];
 
 const found = new Map();
 for (const p of pages) {

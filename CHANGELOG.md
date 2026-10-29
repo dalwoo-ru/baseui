@@ -1,5 +1,9 @@
 # Changelog
 
+## One example, hidden
+
+- The messenger and Probe examples are removed, and so is the link to the messenger in Theme Settings. The Overgear example stays as a page that has no entry in the site, the README or the menus: it opens only from its direct link, `/examples/overgear/`. The templates are not affected.
+
 ## Example: Overgear
 
 - New example `examples/overgear/`: a game-services marketplace after Overgear, built from the components and the template ladder of gaps, on mock data. Pages: home (hero, games, best deals, how it works, trust, reviews), all games and a category, search results, a game with services menu, version tabs, sort and pagination, the gold page (region, realm, faction, sellers table, amount slider, delivery, character), an offer (difficulty, how it is played, extras, quantity, reviews tabs), the cart (promo code WELCOME10), the checkout (contacts, payment method, terms), the order page and the account (orders, wishlist, settings). The cart, the wishlist, the orders and the login live in localStorage; on a phone it has a bottom bar. The audit (contrast aside) and the spacing balance are clean on every page.
