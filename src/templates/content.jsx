@@ -127,11 +127,13 @@ export function ProductDetail() {
       <Breadcrumbs items={[{ label: 'Shop', href: '#' }, { label: 'Desks', href: '#' }, { label: 'Standing desk' }]} />
       <Grid columns="repeat(auto-fit, minmax(min(320px, 100%), 1fr))" gap={8}>
         <Stack gap={3}><Picture label="Standing desk" /><Grid columns={4} gap={2}>{[1, 2, 3, 4].map((n) => <Picture key={n} label={`View ${n}`} />)}</Grid></Stack>
-        <Stack gap={5}>
+        <Stack gap={8}>
           <Stack gap={2}><h1 className="tpl-title">Standing desk</h1><Stack direction="row" gap={2} align="center"><RatingDisplay value={4} /><span className="tpl-meta">128 reviews</span></Stack><span className="tpl-figure">{money(590)}</span></Stack>
-          <Stack direction="row" gap={2}>{['S', 'M', 'L'].map((s) => <Chip key={s} pressed={size === s} onPressedChange={() => setSize(s)}>{s}</Chip>)}</Stack>
-          <Select label="Finish" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
-          <Button label="Add to cart" size="lg" variant="primary" width="100%" />
+          <Stack gap={4}>
+            <Stack direction="row" gap={2}>{['S', 'M', 'L'].map((s) => <Chip key={s} pressed={size === s} onPressedChange={() => setSize(s)}>{s}</Chip>)}</Stack>
+            <Select label="Finish" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
+            <Button label="Add to cart" size="lg" variant="primary" width="100%" />
+          </Stack>
           <Tabs defaultValue="about"><TabList label="Product"><Tab value="about">About</Tab><Tab value="specs">Specs</Tab><Tab value="shipping">Shipping</Tab></TabList>
             <TabPanel value="about"><p className="tpl-text">A sturdy electric desk with memory presets and a quiet motor</p></TabPanel>
             <TabPanel value="specs"><p className="tpl-text">Height 62 to 128 cm, load 120 kg, two motors</p></TabPanel>

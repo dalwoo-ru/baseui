@@ -1,5 +1,5 @@
 /* Layout of the templates: small, built from the tokens. The components bring their own styles. */
-.tpl-page { margin: 0 auto; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
+.tpl-page { margin: 0 auto; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--baseui-spacing-8); }
 .tpl-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--baseui-spacing-4); }
 .tpl-header__actions { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); align-items: center; }
 .tpl-title { margin: 0; font: var(--baseui-Typography-Header-28); color: var(--baseui-Text-and-Icon-Primary); }
@@ -18,7 +18,7 @@
 .tpl-hbar__track { height: 8px; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Tertiary); overflow: hidden; }
 .tpl-hbar__fill { display: block; height: 100%; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Brand); }
 .tpl-hbar__value { color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-14-Regular); font-variant-numeric: tabular-nums; }
-.tpl-split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--baseui-spacing-6); align-items: start; }
+.tpl-split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--baseui-spacing-8); align-items: start; }
 .tpl-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .tpl-shell__main { min-width: 0; }
 .tpl-sidenav { border-right: 1px solid var(--baseui-Border-Primary); background: var(--baseui-Extensions-Background-Surface); padding: var(--baseui-spacing-4); display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }
