@@ -71,9 +71,9 @@ export function page() {
           value={level}
           onValueChange={setLevel}
           items={[
-            { value: 'all', label: `All ${RULES.length}` },
-            { value: 'must', label: `Must ${musts}` },
-            { value: 'should', label: `Should ${RULES.length - musts}` },
+            { value: 'all', label: 'All', counter: RULES.length },
+            { value: 'must', label: 'Must', counter: musts },
+            { value: 'should', label: 'Should', counter: RULES.length - musts },
           ]}
         />
       </Block>

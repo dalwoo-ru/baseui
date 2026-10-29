@@ -150,6 +150,28 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
       if (ground && !groundOk.has(ground)) add('D11', el, `${describeEl(el)} has Background-Secondary on ${ground}`);
     }
 
+    // D12: a filled element inside the box of the container that holds it
+    if (!(el.tagName === 'SPAN' && cs.display === 'inline') && cs.position !== 'absolute' && cs.position !== 'fixed' && !el.closest('[data-constitution-example], svg, [role="tooltip"], .bui-avatar__status')) {
+      const fill = parseColor(cs.backgroundColor);
+      if (fill && fill.a > 0.05) {
+        let box = el.parentElement;
+        while (box && box !== doc.body) {
+          const bs = win.getComputedStyle(box);
+          const k = parseColor(bs.backgroundColor);
+          if ((k && k.a > 0.05) || (bs.borderTopWidth !== '0px' && bs.borderTopStyle !== 'none')) break;
+          box = box.parentElement;
+        }
+        if (box && box !== doc.body && box !== doc.documentElement) {
+          const a = el.getBoundingClientRect();
+          const c = box.getBoundingClientRect();
+          if (a.width > 0 && c.width > 0 && (a.left < c.left - 1 || a.right > c.right + 1) && win.getComputedStyle(box).overflowX === 'visible') add('D12', el, `${describeEl(el)} sticks out of ${describeEl(box)} by ${Math.round(Math.max(c.left - a.left, a.right - c.right))}px`);
+        }
+      }
+    }
+
+    // D13: a count written into the label of a tab, a segment or a token
+    if (hasText && /^(segmented|tab|chip)-label$/.test(el.getAttribute('data-slot') || '') && /(\s|\()\d+\+?\)?$/.test(own) && !/\b(of|step|page|week|day|year|top|q)\b/i.test(own)) add('D13', el, `${describeEl(el)} has the count in its label ("${own}"): use the counter`);
+
     // A7 images
     if (el.tagName === 'IMG' && !el.hasAttribute('alt')) add('A7', el, `${describeEl(el)} has no alt`);
 

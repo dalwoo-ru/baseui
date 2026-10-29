@@ -264,3 +264,23 @@ describe('D11: Secondary background on Primary or Surface', () => {
     expect(audit(`<div style="background-color: rgb(34, 34, 34)"><div style="${secondary}">x</div></div>`).D11).toBeUndefined();
   });
 });
+
+describe('D13: a count is a counter', () => {
+  const audit = (html) => {
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  test('finds a count in the label of a segment, a tab and a token', () => {
+    expect(audit('<span data-slot="segmented-label">All 48</span>').D13).toBeTruthy();
+    expect(audit('<span data-slot="tab-label">Inbox (3)</span>').D13).toBeTruthy();
+    expect(audit('<span data-slot="chip-label">Open 12</span>').D13).toBeTruthy();
+  });
+  test('accepts a label without a count', () => {
+    expect(audit('<span data-slot="segmented-label">All</span><span data-slot="segmented-counter">48</span>').D13).toBeUndefined();
+    expect(audit('<span data-slot="tab-label">Step 2 of 3</span>').D13).toBeUndefined();
+  });
+});

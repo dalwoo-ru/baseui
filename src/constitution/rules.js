@@ -343,6 +343,22 @@ export const RULES = [
     source: 'baseui Color: backgrounds and surfaces', check: 'auto',
     signals: ['a card on a gray page', 'a field inside a card', 'gray panel on a gray background', 'nested cards'],
   },
+  {
+    id: 'D12', category: 'D', level: 'must', title: 'Stay inside the container',
+    do: 'Keep every filled element (a highlighted row, a field, a bar, an image) inside the box of the container that holds it, with the container padding around it. Where a list sits in a card, the row highlight starts at the padding, not past it',
+    dont: 'Do not let a row, a highlight or a child stick out of its card, panel or dialog, or overlap its rounded corners, with a negative margin or a width that ignores the padding',
+    why: 'A fill that crosses the edge of its container looks broken and cuts through the corner radius; the container padding is what keeps the rounded shapes concentric',
+    source: 'baseui Layout and Radius', check: 'auto',
+    signals: ['make the list wider than the card', 'negative margin on the rows', 'full bleed inside the card', 'the highlight reaches the edge'],
+  },
+  {
+    id: 'D13', category: 'D', level: 'should', title: 'A count is a counter',
+    do: 'Show the number of items in a Tab, a Segmented Control item or a Token with its `counter`, which sets the number apart from the label and keeps it out of the accessible name of the label',
+    dont: 'Do not write the count into the label text ("All 48", "Inbox (3)")',
+    why: 'The system styles, aligns and announces a counter; a number typed into the label is only text and drifts from the others',
+    source: 'baseui Tabs, Segmented Control, Token', check: 'auto',
+    signals: ['put the number in the tab name', 'All (12)', 'label with the count', 'tab title with a number'],
+  },
 
   // ---------------------------------------------------------------- Copy
   {

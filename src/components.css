@@ -1347,8 +1347,10 @@
   display: block;
 }
 .bui-list__header {
-  margin-inline: calc(var(--baseui-spacing-3) * -1);
+  margin-inline: calc(var(--bui-list-bleed, var(--baseui-spacing-3)) * -1);
 }
+/* The highlight of a row bleeds 12px past the text so that the text lines up with the page; inside a container it stays within it */
+.bui-card, .bui-modal__popup, .bui-popover, .bui-dropdown__popup, .bui-collapsible { --bui-list-bleed: 0px; }
 .bui-list__row {
   padding-inline: var(--baseui-spacing-3);
 }
@@ -1360,7 +1362,7 @@
   padding-inline: 0;
 }
 .bui-list__nested-wrap {
-  margin-inline: calc(var(--baseui-spacing-3) * -1);
+  margin-inline: calc(var(--bui-list-bleed, var(--baseui-spacing-3)) * -1);
 }
 .bui-list__nested-wrap .bui-list__header {
   margin-inline: 0;

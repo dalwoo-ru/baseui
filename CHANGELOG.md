@@ -1,5 +1,11 @@
 # Changelog
 
+## Stay inside the container, a count is a counter
+
+- New rule D12 (must): a filled element (a highlighted row, a field, a bar) stays inside the box of its container; the audit measures it. The row highlight of a List bleeds 12px past the text on a page so that the text lines up; inside a Card, a dialog or a collapsible it now stays within the padding (`--bui-list-bleed`). Found in the file explorer template.
+- New rule D13 (should): the count of a Tab, a Segmented Control item or a Token is its `counter`, never part of the label ("All 48"). The audit finds it; the Constitution page filter uses counters now.
+- 50 rules now (32 must, 18 should).
+
 ## Secondary backgrounds sit on Primary or Surface
 
 - New rule D11 (must): an element with Background-Secondary (a card, a filled field, an avatar, a progress track) sits on Background-Primary or Extensions-Background-Surface, never on Secondary, Tertiary or a colored fill. `auditConstitution()` checks it in a browser. 48 rules now (31 must, 17 should).
