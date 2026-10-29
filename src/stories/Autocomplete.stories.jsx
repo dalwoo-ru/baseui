@@ -1,6 +1,6 @@
 import { Fragment } from '../react.js';
 import { Autocomplete } from '../components/Autocomplete.jsx';
-import { SearchLg } from './_ui.jsx';
+import { SearchSm } from './_ui.jsx';
 import { meta, playground } from './_helpers.jsx';
 
 const OPTIONS = [
@@ -65,13 +65,13 @@ export const IconAndLoading = story(
   'startIcon, loading, prefix and suffix: the chrome shared with the Text Input.',
   () => (
     <>
-      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchLg size={24} />} />
-      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchLg size={24} />} defaultValue="design" />
+      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} />
+      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} defaultValue="design" />
       <Autocomplete label="Team" options={OPTIONS} loading />
       <Autocomplete label="Amount" options={OPTIONS} prefix="$" suffix="₽" defaultValue="design" />
     </>
   ),
-  `<Autocomplete label="Team" options={options} startIcon={<SearchLg />} />`,
+  `<Autocomplete label="Team" options={options} startIcon={<SearchSm />} />`,
   12,
 );
 export const Opened = story(

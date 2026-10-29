@@ -236,13 +236,11 @@ export function People({ recruitFor }) {
         />
         <div className="pb-search">
           <TextField
+            type="search"
             size="sm"
             label="Search the panel"
-            startIcon={<I.SearchLg />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            clearable
-            actionLabel="Clear search"
           />
         </div>
         {selected.length > 0 && <Button variant="secondary" icon={<I.Mail01 />} onClick={() => setInvite(true)}>{`Invite ${selected.length}`}</Button>}

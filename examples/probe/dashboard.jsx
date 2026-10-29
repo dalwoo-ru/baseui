@@ -241,13 +241,11 @@ export function Dashboard() {
           />
           <div className="pb-search">
             <TextField
-              size="sm"
+              type="search"
+            size="sm"
               label="Search studies"
-              startIcon={<I.SearchLg />}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              clearable
-              actionLabel="Clear search"
             />
           </div>
         </div>

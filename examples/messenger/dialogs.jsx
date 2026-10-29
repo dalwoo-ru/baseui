@@ -269,13 +269,11 @@ export function NewChatModal({ open, onClose, onCreate }) {
     >
       <div className="mm-stack">
         <TextField
-          size="sm"
+          type="search"
+            size="sm"
           label="Search contacts"
-          startIcon={<I.SearchLg />}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          clearable
-          actionLabel="Clear"
         />
         {picked.length > 0 && (
           <div className="mm-chips">

@@ -1,6 +1,6 @@
 import { Fragment } from '../react.js';
 import { Select } from '../components/Select.jsx';
-import { SearchLg } from './_ui.jsx';
+import { SearchSm } from './_ui.jsx';
 import { meta, playground, example } from './_helpers.jsx';
 
 const OPTIONS = [
@@ -65,13 +65,13 @@ export const IconAndLoading = story(
   'startIcon, loading, prefix and suffix: the chrome shared with the Text Input.',
   () => (
     <>
-      <Select label="Team" options={OPTIONS} startIcon={<SearchLg size={24} />} />
-      <Select label="Team" options={OPTIONS} startIcon={<SearchLg size={24} />} defaultValue="design" />
+      <Select label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} />
+      <Select label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} defaultValue="design" />
       <Select label="Team" options={OPTIONS} loading />
       <Select label="Amount" options={OPTIONS} prefix="$" suffix="₽" defaultValue="design" />
     </>
   ),
-  `<Select label="Team" options={options} startIcon={<SearchLg />} />`,
+  `<Select label="Team" options={options} startIcon={<SearchSm />} />`,
   12,
 );
 export const Multiple = story(

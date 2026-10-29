@@ -101,13 +101,11 @@ export function ChatsSection({ chats, typing, activeId, onOpen, onNew, onReadAll
       <div className="mm-scroll">
         <div className="mm-tools">
           <TextField
+            type="search"
             size="sm"
             label="Search"
-            startIcon={<I.SearchLg />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            clearable
-            actionLabel="Clear search"
           />
           <SegmentedControl
             label="Filter chats"
@@ -254,16 +252,14 @@ export function ContactsSection({ onOpenContact, onMessage, onNew }) {
       <div className="mm-scroll">
         <div className="mm-tools">
           <TextField
+            type="search"
             size="sm"
             label="Search contacts"
-            startIcon={<I.SearchLg />}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
               setPage(1);
             }}
-            clearable
-            actionLabel="Clear search"
           />
         </div>
         <div className="mm-pad">

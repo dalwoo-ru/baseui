@@ -50,13 +50,11 @@ export function Templates() {
         />
         <div className="pb-search">
           <TextField
+            type="search"
             size="sm"
             label="Search templates"
-            startIcon={<I.SearchLg />}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            clearable
-            actionLabel="Clear search"
           />
         </div>
       </div>
