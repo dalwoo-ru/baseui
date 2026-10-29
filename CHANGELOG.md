@@ -1,5 +1,9 @@
 # Changelog
 
+## A hidden way to Overgear
+
+- Five quick clicks (within 1.5s of each other) on the baseui logo of the main site open the Overgear showcase (`/overgear/`). It is in no menu, list or README.
+
 ## site/overgear: a showcase for Overgear
 
 - New `overgear/`, a separate showcase that affects only Overgear. For now it has one section, Colors: the light and the dark palette side by side with real components in them, and a table of what the dark theme changes against the default one. The colors live in `overgear/overgear.css`, which only the showcase and the example load, so the rest of the site is not touched. The dark theme of Overgear leans to blue: a night-blue ground (#0b1024), blue-gray layers, a soft blue-white text.

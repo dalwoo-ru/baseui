@@ -602,6 +602,19 @@ function Home() {
 /** The icon of a page of Theming and Foundations (a name of the line icon set in the manifest). */
 const pageIcon = (p, size) => (p.icon && icons[p.icon] ? h(icons[p.icon], { size }) : undefined);
 
+// five quick clicks on the logo open the Overgear showcase (a hidden entry: it is in no menu and no list)
+const logoClicks = { n: 0, t: 0 };
+function countLogoClicks(e) {
+  const now = Date.now();
+  logoClicks.n = now - logoClicks.t < 1500 ? logoClicks.n + 1 : 1;
+  logoClicks.t = now;
+  if (logoClicks.n >= 5) {
+    logoClicks.n = 0;
+    e.preventDefault();
+    location.href = 'overgear/';
+  }
+}
+
 function Nav({ entry, query }) {
   // One folder is open at a time; a folder is a row that opens a list and is not a page itself.
   const [openKey, setOpenKey] = useState(null);
@@ -777,7 +790,7 @@ function App() {
             tooltip={false}
             onClick={() => _setMenu(true)}
           />
-          <a className="brand" href="#/" aria-label="baseui">
+          <a className="brand" href="#/" aria-label="baseui" onClick={countLogoClicks}>
             <svg className="brand-logo" viewBox="0 0 64 14" width={128} height={28} fill="currentColor" aria-hidden="true" focusable="false">
               {LOGO_PATHS.map((d) => (
                 <path key={d.slice(0, 24)} d={d} />
