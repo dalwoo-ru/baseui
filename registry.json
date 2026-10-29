@@ -28,7 +28,7 @@
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
-      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 1280px the list is a bottom sheet with a search",
+      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -952,7 +952,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet",
       "dependencies": [
         "@base-ui/react"
       ],

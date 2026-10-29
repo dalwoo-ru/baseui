@@ -41,7 +41,7 @@ export function page() {
       </Block>
       <Block title="Breakpoints">
         <p className="doc-p">
-                  The breakpoints are Tailwind's. Below md (767px and less) the sidebar becomes a catalog sheet and the settings column becomes a sheet. Below xl (1279px and less) a Dialog, a Selector
+                  The breakpoints are Tailwind's. Below md (767px and less) the sidebar becomes a catalog sheet, the settings column becomes a sheet, and a Dialog, a Selector
                   and a Typeahead become a bottom sheet. Media queries cannot read variables, so these values are written out in the CSS
                 </p>
         <TokenTable tokens={group('Breakpoints')} />

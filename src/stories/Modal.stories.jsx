@@ -21,7 +21,7 @@ function Demo({ initialOpen = true, ...props }) {
 export default meta({
   title: 'Components/Modal',
   component: Modal,
-  description: 'The dialog: a bottom sheet below 1280px and a centered 480px window on a desktop, built on the Base UI Dialog',
+  description: 'The dialog: a bottom sheet below 768px and a centered 480px window on a desktop, built on the Base UI Dialog',
   args: {
     title: 'A Simple and Neutral Two-Line Title',
     subtitle: 'Subtitle',

@@ -289,7 +289,7 @@
 }
 
 /* ---------- Layout ---------- */
-/* Page and container geometry. The breakpoints are Tailwind's; media queries cannot read variables, so they are written out in CSS: below md (767px) is mobile, below xl (1279px) a dialog or a list is a sheet. */
+/* Page and container geometry. The breakpoints are Tailwind's; media queries cannot read variables, so they are written out in CSS: below md (767px) is mobile, below md (767px) a dialog or a list is a sheet. */
 :root {
   /* Margins */
   --baseui-layout-margin-mobile: 20px;

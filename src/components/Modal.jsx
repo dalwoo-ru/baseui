@@ -43,7 +43,7 @@ const keyboardStyle = (box) =>
     : undefined;
 
 /**
- * The dialog of the design system, on the Base UI Dialog: a centered window on a wide screen and a bottom sheet below 1280px, which can be
+ * The dialog of the design system, on the Base UI Dialog: a centered window on a wide screen and a bottom sheet below 768px, which can be
  * dragged down by its header to close. A header (a title, a subtitle, the close and back buttons), a scrolling content and a footer of actions.
  */
 export function Modal({
@@ -99,7 +99,7 @@ export function Modal({
       ? {}
       : {
           onPointerDown: (e) => {
-            if (e.button !== 0 || e.target.closest('button,a,input,textarea,select') || !window.matchMedia('(max-width: 1279px)').matches) return;
+            if (e.button !== 0 || e.target.closest('button,a,input,textarea,select') || !window.matchMedia('(max-width: 767px)').matches) return;
             const popup = e.currentTarget.closest('[role="dialog"]');
             if (!popup) return;
             e.currentTarget.setPointerCapture(e.pointerId);

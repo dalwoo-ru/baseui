@@ -913,7 +913,7 @@ export interface DatePickerProps {
    */
   mode?: 'single' | 'range';
   /**
-   * Where the calendar opens: auto uses the dialog below 1280px
+   * Where the calendar opens: auto uses the dialog below 768px
    * @default 'auto'
    */
   presentation?: 'auto' | 'popover' | 'dialog';
@@ -2017,7 +2017,7 @@ export interface SelectProps {
    */
   onOpenChange?: (open: boolean,details: any) => void;
   /**
-   * Settings of the Modal used instead of the dropdown below 1280px
+   * Settings of the Modal used instead of the dropdown below 768px
    */
   mobileModalProps?: object;
   /**
@@ -2032,7 +2032,7 @@ export interface SelectProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 1280px the list is a bottom sheet */
+/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet */
 export function Select(props: SelectProps): ReactElement | null;
 
 export interface SelectableCardProps {

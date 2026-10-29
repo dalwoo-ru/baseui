@@ -398,7 +398,7 @@ export const RULES = [
   },
   {
     id: 'M2', category: 'M', level: 'must', title: 'Fits the screen',
-    do: 'Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile below md, 768px; sheets below xl, 1280px)',
+    do: 'Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile and sheets below md, 768px)',
     dont: 'Do not design only for a desktop width, or let content run off the screen',
     why: 'Most visits start on a phone',
     source: 'baseui Layout', check: 'auto',

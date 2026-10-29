@@ -95,7 +95,7 @@ export const Multiple = story(
 );
 export const MobileSheet = story(
   'Mobile Sheet',
-  'On viewports below 1280px the search moves to a separate input inside a bottom sheet',
+  'On viewports below 768px the search moves to a separate input inside a bottom sheet',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Autocomplete label="Team" options={OPTIONS} />

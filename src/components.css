@@ -620,7 +620,6 @@
 }
 .bui-modal__popup {
   width: 100%;
-  max-width: var(--baseui-layout-dialog-width);
   max-height: calc(100vh - var(--baseui-spacing-4));
   max-height: calc(var(--modal-visual-viewport-height, 100dvh) - var(--baseui-spacing-4));
   border-radius: var(--baseui-radius-custom-28) var(--baseui-radius-custom-28) 0 0;
@@ -756,13 +755,12 @@
   position: absolute;
   overflow: hidden;
 }
-@media (width<=1279px) {
+@media (width<=767px) {
   .bui-modal__viewport:after {
     background-color: var(--baseui-Background-Primary);
     content: "";
     pointer-events: none;
     width: 100%;
-    max-width: var(--baseui-layout-dialog-width);
     height: 100vh;
     position: absolute;
     top: 100%;
@@ -770,7 +768,7 @@
     transform: translate(-50%);
   }
 }
-@media (width>=1280px) {
+@media (width>=768px) {
   .bui-modal__close-button:hover:not(:disabled) {
     background-color: #0000;
   }
@@ -816,7 +814,7 @@
   margin: var(--baseui-spacing-2);
   border-radius: var(--baseui-radius-xl);
 }
-@media (width>=1280px) {
+@media (width>=768px) {
   .bui-modal__header[data-header="close"] {
     padding-left: var(--baseui-layout-margin-desktop);
   }
@@ -858,7 +856,7 @@
     transform var(--baseui-duration-300) var(--baseui-ease-out),
     opacity var(--baseui-duration-300) var(--baseui-ease-out);
 }
-@media (width<=1279px) {
+@media (width<=767px) {
   .bui-modal__popup[data-open] {
     animation: baseui-dialog-sheet var(--baseui-duration-300) var(--baseui-ease-in-out);
   }
@@ -873,7 +871,7 @@
     cursor: grabbing;
   }
 }
-@media (width>=1280px) {
+@media (width>=768px) {
   .bui-modal__popup[data-open] {
     animation: baseui-dialog-pop var(--baseui-duration-300) var(--baseui-ease-in-out);
   }
@@ -903,7 +901,7 @@
 .bui-modal__popup[data-height="viewport"] {
   height: calc(var(--modal-visual-viewport-height, 100%) - var(--baseui-spacing-4));
 }
-@media (width>=1280px) {
+@media (width>=768px) {
   .bui-modal__close-button {
     margin-right: calc(var(--baseui-layout-margin-desktop) - var(--baseui-spacing-2));
   }
@@ -915,7 +913,7 @@
     height: min(640px, calc(var(--modal-visual-viewport-height, 100%) - var(--baseui-spacing-8)));
   }
 }
-@media (width>=1280px) {
+@media (width>=768px) {
   .bui-modal__icon-button {
     margin-block: calc(var(--baseui-layout-margin-desktop) - var(--baseui-spacing-1) - var(--baseui-spacing-2)) var(--baseui-spacing-1);
   }
@@ -933,7 +931,7 @@
 
 /* Dialog (sheet on small screens): 12px above a full-height sheet; the floating one has 12px on every side.
    The viewport of the dialog has the padding on top, so the sheet takes all the room inside it. */
-@media (width <= 1279px) {
+@media (width <= 767px) {
   [data-slot="modal-viewport"] { padding-top: var(--baseui-spacing-3); }
   [data-slot="modal"] { max-height: 100%; }
   [data-slot="modal"][data-height="viewport"] { height: 100%; }

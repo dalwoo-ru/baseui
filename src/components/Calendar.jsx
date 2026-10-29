@@ -347,7 +347,7 @@ export function DatePicker({
   const [selected, setSelected] = useControllable(value, defaultValue ?? null, onValueChange);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(selected);
-  const sheet = useMediaQuery('(max-width: 1279px)');
+  const sheet = useMediaQuery('(max-width: 767px)');
   const asDialog = presentation === 'dialog' || (presentation === 'auto' && sheet);
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }), [locale]);
   const text =
@@ -455,7 +455,7 @@ describe(
     defaultValue: ['ISODateString | { start, end } | null', null, 'Initial selection (uncontrolled)'],
     onValueChange: ['(value) => void', null, 'Called when a date (or a complete range) is chosen'],
     mode: ["'single' | 'range'", "'single'", 'One date or a range of two'],
-    presentation: ["'auto' | 'popover' | 'dialog'", "'auto'", 'Where the calendar opens: auto uses the dialog below 1280px'],
+    presentation: ["'auto' | 'popover' | 'dialog'", "'auto'", 'Where the calendar opens: auto uses the dialog below 768px'],
     confirmLabel: ['string', "'Apply'", 'Dialog apply button text'],
     cancelLabel: ['string', "'Cancel'", 'Dialog cancel button text'],
     min: ['ISODateString', null, 'Earliest selectable date'],

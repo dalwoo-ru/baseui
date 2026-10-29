@@ -49,7 +49,7 @@ export const Playground = {
 export const InDialog = example({
   name: 'In a Dialog',
   render: () => <DatePicker label="Check-in" presentation="dialog" weekStartsOn={1} locale="en-US" defaultValue={inDays(2)} />,
-  source: `<DatePicker label="Check-in" presentation="dialog" />  // on screens below 1280px "auto" does the same`,
+  source: `<DatePicker label="Check-in" presentation="dialog" />  // on screens below 768px "auto" does the same`,
 });
 export const RangeValue = example({
   name: 'Range',
