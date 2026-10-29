@@ -14,11 +14,10 @@ Object.assign(/** @type {any} */ (Tabs).__docgenInfo.props, /** @type {any} */ (
 export default meta({
   title: 'Components/Tabs',
   component: Tabs,
-  args: { motion: 'theme', defaultValue: 'overview', size: 'md', fullWidth: false, showIcon: true, showCounter: true, showBadge: true },
+  args: { motion: 'theme', defaultValue: 'overview', size: 'md', showIcon: true, showCounter: true, showBadge: true },
   argTypes: {
     motion: { control: 'inline-radio', options: ['theme', 'off', 'basic', 'enhanced'], mapping: { theme: undefined } },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
-    fullWidth: { control: 'boolean' },
     showIcon: { control: 'boolean' },
     showCounter: { control: 'boolean' },
     showBadge: { control: 'boolean' },
@@ -52,11 +51,6 @@ export const Playground = {
   }),
   render: ({ defaultValue, ...args }) => list(args),
 };
-export const FullWidth = example({
-  name: 'Full Width',
-  render: () => <div style={{ width: 720, maxWidth: '100%' }}>{list({ fullWidth: true })}</div>,
-  source: `<TabList fullWidth>…</TabList>`,
-});
 export const Sizes = example({
   name: 'Sizes',
   render: () => (
@@ -86,4 +80,4 @@ export const SingleTab = example({
   source: `<Tab value="a">First</Tab>
 <TabPanel value="a">First panel</TabPanel>`,
 });
-export const __namedExportsOrder = ['Playground', 'FullWidth', 'Sizes', 'Slide', 'SingleTab'];
+export const __namedExportsOrder = ['Playground', 'Sizes', 'Slide', 'SingleTab'];

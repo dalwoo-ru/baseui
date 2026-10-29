@@ -29,7 +29,6 @@ describe(Tabs, 'Switches between related views', {
 
 export function TabList({
   size = 'md',
-  fullWidth = false,
   showIcon = true,
   showCounter = true,
   showBadge = true,
@@ -62,7 +61,7 @@ export function TabList({
     ref.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [current]);
   // The underline is one element that slides to the selected tab.
-  const [bar] = useHighlight(ref, (row) => row.querySelector('[aria-selected="true"]'), [current, children, size, fullWidth, showIcon, showCounter, showBadge]);
+  const [bar] = useHighlight(ref, (row) => row.querySelector('[aria-selected="true"]'), [current, children, size, showIcon, showCounter, showBadge]);
   useAppear(indicator, ref, bar && `${bar.x}/${bar.w}`);
   const slide = (dir) => ref.current.scrollBy({ left: dir * ref.current.clientWidth * 0.6, behavior: 'smooth' });
   const onKeyDown = (e) => {
@@ -84,7 +83,7 @@ export function TabList({
         {...themeAttrs({ motion })}
         data-slot="tablist-wrap"
         data-size={size}
-        className={cx('bui-tablist-wrap', `bui-tablist-wrap--${size}`, fullWidth && 'bui-tablist-wrap--full', ready && 'bui-tablist-wrap--ready', className)}
+        className={cx('bui-tablist-wrap', `bui-tablist-wrap--${size}`, ready && 'bui-tablist-wrap--ready', className)}
       >
         {edge.left && (
           <div data-slot="tablist-slide" className="bui-tablist__slide bui-tablist__slide--left">
@@ -145,7 +144,6 @@ export function TabList({
 }
 describe(TabList, 'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons', {
   size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
-  fullWidth: ['boolean', 'false', 'The divider fills the container width; the tabs stay hugging their content'],
   showIcon: ['boolean', 'true', 'Show the tab icons'],
   showCounter: ['boolean', 'true', 'Show the tab counters'],
   showBadge: ['boolean', 'true', 'Show the tab badges'],

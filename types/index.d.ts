@@ -2510,11 +2510,6 @@ export interface TabListProps {
    */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /**
-   * The divider fills the container width; the tabs stay hugging their content
-   * @default false
-   */
-  fullWidth?: boolean;
-  /**
    * Show the tab icons
    * @default true
    */

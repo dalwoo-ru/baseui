@@ -22,7 +22,6 @@ Switches between related views
 | `defaultValue` | `string` | — | Initially selected tab |
 | `onValueChange` | `(value: string) => void` | — | Called when the selected tab changes |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Tab size: the label goes from 16 to 28px (Figma Small to Extra Large) |
-| `fullWidth` | `boolean` | `false` | The divider fills the container width; the tabs stay hugging their content |
 | `showIcon` | `boolean` | `true` | Show the tab icons |
 | `showCounter` | `boolean` | `true` | Show the tab counters |
 | `showBadge` | `boolean` | `true` | Show the tab badges |
@@ -31,7 +30,6 @@ Switches between related views
 
 ## Examples
 
-- Full Width
 - Single Tab
 - Sizes
 - Slide

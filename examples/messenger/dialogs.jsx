@@ -56,7 +56,7 @@ export function InfoContent({ chat, onToggle, onDelete, onCall, toast }) {
         </Button>
       </Grid>
       <Tabs defaultValue="files">
-        <TabList size="sm" label="Shared content" fullWidth showBadge={false}>
+        <TabList size="sm" label="Shared content" showBadge={false}>
           <Tab value="media" icon={<I.Image01 />}>
             Media
           </Tab>
