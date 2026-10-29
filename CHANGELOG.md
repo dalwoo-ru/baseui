@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: Best deals heading
+
+- Explore all deals is gone. The Best deals heading has a 3D fire icon from the same pack as the headline of the page (Microsoft Fluent Emoji, linked) and is 4px closer to the tiles (8px).
+
 ## Overgear: Best deals never end
 
 - The Best deals heading is closer to its tiles (12px instead of 24px). Show more in Best deals is endless: each press shows the same offers again after a short load with skeletons, and the button stays.

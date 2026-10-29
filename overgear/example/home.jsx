@@ -140,7 +140,7 @@ export function Home() {
           {!gamesMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={gamesMore.loading} loading={gamesMore.loading} onClick={gamesMore.more} />}
         </div>
       </section>
-      <Section title="Best deals" close action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
+      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Best deals</span>} close>
         <div className="og-stack og-stack--snug">
           <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
             {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={i} offer={OFFERS[i % OFFERS.length]} />)}
