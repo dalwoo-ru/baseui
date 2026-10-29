@@ -122,7 +122,7 @@ export function FunnelCohortDashboard() {
           {['Week 0', 'Week 1', 'Week 2', 'Week 3'].map((w) => <span key={w} className="tpl-meta">{w}</span>)}
           {cohorts.map(([name, ...vals]) => [
             <span key={name} className="tpl-text">{name}</span>,
-            ...vals.map((v, i) => <span key={`${name}${i}`} className="tpl-heat__cell" style={{ background: v ? `color-mix(in srgb, var(--baseui-Background-Brand) ${Math.round(Number(v) * 0.7)}%, var(--baseui-Background-Primary))` : 'transparent' }}>{v ? `${v}%` : ''}</span>),
+            ...vals.map((v, i) => <span key={`${name}${i}`} className="tpl-heat__cell" style={{ background: v ? `color-mix(in srgb, var(--baseui-Background-Brand) ${Number(v) >= 60 ? Math.max(75, Number(v)) : Math.min(35, Number(v) * 0.7)}%, var(--baseui-Background-Primary))` : 'transparent', color: Number(v) >= 60 ? 'var(--baseui-Extensions-Text-and-Icon-OnBrand)' : undefined }}>{v ? `${v}%` : ''}</span>),
           ])}
         </div>
       </Panel>
@@ -171,7 +171,7 @@ export function ProjectStatusDashboard() {
   const label = { Active: 'On track', Away: 'At risk', Blocked: 'Blocked' };
   return (
     <Page>
-      <PageHeader title="Projects" subtitle="Status of everything in flight" actions={<Button label="New project" size="sm" />} />
+      <PageHeader title="Projects" subtitle="Status of everything in flight" actions={<Button variant="primary" label="New project" size="sm" />} />
       <Fluid min={200}>
         <Tile label="On track" value="2" tone="success" />
         <Tile label="At risk" value="1" tone="warning" />

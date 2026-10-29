@@ -1,0 +1,88 @@
+// Settings templates: one long form, panels with a list of areas, and settings in a dialog.
+import { useState } from '../react.js';
+import { Card } from '../components/Card.jsx';
+import { Stack } from '../components/Layout.jsx';
+import { Button } from '../components/Button.jsx';
+import { TextField } from '../components/TextField.jsx';
+import { Select } from '../components/Select.jsx';
+import { Switch } from '../components/Switch.jsx';
+import { RadioGroup } from '../components/Checks.jsx';
+import { Modal } from '../components/Modal.jsx';
+import { Tabs, TabList, Tab, TabPanel } from '../components/Tabs.jsx';
+import { List, ListItem } from '../components/List.jsx';
+import { Avatar } from '../components/Avatar.jsx';
+import { Divider } from '../components/Divider.jsx';
+import { Icon } from '../components/Icon.jsx';
+import { Page, PageHeader, Panel } from './_kit.jsx';
+
+const opts = (...v) => v.map((x) => ({ value: x, label: x }));
+
+const Profile = () => (
+  <Stack gap={4}>
+    <Stack direction="row" gap={4} align="center"><Avatar alt="Amelia Brooks" size="lg" /><Button label="Change photo" variant="secondary" size="sm" /></Stack>
+    <TextField label="Name" defaultValue="Amelia Brooks" />
+    <TextField label="Email" defaultValue="amelia@acme.com" type="email" />
+    <Select label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
+  </Stack>
+);
+const Notifications = () => (
+  <Stack gap={4}>
+    <Switch label="Email me about new comments" defaultChecked />
+    <Switch label="Weekly summary" defaultChecked />
+    <Switch label="Product news" />
+  </Stack>
+);
+const Appearance = () => (
+  <Stack gap={4}>
+    <RadioGroup title="Theme" defaultValue="system" options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'Match my device' }]} />
+    <Switch label="Reduce motion" />
+  </Stack>
+);
+
+export function SettingsForm() {
+  return (
+    <Page width={720}>
+      <PageHeader title="Settings" subtitle="Changes are saved when you press the button below" />
+      <Panel title="Profile"><Profile /></Panel>
+      <Panel title="Notifications"><Notifications /></Panel>
+      <Panel title="Appearance"><Appearance /></Panel>
+      <Card padding={4}><Stack direction="row" gap={2} justify="flex-end"><Button label="Discard" variant="secondary" /><Button variant="primary" label="Save changes" /></Stack></Card>
+    </Page>
+  );
+}
+
+export function SettingsPanels() {
+  const areas = [{ id: 'profile', label: 'Profile', icon: 'User01', body: <Profile /> }, { id: 'notifications', label: 'Notifications', icon: 'Bell01', body: <Notifications /> }, { id: 'appearance', label: 'Appearance', icon: 'Settings01', body: <Appearance /> }];
+  const [id, setId] = useState('profile');
+  const area = areas.find((a) => a.id === id);
+  return (
+    <Page width={960}>
+      <PageHeader title="Settings" subtitle="Saved as you go" />
+      <div className="tpl-split" style={{ gridTemplateColumns: '240px minmax(0, 1fr)' }}>
+        <Card padding={2}>
+          <List>{areas.map((a) => <ListItem key={a.id} icon={<Icon name={a.icon} size={20} />} active={a.id === id} onClick={() => setId(a.id)}>{a.label}</ListItem>)}</List>
+        </Card>
+        <Panel title={area.label}>{area.body}</Panel>
+      </div>
+    </Page>
+  );
+}
+
+export function SettingsDialog() {
+  const [open, setOpen] = useState(true);
+  return (
+    <Page width={640}>
+      <PageHeader title="Workspace" actions={<Button label="Preferences" onClick={() => setOpen(true)} variant="secondary" />} />
+      <p className="tpl-text">The page stays where it is while preferences open in a dialog</p>
+      <Modal open={open} onOpenChange={setOpen} title="Preferences" primaryAction={<Button variant="primary" label="Done" onClick={() => setOpen(false)} />}>
+        <Tabs defaultValue="profile">
+          <TabList label="Preferences"><Tab value="profile">Profile</Tab><Tab value="alerts">Alerts</Tab><Tab value="look">Look</Tab></TabList>
+          <Divider />
+          <TabPanel value="profile"><Profile /></TabPanel>
+          <TabPanel value="alerts"><Notifications /></TabPanel>
+          <TabPanel value="look"><Appearance /></TabPanel>
+        </Tabs>
+      </Modal>
+    </Page>
+  );
+}

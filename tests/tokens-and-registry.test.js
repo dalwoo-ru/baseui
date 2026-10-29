@@ -1,4 +1,5 @@
 // The generated artifacts agree with their sources: the Tailwind theme with tokens.css, the registry with the files on disk.
+import { TEMPLATES } from '../src/templates/registry.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 
@@ -42,6 +43,8 @@ describe('registry', () => {
   test('every component source is an item', () => {
     const files = readdirSync('src/components').filter((f) => /\.jsx?$/.test(f));
     const sources = files.filter((f) => !(f.endsWith('.js') && files.includes(`${f}x`)));
-    expect(sources.length + 4).toBe(index.items.length);
+    const templates = index.items.filter((i) => i.name.startsWith('template-'));
+    expect(templates.length).toBe(TEMPLATES.length);
+    expect(sources.length + 4 + templates.length).toBe(index.items.length);
   });
 });

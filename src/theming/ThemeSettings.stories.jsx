@@ -9,6 +9,7 @@ import { TextField, Switch, Chip } from '../base.jsx';
 import { Plus } from '../stories/_ui.jsx';
 import { Card } from '../components/Card.jsx';
 const { MessageChatCircle } = await import('../../lib/line-HpXc8B8J.js');
+import { THEME_ORDER } from '../themes/packs.js';
 import {
   applyTheme,
   saveTheme,
@@ -89,6 +90,11 @@ export function ThemePreview(theme) {
   );
 }
 describe(ThemePreview, 'The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device', {
+  pack: [
+    "'none' | 'neutral' | 'stone' | 'gothic' | 'matcha' | 'y2k' | 'butter'",
+    "'none'",
+    'A whole theme from the Themes section: its colors, radius scale and fonts replace the settings below, which then do not apply',
+  ],
   preset: [
     "'default' | 'ocean' | 'forest' | 'sunset' | 'berry' | 'graphite' | 'custom'",
     "'default'",
@@ -131,6 +137,7 @@ const meta = {
   component: ThemePreview,
   parameters: { docs: { description: { component: /** @type {any} */ (ThemePreview).__docgenInfo.description } } },
   argTypes: {
+    pack: { control: 'select', options: ['none', ...THEME_ORDER], derive: () => custom },
     preset: { control: 'select', options: PRESET_OPTIONS, derive: (v) => (PRESETS[v] ? { ...PRESETS[v] } : null) },
     brand: { control: 'select', options: BRAND_OPTIONS, derive: () => custom },
     brandColor: { control: 'color', if: { arg: 'brand', eq: 'custom' }, derive: () => custom },

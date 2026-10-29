@@ -10,9 +10,66 @@
 - Every component documents its props with `describe()`; the pages below are generated from it.
 
 
-## Theming
+## Templates
 
-- [Theme Settings](docs/theming/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
+- [All Templates](docs/templates/all-templates.md): Ready pages built from the components of the system, with mock data
+- [Analytics Dashboard](docs/templates/analytics-dashboard.md): Three bands: headline tiles, then charts, then supporting tables, all read from one filter bar. A summary surface rather than a drill-down
+- [Data Dashboard](docs/templates/data-dashboard.md): Comparison-heavy analytics behind a persistent filter bar: tiles that carry a sparkline and period-over-period deltas, then segmented breakdowns
+- [Executive Summary Dashboard](docs/templates/executive-summary-dashboard.md): A report-shaped page: a scorecard of headline numbers with deltas and status colors, goal bars, a trend grid and a written commentary column
+- [Funnel & Cohort Dashboard](docs/templates/funnel-cohort-dashboard.md): Analytics for sequence and retention: a staged funnel that reads as drop-off between steps, and a cohort matrix drawn as a heatmap
+- [Portfolio Dashboard](docs/templates/portfolio-dashboard.md): Holdings at a glance: total value, an allocation breakdown, a performance line and a sortable table of positions
+- [Project Status Dashboard](docs/templates/project-status-dashboard.md): Where every project stands: health by status, progress against milestones, who is blocked and what ships next
+- [Service Monitoring Dashboard](docs/templates/service-monitoring-dashboard.md): Uptime and latency for a set of services: a status grid, response time charts, an incident banner and a list of recent events
+- [Searchable Table](docs/templates/searchable-table.md): A flat collection with one search field above it: results narrow as you type, with an empty state when nothing matches
+- [Filterable Table](docs/templates/filterable-table.md): Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row
+- [Grouped Table](docs/templates/grouped-table.md): Rows bundled into collapsible sections with a count per group, so a long list reads as a few blocks
+- [Collapsible Table](docs/templates/collapsible-table.md): Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema
+- [Inbox Table](docs/templates/inbox-table.md): A two-pane message queue: the list indexes a reading pane, and replying opens a composer that leaves the list live
+- [Comparison Table](docs/templates/comparison-table.md): Candidates in the columns and criteria in grouped rows, with a pinned label column and the best value in each row marked
+- [Contact Form](docs/templates/contact-form.md): A flat single-column form that mixes control types and ends on one full-width submit: no steps, no branching
+- [Two-column Form](docs/templates/two-column-form.md): Fields that belong together sit side by side, with a section title for each group and one action row at the end
+- [Checkout Form](docs/templates/checkout-form.md): A long sectioned form beside a summary that stays in view and recalculates as fields change
+- [Checkout Wizard](docs/templates/checkout-wizard.md): Cart, order and payment as steps, with a running summary that recalculates and validation before every advance
+- [Form Wizard](docs/templates/form-wizard.md): A linear form, one panel at a time, with a progress track above so every step keeps the full width; a step left broken stays flagged
+- [Vertical Wizard](docs/templates/vertical-wizard.md): Steps listed down the side with the current panel beside them: completed steps stay reachable, the rest are locked
+- [Inline Wizard](docs/templates/inline-wizard.md): A short flow inside a card on the page: steps swap in place, without a dialog or a new page
+- [Dialog Wizard](docs/templates/dialog-wizard.md): Two to four short steps in a dialog launched from the page, which stays where it was
+- [Settings Form](docs/templates/settings-form.md): One long settings page of sections, each with its fields, and a single save row that stays within reach
+- [Settings Panels](docs/templates/settings-panels.md): Settings split into panels: a list of areas on the left and the chosen area on the right, saved as you go
+- [Settings Dialog](docs/templates/settings-dialog.md): Preferences in a dialog with tabs, opened from the page and closed without losing the place underneath
+- [Login Card](docs/templates/login-card.md): A centered card with email and password, a remembered-device switch and one primary action
+- [Login Split](docs/templates/login-split.md): A sign-in form on one half and a picture with a short promise on the other
+- [Login SSO](docs/templates/login-sso.md): Sign-in through identity providers first, with the password form folded under a divider
+- [Kanban Board](docs/templates/kanban-board.md): Columns of cards by stage, with a count per column, avatars and labels on every card
+- [File Explorer](docs/templates/file-explorer.md): A folder tree beside a file list, with breadcrumbs, a list or grid switch and a details pane for the selected file
+- [Centered Hero](docs/templates/centered-hero.md): A symmetrical stack: headline, a short blurb and two actions, resting on one wide picture with nothing on the flanks
+- [Gallery Hero](docs/templates/gallery-hero.md): The same centered stack, resolving into a grid of several pictures so the imagery reads as a set
+- [Documentation Catalog](docs/templates/documentation-catalog.md): A reference landing that is pure wayfinding: a banner above a grid of category cards that link into sections
+- [Documentation Design](docs/templates/documentation-design.md): An article that alternates prose with live examples: a preview, a property table, paired do and don’t comparisons and a code block
+- [Documentation Technical](docs/templates/documentation-technical.md): A reference article in numbered steps with code at each stage, and callout cards for prerequisites and next links
+- [Order Detail](docs/templates/order-detail.md): One order in full: its status and timeline, the items, the totals, the addresses and the actions that are still possible
+- [Product Detail](docs/templates/product-detail.md): A product page: gallery, price, options, an add-to-cart action, details in tabs and a rating summary
+- [Work Item Detail](docs/templates/work-item-detail.md): A ticket page: title, description, activity with comments, and a side column of status, assignee, labels and dates
+- [AI Chat Conversation](docs/templates/ai-chat-conversation.md): A transcript of alternating turns with rich content inline, beside a panel that holds the generated result
+- [AI Chat Landing](docs/templates/ai-chat-landing.md): The empty counterpart to a transcript: one composer in the middle and suggestion chips instead of history
+- [Card Grid](docs/templates/card-grid.md): A searchable grid of cards with filter tabs and a real empty state: uniform tiles, narrowing in place
+- [Classic Gallery](docs/templates/classic-gallery.md): A uniform grid of equal-ratio tiles under a centered intro, with filters that narrow the set in place
+- [Mixed Gallery](docs/templates/mixed-gallery.md): Tiles of different heights packed in columns, like a masonry wall, with a filter row above
+- [Product Gallery](docs/templates/product-gallery.md): A storefront grid: product cards with price, badge and a rating, sorted and filtered from a toolbar
+- [Side Gallery](docs/templates/side-gallery.md): A filter column on the side and a result grid beside it, with a count and a sort control above the grid
+- [Top Nav](docs/templates/top-nav.md): An application frame with a top bar of destinations, an account menu and a page area below
+- [Side Nav](docs/templates/side-nav.md): An application frame with a collapsible side navigation of sections and a page area beside it
+- [Shell Nav](docs/templates/shell-nav.md): The frame in both shapes: a top bar on a narrow screen and a side column on a wide one, from the same destinations
+
+## Themes
+
+- [Theme Settings](docs/themes/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
+- [Neutral](docs/themes/neutral.md): The Astryx default: clean neutral grays, a near-black accent and Figtree
+- [Stone](docs/themes/stone.md): Cool slate with a violet cast, square-ish geometry and Montserrat headings
+- [Gothic](docs/themes/gothic.md): Dark only: bone-white type on charcoal, muted status colors and Fustat
+- [Matcha](docs/themes/matcha.md): Soft green parchment, generous radii and a handwritten serif for headings
+- [Y2K](docs/themes/y2k.md): Square corners, a lavender page, hard dark borders and Poppins
+- [Butter](docs/themes/butter.md): Cream and brown, a bright blue accent in light and butter yellow in dark, Outfit
 
 ## Foundations
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Templates and Themes
+
+- New Templates section in the menu (before Foundations): a gallery with category filters and a page per template, 47 templates in 10 categories (Dashboard, Table, Form, Settings, Login, Tools, Content, AI Chat, Gallery, Shell), after the set of Astryx. A template is a real page built from the components, shown in a frame so its media queries follow the frame width (desktop and mobile switch of the site), with the list of components it uses and a shadcn registry item (`template-<id>`).
+- New Themes group (no heading): Theme Settings and a collapsible Themes list with the six themes of Astryx: Neutral, Stone, Gothic, Matcha, Y2K, Butter. Each theme page previews it in light and dark, has a Use this theme button, the token table and the CSS. Themes are packs (`src/themes/packs.js`) applied with `data-pack`; Theme Settings has a `pack` control.
+
 ## No period after the last sentence
 
 - New rule C6 (should): the last sentence of any text has no period (a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph); the periods between sentences stay, and so do `?`, `!` and an ellipsis. 47 rules now (30 must, 17 should). `auditConstitution()` finds it in a rendered page (a line of text that ends with a period, outside code and marked examples). Typography page: a Final Period block; agent default added.

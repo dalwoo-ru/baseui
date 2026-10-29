@@ -8,6 +8,7 @@ Pick a ready theme, the brand color, the shape, the base radius and the fonts. E
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `pack` | `'none' \| 'neutral' \| 'stone' \| 'gothic' \| 'matcha' \| 'y2k' \| 'butter'` | `'none'` | A whole theme from the Themes section: its colors, radius scale and fonts replace the settings below, which then do not apply |
 | `preset` | `'default' \| 'ocean' \| 'forest' \| 'sunset' \| 'berry' \| 'graphite' \| 'custom'` | `'default'` | A ready set of the settings below; changing any of them switches it to custom |
 | `brand` | `'default' \| 'blue' \| 'green' \| 'pink' \| 'orange' \| 'red' \| 'blue-light' \| 'green-light' \| 'custom'` | `'default'` | Brand color: primary buttons, the slider, the current step and page. default is black in the light theme and white in the dark one |
 | `brandColor` | `string` | `'#575df6'` | Your own brand color, any CSS color (with brand: custom) |
@@ -23,4 +24,4 @@ Pick a ready theme, the brand color, the shape, the base radius and the fonts. E
 
 - Theme Preview
 
-Live page: https://baseuikit.vercel.app/#/theming/theme-settings
+Live page: https://baseuikit.vercel.app/#/themes/theme-settings

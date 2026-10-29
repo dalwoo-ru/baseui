@@ -38,7 +38,7 @@ export function ThemePreview() {
             <Stack direction="row" gap={2} align="center"><Badge variant="success" label="Active" /><Badge variant="info" label="Team" /><Badge variant="warning" label="Renews soon" /></Stack>
             <ProgressBar label="Seats used" value={64} showValue />
             <RadioGroup title="Billing" defaultValue="year" options={[{ value: 'month', label: 'Monthly' }, { value: 'year', label: 'Yearly' }]} />
-            <Stack direction="row" gap={2}><Button label="Upgrade" /><Button label="Compare plans" variant="secondary" /></Stack>
+            <Stack direction="row" gap={2}><Button variant="primary" label="Upgrade" /><Button label="Compare plans" variant="secondary" /></Stack>
           </Stack>
         </Panel>
       </Fluid>

@@ -1115,6 +1115,2030 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-ai-chat-conversation",
+      "type": "registry:block",
+      "title": "AI Chat Conversation",
+      "description": "A transcript of alternating turns with rich content inline, beside a panel that holds the generated result",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/ai-chat.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/ai-chat.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-ai-chat-landing",
+      "type": "registry:block",
+      "title": "AI Chat Landing",
+      "description": "The empty counterpart to a transcript: one composer in the middle and suggestion chips instead of history",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/ai-chat.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/ai-chat.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-analytics-dashboard",
+      "type": "registry:block",
+      "title": "Analytics Dashboard",
+      "description": "Three bands: headline tiles, then charts, then supporting tables, all read from one filter bar. A summary surface rather than a drill-down",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-card-grid",
+      "type": "registry:block",
+      "title": "Card Grid",
+      "description": "A searchable grid of cards with filter tabs and a real empty state: uniform tiles, narrowing in place",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/gallery.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/gallery.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-centered-hero",
+      "type": "registry:block",
+      "title": "Centered Hero",
+      "description": "A symmetrical stack: headline, a short blurb and two actions, resting on one wide picture with nothing on the flanks",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-checkout-form",
+      "type": "registry:block",
+      "title": "Checkout Form",
+      "description": "A long sectioned form beside a summary that stays in view and recalculates as fields change",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/radio-group.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-checkout-wizard",
+      "type": "registry:block",
+      "title": "Checkout Wizard",
+      "description": "Cart, order and payment as steps, with a running summary that recalculates and validation before every advance",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/radio-group.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-classic-gallery",
+      "type": "registry:block",
+      "title": "Classic Gallery",
+      "description": "A uniform grid of equal-ratio tiles under a centered intro, with filters that narrow the set in place",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/gallery.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/gallery.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-collapsible-table",
+      "type": "registry:block",
+      "title": "Collapsible Table",
+      "description": "Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-comparison-table",
+      "type": "registry:block",
+      "title": "Comparison Table",
+      "description": "Candidates in the columns and criteria in grouped rows, with a pinned label column and the best value in each row marked",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-contact-form",
+      "type": "registry:block",
+      "title": "Contact Form",
+      "description": "A flat single-column form that mixes control types and ends on one full-width submit: no steps, no branching",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-data-dashboard",
+      "type": "registry:block",
+      "title": "Data Dashboard",
+      "description": "Comparison-heavy analytics behind a persistent filter bar: tiles that carry a sparkline and period-over-period deltas, then segmented breakdowns",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-dialog-wizard",
+      "type": "registry:block",
+      "title": "Dialog Wizard",
+      "description": "Two to four short steps in a dialog launched from the page, which stays where it was",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-documentation-catalog",
+      "type": "registry:block",
+      "title": "Documentation Catalog",
+      "description": "A reference landing that is pure wayfinding: a banner above a grid of category cards that link into sections",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-documentation-design",
+      "type": "registry:block",
+      "title": "Documentation Design",
+      "description": "An article that alternates prose with live examples: a preview, a property table, paired do and don’t comparisons and a code block",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-documentation-technical",
+      "type": "registry:block",
+      "title": "Documentation Technical",
+      "description": "A reference article in numbered steps with code at each stage, and callout cards for prerequisites and next links",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-executive-summary-dashboard",
+      "type": "registry:block",
+      "title": "Executive Summary Dashboard",
+      "description": "A report-shaped page: a scorecard of headline numbers with deltas and status colors, goal bars, a trend grid and a written commentary column",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-file-explorer",
+      "type": "registry:block",
+      "title": "File Explorer",
+      "description": "A folder tree beside a file list, with breadcrumbs, a list or grid switch and a details pane for the selected file",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/tools.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/tools.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-filterable-table",
+      "type": "registry:block",
+      "title": "Filterable Table",
+      "description": "Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-form-wizard",
+      "type": "registry:block",
+      "title": "Form Wizard",
+      "description": "A linear form, one panel at a time, with a progress track above so every step keeps the full width; a step left broken stays flagged",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-funnel-cohort-dashboard",
+      "type": "registry:block",
+      "title": "Funnel & Cohort Dashboard",
+      "description": "Analytics for sequence and retention: a staged funnel that reads as drop-off between steps, and a cohort matrix drawn as a heatmap",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-gallery-hero",
+      "type": "registry:block",
+      "title": "Gallery Hero",
+      "description": "The same centered stack, resolving into a grid of several pictures so the imagery reads as a set",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-grouped-table",
+      "type": "registry:block",
+      "title": "Grouped Table",
+      "description": "Rows bundled into collapsible sections with a count per group, so a long list reads as a few blocks",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-inbox-table",
+      "type": "registry:block",
+      "title": "Inbox Table",
+      "description": "A two-pane message queue: the list indexes a reading pane, and replying opens a composer that leaves the list live",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-inline-wizard",
+      "type": "registry:block",
+      "title": "Inline Wizard",
+      "description": "A short flow inside a card on the page: steps swap in place, without a dialog or a new page",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-kanban-board",
+      "type": "registry:block",
+      "title": "Kanban Board",
+      "description": "Columns of cards by stage, with a count per column, avatars and labels on every card",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/tools.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/tools.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-login-card",
+      "type": "registry:block",
+      "title": "Login Card",
+      "description": "A centered card with email and password, a remembered-device switch and one primary action",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/login.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/login.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-login-split",
+      "type": "registry:block",
+      "title": "Login Split",
+      "description": "A sign-in form on one half and a picture with a short promise on the other",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/login.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/login.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-login-sso",
+      "type": "registry:block",
+      "title": "Login SSO",
+      "description": "Sign-in through identity providers first, with the password form folded under a divider",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/login.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/login.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-mixed-gallery",
+      "type": "registry:block",
+      "title": "Mixed Gallery",
+      "description": "Tiles of different heights packed in columns, like a masonry wall, with a filter row above",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/gallery.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/gallery.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-order-detail",
+      "type": "registry:block",
+      "title": "Order Detail",
+      "description": "One order in full: its status and timeline, the items, the totals, the addresses and the actions that are still possible",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-portfolio-dashboard",
+      "type": "registry:block",
+      "title": "Portfolio Dashboard",
+      "description": "Holdings at a glance: total value, an allocation breakdown, a performance line and a sortable table of positions",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-product-detail",
+      "type": "registry:block",
+      "title": "Product Detail",
+      "description": "A product page: gallery, price, options, an add-to-cart action, details in tabs and a rating summary",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-product-gallery",
+      "type": "registry:block",
+      "title": "Product Gallery",
+      "description": "A storefront grid: product cards with price, badge and a rating, sorted and filtered from a toolbar",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/gallery.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/gallery.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-project-status-dashboard",
+      "type": "registry:block",
+      "title": "Project Status Dashboard",
+      "description": "Where every project stands: health by status, progress against milestones, who is blocked and what ships next",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-searchable-table",
+      "type": "registry:block",
+      "title": "Searchable Table",
+      "description": "A flat collection with one search field above it: results narrow as you type, with an empty state when nothing matches",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-service-monitoring-dashboard",
+      "type": "registry:block",
+      "title": "Service Monitoring Dashboard",
+      "description": "Uptime and latency for a set of services: a status grid, response time charts, an incident banner and a list of recent events",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/dashboard.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/dashboard.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-settings-dialog",
+      "type": "registry:block",
+      "title": "Settings Dialog",
+      "description": "Preferences in a dialog with tabs, opened from the page and closed without losing the place underneath",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/settings.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/settings.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-settings-form",
+      "type": "registry:block",
+      "title": "Settings Form",
+      "description": "One long settings page of sections, each with its fields, and a single save row that stays within reach",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/settings.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/settings.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-settings-panels",
+      "type": "registry:block",
+      "title": "Settings Panels",
+      "description": "Settings split into panels: a list of areas on the left and the chosen area on the right, saved as you go",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/segmented-control.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/settings.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/settings.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-shell-nav",
+      "type": "registry:block",
+      "title": "Shell Nav",
+      "description": "The frame in both shapes: a top bar on a narrow screen and a side column on a wide one, from the same destinations",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/mobile-navigation.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/shell.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/shell.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-side-gallery",
+      "type": "registry:block",
+      "title": "Side Gallery",
+      "description": "A filter column on the side and a result grid beside it, with a count and a sort control above the grid",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/slider.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/gallery.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/gallery.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-side-nav",
+      "type": "registry:block",
+      "title": "Side Nav",
+      "description": "An application frame with a collapsible side navigation of sections and a page area beside it",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/collapsible.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/mobile-navigation.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/shell.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/shell.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-top-nav",
+      "type": "registry:block",
+      "title": "Top Nav",
+      "description": "An application frame with a top bar of destinations, an account menu and a page area below",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/dropdown.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/mobile-navigation.json",
+        "https://baseuikit.vercel.app/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/shell.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/shell.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-two-column-form",
+      "type": "registry:block",
+      "title": "Two-column Form",
+      "description": "Fields that belong together sit side by side, with a section title for each group and one action row at the end",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-vertical-wizard",
+      "type": "registry:block",
+      "title": "Vertical Wizard",
+      "description": "Steps listed down the side with the current panel beside them: completed steps stay reachable, the rest are locked",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/checks.json",
+        "https://baseuikit.vercel.app/r/chip-group.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/progress-bar.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/form.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/form.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-work-item-detail",
+      "type": "registry:block",
+      "title": "Work Item Detail",
+      "description": "A ticket page: title, description, activity with comments, and a side column of status, assignee, labels and dates",
+      "dependencies": [
+        "baseui"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/banner.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/chip.json",
+        "https://baseuikit.vercel.app/r/divider.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/rating.json",
+        "https://baseuikit.vercel.app/r/select.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/content.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/content.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text-field",
       "type": "registry:ui",
       "title": "TextField",

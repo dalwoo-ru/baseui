@@ -94,6 +94,16 @@ for (const f of components) {
   it.registryDependencies = [...new Set([url('baseui-core'), url('baseui-styles'), ...it.registryDependencies, ...(base === 'ConstitutionBanner' ? [url('baseui-constitution')] : [])])];
   await emit(it);
 }
+// templates: a page and its shared kit and styles; each is a registry:block that installs next to the components it uses
+const { TEMPLATES } = await import('../src/templates/registry.js');
+const itemOf = {};
+for (const f of components) for (const m of (await readFile(join(root, f), 'utf8')).matchAll(/export (?:function|const|class) ([A-Z]\w*)/g)) itemOf[m[1]] = nameOf(f.split('/').pop());
+for (const t of TEMPLATES) {
+  const file = `src/templates/${t.category.toLowerCase().replace(/[^a-z]+/g, '-')}.jsx`;
+  const it = await item(`template-${t.id}`, 'registry:block', [file, 'src/templates/_kit.jsx', 'src/templates/templates.css'], { title: t.title, description: t.description });
+  it.registryDependencies = [...new Set([url('baseui-core'), url('baseui-styles'), ...it.registryDependencies, ...t.uses.filter((u) => itemOf[u]).map((u) => url(itemOf[u]))])].sort();
+  await emit(it);
+}
 const registry = { $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'baseui', homepage: 'https://baseuikit.vercel.app', items: index.sort((a, b) => a.name.localeCompare(b.name)) };
 await writeFile(join(root, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`);
 await writeFile(join(out, 'registry.json'), `${JSON.stringify(registry)}\n`);
