@@ -2,7 +2,7 @@
 
 ## Overgear: the font Apfel Grotezk, and a Typography page
 
-- Apfel Grotezk by Collletttivo (SIL Open Font License 1.1) is the heading font and the text font of the Overgear pages only, the showcase and the example. Four weights (Regular, Mittel, Satt, Fett) are in `overgear/fonts/`, mapped by eye because Satt and Fett are very heavy and Regular is thin (400 to 600 Mittel, 700 Satt, 800 and up Fett) with the license, the authors and the font log; `overgear/overgear.css` sets them, with `!important` because the theme settings of the documentation site write the fonts inline. The rest of the site keeps its own fonts.
+- Apfel Grotezk by Collletttivo (SIL Open Font License 1.1) is the heading font and the text font of the Overgear pages only, the showcase and the example. Three weights (Regular, Mittel, Fett) are in `overgear/fonts/`, the three the family is used in: Regular 400, Mittel 500 (Semi-Bold, 500 to 600) and Fett 700 (Bold); Satt is left out with the license, the authors and the font log; `overgear/overgear.css` sets them, with `!important` because the theme settings of the documentation site write the fonts inline. The rest of the site keeps its own fonts.
 - The Overgear showcase has two pages now, Colors and Typography (tabs, `#/colors` and `#/typography`). Typography shows the font in its four weights and the scale of the system, headers and text, each style opening to a text set in it, without the colors of text. The Typography page of the main site stays as it was.
 
 ## Overgear: pictures of the offers
