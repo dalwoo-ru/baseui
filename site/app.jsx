@@ -752,13 +752,9 @@ function App() {
   const catalog = [
     <div className="search" key="search">
       <TextField
-        label="Search"
-        floatingLabel={false}
+        type="search"
         size="sm"
         value={q}
-        clearable
-        actionLabel="Clear search"
-        startIcon={<icons.SearchSm size={24} />}
         onChange={(e) => setQ(e.target.value)}
       />
     </div>,

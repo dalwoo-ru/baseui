@@ -123,6 +123,18 @@ export const WithIcon = example({
   ),
   source: `<TextField label="Label" startIcon={<Heart />} />`,
 });
+export const Search = example({
+  name: 'Search',
+  render: () => (
+    <Col>
+      <TextField type="search" />
+      <TextField type="search" label="Search people" defaultValue="Amelia" />
+      <TextField type="search" size="sm" />
+    </Col>
+  ),
+  source: `<TextField type="search" />
+<TextField type="search" label="Search people" />`,
+});
 export const Caption = example({
   name: 'Caption',
   render: () => (
@@ -152,6 +164,6 @@ export const __namedExportsOrder = [
   'Multiline',
   'PlaceholderLabel',
   'WithIcon',
-  'Caption',
+  'Search', 'Caption',
   'PrefixSuffix',
 ];

@@ -2589,7 +2589,7 @@ export interface TextFieldProps {
   label?: ReactNode;
   /**
    * Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered
-   * @default true
+   * @default true (false for type="search")
    */
   floatingLabel?: boolean;
   /**
@@ -2661,7 +2661,7 @@ export interface TextFieldProps {
    */
   onChange?: (event: any) => void;
   /**
-   * Input type; `password` adds the visibility toggle
+   * Input type; `password` adds the visibility toggle; `search` makes a search field: the label works as a placeholder and never floats, the icon is SearchSm at 24px, the clear button is on and the label defaults to Search
    * @default 'text'
    */
   type?: string;

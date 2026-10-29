@@ -26,7 +26,7 @@ A single-line or multi-line text field with a floating label
 | `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat) |
 | `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
 | `label` | `ReactNode` | — | Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel) |
-| `floatingLabel` | `boolean` | `true` | Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered |
+| `floatingLabel` | `boolean` | `true (false for type="search")` | Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered |
 | `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller |
 | `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
 | `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
@@ -43,7 +43,7 @@ A single-line or multi-line text field with a floating label
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |
-| `type` | `string` | `'text'` | Input type; `password` adds the visibility toggle |
+| `type` | `string` | `'text'` | Input type; `password` adds the visibility toggle; `search` makes a search field: the label works as a placeholder and never floats, the icon is SearchSm at 24px, the clear button is on and the label defaults to Search |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLInputElement \| HTMLTextAreaElement>` | — | Ref to the input element itself (input, or textarea with multiline) |
@@ -55,6 +55,7 @@ A single-line or multi-line text field with a floating label
 - Multiline
 - Placeholder Label
 - Prefix Suffix
+- Search
 - Sizes
 - States
 - Types

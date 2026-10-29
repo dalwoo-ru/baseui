@@ -81,13 +81,12 @@ export function ChoiceSheet({
             ref={search}
             className="bui-choice-sheet__search"
             size="sm"
+            type="search"
             value={query}
             placeholder={searchPlaceholder}
             aria-label={searchLabel}
             data-testid="choice-field-mobile-search-input"
             autoComplete="off"
-            clearable
-            actionLabel="Clear search"
             onChange={(e) => setQuery(e.currentTarget.value)}
           />
         )}

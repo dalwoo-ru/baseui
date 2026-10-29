@@ -2803,3 +2803,6 @@ textarea.bui-input {
 .bui-switch__field.bui-shape-rounded { --sw-w: 52px; --sw-thumb-w: 28px; --sw-radius: var(--baseui-radius-custom-10); }
 .bui-switch__field.bui-shape-rounded[data-size="sm"] { --sw-w: 44px; --sw-thumb-w: 24px; --sw-radius: var(--baseui-radius-lg); }
 .bui-switch__field.bui-shape-rounded[data-size="lg"] { --sw-w: 60px; --sw-thumb-w: 32px; --sw-radius: var(--baseui-radius-xl); }
+
+/* type="search": the field draws its own clear button, so the native one and the native decoration are off */
+.bui-input[type="search"]::-webkit-search-cancel-button, .bui-input[type="search"]::-webkit-search-decoration { appearance: none; display: none; }

@@ -250,3 +250,15 @@ describe('ProgressBar', () => {
     expect(document.querySelector('.bui-progress')).toHaveAttribute('data-color', 'success');
   });
 });
+
+describe('TextField type="search"', () => {
+  test('is a placeholder-style field with the search icon and a clear button', async () => {
+    const { TextField } = await import('../src/components/TextField.jsx');
+    const { container } = render(<TextField type="search" defaultValue="abc" />);
+    const field = container.querySelector('[data-slot="textfield"]');
+    expect(field.getAttribute('data-float')).not.toBe('floating');
+    expect(container.querySelector('[data-slot="textfield-label"]').textContent).toBe('Search');
+    expect(container.querySelector('[aria-label="Clear search"]')).toBeTruthy();
+    expect(container.querySelector('svg')).toBeTruthy();
+  });
+});

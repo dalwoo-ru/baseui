@@ -2,6 +2,7 @@ import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
 import { FieldShell } from './FieldShell.jsx';
 import { Icon } from '../icons.jsx';
+import { Icon as CatalogIcon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -13,7 +14,7 @@ export function TextField({
   variant = 'filled',
   size = 'md',
   label,
-  floatingLabel = true,
+  floatingLabel,
   caption,
   status,
   loading = false,
@@ -42,6 +43,15 @@ export function TextField({
     if (value === undefined) setInner(e.target.value);
     onChange?.(e);
   };
+  // a search field is always the same: the label works as a placeholder (it never floats), the icon of the library, a clear button
+  const search = type === 'search';
+  const named = label != null || rest['aria-label'] != null || rest['aria-labelledby'] != null;
+  if (search) {
+    label = named ? label : 'Search';
+    startIcon = startIcon ?? <CatalogIcon name="SearchSm" size={24} />;
+    clearable = true;
+    actionLabel = actionLabel ?? 'Clear search';
+  }
   const isPassword = type === 'password';
   const [shown, setShown] = useState(false);
   const inputType = isPassword && shown && !disabled ? 'text' : type;
@@ -89,7 +99,7 @@ export function TextField({
       size={size}
       control="text"
       label={label}
-      floatingLabel={floatingLabel}
+      floatingLabel={search ? false : (floatingLabel ?? true)}
       caption={caption}
       status={status}
       disabled={disabled}
@@ -120,7 +130,7 @@ describe(TextField, 'A single-line or multi-line text field with a floating labe
   label: ['ReactNode', null, 'Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)'],
   floatingLabel: [
     'boolean',
-    'true',
+    'true (false for type="search")',
     'Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered',
   ],
   caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller'],
@@ -151,7 +161,7 @@ describe(TextField, 'A single-line or multi-line text field with a floating labe
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],
   onChange: ['(event) => void', null, 'Called on every change'],
-  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle'],
+  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle; `search` makes a search field: the label works as a placeholder and never floats, the icon is SearchSm at 24px, the clear button is on and the label defaults to Search'],
   disabled: ['boolean', 'false', 'Disabled state'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)'],
   ref: ['Ref<HTMLInputElement | HTMLTextAreaElement>', null, 'Ref to the input element itself (input, or textarea with multiline)'],

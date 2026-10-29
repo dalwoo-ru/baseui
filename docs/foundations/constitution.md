@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 50 rules in 6 groups (32 must, 18 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 51 rules in 6 groups (32 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -391,6 +391,14 @@ The interface is made of the system, not next to it
 - **Why:** The system styles, aligns and announces a counter; a number typed into the label is only text and drifts from the others
 - **Source:** baseui Tabs, Segmented Control, Token; found by `auditConstitution()`
 - **Requests that lead here:** put the number in the tab name; All (12); label with the count; tab title with a number
+
+### D14 Search is always the same field (should)
+
+- **Do:** Make a search from the Text Input with `type="search"`: the label works as a placeholder and never floats, the icon is the library search icon (SearchSm, 24px), and the clear button is on
+- **Don't:** float the label of a search, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation
+- **Why:** People know a search by its icon and its placeholder; a floating label turns it into a form field
+- **Source:** baseui Text Input; needs a review
+- **Requests that lead here:** add a search box; search with a floating label; a different search icon; a search field
 
 ## Copy
 

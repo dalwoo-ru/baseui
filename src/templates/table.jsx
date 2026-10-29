@@ -32,7 +32,7 @@ export function SearchableTable() {
   return (
     <Page>
       <PageHeader title="People" subtitle={`${rows.length} of ${PEOPLE.length} shown`} actions={<Button variant="primary" label="Invite" size="sm" />} />
-      <TextField label="Search people" startIcon={<Icon name="SearchLg" size={20} />} value={q} onChange={(e) => setQ(e.target.value)} clearable onClear={() => setQ('')} />
+      <TextField type="search" label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
       <Table data={rows} columns={cols} caption="People" emptyState={<Status title="No one found" description="Try another name, team or city" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />} />
       <Stack align="center"><Pagination page={1} total={5} onPageChange={() => {}} /></Stack>
     </Page>
