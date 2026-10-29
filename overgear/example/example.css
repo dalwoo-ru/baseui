@@ -143,9 +143,9 @@ a { color: inherit; }
 .og-gscroll::-webkit-scrollbar { display: none; }
 .og-grows { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); width: max-content; }
 .og-grow { display: flex; gap: var(--baseui-spacing-2); }
-.og-gchip { position: relative; display: block; height: 104px; overflow: hidden; border-radius: var(--baseui-radius-2xl); }
-.og-gchip__name { position: absolute; top: var(--baseui-spacing-4); left: var(--baseui-spacing-4); right: 64px; font: var(--baseui-Typography-Text-16-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary); text-align: start; }
-.og-gchip__art { position: absolute; right: -6px; bottom: -8px; width: 76px; height: 76px; object-fit: contain; pointer-events: none; }
+.og-gchip { position: relative; display: block; height: 76px; overflow: hidden; border-radius: var(--baseui-radius-xl); }
+.og-gchip__name { position: absolute; top: var(--baseui-spacing-3); left: var(--baseui-spacing-3); right: 40%; z-index: 1; font: var(--baseui-Typography-Text-12-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary); text-align: start; }
+.og-gchip__art { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; height: 100%; object-fit: cover; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
 .og-wrap { --og-pad: var(--baseui-spacing-6); }
 .og--mobile .og-wrap { --og-pad: var(--baseui-spacing-4); }
 /* a product that is a 3D object stands on the color of its game */

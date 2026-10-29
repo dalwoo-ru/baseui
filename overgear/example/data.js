@@ -87,8 +87,8 @@ export const GAME_TILES = {
   "ea-sports-fc": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Soccer%20ball/3D/soccer_ball_3d.png"
 };
 export const TILE_ROWS = [
-  [['all', 'All games', 'Video game', 150], ['wow', null, null, 210], ['diablo-4', null, null, 170], ['poe-2', null, null, 210], ['ffxiv', null, null, 230], ['lost-ark', null, null, 170]],
-  [['call-of-duty', null, null, 190], ['d2', null, null, 170], ['valorant', null, null, 160], ['cs2', null, null, 220], ['fortnite', null, null, 160], ['genshin-impact', null, null, 210]],
+  [['wow', 170], ['diablo-4', 150], ['poe-2', 180], ['ffxiv', 190], ['lost-ark', 150], ['last-epoch', 160], ['genshin-impact', 180]],
+  [['call-of-duty', 170], ['d2', 150], ['valorant', 150], ['cs2', 190], ['fortnite', 150], ['apex', 170], ['eft', 190]],
 ];
 export const EMOJI = (name) => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${name.replace(/ /g, '%20')}/3D/${name.toLowerCase().replace(/ /g, '_')}_3d.png`;
 

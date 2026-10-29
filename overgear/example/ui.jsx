@@ -42,16 +42,14 @@ export function Section({ title, action, close, children }) {
   );
 }
 
-/** A tile of the games block: a light card with the name of the game and a 3D object in its corner. */
-export function GameChip({ slug, label, art, width }) {
+/** A tile of the games block: a light card with the name of the game and its picture on the right, fading into the card. */
+export function GameChip({ slug, width }) {
   const game = gameOf(slug);
-  const name = label || game.name;
-  const src = art ? EMOJI(art) : GAME_TILES[slug];
   return (
-    <ClickableCard label={name} variant="default" padding={0} onClick={() => go(slug === 'all' ? '/games' : `/games/${slug}`)} style={{ width, flex: 'none' }}>
+    <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/games/${slug}`)} style={{ width, flex: 'none' }}>
       <span className="og-gchip">
-        <span className="og-gchip__name">{name}</span>
-        {src && <img className="og-gchip__art" src={src} alt="" loading="lazy" draggable="false" />}
+        <span className="og-gchip__name">{game.name}</span>
+        {game.cover && <img className="og-gchip__art" src={game.cover} alt="" loading="lazy" draggable="false" />}
       </span>
     </ClickableCard>
   );

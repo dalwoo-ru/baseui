@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: smaller game tiles with game pictures
+
+- The tiles of the games block are smaller (76px high, the name in 12px) and show the picture of the game on the right, fading into the card (the covers of the real service, linked). The All games tile is gone; there are 14 games in the two rows.
+
 ## Overgear: the games block and Popular products
 
 - The games on the home page are a block of two rows of light tiles of different widths: the name at the top and a 3D object in the corner (Microsoft Fluent Emoji, MIT, linked), only some of the games and the All games tile. The rows scroll sideways together, out to the edges of the page.

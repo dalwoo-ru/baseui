@@ -135,7 +135,7 @@ export function Home() {
           <div className="og-grows">
             {TILE_ROWS.map((row, i) => (
               <div key={i} className="og-grow">
-                {row.map(([slug, label, art, width]) => <GameChip key={slug} slug={slug} label={label} art={art} width={width} />)}
+                {row.map(([slug, width]) => <GameChip key={slug} slug={slug} width={width} />)}
               </div>
             ))}
           </div>
