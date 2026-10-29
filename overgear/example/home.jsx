@@ -106,7 +106,8 @@ export function Home() {
   const [category, setCategory] = useState('All games');
   const list = GAMES.filter((g) => category === 'All games' || g.category === category);
   const gamesMore = useShowMore(list.length, 8, 8, category);
-  const dealsMore = useShowMore(OFFERS.length, 8, 8, 'deals');
+  // Best deals never end: the same offers come again
+  const dealsMore = useShowMore(Infinity, 8, 8, 'deals');
   const games = list.slice(0, gamesMore.shown);
   return (
     <Page>
@@ -139,10 +140,10 @@ export function Home() {
           {!gamesMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={gamesMore.loading} loading={gamesMore.loading} onClick={gamesMore.more} />}
         </div>
       </section>
-      <Section title="Best deals" action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
+      <Section title="Best deals" close action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
         <div className="og-stack og-stack--snug">
           <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
-            {OFFERS.slice(0, dealsMore.shown).map((o) => <OfferTile key={o.id} offer={o} />)}
+            {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={i} offer={OFFERS[i % OFFERS.length]} />)}
             {dealsMore.loading && Array.from({ length: dealsMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
           </div>
           {!dealsMore.done && <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: Best deals never end
+
+- The Best deals heading is closer to its tiles (12px instead of 24px). Show more in Best deals is endless: each press shows the same offers again after a short load with skeletons, and the button stays.
+
 ## Overgear: Show more with skeletons
 
 - Games and Best deals on the home page have Show more instead of Show all: eight tiles at first, then eight more after a short load that shows skeletons of the tiles to come; the button is busy while it loads and goes away when everything is shown. The button is 16px from the tiles now (it was 8px).

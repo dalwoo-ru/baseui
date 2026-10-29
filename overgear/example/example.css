@@ -130,3 +130,5 @@ a { color: inherit; }
 .og-skel { width: 100%; }
 .og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
 .og-skel--deal { aspect-ratio: 3 / 4; border-radius: var(--baseui-radius-2xl); }
+
+.og-section--close { gap: var(--baseui-spacing-3); }

@@ -28,9 +28,9 @@ export function PageHead({ crumbs, title, meta, children }) {
 
 export const Page = ({ children }) => <div className="og-page">{children}</div>;
 
-export function Section({ title, action, children }) {
+export function Section({ title, action, close, children }) {
   return (
-    <section className="og-section">
+    <section className={`og-section${close ? ' og-section--close' : ''}`}>
       {(title || action) && (
         <div className="og-section__head">
           {title && <h2 className="og-h2">{title}</h2>}
