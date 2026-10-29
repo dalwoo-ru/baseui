@@ -321,23 +321,26 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
   display: flex;
 }
 .type-row {
-  align-items: center;
-  gap: var(--baseui-spacing-6);
-  padding: var(--baseui-spacing-3) var(--baseui-spacing-4);
   border: 1px solid var(--baseui-Border-Primary);
   border-radius: var(--baseui-radius-xl);
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  font: inherit;
-  background: 0 0;
+  padding-inline: var(--baseui-spacing-4);
+}
+.type-head {
+  align-items: center;
+  gap: var(--baseui-spacing-6);
   width: 100%;
   display: flex;
 }
-@media (hover), (-ms-high-contrast: none), (-ms-high-contrast: active) {
-  .type-row:hover {
-    border-color: var(--baseui-Border-Accent);
-  }
+.type-setting {
+  margin: 0 0 var(--baseui-spacing-3);
+  max-width: 70ch;
+  color: var(--baseui-Text-and-Icon-Primary);
+}
+.type-token {
+  margin: 0;
+  gap: var(--baseui-spacing-2);
+  flex-wrap: wrap;
+  display: flex;
 }
 .type-sample {
   white-space: nowrap;
@@ -359,9 +362,6 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 .type-value {
   font: var(--baseui-Typography-Text-12-Regular);
   color: var(--baseui-Text-and-Icon-Secondary);
-}
-.type-copied {
-  color: var(--baseui-Extensions-Text-and-Icon-Success);
 }
 .icon-toolbar {
   position: sticky;
@@ -426,4 +426,5 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 .tpl-uses { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); }
 .tpl-use { padding: var(--baseui-spacing-1) var(--baseui-spacing-3); border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Secondary); color: inherit; font: var(--baseui-Typography-Text-14-Regular); text-decoration: none; }
 a.tpl-use:hover { text-decoration: underline; }
-@media (max-width: 767px) { 
+@media (max-width: 767px) { .tpl-frame { max-width: 100%; } }
+.type-row .bui-collapsible__trigger > span:first-child { display: block; flex: 1; min-width: 0; }
