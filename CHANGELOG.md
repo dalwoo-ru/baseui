@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the rating first, a live count of orders
+
+- Under the headline the rating comes first (a star and 4.9 out of 5), then the count of orders. Now and then the count grows by one to three: the number runs up to the new value in 0.7s with a small pop. With the animations off, or on a hidden tab, it stays still.
+
 ## Overgear: 3D icons in the headline
 
 - The 3D icons stand before their words, each with its own short move: the gem shines (grows, tilts, brightens), the coin spins around its axis, the trophy jumps and lands. They play one at a time on their own every few seconds, and a click plays the icon at once. All of it follows the Animations setting and reduced motion (nothing plays, and the timer idles, when they are off). The headline of the home page is 8px lower and has a small 3D icon by each of the words items (a gem), currency (a coin) and skills (a trophy): Microsoft Fluent Emoji (MIT license), linked from a CDN, decorative (empty alt). Each word keeps its icon on one line.

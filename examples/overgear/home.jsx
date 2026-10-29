@@ -25,6 +25,39 @@ function Word({ art, kind, playing, onPlay, onEnd, children }) {
   );
 }
 
+/** The count of orders: now and then it grows by a few, and the number runs up to the new value with a small pop. With the animations off it stays still. */
+function Orders({ start }) {
+  const [value, setValue] = useState(start);
+  const [bump, setBump] = useState(false);
+  const shown = useRef(start);
+  const [text, setText] = useState(start);
+  useEffect(() => {
+    const off = () => !parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--baseui-duration-500'));
+    let timer;
+    const schedule = () => { timer = setTimeout(() => { if (!off() && !document.hidden) setValue((v) => v + 1 + Math.floor(Math.random() * 3)); schedule(); }, 5000 + Math.random() * 4000); };
+    schedule();
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (value === shown.current) return undefined;
+    const from = shown.current;
+    const t0 = performance.now();
+    let raf;
+    setBump(true);
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / 700);
+      const eased = 1 - (1 - k) ** 3;
+      shown.current = Math.round(from + (value - from) * eased);
+      setText(shown.current);
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else setBump(false);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <span className={`og-orders${bump ? ' is-bump' : ''}`}>{text.toLocaleString('en-US')}</span>;
+}
+
 /** Which icon plays now: one after another every few seconds, unless the animations are off. */
 function useTakeTurns(count, every = 3600) {
   const [now, setNow] = useState(-1);
@@ -68,12 +101,12 @@ export function Home() {
             Save your time getting <Word art="Gem%20stone/3D/gem_stone_3d.png" kind="shine" {...turn(0)}>items</Word>,{' '}
             <Word art="Coin/3D/coin_3d.png" kind="spin" {...turn(1)}>currency</Word> and <Word art="Trophy/3D/trophy_3d.png" kind="jump" {...turn(2)}>skills</Word>
           </h1>
-          <p className="og-text">2,318,976 orders completed</p>
         </div>
         <p className="og-hero__rating">
           <Icon name="Star01" size={20} filled />
           <span className="og-text">4.9 out of 5 from our clients</span>
         </p>
+        <p className="og-text"><Orders start={2318976} /> orders completed</p>
       </div>
       <section className="og-section" aria-label="Games">
         <ChipGroup
