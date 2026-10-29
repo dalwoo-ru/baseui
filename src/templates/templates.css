@@ -32,7 +32,8 @@
 .tpl-hero h1 { margin: 0; max-width: 18ch; font: var(--baseui-Typography-Header-48); color: var(--baseui-Text-and-Icon-Primary); }
 .tpl-hero p { margin: 0; max-width: 56ch; }
 .tpl-image { aspect-ratio: 4 / 3; width: 100%; border-radius: var(--baseui-radius-xl); background: linear-gradient(135deg, var(--baseui-Background-Tertiary), var(--baseui-Background-Disabled)); display: grid; place-items: center; color: var(--baseui-Text-and-Icon-Secondary); }
-.tpl-prose { max-width: 70ch; display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }
+.tpl-prose { max-width: 70ch; display: flex; flex-direction: column; gap: var(--baseui-spacing-8); }
+.tpl-step { display: flex; flex-direction: column; gap: var(--baseui-spacing-3); }
 .tpl-prose p { margin: 0; color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .tpl-chat { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }
 .tpl-bubble { max-width: 70%; padding: var(--baseui-spacing-3) var(--baseui-spacing-4); border-radius: var(--baseui-radius-2xl); font: var(--baseui-Typography-Text-16-Regular); color: var(--baseui-Text-and-Icon-Primary); background: var(--baseui-Background-Secondary); }

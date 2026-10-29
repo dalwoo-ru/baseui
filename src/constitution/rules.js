@@ -229,11 +229,11 @@ export const RULES = [
   },
   {
     id: 'H3', category: 'H', level: 'should', title: 'Proximity',
-    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups (tools/check-spacing.mjs)',
-    dont: 'Do not space everything evenly, or crowd unrelated blocks together',
+    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container (tools/check-spacing.mjs)',
+    dont: 'Do not space everything evenly, put a heading as close to the block above as to its own text, or crowd unrelated blocks together',
     why: 'Distance is how people read grouping before they read a word',
     source: 'Design critique: visual hierarchy', check: 'tool', tool: 'tools/check-spacing.mjs',
-    signals: ['same gap everywhere', 'cram everything together', 'no whitespace'],
+    signals: ['same gap everywhere', 'cram everything together', 'no whitespace', 'a heading in a flat list of blocks'],
   },
   {
     id: 'H4', category: 'H', level: 'should', title: 'Line length and leading',

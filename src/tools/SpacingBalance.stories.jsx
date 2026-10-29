@@ -75,7 +75,9 @@ export function page() {
           <b>weak</b>
           {' (bigger, but by less than a step: 4px or 25%), '}
           <b>uneven</b>
-          {' (one container holds gaps that differ 2x: it is really two groups, wrap them) and '}
+          {' (one container holds gaps that differ 2x: it is really two groups, wrap them), '}
+          <b>lead</b>
+          {' (a heading belongs to what follows it, so the gap above it must be bigger than the gap below it, and 2x after a heavy block such as a card or a code block) and '}
           <b>weaker</b>
           {
             ' (a text that is visually weaker than the one above it is farther from it than that text is from what is above it). A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked'
@@ -115,7 +117,7 @@ export function page() {
       <Block title="A product">
         <p className="doc-p">
           <code>tools/check-spacing.mjs</code>
-          {' opens the example products on a wide and a narrow screen (and the first row of a list) and prints the groups that are not separated enough'}
+          {' opens the example products and every template on a wide and a narrow screen (and the first row of a list) and prints the groups that are not separated enough'}
         </p>
         <pre>
           <code>{'python3 -m http.server 8000 &\nnode tools/check-spacing.mjs http://localhost:8000 [path …]'}</code>

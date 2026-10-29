@@ -10,6 +10,8 @@
 //   inversion  a group is not separated from its neighbours: the gap around a container is not bigger than the gaps inside it
 //   weak       the gap around a container is bigger, but by less than a step (4px, or 25%): the groups still read as one
 //   uneven     one container holds gaps that differ a lot (2x and 8px or more): it is really two groups, so wrap them in containers
+//   lead       a heading belongs to what follows it, so the gap above it must be bigger than the gap below it, and the heavier the block above
+//              (a surface, a code block, a card), the bigger: a heading that sits as close to the block above as to its own text reads as its caption
 //   weaker     a text that is visually weaker than the one above it (smaller, thinner or lighter) is farther from it than that text is
 //              from what is above it: a note belongs to the thing it explains
 // For a group the suggestion is the gap to use between groups: the inner gap plus a step, on the 4px grid.
@@ -142,6 +144,24 @@ export function spacingBalance(root = document.body) {
       if (weight(k) >= weight(kids[i - 1]) * 0.98) return;
       const own = gaps[i - 1], above = gaps[i - 2];
       if (above > 0 && own > above + 2) out.push({ kind: 'weaker', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(own), around: `${Math.round(above)}`, suggestion: `${inGaps(Math.max(0, ceilGrid(above) - STEP))} or less` });
+    });
+  }
+  // a heading leads the group below it: the gap above it is bigger than the gap below it (more after a heavy block, which pulls the eye)
+  for (const [parent, s] of stacks) {
+    if (s.axis !== 'y' || s.spread) continue;
+    const { kids, boxes, gaps } = s;
+    kids.forEach((k, i) => {
+      if (i < 1 || i >= kids.length) return;
+      const next = kids[i + 1];
+      const heading = k.matches('h1, h2, h3, h4, h5, h6, [role="heading"]') || (next && isText(k) && isText(next) && weight(k) >= weight(next) * 1.2);
+      if (!heading || !next) return;
+      const above = gaps[i - 1], below = gaps[i];
+      if (!(above > 0) || !(below > 0)) return;
+      const prev = kids[i - 1];
+      const heavy = paints(prev, getComputedStyle(prev)) && boxes[i - 1].bottom - boxes[i - 1].top >= 48;
+      const need = ceilGrid(Math.max(below + STEP, below * (heavy ? 2 : 1.5)));
+      if (above + TOLERANCE >= need) return;
+      out.push({ kind: 'lead', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(above), around: `${Math.round(below)}`, suggestion: `${inGaps(need)} above the heading${heavy ? ' (it follows a heavy block)' : ''}, or wrap the heading and its content in one container` });
     });
   }
   return out;

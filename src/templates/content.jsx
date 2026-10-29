@@ -80,13 +80,19 @@ export function DocumentationTechnical() {
     <Page width={760}>
       <PageHeader title="Install the kit" subtitle="Five minutes from an empty folder to a themed page" />
       <div className="tpl-prose">
-        <h2 className="tpl-h2">1. Add the package</h2>
-        <pre className="tpl-code"><code>npm install baseui</code></pre>
-        <h2 className="tpl-h2">2. Import the tokens</h2>
-        <p>Load the stylesheet once, at the root of your application</p>
-        <pre className="tpl-code"><code>{"import 'baseui/tokens.css';"}</code></pre>
-        <h2 className="tpl-h2">3. Use a component</h2>
-        <pre className="tpl-code"><code>{"import { Button } from 'baseui';\n\n<Button label=\"Save\" variant=\"primary\" />"}</code></pre>
+        <section className="tpl-step">
+          <h2 className="tpl-h2">1. Add the package</h2>
+          <pre className="tpl-code"><code>npm install baseui</code></pre>
+        </section>
+        <section className="tpl-step">
+          <h2 className="tpl-h2">2. Import the tokens</h2>
+          <p>Load the stylesheet once, at the root of your application</p>
+          <pre className="tpl-code"><code>{"import 'baseui/tokens.css';"}</code></pre>
+        </section>
+        <section className="tpl-step">
+          <h2 className="tpl-h2">3. Use a component</h2>
+          <pre className="tpl-code"><code>{"import { Button } from 'baseui';\n\n<Button label=\"Save\" variant=\"primary\" />"}</code></pre>
+        </section>
         <Banner status="info" title="Before you start">You need React 18 or newer</Banner>
       </div>
     </Page>
