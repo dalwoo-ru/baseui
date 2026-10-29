@@ -93,7 +93,7 @@ export function ExecutiveSummaryDashboard() {
         <Tile label="Burn multiple" value="1.4" delta={-8} tone="warning" />
       </Fluid>
       <div className="tpl-split">
-        <Stack gap={6}>
+        <Stack gap={4}>
           <Panel title="Goals"><Stack gap={4}><ProgressBar label="Revenue target" value={84} showValue /><ProgressBar label="Hiring plan" value={61} showValue /><ProgressBar label="Product launches" value={100} showValue /></Stack></Panel>
           <Panel title="Revenue trend" subtitle="By month, thousands of dollars"><Bars series={MONTHS.slice(6)} label="Revenue trend" /></Panel>
         </Stack>

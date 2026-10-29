@@ -48,13 +48,13 @@ export function TwoColumnForm() {
         <Stack gap={6}>
           <Stack gap={4}>
             <h2 className="tpl-h2">Contact</h2>
-            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={4}><TextField label="First name" /><TextField label="Last name" /><TextField label="Email" type="email" /><TextField label="Phone" type="tel" /></Grid>
+            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={3}><TextField label="First name" /><TextField label="Last name" /><TextField label="Email" type="email" /><TextField label="Phone" type="tel" /></Grid>
           </Stack>
           <Divider />
           <Stack gap={4}>
             <h2 className="tpl-h2">Address</h2>
             <TextField label="Street" />
-            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={4}><TextField label="City" /><Select label="Country" options={COUNTRIES} /></Grid>
+            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={3}><TextField label="City" /><Select label="Country" options={COUNTRIES} /></Grid>
           </Stack>
           <Divider />
           <Switch label="Send an invoice by email" defaultChecked />
@@ -82,16 +82,16 @@ function Summary({ shipping }) {
 
 function ShippingFields({ onChange }) {
   return (
-    <Stack gap={4}>
+    <Stack gap={5}>
       <TextField label="Full name" />
       <TextField label="Address" />
-      <Grid columns="repeat(auto-fit, minmax(min(200px, 100%), 1fr))" gap={4}><TextField label="City" /><Select label="Country" options={COUNTRIES} /></Grid>
+      <Grid columns="repeat(auto-fit, minmax(min(200px, 100%), 1fr))" gap={3}><TextField label="City" /><Select label="Country" options={COUNTRIES} /></Grid>
       <RadioGroup title="Delivery" defaultValue="free" onValueChange={(v) => onChange && onChange(v === 'fast' ? 25 : 0)} options={[{ value: 'free', label: 'Standard, 5 days, free' }, { value: 'fast', label: 'Express, 2 days, $25' }]} />
     </Stack>
   );
 }
 const PaymentFields = () => (
-  <Stack gap={4}><TextField label="Card number" /><Grid columns={2} gap={4}><TextField label="Expiry" /><TextField label="CVC" /></Grid></Stack>
+  <Stack gap={4}><TextField label="Card number" /><Grid columns={2} gap={3}><TextField label="Expiry" /><TextField label="CVC" /></Grid></Stack>
 );
 
 export function CheckoutForm() {

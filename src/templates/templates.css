@@ -1,5 +1,5 @@
 /* Layout of the templates: small, built from the tokens. The components bring their own styles. */
-.tpl-page { margin: 0 auto; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--baseui-spacing-8); }
+.tpl-page { margin: 0 auto; box-sizing: border-box; width: 100%; display: flex; flex-direction: column; gap: var(--baseui-spacing-10); }
 .tpl-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--baseui-spacing-4); }
 .tpl-header__actions { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); align-items: center; }
 .tpl-title { margin: 0; font: var(--baseui-Typography-Header-28); color: var(--baseui-Text-and-Icon-Primary); }
@@ -18,21 +18,21 @@
 .tpl-hbar__track { height: 8px; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Tertiary); overflow: hidden; }
 .tpl-hbar__fill { display: block; height: 100%; border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Brand); }
 .tpl-hbar__value { color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-14-Regular); font-variant-numeric: tabular-nums; }
-.tpl-split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--baseui-spacing-8); align-items: start; }
+.tpl-split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--baseui-spacing-6); align-items: start; }
 .tpl-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .tpl-shell__main { min-width: 0; }
-.tpl-sidenav { border-right: 1px solid var(--baseui-Border-Primary); background: var(--baseui-Extensions-Background-Surface); padding: var(--baseui-spacing-4); display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }
+.tpl-sidenav { border-right: 1px solid var(--baseui-Border-Primary); background: var(--baseui-Extensions-Background-Surface); padding: var(--baseui-spacing-4); display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
 .tpl-sidenav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--baseui-spacing-1); }
 .tpl-sidenav__brand { font: var(--baseui-Typography-Text-16-Bold); color: var(--baseui-Text-and-Icon-Primary); padding: var(--baseui-spacing-2); }
 .tpl-sidenav__link { display: flex; align-items: center; gap: var(--baseui-spacing-3); min-height: 40px; padding: 0 var(--baseui-spacing-3); border-radius: var(--baseui-radius-lg); color: var(--baseui-Text-and-Icon-Primary); text-decoration: none; font: var(--baseui-Typography-Text-14-Regular); }
 .tpl-sidenav__link:hover { background: var(--baseui-Background-Transparent-Hover); }
 .tpl-sidenav__link[aria-current="page"] { background: var(--baseui-Background-Secondary); font-weight: 600; }
 .tpl-center { min-height: 100vh; display: grid; place-items: center; padding: var(--baseui-spacing-6); box-sizing: border-box; background: var(--baseui-Background-Secondary); }
-.tpl-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--baseui-spacing-5); padding: var(--baseui-spacing-16) var(--baseui-spacing-4); }
+.tpl-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--baseui-spacing-8); padding: var(--baseui-spacing-16) var(--baseui-spacing-4); }
 .tpl-hero h1 { margin: 0; max-width: 18ch; font: var(--baseui-Typography-Header-48); color: var(--baseui-Text-and-Icon-Primary); }
 .tpl-hero p { margin: 0; max-width: 56ch; }
 .tpl-image { aspect-ratio: 4 / 3; width: 100%; border-radius: var(--baseui-radius-xl); background: linear-gradient(135deg, var(--baseui-Background-Tertiary), var(--baseui-Background-Disabled)); display: grid; place-items: center; color: var(--baseui-Text-and-Icon-Secondary); }
-.tpl-prose { max-width: 70ch; display: flex; flex-direction: column; gap: var(--baseui-spacing-8); }
+.tpl-prose { max-width: 70ch; display: flex; flex-direction: column; gap: var(--baseui-spacing-10); }
 .tpl-step { display: flex; flex-direction: column; gap: var(--baseui-spacing-3); }
 .tpl-prose p { margin: 0; color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .tpl-chat { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }

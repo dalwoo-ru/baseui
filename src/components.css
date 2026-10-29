@@ -320,7 +320,7 @@
 }
 .bui-checkbox-group__field {
   align-items: flex-start;
-  gap: var(--baseui-spacing-4);
+  gap: var(--baseui-spacing-3);
   flex-direction: column;
   display: inline-flex;
 }
@@ -329,7 +329,7 @@
   color: var(--baseui-Text-and-Icon-Primary);
 }
 .bui-checkbox-group__list {
-  gap: var(--baseui-spacing-4);
+  gap: var(--baseui-spacing-3);
   flex-direction: column;
   display: flex;
 }
@@ -400,7 +400,7 @@
 }
 .bui-radio-group__field {
   align-items: flex-start;
-  gap: var(--baseui-spacing-4);
+  gap: var(--baseui-spacing-3);
   flex-direction: column;
   display: inline-flex;
 }
@@ -409,7 +409,7 @@
   color: var(--baseui-Text-and-Icon-Primary);
 }
 .bui-radio-group__list {
-  gap: var(--baseui-spacing-4);
+  gap: var(--baseui-spacing-3);
   flex-direction: column;
   display: flex;
 }

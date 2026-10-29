@@ -41,9 +41,11 @@ export function AiChatLanding() {
     <Page width={720}>
       <div className="tpl-hero">
         <Avatar alt="Assistant" size="lg" />
+        <Stack gap={4} align="center">
         <h1>What can I help with?</h1>
         <Stack direction="row" gap={2} justify="center" wrap>
           {['Plan my week', 'Draft an email', 'Explain a metric', 'Review my copy'].map((s) => <Chip key={s} pressed={picked === s} onPressedChange={() => setPicked(s)}>{s}</Chip>)}
+        </Stack>
         </Stack>
       </div>
       <Composer />

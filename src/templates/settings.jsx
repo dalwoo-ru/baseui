@@ -33,7 +33,7 @@ const Notifications = () => (
   </Stack>
 );
 const Appearance = () => (
-  <Stack gap={4}>
+  <Stack gap={5}>
     <RadioGroup title="Theme" defaultValue="system" options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'Match my device' }]} />
     <Switch label="Reduce motion" />
   </Stack>

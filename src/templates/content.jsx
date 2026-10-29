@@ -22,9 +22,13 @@ export function CenteredHero() {
   return (
     <Page width={880}>
       <div className="tpl-hero">
-        <Badge variant="info" label="New in 3.0" />
-        <h1>Plan, build and ship in one place</h1>
-        <p className="tpl-text">One workspace for your roadmap, your tasks and your releases, so the whole team looks at the same page</p>
+        <Stack gap={6} align="center">
+          <Badge variant="info" label="New in 3.0" />
+          <Stack gap={3} align="center">
+            <h1>Plan, build and ship in one place</h1>
+            <p className="tpl-text">One workspace for your roadmap, your tasks and your releases, so the whole team looks at the same page</p>
+          </Stack>
+        </Stack>
         <Stack direction="row" gap={3} justify="center" wrap><Button label="Start for free" size="lg" variant="primary" /><Button label="Book a demo" size="lg" variant="secondary" /></Stack>
         <Picture label="Product screenshot" />
       </div>
@@ -36,8 +40,10 @@ export function GalleryHero() {
   return (
     <Page width={1040}>
       <div className="tpl-hero">
-        <h1>Made by people, for people</h1>
-        <p className="tpl-text">A small studio designing things that are used every day</p>
+        <Stack gap={3} align="center">
+          <h1>Made by people, for people</h1>
+          <p className="tpl-text">A small studio designing things that are used every day</p>
+        </Stack>
         <Button label="See our work" size="lg" variant="primary" />
       </div>
       <Grid columns="repeat(auto-fit, minmax(min(220px, 100%), 1fr))" gap={4}>{['One', 'Two', 'Three', 'Four'].map((n) => <Picture key={n} label={`Work ${n}`} />)}</Grid>
@@ -105,7 +111,7 @@ export function OrderDetail() {
     <Page width={960}>
       <PageHeader title="Order 10482" subtitle="Placed on Oct 24 by Amelia Brooks" actions={<><Badge variant="info" label="Shipped" /><Button label="Track package" variant="primary" size="sm" /></>} />
       <div className="tpl-split">
-        <Stack gap={6}>
+        <Stack gap={4}>
           <Panel title="Items">
             <List><ListItem avatar={<Avatar alt="Desk" shape="square" />} subtitle="Quantity 1" details={money(590)}>Standing desk</ListItem><ListItem avatar={<Avatar alt="Arm" shape="square" />} subtitle="Quantity 2" details={money(260)}>Monitor arm</ListItem></List>
           </Panel>
@@ -153,7 +159,7 @@ export function WorkItemDetail() {
       <Breadcrumbs items={[{ label: 'Board', href: '#' }, { label: 'ENG-214' }]} />
       <PageHeader title="Fix the login loop" actions={<Button label="Mark as done" variant="primary" size="sm" />} />
       <div className="tpl-split">
-        <Stack gap={6}>
+        <Stack gap={4}>
           <Panel title="Description"><p className="tpl-text">Some people are sent back to the login page after signing in with a single sign-on account. It started after the last release</p></Panel>
           <Panel title="Activity">
             <List>

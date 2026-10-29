@@ -20,7 +20,10 @@
 
 const TOLERANCE = 1;
 const STEP = 4;
-const ceilGrid = (px) => Math.ceil(px / 4) * 4;
+// the spacing scale in px (D3): a suggestion is always a step of it
+const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80];
+const ceilGrid = (px) => SCALE.find((v) => v >= px - 0.01) ?? Math.ceil(px / 16) * 16;
+const floorGrid = (px) => [...SCALE].reverse().find((v) => v <= px + 0.01) ?? 0;
 // a size as the spacing scale names it: 16px is `16px (4 gaps)`; a gap is 4px
 const inGaps = (px) => `${px}px (${px / 4} gap${px === 4 ? '' : 's'})`;
 
@@ -66,6 +69,8 @@ const AXES = {
 function spreads(parent, kids, axis) {
   const cs = getComputedStyle(parent);
   if (/space/.test(cs.justifyContent) || /space/.test(cs.alignContent)) return true;
+  // a child that grows takes the free space: the gap after it is the free space, not a gap of the design
+  if (cs.display.includes('flex') && kids.some((k) => parseFloat(getComputedStyle(k).flexGrow) > 0)) return true;
   const sides = axis === 'x' ? ['Left', 'Right'] : ['Top', 'Bottom'];
   return kids.some((k) => sides.some((s) => getComputedStyle(k)[`margin${s}`] === 'auto' || (parseFloat(getComputedStyle(k)[`margin${s}`]) > 24 && false)));
 }
@@ -92,6 +97,9 @@ function weight(el) {
   const dark = 1 - (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   return parseFloat(cs.fontSize) * (0.6 + (+cs.fontWeight || 400) / 1000) * (0.5 + 0.5 * Math.max(dark, 1 - a * 0.5) * a + 0.25);
 }
+const HEADING = 'h1, h2, h3, h4, h5, h6, [role="heading"]';
+/** A heading, or a block that is only a heading with a line under it: it belongs to what follows, not to what is above. */
+const isHeadBlock = (el) => el.matches(HEADING) || (!!el.querySelector(HEADING) && el.textContent.trim().length < 160 && !el.querySelector('input, select, textarea'));
 const isText = (el) => el.children.length === 0 && el.textContent.trim().length > 0;
 
 /**
@@ -110,6 +118,7 @@ export function spacingBalance(root = document.body) {
   // because the free space is spread, as in space-between, is not a gap of the design)
   const innerGap = (el, axis) => {
     for (let e = el, n = 0; e && n < 4; n++) {
+      if (n > 0 && paints(e, getComputedStyle(e))) return 0;   // a surface closes what is in it: its gaps are not the gaps of the group around it
       const s = stacks.get(e);
       if (s && s.axis === axis && !s.spread) { const g = s.gaps.filter((x) => x > 0).sort((p, q) => p - q); return g.length ? g[Math.floor(g.length / 2)] : 0; }
       const only = [...e.children].filter((k) => visible(k) && inFlow(k));
@@ -124,13 +133,16 @@ export function spacingBalance(root = document.body) {
     kids.forEach((k, i) => {
       const inner = innerGap(k, s.axis);
       if (inner < 6 || !(k.children.length > 0) || paints(k, getComputedStyle(k))) return;   // a surface or a border closes its content by itself
-      const outer = [gaps[i - 1], gaps[i]].filter((g) => g !== undefined && g > 0);
+      // the gap to a heading above is not a gap between groups: the heading leads this group
+      // a neighbour that paints a surface or a line (a bar, a card) is separated by it, so that gap is not a gap between groups either
+      const closed = (n) => n && paints(n, getComputedStyle(n));
+      const outer = [i > 0 && (isHeadBlock(kids[i - 1]) || closed(kids[i - 1])) ? undefined : gaps[i - 1], closed(kids[i + 1]) ? undefined : gaps[i]].filter((g) => g !== undefined && g > 0);
       if (!outer.length) return;
       const around = Math.min(...outer);
       const need = ceilGrid(Math.max(inner + STEP, inner * 1.25));
       if (around + TOLERANCE >= need) return;
       out.push({ kind: around <= inner + TOLERANCE ? 'inversion' : 'weak', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(inner), around: outer.map(Math.round).join(' / '),
-        suggestion: `${inGaps(need)} between groups, or ${inGaps(Math.max(0, ceilGrid(around - STEP) - STEP))} inside` });
+        suggestion: `${inGaps(need)} between groups, or ${inGaps(floorGrid(Math.max(0, around - STEP)))} inside` });
     });
     // one container, gaps that differ a lot: two groups hide in it
     const pos = gaps.filter((g) => g > 0);
@@ -143,7 +155,7 @@ export function spacingBalance(root = document.body) {
       if (i < 2 || s.axis !== 'y' || !isText(k) || !isText(kids[i - 1])) return;
       if (weight(k) >= weight(kids[i - 1]) * 0.98) return;
       const own = gaps[i - 1], above = gaps[i - 2];
-      if (above > 0 && own > above + 2) out.push({ kind: 'weaker', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(own), around: `${Math.round(above)}`, suggestion: `${inGaps(Math.max(0, ceilGrid(above) - STEP))} or less` });
+      if (above > 0 && own > above + 2) out.push({ kind: 'weaker', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(own), around: `${Math.round(above)}`, suggestion: `${inGaps(floorGrid(Math.max(0, above - STEP)))} or less` });
     });
   }
   // a heading leads the group below it: the gap above it is bigger than the gap below it (more after a heavy block, which pulls the eye)
@@ -153,7 +165,7 @@ export function spacingBalance(root = document.body) {
     kids.forEach((k, i) => {
       if (i < 1 || i >= kids.length) return;
       const next = kids[i + 1];
-      const heading = k.matches('h1, h2, h3, h4, h5, h6, [role="heading"]') || (next && isText(k) && isText(next) && weight(k) >= weight(next) * 1.2);
+      const heading = k.matches(HEADING) || (next && isText(k) && isText(next) && parseFloat(getComputedStyle(k).fontSize) >= parseFloat(getComputedStyle(next).fontSize) * 1.1 && (+getComputedStyle(k).fontWeight || 400) >= 600);
       if (!heading || !next) return;
       const above = gaps[i - 1], below = gaps[i];
       if (!(above > 0) || !(below > 0)) return;
