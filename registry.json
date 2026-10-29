@@ -687,7 +687,7 @@
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
-      "description": "A hyperlink",
+      "description": "A hyperlink in the color of the text, underlined by default",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",

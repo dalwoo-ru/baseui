@@ -1090,15 +1090,15 @@ export interface LinkProps {
    */
   external?: boolean;
   /**
-   * When to underline
-   * @default 'hover'
+   * When to underline: always by default, so a link is never told from text by color alone
+   * @default 'always'
    */
   underline?: 'hover' | 'always' | 'none';
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A hyperlink */
+/** A hyperlink in the color of the text, underlined by default */
 export function Link(props: LinkProps): ReactElement | null;
 
 export interface ListProps {

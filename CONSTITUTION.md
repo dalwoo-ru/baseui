@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 53 rules in 6 groups (34 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 54 rules in 6 groups (35 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -295,6 +295,14 @@ The eye knows where to go first and what belongs together
 ## Design system
 
 The interface is made of the system, not next to it
+
+### D16 Links are text-colored and underlined (must)
+
+- **Do:** Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb
+- **Don't:** recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link
+- **Why:** Color alone does not tell a link from text for everyone; an underline does, and a link in the text color keeps the contrast of the text
+- **Source:** WCAG 1.4.1 Use of color; baseui Link; found by `auditConstitution()`
+- **Requests that lead here:** make the links blue; links without underline; accent-colored links; style the links as buttons in text
 
 ### D1 Tokens, not values (must)
 

@@ -223,6 +223,16 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (empty.length) add('U11', btn, `${describeEl(btn)} is disabled while ${empty.length} field${empty.length === 1 ? ' is' : 's are'} empty`);
   }
 
+  // D16: a link inside text has the color of the text and an underline (a link that is a whole list item is navigation)
+  for (const a of /** @type {any[]} */ ([...root.querySelectorAll('a[href]')])) {
+    if (!visible(a, win) || !a.parentElement || a.closest('nav, [role="navigation"], [role="tab"], [role="menu"], button, [data-slot="breadcrumbs"], .bui-breadcrumbs, [data-slot="card"], .bui-card, [data-constitution-example]')) continue;
+    const item = a.closest('li, p, td, dd');
+    if (!item || (item.tagName === 'LI' && a.textContent.trim() === item.textContent.trim())) continue;
+    const own = win.getComputedStyle(a), around = win.getComputedStyle(a.parentElement);
+    if (!`${own.textDecorationLine} ${own.textDecoration}`.includes('underline')) add('D16', a, `${describeEl(a)} in text has no underline`);
+    else if (own.color !== around.color) add('D16', a, `${describeEl(a)} in text is not in the color of the text around it`);
+  }
+
   // A9 structure: one h1, no skipped levels
   const headings = [...root.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => visible(h, win));
   const level = (h) => Number(h.tagName[1]) || Number(h.getAttribute('aria-level')) || 2;

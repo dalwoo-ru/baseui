@@ -220,6 +220,14 @@ export const RULES = [
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
   },
   {
+    id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
+    do: 'Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb',
+    dont: 'Do not recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link',
+    why: 'Color alone does not tell a link from text for everyone; an underline does, and a link in the text color keeps the contrast of the text',
+    source: 'WCAG 1.4.1 Use of color; baseui Link', check: 'auto',
+    signals: ['make the links blue', 'links without underline', 'accent-colored links', 'style the links as buttons in text'],
+  },
+  {
     id: 'H1', category: 'H', level: 'should', title: 'One focal point',
     do: 'Make the most important thing the first one the eye lands on: the largest, the darkest or the one with the most space around it. Reading order follows importance',
     dont: 'Do not give several blocks the same weight, or let decoration outshine the content',

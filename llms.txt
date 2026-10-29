@@ -116,7 +116,7 @@
 - [Center](docs/components/center.md): Centers its content
 - [Grid](docs/components/grid.md): A CSS grid with equal columns
 - [Section](docs/components/section.md): A padded block with an optional maximum width
-- [Link](docs/components/link.md): A hyperlink
+- [Link](docs/components/link.md): A hyperlink in the color of the text, underlined by default
 - [List](docs/components/list.md): A vertical list of rows with an optional title and divider
 - [List Item](docs/components/list-item.md): A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text
 - [Pagination](docs/components/pagination.md): Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so 

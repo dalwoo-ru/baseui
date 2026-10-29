@@ -8,6 +8,7 @@ import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Modal } from '../../src/components/Modal.jsx';
+import { Link } from '../../src/components/Link.jsx';
 import { OtpInput } from '../../src/components/OtpInput.jsx';
 import { BottomBar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
@@ -17,9 +18,9 @@ import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
 
 // brand marks of the three ways to sign in, drawn small and flat
 const BRANDS = {
-  Google: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z" /><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" /><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6Z" /><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z" /></svg>,
-  Discord: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#5865F2" d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.2.4a15 15 0 0 1 3.7 1.9 13.8 13.8 0 0 0-12.1 0A15 15 0 0 1 10.6 4.4L10.5 4a16.600 16.600 0 0 0-4.100 1.300C3.800 9.200 3.100 13 3.400 16.700a16.700 16.700 0 0 0 5 2.500l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a11.900 11.900 0 0 0 10.200 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.800a16.700 16.700 0 0 0 5-2.500c.4-4.300-.7-8.100-3-11.400ZM9.500 14.500c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm5 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z" /></svg>,
-  Facebook: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2" /><path fill="#fff" d="M13.300 20v-6.500h2.200l.3-2.600h-2.500V9.300c0-.7.200-1.200 1.300-1.200h1.300V5.800c-.2 0-1-.1-1.900-.1-1.900 0-3.200 1.200-3.200 3.300v1.900H8.600v2.600h2.200V20h2.500Z" /></svg>,
+  Google: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z" /><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" /><path fill="currentColor" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6Z" /><path fill="currentColor" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z" /></svg>,
+  Discord: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.2.4a15 15 0 0 1 3.7 1.9 13.8 13.8 0 0 0-12.1 0A15 15 0 0 1 10.6 4.4L10.5 4a16.600 16.600 0 0 0-4.100 1.300C3.800 9.200 3.100 13 3.400 16.700a16.700 16.700 0 0 0 5 2.500l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a11.900 11.900 0 0 0 10.200 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.800a16.700 16.700 0 0 0 5-2.500c.4-4.300-.7-8.100-3-11.400ZM9.500 14.500c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm5 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z" /></svg>,
+  Facebook: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path fill="var(--baseui-Background-Secondary)" d="M13.300 20v-6.500h2.200l.3-2.600h-2.500V9.300c0-.7.200-1.200 1.300-1.200h1.300V5.800c-.2 0-1-.1-1.900-.1-1.900 0-3.200 1.200-3.200 3.300v1.900H8.600v2.600h2.200V20h2.500Z" /></svg>,
 };
 
 /** The sign-in sheet: an email, then the code that was sent to it, or one of three services. */
@@ -37,11 +38,10 @@ export function LoginModal({ open, onClose }) {
   };
   const close = () => { setStep('email'); setTried(false); onClose(); };
   return (
-    <Modal open={open} onOpenChange={(o) => !o && close()} aria-label="Log in or sign up">
+    <Modal open={open} onOpenChange={(o) => !o && close()} title={step === 'email' ? 'Enter your email to get started' : 'Check your email'}>
       <div className="og-login">
         {step === 'email' ? (
           <>
-            <h2 className="og-login__title">Enter your email to get started</h2>
             <form className="og-stack og-stack--lg" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
               <TextField id="og-login-email" type="email" label="Email" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
               <Button variant="primary" size="lg" textSize={16} width="100%" label="Continue" type="submit" />
@@ -53,12 +53,11 @@ export function LoginModal({ open, onClose }) {
               ))}
             </div>
             <p className="og-login__legal">
-              By signing up, you accept <a href={href('/info/terms')} onClick={close}>Terms and conditions</a> &amp; <a href={href('/info/privacy')} onClick={close}>Privacy policy</a>
+              By signing up, you accept <Link href={href('/info/terms')} onClick={close}>Terms and conditions</Link> &amp; <Link href={href('/info/privacy')} onClick={close}>Privacy policy</Link>
             </p>
           </>
         ) : (
           <>
-            <h2 className="og-login__title">Check your email</h2>
             <p className="og-login__legal">{`We sent a 6-digit code to ${email.trim()}. Any code works in this demo`}</p>
             <div className="og-login__code">
               <OtpInput label="Code" grouped captureTyping onComplete={() => new Promise((r) => setTimeout(r, 700)).then(() => finish({ name: email.split('@')[0], email: email.trim() }))} />

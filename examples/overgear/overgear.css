@@ -77,10 +77,7 @@ a { color: inherit; }
 .og-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--baseui-spacing-3); align-items: start; }
 .og-cats .bui-tab__line { background: transparent; }
 
-.og-login { display: flex; flex-direction: column; gap: var(--baseui-spacing-6); text-align: center; }
-.og-login__title { margin: 0; font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); text-wrap: balance; }
+.og-login { display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
 .og-login__social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--baseui-spacing-3); }
-.og-login__code { display: flex; justify-content: center; }
+.og-login__code { display: flex; }
 .og-login__legal { margin: 0; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
-.og-login__legal a { color: var(--baseui-Text-and-Icon-Accent); text-decoration: none; }
-.og-login .og-stack { text-align: start; }

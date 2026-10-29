@@ -1,7 +1,7 @@
 import { cx } from '../react.js';
 import { describe } from '../doc.js';
 
-export function Link({ href, external = false, underline = 'hover', className, children, ...rest }) {
+export function Link({ href, external = false, underline = 'always', className, children, ...rest }) {
   return (
     <a
       href={href}
@@ -14,8 +14,8 @@ export function Link({ href, external = false, underline = 'hover', className, c
     </a>
   );
 }
-describe(Link, 'A hyperlink', {
+describe(Link, 'A hyperlink in the color of the text, underlined by default', {
   href: ['string', null, 'Destination'],
   external: ['boolean', 'false', 'Open in a new tab'],
-  underline: ["'hover' | 'always' | 'none'", "'hover'", 'When to underline'],
+  underline: ["'hover' | 'always' | 'none'", "'always'", 'When to underline: always by default, so a link is never told from text by color alone'],
 });

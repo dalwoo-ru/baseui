@@ -1,5 +1,10 @@
 # Changelog
 
+## Links: the color of the text, underlined
+
+- Link is in the color of the text around it (`color: inherit`) and underlined by default (`underline="always"`; `hover` and `none` stay for navigation). New rule D16 (must): a link in text has the text color and an underline; `auditConstitution()` finds a link inside a paragraph, a list or a cell without the underline or in another color (a link that is a whole list item is navigation and is skipped). 54 rules now (35 must, 19 should).
+- Overgear sign-in sheet: the title is the standard title of the sheet, the three service logos are monochrome (the color of the text: black in the light theme, white in the dark one), the terms line is on the left with underlined links in the color of the text.
+
 ## Overgear: the sign-in sheet
 
 - The sign-in dialog follows the real one: a centered title “Enter your email to get started”, an email field with a mail icon, Continue, an “Or” divider, three buttons to continue with Google, Discord or Facebook, and the terms and privacy line with links. Continue stays active: an empty or wrong email shows the error and puts focus in the field. A valid email leads to a step with a six-digit code (any code works in the demo) and a way back to another email.

@@ -304,3 +304,30 @@ describe('U11: no disabled button for empty fields', () => {
     expect(audit('<form><input value="a@b.c"><button class="bui-button" data-variant="primary" disabled>Log in</button></form>').U11).toBeUndefined();
   });
 });
+
+describe('D16: links are text-colored and underlined', () => {
+  const audit = (html) => {
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  test('finds a link in text without an underline, or in another color', () => {
+    expect(audit('<p>Read the <a href="#" style="text-decoration: none">terms</a></p>').D16.note).toMatch(/no underline/);
+    expect(audit('<p style="color: rgb(0, 0, 0)">Read the <a href="#" style="text-decoration: underline; color: rgb(0, 0, 255)">terms</a></p>').D16.note).toMatch(/not in the color/);
+  });
+  test('accepts an underlined link in the color of the text, and a navigation list item', () => {
+    expect(audit('<p style="color: rgb(0, 0, 0)">Read the <a href="#" style="text-decoration: underline; color: rgb(0, 0, 0)">terms</a></p>').D16).toBeUndefined();
+    expect(audit('<ul><li><a href="#" style="text-decoration: none">About us</a></li></ul>').D16).toBeUndefined();
+  });
+});
+
+describe('Link', () => {
+  test('is underlined by default', async () => {
+    const { Link } = await import('../src/components/Link.jsx');
+    const { container } = render(<Link href="#">x</Link>);
+    expect(container.querySelector('a').className).toContain('bui-link--always');
+  });
+});

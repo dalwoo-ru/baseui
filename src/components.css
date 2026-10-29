@@ -1150,11 +1150,11 @@
 .bui-section { box-sizing: border-box; width: 100%; margin-inline: auto; }
 
 /* ---------- Link ---------- */
-.bui-link { color: var(--baseui-Text-and-Icon-Primary); border-radius: var(--baseui-radius-md); text-underline-offset: 3px; }
+.bui-link { color: inherit; border-radius: var(--baseui-radius-md); text-underline-offset: 3px; }
 .bui-link--none { text-decoration: none; }
 .bui-link--hover { text-decoration: none; }
 .bui-link--always { text-decoration: underline; }
-@media (hover: hover) { .bui-link:hover { color: var(--baseui-Text-and-Icon-Primary-Hover); } .bui-link--hover:hover { text-decoration: underline; } }
+@media (hover: hover) { .bui-link--hover:hover { text-decoration: underline; } }
 
 /* ---------- List ---------- */
 .bui-list__item {
