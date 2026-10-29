@@ -26,12 +26,14 @@ export function Home() {
   return (
     <Page>
       <div className="og-hero">
-        <h1>Save your time getting items, currency and skills</h1>
-        <p className="og-text">2,318,976 orders completed, rated 4.9 out of 5 by our clients</p>
-        <div className="og-row">
-          <Button variant="primary" size="lg" label="Start your journey" onClick={() => go('/games')} />
-          <Button variant="ghost" size="lg" label="See best deals" onClick={() => go('/games/wow?s=hot')} />
+        <div className="og-stack og-stack--tight og-hero__head">
+          <h1>Save your time getting items, currency and skills</h1>
+          <p className="og-text">2,318,976 orders completed</p>
         </div>
+        <p className="og-hero__rating">
+          <Icon name="Star01" size={20} filled />
+          <span className="og-text">4.9 out of 5 from our clients</span>
+        </p>
       </div>
       <Section title="Choose a game" action={<Button variant="ghost" label={all ? 'Show less' : `Show all ${GAMES.length}`} onClick={() => setAll(!all)} />}>
         <div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div>
