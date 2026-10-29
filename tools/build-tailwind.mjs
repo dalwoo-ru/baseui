@@ -68,7 +68,7 @@ const lines = [
   ...pick(/^Typography-(Text|Header)-/).flatMap((n) => [`@utility type-${n.slice(11).toLowerCase()} {`, `  font: var(--baseui-${n});`, '}']),
   '',
   '/* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */',
-  ...pick(/^Typography-Paragraph-/).flatMap((n) => [`@utility paragraphs-${n.slice(21)} {`, `  & p + p {`, `    margin-top: var(--baseui-${n});`, `  }`, '}']),
+  ...pick(/^Typography-Paragraph-/).flatMap((n) => [`@utility paragraphs-${n.slice(21).toLowerCase()} {`, `  & p + p {`, `    margin-top: var(--baseui-${n});`, `  }`, '}']),
   '',
   '/* Tailwind\'s duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */',
   ...pick(/^duration-/).flatMap((n) => [`@utility ${n} {`, `  transition-duration: var(--baseui-${n});`, '}']),

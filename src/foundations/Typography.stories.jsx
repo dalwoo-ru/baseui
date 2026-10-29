@@ -17,12 +17,13 @@ const shortValue = (v) => {
 const HEADER_SETTING = 'The quick brown fox jumps over the lazy dog';
 const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
 
+const SECOND_HEADER = 'Pack my box with five dozen liquor jugs';
 const SECOND = 'A second paragraph follows after the paragraph spacing of this size, so the two read as separate thoughts of one text';
 
 function Scale() {
   const tokens = section('Typography', useTokens());
   if (!tokens) return <Loading />;
-  const paragraphs = Object.fromEntries(tokens.groups[0].tokens.filter((t) => t.name.startsWith('Typography-Paragraph-')).map((t) => [t.name.split('-')[2], t.value]));
+  const paragraphs = Object.fromEntries(tokens.groups[0].tokens.filter((t) => t.name.startsWith('Typography-Paragraph-')).map((t) => [t.name.replace(/^Typography-Paragraph-/, ''), t.value]));
   const styles = tokens.groups[0].tokens.filter((t) => /^Typography-(Header|Text)-/.test(t.name));
   const groups = [
     ['Headers', styles.filter((t) => t.name.startsWith('Typography-Header-')), HEADER_SETTING],
@@ -37,7 +38,7 @@ function Scale() {
             {list.map((t) => {
               const varName = `baseui-${t.name}`,
                 name = t.name.replace(/^Typography-/, ''),
-                paragraph = t.name.startsWith('Typography-Text-') ? t.name.split('-')[2] : null;
+                paragraph = t.name.replace(/^Typography-(Text-)?/, '').split('-').slice(0, t.name.startsWith('Typography-Header-') ? 2 : 1).join('-');
               return (
                 <Collapsible
                   key={t.name}
@@ -56,7 +57,7 @@ function Scale() {
                 >
                   <div className="type-setting" style={{ font: `var(--${varName})`, '--para': paragraph ? `var(--baseui-Typography-Paragraph-${paragraph})` : undefined }}>
                     <p>{setting}</p>
-                    {paragraph && <p>{SECOND}</p>}
+                    {paragraph && <p>{title === 'Headers' ? SECOND_HEADER : SECOND}</p>}
                   </div>
                   <p className="type-token">
                     <code>{`var(--${varName})`}</code>
