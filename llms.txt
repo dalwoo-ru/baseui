@@ -12,7 +12,7 @@
 
 ## Templates
 
-- [All Templates](docs/templates/all-templates.md): Ready pages built from the components of the system, with mock data
+- [Templates](docs/templates/templates.md): Ready pages built from the components of the system, with mock data
 - [Analytics Dashboard](docs/templates/analytics-dashboard.md): Three bands: headline tiles, then charts, then supporting tables, all read from one filter bar. A summary surface rather than a drill-down
 - [Data Dashboard](docs/templates/data-dashboard.md): Comparison-heavy analytics behind a persistent filter bar: tiles that carry a sparkline and period-over-period deltas, then segmented breakdowns
 - [Executive Summary Dashboard](docs/templates/executive-summary-dashboard.md): A report-shaped page: a scorecard of headline numbers with deltas and status colors, goal bars, a trend grid and a written commentary column
@@ -61,15 +61,9 @@
 - [Side Nav](docs/templates/side-nav.md): An application frame with a collapsible side navigation of sections and a page area beside it
 - [Shell Nav](docs/templates/shell-nav.md): The frame in both shapes: a top bar on a narrow screen and a side column on a wide one, from the same destinations
 
-## Themes
+## Theming
 
-- [Theme Settings](docs/themes/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
-- [Neutral](docs/themes/neutral.md): The Astryx default: clean neutral grays, a near-black accent and Figtree
-- [Stone](docs/themes/stone.md): Cool slate with a violet cast, square-ish geometry and Montserrat headings
-- [Gothic](docs/themes/gothic.md): Dark only: bone-white type on charcoal, muted status colors and Fustat
-- [Matcha](docs/themes/matcha.md): Soft green parchment, generous radii and a handwritten serif for headings
-- [Y2K](docs/themes/y2k.md): Square corners, a lavender page, hard dark borders and Poppins
-- [Butter](docs/themes/butter.md): Cream and brown, a bright blue accent in light and butter yellow in dark, Outfit
+- [Theme Settings](docs/theming/theme-settings.md): The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device
 
 ## Foundations
 

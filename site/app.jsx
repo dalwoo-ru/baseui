@@ -13,7 +13,7 @@ import { Icon } from '../src/icons.jsx';
 import { Table, pixel, proportional } from '../src/components/Table.jsx';
 import { composeStory, StoryCanvas, Boundary } from './story.jsx';
 import { startTheme } from './theme.js';
-import { AppContext, TemplatesGallery, TemplatePage, ThemePage } from './templates-ui.jsx';
+import { AppContext, TemplatesGallery, TemplatePage } from './templates-ui.jsx';
 
 startTheme();
 const icons = await import('../lib/line-HpXc8B8J.js');
@@ -38,11 +38,11 @@ const stemOf = (file) =>
 /** manifest (sections → items → children) → flat list of routable pages: one page per story file. */
 const pages = [];
 for (const { section, items } of manifest) {
-  const add = (item, parent, group) => {
+  const add = (item, parent, group, hidden) => {
     const page = {
       template: item.template,
-      theme: item.theme,
       gallery: item.page === 'templates',
+      hidden: hidden || undefined,
       section,
       group,
       parent,
@@ -54,10 +54,10 @@ for (const { section, items } of manifest) {
       examples: item.examples || [],
     };
     pages.push(page);
-    (item.children || []).forEach((c) => add(c, page, group));
+    (item.children || []).forEach((c) => add(c, page, group, hidden));
   };
   // An item with `group` is a catalog folder (no page of its own) that holds several pages.
-  items.forEach((item) => (item.group ? item.items.forEach((i) => add(i, undefined, item.group)) : add(item)));
+  items.forEach((item) => (item.group ? item.items.forEach((i) => add(i, undefined, item.group, item.hidden)) : add(item)));
 }
 const routeOf = (p) => `#/${p.section.toLowerCase()}/${p.slug}`;
 
@@ -470,7 +470,6 @@ function PageSkeleton({ entry }) {
 function Page({ entry }) {
   if (entry.gallery) return <GalleryPage entry={entry} />;
   if (entry.template) return <TemplatePage entry={entry} routeOf={routeOf} pages={pages} />;
-  if (entry.theme) return <ThemePage entry={entry} />;
   return <StoryPage entry={entry} />;
 }
 
@@ -631,6 +630,7 @@ function Nav({ entry, query }) {
   const entries = (section) => {
     const out = [];
     for (const item of /** @type {any[]} */ (manifest.find((m) => m.section === section).items)) {
+      if (item.hidden) continue;
       if (item.group) {
         const list = pages.filter((p) => p.section === section && p.group === item.group).filter((p) => match(p) || (p.parent && match(p.parent)));
         if (list.length) out.push({ name: item.group, list });

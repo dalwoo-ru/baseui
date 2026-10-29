@@ -1,5 +1,5 @@
-// The page a template is shown in: templates/frame/?t=<id>&theme=light|dark[&pack=<theme pack>].
-// It loads one template, applies the theme of the site (and a theme pack when one is asked for), and tells the parent page its height.
+// The page a template is shown in: templates/frame/?t=<id>&theme=light|dark.
+// It loads one template, applies the theme of the site, and tells the parent page its height.
 import { createRoot } from 'react-dom/client';
 import { loadTheme, applyTheme } from '../../site/theme.js';
 
@@ -8,7 +8,6 @@ const id = params.get('t');
 const root = document.documentElement;
 root.setAttribute('data-theme', params.get('theme') === 'dark' ? 'dark' : 'light');
 const settings = loadTheme();
-if (params.get('pack')) settings.pack = params.get('pack');
 applyTheme(settings);
 
 const post = () => parent !== window && parent.postMessage({ type: 'baseui-frame-height', id, height: Math.ceil(document.documentElement.scrollHeight) }, '*');

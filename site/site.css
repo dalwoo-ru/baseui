@@ -426,11 +426,4 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 .tpl-uses { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); }
 .tpl-use { padding: var(--baseui-spacing-1) var(--baseui-spacing-3); border-radius: var(--baseui-radius-full); background: var(--baseui-Background-Secondary); color: inherit; font: var(--baseui-Typography-Text-14-Regular); text-decoration: none; }
 a.tpl-use:hover { text-decoration: underline; }
-.theme-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--baseui-spacing-4); margin: var(--baseui-spacing-4) 0 var(--baseui-spacing-8); }
-.theme-actions__note { font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
-.theme-previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: var(--baseui-spacing-4); }
-.theme-preview { margin: 0; }
-.theme-preview .tpl-frame { width: 100%; border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-3xl); }
-.theme-preview figcaption { margin-top: var(--baseui-spacing-2); font: var(--baseui-Typography-Text-12-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
-.theme-val { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
-@media (max-width: 767px) { .theme-previews { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { 

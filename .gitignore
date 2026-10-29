@@ -155,7 +155,6 @@ src/templates/login.js
 src/templates/settings.js
 src/templates/shell.js
 src/templates/table.js
-src/templates/theme-preview.js
 src/templates/tools.js
 src/theming/ThemeSettings.stories.js
 src/theming/_preview.js

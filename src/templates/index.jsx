@@ -9,7 +9,6 @@ import * as content from './content.jsx';
 import * as chat from './ai-chat.jsx';
 import * as gallery from './gallery.jsx';
 import * as shell from './shell.jsx';
-import { ThemePreview } from './theme-preview.jsx';
 
 export const TEMPLATE_COMPONENTS = {
   'analytics-dashboard': dashboards.AnalyticsDashboard,
@@ -59,5 +58,4 @@ export const TEMPLATE_COMPONENTS = {
   'top-nav': shell.TopNav,
   'side-nav': shell.SideNavShell,
   'shell-nav': shell.ShellNav,
-  'theme-preview': ThemePreview,
 };

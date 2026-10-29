@@ -1,5 +1,3 @@
-import { installPack, PACKS } from '../src/themes/packs.js';
-
 // The theme of the documentation site: presets, brand color, shape, radius and fonts. It is applied to <html> at once
 // and kept in a cookie, so the choice survives reloads on this device.
 
@@ -18,14 +16,14 @@ export const TEXT_FONTS = {
   Geist: null, Inter: '400;600;700', Manrope: '400;600;700', Roboto: '400;500;700', 'Open Sans': '400;600;700', 'PT Sans': '400;700', Nunito: '400;600;700', 'Golos Text': '400;600;700', Onest: '400;600;700', 'IBM Plex Sans': '400;600;700',
 };
 
-export const DEFAULT = { pack: 'none', preset: 'default', brand: 'default', brandColor: '#575df6', shape: 'rounded', radius: 12, headingFont: 'Geist', textFont: 'Geist', motion: 'basic', floating: false, glass: false };
+export const DEFAULT = { preset: 'default', brand: 'default', brandColor: '#575df6', shape: 'rounded', radius: 12, headingFont: 'Geist', textFont: 'Geist', motion: 'basic', floating: false, glass: false };
 export const PRESETS = {
   default: { ...DEFAULT },
-  ocean: { pack: 'none', brand: 'blue', shape: 'rounded', radius: 16, headingFont: 'Montserrat Alternates', textFont: 'Inter', motion: 'enhanced', floating: false, glass: true },
-  forest: { pack: 'none', brand: 'green', shape: 'rounded', radius: 8, headingFont: 'Playfair Display', textFont: 'Manrope', motion: 'basic', floating: false, glass: false },
-  sunset: { pack: 'none', brand: 'orange', shape: 'circle', radius: 12, headingFont: 'Unbounded', textFont: 'Golos Text', motion: 'enhanced', floating: true, glass: false },
-  berry: { pack: 'none', brand: 'pink', shape: 'circle', radius: 20, headingFont: 'Comfortaa', textFont: 'Nunito', motion: 'enhanced', floating: true, glass: true },
-  graphite: { pack: 'none', brand: 'default', shape: 'rounded', radius: 4, headingFont: 'Oswald', textFont: 'IBM Plex Sans', motion: 'basic', floating: false, glass: false },
+  ocean: { brand: 'blue', shape: 'rounded', radius: 16, headingFont: 'Montserrat Alternates', textFont: 'Inter', motion: 'enhanced', floating: false, glass: true },
+  forest: { brand: 'green', shape: 'rounded', radius: 8, headingFont: 'Playfair Display', textFont: 'Manrope', motion: 'basic', floating: false, glass: false },
+  sunset: { brand: 'orange', shape: 'circle', radius: 12, headingFont: 'Unbounded', textFont: 'Golos Text', motion: 'enhanced', floating: true, glass: false },
+  berry: { brand: 'pink', shape: 'circle', radius: 20, headingFont: 'Comfortaa', textFont: 'Nunito', motion: 'enhanced', floating: true, glass: true },
+  graphite: { brand: 'default', shape: 'rounded', radius: 4, headingFont: 'Oswald', textFont: 'IBM Plex Sans', motion: 'basic', floating: false, glass: false },
 };
 delete PRESETS.default.preset;
 export const MOTION_OPTIONS = ['off', 'basic', 'enhanced'];
@@ -67,25 +65,21 @@ function onColor(css) {
 export function applyTheme(t) {
   const root = document.documentElement;
   const set = (k, v) => (v == null ? root.style.removeProperty(k) : root.style.setProperty(k, v));
-  // a theme pack (Astryx's themes) brings its own colors, radius scale and fonts: the settings below do not apply to them
-  const packed = t.pack && PACKS[t.pack];
-  if (packed) installPack(document, t.pack);
-  if (packed) root.dataset.pack = t.pack;
-  else delete root.dataset.pack;
-  const brand = packed ? null : t.brand === 'custom' ? t.brandColor : BRANDS[t.brand];
+  delete root.dataset.pack;
+  const brand = t.brand === 'custom' ? t.brandColor : BRANDS[t.brand];
   set('--baseui-Background-Brand', brand);
   set('--baseui-Background-Brand-Hover', brand && `color-mix(in srgb, ${brand} 88%, black)`);
   set('--baseui-Extensions-Text-and-Icon-OnBrand', brand && onColor(brand));
   root.dataset.shape = t.shape;
-  const k = packed ? 1 : t.radius / DEFAULT.radius;
+  const k = t.radius / DEFAULT.radius;
   // the radius tokens follow --baseui-radius-scale in CSS; a browser without round() gets every value set here
   const scaled = CSS.supports('width', 'round(1px, 1px)');
   set('--baseui-radius-scale', k === 1 ? null : String(k));
   for (const [name, n] of RADII) set(`--baseui-radius-${name}`, scaled || k === 1 ? null : `${Math.round(Number(n) * k * 2) / 2}px`);
   const head = HEADLINE_FONTS[t.headingFont], text = TEXT_FONTS[t.textFont];
-  if (!packed) { loadFont(t.headingFont, head); loadFont(t.textFont, text); }
-  set('--baseui-Typography-Headline-Font-Family', packed ? null : family(t.headingFont, head));
-  set('--baseui-Typography-Font-Family', packed ? null : family(t.textFont, text));
+  loadFont(t.headingFont, head); loadFont(t.textFont, text);
+  set('--baseui-Typography-Headline-Font-Family', family(t.headingFont, head));
+  set('--baseui-Typography-Font-Family', family(t.textFont, text));
   root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass ? 'on' : 'off';
 }
 

@@ -3,8 +3,7 @@
 //   B(file)  – compiled baseui component in lib/
 // A page is one story `file` (one component). `children` are separate pages of its important subcomponents;
 // `examples` are the stories of minor subcomponents shown as examples on the page.
-import { TEMPLATE_CATEGORIES, templatesOf } from '../src/templates/registry.js';
-import { THEME_ORDER, PACKS } from '../src/themes/packs.js';
+import { TEMPLATES } from '../src/templates/registry.js';
 
 const F = (name) => `../src/foundations/${name}.stories.js`;
 const N = (name) => `../src/stories/${name}.stories.js`;
@@ -13,19 +12,19 @@ const B = (file) => `../lib/${file}.js`;
 
 export default [
   {
+    // no heading in the menu: the gallery and the theme settings are two tabs of their own; a template page opens from its card
     section: 'Templates',
+    hideTitle: true,
     items: [
-      { title: 'All Templates', page: 'templates', icon: 'LayoutGrid01', lead: 'Ready pages built from the components of the system, with mock data' },
-      ...TEMPLATE_CATEGORIES.map((category) => ({ group: category, items: templatesOf(category).map((t) => ({ title: t.title, template: t.id, lead: t.description })) })),
+      { title: 'Templates', page: 'templates', icon: 'LayoutGrid01', lead: 'Ready pages built from the components of the system, with mock data' },
+      { group: 'Pages', hidden: true, items: TEMPLATES.map((t) => ({ title: t.title, template: t.id, lead: t.description })) },
     ],
   },
   {
-    // no heading in the menu: the settings page and the folder of themes stand on their own
-    section: 'Themes',
+    section: 'Theming',
     hideTitle: true,
     items: [
       { title: 'Theme Settings', file: '../src/theming/ThemeSettings.stories.js', icon: 'Palette', lead: 'Pick a ready theme, the brand color, the shape, the base radius and the fonts. Everything is applied at once to this site and stored in a cookie on your device' },
-      { group: 'Themes', items: THEME_ORDER.map((id) => ({ title: PACKS[id].title, theme: id, lead: PACKS[id].description })) },
     ],
   },
   {
