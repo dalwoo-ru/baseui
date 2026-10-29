@@ -1,8 +1,8 @@
 // The Typography page of the Overgear showcase: the font, its weights, and the scale of the system set in it (without the colors of text).
 import { Collapsible } from '../src/components/Collapsible.jsx';
 
-// the file of each weight of the system: Satt and Fett are very heavy, so 600 uses Mittel and 700 uses Satt
-const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [600, 'Mittel'], [700, 'Satt'], [800, 'Fett']];
+// the file of each weight of the system: Satt and Fett are very heavy, so Regular and Semi-Bold (400 to 600) use Mittel and Bold (700) uses Satt
+const WEIGHTS = [[400, 'Mittel'], [600, 'Mittel'], [700, 'Satt'], [800, 'Fett']];
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &?!@#%€$ ()[]{}';
 const HEADER_SETTING = 'Save your time getting items, currency and skills';
 const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
