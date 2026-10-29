@@ -32,7 +32,7 @@ export function LoginModal({ open, onClose }) {
       primaryAction={<Button variant="primary" label="Log in" onClick={submit} />}
       secondaryAction={<Button variant="secondary" label="Cancel" onClick={onClose} />}>
       <div className="og-stack">
-        <TextField id="og-login-email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
+        <TextField id="og-login-email" label="Email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
         <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
       </div>
     </Modal>

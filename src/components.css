@@ -943,8 +943,8 @@
 @media (width <= 767px) {
   [data-slot="modal-viewport"] { padding-top: var(--baseui-spacing-3); }
   /* room for the home indicator of a phone under the last control of the sheet */
-  [data-slot="modal-footer"] { padding-bottom: calc(var(--baseui-layout-margin-mobile) + var(--baseui-spacing-4) + env(safe-area-inset-bottom, 0px)); }
-  [data-slot="modal-content"]:not(:has(+ [data-slot="modal-footer"])) { padding-bottom: calc(var(--baseui-layout-margin-mobile) + var(--baseui-spacing-4) + env(safe-area-inset-bottom, 0px)); }
+  [data-slot="modal-footer"] { padding-bottom: calc(var(--baseui-layout-margin-mobile) + max(var(--baseui-spacing-2), env(safe-area-inset-bottom, 0px))); }
+  [data-slot="modal-content"]:not(:has(+ [data-slot="modal-footer"])) { padding-bottom: calc(var(--baseui-layout-margin-mobile) + max(var(--baseui-spacing-2), env(safe-area-inset-bottom, 0px))); }
   .bui-dialog--floating [data-slot="modal-footer"], .bui-dialog--floating [data-slot="modal-content"] { padding-bottom: var(--baseui-layout-margin-mobile); }
   [data-slot="modal"] { max-height: 100%; }
   [data-slot="modal"][data-height="viewport"] { height: 100%; }
@@ -2345,6 +2345,9 @@
 .bui-field[data-status="error"] .bui-field__cell {
   box-shadow: 0 0 0 2px var(--baseui-Extensions-Border-Error);
 }
+/* an error stays red while the field has focus (a form that puts focus on the first wrong field): the focus ring takes the error color */
+.bui-field[data-status="error"]:not([data-control="select"]) .bui-field__cell:has(:is(input, textarea):focus),
+.bui-field[data-status="error"][data-control="select"] .bui-field__cell:has(:focus-visible) { outline-color: var(--baseui-Extensions-Border-Error); }
 .bui-field[data-status="success"] .bui-field__cell {
   box-shadow: 0 0 0 2px var(--baseui-Extensions-Border-Success);
 }
