@@ -57,7 +57,7 @@ export function MixedGallery() {
   );
 }
 
-const PRODUCTS = [['Standing desk', 590, 4], ['Monitor arm', 130, 5], ['Desk lamp', 74, 4], ['Chair', 420, 3], ['Keyboard', 160, 5], ['Headphones', 220, 4]].map(([name, price, rating], id) => ({ id, name, price, rating }));
+const PRODUCTS = [['Standing desk', 590, 4], ['Monitor arm', 130, 5], ['Desk lamp', 74, 4], ['Chair', 420, 3], ['Keyboard', 160, 5], ['Headphones', 220, 4]].map(([name, price, rating], id) => ({ id, name, price: Number(price), rating: Number(rating) }));
 function ProductCard({ p }) {
   return <ClickableCard label={p.name} padding={3} onClick={() => {}}><Stack gap={2}><Pic label={p.name} /><span className="tpl-text">{p.name}</span><RatingDisplay value={p.rating} size="sm" /><strong className="tpl-text">{money(p.price)}</strong></Stack></ClickableCard>;
 }
