@@ -1,4 +1,4 @@
-import { useState } from '../../src/react.js';
+import { useState, useRef, useEffect } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { ChipGroup } from '../../src/components/ChipGroup.jsx';
@@ -12,17 +12,33 @@ import { Page, Section, GameTile, OfferCard, Stars } from './ui.jsx';
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
 
-/** A word of the headline with a small 3D icon before it; a click on the icon plays a short pop (decorative: it is not a control). */
-function Word({ art, children }) {
-  const [playing, setPlaying] = useState(false);
+/** A word of the headline with a small 3D icon before it. Each kind of icon has its own short move: a gem shines, a coin spins, a trophy jumps.
+ *  The icons play one at a time on their own, and a click on an icon plays it too (decorative: it is not a control). */
+function Word({ art, kind, playing, onPlay, onEnd, children }) {
   return (
     <span className="og-nowrap">
-      <span className={`og-hero__ico${playing ? ' is-playing' : ''}`} aria-hidden="true" onClick={() => setPlaying(true)} onAnimationEnd={() => setPlaying(false)}>
+      <span className={`og-hero__ico${playing ? ` is-playing is-${kind}` : ''}`} aria-hidden="true" onClick={onPlay} onAnimationEnd={onEnd}>
         <img src={`${ART}/${art}`} alt="" width="44" height="44" draggable="false" />
       </span>
       {children}
     </span>
   );
+}
+
+/** Which icon plays now: one after another every few seconds, unless the animations are off. */
+function useTakeTurns(count, every = 3600) {
+  const [now, setNow] = useState(-1);
+  const turn = useRef(0);
+  useEffect(() => {
+    const off = () => !parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--baseui-duration-500'));
+    const id = setInterval(() => {
+      if (off() || document.hidden) return;
+      setNow(turn.current % count);
+      turn.current += 1;
+    }, every);
+    return () => clearInterval(id);
+  }, [count, every]);
+  return [now, setNow];
 }
 
 const BENEFITS = [
@@ -38,6 +54,8 @@ const STEPS = [
 ];
 
 export function Home() {
+  const [playing, setPlaying] = useTakeTurns(3);
+  const turn = (i) => ({ playing: playing === i, onPlay: () => setPlaying(i), onEnd: () => setPlaying(-1) });
   const [all, setAll] = useState(false);
   const [category, setCategory] = useState('All games');
   const list = GAMES.filter((g) => category === 'All games' || g.category === category);
@@ -47,8 +65,8 @@ export function Home() {
       <div className="og-hero">
         <div className="og-stack og-stack--tight og-hero__head">
           <h1>
-            Save your time getting <Word art="Gem%20stone/3D/gem_stone_3d.png">items</Word>,{' '}
-            <Word art="Coin/3D/coin_3d.png">currency</Word> and <Word art="Trophy/3D/trophy_3d.png">skills</Word>
+            Save your time getting <Word art="Gem%20stone/3D/gem_stone_3d.png" kind="shine" {...turn(0)}>items</Word>,{' '}
+            <Word art="Coin/3D/coin_3d.png" kind="spin" {...turn(1)}>currency</Word> and <Word art="Trophy/3D/trophy_3d.png" kind="jump" {...turn(2)}>skills</Word>
           </h1>
           <p className="og-text">2,318,976 orders completed</p>
         </div>
