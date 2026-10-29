@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 52 rules in 6 groups (33 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 53 rules in 6 groups (34 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -239,6 +239,14 @@ A person can finish what they came for, without guessing
 - **Why:** A tooltip needs a hover, which touch screens do not have, and disabled controls ignore it
 - **Source:** WCAG 1.4.13; Astryx guidelines (adapted); needs a review
 - **Requests that lead here:** explain it in a tooltip; a link in a tooltip; hide the instructions in a tooltip; tooltip on a disabled button as the explanation
+
+### U11 Do not disable a button for empty fields (must)
+
+- **Do:** Keep the submit button active while the form is incomplete. On press, show the errors next to the fields that are empty or wrong, say what to fix, and move focus to the first of them
+- **Don't:** disable a button because inputs are empty or invalid, and leave the person to guess why it does not work
+- **Why:** A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled
+- **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
+- **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
 
 ## Hierarchy and layout
 

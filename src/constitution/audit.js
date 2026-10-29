@@ -214,6 +214,15 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     }
   }
 
+  // U11: a disabled button next to empty fields (in the same form, dialog or card): the button should be active and the form should show the errors
+  for (const btn of /** @type {any[]} */ ([...root.querySelectorAll('.bui-button')])) {
+    if (!visible(btn, win) || btn.hasAttribute('data-loading') || btn.hasAttribute('data-loading-disabled') || !(btn.disabled || btn.hasAttribute('data-disabled')) || btn.getAttribute('data-variant') !== 'primary') continue;
+    const scope = btn.closest('form, [role="dialog"], [data-slot="card"], section') || null;
+    if (!scope) continue;
+    const empty = [...scope.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea')].filter((i) => !i.disabled && !i.readOnly && !i.closest('[inert]') && visible(i, win) && i.value === '');
+    if (empty.length) add('U11', btn, `${describeEl(btn)} is disabled while ${empty.length} field${empty.length === 1 ? ' is' : 's are'} empty`);
+  }
+
   // A9 structure: one h1, no skipped levels
   const headings = [...root.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => visible(h, win));
   const level = (h) => Number(h.tagName[1]) || Number(h.getAttribute('aria-level')) || 2;

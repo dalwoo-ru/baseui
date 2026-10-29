@@ -212,6 +212,14 @@ export const RULES = [
 
   // ---------------------------------------------------------------- Hierarchy and layout
   {
+    id: 'U11', category: 'U', level: 'must', title: 'Do not disable a button for empty fields',
+    do: 'Keep the submit button active while the form is incomplete. On press, show the errors next to the fields that are empty or wrong, say what to fix, and move focus to the first of them',
+    dont: 'Do not disable a button because inputs are empty or invalid, and leave the person to guess why it does not work',
+    why: 'A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled',
+    source: 'WCAG 3.3.1 and 3.3.3; UX writing and forms guidance', check: 'auto',
+    signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
+  },
+  {
     id: 'H1', category: 'H', level: 'should', title: 'One focal point',
     do: 'Make the most important thing the first one the eye lands on: the largest, the darkest or the one with the most space around it. Reading order follows importance',
     dont: 'Do not give several blocks the same weight, or let decoration outshine the content',

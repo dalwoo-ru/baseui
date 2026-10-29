@@ -129,7 +129,11 @@ export function Gold() {
   const sellers = useMemo(() => [...SELLERS].filter((s) => !online || s.online).sort((a, b) => (sort === 'price' ? a.per - b.per : b.orders - a.orders)), [online, sort]);
   const seller = SELLERS.find((s) => s.id === pick) || sellers[0];
   const price = +((amount / 1000) * seller.per * (method === 'express' ? 1.1 : 1)).toFixed(2);
+  const [tried, setTried] = useState(false);
+  const noName = !character.trim();
   const add = () => {
+    setTried(true);
+    if (noName) { document.getElementById('og-character')?.focus(); return; }
     store.add({ key: `gold-${seller.id}-${realm}-${amount}-${method}`, title: `WoW Gold, ${amount}K`, sub: `${region} ${realm}, ${faction}, ${seller.name}, ${method === 'mail' ? 'Mail' : method === 'trade' ? 'Trade' : 'Express'}`, price, character });
     toast({ message: 'Added to the cart', status: 'success', action: { label: 'Open cart', onClick: () => go('/cart') } });
   };
@@ -171,10 +175,10 @@ export function Gold() {
             <h2 className="og-h3">{seller.name}</h2>
             <Slider label="Gold, thousands" min={50} max={Math.max(100, seller.stock)} step={50} value={Math.min(amount, seller.stock)} onValueChange={(v) => setAmount(v)} showValue />
             <RadioGroup title="Delivery" value={method} onValueChange={setMethod} options={[{ value: 'mail', label: 'Mail' }, { value: 'trade', label: 'Trade' }, { value: 'express', label: 'Express, +10%' }]} />
-            <TextField label="Character name" value={character} onChange={(e) => setCharacter(e.target.value)} caption="Check the spelling: gold goes to this character" />
+            <TextField id="og-character" label="Character name" value={character} onChange={(e) => setCharacter(e.target.value)} status={tried && noName ? 'error' : undefined} caption={tried && noName ? 'Enter the name of the character that gets the gold' : 'Check the spelling: gold goes to this character'} />
             <div className="og-stack">
               <p className="og-price">{money(price)}</p>
-              <Button variant="primary" size="lg" width="100%" label="Add to cart" disabled={!character.trim()} onClick={add} />
+              <Button variant="primary" size="lg" width="100%" label="Add to cart" onClick={add} />
             </div>
           </div>
         </Card>

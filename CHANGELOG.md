@@ -1,5 +1,10 @@
 # Changelog
 
+## Sheet spacing, and no disabled button for empty fields
+
+- Dialog title is one step larger in the scale (Header 24). In a bottom sheet there is more room under the last control for the home indicator of a phone: 32px plus the safe area.
+- New rule U11 (must): do not disable a button because fields are empty or wrong. The button stays active, a press shows the errors next to the fields and moves focus to the first one. `auditConstitution()` finds a disabled primary button in a form, dialog, card or section that holds an empty field. 53 rules now (34 must, 19 should). The Overgear login and the gold purchase follow it.
+
 ## Button: size and text size apart; a button beside an input
 
 - Button has `textSize` besides `size`: the size sets the height and the padding (32 / 40 / 48 / 56), the text size is its own choice inside it: xsm 12, sm 14 or 12, md 16 or 14, lg 16 or 20. Another value falls back to the default of the size (xsm 12, sm 14, md 16, lg 16, so the old xsm and sm buttons are now one step smaller in text). New token `Typography-Text-12-Semi-Bold`; a Text Sizes example on the Button page.

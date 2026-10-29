@@ -18,13 +18,21 @@ export function LoginModal({ open, onClose }) {
   const store = useStore();
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const submit = () => { store.login({ name: name || email.split('@')[0] || 'Guest', email }); onClose(); };
+  const [tried, setTried] = useState(false);
+  const bad = !email.includes('@');
+  const submit = () => {
+    setTried(true);
+    if (bad) { document.getElementById('og-login-email')?.focus(); return; }
+    store.login({ name: name || email.split('@')[0] || 'Guest', email });
+    setTried(false);
+    onClose();
+  };
   return (
     <Modal open={open} onOpenChange={(o) => !o && onClose()} title="Log in" subtitle="No password in this demo: any email works"
-      primaryAction={<Button variant="primary" label="Log in" onClick={submit} disabled={!email.includes('@')} />}
+      primaryAction={<Button variant="primary" label="Log in" onClick={submit} />}
       secondaryAction={<Button variant="secondary" label="Cancel" onClick={onClose} />}>
       <div className="og-stack">
-        <TextField label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <TextField id="og-login-email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
         <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
       </div>
     </Modal>

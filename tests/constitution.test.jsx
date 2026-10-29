@@ -284,3 +284,23 @@ describe('D13: a count is a counter', () => {
     expect(audit('<span data-slot="tab-label">Step 2 of 3</span>').D13).toBeUndefined();
   });
 });
+
+describe('U11: no disabled button for empty fields', () => {
+  const audit = (html) => {
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  const form = (button) => `<form><label>Email <input type="email" value=""></label>${button}</form>`;
+  test('finds a disabled primary button beside an empty field', () => {
+    expect(audit(form('<button class="bui-button" data-variant="primary" disabled>Log in</button>')).U11.note).toMatch(/disabled while 1 field is empty/);
+  });
+  test('accepts an active button, a disabled secondary one, and a filled field', () => {
+    expect(audit(form('<button class="bui-button" data-variant="primary">Log in</button>')).U11).toBeUndefined();
+    expect(audit(form('<button class="bui-button" data-variant="secondary" disabled>Back</button>')).U11).toBeUndefined();
+    expect(audit('<form><input value="a@b.c"><button class="bui-button" data-variant="primary" disabled>Log in</button></form>').U11).toBeUndefined();
+  });
+});
