@@ -34,7 +34,7 @@ export function AnalyticsDashboard() {
         subtitle="Traffic and revenue for the selected period"
         actions={<SegmentedControl label="Period" items={RANGES} value={range} onValueChange={setRange} size="sm" />}
       />
-      <Fluid min={220}>
+      <Fluid min={200}>
         <Tile label="Revenue" value="$128,400" delta={12.4} footnote="vs previous period" spark={spark(3)} />
         <Tile label="Visitors" value="84,210" delta={5.1} footnote="vs previous period" spark={spark(5)} />
         <Tile label="Conversion" value="3.8%" delta={-0.6} footnote="vs previous period" spark={spark(2)} />
