@@ -99,4 +99,24 @@ export function OfferCard({ offer }) {
   );
 }
 
+/** A marketplace tile: a square picture with the badge over it, the price, the title in two lines, the rating and the time. Two to a row on a phone. */
+export function OfferTile({ offer }) {
+  const game = gameOf(offer.game);
+  return (
+    <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
+      <span className="og-tile-offer">
+        <span className="og-tile-offer__art" role="img" aria-label={`${game.name}: ${offer.title}`}>
+          <Icon name="Image01" size={32} />
+          {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
+        </span>
+        <span className="og-tile-offer__body" data-spacing-ignore="">
+          <span className="og-price og-price--sm">{money(offer.price)}</span>
+          <span className="og-tile-offer__title">{offer.title}</span>
+          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{offer.eta}</span></span>
+        </span>
+      </span>
+    </ClickableCard>
+  );
+}
+
 export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;

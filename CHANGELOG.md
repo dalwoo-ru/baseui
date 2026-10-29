@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: Best deals as marketplace tiles
+
+- Best deals on the home page is a grid of marketplace tiles, two to a row on a phone and more on a wide screen: a square picture with the badge over it, the price, the title in two lines, and a line with the rating and the time.
+
 ## Overgear: the logo of the real service
 
 - The square in the header holds the logo of the real service, linked from its server (not copied), flattened to one color: the primary text color on the secondary background (black on light gray in the light theme, white on dark gray in the dark one). An inline SVG filter makes the gradient of the picture flat.

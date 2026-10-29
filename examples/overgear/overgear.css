@@ -111,3 +111,16 @@ a { color: inherit; }
 /* the logo is a picture of the real service: one flat color, the primary text color on the secondary background (black in the light theme, white in the dark one) */
 .og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-black); }
 [data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-white); }
+
+/* marketplace tiles: two to a row on a phone, more on a wide screen */
+.og-grid--tiles { --og-min: 200px; gap: var(--baseui-spacing-2); }
+.og--mobile .og-grid--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.og-tile-offer { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); min-width: 0; }
+.og-tile-offer__art { position: relative; aspect-ratio: 1 / 1; border-radius: var(--baseui-radius-xl); display: grid; place-items: center; background: var(--baseui-Background-Tertiary); color: var(--baseui-Text-and-Icon-Primary); }
+.og-tile-offer__badge { position: absolute; top: var(--baseui-spacing-2); left: var(--baseui-spacing-2); }
+.og-tile-offer__body { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); padding: var(--baseui-spacing-1) var(--baseui-spacing-1) var(--baseui-spacing-2); min-width: 0; }
+.og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
+.og-tile-offer__title { font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; text-align: start; }
+.og-tile-offer__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--baseui-spacing-2); white-space: nowrap; font: var(--baseui-Typography-Text-14-Regular); }
+.og-tile-offer__meta .og-meta { overflow: hidden; text-overflow: ellipsis; }
+.og-tile-offer__rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Primary); }

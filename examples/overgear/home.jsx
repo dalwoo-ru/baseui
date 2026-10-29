@@ -7,7 +7,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES } from './data.js';
-import { Page, Section, GameTile, OfferCard, Stars } from './ui.jsx';
+import { Page, Section, GameTile, OfferCard, OfferTile, Stars } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
@@ -122,7 +122,7 @@ export function Home() {
         </div>
       </section>
       <Section title="Best deals" action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
-        <div className="og-scroller">{OFFERS.filter((o) => o.badge).slice(0, 8).map((o) => <OfferCard key={o.id} offer={o} />)}</div>
+        <div className="og-grid og-grid--tiles">{OFFERS.slice(0, 8).map((o) => <OfferTile key={o.id} offer={o} />)}</div>
       </Section>
       <Section title="How it works">
         <ol className="og-steps">
