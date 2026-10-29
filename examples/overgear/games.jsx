@@ -74,7 +74,7 @@ export function Game({ slug, service = 'hot' }) {
   const [sort, setSort] = useState('popular');
   const [page, setPage] = useState(1);
   if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/games')} /></Page>;
-  if (slug !== 'wow') {
+  if (game.category !== 'World of Warcraft') {
     return (
       <Page>
         <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: game.name }]} />

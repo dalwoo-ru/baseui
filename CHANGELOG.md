@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the games of the real service
+
+- The games of the Overgear example are the 61 games of the real home page, in its order, with their covers linked from the server of the real service (not copied into the repository). A game without a cover gets a gradient of its tone. The covers need a network connection and depend on that server.
+
 ## Links: the color of the text, underlined
 
 - Link is in the color of the text around it (`color: inherit`) and underlined by default (`underline="always"`; `hover` and `none` stay for navigation). New rule D16 (must): a link in text has the text color and an underline; `auditConstitution()` finds a link inside a paragraph, a list or a cell without the underline or in another color (a link that is a whole list item is navigation and is skipped). 54 rules now (35 must, 19 should).
