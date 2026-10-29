@@ -6,9 +6,9 @@ import { Avatar } from '../components/Avatar.jsx';
 import { Icon } from '../components/Icon.jsx';
 
 /** The page of a template: a column that is centered and at most `width` wide. */
-export function Page({ width = 1120, padding = 6, children, ...rest }) {
+export function Page({ width = 1120, padding = 6, gap, children, ...rest }) {
   return (
-    <main className="tpl-page" style={{ maxWidth: width, padding: `calc(var(--baseui-spacing-${padding}, 24px))` }} {...rest}>
+    <main className="tpl-page" style={{ maxWidth: width, padding: `calc(var(--baseui-spacing-${padding}, 24px))`, ...(gap ? { gap: `var(--baseui-spacing-${gap})` } : {}) }} {...rest}>
       {children}
     </main>
   );
