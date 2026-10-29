@@ -73,7 +73,7 @@ export function OfferCard({ offer }) {
     <ClickableCard label={offer.title} variant="surface" padding={3} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-stack og-stack--lg">
         <span className="og-art" role="img" aria-label={`${game.name}: ${offer.title}`}>
-          <Icon name="Image01" size={32} />
+          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : <Icon name="Image01" size={32} />}
         </span>
         <span className="og-stack--tight og-stack">
           <span className="og-row og-row--between">
@@ -106,7 +106,7 @@ export function OfferTile({ offer }) {
     <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
         <span className="og-tile-offer__art" role="img" aria-label={`${game.name}: ${offer.title}`}>
-          <Icon name="Image01" size={32} />
+          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : <Icon name="Image01" size={32} />}
           {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
         </span>
         <span className="og-tile-offer__body" data-spacing-ignore="">

@@ -94,6 +94,24 @@ export const OFFERS = [
   o('mythic-10-timed', 'mythic', 'Mythic+10 Timed', 34, '30 minutes', ['Timed with the key you choose', 'Any dungeon', 'Loot goes to you'], 'Sale', 4.9, 410),
   o('reputation', 'achievements', 'Renown and Reputation', 49, '2 days', ['Max renown', 'All factions', 'Safe and slow'], undefined, 4.7, 39),
 ];
+// The pictures of the offers: those of the real service, linked from its server (not copied). An offer without one shows a placeholder.
+const IMAGES = {
+  "venomous-abyss-heroic": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/46222de8d2f182d866cb93707d678b59.jpeg",
+  "mythic-plus-bundle": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/5cd4bf9681c1a847a5e1f788accc6236.jpeg",
+  "kithix": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/944f741e733ad12370898f41fcb5606d.jpeg",
+  "power-leveling": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/e4b695570b849295e172d4dfea60534b.jpeg",
+  "abyss-kithix-grotto": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/746f8daa92df2fb7fe583cd42646f281.jpeg",
+  "ulatek": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/05620c3a9d58e1d87f4be24310155de9.jpeg",
+  "hallows-end": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/42fa2cbfa95df6b85e1a9a8bd6b0089b.jpeg",
+  "tidebound-grotto": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/256a811d8a71de7721da68a2142ed866.jpeg",
+  "arena-2400": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/e4de5deaaf70ab7bc912bc0b3b33ad1f.jpeg",
+  "rated-bg": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/cebc0d594283cc365dae4603c2ab0378.jpeg",
+  "character-boost": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8f9fe67bbffd7609ac02c41332e8885a.jpeg",
+  "mount-collector": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/eca02695f45a5b0eb25496b1370c9e00.jpeg",
+  "mythic-10-timed": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/88aee90a975e8bb576537a177a49bbe4.jpeg",
+  "reputation": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/a8708c128f32fe0f4602163b398078cb.jpeg",
+};
+OFFERS.forEach((o) => { o.image = IMAGES[o.id]; });
 export const offerOf = (id) => OFFERS.find((x) => x.id === id);
 
 export const REGIONS = ['EU', 'US'];

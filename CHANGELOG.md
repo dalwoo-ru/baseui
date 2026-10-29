@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: pictures of the offers
+
+- The offers have the pictures of the matching offers of the real service (Venomous Abyss, Mythic+ Bundle, Power Leveling and others), linked from its server and not copied into the repository. The Best deals tiles show them 4:5; the offer card and the offer page show them too. An offer without a picture keeps the placeholder.
+
 ## Overgear: Best deals heading
 
 - Explore all deals is gone. The Best deals heading has a 3D fire icon from the same pack as the headline of the page (Microsoft Fluent Emoji, linked) and is 4px closer to the tiles (8px).

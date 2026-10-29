@@ -116,7 +116,7 @@ a { color: inherit; }
 .og-grid--tiles { --og-min: 200px; gap: var(--baseui-spacing-2); }
 .og--mobile .og-grid--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .og-tile-offer { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); min-width: 0; }
-.og-tile-offer__art { position: relative; aspect-ratio: 1 / 1; border-radius: var(--baseui-radius-xl); display: grid; place-items: center; background: var(--baseui-Background-Tertiary); color: var(--baseui-Text-and-Icon-Primary); }
+.og-tile-offer__art { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--baseui-radius-xl); display: grid; place-items: center; background: var(--baseui-Background-Tertiary); color: var(--baseui-Text-and-Icon-Primary); }
 .og-tile-offer__badge { position: absolute; top: var(--baseui-spacing-2); left: var(--baseui-spacing-2); }
 .og-tile-offer__body { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); padding: var(--baseui-spacing-1) var(--baseui-spacing-1) var(--baseui-spacing-2); min-width: 0; }
 .og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
@@ -129,8 +129,11 @@ a { color: inherit; }
 /* skeletons of the tiles that are loading: the shape of the tile to come */
 .og-skel { width: 100%; }
 .og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
-.og-skel--deal { aspect-ratio: 3 / 4; border-radius: var(--baseui-radius-2xl); }
+.og-skel--deal { aspect-ratio: 3 / 5; border-radius: var(--baseui-radius-2xl); }
 
 .og-section--close { gap: var(--baseui-spacing-2); }
 .og-title-ico { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-title-ico img { width: 1.1em; height: 1.1em; display: block; }
+
+.og-tile-offer__art img, .og-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.og-art { position: relative; overflow: hidden; }
