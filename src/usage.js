@@ -13,6 +13,7 @@ export const USAGE = {
       'Label it with the action: "Save changes", "Delete account", "Send invite"',
       'Show progress for an action that takes time: `loading`, or `clickAction` for an async handler',
       'Use IconButton for a button with only an icon',
+      'Beside an input, take the height and the text size of the input: size lg and textSize 16 for a 56px input, size md and textSize 14 for a 48px one',
     ],
     dont: [
       'Put more than one primary button in the same view',

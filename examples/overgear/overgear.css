@@ -5,12 +5,12 @@ body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: va
 a { color: inherit; }
 :root { --og-bottom: 72px; }
 .og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--baseui-spacing-6); }
-.og-header { position: sticky; top: 0; z-index: var(--baseui-z-index-30); background: var(--baseui-Background-Primary); border-bottom: 1px solid var(--baseui-Border-Primary); }
-.og-top { display: flex; align-items: center; gap: var(--baseui-spacing-6); padding-block: var(--baseui-spacing-3); }
+.og-header { position: sticky; top: 0; z-index: var(--baseui-z-index-30); background: var(--baseui-Background-Primary); }
+.og-top { display: flex; align-items: center; gap: var(--baseui-spacing-1); padding-block: var(--baseui-spacing-3); }
 .og-brand { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); text-decoration: none; font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); flex: none; }
-.og-brand__mark { width: 36px; height: 36px; border-radius: var(--baseui-radius-xl); display: grid; place-items: center; background: var(--baseui-Background-Brand); color: var(--baseui-Extensions-Text-and-Icon-OnBrand); }
+.og-brand__mark { width: 40px; height: 40px; border-radius: 0; display: grid; place-items: center; background: var(--baseui-Background-Brand); color: var(--baseui-Extensions-Text-and-Icon-OnBrand); }
 .og-search { flex: 1; max-width: 520px; min-width: 0; }
-.og-actions { display: flex; align-items: center; gap: var(--baseui-spacing-2); margin-inline-start: auto; }
+.og-actions { display: flex; align-items: center; gap: var(--baseui-spacing-1); margin-inline-start: auto; }
 .og-cats { padding-bottom: 0; }
 .og-page { display: flex; flex-direction: column; gap: var(--baseui-spacing-10); padding-block: var(--baseui-spacing-8) var(--baseui-spacing-16); min-width: 0; }
 .og-stack { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); min-width: 0; }
@@ -74,3 +74,5 @@ a { color: inherit; }
 .og-cart__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--baseui-spacing-3) var(--baseui-spacing-4); align-items: start; }
 .og-cart__qty { grid-column: 1 / -1; max-width: 240px; }
 .og--mobile .og-hero { gap: var(--baseui-spacing-10); }
+.og-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--baseui-spacing-3); align-items: start; }
+.og-cats .bui-tab__line { background: transparent; }

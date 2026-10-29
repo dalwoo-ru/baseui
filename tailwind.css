@@ -194,6 +194,9 @@
 @utility type-text-12-regular {
   font: var(--baseui-Typography-Text-12-Regular);
 }
+@utility type-text-12-semi-bold {
+  font: var(--baseui-Typography-Text-12-Semi-Bold);
+}
 
 /* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */
 @utility paragraphs-header-48 {

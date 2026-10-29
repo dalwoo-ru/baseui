@@ -262,3 +262,16 @@ describe('TextField type="search"', () => {
     expect(container.querySelector('svg')).toBeTruthy();
   });
 });
+
+describe('Button text size', () => {
+  test('is its own choice inside the size, and falls back to the default of the size', () => {
+    const text = (props) => render(<Button label="x" {...props} />).container.querySelector('button').getAttribute('data-text');
+    expect(text({ size: 'xsm' })).toBe('12');
+    expect(text({ size: 'xsm', textSize: 20 })).toBe('12');
+    expect(text({ size: 'sm' })).toBe('14');
+    expect(text({ size: 'sm', textSize: 12 })).toBe('12');
+    expect(text({ size: 'md' })).toBe('16');
+    expect(text({ size: 'md', textSize: 14 })).toBe('14');
+    expect(text({ size: 'lg', textSize: 20 })).toBe('20');
+  });
+});

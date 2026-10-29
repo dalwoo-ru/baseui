@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 51 rules in 6 groups (32 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 52 rules in 6 groups (33 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -399,6 +399,14 @@ The interface is made of the system, not next to it
 - **Why:** People know a search by its icon and its placeholder; a floating label turns it into a form field
 - **Source:** baseui Text Input; needs a review
 - **Requests that lead here:** add a search box; search with a floating label; a different search icon; a search field
+
+### D15 A button beside an input matches it (must)
+
+- **Do:** When a button stands in one row with an input, give it the text size and the height of the input: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 14px text takes size md with textSize 14
+- **Don't:** put a default-size button next to a taller or shorter input, or set the button text in another size than the field text
+- **Why:** Controls in one row read as one line; a button that is shorter than the field or set in another size looks like a mistake
+- **Source:** baseui Button and Text Input; found by `auditConstitution()`
+- **Requests that lead here:** a button next to the field; an Apply button beside the input; a search button; a field with a submit button in the same row
 
 ## Copy
 

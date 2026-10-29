@@ -7,6 +7,10 @@ import { describe } from '../doc.js';
 // The spinner of a loading button follows its size.
 const SPINNER_PX = { xsm: 16, sm: 20, md: 24, lg: 24 };
 
+// The text sizes a button of each size can have (px); the first is the default of the size
+export const BUTTON_TEXT = { xsm: [12], sm: [14, 12], md: [16, 14], lg: [16, 20] };
+const textOf = (size, text) => (BUTTON_TEXT[size] || BUTTON_TEXT.md).includes(Number(text)) ? Number(text) : (BUTTON_TEXT[size] || BUTTON_TEXT.md)[0];
+
 /**
  * A button on top of the Base UI Button, which brings the keyboard, focus and the disabled state (a loading button stays focusable).
  * The height is fixed by `size`; only the width is flexible. With `href` it renders a link; with `iconOnly` (see IconButton) a square.
@@ -16,6 +20,7 @@ export function Button({
   children,
   variant = 'secondary',
   size = 'md',
+  textSize,
   disabled = false,
   loading = false,
   icon,
@@ -54,6 +59,7 @@ export function Button({
       data-slot={iconOnly ? 'icon-button' : 'button'}
       data-variant={variant}
       data-size={size}
+      data-text={textOf(size, textSize)}
       className={cx('bui-button', shape === 'circle' && 'bui-shape-circle', className)}
       style={{ width, ...style }}
       disabled={disabled || busy}
@@ -107,7 +113,8 @@ describe(Button, 'Triggers an action or navigates. A label that does not fit in 
   label: ['string', null, 'Visible text and accessible name'],
   children: ['ReactNode', null, 'Visible content in place of `label`'],
   variant: ["'primary' | 'secondary' | 'ghost' | 'destructive'", "'secondary'", 'Visual style'],
-  size: ["'xsm' | 'sm' | 'md' | 'lg'", "'md'", 'Height: 32 / 40 / 48 / 56 px'],
+  size: ["'xsm' | 'sm' | 'md' | 'lg'", "'md'", 'Height and padding: 32 / 40 / 48 / 56 px'],
+  textSize: ["12 | 14 | 16 | 20", 'the first of the size', 'Text size inside the size: xsm 12; sm 14 or 12; md 16 or 14; lg 16 or 20. Another value falls back to the default of the size. A button in a row with an input takes the input text size and height'],
   disabled: ['boolean', 'false', 'Disables the button'],
   loading: ['boolean', 'false', 'Shows a spinner and blocks interaction'],
   icon: ['ReactNode', null, 'Icon before the label'],

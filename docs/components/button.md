@@ -10,6 +10,7 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 - Label it with the action: "Save changes", "Delete account", "Send invite"
 - Show progress for an action that takes time: `loading`, or `clickAction` for an async handler
 - Use IconButton for a button with only an icon
+- Beside an input, take the height and the text size of the input: size lg and textSize 16 for a 56px input, size md and textSize 14 for a 48px one
 
 **Don't**
 
@@ -25,7 +26,8 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 | `label` | `string` | — | Visible text and accessible name |
 | `children` | `ReactNode` | — | Visible content in place of `label` |
 | `variant` | `'primary' \| 'secondary' \| 'ghost' \| 'destructive'` | `'secondary'` | Visual style |
-| `size` | `'xsm' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Height: 32 / 40 / 48 / 56 px |
+| `size` | `'xsm' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Height and padding: 32 / 40 / 48 / 56 px |
+| `textSize` | `12 \| 14 \| 16 \| 20` | `the first of the size` | Text size inside the size: xsm 12; sm 14 or 12; md 16 or 14; lg 16 or 20. Another value falls back to the default of the size. A button in a row with an input takes the input text size and height |
 | `disabled` | `boolean` | `false` | Disables the button |
 | `loading` | `boolean` | `false` | Shows a spinner and blocks interaction |
 | `icon` | `ReactNode` | — | Icon before the label |
@@ -42,6 +44,7 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 - Icons
 - Loading
 - Sizes
+- Text Sizes
 - Variants
 - Width
 

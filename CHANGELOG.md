@@ -1,5 +1,11 @@
 # Changelog
 
+## Button: size and text size apart; a button beside an input
+
+- Button has `textSize` besides `size`: the size sets the height and the padding (32 / 40 / 48 / 56), the text size is its own choice inside it: xsm 12, sm 14 or 12, md 16 or 14, lg 16 or 20. Another value falls back to the default of the size (xsm 12, sm 14, md 16, lg 16, so the old xsm and sm buttons are now one step smaller in text). New token `Typography-Text-12-Semi-Bold`; a Text Sizes example on the Button page.
+- New rule D15 (must): a button in one row with an input has the height and the text size of the input: an input of 56px with 16px text takes size lg and textSize 16, an input of 48px with 14px text takes size md and textSize 14. `auditConstitution()` measures it in a browser. 52 rules now (33 must, 19 should).
+- Overgear example: a square logo, the search says Search, the Log in button has no icon, 4px between the header elements, no line under the header.
+
 ## One example, hidden
 
 - The messenger and Probe examples are removed, and so is the link to the messenger in Theme Settings. The Overgear example stays as a page that has no entry in the site, the README or the menus: it opens only from its direct link, `/examples/overgear/`. The templates are not affected.

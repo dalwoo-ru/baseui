@@ -367,6 +367,14 @@ export const RULES = [
     source: 'baseui Text Input', check: 'review',
     signals: ['add a search box', 'search with a floating label', 'a different search icon', 'a search field'],
   },
+  {
+    id: 'D15', category: 'D', level: 'must', title: 'A button beside an input matches it',
+    do: 'When a button stands in one row with an input, give it the text size and the height of the input: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 14px text takes size md with textSize 14',
+    dont: 'Do not put a default-size button next to a taller or shorter input, or set the button text in another size than the field text',
+    why: 'Controls in one row read as one line; a button that is shorter than the field or set in another size looks like a mistake',
+    source: 'baseui Button and Text Input', check: 'auto',
+    signals: ['a button next to the field', 'an Apply button beside the input', 'a search button', 'a field with a submit button in the same row'],
+  },
 
   // ---------------------------------------------------------------- Copy
   {

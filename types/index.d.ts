@@ -320,10 +320,15 @@ export interface ButtonProps {
    */
   variant?: 'primary' | 'secondary' | 'ghost' | 'destructive';
   /**
-   * Height: 32 / 40 / 48 / 56 px
+   * Height and padding: 32 / 40 / 48 / 56 px
    * @default 'md'
    */
   size?: 'xsm' | 'sm' | 'md' | 'lg';
+  /**
+   * Text size inside the size: xsm 12; sm 14 or 12; md 16 or 14; lg 16 or 20. Another value falls back to the default of the size. A button in a row with an input takes the input text size and height
+   * @default the first of the size
+   */
+  textSize?: 12 | 14 | 16 | 20;
   /**
    * Disables the button
    * @default false

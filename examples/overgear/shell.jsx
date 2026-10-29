@@ -33,7 +33,7 @@ export function LoginModal({ open, onClose }) {
 
 function Account({ onLogin }) {
   const store = useStore();
-  if (!store.user) return <Button variant="secondary" label="Log in" icon={<Icon name="User01" size={20} />} onClick={onLogin} />;
+  if (!store.user) return <Button variant="secondary" size="md" textSize={14} label="Log in" onClick={onLogin} />;
   return (
     <Dropdown
       label="Account"
@@ -56,7 +56,7 @@ export function Search({ query }) {
   const [q, setQ] = useState(query || '');
   return (
     <form className="og-search" role="search" onSubmit={(e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(q)}`); }}>
-      <TextField type="search" size="sm" label="Search games and services" value={q} onChange={(e) => setQ(e.target.value)} />
+      <TextField type="search" size="sm" label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
     </form>
   );
 }

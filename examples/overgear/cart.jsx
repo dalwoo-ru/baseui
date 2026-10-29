@@ -73,7 +73,7 @@ export function Cart() {
             </ul>
           </Card>
           <div className="og-stack">
-            <div className="og-row"><TextField label="Promo code" value={code} onChange={(e) => setCode(e.target.value)} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : store.promo ? 'Applied: 10% off' : 'Try WELCOME10'} /><Button variant="secondary" label="Apply" onClick={apply} /></div>
+            <div className="og-promo"><TextField label="Promo code" value={code} onChange={(e) => setCode(e.target.value)} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : store.promo ? 'Applied: 10% off' : 'Try WELCOME10'} /><Button variant="secondary" size="lg" textSize={16} label="Apply" onClick={apply} /></div>
           </div>
         </div>
         <Summary action={<Button variant="primary" size="lg" width="100%" label="Secure checkout" onClick={() => go('/checkout')} />} />

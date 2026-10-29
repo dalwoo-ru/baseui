@@ -192,6 +192,28 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     }
   }
 
+  // D15: a button in one row with an input has the height and the text size of the input
+  const fields = [...root.querySelectorAll('.bui-field')].filter((f) => visible(f, win));
+  for (const btn of /** @type {any[]} */ ([...root.querySelectorAll('.bui-button')])) {
+    if (!visible(btn, win) || btn.closest('.bui-field') || btn.closest('[data-constitution-example]')) continue;
+    const b = btn.getBoundingClientRect();
+    if (!(b.width > 0)) continue;
+    for (const f of fields) {
+      const cell = f.querySelector('.bui-field__cell') || f;
+      const r = cell.getBoundingClientRect();
+      const overlap = Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top);
+      const gap = b.left >= r.right ? b.left - r.right : r.left >= b.right ? r.left - b.right : -1;
+      if (overlap < Math.min(b.height, r.height) * 0.6 || gap < 0 || gap > 48) continue;
+      const input = f.querySelector('input, textarea, [role="combobox"]');
+      const fieldText = input ? parseFloat(win.getComputedStyle(input).fontSize) : NaN;
+      const btnText = parseFloat(win.getComputedStyle(btn).fontSize);
+      if (Math.abs(b.height - r.height) > 1 || (fieldText && btn.getAttribute('data-slot') !== 'icon-button' && btnText !== fieldText)) {
+        add('D15', btn, `${describeEl(btn)} is ${Math.round(b.height)}px with ${btnText}px text beside a field of ${Math.round(r.height)}px with ${fieldText}px text`);
+        break;
+      }
+    }
+  }
+
   // A9 structure: one h1, no skipped levels
   const headings = [...root.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => visible(h, win));
   const level = (h) => Number(h.tagName[1]) || Number(h.getAttribute('aria-level')) || 2;

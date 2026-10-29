@@ -10,6 +10,7 @@ export default meta({
     label: { control: 'text' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'destructive'] },
     size: { control: 'inline-radio', options: ['xsm', 'sm', 'md', 'lg'] },
+    textSize: { control: 'inline-radio', options: [12, 14, 16, 20] },
     shape: { control: 'inline-radio', options: ['rounded', 'circle'] },
     disabled: { control: 'boolean' },
     loading: { control: 'boolean' },
@@ -38,6 +39,18 @@ export const Sizes = example({
   ),
   source: `<Button size="lg" label="Save" />`,
 });
+export const TextSizes = example({
+  name: 'Text Sizes',
+  render: () => (
+    <Row>
+      {[['xsm', 12], ['sm', 12], ['sm', 14], ['md', 14], ['md', 16], ['lg', 16], ['lg', 20]].map(([size, text]) => (
+        <Button key={`${size}${text}`} size={size} textSize={text} label={`${size} ${text}`} />
+      ))}
+    </Row>
+  ),
+  source: `<Button size="md" textSize={14} label="Save" />
+// xsm: 12 · sm: 14 or 12 · md: 16 or 14 · lg: 16 or 20`,
+});
 export const Icons = example({
   name: 'Icons',
   render: () => (
@@ -63,4 +76,4 @@ export const Width = example({
   render: () => W(360, <Button variant="primary" label="Continue" width="100%" />),
   source: `<Button label="Continue" width="100%" />`,
 });
-export const __namedExportsOrder = ['Playground', 'Variants', 'Sizes', 'Icons', 'Loading', 'Width'];
+export const __namedExportsOrder = ['Playground', 'Variants', 'Sizes', 'TextSizes', 'Icons', 'Loading', 'Width'];
