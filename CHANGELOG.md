@@ -2,7 +2,7 @@
 
 ## Overgear: the logo of the real service
 
-- The square in the header holds the logo of the real service, linked from its server (not copied), flattened to one color: white on the black square in the light theme, black on the white one in the dark theme (an inline SVG filter makes the gradient of the picture flat).
+- The square in the header holds the logo of the real service, linked from its server (not copied), flattened to one color: the primary text color on the secondary background (black on light gray in the light theme, white on dark gray in the dark one). An inline SVG filter makes the gradient of the picture flat.
 
 ## Overgear: the rating first, a live count of orders
 

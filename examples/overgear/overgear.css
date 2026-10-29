@@ -8,7 +8,7 @@ a { color: inherit; }
 .og-header { position: sticky; top: 0; z-index: var(--baseui-z-index-30); background: var(--baseui-Background-Primary); }
 .og-top { display: flex; align-items: center; gap: var(--baseui-spacing-1); padding-block: var(--baseui-spacing-3); }
 .og-brand { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); text-decoration: none; font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); flex: none; }
-.og-brand__mark { width: 48px; height: 48px; border-radius: var(--baseui-radius-2xl); display: grid; place-items: center; background: var(--baseui-Background-Brand); color: var(--baseui-Extensions-Text-and-Icon-OnBrand); }
+.og-brand__mark { width: 48px; height: 48px; border-radius: var(--baseui-radius-2xl); display: grid; place-items: center; background: var(--baseui-Background-Secondary); color: var(--baseui-Text-and-Icon-Primary); }
 .og-search { flex: 1; max-width: 520px; min-width: 0; }
 .og-actions { display: flex; align-items: center; gap: var(--baseui-spacing-1); margin-inline-start: auto; }
 .og-cats { padding-bottom: 0; }
@@ -108,6 +108,6 @@ a { color: inherit; }
 .og-orders { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 600; }
 .og-orders.is-bump { animation: og-orders var(--baseui-duration-300) var(--baseui-ease-out); }
 
-/* the logo is a picture of the real service: one flat color, the color of the text on the brand fill (white on the black square, black on the white one) */
-.og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-white); }
-[data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-black); }
+/* the logo is a picture of the real service: one flat color, the primary text color on the secondary background (black in the light theme, white in the dark one) */
+.og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-black); }
+[data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-white); }
