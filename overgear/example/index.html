@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <script>if (!location.pathname.endsWith("/") && !location.pathname.endsWith(".html")) location.replace(location.pathname + "/" + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Overgear · colors</title>
+<title>Overgear · baseui example</title>
 <link rel="stylesheet" href="../../tokens.css">
 <link rel="stylesheet" href="../../src/components.css">
-<link rel="stylesheet" href="overgear.css">
-<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="../overgear.css">
+<link rel="stylesheet" href="example.css">
 <script>
   // the light or dark theme chosen on the documentation site
   try { document.documentElement.setAttribute('data-theme', localStorage.getItem('baseui-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')); } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
@@ -72,7 +72,7 @@
 </head>
 <body>
 <div id="root"></div>
-<noscript>JavaScript is required to view this page.</noscript>
-<script type="module" src="showcase.js"></script>
+<noscript>JavaScript is required to view this example.</noscript>
+<script type="module" src="app.js"></script>
 </body>
 </html>

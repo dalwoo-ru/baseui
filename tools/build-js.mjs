@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { transform } from 'esbuild';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const roots = ['src', 'site'];
+const roots = ['src', 'site', 'overgear'];
 
 async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {

@@ -1,4 +1,4 @@
-import { Breadcrumbs } from '../../../src/components/Breadcrumbs.jsx';
+import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Page, PageHead, Section } from './ui.jsx';
 import { Faq } from './games.jsx';
 

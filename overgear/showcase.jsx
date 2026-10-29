@@ -1,14 +1,14 @@
 // The Overgear showcase. For now it has one section: the colors of Overgear, light and dark, and what the dark theme changes against the default.
 import { createRoot } from 'react-dom/client';
-import { useState, useEffect, useRef } from '../../src/react.js';
-import { Button } from '../../src/components/Button.jsx';
-import { Card } from '../../src/components/Card.jsx';
-import { Badge } from '../../src/components/Badge.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
-import { Switch } from '../../src/components/Switch.jsx';
-import { Banner } from '../../src/components/Banner.jsx';
-import { Table, proportional } from '../../src/components/Table.jsx';
-import { startTheme } from '../theme.js';
+import { useState, useEffect, useRef } from '../src/react.js';
+import { Button } from '../src/components/Button.jsx';
+import { Card } from '../src/components/Card.jsx';
+import { Badge } from '../src/components/Badge.jsx';
+import { TextField } from '../src/components/TextField.jsx';
+import { Switch } from '../src/components/Switch.jsx';
+import { Banner } from '../src/components/Banner.jsx';
+import { Table, proportional } from '../src/components/Table.jsx';
+import { startTheme } from '../site/theme.js';
 
 startTheme();
 
@@ -83,7 +83,7 @@ function Mode({ theme, title }) {
 function useDefaults() {
   const [map, setMap] = useState({});
   useEffect(() => {
-    fetch('../../tokens.css').then((r) => r.text()).then((css) => {
+    fetch('../tokens.css').then((r) => r.text()).then((css) => {
       const block = (css.match(/\[data-theme="dark"\]\s*\{([^}]*)\}/) || [])[1] || '';
       const out = {};
       for (const m of block.matchAll(/--baseui-([A-Za-z0-9-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim();
@@ -121,11 +121,11 @@ function App() {
         <div className="ov-head__text">
           <p className="ov-eyebrow">Overgear showcase</p>
           <h1 className="ov-title">Colors</h1>
-          <p className="ov-lead">The palette of the Overgear example. The light theme is the default one of the system; the dark theme leans to blue: a night-blue ground, blue-gray layers and a soft blue-white text. It applies only to the pages of this showcase and of the example</p>
+          <p className="ov-lead">The palette of the Overgear example. The light theme is the default one of the system; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. It applies only to the pages of this showcase and of the example</p>
         </div>
         <div className="ov-actions">
           <Button variant="primary" label="Open the example" href="example/" />
-          <Button variant="secondary" label="Back to the documentation" href="../../" />
+          <Button variant="secondary" label="Back to the documentation" href="../" />
         </div>
       </header>
       <section className="ov-section">
@@ -137,7 +137,7 @@ function App() {
       </section>
       <section className="ov-section">
         <h2 className="ov-h2">What the dark theme changes</h2>
-        <p className="ov-note">The tokens of the dark theme that Overgear sets in site/overgear/overgear.css, against the default dark theme</p>
+        <p className="ov-note">The tokens of the dark theme that Overgear sets in overgear/overgear.css, against the default dark theme</p>
         <Changes />
       </section>
     </main>

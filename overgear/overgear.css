@@ -1,0 +1,22 @@
+/* The colors of Overgear. They answer only to the pages that load this file (the showcase and the example), not to the rest of the site.
+   The light theme stays the default one; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. */
+[data-theme="dark"] {
+  --baseui-Text-and-Icon-Primary: #eceff5;
+  --baseui-Text-and-Icon-Secondary: #9aa3b5;
+  --baseui-Text-and-Icon-Disabled: #5f6778;
+  --baseui-Text-and-Icon-Accent: #8b93ff;
+  --baseui-Background-Primary: #11141a;
+  --baseui-Background-Secondary: #1c2029;
+  --baseui-Background-Tertiary: #262b37;
+  --baseui-Background-Disabled: #303644;
+  --baseui-Background-Accent: #6a72ff;
+  --baseui-Background-Primary-Hover: #181b22;
+  --baseui-Background-Secondary-Hover: #232835;
+  --baseui-Background-Tertiary-Hover: #2e3442;
+  --baseui-Border-Primary: #2a303c;
+  --baseui-Border-Primary-Hover: #384050;
+  --baseui-Border-Accent: #3d4658;
+  --baseui-Border-Disabled: #262b36;
+  --baseui-Extensions-Background-Surface: #161a22;
+  --baseui-Extensions-Background-Surface-Hover: #1c212b;
+}

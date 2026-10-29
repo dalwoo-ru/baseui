@@ -1,10 +1,10 @@
 // Small shared pieces of the Overgear example, built from the baseui components.
-import { ClickableCard } from '../../../src/components/Card.jsx';
-import { Breadcrumbs } from '../../../src/components/Breadcrumbs.jsx';
-import { Badge } from '../../../src/components/Badge.jsx';
-import { RatingDisplay } from '../../../src/components/Rating.jsx';
-import { IconButton } from '../../../src/components/Button.jsx';
-import { Icon } from '../../../src/components/Icon.jsx';
+import { ClickableCard } from '../../src/components/Card.jsx';
+import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
+import { Badge } from '../../src/components/Badge.jsx';
+import { RatingDisplay } from '../../src/components/Rating.jsx';
+import { IconButton } from '../../src/components/Button.jsx';
+import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
 import { money, gameOf } from './data.js';

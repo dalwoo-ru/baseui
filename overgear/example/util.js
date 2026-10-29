@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from '../../../src/react.js';
+import { useState, useEffect, useCallback } from '../../src/react.js';
 
 export const useMedia = (query) => {
   const [on, setOn] = useState(() => matchMedia(query).matches);
