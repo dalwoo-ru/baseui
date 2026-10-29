@@ -1,7 +1,8 @@
 // The Typography page of the Overgear showcase: the font, its weights, and the scale of the system set in it (without the colors of text).
 import { Collapsible } from '../src/components/Collapsible.jsx';
 
-const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [600, 'Satt'], [700, 'Fett']];
+// the file of each weight of the system: Satt and Fett are very heavy, so 600 uses Mittel and 700 uses Satt
+const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [600, 'Mittel'], [700, 'Satt'], [800, 'Fett']];
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &?!@#%€$ ()[]{}';
 const HEADER_SETTING = 'Save your time getting items, currency and skills';
 const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
@@ -45,7 +46,7 @@ export function Typography() {
             {WEIGHTS.map(([w, name]) => (
               <div key={w} className="ov-type-weight">
                 <span style={{ fontWeight: w, fontSize: 32, lineHeight: '36px' }}>Gold, boosts and leveling</span>
-                <span className="ov-note">{`${name}, ${w}`}</span>
+                <span className="ov-note">{`${w}: ${name}`}</span>
               </div>
             ))}
           </div>

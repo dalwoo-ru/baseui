@@ -1,8 +1,9 @@
 /* The font of Overgear: Apfel Grotezk by Collletttivo (SIL Open Font License 1.1, see fonts/LICENSE.txt). It is the heading font and the text font of the pages that load this file. */
+/* Satt and Fett are very heavy next to the other weights, so the weights of the system are mapped one step lighter: Regular 400, Mittel 500 and 600 (labels, buttons), Satt 700 (headings, bold), Fett 800 and up (not used by the system) */
 @font-face { font-family: "Apfel Grotezk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Apfel Grotezk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); }
-@font-face { font-family: "Apfel Grotezk"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Satt.woff2") format("woff2"); }
-@font-face { font-family: "Apfel Grotezk"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Satt.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 800 900; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); }
 :root {
   /* !important: the theme settings of the documentation site write the fonts inline, and Overgear keeps its own */
   --baseui-Typography-Font-Family: "Apfel Grotezk", system-ui, -apple-system, "Segoe UI", sans-serif !important;
