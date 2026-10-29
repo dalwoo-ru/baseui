@@ -107,3 +107,7 @@ a { color: inherit; }
 @keyframes og-orders { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
 .og-orders { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 600; }
 .og-orders.is-bump { animation: og-orders var(--baseui-duration-300) var(--baseui-ease-out); }
+
+/* the logo is a picture of the real service: one flat color, the color of the text on the brand fill (white on the black square, black on the white one) */
+.og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-white); }
+[data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-black); }

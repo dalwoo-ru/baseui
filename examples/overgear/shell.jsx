@@ -16,6 +16,9 @@ import { useStore } from './store.jsx';
 import { go, href } from './util.js';
 import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
 
+// the logo of the real service, linked from its server (not copied); the style makes it one color
+const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
+
 // brand marks of the three ways to sign in, drawn small and flat
 const BRANDS = {
   Google: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z" /><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" /><path fill="currentColor" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6Z" /><path fill="currentColor" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z" /></svg>,
@@ -110,7 +113,7 @@ export function Header({ route, onLogin }) {
       <div className="og-wrap">
         <div className="og-top">
           <a className="og-brand" href={href('/')}>
-            <span className="og-brand__mark" aria-hidden="true"><Icon name="Zap" size={20} /></span>
+            <span className="og-brand__mark" aria-hidden="true"><img src={LOGO} alt="" width="24" height="26" /></span>
             Overgear
           </a>
           <Search query={route.query.q} />
@@ -142,7 +145,7 @@ export function MobileHeader({ route, onLogin }) {
       <div className="og-wrap">
         <div className="og-top">
           <a className="og-brand" href={href('/')}>
-            <span className="og-brand__mark" aria-hidden="true"><Icon name="Zap" size={20} /></span>
+            <span className="og-brand__mark" aria-hidden="true"><img src={LOGO} alt="" width="24" height="26" /></span>
           </a>
           <Search query={route.query.q} />
           <div className="og-actions"><Account onLogin={onLogin} /></div>

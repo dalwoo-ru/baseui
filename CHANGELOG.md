@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the logo of the real service
+
+- The square in the header holds the logo of the real service, linked from its server (not copied), flattened to one color: white on the black square in the light theme, black on the white one in the dark theme (an inline SVG filter makes the gradient of the picture flat).
+
 ## Overgear: the rating first, a live count of orders
 
 - Under the headline the rating comes first (a star and 4.9 out of 5), then the count of orders. Now and then the count grows by one to three: the number runs up to the new value in 0.7s with a small pop. With the animations off, or on a hidden tab, it stays still.
