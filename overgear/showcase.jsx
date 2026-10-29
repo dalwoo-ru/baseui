@@ -8,6 +8,8 @@ import { TextField } from '../src/components/TextField.jsx';
 import { Switch } from '../src/components/Switch.jsx';
 import { Banner } from '../src/components/Banner.jsx';
 import { Table, proportional } from '../src/components/Table.jsx';
+import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
+import { Typography } from './typography.jsx';
 import { startTheme } from '../site/theme.js';
 
 startTheme();
@@ -114,20 +116,13 @@ function Changes() {
   );
 }
 
-function App() {
+/** The pages of the showcase, by the hash of the address: #/colors and #/typography. */
+const PAGES = [['colors', 'Colors'], ['typography', 'Typography']];
+const pageOf = () => (location.hash.replace(/^#\/?/, '') === 'typography' ? 'typography' : 'colors');
+
+function Colors() {
   return (
-    <main className="ov">
-      <header className="ov-head">
-        <div className="ov-head__text">
-          <p className="ov-eyebrow">Overgear showcase</p>
-          <h1 className="ov-title">Colors</h1>
-          <p className="ov-lead">The palette of the Overgear example. The light theme is the default one of the system; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. It applies only to the pages of this showcase and of the example</p>
-        </div>
-        <div className="ov-actions">
-          <Button variant="primary" label="Open the example" href="example/" />
-          <Button variant="secondary" label="Back to the documentation" href="../" />
-        </div>
-      </header>
+    <>
       <section className="ov-section">
         <h2 className="ov-h2">Light and dark</h2>
         <div className="ov-modes">
@@ -140,6 +135,39 @@ function App() {
         <p className="ov-note">The tokens of the dark theme that Overgear sets in overgear/overgear.css, against the default dark theme</p>
         <Changes />
       </section>
+    </>
+  );
+}
+
+function App() {
+  const [page, setPage] = useState(pageOf);
+  useEffect(() => {
+    const f = () => setPage(pageOf());
+    addEventListener('hashchange', f);
+    return () => removeEventListener('hashchange', f);
+  }, []);
+  const title = PAGES.find(([id]) => id === page)[1];
+  return (
+    <main className="ov">
+      <header className="ov-head">
+        <div className="ov-head__text">
+          <p className="ov-eyebrow">Overgear showcase</p>
+          <h1 className="ov-title">{title}</h1>
+          <p className="ov-lead">
+            {page === 'colors'
+              ? 'The palette of the Overgear example. The light theme is the default one of the system; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. It applies only to the pages of this showcase and of the example'
+              : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
+          </p>
+        </div>
+        <div className="ov-actions">
+          <Button variant="primary" label="Open the example" href="example/" />
+          <Button variant="secondary" label="Back to the documentation" href="../" />
+        </div>
+        <Tabs value={page} onValueChange={(v) => { location.hash = `#/${v}`; }}>
+          <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
+        </Tabs>
+      </header>
+      {page === 'colors' ? <Colors /> : <Typography />}
     </main>
   );
 }

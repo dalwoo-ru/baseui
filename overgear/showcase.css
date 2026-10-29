@@ -24,3 +24,20 @@ body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: va
 .ov-dot { display: inline-block; width: 20px; height: 20px; border-radius: var(--baseui-radius-md); vertical-align: middle; box-shadow: inset 0 0 0 1px var(--baseui-Border-Primary); margin-inline-end: var(--baseui-spacing-2); }
 .ov-table { overflow-x: auto; }
 @media (max-width: 767px) { .ov { padding-inline: var(--baseui-spacing-4); } .ov-title { font: var(--baseui-Typography-Header-32); } }
+
+/* Typography page */
+.ov-type-big { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; }
+.ov-type-alphabet { margin: 0; font: var(--baseui-Typography-Text-20-Regular); overflow-wrap: anywhere; }
+.ov-type-weights { display: grid; gap: var(--baseui-spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.ov-type-weight { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); }
+.ov-type-list { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); }
+.ov-type-row { border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-xl); padding-inline: var(--baseui-spacing-4); }
+.ov-type-row .bui-collapsible__trigger > span:first-child { display: block; flex: 1; min-width: 0; }
+.ov-type-head { display: flex; align-items: center; gap: var(--baseui-spacing-6); width: 100%; }
+.ov-type-sample { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-type-meta { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); flex: 0 0 220px; text-align: right; }
+.ov-type-name { font: var(--baseui-Typography-Text-14-Semi-Bold); }
+.ov-type-setting { margin-bottom: var(--baseui-spacing-3); max-width: 70ch; }
+.ov-type-setting p { margin: 0; }
+.ov-type-setting p + p { margin-top: var(--para, 0); }
+@media (max-width: 767px) { .ov-type-meta { display: none; } .ov-type-big { font-size: 88px; } }

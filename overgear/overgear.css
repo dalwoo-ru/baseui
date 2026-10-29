@@ -1,3 +1,14 @@
+/* The font of Overgear: Apfel Grotezk by Collletttivo (SIL Open Font License 1.1, see fonts/LICENSE.txt). It is the heading font and the text font of the pages that load this file. */
+@font-face { font-family: "Apfel Grotezk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Satt.woff2") format("woff2"); }
+@font-face { font-family: "Apfel Grotezk"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); }
+:root {
+  /* !important: the theme settings of the documentation site write the fonts inline, and Overgear keeps its own */
+  --baseui-Typography-Font-Family: "Apfel Grotezk", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  --baseui-Typography-Headline-Font-Family: "Apfel Grotezk", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+
 /* The colors of Overgear. They answer only to the pages that load this file (the showcase and the example), not to the rest of the site.
    The light theme stays the default one; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. */
 [data-theme="dark"] {
