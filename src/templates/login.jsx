@@ -25,7 +25,7 @@ const Footer = () => <p className="tpl-meta">No account yet? <Link href="#">Crea
 export function LoginCard() {
   return (
     <div className="tpl-center">
-      <Card padding={8} maxWidth={420} width="100%"><Stack gap={6}><Heading /><Credentials /><Footer /></Stack></Card>
+      <Card variant="surface" padding={8} maxWidth={420} width="100%"><Stack gap={6}><Heading /><Credentials /><Footer /></Stack></Card>
     </div>
   );
 }
@@ -42,7 +42,7 @@ export function LoginSplit() {
 export function LoginSso() {
   return (
     <div className="tpl-center">
-      <Card padding={8} maxWidth={420} width="100%">
+      <Card variant="surface" padding={8} maxWidth={420} width="100%">
         <Stack gap={6}>
           <Heading title="Sign in" text="Use your company account" />
           <Stack gap={3}>

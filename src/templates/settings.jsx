@@ -46,7 +46,7 @@ export function SettingsForm() {
       <Panel title="Profile"><Profile /></Panel>
       <Panel title="Notifications"><Notifications /></Panel>
       <Panel title="Appearance"><Appearance /></Panel>
-      <Card padding={4}><Stack direction="row" gap={2} justify="flex-end"><Button label="Discard" variant="secondary" /><Button variant="primary" label="Save changes" /></Stack></Card>
+      <Card variant="surface" padding={4}><Stack direction="row" gap={2} justify="flex-end"><Button label="Discard" variant="secondary" /><Button variant="primary" label="Save changes" /></Stack></Card>
     </Page>
   );
 }
@@ -59,7 +59,7 @@ export function SettingsPanels() {
     <Page width={960}>
       <PageHeader title="Settings" subtitle="Saved as you go" />
       <div className="tpl-split" style={{ gridTemplateColumns: '240px minmax(0, 1fr)' }}>
-        <Card padding={2}>
+        <Card variant="surface" padding={2}>
           <List>{areas.map((a) => <ListItem key={a.id} icon={<Icon name={a.icon} size={20} />} active={a.id === id} onClick={() => setId(a.id)}>{a.label}</ListItem>)}</List>
         </Card>
         <Panel title={area.label}>{area.body}</Panel>

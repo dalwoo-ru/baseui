@@ -142,7 +142,7 @@ export function PortfolioDashboard() {
     <Page>
       <PageHeader title="Portfolio" subtitle="All accounts" actions={<SegmentedControl label="Period" items={RANGES} value={range} onValueChange={setRange} size="sm" />} />
       <Fluid min={300}>
-        <Card padding={5}><Stack gap={2}><span className="tpl-meta">Total value</span><span className="tpl-figure">$383,000</span><Badge variant="success" label="+3.1% this period" /><Spark data={spark(4)} height={64} /></Stack></Card>
+        <Card variant="surface" padding={5}><Stack gap={2}><span className="tpl-meta">Total value</span><span className="tpl-figure">$383,000</span><Badge variant="success" label="+3.1% this period" /><Spark data={spark(4)} height={64} /></Stack></Card>
         <Panel title="Allocation"><HBars series={holdings.map((h) => ({ label: h.name, value: h.value, text: money(h.value) }))} /></Panel>
       </Fluid>
       <Panel title="Positions">
@@ -208,7 +208,7 @@ export function ServiceMonitoringDashboard() {
       <PageHeader title="Service health" subtitle="Last 24 hours" />
       <Fluid min={220}>
         {services.map((s) => (
-          <Card key={s.name} padding={4}>
+          <Card variant="surface" key={s.name} padding={4}>
             <Stack gap={2}>
               <Stack direction="row" justify="space-between" align="center"><span className="tpl-h2">{s.name}</span><Badge variant={STATUS_TONE[s.status]} label={s.status === 'Active' ? 'Operational' : 'Degraded'} /></Stack>
               <span className="tpl-meta">{`Uptime ${s.uptime}`}</span>

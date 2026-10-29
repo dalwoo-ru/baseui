@@ -1,5 +1,11 @@
 # Changelog
 
+## Secondary backgrounds sit on Primary or Surface
+
+- New rule D11 (must): an element with Background-Secondary (a card, a filled field, an avatar, a progress track) sits on Background-Primary or Extensions-Background-Surface, never on Secondary, Tertiary or a colored fill. `auditConstitution()` checks it in a browser. 48 rules now (31 must, 17 should).
+- Card has a `surface` variant: the Surface color, with a shadow in the light theme and none in the dark one. It is the card for content that holds Secondary elements. All templates use it; the template side navigation is a Surface too.
+- Fixed where the audit found it: an avatar in an active list row, in a chip or in a selected table row, the skeleton card example, the size-balance tool panel.
+
 ## Templates
 
 - New Templates tab in the menu (before Foundations): a gallery with category filters and a page per template, 47 templates in 10 categories (Dashboard, Table, Form, Settings, Login, Tools, Content, AI Chat, Gallery, Shell), after the set of Astryx. A template is a real page built from the components, shown in a frame so its media queries follow the frame width (desktop and mobile switch of the site), with the list of components it uses and a shadcn registry item (`template-<id>`). The menu has two tabs without headings: Templates and Theme Settings.

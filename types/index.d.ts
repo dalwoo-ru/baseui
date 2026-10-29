@@ -467,10 +467,10 @@ export function Calendar(props: CalendarProps): ReactElement | null;
 
 export interface CardProps {
   /**
-   * Background
+   * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
    * @default 4
@@ -757,10 +757,10 @@ export interface ClickableCardProps {
    */
   disabled?: boolean;
   /**
-   * Background
+   * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
    * @default 4
@@ -2059,10 +2059,10 @@ export interface SelectableCardProps {
    */
   disabled?: boolean;
   /**
-   * Background
+   * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
    * @default 4

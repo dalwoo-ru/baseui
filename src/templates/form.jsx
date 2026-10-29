@@ -23,7 +23,7 @@ export function ContactForm() {
     <Page width={560}>
       <PageHeader title="Contact us" subtitle="We reply within one working day" />
       {sent && <Banner status="success" title="Message sent">Thank you, we will be in touch</Banner>}
-      <Card padding={6}>
+      <Card variant="surface" padding={6}>
         <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           <Stack gap={4}>
             <TextField label="Name" />
@@ -44,7 +44,7 @@ export function TwoColumnForm() {
   return (
     <Page width={800}>
       <PageHeader title="New customer" subtitle="Fields that belong together sit side by side" />
-      <Card padding={6}>
+      <Card variant="surface" padding={6}>
         <Stack gap={6}>
           <Stack gap={4}>
             <h2 className="tpl-h2">Contact</h2>
@@ -148,7 +148,7 @@ export function FormWizard() {
     <Page width={640}>
       <PageHeader title="Create a workspace" subtitle={`Step ${w.step + 1} of 3`} />
       <ProgressBar label="Progress" value={((w.step + 1) / 3) * 100} sections={3} />
-      <Card padding={6}>
+      <Card variant="surface" padding={6}>
         <Stack gap={6}>
           {w.step === 0 && <Stack gap={4}><TextField label="Workspace name" /><TextField label="Web address" suffix=".acme.com" /></Stack>}
           {w.step === 1 && <Stack gap={4}><Select label="Team size" options={opts('Just me', '2 to 10', '11 to 50', 'More than 50')} /><Select label="Industry" options={opts('Software', 'Retail', 'Finance', 'Education')} /></Stack>}
@@ -188,7 +188,7 @@ export function InlineWizard() {
   const w = useSteps(2);
   return (
     <Page width={520}>
-      <Card padding={6}>
+      <Card variant="surface" padding={6}>
         <Stack gap={5}>
           <Stack gap={1}><h1 className="tpl-h2">Invite a teammate</h1><p className="tpl-meta">{`Step ${w.step + 1} of 2`}</p></Stack>
           {w.step === 0 ? <Stack gap={4}><TextField label="Email" type="email" /><Select label="Role" options={opts('Viewer', 'Editor', 'Admin')} /></Stack> : <Stack gap={4}><ChipGroup title="Projects" multiple options={opts('Website', 'Mobile app', 'Billing')} /></Stack>}

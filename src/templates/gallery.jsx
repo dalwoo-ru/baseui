@@ -30,7 +30,7 @@ export function CardGrid() {
     <Page>
       <PageHeader title="Collection" subtitle={`${shown.length} items`} />
       <KindTabs kind={kind} setKind={setKind} />
-      {shown.length ? <Grid columns="repeat(auto-fill, minmax(min(240px, 100%), 1fr))" gap={4}>{shown.map((i) => <ClickableCard key={i.id} label={i.title} padding={3} onClick={() => {}}><Stack gap={3}><Pic label={i.title} /><Stack direction="row" justify="space-between" align="center"><span className="tpl-text">{i.title}</span><Badge variant="secondary" label={i.kind} /></Stack></Stack></ClickableCard>)}</Grid> : <Status title="Nothing here" description="Try another category" />}
+      {shown.length ? <Grid columns="repeat(auto-fill, minmax(min(240px, 100%), 1fr))" gap={4}>{shown.map((i) => <ClickableCard variant="surface" key={i.id} label={i.title} padding={3} onClick={() => {}}><Stack gap={3}><Pic label={i.title} /><Stack direction="row" justify="space-between" align="center"><span className="tpl-text">{i.title}</span><Badge variant="secondary" label={i.kind} /></Stack></Stack></ClickableCard>)}</Grid> : <Status title="Nothing here" description="Try another category" />}
     </Page>
   );
 }
@@ -59,7 +59,7 @@ export function MixedGallery() {
 
 const PRODUCTS = [['Standing desk', 590, 4], ['Monitor arm', 130, 5], ['Desk lamp', 74, 4], ['Chair', 420, 3], ['Keyboard', 160, 5], ['Headphones', 220, 4]].map(([name, price, rating], id) => ({ id, name, price: Number(price), rating: Number(rating) }));
 function ProductCard({ p }) {
-  return <ClickableCard label={p.name} padding={3} onClick={() => {}}><Stack gap={2}><Pic label={p.name} /><span className="tpl-text">{p.name}</span><RatingDisplay value={p.rating} size="sm" /><strong className="tpl-text">{money(p.price)}</strong></Stack></ClickableCard>;
+  return <ClickableCard variant="surface" label={p.name} padding={3} onClick={() => {}}><Stack gap={2}><Pic label={p.name} /><span className="tpl-text">{p.name}</span><RatingDisplay value={p.rating} size="sm" /><strong className="tpl-text">{money(p.price)}</strong></Stack></ClickableCard>;
 }
 
 export function ProductGallery() {

@@ -109,7 +109,7 @@ export function InboxTable() {
     <Page>
       <PageHeader title="Inbox" subtitle="2 unread" />
       <div className="tpl-split" style={{ gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)' }}>
-        <Card padding={2}>
+        <Card variant="surface" padding={2}>
           <List>
             {MAIL.map((m) => (
               <ListItem key={m.id} avatar={<Avatar alt={m.from} />} subtitle={m.preview} details={m.time} active={m.id === open} onClick={() => setOpen(m.id)}>{m.unread ? <strong>{m.subject}</strong> : m.subject}</ListItem>

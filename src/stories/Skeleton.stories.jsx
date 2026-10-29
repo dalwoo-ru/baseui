@@ -15,7 +15,7 @@ export const Playground = { ...playground({ source: '{}' }), render: (args) => W
 export const CardLoading = example({
   name: 'Card Loading',
   render: () => (
-    <Card aria-busy="true" aria-label="Loading card" width={360} maxWidth="100%">
+    <Card variant="surface" aria-busy="true" aria-label="Loading card" width={360} maxWidth="100%">
       <Stack>
         <Row>
           <Skeleton variant="circle" />

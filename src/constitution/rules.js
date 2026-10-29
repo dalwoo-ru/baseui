@@ -335,6 +335,14 @@ export const RULES = [
     source: 'baseui Shadow; Astryx guidelines (adapted)', check: 'review',
     signals: ['add shadows to everything', 'drop shadow for depth on every card', 'a bigger shadow', 'two shadows'],
   },
+  {
+    id: 'D11', category: 'D', level: 'must', title: 'Secondary background sits on Primary or Surface',
+    do: 'Put an element with Background-Secondary (a card, a filled field, a panel) on Background-Primary or on Extensions-Background-Surface. In the light theme a Surface carries a shadow, in the dark theme it has none',
+    dont: 'Do not put a Background-Secondary element on Background-Secondary, on Background-Tertiary or on a colored fill: it disappears into its ground or reads as a hole',
+    why: 'Every layer has to differ from the one under it, or the structure is lost; the dark theme shows it first',
+    source: 'baseui Color: backgrounds and surfaces', check: 'auto',
+    signals: ['a card on a gray page', 'a field inside a card', 'gray panel on a gray background', 'nested cards'],
+  },
 
   // ---------------------------------------------------------------- Copy
   {

@@ -50,6 +50,8 @@
   all: unset; box-sizing: border-box; position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center;
   background: var(--baseui-Background-Secondary); color: var(--baseui-Text-and-Icon-Secondary); font: var(--baseui-Typography-Text-14-Semi-Bold); text-decoration: none;
 }
+.bui-list__active .bui-avatar, .bui-chip .bui-avatar { background: var(--baseui-Background-Tertiary); }
+.bui-table tbody tr.is-selected .bui-avatar { background: var(--baseui-Background-Primary); }
 .bui-avatar__img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .bui-avatar__status { position: absolute; right: 0; bottom: 0; display: inline-flex; transform: translate(15%, 15%); }
 .bui-avatar--interactive { cursor: pointer; }
@@ -224,6 +226,8 @@
 .bui-card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; border-radius: var(--baseui-radius-custom-20); color: var(--baseui-Text-and-Icon-Primary); font: var(--baseui-Typography-Text-16-Regular); }
 .bui-card--default { background: var(--baseui-Background-Secondary); }
 .bui-card--transparent { background: transparent; }
+.bui-card--surface { background: var(--baseui-Extensions-Background-Surface); box-shadow: var(--baseui-shadow-sm); }
+[data-theme="dark"] .bui-card--surface { box-shadow: none; }
 .bui-card--muted { background: color-mix(in srgb, var(--baseui-Background-Secondary) 50%, var(--baseui-Background-Primary)); }
 .bui-card--blue { background: color-mix(in srgb, var(--baseui-Accent-Colors-Blue) 14%, var(--baseui-Background-Primary)); }
 .bui-card--green { background: color-mix(in srgb, var(--baseui-Accent-Colors-Green) 14%, var(--baseui-Background-Primary)); }

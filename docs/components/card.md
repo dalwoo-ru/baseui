@@ -22,7 +22,7 @@ A container that groups related content
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'transparent' \| 'muted' \| 'blue' \| 'green' \| 'orange' \| 'pink' \| 'red'` | `'default'` | Background |
+| `variant` | `'default' \| 'surface' \| 'transparent' \| 'muted' \| 'blue' \| 'green' \| 'orange' \| 'pink' \| 'red'` | `'default'` | Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track |
 | `padding` | `number` | `4` | Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px |
 | `elevation` | `'none' \| 'low' \| 'med' \| 'high'` | `'none'` | Shadow depth |
 | `width` | `number \| string` | — | Number is px |

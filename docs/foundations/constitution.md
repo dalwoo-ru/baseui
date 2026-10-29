@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 47 rules in 6 groups (30 must, 17 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 48 rules in 6 groups (31 must, 17 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -367,6 +367,14 @@ The interface is made of the system, not next to it
 - **Why:** A shadow says "this is above that"; used for decoration it says nothing
 - **Source:** baseui Shadow; Astryx guidelines (adapted); needs a review
 - **Requests that lead here:** add shadows to everything; drop shadow for depth on every card; a bigger shadow; two shadows
+
+### D11 Secondary background sits on Primary or Surface (must)
+
+- **Do:** Put an element with Background-Secondary (a card, a filled field, a panel) on Background-Primary or on Extensions-Background-Surface. In the light theme a Surface carries a shadow, in the dark theme it has none
+- **Don't:** put a Background-Secondary element on Background-Secondary, on Background-Tertiary or on a colored fill: it disappears into its ground or reads as a hole
+- **Why:** Every layer has to differ from the one under it, or the structure is lost; the dark theme shows it first
+- **Source:** baseui Color: backgrounds and surfaces; found by `auditConstitution()`
+- **Requests that lead here:** a card on a gray page; a field inside a card; gray panel on a gray background; nested cards
 
 ## Copy
 

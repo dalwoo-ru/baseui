@@ -241,3 +241,26 @@ describe('C6: no period after the last sentence', () => {
     }
   });
 });
+
+describe('D11: Secondary background on Primary or Surface', () => {
+  const audit = (html) => {
+    const root = document.documentElement.style;
+    root.setProperty('--baseui-Background-Primary', 'rgb(255, 255, 255)');
+    root.setProperty('--baseui-Background-Secondary', 'rgb(239, 242, 246)');
+    root.setProperty('--baseui-Extensions-Background-Surface', 'rgb(34, 34, 34)');
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    document.body.append(host);
+    const found = Object.fromEntries(auditConstitution(host, { touch: false }).map((f) => [f.id, f]));
+    host.remove();
+    return found;
+  };
+  const secondary = 'background-color: rgb(239, 242, 246)';
+  test('finds a Secondary element on Secondary', () => {
+    expect(audit(`<div style="${secondary}"><div style="${secondary}">x</div></div>`).D11.note).toMatch(/Background-Secondary on/);
+  });
+  test('accepts Secondary on Primary and on Surface', () => {
+    expect(audit(`<div style="background-color: rgb(255, 255, 255)"><div style="${secondary}">x</div></div>`).D11).toBeUndefined();
+    expect(audit(`<div style="background-color: rgb(34, 34, 34)"><div style="${secondary}">x</div></div>`).D11).toBeUndefined();
+  });
+});

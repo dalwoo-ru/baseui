@@ -27,7 +27,7 @@ export function KanbanBoard() {
           <Stack key={c.id} gap={3}>
             <Stack direction="row" justify="space-between" align="center"><h2 className="tpl-h2">{c.title}</h2><Badge type="counter" variant="secondary" label={c.cards.length} /></Stack>
             {c.cards.map((card) => (
-              <Card key={card.t} padding={4}>
+              <Card variant="surface" key={card.t} padding={4}>
                 <Stack gap={3}>
                   <span className="tpl-text">{card.t}</span>
                   <Stack direction="row" justify="space-between" align="center"><Badge variant="secondary" label={card.tag} /><AvatarGroup size="sm">{card.who.map((n) => <Avatar key={n} alt={n} size="sm" />)}</AvatarGroup></Stack>
@@ -53,11 +53,11 @@ export function FileExplorer() {
       <PageHeader title="Files" actions={<SegmentedControl label="View" size="sm" items={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} value={view} onValueChange={setView} />} />
       <Breadcrumbs items={[{ label: 'Files', href: '#' }, { label: folder }]} />
       <div className="tpl-split" style={{ gridTemplateColumns: '220px minmax(0, 1fr) 260px' }}>
-        <Card padding={2}><List>{TREE.map((f) => <ListItem key={f.name} icon={<Icon name="Folder" size={20} />} active={f.name === folder} onClick={() => { setFolder(f.name); setFile(null); }}>{f.name}</ListItem>)}</List></Card>
+        <Card variant="surface" padding={2}><List>{TREE.map((f) => <ListItem key={f.name} icon={<Icon name="Folder" size={20} />} active={f.name === folder} onClick={() => { setFolder(f.name); setFile(null); }}>{f.name}</ListItem>)}</List></Card>
         {view === 'list' ? (
           <Table data={files} caption={folder} hoverable onRowClick={(r) => setFile(r)} columns={[{ key: 'name', header: 'Name', width: proportional(3, { minWidth: 160 }), renderCell: (r) => <Stack direction="row" gap={2} align="center"><Icon name="File01" size={20} />{r.name}</Stack> }, { key: 'size', header: 'Size', width: proportional(1, { minWidth: 70 }) }, { key: 'modified', header: 'Modified', width: proportional(1, { minWidth: 80 }) }]} />
         ) : (
-          <div className="tpl-files-grid">{files.map((f) => <Card key={f.id} padding={4}><Stack gap={2} align="center"><Icon name="File01" size={32} /><span className="tpl-text">{f.name}</span></Stack></Card>)}</div>
+          <div className="tpl-files-grid">{files.map((f) => <Card variant="surface" key={f.id} padding={4}><Stack gap={2} align="center"><Icon name="File01" size={32} /><span className="tpl-text">{f.name}</span></Stack></Card>)}</div>
         )}
         <Panel title={file ? file.name : 'Details'}>{file ? <Stack gap={2}><span className="tpl-meta">{`Size ${file.size}`}</span><span className="tpl-meta">{`Modified ${file.modified}`}</span><Button label="Download" variant="secondary" size="sm" /></Stack> : <span className="tpl-meta">Select a file to see its details</span>}</Panel>
       </div>

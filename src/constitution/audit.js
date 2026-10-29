@@ -94,6 +94,19 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     probe.remove();
     return c;
   })();
+  // D11: the resolved colors of the tokens; null when the tokens are not loaded (jsdom)
+  const tokenColor = (name) => {
+    const raw = win.getComputedStyle(doc.documentElement).getPropertyValue(name).trim();
+    if (!raw) return null;
+    const probe = doc.createElement('span');
+    probe.style.backgroundColor = raw;
+    doc.body.append(probe);
+    const c = win.getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return c;
+  };
+  const secondaryBg = tokenColor('--baseui-Background-Secondary');
+  const groundOk = new Set([tokenColor('--baseui-Background-Primary'), tokenColor('--baseui-Extensions-Background-Surface')]);
   const touch = options.touch ?? (win.innerWidth > 0 && win.innerWidth <= 860);
 
   for (const el of /** @type {any[]} */ (all)) {
@@ -123,6 +136,18 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     // C6: a leaf of text that ends with a period (the last sentence of a piece of text has none)
     if (hasText && el.children.length === 0 && /^(P|LI|SPAN|DIV|TD|TH|BUTTON|A|LABEL|H[1-6]|FIGCAPTION|CAPTION|DD|DT|SMALL|STRONG|EM|B|OUTPUT)$/.test(el.tagName) && /[^.\s]\.$/.test(own) && !/(\b(e\.g|i\.e|etc|vs)|\.\.)\.?$/i.test(own) && !/\s\p{L}\.$/u.test(own) && !el.closest('pre, code, kbd, textarea, [contenteditable], [data-constitution-example]')) {
       add('C6', el, `${describeEl(el)} ends with a period`);
+    }
+
+    // D11: a Secondary background on Primary or Surface only
+    if (secondaryBg && cs.backgroundColor === secondaryBg && cs.backgroundImage === 'none' && !el.closest('[data-constitution-example]')) {
+      let ground = null;
+      for (let node = el.parentElement; node && node.nodeType === 1; node = node.parentElement) {
+        const c = win.getComputedStyle(node);
+        if (c.backgroundImage !== 'none') break;
+        const k = parseColor(c.backgroundColor);
+        if (k && k.a === 1) { ground = c.backgroundColor; break; }
+      }
+      if (ground && !groundOk.has(ground)) add('D11', el, `${describeEl(el)} has Background-Secondary on ${ground}`);
     }
 
     // A7 images

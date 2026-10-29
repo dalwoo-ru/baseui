@@ -52,7 +52,7 @@ export function DocumentationCatalog() {
       <PageHeader title="Documentation" subtitle="Find what you need, or start from a category" />
       <Fluid min={260}>
         {CATEGORIES.map(([icon, title, text]) => (
-          <ClickableCard key={title} label={title} padding={5} onClick={() => {}}>
+          <ClickableCard variant="surface" key={title} label={title} padding={5} onClick={() => {}}>
             <Stack gap={2}><Icon name={icon} size={28} /><h2 className="tpl-h2">{title}</h2><p className="tpl-meta">{text}</p></Stack>
           </ClickableCard>
         ))}
@@ -68,8 +68,8 @@ export function DocumentationDesign() {
       <PageHeader title="Button" subtitle="Starts an action on the page" />
       <Panel title="Preview"><Stack direction="row" gap={3} wrap><Button label="Primary" variant="primary" /><Button label="Secondary" variant="secondary" /><Button label="Ghost" variant="ghost" /></Stack></Panel>
       <Fluid min={300}>
-        <Card padding={5}><Stack gap={2}><Badge variant="success" label="Do" /><p className="tpl-text">Use one primary button for the main action of a view</p></Stack></Card>
-        <Card padding={5}><Stack gap={2}><Badge variant="error" label="Don't" /><p className="tpl-text">Put several primary buttons side by side</p></Stack></Card>
+        <Card variant="surface" padding={5}><Stack gap={2}><Badge variant="success" label="Do" /><p className="tpl-text">Use one primary button for the main action of a view</p></Stack></Card>
+        <Card variant="surface" padding={5}><Stack gap={2}><Badge variant="error" label="Don't" /><p className="tpl-text">Put several primary buttons side by side</p></Stack></Card>
       </Fluid>
     </Page>
   );

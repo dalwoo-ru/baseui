@@ -37,7 +37,7 @@ export function Fluid({ min = 240, gap = 4, children, ...rest }) {
 export function Tile({ label, value, delta, tone, spark, footnote }) {
   const status = tone || (delta == null ? undefined : delta >= 0 ? 'success' : 'error');
   return (
-    <Card padding={4}>
+    <Card variant="surface" padding={4}>
       <Stack gap={1}>
         <span className="tpl-meta">{label}</span>
         <span className="tpl-figure">{value}</span>
@@ -98,7 +98,7 @@ export function HBars({ series }) {
 /** A card with a title row (and actions) over its content. */
 export function Panel({ title, subtitle, actions, padding = 4, children, ...rest }) {
   return (
-    <Card padding={padding} {...rest}>
+    <Card variant="surface" padding={padding} {...rest}>
       <Stack gap={4}>
         {(title || actions) && (
           <div className="tpl-panel__head">
