@@ -331,6 +331,8 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
   width: 100%;
   display: flex;
 }
+.type-setting p { margin: 0; }
+.type-setting p + p { margin-top: var(--para, 0); }
 .type-setting {
   margin: 0 0 var(--baseui-spacing-3);
   max-width: 70ch;

@@ -434,4 +434,9 @@
   --baseui-Typography-Text-14-Semi-Bold:600 14px / 20px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-14-Regular:400 14px / 20px var(--baseui-Typography-Font-Family);
   --baseui-Typography-Text-12-Regular:400 12px / 16px var(--baseui-Typography-Font-Family);
+  /* Space between two paragraphs set in a text style of that size (the weights share it): about half to 0.6 of the line height, on the 4px grid */
+  --baseui-Typography-Paragraph-20:16px;
+  --baseui-Typography-Paragraph-16:12px;
+  --baseui-Typography-Paragraph-14:12px;
+  --baseui-Typography-Paragraph-12:8px;
 }

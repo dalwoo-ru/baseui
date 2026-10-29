@@ -195,6 +195,28 @@
   font: var(--baseui-Typography-Text-12-Regular);
 }
 
+/* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */
+@utility paragraphs-20 {
+  & p + p {
+    margin-top: var(--baseui-Typography-Paragraph-20);
+  }
+}
+@utility paragraphs-16 {
+  & p + p {
+    margin-top: var(--baseui-Typography-Paragraph-16);
+  }
+}
+@utility paragraphs-14 {
+  & p + p {
+    margin-top: var(--baseui-Typography-Paragraph-14);
+  }
+}
+@utility paragraphs-12 {
+  & p + p {
+    margin-top: var(--baseui-Typography-Paragraph-12);
+  }
+}
+
 /* Tailwind's duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */
 @utility duration-150 {
   transition-duration: var(--baseui-duration-150);
