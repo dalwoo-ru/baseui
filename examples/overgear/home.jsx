@@ -117,7 +117,7 @@ export function Home() {
           options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
         />
         <div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div>
-        {list.length > 8 && <Button variant="primary" size="lg" textSize={16} width="100%" label={all ? 'Show less' : `Show all ${list.length}`} onClick={() => setAll(!all)} />}
+        {list.length > 8 && <Button variant="secondary" size="lg" textSize={16} width="100%" label={all ? 'Show less' : 'Show all'} onClick={() => setAll(!all)} />}
       </section>
       <Section title="Best deals" action={<Button variant="ghost" label="Explore all deals" onClick={() => go('/games/wow?s=hot')} />}>
         <div className="og-scroller">{OFFERS.filter((o) => o.badge).slice(0, 8).map((o) => <OfferCard key={o.id} offer={o} />)}</div>

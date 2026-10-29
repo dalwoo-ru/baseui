@@ -41,7 +41,7 @@ a { color: inherit; }
 .og-hero__ico.is-jump { animation-name: og-jump; animation-duration: calc(var(--baseui-duration-500) * 1.3); }
 .og-hero__rating { margin: 0; display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-grid { display: grid; gap: var(--baseui-spacing-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--og-min, 220px)), 1fr)); }
-.og-grid--games { --og-min: 156px; }
+.og-grid--games { --og-min: 156px; gap: var(--baseui-spacing-2); }
 .og-grid--cards { --og-min: 260px; }
 .og-grid--three { --og-min: 280px; }
 .og-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--baseui-spacing-8); align-items: start; }
