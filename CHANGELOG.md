@@ -1,5 +1,9 @@
 # Changelog
 
+## Bottom Bar: the active item on glass
+
+- With the glass on, the active pill of the bottom bar is a tint of the text color (16%, with a thin edge) instead of a gray that melts into the glass: it reads on any backdrop, in the light and the dark theme, and is not a bright fill.
+
 ## Icons: the standard stroke everywhere, no weight check
 
 - The outline `Icon` has the standard stroke (2) by default, in the bottom bar and everywhere. `weight="auto"` (the stroke follows the text) is opt-in only.
