@@ -3,12 +3,10 @@ import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
-import { Table, proportional } from '../../src/components/Table.jsx';
+import { Avatar } from '../../src/components/Avatar.jsx';
 import { TextField } from '../../src/components/TextField.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Status } from '../../src/components/Status.jsx';
-import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { ChoiceSheet } from '../../src/components/ChoiceSheet.jsx';
@@ -29,7 +27,7 @@ const keep = (key, v) => { try { localStorage.setItem(`baseui-overgear-${key}`, 
 const Value = ({ children }) => <span className="og-row og-row--nowrap">{children}<Icon name="ChevronRight" size={20} /></span>;
 
 /** What a visitor can set before logging in: the currency, the language, and the way to the support. */
-function Preferences() {
+function Preferences({ children }) {
   const [currency, setCurrency] = useState(() => kept('currency', 'USD'));
   const [language, setLanguage] = useState(() => kept('language', 'English'));
   const [sheet, setSheet] = useState(null);
@@ -40,6 +38,7 @@ function Preferences() {
         <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={<Value>{currency}</Value>}>Currency</ListItem>
         <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={<Value>{language}</Value>}>Language</ListItem>
         <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')} details={<Value />}>Support</ListItem>
+        {children}
       </List>
       <ChoiceSheet open={sheet === 'currency'} title="Currency" options={CURRENCIES} value={currency} commitOnSelect action="close" onCommit={pick('currency', setCurrency)} onOpenChange={(o) => !o && setSheet(null)} />
       <ChoiceSheet open={sheet === 'language'} title="Language" options={LANGUAGES} value={language} commitOnSelect action="close" onCommit={pick('language', setLanguage)} onOpenChange={(o) => !o && setSheet(null)} />
@@ -47,8 +46,8 @@ function Preferences() {
   );
 }
 
-/** The account: orders, the wishlist and the settings. */
-export function Account({ tab = 'orders', onLogin }) {
+/** The account: a list like the profile of the real service. The orders, the wishlist and the settings are screens behind its rows. */
+export function Account({ tab, onLogin }) {
   const store = useStore();
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
@@ -64,37 +63,53 @@ export function Account({ tab = 'orders', onLogin }) {
     );
   }
   const wished = store.wishlist.map(offerOf).filter(Boolean);
+  const out = () => { store.logout(); go('/'); };
+  if (!tab) {
+    return (
+      <Page>
+        <div className="og-stack og-stack--lg">
+          <h1 className="og-title">Account</h1>
+          <List aria-label="Profile">
+            <ListItem avatar={<Avatar name={store.user.name} size="lg" />} subtitle={store.user.email} onClick={() => go('/account?tab=settings')} details={<Value />}>{store.user.name}</ListItem>
+          </List>
+          <List aria-label="Account">
+            <ListItem icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} details={<Value>{store.orders.length}</Value>}>My orders</ListItem>
+            <ListItem icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} details={<Value>{wished.length}</Value>}>Wishlist</ListItem>
+            <ListItem icon={<Icon name="Settings01" size={24} />} onClick={() => go('/account?tab=settings')} details={<Value />}>Settings</ListItem>
+          </List>
+          <Preferences>
+            <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={out}>Log out</ListItem>
+          </Preferences>
+        </div>
+      </Page>
+    );
+  }
+  const titles = { orders: 'My orders', wishlist: 'Wishlist', settings: 'Settings' };
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account' }]} title={`Hello, ${store.user.name}`} />
-      <Preferences />
-      <Tabs value={tab} onValueChange={(v) => go(`/account?tab=${v}`)}>
-        <TabList label="Account"><Tab value="orders" counter={store.orders.length}>Orders</Tab><Tab value="wishlist" counter={wished.length}>Wishlist</Tab><Tab value="settings">Settings</Tab></TabList>
-        <TabPanel value="orders">
-          <div className="og-table-wrap">
-            <Table data={store.orders} rowKey="id" caption="Orders" columns={[
-              { key: 'id', header: 'Order', width: proportional(1, { minWidth: 110 }) },
-              { key: 'date', header: 'Date', width: proportional(1, { minWidth: 110 }), renderCell: (o) => dateOf(o.date) },
-              { key: 'items', header: 'Items', width: proportional(3, { minWidth: 180 }), renderCell: (o) => o.items.map((i) => i.title).join(', ') },
-              { key: 'status', header: 'Status', width: proportional(1, { minWidth: 100 }), renderCell: (o) => <Badge variant={STATUS[o.status] || 'secondary'} label={o.status} /> },
-              { key: 'total', header: 'Total', width: proportional(1, { minWidth: 90 }), renderCell: (o) => money(o.total) },
-            ]} />
+      <PageHead crumbs={[{ label: 'Account', href: '#/account' }, { label: titles[tab] || 'Account' }]} title={titles[tab] || 'Account'} />
+      {tab === 'orders' && (
+        store.orders.length ? (
+          <List aria-label="Orders">
+            {store.orders.map((o) => (
+              <ListItem key={o.id} overline={`${o.id} · ${dateOf(o.date)}`} subtitle={o.items.map((i) => i.title).join(', ')} details={<Badge variant={STATUS[o.status] || 'secondary'} label={o.status} />}>{money(o.total)}</ListItem>
+            ))}
+          </List>
+        ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
+      )}
+      {tab === 'wishlist' && (
+        wished.length ? <div className="og-grid og-grid--cards">{wished.map((o) => <OfferCard key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
+      )}
+      {tab === 'settings' && (
+        <Card variant="surface" padding={5}>
+          <div className="og-stack" style={{ maxWidth: 480 }}>
+            <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+            <TextField label="Email" value={store.user.email} disabled />
+            <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
+            <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={out} /></div>
           </div>
-        </TabPanel>
-        <TabPanel value="wishlist">
-          {wished.length ? <div className="og-grid og-grid--cards">{wished.map((o) => <OfferCard key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />}
-        </TabPanel>
-        <TabPanel value="settings">
-          <Card variant="surface" padding={5}>
-            <div className="og-stack" style={{ maxWidth: 480 }}>
-              <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-              <TextField label="Email" value={store.user.email} disabled />
-              <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
-              <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={() => { store.logout(); go('/'); }} /></div>
-            </div>
-          </Card>
-        </TabPanel>
-      </Tabs>
+        </Card>
+      )}
     </Page>
   );
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the account is a list
+
+- After the login the account is one list like the profile of the real service: the profile, My orders, Wishlist, Settings, Currency, Language, Support and Log out. Orders, wishlist and settings are screens behind the rows; the table of orders is replaced by a list.
+
 ## Overgear: a title over the login button, the list after the login
 
 - The account screen before the login has the title Account over the button, and the list is close under the button.
