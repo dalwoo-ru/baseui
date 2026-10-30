@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the number of purchases instead of the time on the offer cards
+
+- The tiles and cards of the offers show how many times the offer was bought ("1.2K sold") instead of the delivery time. The time stays on the page of the offer.
+
 ## Overgear: the heart moves when it is tapped
 
 - A tap on the heart plays a short move: a pop when it fills and a quiet shrink when it empties. It follows the animation setting of the theme.

@@ -168,6 +168,9 @@ export const MORE_OFFERS = [
 ];
 
 OFFERS.push(...MORE_OFFERS);
+// how many times an offer was bought (invented, grows with its reviews)
+OFFERS.forEach((o, i) => { o.sold = Math.round(o.reviews * (5 + (i % 4) * 1.5)) + 40; });
+export const sold = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}K` : String(n));
 export const offerOf = (id) => OFFERS.find((x) => x.id === id);
 
 export const REGIONS = ['EU', 'US'];

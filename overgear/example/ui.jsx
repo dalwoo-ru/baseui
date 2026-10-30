@@ -8,7 +8,7 @@ import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
-import { money, gameOf, GAME_TILES, EMOJI } from './data.js';
+import { money, gameOf, GAME_TILES, EMOJI, sold } from './data.js';
 
 const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'info', Bundle: 'info', Seasonal: 'warning' };
@@ -117,7 +117,7 @@ export function OfferCard({ offer }) {
         <span className="og-stack--tight og-stack">
           <span className="og-row og-row--between">
             {offer.badge ? <Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} label={offer.badge} /> : <span />}
-            <span className="og-meta">{offer.eta}</span>
+            <span className="og-meta">{`${sold(offer.sold)} sold`}</span>
           </span>
           <span className="og-h3">{offer.title}</span>
           <ul className="og-bullets">
@@ -153,7 +153,7 @@ export function OfferTile({ offer }) {
         <span className="og-tile-offer__body" data-spacing-ignore="">
           <span className="og-price og-price--sm">{money(offer.price)}</span>
           <span className="og-tile-offer__title">{offer.title}</span>
-          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{offer.eta}</span></span>
+          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{`${sold(offer.sold)} sold`}</span></span>
         </span>
       </span>
     </ClickableCard>
