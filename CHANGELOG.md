@@ -3,7 +3,7 @@
 ## Overgear offer page: back to the plain header, a smaller picture
 
 - The card under the header is gone (the previous change is reverted): the header is as before, with the picture before the title.
-- The square picture is smaller: 64px (48px on a phone), was 96px (72px).
+- The square picture is smaller: 80px (60px on a phone), was 96px (72px).
 
 ## Overgear offer page: a square picture in the header
 
