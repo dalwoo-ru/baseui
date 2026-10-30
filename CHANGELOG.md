@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the game tiles have one radius, the two rows end at the same place
+
+- The picture of a game tile had the radius 12 inside a card of 20, so the corners on the side of the picture were different from the corners on the other side. The tile has the radius of its card now.
+- The top row of the tiles was 10px shorter than the bottom one: both rows are 1208px wide.
+
 ## Overgear desktop: catalog button, a two-line headline, trust line, whole rows, game pictures
 
 - The desktop header has a Catalog button before the search: a menu of the groups of games.
