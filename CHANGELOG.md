@@ -1,5 +1,10 @@
 # Changelog
 
+## Header 56, a bigger headline and headings on the desktop home page, the Popular tag
+
+- A new size of the header scale: **Header 56** (56px / 60px, the space between two paragraphs 24px), the next after Header 48; it is in `tokens.css`, the Tailwind theme and the typography pages.
+- Overgear desktop: the headline of the home page is Header 56, the headings of the sections (Popular products and the ones below) are one size up (Header 28 instead of Header 24); the World of Warcraft tile of the games block has the tag Popular at the bottom left, under the name.
+
 ## Overgear: every page title is 40px on a desktop
 
 - The `big` flag of the page head is gone: the title of every page of the example is 40px on a desktop (28px on a phone, as before), with no condition.

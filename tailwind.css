@@ -149,6 +149,9 @@
 }
 
 /* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */
+@utility type-header-56 {
+  font: var(--baseui-Typography-Header-56);
+}
 @utility type-header-48 {
   font: var(--baseui-Typography-Header-48);
 }
@@ -199,6 +202,11 @@
 }
 
 /* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */
+@utility paragraphs-header-56 {
+  & p + p {
+    margin-top: var(--baseui-Typography-Paragraph-Header-56);
+  }
+}
 @utility paragraphs-header-48 {
   & p + p {
     margin-top: var(--baseui-Typography-Paragraph-Header-48);

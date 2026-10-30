@@ -87,6 +87,8 @@ export const GAME_TILES = {
   "ea-sports-fc": "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Soccer%20ball/3D/soccer_ball_3d.png"
 };
 // the widths differ from row to row, so the edges of the tiles do not line up: the rows stagger
+// a tag at the bottom left of a game tile
+export const GAME_TAGS = { wow: 'Popular' };
 export const TILE_ROWS = [
   [['wow', 200], ['diablo-4', 140], ['poe-2', 190], ['ffxiv', 160], ['lost-ark', 130], ['last-epoch', 180], ['genshin-impact', 160]],
   [['call-of-duty', 150], ['d2', 190], ['valorant', 140], ['cs2', 170], ['fortnite', 210], ['apex', 140], ['eft', 160]],
