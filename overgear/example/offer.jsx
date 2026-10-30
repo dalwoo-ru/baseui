@@ -1,5 +1,4 @@
 import { useState } from '../../src/react.js';
-import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -16,7 +15,7 @@ import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf, sold } from './data.js';
-import { Page, Section, OfferListing, Stars, WishButton } from './ui.jsx';
+import { Page, PageHead, Section, OfferListing, Stars, WishButton } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -53,24 +52,16 @@ export function Offer({ id }) {
   };
   const related = OFFERS.filter((o) => o.service === offer.service && o.id !== offer.id).slice(0, 3);
   return (
-    <Page crumbs>
-      <div className="og-stack og-stack--crumbs">
-        <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} />
-        <div className="og-split og-split--right">
+    <Page>
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
+        <div className="og-row">
+          {offer.badge && <Badge variant="info" label={offer.badge} />}
+          <Stars value={offer.rating} reviews={offer.reviews} size="md" />
+          <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} sold`}</span></span>
+        </div>
+      </PageHead>
+      <div className="og-split og-split--right">
         <div className="og-stack og-stack--xl">
-          <Card variant="surface" padding={5}>
-            <div className="og-head-row">
-              <div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>
-              <div className="og-stack og-stack--hair">
-                <h1 className="og-title">{offer.title}</h1>
-                <div className="og-row">
-                  {offer.badge && <Badge variant="info" label={offer.badge} />}
-                  <Stars value={offer.rating} reviews={offer.reviews} size="md" />
-                  <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} sold`}</span></span>
-                </div>
-              </div>
-            </div>
-          </Card>
           <Card variant="surface" padding={5}>
             <div className="og-stack og-stack--lg">
                 <SegmentedControl label="Difficulty" fullWidth size="sm" value={difficulty} onValueChange={setDifficulty} items={DIFFICULTY.map((d) => ({ value: d.value, label: d.label }))} />
@@ -119,7 +110,6 @@ export function Offer({ id }) {
               </ul>
             </div>
           </Card>
-        </div>
         </div>
       </div>
       {related.length > 0 && <Section title="Similar offers"><OfferListing offers={related} /></Section>}
