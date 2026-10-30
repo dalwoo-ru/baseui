@@ -7,7 +7,7 @@ import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
-import { money, gameOf, GAME_TILES, COVER_TINT, EMOJI } from './data.js';
+import { money, gameOf, GAME_TILES, EMOJI } from './data.js';
 
 const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'info', Bundle: 'info', Seasonal: 'warning' };
@@ -47,7 +47,7 @@ export function GameChip({ slug, width }) {
   const game = gameOf(slug);
   return (
     <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/games/${slug}`)} style={{ width, flex: 'none' }}>
-      <span className="og-gchip" style={COVER_TINT[slug] ? { '--c1': COVER_TINT[slug] } : undefined}>
+      <span className="og-gchip" data-tone={game.tone}>
         <span className="og-gchip__name">{game.name}</span>
         {game.cover && <img className="og-gchip__art" src={game.cover} alt="" loading="lazy" draggable="false" />}
       </span>
