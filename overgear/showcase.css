@@ -3,12 +3,18 @@
 body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); -webkit-font-smoothing: antialiased; }
 .ov { max-width: 1120px; margin: 0 auto; padding: var(--baseui-spacing-8) var(--baseui-spacing-6) var(--baseui-spacing-16); display: flex; flex-direction: column; gap: var(--baseui-spacing-10); }
 .ov-head { display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
-.ov-head__text { display: flex; flex-direction: column; gap: var(--baseui-spacing-3); }
+.ov-head__text { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
+.ov-head__title { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); }
+.ov-head__main { display: flex; flex-direction: column; }
 .ov-eyebrow { margin: 0; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); text-transform: uppercase; letter-spacing: 0.04em; }
 .ov-title { margin: 0; font: var(--baseui-Typography-Header-40); font-family: var(--baseui-Typography-Headline-Font-Family); }
 .ov-lead { margin: 0; max-width: 64ch; font: var(--baseui-Typography-Text-16-Regular); }
 .ov-actions { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-3); }
-.ov-section { display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
+.ov-section { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
+.ov-section:has(> .ov-section__head) { gap: var(--bui-rel-group); }
+.ov-section__head { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
+/* the text under a heading of a section is main text: 16px in the primary color; the quiet 14px note is for the hints inside a row */
+.ov-section__head > .ov-note, .ov-section > .ov-note { font: var(--baseui-Typography-Text-16-Regular); color: var(--baseui-Text-and-Icon-Primary); max-width: 72ch; }
 .ov-h2 { margin: 0; font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); }
 .ov-note { margin: 0; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
 .ov-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--baseui-spacing-4); }
@@ -28,7 +34,7 @@ body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: va
 /* Typography page */
 .ov-type-big { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; }
 .ov-type-alphabet { margin: 0; font: var(--baseui-Typography-Text-20-Regular); overflow-wrap: anywhere; }
-.ov-type-weights { display: grid; gap: var(--baseui-spacing-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.ov-type-weights { display: grid; gap: var(--baseui-spacing-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .ov-type-weight { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); }
 .ov-type-list { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); }
 .ov-type-row { border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-xl); padding-inline: var(--baseui-spacing-4); }

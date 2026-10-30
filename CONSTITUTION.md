@@ -300,11 +300,11 @@ The eye knows where to go first and what belongs together
 
 ### H2 Readable type (must)
 
-- **Do:** Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only
-- **Don't:** set text below 12px, or in uppercase for whole sentences
+- **Do:** Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only. The text right under a heading of 24px or more (a description, a lead) is 16px or more and in the primary color
+- **Don't:** set text below 12px, or in uppercase for whole sentences, and do not put a small quiet note under a big heading: it detaches from the heading and gets skipped
 - **Why:** Small type is the first thing to fail on a phone and for older eyes
 - **Source:** Design critique: accessibility; found by `auditConstitution()`
-- **Requests that lead here:** tiny text; 10px; 11px; small print everywhere; all caps paragraph
+- **Requests that lead here:** tiny text; 10px; 11px; small print everywhere; all caps paragraph; a small gray line under the title
 
 ### H3 Proximity (should)
 

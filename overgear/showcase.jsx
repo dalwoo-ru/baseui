@@ -137,8 +137,10 @@ function Colors() {
         </div>
       </section>
       <section className="ov-section">
-        <h2 className="ov-h2">What the dark theme changes</h2>
-        <p className="ov-note">The tokens of the dark theme that Overgear sets in overgear/overgear.css, against the default dark theme</p>
+        <div className="ov-section__head">
+          <h2 className="ov-h2">What the dark theme changes</h2>
+          <p className="ov-note">The tokens of the dark theme that Overgear sets in overgear/overgear.css, against the default dark theme</p>
+        </div>
         <Changes />
       </section>
     </>
@@ -157,15 +159,19 @@ function App() {
     <main className="ov">
       <header className="ov-head">
         <div className="ov-head__text">
-          <p className="ov-eyebrow">Overgear showcase</p>
-          <h1 className="ov-title">{title}</h1>
-          <p className="ov-lead">
-            {page === 'theme'
-              ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
-              : page === 'colors'
-              ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
-              : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
-          </p>
+          <div className="ov-head__title">
+            <p className="ov-eyebrow">Overgear showcase</p>
+            <h1 className="ov-title">{title}</h1>
+          </div>
+          <div className="ov-head__main">
+            <p className="ov-lead">
+              {page === 'theme'
+                ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
+                : page === 'colors'
+                ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
+                : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
+            </p>
+          </div>
         </div>
         <div className="ov-actions">
           <Button variant="primary" label="Open the example" href="example/" />

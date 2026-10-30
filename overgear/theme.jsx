@@ -21,7 +21,7 @@ function Row({ title, hint, children }) {
     <div className="ov-setting">
       <div className="ov-setting__text">
         <span className="ov-setting__title">{title}</span>
-        <span className="ov-note">{hint}</span>
+        <span className="ov-note ov-setting__caption">{hint}</span>
       </div>
       <div className="ov-setting__control">{children}</div>
     </div>
@@ -41,8 +41,10 @@ export function Theme() {
   return (
     <>
       <section className="ov-section">
-        <h2 className="ov-h2">Settings</h2>
-        <p className="ov-note">They apply at once to this showcase and to the example, and are kept on this device. The documentation site has its own theme</p>
+        <div className="ov-section__head">
+          <h2 className="ov-h2">Settings</h2>
+          <p className="ov-note">They apply at once to this showcase and to the example, and are kept on this device. The documentation site has its own theme</p>
+        </div>
         <div className="ov-settings">
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or pills">
             <SegmentedControl label="Shape" items={seg(['rounded', 'circle'])} value={theme.shape} onValueChange={(shape) => set({ shape })} />
@@ -71,8 +73,10 @@ export function Theme() {
         </div>
       </section>
       <section className="ov-section">
-        <h2 className="ov-h2">Elements with settings of their own</h2>
-        <p className="ov-note">These elements keep their own floating and glass whatever the theme says. Switch one off and it follows the theme settings above</p>
+        <div className="ov-section__head">
+          <h2 className="ov-h2">Elements with settings of their own</h2>
+          <p className="ov-note">These elements keep their own floating and glass whatever the theme says. Switch one off and it follows the theme settings above</p>
+        </div>
         <div className="ov-settings">
           <Row title="Bottom bar" hint="Floating, with glass: separate rounded pieces over a blurred gradient">
             <Switch label="Own settings" checked={local.bottombar} onCheckedChange={(bottombar) => setLocal({ bottombar })} />

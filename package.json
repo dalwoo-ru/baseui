@@ -79,6 +79,8 @@
     "prepack": "npm run build",
     "typecheck": "node tools/typecheck.mjs",
     "tailwind": "node tools/build-tailwind.mjs",
-    "constitution": "node tools/build-constitution.mjs"
+    "constitution": "node tools/build-constitution.mjs",
+    "check:constitution": "node tools/check-constitution.mjs",
+    "check:spacing": "node tools/check-spacing.mjs"
   }
 }

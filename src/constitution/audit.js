@@ -233,6 +233,17 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     else if (own.color !== around.color) add('D16', a, `${describeEl(a)} in text is not in the color of the text around it`);
   }
 
+  // H2: the text right under a big heading is 16px or more (a 14px note under a 28px title looks detached and is easy to skip)
+  for (const h of /** @type {any[]} */ ([...root.querySelectorAll('h1, h2, h3, [role="heading"]')])) {
+    if (!visible(h, win) || h.closest('[data-constitution-example]')) continue;
+    const headSize = parseFloat(win.getComputedStyle(h).fontSize);
+    const next = h.nextElementSibling;
+    if (!(headSize >= 24) || !next || !['P', 'DIV', 'SPAN'].includes(next.tagName) || !visible(next, win)) continue;
+    const own = [...next.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').replace(/\s+/g, ' ').trim();
+    const size = parseFloat(win.getComputedStyle(next).fontSize);
+    if (own.length >= 40 && size < 16) add('H2', next, `${describeEl(next)} is ${size}px under a ${headSize}px heading`);
+  }
+
   // A9 structure: one h1, no skipped levels
   const headings = [...root.querySelectorAll('h1, h2, h3, h4, h5, h6, [role="heading"]')].filter((h) => visible(h, win));
   const level = (h) => Number(h.tagName[1]) || Number(h.getAttribute('aria-level')) || 2;

@@ -1,5 +1,12 @@
 # Changelog
 
+## The showcase text under a heading, and checks so it does not happen again
+
+- **The bug:** on the Overgear showcase a 14px secondary note sat 26px under a 24px heading, so it looked detached, quiet and too small. Now the text under a section heading is 16px in the primary color, 16px from its heading (a `ov-section__head` group), with 24px to the content; the quiet 14px text stays for the hints inside a setting row. The page header is regrouped (the eyebrow and the title together, the lead under them) and the rows of the weights are 12px apart.
+- **Spacing check** (`tools/check-spacing.mjs`) now sweeps the three pages of the showcase by default too: it already knew this pattern (`drift`), it just never looked at these pages.
+- **New `tools/check-constitution.mjs`** (also `npm run check:constitution`): runs the audit of the rules marked check: auto in a real browser on Overgear's pages, wide and narrow. On the old code it reported the secondary 104-character note (H5).
+- **Rule H2 (Readable type)** and its audit got a new line: the text right under a heading of 24px or more is 16px or more and in the primary color; the audit reports a smaller text under a big heading. CONSTITUTION.md and AGENTS.md are regenerated.
+
 ## Overgear showcase: the blue cast on the Theme page, tabs Theme, Typography, Colors
 
 - The setting **Blue cast** (1 to 5) is a row of the Theme page, between Glass and Brand; the Colors page no longer has it (it shows the palette as the theme sets it).

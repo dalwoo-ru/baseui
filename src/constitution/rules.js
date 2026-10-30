@@ -261,11 +261,11 @@ export const RULES = [
   },
   {
     id: 'H2', category: 'H', level: 'must', title: 'Readable type',
-    do: 'Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only',
-    dont: 'Do not set text below 12px, or in uppercase for whole sentences',
+    do: 'Use the Typography tokens. Body text is 14px or more (16px for reading); 12px is the floor, for captions only. The text right under a heading of 24px or more (a description, a lead) is 16px or more and in the primary color',
+    dont: 'Do not set text below 12px, or in uppercase for whole sentences, and do not put a small quiet note under a big heading: it detaches from the heading and gets skipped',
     why: 'Small type is the first thing to fail on a phone and for older eyes',
     source: 'Design critique: accessibility', check: 'auto',
-    signals: ['tiny text', '10px', '11px', 'small print everywhere', 'all caps paragraph'],
+    signals: ['tiny text', '10px', '11px', 'small print everywhere', 'all caps paragraph', 'a small gray line under the title'],
   },
   {
     id: 'H3', category: 'H', level: 'should', title: 'Proximity',
