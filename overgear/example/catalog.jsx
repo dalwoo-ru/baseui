@@ -88,7 +88,6 @@ export function CatalogColumns({ slug, onChoose, select }) {
         <div className="og-catalog__find">
           <TextField type="search" size="sm" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
           <Dropdown
-            glass
             placement="bottom-end"
             label="Sort games"
             value={sort}

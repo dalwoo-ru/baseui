@@ -3,7 +3,7 @@
 // One convention for every setting: the theme writes it on <html> as a data attribute (data-motion, data-glass, data-floating),
 // and a component that overrides it with a prop writes the same attribute on its own root, or on its floating panel:
 //   motion   'off' | 'basic' | 'enhanced'  → data-motion   (CSS: --bui-fx is 1 only in enhanced; off stops transitions and animations)
-//   glass    true | false                  → data-glass="on" | "off"
+//   glass    true | false | 'dropdowns'    → data-glass="on" | "off" | "dropdowns" (the theme can ask for the glass of dropdown menus only; a component's prop is only true or false)
 //   floating true | false                  → the floating layout of the bars and the dialog (a class of the component; read with useFloating)
 import { React, useState, useEffect, useRef, useCallback } from './react.js';
 

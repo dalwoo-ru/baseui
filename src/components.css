@@ -2784,7 +2784,7 @@ textarea.bui-input {
 }
 
 /* ---------- Glass ----------
-   Translucent surfaces that blur what is behind them. [data-glass="on"] on <html> turns it on for the theme; the glass prop of a component
+   Translucent surfaces that blur what is behind them. [data-glass="on"] on <html> turns it on for the theme ([data-glass="dropdowns"] only for the menus of dropdowns); the glass prop of a component
    writes the same attribute on the component ("on" or "off"). Three kinds, all with the same blur:
    - bars that sit in the flow (navbar, bottom bar): filled with the PAGE color, so while nothing is under them they look exactly like no glass,
      and the page shows through only when content scrolls beneath;
@@ -2807,7 +2807,7 @@ textarea.bui-input {
   background: color-mix(in srgb, var(--baseui-Background-Primary) var(--bui-glass-fill), transparent);
   -webkit-backdrop-filter: var(--bui-glass-blur); backdrop-filter: var(--bui-glass-blur);
 }
-:is([data-glass="on"] :is(.bui-popover__panel, .bui-dropdown, [data-slot="dropdown-popup"], [data-slot="modal"], .bui-toast):not([data-glass="off"]), :is(.bui-popover__panel, .bui-dropdown, [data-slot="dropdown-popup"], [data-slot="modal"], .bui-toast)[data-glass="on"]):not(.bui-toast--inverse) {
+:is([data-glass="on"] :is(.bui-popover__panel, .bui-dropdown, [data-slot="dropdown-popup"], [data-slot="modal"], .bui-toast):not([data-glass="off"]), [data-glass="dropdowns"] :is(.bui-dropdown, [data-slot="dropdown-popup"]):not([data-glass="off"]), :is(.bui-popover__panel, .bui-dropdown, [data-slot="dropdown-popup"], [data-slot="modal"], .bui-toast)[data-glass="on"]):not(.bui-toast--inverse) {
   background: color-mix(in srgb, var(--baseui-Extensions-Background-Surface) var(--bui-glass-fill), transparent);
   -webkit-backdrop-filter: var(--bui-glass-blur); backdrop-filter: var(--bui-glass-blur);
 }

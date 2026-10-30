@@ -15,7 +15,7 @@ import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
 import { Info } from './info.jsx';
 
-// Overgear has no floating bars and no glass but the bottom bar, which asks for both itself
+// Overgear has no floating bars and no glass but the dropdown menus (the theme asks for them) and the bottom bar, which asks for both itself
 // Enhanced animations are the default of Overgear: set once for a browser (so a stored basic setting is lifted), then the Theme page is free to change it
 try {
   if (!localStorage.getItem('baseui-overgear-motion-default')) {
@@ -23,7 +23,7 @@ try {
     localStorage.setItem('baseui-overgear-motion-default', '1');
   }
 } catch { /* a browser without storage keeps what it has */ }
-startTheme('baseui-overgear-theme', { floating: false, glass: false });
+startTheme('baseui-overgear-theme', { floating: false, glass: 'dropdowns' });
 
 function Body({ route, onLogin, mobile }) {
   const [first, second, third] = route.parts;

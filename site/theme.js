@@ -81,7 +81,7 @@ export function applyTheme(t) {
   loadFont(t.headingFont, head); loadFont(t.textFont, text);
   set('--baseui-Typography-Headline-Font-Family', family(t.headingFont, head));
   set('--baseui-Typography-Font-Family', family(t.textFont, text));
-  root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass ? 'on' : 'off';
+  root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass === 'dropdowns' ? 'dropdowns' : t.glass ? 'on' : 'off';
 }
 
 /** Applies the stored theme now (with `force` laid over it, for the settings a product fixes itself) and again when the light/dark theme changes (the brand text color depends on it). */

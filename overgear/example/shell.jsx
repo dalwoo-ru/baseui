@@ -91,7 +91,6 @@ function Account({ onLogin }) {
   return (
     <>
       <Dropdown
-        glass
         label="Profile"
         placement="bottom-end"
         selectable={false}

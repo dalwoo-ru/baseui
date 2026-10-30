@@ -1,5 +1,10 @@
 # Changelog
 
+## Glass for the dropdowns at the level of the theme
+
+- The `glass` setting of the theme can be `'dropdowns'`: `<html data-glass="dropdowns">` makes the menus of every `Dropdown` (and so of every trigger that opens one) translucent and blurred, and nothing else. `true` and `false` work as before; the `glass` prop of a component still overrides the theme.
+- Overgear asks for it (`glass: 'dropdowns'`), so the three per-component `glass` props of the example are gone and any new dropdown has the glass without asking. The bottom bar still asks for its glass itself.
+
 ## Overgear: glass on the dropdowns
 
 - The three dropdowns of the example (the sort chip, the sort button of the catalog, the account menu) are translucent and blurred (`glass`), although the theme keeps glass off everywhere else.

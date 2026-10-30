@@ -13,8 +13,8 @@ import { applyTheme, saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTION
 export const COOKIE = 'baseui-overgear-theme';
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
 const START = { ...DEFAULT, motion: 'enhanced' };
-/** Floating bars and glass are off in Overgear, except the bottom bar of the example, which asks for them itself. */
-export const FORCED = { floating: false, glass: false };
+/** Floating bars are off in Overgear and glass is only for the menus of dropdowns (the theme asks for it); the bottom bar of the example asks for both itself. */
+export const FORCED = { floating: false, glass: 'dropdowns' };
 
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
