@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear game chips: 14px name on a desktop, the picture grows on hover
+
+- On a desktop the name of a game chip is 14px (12px on a phone); on hover the picture grows 8% (only where hover exists, with the motion token).
+
 ## Overgear footer: social icons are Icon Buttons
 
 - The social links are the `IconButton` component (secondary, sm, as links with a label and a tooltip); the marks are inline SVG in the text color, so the `assets/social` files are removed.

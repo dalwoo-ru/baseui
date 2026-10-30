@@ -220,3 +220,8 @@ a { color: inherit; }
 .og-footer__bottom .og-pay img { height: 24px; }
 .og-social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--baseui-spacing-2); }
 .og-footer .og-links { font: var(--baseui-Typography-Text-12-Regular); }
+
+/* desktop: a 14px name on the game chips, the picture grows a little on hover */
+.og:not(.og--mobile) .og-gchip__name { font: var(--baseui-Typography-Text-14-Semi-Bold); }
+.og-gchip__art { transform-origin: right center; transition: transform var(--baseui-duration-300) var(--baseui-ease-out); }
+@media (hover: hover) { .bui-card:hover .og-gchip__art { transform: scale(1.08); } }
