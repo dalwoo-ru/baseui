@@ -1,5 +1,9 @@
 # Changelog
 
+## Navbar: pinned to the top
+
+- The `Navbar` is `position: sticky; top: 0` (as the bottom bar is sticky at the bottom): it stays in view while the screen scrolls, in every product, not only in the example. Rule H7 says so. Checked in the Overgear mobile checkout: after scrolling 600px the bar is still at the top.
+
 ## Overgear mobile checkout: a navbar
 
 - On a phone the checkout has no logo and no "Secure Checkout" heading: it starts with the Navbar of the system (a back button and the title "Checkout") across the whole width, outside the padded page. The desktop checkout is as before.

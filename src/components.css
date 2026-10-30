@@ -1420,7 +1420,8 @@
 .bui-list__control .bui-checkbox__indicator svg { width: 16px; height: 16px; }
 
 /* ---------- Mobile navigation: Navbar, Bottom Bar ---------- */
-.bui-navbar { position: relative; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--baseui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-page-pad, var(--baseui-spacing-4)); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); }
+/* the navbar is pinned to the top of its screen (sticky: it stays in view while the page scrolls, and sits in the flow, as the bottom bar does at the bottom) */
+.bui-navbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--baseui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-page-pad, var(--baseui-spacing-4)); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); }
 .bui-navbar__side { display: flex; align-items: center; gap: var(--baseui-spacing-1); }
 .bui-navbar__side--end { justify-content: flex-end; }
 /* the icon of the edge buttons stands on the margin of the content: the button (48px, icon 24px) reaches 12px past it */
