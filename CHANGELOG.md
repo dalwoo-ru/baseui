@@ -1,5 +1,10 @@
 # Changelog
 
+## Status: a neutral info icon; Overgear: the same breadcrumbs on every game page
+
+- `Status` with the default `neutral` state shows the info icon (an "i" in a circle), not the inbox: the box is no longer pulled into every empty state. A different icon is still set with `icon`. The story snapshot and the registry are updated.
+- A game page that has no offers yet (Valorant and the others) now has the same top padding as the other pages with breadcrumbs, so the crumbs no longer jump by 4px. `Page` got a `crumbs` prop for a page whose crumbs are not a `PageHead`.
+
 ## Dropdowns and popovers: left edge by default, right edge when it does not fit
 
 - The panel of a Dropdown or a Popover (`useAnchoredPosition`) is aligned with the left edge of its trigger by default. When it does not fit into the window that way it is aligned with the right edge of the trigger (and the other way round for `-end`). It is never centered or shifted by some pixels; only when neither alignment fits is it kept inside the window.

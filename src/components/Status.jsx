@@ -4,7 +4,7 @@ import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 
 const PRESETS = {
-  neutral: { icon: 'inbox', title: 'Nothing here yet', description: 'When something is added, it will show up here' },
+  neutral: { icon: 'info', title: 'Nothing here yet', description: 'When something is added, it will show up here' },
   accent: { icon: 'info', title: 'Good to know', description: 'Some information about this view' },
   success: { icon: 'success', title: 'All done', description: 'Everything went through' },
   warning: { icon: 'warning', title: 'Heads up', description: 'Check this before you continue' },

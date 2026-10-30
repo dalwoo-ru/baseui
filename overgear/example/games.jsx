@@ -71,9 +71,11 @@ export function Game({ slug, service = 'hot' }) {
   if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/catalog')} /></Page>;
   if (game.category !== 'World of Warcraft') {
     return (
-      <Page>
-        <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: game.name }]} />
-        <Status status="neutral" title={`${game.name} offers are on the way`} description="This example has the full catalog for World of Warcraft only" actionLabel="Open World of Warcraft" onAction={() => go('/games/wow')} />
+      <Page crumbs>
+        <div className="og-stack og-stack--crumbs">
+          <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: game.name }]} />
+          <Status status="neutral" title={`${game.name} offers are on the way`} description="This example has the full catalog for World of Warcraft only" actionLabel="Open World of Warcraft" onAction={() => go('/games/wow')} />
+        </div>
       </Page>
     );
   }
