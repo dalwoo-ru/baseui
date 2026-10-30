@@ -41,3 +41,10 @@ body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: va
 .ov-type-setting p { margin: 0; }
 .ov-type-setting p + p { margin-top: var(--para, 0); }
 @media (max-width: 767px) { .ov-type-meta { display: none; } .ov-type-big { font-size: 88px; } }
+
+/* Theme page */
+.ov-settings { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); }
+.ov-setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--baseui-spacing-6); }
+.ov-setting__text { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); }
+.ov-setting__title { font: var(--baseui-Typography-Text-16-Semi-Bold); }
+@media (max-width: 767px) { .ov-setting { grid-template-columns: minmax(0, 1fr); gap: var(--baseui-spacing-3); } }

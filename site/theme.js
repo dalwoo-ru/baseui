@@ -30,14 +30,15 @@ export const MOTION_OPTIONS = ['off', 'basic', 'enhanced'];
 export const PRESET_OPTIONS = [...Object.keys(PRESETS), 'custom'];
 
 const COOKIE = 'baseui-theme';
-export function loadTheme() {
+/** The theme kept in the cookie `name`: the site has its own, a showcase can keep a local one next to it. */
+export function loadTheme(name = COOKIE) {
   try {
-    const m = document.cookie.split('; ').find((c) => c.startsWith(`${COOKIE}=`));
-    return { ...DEFAULT, ...(m ? JSON.parse(decodeURIComponent(m.slice(COOKIE.length + 1))) : {}) };
+    const m = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
+    return { ...DEFAULT, ...(m ? JSON.parse(decodeURIComponent(m.slice(name.length + 1))) : {}) };
   } catch { return { ...DEFAULT }; }
 }
-export function saveTheme(theme) {
-  try { document.cookie = `${COOKIE}=${encodeURIComponent(JSON.stringify(theme))}; max-age=31536000; path=/; SameSite=Lax`; } catch { /* cookies unavailable */ }
+export function saveTheme(theme, name = COOKIE) {
+  try { document.cookie = `${name}=${encodeURIComponent(JSON.stringify(theme))}; max-age=31536000; path=/; SameSite=Lax`; } catch { /* cookies unavailable */ }
 }
 
 // [token suffix, px]: the radius tokens and the size each has at the scale of 1
@@ -84,8 +85,8 @@ export function applyTheme(t) {
 }
 
 /** Applies the stored theme now and again when the light/dark theme changes (the brand text color depends on it). */
-export function startTheme() {
-  const run = () => applyTheme(loadTheme());
+export function startTheme(name = COOKIE) {
+  const run = () => applyTheme(loadTheme(name));
   run();
   new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }

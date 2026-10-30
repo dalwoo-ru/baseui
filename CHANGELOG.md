@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: its own theme settings, the light theme is off
+
+- The Overgear showcase has a Theme page: shape, radius, animation, floating, glass and brand. They are kept in a cookie of their own (`baseui-overgear-theme`) and apply to the showcase and the example only; the site keeps its theme. `loadTheme`, `saveTheme` and `startTheme` take the cookie name.
+- The light theme of Overgear is off for now: its pages are dark only.
+
 ## Overgear: a light blue glow behind the headline
 
 - A soft radial gradient of blue sits behind the headline and the rating and orders lines at the start of the home page.

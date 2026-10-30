@@ -11,8 +11,9 @@ import { Table, proportional } from '../src/components/Table.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { Typography } from './typography.jsx';
 import { startTheme } from '../site/theme.js';
+import { Theme, COOKIE } from './theme.jsx';
 
-startTheme();
+startTheme(COOKIE);
 
 // the tokens the page shows, in groups
 const GROUPS = [
@@ -117,16 +118,21 @@ function Changes() {
 }
 
 /** The pages of the showcase, by the hash of the address: #/colors and #/typography. */
-const PAGES = [['colors', 'Colors'], ['typography', 'Typography']];
-const pageOf = () => (location.hash.replace(/^#\/?/, '') === 'typography' ? 'typography' : 'colors');
+const PAGES = [['colors', 'Colors'], ['typography', 'Typography'], ['theme', 'Theme']];
+const pageOf = () => {
+  const id = location.hash.replace(/^#\/?/, '');
+  return PAGES.some(([p]) => p === id) ? id : 'colors';
+};
+// the light theme of Overgear is off for now: the pages are dark only
+const LIGHT = false;
 
 function Colors() {
   return (
     <>
       <section className="ov-section">
-        <h2 className="ov-h2">Light and dark</h2>
+        <h2 className="ov-h2">{LIGHT ? 'Light and dark' : 'Dark'}</h2>
         <div className="ov-modes">
-          <Mode theme="light" title="Light" />
+          {LIGHT && <Mode theme="light" title="Light" />}
           <Mode theme="dark" title="Dark" />
         </div>
       </section>
@@ -154,8 +160,10 @@ function App() {
           <p className="ov-eyebrow">Overgear showcase</p>
           <h1 className="ov-title">{title}</h1>
           <p className="ov-lead">
-            {page === 'colors'
-              ? 'The palette of the Overgear example. The light theme is the default one of the system; the dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. It applies only to the pages of this showcase and of the example'
+            {page === 'theme'
+              ? 'The local theme of Overgear: the shape, the radius, the animation, the floating bars and the glass. It applies to this showcase and to the example only'
+              : page === 'colors'
+              ? 'The palette of the Overgear example. The dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
               : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
           </p>
         </div>
@@ -167,7 +175,7 @@ function App() {
           <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
         </Tabs>
       </header>
-      {page === 'colors' ? <Colors /> : <Typography />}
+      {page === 'colors' ? <Colors /> : page === 'theme' ? <Theme /> : <Typography />}
     </main>
   );
 }

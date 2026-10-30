@@ -14,7 +14,7 @@ import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
 import { Info } from './info.jsx';
 
-startTheme();
+startTheme('baseui-overgear-theme');
 
 function Body({ route, onLogin }) {
   const [first, second, third] = route.parts;

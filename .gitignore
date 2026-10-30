@@ -12,6 +12,7 @@ overgear/example/shell.js
 overgear/example/store.js
 overgear/example/ui.js
 overgear/showcase.js
+overgear/theme.js
 overgear/typography.js
 site/app.js
 site/story.js
