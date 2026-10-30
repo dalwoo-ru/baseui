@@ -47,7 +47,7 @@ export function GameChip({ slug, width }) {
   const game = gameOf(slug);
   return (
     <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/games/${slug}`)} style={{ width, flex: 'none' }}>
-      <span className="og-gchip">
+      <span className="og-gchip" data-tone={game.tone}>
         <span className="og-gchip__name">{game.name}</span>
         {game.cover && <img className="og-gchip__art" src={game.cover} alt="" loading="lazy" draggable="false" />}
       </span>
