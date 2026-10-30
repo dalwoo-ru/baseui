@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear game page: a missing variable
+
+- The game page on a desktop failed with "shown is not defined" after the listing was replaced by the Product Listing: the empty-state check still used the old variable. It uses the list now.
+
 ## Product Card and Product Listing
 
 - New components. **ProductCard**: the card of a product in a listing (a 4:5 picture with a badge and a heart over it, the price in bold, a title of two lines, the rating and one line of meta); the heart is `favorite={{ active, onToggle }}` and plays a short move when it is tapped. **ProductListing**: the listing of the cards: they take the whole width of a row (the columns reflow), and the listing always shows whole rows, also while more products are loading (the cards that would start a new row wait). After the first `rows` it shows `more="button"` (Show more, the default), `more="infinite"` (an endless scroll) or `more="pagination"` (not used unless it is asked for). `hasMore`, `onLoadMore` and `loading` serve the products that come from a server; `useColumns` gives the number of columns of a grid.

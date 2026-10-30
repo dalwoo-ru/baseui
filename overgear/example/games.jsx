@@ -106,7 +106,7 @@ export function Game({ slug, service = 'hot' }) {
           <div className="og-row og-row--between">
             <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
           </div>
-          {shown.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Choose another service" />}
+          {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another version" />}
         </div>
       </div>
       <Section title="Questions about boosting"><Faq /></Section>
