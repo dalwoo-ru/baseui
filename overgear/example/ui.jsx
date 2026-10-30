@@ -16,9 +16,9 @@ const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'inf
 /** The head of a page: breadcrumbs, then the title with its line under it as one group. */
 export function PageHead({ crumbs, title, meta, children }) {
   return (
-    <div className="og-stack og-stack--tight">
+    <div className="og-stack og-stack--close">
       {crumbs && <Breadcrumbs items={crumbs} />}
-      <div className="og-stack og-stack--close">
+      <div className="og-stack og-stack--hair">
         <h1 className="og-title">{title}</h1>
         {meta && <p className="og-meta">{meta}</p>}
         {children}

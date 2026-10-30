@@ -25,7 +25,7 @@ const Footer = () => <p className="tpl-meta">No account yet? <Link href="#">Crea
 export function LoginCard() {
   return (
     <div className="tpl-center">
-      <Card variant="surface" padding={8} maxWidth={420} width="100%"><Stack gap={6}><Heading /><Credentials /><Footer /></Stack></Card>
+      <Card variant="surface" padding={8} maxWidth={420} width="100%"><Stack gap={6}><Stack gap={4}><Heading /><Credentials /></Stack><Footer /></Stack></Card>
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function LoginCard() {
 export function LoginSplit() {
   return (
     <div className="tpl-login-split">
-      <div className="tpl-login-split__form"><Stack gap={6} style={{ width: '100%', maxWidth: 380 }}><Heading /><Credentials /><Footer /></Stack></div>
+      <div className="tpl-login-split__form"><Stack gap={6} style={{ width: '100%', maxWidth: 380 }}><Stack gap={4}><Heading /><Credentials /></Stack><Footer /></Stack></div>
       <div className="tpl-login-split__aside" aria-hidden="true"><p>Everything your team needs to plan, build and ship in one place</p></div>
     </div>
   );
@@ -44,10 +44,12 @@ export function LoginSso() {
     <div className="tpl-center">
       <Card variant="surface" padding={8} maxWidth={420} width="100%">
         <Stack gap={6}>
-          <Heading title="Sign in" text="Use your company account" />
-          <Stack gap={3}>
-            <Button label="Continue with Google" variant="secondary" width="100%" icon={<Icon name="Globe01" size={20} />} />
-            <Button label="Continue with Okta" variant="secondary" width="100%" icon={<Icon name="Lock01" size={20} />} />
+          <Stack gap={4}>
+            <Heading title="Sign in" text="Use your company account" />
+            <Stack gap={3}>
+              <Button label="Continue with Google" variant="secondary" width="100%" icon={<Icon name="Globe01" size={20} />} />
+              <Button label="Continue with Okta" variant="secondary" width="100%" icon={<Icon name="Lock01" size={20} />} />
+            </Stack>
           </Stack>
           <Divider label="or" />
           <Collapsible title="Use email and password"><Credentials remember={false} /></Collapsible>

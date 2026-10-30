@@ -22,7 +22,7 @@ export function CenteredHero() {
   return (
     <Page width={880}>
       <div className="tpl-hero">
-        <Stack gap={6} align="center">
+        <Stack gap={4} align="center">
           <Badge variant="info" label="New in 3.0" />
           <Stack gap={3} align="center">
             <h1>Plan, build and ship in one place</h1>

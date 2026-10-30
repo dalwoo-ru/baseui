@@ -3,17 +3,26 @@ import { Children } from '../react.js';
 import { Card } from '../components/Card.jsx';
 import { Stack, Grid } from '../components/Layout.jsx';
 import { Badge } from '../components/Badge.jsx';
+import { Breadcrumbs } from '../components/Breadcrumbs.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Icon } from '../components/Icon.jsx';
 
 /** The page of a template: a column that is centered and at most `width` wide. The title belongs to the first block under it (rule H6): they are one group, 16px apart, and the other blocks are a section apart. */
 export function Page({ width = 1120, padding = 6, gap, children, ...rest }) {
   const kids = Children.toArray(children);
-  const head = kids[0]?.type === PageHeader && kids.length > 1;
+  // the header (with breadcrumbs above it) and the first block under it are one group; whatever came before it (a banner) stays apart
+  const at = kids.findIndex((k) => k.type === PageHeader);
+  let body = kids;
+  if (at >= 0 && at < kids.length - 1) {
+    const crumbs = at > 0 && kids[at - 1].type === Breadcrumbs;
+    const from = crumbs ? at - 1 : at;
+    const title = crumbs ? <div className="tpl-page__head" key="title">{kids[at - 1]}{kids[at]}</div> : kids[at];
+    const group = <div className="tpl-page__head tpl-page__head--body" key="head">{title}{kids[at + 1]}</div>;
+    body = [...kids.slice(0, from), group, ...kids.slice(at + 2)];
+  }
   return (
     <main className="tpl-page" style={{ maxWidth: width, padding: `calc(var(--baseui-spacing-${padding}, 24px))`, ...(gap ? { gap: `var(--baseui-spacing-${gap})` } : {}) }} {...rest}>
-      {head ? <div className="tpl-page__head">{kids[0]}{kids[1]}</div> : kids[0]}
-      {kids.slice(head ? 2 : 1)}
+      {body}
     </main>
   );
 }
