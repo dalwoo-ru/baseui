@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear: the catalog and the listings are two things
+
+- `/catalog` is the catalog, a classifier of the pages (`catalog.jsx`): the games by group and by name; `/catalog/:slug` the kinds of offers of a game (on a phone with the bar of the screen, on a desktop a page of its own). A row opens a listing. The Catalog button of the header (desktop) and the Catalog tab of the bottom bar open it; the games of the home page and of the search lead to it.
+- `/games` is a listing of the offers of all the games, like the page of a game (`/games/:slug`): chips with the groups of games, the sort, the products. The step two of the phone no longer lives in the game page: a game opens its listing directly.
+- Rule **U14** (catalog and listing are two things).
+
 ## Overgear game page: tabs for the versions, chips for the types of offers
 
 - The versions of the game are tabs again, 16px under the title (they belong to the page head, not to the title); the types of offers (All offers, Raids, Mythic+ Dungeons, …) are toggle chips over the sort and the listing, on a desktop and on a phone.

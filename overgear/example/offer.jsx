@@ -35,7 +35,7 @@ export function Offer({ id }) {
   const [extras, setExtras] = useState([]);
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState('');
-  if (!offer) return <Page><Status status="neutral" title="Offer not found" actionLabel="All games" onAction={() => go('/games')} /></Page>;
+  if (!offer) return <Page><Status status="neutral" title="Offer not found" actionLabel="All games" onAction={() => go('/catalog')} /></Page>;
   const game = gameOf(offer.game);
   const k = DIFFICULTY.find((d) => d.value === difficulty).k;
   const extra = extras.reduce((n, e) => n + EXTRAS.find((x) => x.value === e).price, 0);

@@ -13,7 +13,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { usePrefs } from './prefs.jsx';
 import { go, href } from './util.js';
-import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
+import { GAMES, PAYMENTS } from './data.js';
 
 // the logo of the real service, linked from its server (not copied); the style makes it one color
 const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
@@ -117,19 +117,9 @@ function Account({ onLogin }) {
   );
 }
 
-/** The button of the catalog (desktop): a menu of the groups of games, next to the search. */
-function CatalogMenu() {
-  return (
-    <Dropdown
-      label="Catalog"
-      selectable={false}
-      placement="bottom-start"
-      trigger={<Button variant="secondary" size="md" textSize={14} icon={<Icon name="Menu02" size={20} />} label="Catalog" />}
-      value={null}
-      options={CATEGORIES.map((c) => ({ value: c, label: c }))}
-      onValueChange={(v) => go(v === 'All games' ? '/games' : v === 'World of Warcraft' ? '/games/wow' : `/games?c=${encodeURIComponent(v)}`)}
-    />
-  );
+/** The button of the catalog (desktop): it opens the catalog, the classifier of the pages, next to the search. */
+function CatalogButton() {
+  return <Button variant="secondary" size="md" textSize={14} icon={<Icon name="Menu02" size={20} />} label="Catalog" onClick={() => go('/catalog')} />;
 }
 
 export function Search({ query }) {
@@ -151,7 +141,7 @@ export function Header({ route, onLogin }) {
             <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
           <div className="og-find">
-            <CatalogMenu />
+            <CatalogButton />
             <Search query={route.query.q} />
           </div>
           <div className="og-actions">
@@ -189,8 +179,8 @@ export function MobileHeader({ route, onLogin }) {
 export function MobileBar({ route }) {
   const store = useStore();
   const first = route.parts[0] || 'home';
-  const value = first === 'account' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['games', 'offer'].includes(first) ? 'catalog' : 'home';
-  const path = { home: '/', catalog: '/games', favorites: '/account?tab=wishlist', cart: '/cart', account: '/account' };
+  const value = first === 'account' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['catalog', 'games', 'offer'].includes(first) ? 'catalog' : 'home';
+  const path = { home: '/', catalog: '/catalog', favorites: '/account?tab=wishlist', cart: '/cart', account: '/account' };
   return (
     <div className="og-bottom">
       <BottomBar
@@ -225,7 +215,7 @@ export function Footer() {
           {col('Overgear', [['About us', '/info/about'], ['Guarantees', '/info/guarantees'], ['Get help', '/info/help'], ['Contact us', '/info/contact']])}
           {col('Legal', [['Terms', '/info/terms'], ['Privacy', '/info/privacy'], ['Refund', '/info/refund'], ['Cookies', '/info/cookies']])}
           {col('World of Warcraft', [['WoW Boosting', '/games/wow'], ['WoW Gold', '/games/wow/gold'], ['Mythic+ Dungeons', '/games/wow?s=mythic'], ['Raids', '/games/wow?s=raids'], ['PvP', '/games/wow?s=pvp']])}
-          {col('Other games', GAMES.slice(1, 7).map((g) => [g.name, `/games/${g.slug}`]))}
+          {col('Other games', GAMES.slice(1, 7).map((g) => [g.name, `/catalog/${g.slug}`]))}
         </div>
         <Divider />
         <div className="og-row og-row--between">

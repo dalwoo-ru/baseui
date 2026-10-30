@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 59 rules in 6 groups (35 must, 24 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -269,6 +269,14 @@ A person can finish what they came for, without guessing
 - **Why:** A row with a hole at its end looks like a mistake, and a page number is a place people have to remember
 - **Source:** Marketplace patterns: listing, load more; found by a script (`tools/check-spacing.mjs`)
 - **Requests that lead here:** listing of products; catalog of items; show more; infinite scroll; pagination in the listing
+
+### U14 Catalog and listing are two things (should)
+
+- **Do:** Keep the catalog and the listings apart, in the routes and in the code. The catalog is a classifier of the pages (groups, games, kinds of offers): it has no products and leads to a listing. A listing is the shop: filters, sort and the products in a ProductListing. The Catalog button of the header and of the bottom bar opens the catalog; a row of the catalog opens a listing
+- **Don't:** open a listing from the Catalog button, or put products on a page of the catalog, or make a listing out of the classifier of the pages
+- **Why:** A person who browses and a person who buys need different pages, and a catalog that is a listing hides the structure of the shop
+- **Source:** E-commerce navigation: category pages and product listing pages; needs a review
+- **Requests that lead here:** catalog page; classifier of the pages; category page; open the catalog
 
 ## Hierarchy and layout
 

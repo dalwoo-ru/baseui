@@ -43,7 +43,7 @@ export function Cart() {
   if (!store.cart.length) {
     return (
       <Page fill>
-        <Status status="neutral" icon={<Icon name="ShoppingCart01" size={28} />} title="Your cart is empty" description="Pick a game and add a service to start" actionLabel="Browse games" onAction={() => go('/games')} />
+        <Status status="neutral" icon={<Icon name="ShoppingCart01" size={28} />} title="Your cart is empty" description="Pick a game and add a service to start" actionLabel="Browse games" onAction={() => go('/catalog')} />
       </Page>
     );
   }
@@ -86,7 +86,7 @@ export function Checkout() {
   const [form, setForm] = useState({ email: store.user?.email || '', discord: '', character: '', method: 'card', agree: false });
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v?.target ? v.target.value : v }));
   const [tried, setTried] = useState(false);
-  if (!store.cart.length) return <Page><Status status="neutral" title="Nothing to pay for" description="Your cart is empty" actionLabel="Browse games" onAction={() => go('/games')} /></Page>;
+  if (!store.cart.length) return <Page><Status status="neutral" title="Nothing to pay for" description="Your cart is empty" actionLabel="Browse games" onAction={() => go('/catalog')} /></Page>;
   const bad = { email: !form.email.includes('@'), agree: !form.agree };
   const pay = () => {
     setTried(true);

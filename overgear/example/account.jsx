@@ -79,7 +79,7 @@ export function Account({ tab, onLogin }) {
   }
   // nothing saved yet: the empty state is the whole screen, as in the cart
   if (tab === 'wishlist' && !wished.length) {
-    return <Page fill><Status status="neutral" icon={<Icon name="Heart" size={28} />} title="Your favorites are empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} /></Page>;
+    return <Page fill><Status status="neutral" icon={<Icon name="Heart" size={28} />} title="Your favorites are empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/catalog')} /></Page>;
   }
   const titles = { orders: 'My orders', wishlist: 'Favorites', settings: 'Settings' };
   return (
@@ -92,7 +92,7 @@ export function Account({ tab, onLogin }) {
               <ListItem key={o.id} overline={`${o.id} · ${dateOf(o.date)}`} subtitle={o.items.map((i) => i.title).join(', ')} details={<Badge variant={STATUS[o.status] || 'secondary'} label={o.status} />}>{money(o.total)}</ListItem>
             ))}
           </List>
-        ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
+        ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/catalog')} />
       )}
       {tab === 'wishlist' && (
         <OfferListing offers={wished} />

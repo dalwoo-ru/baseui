@@ -59,7 +59,7 @@ export function Section({ title, action, close, children }) {
 export function GameChip({ slug, width }) {
   const game = gameOf(slug);
   return (
-    <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/games/${slug}`)} style={{ width, flex: 'none' }}>
+    <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/catalog/${slug}`)} style={{ width, flex: 'none' }}>
       <span className="og-gchip">
         <span className="og-gchip__name">{game.name}</span>
         {game.cover && <img className="og-gchip__art" src={game.cover} alt="" loading="lazy" draggable="false" />}
@@ -71,7 +71,7 @@ export function GameChip({ slug, width }) {
 /** A game tile: a cover with the name of the game over it. The cover is drawn from the tone of the game; `game.cover` (an image url) replaces it. */
 export function GameTile({ game }) {
   return (
-    <ClickableCard label={game.name} variant="transparent" padding={0} onClick={() => go(`/games/${game.slug}`)}>
+    <ClickableCard label={game.name} variant="transparent" padding={0} onClick={() => go(`/catalog/${game.slug}`)}>
       <span className="og-cover" data-tone={game.tone} style={game.cover ? { backgroundImage: `url(${game.cover})` } : undefined}>
         <span className="og-cover__title">{game.name}</span>
       </span>

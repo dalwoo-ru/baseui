@@ -21,22 +21,27 @@ import { Banner } from '../../src/components/Banner.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
 import { Page, PageHead, Section, GameTile, OfferListing, Stars } from './ui.jsx';
 import { useStore } from './store.jsx';
 
-/** All games, filtered by the category tab of the header and by a name. */
-export function Games({ category = 'All games' }) {
-  const [q, setQ] = useState('');
-  const list = GAMES.filter((g) => (category === 'All games' || g.category === category) && g.name.toLowerCase().includes(q.toLowerCase()));
+/** The offers of all the games: a listing like the page of a game, filtered by the group of games and sorted. */
+export function Offers({ category = 'All games' }) {
+  const [sort, setSort] = useState('popular');
+  let list = OFFERS.filter((o) => category === 'All games' || gameOf(o.game)?.category === category);
+  list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead title={category} />
-      <div className="og-stack">
-        <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
-        {list.length ? <div className="og-grid og-grid--games">{list.map((g) => <GameTile key={g.slug} game={g} />)}</div> : <Status status="neutral" title="No game found" description="Try another name" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />}
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Offers' }]} title="Offers of all the games" />
+      <div className="og-stack og-stack--related">
+        <Bleed scroll className="og-chips">
+          <ChipGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
+        </Bleed>
+        <div className="og-row og-row--between">
+          <Select size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
+        </div>
+        {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another group of games" />}
       </div>
     </Page>
   );
@@ -52,28 +57,8 @@ export function SearchResults({ q = '' }) {
       <PageHead title={q ? `Results for “${q}”` : 'Search'} meta={`${games.length} games, ${offers.length} offers`} />
       {games.length > 0 && <Section title="Games"><div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div></Section>}
       {offers.length > 0 && <Section title="Offers"><OfferListing offers={offers} /></Section>}
-      {!games.length && !offers.length && <Status status="neutral" title="Nothing found" description="Check the spelling or try a game name" actionLabel="All games" actionVariant="secondary" onAction={() => go('/games')} />}
+      {!games.length && !offers.length && <Status status="neutral" title="Nothing found" description="Check the spelling or try a game name" actionLabel="All games" actionVariant="secondary" onAction={() => go('/catalog')} />}
     </Page>
-  );
-}
-
-/** The top bar of step two: it is the bar of the screen, so it sits outside the padded page and spans the whole width. */
-export function GameBar({ slug }) {
-  const game = gameOf(slug);
-  return <Navbar title={game?.name || 'Game'} onBack={() => go('/games')} />;
-}
-
-/** Step two of the catalog on a phone: the kinds of offers of a game, one row each; a row opens the listing. */
-export function GameMenu({ slug }) {
-  const game = gameOf(slug);
-  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/games')} /></Page>;
-  const wow = game.category === 'World of Warcraft';
-  const kinds = wow ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }];
-  const open = (id) => go(id === 'gold' && wow ? '/games/wow/gold' : `/games/${slug}?s=${id}`);
-  return (
-    <List aria-label={`${game.name} offers`}>
-      {kinds.map((k) => <ListItem key={k.id} onClick={() => open(k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-    </List>
   );
 }
 
@@ -83,7 +68,7 @@ export function Game({ slug, service = 'hot' }) {
   const [version, setVersion] = useState('Midnight');
   const [sort, setSort] = useState('popular');
   const [page, setPage] = useState(1);
-  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/games')} /></Page>;
+  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/catalog')} /></Page>;
   if (game.category !== 'World of Warcraft') {
     return (
       <Page>
@@ -96,7 +81,7 @@ export function Game({ slug, service = 'hot' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Catalog', href: '#/catalog' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
       <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="sm">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
       <div className="og-stack og-stack--related">
         <Bleed scroll className="og-chips">

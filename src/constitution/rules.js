@@ -236,6 +236,14 @@ export const RULES = [
     signals: ['listing of products', 'catalog of items', 'show more', 'infinite scroll', 'pagination in the listing'],
   },
   {
+    id: 'U14', category: 'U', level: 'should', title: 'Catalog and listing are two things',
+    do: 'Keep the catalog and the listings apart, in the routes and in the code. The catalog is a classifier of the pages (groups, games, kinds of offers): it has no products and leads to a listing. A listing is the shop: filters, sort and the products in a ProductListing. The Catalog button of the header and of the bottom bar opens the catalog; a row of the catalog opens a listing',
+    dont: 'Do not open a listing from the Catalog button, or put products on a page of the catalog, or make a listing out of the classifier of the pages',
+    why: 'A person who browses and a person who buys need different pages, and a catalog that is a listing hides the structure of the shop',
+    source: 'E-commerce navigation: category pages and product listing pages', check: 'review',
+    signals: ['catalog page', 'classifier of the pages', 'category page', 'open the catalog'],
+  },
+  {
     id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
     do: 'Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb',
     dont: 'Do not recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link',
