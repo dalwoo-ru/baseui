@@ -141,7 +141,7 @@ function Colors() {
     <>
       <section className="ov-section">
         <h2 className="ov-h2">Blue cast of the dark theme</h2>
-        <p className="ov-note">How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the full cast of Overgear. The accent blue does not change. It applies to the example too</p>
+        <p className="ov-note">How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change. It applies to the example too</p>
         <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String(tint + 1)} onValueChange={change} />
       </section>
       <section className="ov-section">
@@ -178,7 +178,7 @@ function App() {
             {page === 'theme'
               ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
               : page === 'colors'
-              ? 'The palette of the Overgear example. The dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
+              ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast you can turn from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
               : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
           </p>
         </div>

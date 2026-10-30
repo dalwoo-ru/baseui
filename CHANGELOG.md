@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: step 5 of the blue cast is the navy of overgear.com
+
+- The full cast (step 5) is now the navy scale of the real site: ground #050622, layers #131632 and #1e2242, borders #293054, text #ededf5 and #a7a7c8 (taken from its `--color-neutral-*` tokens). Step 1 is a neutral gray of the lightness of the old graphite; steps 2 to 4 mix the navy in by 25, 50 and 75% (`color-mix` in oklab, relative colors for the gray). The accent blue is as before. The old, weaker cast is gone, so the example is bluer than before by default.
+
 ## Overgear Colors: the blue cast of the dark theme in five steps
 
 - A new setting at the top of the Colors page: **Blue cast of the dark theme**, 1 to 5. Step 1 is neutral gray, step 5 is the full cast of Overgear as it was. The steps keep the share 0, 25, 50, 75 and 100% of the chroma of the grays (text, backgrounds, hovers, borders, the surface), with their lightness and hue; the accent blue is not part of it. The palette below the setting is re-read at once, and the example follows the same cookie (`tint` in the theme cookie; Reset on the Theme page goes back to step 5).
