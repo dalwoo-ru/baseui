@@ -1,5 +1,5 @@
 // Small shared pieces of the Overgear example, built from the baseui components.
-import { Children } from '../../src/react.js';
+import { Children, useState } from '../../src/react.js';
 import { ClickableCard } from '../../src/components/Card.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -88,7 +88,10 @@ export const Stars = ({ value, reviews }) => (
 export function WishButton({ id, compact }) {
   const store = useStore();
   const on = store.wishlist.includes(id);
-  return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={<Icon name="Heart" size={24} filled={on} />} onClick={(e) => { e.stopPropagation(); store.toggleWish(id); }} />;
+  // the heart plays a short move when it is tapped: a pop when it fills, a quiet shrink when it empties
+  const [move, setMove] = useState('');
+  const icon = <span className={`og-heart${move ? ` is-${move}` : ''}`} onAnimationEnd={() => setMove('')}><Icon name="Heart" size={24} filled={on} /></span>;
+  return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
 }
 
 /** A listing item with the heart over its picture. The heart is a button of its own, so it sits next to the card, not inside it. */

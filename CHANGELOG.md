@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the heart moves when it is tapped
+
+- A tap on the heart plays a short move: a pop when it fills and a quiet shrink when it empties. It follows the animation setting of the theme.
+
 ## Overgear: the heart is closer to the corner
 
 - The heart over a picture is 4px closer to the corner.

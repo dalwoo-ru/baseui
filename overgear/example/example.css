@@ -182,3 +182,10 @@ a { color: inherit; }
 .og-wished__btn { position: absolute; top: var(--og-wish-inset); right: var(--og-wish-inset); z-index: 1; display: grid; color: #fff; }
 .og-wished__btn .bui-button { background: none; color: #fff; }
 .og-wished__btn svg { filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.75)) drop-shadow(0 0 1px rgb(0 0 0 / 0.5)); }
+
+/* the heart plays a move when it is tapped: a pop when it fills, a quiet shrink when it empties */
+.og-heart { display: inline-grid; place-items: center; }
+.og-heart.is-on { animation: og-heart-on var(--baseui-duration-500) var(--baseui-ease-out); }
+.og-heart.is-off { animation: og-heart-off var(--baseui-duration-300) var(--baseui-ease-out); }
+@keyframes og-heart-on { 0% { transform: scale(0.7); } 40% { transform: scale(1.35) rotate(-8deg); } 70% { transform: scale(0.94) rotate(3deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes og-heart-off { 0% { transform: scale(1); } 40% { transform: scale(0.72); } 100% { transform: scale(1); } }
