@@ -3,7 +3,7 @@
 ## Overgear footer: 14px text, white social buttons
 
 - The links and the small print of the footer are 14px (were 12px); the column headings stay small caps.
-- The social buttons are the primary (white) Icon Button with the mark in the color of the footer background.
+- The social buttons are the primary Icon Button on the Text-and-Icon-Secondary background (the primary text color on hover), the mark in the color of the footer background.
 
 ## Overgear: a colored mark in the phone header
 

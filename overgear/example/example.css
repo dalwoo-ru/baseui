@@ -239,5 +239,7 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-page--roomy { gap: calc(var(--baseui-spacing-20) + var(--baseui-spacing-4)); }
 .og:not(.og--mobile) .og-steps .og-h3 { font: var(--baseui-Typography-Header-20); font-family: var(--baseui-Typography-Headline-Font-Family); }
 
-/* the social buttons of the footer: white, the mark in the color of the footer background */
+/* the social buttons of the footer: the secondary text color, the mark in the color of the footer background */
 .og-social [data-slot="icon-button"], .og-social [data-slot="icon-button"] svg { color: var(--baseui-Background-Secondary); }
+.og-social [data-slot="icon-button"] { background: var(--baseui-Text-and-Icon-Secondary); }
+.og-social [data-slot="icon-button"]:hover { background: var(--baseui-Text-and-Icon-Primary); }
