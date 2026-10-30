@@ -1,9 +1,5 @@
 # Changelog
 
-## Overgear: the game cards take a little of the colour of the game
-
-- The cards of the games block are tinted with the tone of the game (16%), so each one reads a bit in its own colour.
-
 ## Overgear: the listing runs to the edges of the screen
 
 - The dense tile is reverted. On a phone the grids of tiles and cards bleed past the page padding to the edges of the screen, and the gap between them is 4px.
