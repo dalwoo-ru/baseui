@@ -223,3 +223,16 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-gchip__name { font: var(--baseui-Typography-Text-14-Semi-Bold); }
 .og-gchip__art { transform-origin: right center; transition: transform var(--baseui-duration-300) var(--baseui-ease-out); }
 @media (hover: hover) { .bui-card:hover .og-gchip__art { transform: scale(1.08); } }
+
+/* desktop: the part of the home page from "Overgear is streamlined" down has bigger headings and more air */
+.og-about { display: flex; flex-direction: column; gap: var(--baseui-spacing-20); }
+.og:not(.og--mobile) .og-about .og-h2 { font: var(--baseui-Typography-Header-40); font-family: var(--baseui-Typography-Headline-Font-Family); }
+.og:not(.og--mobile) .og-about .og-section { gap: var(--bui-rel-group); }
+.og:not(.og--mobile) .og-about .og-h3 { font: var(--baseui-Typography-Header-24); font-family: var(--baseui-Typography-Headline-Font-Family); }
+.og--mobile .og-about { gap: var(--baseui-spacing-8); }
+.og--mobile .og-page--roomy { gap: var(--baseui-spacing-8); }
+.og-top { display: flex; flex-direction: column; gap: var(--baseui-spacing-10); }
+.og:not(.og--mobile) .og-top { gap: var(--baseui-spacing-12); }
+.og--mobile .og-top { gap: var(--baseui-spacing-8); }
+.og:not(.og--mobile) .og-page--roomy { gap: var(--baseui-spacing-20); }
+.og:not(.og--mobile) .og-steps .og-h3 { font: var(--baseui-Typography-Header-20); font-family: var(--baseui-Typography-Headline-Font-Family); }

@@ -113,83 +113,89 @@ export function Home() {
   };
   return (
     <Page roomy>
-      <div className="og-hero">
-        <div className="og-stack og-stack--tight og-hero__head">
-          <h1>
-            Save your time getting <Word art="Gem%20stone/3D/gem_stone_3d.png" kind="shine" {...turn(0)}>items</Word>,{' '}
-            <Word art="Coin/3D/coin_3d.png" kind="spin" {...turn(1)}>currency</Word> and <Word art="Trophy/3D/trophy_3d.png" kind="jump" {...turn(2)}>skills</Word>
-          </h1>
+      <div className="og-top">
+        <div className="og-hero">
+          <div className="og-stack og-stack--tight og-hero__head">
+            <h1>
+              Save your time getting <Word art="Gem%20stone/3D/gem_stone_3d.png" kind="shine" {...turn(0)}>items</Word>,{' '}
+              <Word art="Coin/3D/coin_3d.png" kind="spin" {...turn(1)}>currency</Word> and <Word art="Trophy/3D/trophy_3d.png" kind="jump" {...turn(2)}>skills</Word>
+            </h1>
+          </div>
+          <div className="og-stack og-stack--tight og-hero__stats">
+            <p className="og-hero__rating">
+              <Icon name="Star01" size={20} filled />
+              <span className="og-text">4.9 out of 5 from our clients</span>
+            </p>
+            <p className="og-text"><Orders start={2318976} /> orders completed</p>
+          </div>
         </div>
-        <div className="og-stack og-stack--tight og-hero__stats">
-          <p className="og-hero__rating">
-            <Icon name="Star01" size={20} filled />
-            <span className="og-text">4.9 out of 5 from our clients</span>
-          </p>
-          <p className="og-text"><Orders start={2318976} /> orders completed</p>
-        </div>
+        <section className="og-section" aria-label="Games">
+          <Bleed scroll>
+            <div className="og-grows">
+              {TILE_ROWS.map((row, i) => (
+                <div key={i} className="og-grow">
+                  {row.map(([slug, width]) => <GameChip key={slug} slug={slug} width={width} />)}
+                </div>
+              ))}
+            </div>
+          </Bleed>
+        </section>
+        <Section title="Popular products" close>
+          <Bleed scroll className="og-chips">
+            <ChipGroup
+              size="sm"
+              aria-label="Category"
+              value={[category]}
+              onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
+              options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
+            />
+          </Bleed>
+          <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore loading={loadingMore} onLoadMore={loadMore} />
+        </Section>
+
       </div>
-      <section className="og-section" aria-label="Games">
-        <Bleed scroll>
-          <div className="og-grows">
-            {TILE_ROWS.map((row, i) => (
-              <div key={i} className="og-grow">
-                {row.map(([slug, width]) => <GameChip key={slug} slug={slug} width={width} />)}
-              </div>
+      <div className="og-about">
+        <Section title="Overgear is streamlined and really easy to use">
+          <p className="og-text">Find whatever you need to level up your experience within a few clicks</p>
+          <ol className="og-steps">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <img className="og-step-img" src={`${OG}/cdn-cgi/image/width=640,quality=85,format=auto/images/main-page/how-it-works/image${i + 1}.png`} alt="" loading="lazy" />
+                <div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+        <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
+          <div><Button variant="primary" onClick={() => go('/games')}>Start Your Journey</Button></div>
+          <div className="og-grid og-grid--three">
+            {BENEFITS.map(([img, t, d]) => (
+              <Card key={t} variant="surface" padding={5}>
+                <div className="og-stack og-stack--related"><img src={`${OG}/images/main-page/${img}.svg`} alt="" width="64" height="64" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
+              </Card>
             ))}
           </div>
-        </Bleed>
-      </section>
-      <Section title="Popular products" close>
-        <Bleed scroll className="og-chips">
-          <ChipGroup
-            size="sm"
-            aria-label="Category"
-            value={[category]}
-            onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
-            options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
-          />
-        </Bleed>
-        <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore loading={loadingMore} onLoadMore={loadMore} />
-      </Section>
-      <Section title="Overgear is streamlined and really easy to use">
-        <p className="og-text">Find whatever you need to level up your experience within a few clicks</p>
-        <ol className="og-steps">
-          {STEPS.map(([t, d], i) => (
-            <li key={t}>
-              <img className="og-step-img" src={`${OG}/cdn-cgi/image/width=640,quality=85,format=auto/images/main-page/how-it-works/image${i + 1}.png`} alt="" loading="lazy" />
-              <div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-      <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
-        <div><Button variant="primary" onClick={() => go('/games')}>Start Your Journey</Button></div>
-        <div className="og-grid og-grid--three">
-          {BENEFITS.map(([img, t, d]) => (
-            <Card key={t} variant="surface" padding={5}>
-              <div className="og-stack og-stack--related"><img src={`${OG}/images/main-page/${img}.svg`} alt="" width="64" height="64" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
-            </Card>
-          ))}
+        </Section>
+        <Section title="What our clients say">
+          <div className="og-scroller">
+            {REVIEWS.map(([name, text]) => (
+              <Card key={name} variant="surface" padding={5}>
+                <div className="og-stack">
+                  <div className="og-row"><Avatar alt={name} size="sm" /><span className="og-text">{name}</span></div>
+                  <Stars value={5} />
+                  <p className="og-text">{text}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Section>
+        <div className="og-stack og-stack--related">
+        <Banner status="info" title="We are hiring PRO Players to join our elite team">
+          Join our squad of 5,000+ hand-picked pros helping gamers worldwide. Pass our rigorous selection, prove your skills, and get paid for your gaming passion
+        </Banner>
+        <div><Button variant="primary" onClick={() => go('/info/careers')}>Start earning with Overgear</Button></div>
         </div>
-      </Section>
-      <Section title="What our clients say">
-        <div className="og-scroller">
-          {REVIEWS.map(([name, text]) => (
-            <Card key={name} variant="surface" padding={5}>
-              <div className="og-stack">
-                <div className="og-row"><Avatar alt={name} size="sm" /><span className="og-text">{name}</span></div>
-                <Stars value={5} />
-                <p className="og-text">{text}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-      <div className="og-stack og-stack--related">
-      <Banner status="info" title="We are hiring PRO Players to join our elite team">
-        Join our squad of 5,000+ hand-picked pros helping gamers worldwide. Pass our rigorous selection, prove your skills, and get paid for your gaming passion
-      </Banner>
-      <div><Button variant="primary" onClick={() => go('/info/careers')}>Start earning with Overgear</Button></div>
+
       </div>
     </Page>
   );

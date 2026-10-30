@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear home page: a bigger lower part
+
+- From "Overgear is streamlined and really easy to use" down (the steps, the trust block, the reviews, the hiring banner) the section headings are Header 40 on a desktop (card and step titles 24 and 20), the heading is 24px from its content, the sections are 80px apart, and the lower part is 80px from the listing above.
+- The upper part (headline, games, Popular products) stays 48px apart. On a phone the sections are 32px apart.
+
 ## Overgear: no fire icon in the Popular products heading
 
 - The heading is plain text; the unused `og-title-ico` style is removed.
