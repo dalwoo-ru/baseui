@@ -53,7 +53,7 @@ export function Offer({ id }) {
   const related = OFFERS.filter((o) => o.service === offer.service && o.id !== offer.id).slice(0, 3);
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title}>
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
         <div className="og-row">
           {offer.badge && <Badge variant="info" label={offer.badge} />}
           <Stars value={offer.rating} reviews={offer.reviews} size="md" />
@@ -73,7 +73,6 @@ export function Offer({ id }) {
           </Card>
           <div className="og-stack og-stack--xl og-offer-info">
             <Section title="About this offer">
-              <div className="og-art og-art--lg" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={48} />}</div>
               <ul className="og-bullets">{offer.bullets.map((b) => <li key={b}><Icon name="Check" size={16} />{b}</li>)}</ul>
               <p className="og-text">A verified booster completes the content on your character. You can follow the progress in the order chat, and the money is released only when you confirm the result</p>
             </Section>

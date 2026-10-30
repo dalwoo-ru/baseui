@@ -290,3 +290,8 @@ a { color: inherit; }
 /* the text inside the sections of an offer (about, requirements, reviews) is 16px */
 .og-offer-info .og-bullets, .og-offer-info .og-text, .og-offer-info .bui-list__title, .og-offer-info .bui-list__subtitle { font: var(--baseui-Typography-Text-16-Regular); }
 .og-offer-info .og-bullets svg { margin-top: 4px; }
+
+/* the picture of an offer is a square before the title; the title and its line stay together at its right */
+.og-head-row { display: flex; align-items: center; gap: var(--bui-rel-related); }
+.og-art--square { flex: none; width: 96px; height: 96px; aspect-ratio: 1; border-radius: var(--baseui-radius-2xl); }
+.og--mobile .og-art--square { width: 72px; height: 72px; border-radius: var(--baseui-radius-xl); }

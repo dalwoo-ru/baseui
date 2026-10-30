@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer page: a square picture in the header
+
+- The picture of the offer is a 96px square (72px on a phone) before the title and its line (badge, rating, purchases); it is removed from the "About this offer" section. `PageHead` got a `media` prop for it.
+
 ## Overgear offer page: sections instead of tabs, 16px text
 
 - "About", "Requirements" and "Reviews" are three vertical sections (a heading each, the number of reviews beside the heading) instead of tabs.
