@@ -285,3 +285,8 @@ a { color: inherit; }
 .og-chiprow > :last-child { flex: none; }
 .og--mobile .og-chiprow { flex-direction: column; align-items: stretch; gap: var(--bui-rel-related); }
 .og--mobile .og-chiprow > :last-child { align-self: flex-start; }
+.og-count { margin-inline-start: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Secondary); }
+
+/* the text inside the sections of an offer (about, requirements, reviews) is 16px */
+.og-offer-info .og-bullets, .og-offer-info .og-text, .og-offer-info .bui-list__title, .og-offer-info .bui-list__subtitle { font: var(--baseui-Typography-Text-16-Regular); }
+.og-offer-info .og-bullets svg { margin-top: 4px; }

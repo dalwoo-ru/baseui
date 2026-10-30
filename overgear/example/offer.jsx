@@ -2,7 +2,6 @@ import { useState } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
 import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
 import { RadioGroup, CheckboxGroup } from '../../src/components/Checks.jsx';
 import { Select } from '../../src/components/Select.jsx';
@@ -72,20 +71,19 @@ export function Offer({ id }) {
                 <TextField label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
             </div>
           </Card>
-          <Section title="About this offer">
-            <div className="og-art og-art--lg" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={48} />}</div>
-            <Tabs defaultValue="about">
-              <TabList label="Offer details"><Tab value="about">About</Tab><Tab value="requirements">Requirements</Tab><Tab value="reviews" counter={REVIEWS.length}>Reviews</Tab></TabList>
-                <TabPanel value="about">
-                  <div className="og-stack">
-                    <ul className="og-bullets">{offer.bullets.map((b) => <li key={b}><Icon name="Check" size={16} />{b}</li>)}</ul>
-                    <p className="og-text">A verified booster completes the content on your character. You can follow the progress in the order chat, and the money is released only when you confirm the result</p>
-                  </div>
-                </TabPanel>
-                <TabPanel value="requirements"><ul className="og-bullets"><li><Icon name="Check" size={16} />An active game subscription</li><li><Icon name="Check" size={16} />A character at the required level</li><li><Icon name="Check" size={16} />Two-factor authentication is fine: we use a safe handover</li></ul></TabPanel>
-                <TabPanel value="reviews"><List aria-label="Reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List></TabPanel>
-            </Tabs>
-          </Section>
+          <div className="og-stack og-stack--xl og-offer-info">
+            <Section title="About this offer">
+              <div className="og-art og-art--lg" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={48} />}</div>
+              <ul className="og-bullets">{offer.bullets.map((b) => <li key={b}><Icon name="Check" size={16} />{b}</li>)}</ul>
+              <p className="og-text">A verified booster completes the content on your character. You can follow the progress in the order chat, and the money is released only when you confirm the result</p>
+            </Section>
+            <Section title="Requirements">
+              <ul className="og-bullets"><li><Icon name="Check" size={16} />An active game subscription</li><li><Icon name="Check" size={16} />A character at the required level</li><li><Icon name="Check" size={16} />Two-factor authentication is fine: we use a safe handover</li></ul>
+            </Section>
+            <Section title={<>Reviews <span className="og-count">{REVIEWS.length}</span></>}>
+              <List aria-label="Reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List>
+            </Section>
+          </div>
         </div>
         <div className="og-stack og-sticky">
           <Card variant="surface" padding={5}>

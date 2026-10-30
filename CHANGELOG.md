@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear offer page: sections instead of tabs, 16px text
+
+- "About", "Requirements" and "Reviews" are three vertical sections (a heading each, the number of reviews beside the heading) instead of tabs.
+- The text inside them (the list of what is included, the paragraph, the requirements, the reviews) is 16px.
+
 ## Overgear listings: the sorting at the right end of the chips row
 
 - On a desktop the sorting chip stands at the right end of the row of subcategory chips (the chips scroll, the sorting stays); on a phone it stays on its own row under them.
