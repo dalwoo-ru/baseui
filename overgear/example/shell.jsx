@@ -254,8 +254,8 @@ export function Footer() {
           <ul className="og-links og-links--wrap">{OTHER_GAMES.map((n) => <li key={n}><a href={href('/search?q=' + encodeURIComponent(n))}>{n}</a></li>)}</ul>
         </div>
         <Divider />
+        <PaymentLogos />
         <div className="og-stack og-stack--related">
-          <PaymentLogos />
           <p className="og-meta">{LEGAL_NOTE}</p>
           <div className="og-row og-row--between">
             <p className="og-meta">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
