@@ -9,11 +9,12 @@ import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Tooltip } from '../../src/components/Tooltip.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
+import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { ControlRow } from '../../src/components/Layout.jsx';
 import { Link } from '../../src/components/Link.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
-import { go, href } from './util.js';
+import { go, href, useMedia } from './util.js';
 import { money } from './data.js';
 import { Page, PageHead, PaymentLogos, PAY_BADGES, CashbackMark, CASHBACK, cashbackOf } from './ui.jsx';
 import { useStore } from './store.jsx';
@@ -171,6 +172,7 @@ export function Checkout() {
   const [more, setMore] = useState(false);
   const [email, setEmail] = useState(store.user?.email || '');
   const [tried, setTried] = useState(false);
+  const mobile = useMedia('(max-width: 767px)');
   const all = more ? [...METHODS, ...MORE_METHODS] : METHODS;
   const fee = [...METHODS, ...MORE_METHODS].find((m) => m.id === method)?.fee ?? 0;
   const amount = +(store.total + fee).toFixed(2);
@@ -184,15 +186,21 @@ export function Checkout() {
   };
   return (
     <div className="og-checkout">
-      <div className="og-wrap">
-        <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
-      </div>
-      <div className="og-checkout__bar">
-        <div className="og-wrap og-checkout__bar-in">
-          <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ChevronLeft" size={20} />} onClick={() => window.history.back()} />
-          <h1 className="og-title">Secure Checkout</h1>
-        </div>
-      </div>
+      {mobile ? (
+        <Navbar title="Checkout" onBack={() => window.history.back()} />
+      ) : (
+        <>
+          <div className="og-wrap">
+            <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
+          </div>
+          <div className="og-checkout__bar">
+            <div className="og-wrap og-checkout__bar-in">
+              <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ChevronLeft" size={20} />} onClick={() => window.history.back()} />
+              <h1 className="og-title">Secure Checkout</h1>
+            </div>
+          </div>
+        </>
+      )}
       <div className="og-wrap">
         {!store.cart.length ? (
           <Page><Status status="neutral" title="Nothing to pay for" description="Your cart is empty" actionLabel="Browse games" onAction={() => go('/catalog')} /></Page>

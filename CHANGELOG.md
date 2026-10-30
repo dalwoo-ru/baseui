@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear mobile checkout: a navbar
+
+- On a phone the checkout has no logo and no "Secure Checkout" heading: it starts with the Navbar of the system (a back button and the title "Checkout") across the whole width, outside the padded page. The desktop checkout is as before.
+
 ## ControlRow: controls in one row match (rule D15, extended)
 
 - **Rule D15** is now "Controls in one row match": the same height, the same text size and the same icon size (it was only a button beside an input). The audit also compares the icon of a button with the icon of the field beside it.
