@@ -8,7 +8,7 @@ import { StoreProvider } from './store.jsx';
 import { useRoute, useMedia, go } from './util.js';
 import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';
 import { Home } from './home.jsx';
-import { Games, Game, GameMenu, Gold, SearchResults } from './games.jsx';
+import { Games, Game, GameMenu, GameBar, Gold, SearchResults } from './games.jsx';
 import { Offer } from './offer.jsx';
 import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
@@ -44,6 +44,7 @@ function Shell() {
   const [login, setLogin] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
   // on a phone the tabs of the bottom bar (Catalog, Favorites, Cart, Account) are screens of their own: no header and no footer
+  const step2 = mobile && route.parts[0] === 'games' && !!route.parts[1] && !route.parts[2] && !route.query.s;
   const tab = mobile && ((route.parts[0] === 'games' && (!route.parts[1] || (!route.parts[2] && !route.query.s))) || ['cart', 'account'].includes(route.parts[0]));
   return (
     <div className={cx('og', mobile && 'og--mobile', tab && 'og--tab')}>
@@ -52,7 +53,7 @@ function Shell() {
         <filter id="og-mono-white" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer></filter>
         <filter id="og-mono-black" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer></filter>
       </svg>
-      {tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
+      {step2 ? <GameBar slug={route.parts[1]} /> : tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
       <main className="og-wrap" key={route.path + (route.query.c || '') + (route.query.s || '')}>
         <Body route={route} onLogin={() => setLogin(true)} mobile={mobile} />
       </main>

@@ -17,6 +17,7 @@
 //   pull       a block is pulled closer with a negative margin: it belongs to another group, so put it in the group it belongs to (Group,
 //              Stack relation); a row that must reach the screen edges is a Bleed, which is the only block allowed a negative margin
 //   drift      a heading is too far from the content it names: the gap below it is bigger than 60% of its font size (16 at least), so it falls off
+//   bar        a top or bottom bar that does not span the width of the screen: it sits inside a padded container, so put it outside
 //   phone      on a phone (under 768px wide) the gap between two blocks is bigger than a section gap (40px): the page needs a shorter rhythm
 // For a group the suggestion is the gap to use between groups: the inner gap plus a step, on the 4px grid.
 // A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked.
@@ -198,6 +199,12 @@ export function spacingBalance(root = document.body) {
     const below = nb.top - bottom;
     const limit = Math.max(16, Math.round((fs * 0.6) / 4) * 4);
     if (below > limit + 5) out.push({ kind: 'drift', element: h, selector: label(h), gap: Math.round(below), around: `${limit}`, suggestion: `${inGaps(limit)} at most below a ${Math.round(fs)}px heading (Group, Stack relation="related")` });
+  }
+  // a bar of the screen (Navbar, BottomBar) spans the whole width: inside a padded page it is a narrow strip with the edges eaten
+  for (const el of root.querySelectorAll('.bui-navbar:not(.bui-navbar--floating), .bui-bottombar:not(.bui-bottombar--floating)')) {
+    if (el.closest('[data-spacing-ignore]') || !visible(el)) continue;
+    const w = el.getBoundingClientRect().width;
+    if (innerWidth < 768 && Math.abs(w - innerWidth) > 1) out.push({ kind: 'bar', element: el, selector: label(el), gap: Math.round(w), around: `${innerWidth}`, suggestion: 'render the bar outside the padded page so it spans the whole width of the screen' });
   }
   // a negative margin is a block pulled by hand; only a Bleed (data-slot="bleed") reaches out on purpose
   for (const el of root.querySelectorAll('*')) {

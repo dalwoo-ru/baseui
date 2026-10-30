@@ -294,11 +294,11 @@ export const USAGE = {
     dont: ['Show it when everything fits on one page', 'Place it above the content'],
   },
   Navbar: {
-    do: ['Use a short title; put the back button on the left and the actions on the right'],
-    dont: ['Put more than two or three actions in it: group them in a menu'],
+    do: ['Use a short title; put the back button on the left and the actions on the right', 'Render it outside the padded page, so it spans the whole width of the screen at the top'],
+    dont: ['Put more than two or three actions in it: group them in a menu', 'Put it inside a container with side padding: it turns into a narrow strip'],
   },
   BottomBar: {
-    do: ['Use 2–6 top-level destinations, each with an icon and a short label', 'Use a filled icon for the active one'],
+    do: ['Use 2–6 top-level destinations, each with an icon and a short label', 'Use a filled icon for the active one', 'Render it outside the padded page, across the whole width of the screen'],
     dont: ['Use it for actions, or for more than six destinations'],
   },
 

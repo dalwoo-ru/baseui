@@ -69,6 +69,12 @@ function ServiceMenu({ current }) {
   );
 }
 
+/** The top bar of step two: it is the bar of the screen, so it sits outside the padded page and spans the whole width. */
+export function GameBar({ slug }) {
+  const game = gameOf(slug);
+  return <Navbar title={game?.name || 'Game'} onBack={() => go('/games')} />;
+}
+
 /** Step two of the catalog on a phone: the kinds of offers of a game, one row each; a row opens the listing. */
 export function GameMenu({ slug }) {
   const game = gameOf(slug);
@@ -77,12 +83,9 @@ export function GameMenu({ slug }) {
   const kinds = wow ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }];
   const open = (id) => go(id === 'gold' && wow ? '/games/wow/gold' : `/games/${slug}?s=${id}`);
   return (
-    <div className="og-stack og-stack--related">
-      <Navbar title={game.name} onBack={() => go('/games')} />
-      <List aria-label={`${game.name} offers`}>
-        {kinds.map((k) => <ListItem key={k.id} onClick={() => open(k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-      </List>
-    </div>
+    <List aria-label={`${game.name} offers`}>
+      {kinds.map((k) => <ListItem key={k.id} onClick={() => open(k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
+    </List>
   );
 }
 

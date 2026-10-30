@@ -288,8 +288,8 @@ export const RULES = [
   },
   {
     id: 'H7', category: 'H', level: 'should', title: 'Align by the content, let the container reach out',
-    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone)',
-    dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, and do not align the edge of the container instead of its content',
+    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it',
+    dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar',
     why: 'Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked',
     source: 'Design critique: alignment; baseui Layout', check: 'tool', tool: 'tools/check-spacing.mjs',
     signals: ['without side margins', 'to the edge of the screen', 'the cards are too far apart', 'scroll sideways'],

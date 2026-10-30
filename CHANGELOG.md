@@ -1,5 +1,10 @@
 # Changelog
 
+## The bars of a screen span the whole width
+
+- Step two of the Overgear catalog rendered its Navbar inside the padded page, so it was a narrow strip with the edges eaten. It is now rendered outside it, as the header is.
+- Rule H7 says that a top or bottom bar sits outside the padded page, the Navbar usage says so, and `tools/spacing-balance.js` finds a bar that does not span the width on a phone (`bar`).
+
 ## Overgear: no floating bars and no glass but the bottom bar
 
 - Floating and glass are off in Overgear, whatever the stored theme says; the bottom bar of the example asks for both itself (`floating`, `glass` on the BottomBar). The two switches are gone from the Theme page of the showcase. `startTheme(name, force)` takes the settings to lay over the stored theme.
