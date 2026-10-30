@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the login prompt fills the screen, no recommendations in the empty cart
+
+- On a phone the login prompt of the account and the empty cart are one block over the whole screen, centered.
+- The empty cart no longer shows "Popular right now".
+
 ## Overgear: the tabs of the bottom bar have no header and no footer
 
 - On a phone, Catalog, Favorites, Cart and Account are screens of their own: the header and the footer are not shown there.

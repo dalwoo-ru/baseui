@@ -24,7 +24,7 @@ export function Account({ tab = 'orders', onLogin }) {
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
   if (!store.user) {
-    return <Page><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /></Page>;
+    return <Page fill><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /></Page>;
   }
   const wished = store.wishlist.map(offerOf).filter(Boolean);
   return (
