@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the listing runs to the edges of the screen
+
+- The dense tile is reverted. On a phone the grids of tiles and cards bleed past the page padding to the edges of the screen, and the gap between them is 4px.
+
 ## Overgear: the game rows stagger
 
 - The two rows of the games block have different tile widths, so the edges of the tiles do not line up from row to row.
