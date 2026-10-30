@@ -155,3 +155,6 @@ a { color: inherit; }
 
 /* the listing runs out to the edges of the screen on a phone and the tiles are 4px apart */
 .og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { margin-inline: calc(var(--og-pad, 16px) * -1); gap: var(--baseui-spacing-1); }
+
+/* a block that belongs to the one above it: the gap of the page is shortened by 16px */
+.og-section--pull { margin-top: calc(var(--baseui-spacing-4) * -1); }

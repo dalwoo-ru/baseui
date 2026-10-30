@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the home blocks are closer
+
+- The game tiles are 16px closer to the orders line, and Popular products are 16px closer to the tiles.
+
 ## Overgear: the listing runs to the edges of the screen
 
 - The dense tile is reverted. On a phone the grids of tiles and cards bleed past the page padding to the edges of the screen, and the gap between them is 4px.

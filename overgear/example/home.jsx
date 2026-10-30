@@ -130,7 +130,7 @@ export function Home() {
         </p>
         <p className="og-text"><Orders start={2318976} /> orders completed</p>
       </div>
-      <section className="og-section" aria-label="Games">
+      <section className="og-section og-section--pull" aria-label="Games">
         <div className="og-gscroll">
           <div className="og-grows">
             {TILE_ROWS.map((row, i) => (
@@ -141,7 +141,7 @@ export function Home() {
           </div>
         </div>
       </section>
-      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
+      <Section pull title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
         <ChipGroup
           size="sm"
           aria-label="Category"
