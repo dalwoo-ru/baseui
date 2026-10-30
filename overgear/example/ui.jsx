@@ -80,10 +80,21 @@ export function WishButton({ id }) {
   return <IconButton variant="ghost" size="md" label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={<Icon name="Heart" size={24} filled={on} />} onClick={(e) => { e.stopPropagation(); store.toggleWish(id); }} />;
 }
 
+/** A listing item with the heart over its picture. The heart is a button of its own, so it sits next to the card, not inside it. */
+function Wished({ id, inset, children }) {
+  return (
+    <div className="og-wished" style={{ '--og-wish-inset': inset }}>
+      {children}
+      <span className="og-wished__btn"><WishButton id={id} /></span>
+    </div>
+  );
+}
+
 /** An offer of a game: art, badge, title, three points, the price and the time. */
 export function OfferCard({ offer }) {
   const game = gameOf(offer.game);
   return (
+    <Wished id={offer.id} inset="var(--baseui-spacing-5)">
     <ClickableCard label={offer.title} variant="surface" padding={3} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-stack og-stack--lg">
         <span className="og-art" role="img" aria-label={`${game.name}: ${offer.title}`}>
@@ -110,6 +121,7 @@ export function OfferCard({ offer }) {
         </span>
       </span>
     </ClickableCard>
+    </Wished>
   );
 }
 
@@ -117,6 +129,7 @@ export function OfferCard({ offer }) {
 export function OfferTile({ offer }) {
   const game = gameOf(offer.game);
   return (
+    <Wished id={offer.id} inset="var(--baseui-spacing-4)">
     <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
         <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
@@ -130,6 +143,7 @@ export function OfferTile({ offer }) {
         </span>
       </span>
     </ClickableCard>
+    </Wished>
   );
 }
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: a heart on the items of a listing, the favorites are a listing
+
+- Every offer in a listing (the tiles and the cards) has a heart over the corner of its picture; the heart is active for the offers in the wishlist.
+- The wishlist screen is the same listing of tiles, with the active hearts: tap one to take the offer out. It opens without a login, the wishlist is kept on the device.
+
 ## Overgear: one list in the account
 
 - My orders, Wishlist, Settings, Currency, Language, Support and Log out are one list, and Log out has a chevron too.

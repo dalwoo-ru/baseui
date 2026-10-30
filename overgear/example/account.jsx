@@ -12,7 +12,7 @@ import { List, ListItem } from '../../src/components/List.jsx';
 import { ChoiceSheet } from '../../src/components/ChoiceSheet.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
-import { Page, PageHead, OfferCard } from './ui.jsx';
+import { Page, PageHead, OfferTile } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
@@ -52,7 +52,8 @@ export function Account({ tab, onLogin }) {
   const store = useStore();
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
-  if (!store.user) {
+  // the wishlist is kept on the device, so it opens without a login
+  if (!store.user && tab !== 'wishlist') {
     return (
       <Page>
         <div className="og-stack og-stack--lg">
@@ -98,13 +99,13 @@ export function Account({ tab, onLogin }) {
         ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'wishlist' && (
-        wished.length ? <div className="og-grid og-grid--cards">{wished.map((o) => <OfferCard key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
+        wished.length ? <div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'settings' && (
         <Card variant="surface" padding={5}>
           <div className="og-stack" style={{ maxWidth: 480 }}>
             <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-            <TextField label="Email" value={store.user.email} disabled />
+            <TextField label="Email" value={store.user?.email || ''} disabled />
             <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
             <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={out} /></div>
           </div>
