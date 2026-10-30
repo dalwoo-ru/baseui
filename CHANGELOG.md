@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear home page: the content after the listing and the footer follow overgear.com
+
+- Sections below the listing use the real texts: "Overgear is streamlined and really easy to use" (4 steps with the pictures of the site), "Gamers trust Overgear to supply everything they're looking for in online games" with Start Your Journey and the three benefits (icons of the site), "What our clients say" with 12 real reviews, the hiring banner with Start earning with Overgear.
+- Footer: columns Overgear, Legal, World of Warcraft, WoW Mists of Pandaria, the full Other games list, the not-endorsed note and the copyright line of the site. New demo info pages: careers, guides, consent, credential.
+- Pictures are hotlinked from overgear.com, not copied.
+
 ## Overgear home page: more air between the blocks on a desktop
 
 - The main blocks of the home page are 48px apart on a desktop (40px on the other pages, and on a phone).

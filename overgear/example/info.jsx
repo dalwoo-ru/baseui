@@ -10,6 +10,10 @@ const PAGES = {
   terms: ['Terms of service', 'These are example terms for a demo. The real service has its own'],
   privacy: ['Privacy policy', 'This demo keeps everything in your browser. Nothing is sent anywhere'],
   refund: ['Refund policy', 'An order that is not started is refunded in full. A finished order is final'],
+  careers: ['Work with us', 'We are hiring PRO players to join our elite team. This is a demo page, so there is no application form here'],
+  guides: ['Guides', 'Guides for players are not part of this demo'],
+  consent: ['Consent Preferences', 'This demo uses local storage for the cart and the theme only'],
+  credential: ['Credential on File Agreement', 'This is an example page. The real agreement is on the Overgear site'],
   cookies: ['Cookie policy', 'This demo uses local storage for the cart and the theme only'],
 };
 export function Info({ id }) {

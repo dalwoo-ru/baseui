@@ -221,6 +221,9 @@ export function MobileBar({ route }) {
   );
 }
 
+const LEGAL_NOTE = 'Overgear is not endorsed by, directly affiliated with, maintained, or sponsored by Blizzard Entertainment, Bungie, Electronic Arts, Grinding Gear Games, Activision Publishing, Square Enix Co., Valve, Battlestate Games, Wargaming.net Limited, Amazon Technologies, Jagex Limited, Riot Games, Smilegate RPG, Digital Extremes';
+const OTHER_GAMES = ['Apex Legends', 'New World', 'EFT', 'Destiny 2', 'PoE', 'Fellowship', 'Lost Ark', 'Valorant', 'Diablo Immortal', 'EA Sports FC 27', 'Call of Duty', 'Diablo 4', 'World of Tanks', 'Counter-Strike 2', 'WoW Classic Hardcore', 'WoW Classic Era', 'Season of Discovery', 'The Finals', 'League of Legends', 'Last Epoch', 'Helldivers 2', 'Dota 2', 'Rainbow 6 Siege', 'The First Descendant', 'Albion Online', 'Overwatch', 'Genshin Impact', 'Arena Breakout Infinite', 'Old School Runescape', 'Warhammer 40k Space Marine 2', 'WoW Classic Fresh', 'Path of Exile 2', 'Marvel Rivals', 'Deadlock', 'Delta Force', 'Where Winds Meet', 'Guild Wars 2', 'Final Fantasy XIV', 'Diablo 2 Resurrected', 'Diablo 3', 'The Elder Scrolls Online', 'Monster Hunter Wilds', 'The Division 2', 'Dune Awakening', 'Sea of Thieves', 'Elden Ring Nightreign', 'Destiny Rising', 'Battlefield 6', 'ARC Raiders', 'Active Matter', 'Marathon', 'Arknights: Endfield', 'NBA 2K', 'WoW Forever', 'WARDOGS', 'Fortnite', 'Gears of War: E-Day', 'Torchlight: Infinite', 'Warframe'];
+
 export function Footer() {
   const col = (title, links) => (
     <div className="og-stack">
@@ -232,15 +235,22 @@ export function Footer() {
     <footer className="og-footer">
       <div className="og-wrap og-stack og-stack--lg">
         <div className="og-footer__cols">
-          {col('Overgear', [['About us', '/info/about'], ['Guarantees', '/info/guarantees'], ['Get help', '/info/help'], ['Contact us', '/info/contact']])}
-          {col('Legal', [['Terms', '/info/terms'], ['Privacy', '/info/privacy'], ['Refund', '/info/refund'], ['Cookies', '/info/cookies']])}
-          {col('World of Warcraft', [['WoW Boosting', '/games/wow'], ['WoW Gold', '/games/wow/gold'], ['Mythic+ Dungeons', '/games/wow?s=mythic'], ['Raids', '/games/wow?s=raids'], ['PvP', '/games/wow?s=pvp']])}
-          {col('Other games', GAMES.slice(1, 7).map((g) => [g.name, `/catalog/${g.slug}`]))}
+          {col('Overgear', [['About us', '/info/about'], ['Work with us', '/info/careers'], ['Guides', '/info/guides'], ['Contact us', '/info/contact'], ['Get help', '/info/help'], ['Guarantees', '/info/guarantees']])}
+          {col('Legal', [['Terms and conditions', '/info/terms'], ['Privacy policy', '/info/privacy'], ['Refund policy', '/info/refund'], ['Cookies policy', '/info/cookies'], ['Consent Preferences', '/info/consent'], ['Credential on File Agreement', '/info/credential']])}
+          {col('World of Warcraft', [['WoW Boosting', '/games/wow'], ['WoW Gold', '/games/wow/gold'], ['Mythic+ Dungeon boost', '/games/wow?s=mythic'], ['WoW Raid Boost', '/games/wow?s=raids'], ['PvP Boosting', '/games/wow?s=pvp'], ['WoW Power Leveling', '/games/wow']])}
+          {col('WoW Mists of Pandaria', [['Mists of Pandaria Boosting', '/games/wow'], ['Mists of Pandaria Gold', '/games/wow/gold'], ['Mists of Pandaria Power Leveling', '/games/wow'], ['Mists of Pandaria Raids', '/games/wow?s=raids'], ['Mists of Pandaria PvP Boosting', '/games/wow?s=pvp']])}
+        </div>
+        <div className="og-stack og-stack--related">
+          <h2 className="og-h3">Other games</h2>
+          <ul className="og-links og-links--wrap">{OTHER_GAMES.map((n) => <li key={n}><a href={href('/search?q=' + encodeURIComponent(n))}>{n}</a></li>)}</ul>
         </div>
         <Divider />
-        <div className="og-row og-row--between">
-          <p className="og-meta">{PAYMENTS.join(' · ')}</p>
-          <p className="og-meta">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
+        <div className="og-stack og-stack--related">
+          <p className="og-meta">{LEGAL_NOTE}</p>
+          <div className="og-row og-row--between">
+            <p className="og-meta">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
+            <p className="og-meta">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
+          </div>
         </div>
       </div>
     </footer>

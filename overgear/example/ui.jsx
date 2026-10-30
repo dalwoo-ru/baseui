@@ -41,9 +41,9 @@ export function Page({ children, fill, roomy }) {
   );
 }
 
-export function Section({ title, action, close, children }) {
+export function Section({ title, action, close, wide, children }) {
   return (
-    <section className={`og-section${close ? ' og-section--close' : ''}`}>
+    <section className={`og-section${close ? ' og-section--close' : ''}${wide ? ' og-section--wide' : ''}`}>
       {(title || action) && (
         <div className="og-section__head">
           {title && <h2 className="og-h2">{title}</h2>}

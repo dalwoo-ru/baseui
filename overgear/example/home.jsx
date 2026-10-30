@@ -77,16 +77,17 @@ function useTakeTurns(count, every = 3600) {
   return [now, setNow];
 }
 
+const OG = 'https://overgear.com';
 const BENEFITS = [
-  ['Coins01', 'Best value for your money', 'Fixed prices with no hidden fees. What you see on the offer is what you pay'],
-  ['ShieldTick', '100% moneyback guarantee', 'If an order is not done as described, the money goes back to where it came from'],
-  ['Package', 'One-stop shop', 'Gold, boosts, leveling and coaching for more than sixty games in one cart'],
+  ['benefit-1', 'Best value for your money', 'We carefully monitor the market every day to get you the best deals from the top level professional suppliers'],
+  ['benefit-2', '100% Moneyback Guarantee', 'Our deals protection guarantees that you will get the currency, item, service you paid for or your money back!'],
+  ['benefit-3', 'One-stop shop for all your gaming needs', 'Whether you seek top quality services or to bargain with sellers on the marketplace - we got you covered'],
 ];
 const STEPS = [
-  ['Browse the catalog', 'Pick a game and a service, then choose the options you need'],
-  ['Book a slot and pay', 'Pay by card or a wallet. The money is held until the work is done'],
-  ['The booster starts', 'A verified pro plays or helps you play, and you can follow it in the chat'],
-  ['Confirm completion', 'Check the result, confirm, and leave a review'],
+  ['Browse our catalog and select a service or a product', 'Choose from our catalog of carefully picked and ID-verified players'],
+  ['Book your slot with payment', 'We put your money on hold in a safe place until you confirm completion'],
+  ['The Magic Begins!', 'The Pro-player will do their best to start ASAP and complete your order within the deadline'],
+  ['Confirm Completion', 'This will automatically release the payment to the player'],
 ];
 
 export function Home() {
@@ -150,18 +151,23 @@ export function Home() {
         </Bleed>
         <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore loading={loadingMore} onLoadMore={loadMore} />
       </Section>
-      <Section title="How it works">
+      <Section title="Overgear is streamlined and really easy to use">
+        <p className="og-text">Find whatever you need to level up your experience within a few clicks</p>
         <ol className="og-steps">
           {STEPS.map(([t, d], i) => (
-            <li key={t}><span className="og-step-n" aria-hidden="true">{i + 1}</span><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></li>
+            <li key={t}>
+              <img className="og-step-img" src={`${OG}/cdn-cgi/image/width=640,quality=85,format=auto/images/main-page/how-it-works/image${i + 1}.png`} alt="" loading="lazy" />
+              <div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div>
+            </li>
           ))}
         </ol>
       </Section>
-      <Section title="Gamers trust Overgear">
+      <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
+        <div><Button variant="primary" onClick={() => go('/games')}>Start Your Journey</Button></div>
         <div className="og-grid og-grid--three">
-          {BENEFITS.map(([icon, t, d]) => (
+          {BENEFITS.map(([img, t, d]) => (
             <Card key={t} variant="surface" padding={5}>
-              <div className="og-stack"><Icon name={icon} size={32} /><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div>
+              <div className="og-stack og-stack--related"><img src={`${OG}/images/main-page/${img}.svg`} alt="" width="64" height="64" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
             </Card>
           ))}
         </div>
@@ -179,9 +185,12 @@ export function Home() {
           ))}
         </div>
       </Section>
-      <Banner status="info" title="We are hiring pro players">
-        More than 5,000 pros already earn with us. Join them and play for clients on your own schedule
+      <div className="og-stack og-stack--related">
+      <Banner status="info" title="We are hiring PRO Players to join our elite team">
+        Join our squad of 5,000+ hand-picked pros helping gamers worldwide. Pass our rigorous selection, prove your skills, and get paid for your gaming passion
       </Banner>
+      <div><Button variant="primary" onClick={() => go('/info/careers')}>Start earning with Overgear</Button></div>
+      </div>
     </Page>
   );
 }

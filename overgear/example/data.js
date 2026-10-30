@@ -213,14 +213,18 @@ export const SELLERS = names.map((name, i) => {
 });
 
 export const REVIEWS = [
-  ['Mark T.', 'Cleared the raid in under an hour. The booster talked to me the whole time'],
-  ['Sofia R.', 'I was nervous about the account, but everything was done on self-play. Smooth'],
-  ['Daniel K.', 'Gold came in four minutes. Support answered my question at 3 am'],
-  ['Yuki M.', 'Fair price, and a refund the same day when I changed the date'],
-  ['Ahmed S.', 'Third order here. Never a surprise'],
-  ['Elena V.', 'My Mythic+ bundle was done a day early'],
-  ['Oliver P.', 'Clear steps, quick start, no pressure'],
-  ['Chen L.', 'Bought a mount run. Got three mounts, not one'],
+  ["Shellmeadowstinger", "BEST players ever , never hesitate to call them for any help, versatile and useful, MORE than just gladiators, but Awesome people and teachers, feel free to call for their services ! in one hour I got my desired items! SUPER quick!"],
+  ["Zane", "totally awesome ! i loved the gameplay and the skills i've learned, Best players that can carry you even if you play like a sheep! Totally recommend this website and the players that are here!No stress , QUICK , big Damage"],
+  ["Crocushollowscribe", "Absolutely fantastic booster, was done within 5 hours of the Elite PvP Set order being placed, very impressive."],
+  ["MahoSlime", "Great Service Fast And Trusting First time letting anyone pilot my account and was having a panic attack but the service was top notch"],
+  ["Emberpricklehyena", "Awesome team on the website (was assisted by Dean), awesome pilot (thanks again Sunasuna) - fast, efficient, great communication, trustworthy !"],
+  ["Sagethreadpiper", "The best and most effective booster ExpertSagar does a good job, I am satisfied with his services. Good mood. Interesting talk. Game knowledge. Execution speed"],
+  ["Heelher", "A little bumpy start but not OG's fault really, their support team were amazing and sorted everything straight away! Thanks for the great care and attention you guys give and support offered...you can trust them and my team were amazing! Thx folks!"],
+  ["Grovelimesamurai", "Very quick and efficient help! I had never used any service like this before, but the person who helped made it very simple to understand. I really bought this service just to get a quest done, but Overgear really did go above and beyond. 10/10"],
+  ["gibsonpraise520", "Sunev was awesome, got everything finished in a timely fashion (based on my availabilty). Super patient and friendly, great teacher"],
+  ["Mintpewterpalm", "Absolutely amazing booster, ver professional and great communication. I would want him in charge of my future orders"],
+  ["Pricklebrassmoose", "My power leveler was amazing, regardless of the server being in a different timezone, they still got me to 40 in a good time! Super happy with the result!"],
+  ["Skitterrib", "quick start time, and the booster was very professional in knowing what to do by setting up keybindings and made sure they where set back to the original keybindings i use after he had complete the challenge. and he made the mage tower look so easy :)"],
 ];
 
 export const FAQ = [
