@@ -57,7 +57,7 @@ export function Offer({ id }) {
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title}>
         <div className="og-row">
           {offer.badge && <Badge variant="info" label={offer.badge} />}
-          <Stars value={offer.rating} reviews={offer.reviews} />
+          <Stars value={offer.rating} reviews={offer.reviews} size="md" />
           <span className="og-meta">{`Done in ${offer.eta}`}</span>
         </div>
       </PageHead>

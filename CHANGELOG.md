@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear rating line
+
+- `Stars` (the stars with the score): the number is 8px from the stars, regular and in the primary color; the count of ratings is secondary, without brackets, 4px after the number. On the offer page it is the bigger size (medium stars, 16px text).
+
 ## Overgear offer page: the form on a card
 
 - The order form is on a surface card with the same padding as the checkout and trust cards on the right.

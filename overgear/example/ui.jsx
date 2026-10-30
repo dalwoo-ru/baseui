@@ -80,10 +80,14 @@ export function GameTile({ game }) {
   );
 }
 
-export const Stars = ({ value, reviews }) => (
-  <span className="og-row">
-    <RatingDisplay value={Math.round(value)} size="sm" />
-    <span className="og-meta">{reviews ? `${value.toFixed(1)} (${reviews})` : value.toFixed(1)}</span>
+/** Stars with the number beside them (regular, primary) and the count of ratings (secondary, no brackets); `size="md"` is the bigger one for a page header. */
+export const Stars = ({ value, reviews, size = 'sm' }) => (
+  <span className="og-rate" data-size={size}>
+    <RatingDisplay value={Math.round(value)} size={size} />
+    <span className="og-rate__text">
+      <span className="og-rate__value">{value.toFixed(1)}</span>
+      {reviews ? <span className="og-rate__count">{reviews}</span> : null}
+    </span>
   </span>
 );
 
