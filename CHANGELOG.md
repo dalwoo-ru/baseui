@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear home: the game chips open the listing
+
+- A game chip of the home page opens the listing of the game (`/games/:slug`), not the catalog.
+
 ## Overgear offer page: the checkout card
 
 - Buy now is 16px under the price, in the accent color of Overgear, with a shield icon.
