@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: glass on the dropdowns
+
+- The three dropdowns of the example (the sort chip, the sort button of the catalog, the account menu) are translucent and blurred (`glass`), although the theme keeps glass off everywhere else.
+
 ## D16 (links in the color of the text): the checkout fixed, the audit sees links in cards
 
 - The links of the legal text of the checkout ("Terms of Use", "Privacy Policy") were plain `<a>` with their own primary color inside a secondary paragraph. They are the `Link` component now (the color of the text around, underlined), and the stray `.og-fine a` style is gone.

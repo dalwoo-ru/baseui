@@ -137,6 +137,7 @@ export function SortChip({ value, onValueChange, options, label = 'Sorting' }) {
   const current = options.find((o) => o.value === value) || options[0];
   return (
     <Dropdown
+      glass
       size="sm"
       label={label}
       value={value}
