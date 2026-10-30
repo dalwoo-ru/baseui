@@ -127,7 +127,7 @@ export function Home() {
     for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
     return out;
   })();
-  // Popular products scroll on their own: the same products come again, a few rows at a time, up to MAX_LOADED (so the footer can be reached)
+  // Popular products: two rows and a Show more button; the same products come again, up to MAX_LOADED
   const [loaded, setLoaded] = useState(20);
   const [loadingMore, setLoadingMore] = useState(false);
   useEffect(() => { setLoaded(20); }, [category]);
@@ -174,7 +174,7 @@ export function Home() {
               options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
             />
           </Bleed>
-          <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore={loaded < MAX_LOADED} loading={loadingMore} onLoadMore={loadMore} />
+          <OfferListing more="button" offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore={loaded < MAX_LOADED} loading={loadingMore} onLoadMore={loadMore} />
         </Section>
 
       </div>

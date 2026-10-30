@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear home: Show more instead of the endless scroll
+
+- Popular products on the home page show two rows and a Show more button (each click adds rows, up to 100 products); the other listings keep the endless scroll.
+
 ## Chip: `endIcon`; sorting as a chip with a chevron
 
 - `Chip` (and the options of `ChipGroup`) got `endIcon`: any icon at the right end of the chip, in the text color. The registry and the types are rebuilt.
