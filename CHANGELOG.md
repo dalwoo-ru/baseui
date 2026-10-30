@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear Theme page: global floating and glass, local settings for the bottom bar and the dropdowns
+
+- The Theme page has the global settings **Floating** and **Glass** (off / on; both off by default). They are the theme settings: every element that has no setting of its own follows them.
+- A new section, **Elements with settings of their own**: the **Bottom bar** (floating and glass) and the **Dropdowns** (glass) each have an "Own settings" switch (on by default). With it on the element keeps its own look whatever the theme says; with it off the element follows the theme settings.
+- The logic is `overgear/theme-local.js`, shared by the showcase and the example (one cookie): the theme glass `true` wins, else the dropdowns' glass `'dropdowns'` when their local setting is on; the bottom bar reads `data-og-bottombar` (`own` or `theme`). The enhanced-animations default moved there too, so the Theme page shows Enhanced from the start. Reset restores the defaults.
+
 ## Glass for the dropdowns at the level of the theme
 
 - The `glass` setting of the theme can be `'dropdowns'`: `<html data-glass="dropdowns">` makes the menus of every `Dropdown` (and so of every trigger that opens one) translucent and blurred, and nothing else. `true` and `false` work as before; the `glass` prop of a component still overrides the theme.

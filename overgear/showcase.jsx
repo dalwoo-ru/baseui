@@ -10,10 +10,10 @@ import { Banner } from '../src/components/Banner.jsx';
 import { Table, proportional } from '../src/components/Table.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { Typography } from './typography.jsx';
-import { startTheme } from '../site/theme.js';
-import { Theme, COOKIE, FORCED } from './theme.jsx';
+import { Theme } from './theme.jsx';
+import { startOvergearTheme } from './theme-local.js';
 
-startTheme(COOKIE, FORCED);
+startOvergearTheme();
 
 // the tokens the page shows, in groups
 const GROUPS = [
@@ -161,7 +161,7 @@ function App() {
           <h1 className="ov-title">{title}</h1>
           <p className="ov-lead">
             {page === 'theme'
-              ? 'The local theme of Overgear: the shape, the radius, the animation and the brand. Floating bars and glass are off, except in the bottom bar of the example. It applies to this showcase and to the example only'
+              ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
               : page === 'colors'
               ? 'The palette of the Overgear example. The dark theme is graphite with a slight blue cast: a deep ground, bluish gray layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
               : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}

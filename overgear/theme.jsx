@@ -8,14 +8,12 @@ import { TextField } from '../src/components/TextField.jsx';
 import { Slider } from '../src/components/Slider.jsx';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
-import { applyTheme, saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
+import { Switch } from '../src/components/Switch.jsx';
+import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
+import { COOKIE, LOCAL_DEFAULT, applyOvergearTheme } from './theme-local.js';
 
-export const COOKIE = 'baseui-overgear-theme';
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
-const START = { ...DEFAULT, motion: 'enhanced' };
-/** Floating bars are off in Overgear and glass is only for the menus of dropdowns (the theme asks for it); the bottom bar of the example asks for both itself. */
-export const FORCED = { floating: false, glass: 'dropdowns' };
-
+const START = { ...DEFAULT, motion: 'enhanced', local: { ...LOCAL_DEFAULT } };
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
 function Row({ title, hint, children }) {
@@ -33,9 +31,12 @@ function Row({ title, hint, children }) {
 export function Theme() {
   const [theme, setTheme] = useState(() => loadTheme(COOKIE));
   const set = (patch) => setTheme((t) => ({ ...t, ...patch }));
+  const local = { ...LOCAL_DEFAULT, ...theme.local };
+  const setLocal = (patch) => set({ local: { ...local, ...patch } });
+  const onOff = (v) => (v ? 'on' : 'off');
   useEffect(() => {
-    applyTheme({ ...theme, ...FORCED });
-    saveTheme({ ...theme, ...FORCED }, COOKIE);
+    applyOvergearTheme(theme);
+    saveTheme(theme, COOKIE);
   }, [JSON.stringify(theme)]);
   return (
     <>
@@ -52,12 +53,30 @@ export function Theme() {
           <Row title="Animation" hint="Off: nothing moves. Basic: simple transitions. Enhanced: highlights slide, menus grow from their trigger">
             <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
           </Row>
+          <Row title="Floating" hint="Bars and dialogs float as separate rounded pieces over a gradient. It is the theme setting: it reaches every element that has no setting of its own">
+            <SegmentedControl label="Floating" items={seg(['off', 'on'])} value={onOff(theme.floating === true)} onValueChange={(v) => set({ floating: v === 'on' })} />
+          </Row>
+          <Row title="Glass" hint="Translucent surfaces that blur what is behind them. It is the theme setting: menus, popovers, dialogs, toasts and bars follow it">
+            <SegmentedControl label="Glass" items={seg(['off', 'on'])} value={onOff(theme.glass === true)} onValueChange={(v) => set({ glass: v === 'on' })} />
+          </Row>
           <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme">
             <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
           </Row>
         </div>
         <div className="ov-actions">
           <Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} />
+        </div>
+      </section>
+      <section className="ov-section">
+        <h2 className="ov-h2">Elements with settings of their own</h2>
+        <p className="ov-note">These elements keep their own floating and glass whatever the theme says. Switch one off and it follows the theme settings above</p>
+        <div className="ov-settings">
+          <Row title="Bottom bar" hint="Floating, with glass: separate rounded pieces over a blurred gradient">
+            <Switch label="Own settings" checked={local.bottombar} onCheckedChange={(bottombar) => setLocal({ bottombar })} />
+          </Row>
+          <Row title="Dropdowns" hint="Glass: the menus of dropdowns are translucent and blurred">
+            <Switch label="Own settings" checked={local.dropdowns} onCheckedChange={(dropdowns) => setLocal({ dropdowns })} />
+          </Row>
         </div>
       </section>
       <section className="ov-section">

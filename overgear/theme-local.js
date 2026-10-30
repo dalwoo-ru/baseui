@@ -1,0 +1,34 @@
+// The theme of Overgear (the showcase and the example share it, in one cookie): the global settings of the system (floating, glass, ...)
+// and the local settings of the elements Overgear shapes itself. A local setting that is switched off hands the element back to the theme.
+import { applyTheme, loadTheme, saveTheme } from '../site/theme.js';
+
+export const COOKIE = 'baseui-overgear-theme';
+/** The elements with settings of their own (on by default): the bottom bar (floating and glass) and the dropdowns (glass). */
+export const LOCAL_DEFAULT = { bottombar: true, dropdowns: true };
+
+/** The theme as the page applies it: the glass of the dropdown menus alone is written when only their local setting asks for it. */
+export function resolveTheme(t) {
+  const local = { ...LOCAL_DEFAULT, ...t.local };
+  const glass = t.glass === true;
+  return { ...t, floating: t.floating === true, glass: glass ? true : local.dropdowns ? 'dropdowns' : false };
+}
+
+/** Writes the settings on <html>; `data-og-bottombar` tells the bottom bar whether it keeps its own floating and glass. */
+export function applyOvergearTheme(t) {
+  applyTheme(resolveTheme(t));
+  document.documentElement.dataset.ogBottombar = { ...LOCAL_DEFAULT, ...t.local }.bottombar ? 'own' : 'theme';
+}
+
+/** Applies the stored theme now and again when the light/dark theme changes (the brand text color depends on it). */
+export function startOvergearTheme() {
+  // Enhanced animations are the default of Overgear: set once for a browser (so a stored basic setting is lifted), then the Theme page is free to change it
+  try {
+    if (!localStorage.getItem('baseui-overgear-motion-default')) {
+      saveTheme({ ...loadTheme(COOKIE), motion: 'enhanced' }, COOKIE);
+      localStorage.setItem('baseui-overgear-motion-default', '1');
+    }
+  } catch { /* a browser without storage keeps what it has */ }
+  const run = () => applyOvergearTheme(loadTheme(COOKIE));
+  run();
+  new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+}

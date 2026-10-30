@@ -200,6 +200,8 @@ export function MobileHeader({ route, onLogin }) {
 
 export function MobileBar({ route }) {
   const store = useStore();
+  // the bottom bar keeps its own floating and glass unless the Theme page hands it back to the theme
+  const own = document.documentElement.dataset.ogBottombar !== 'theme';
   const first = route.parts[0] || 'home';
   const value = first === 'account' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['catalog', 'games', 'offer'].includes(first) ? 'catalog' : 'home';
   const path = { home: '/', catalog: '/catalog', favorites: '/account?tab=wishlist', cart: '/cart', account: '/account' };
@@ -207,8 +209,8 @@ export function MobileBar({ route }) {
     <div className="og-bottom">
       <BottomBar
         label="Main"
-        floating
-        glass
+        floating={own || undefined}
+        glass={own || undefined}
         value={value}
         onValueChange={(v) => go(path[v])}
         items={[

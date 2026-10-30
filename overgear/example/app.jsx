@@ -3,7 +3,7 @@ import { cx, useState, useEffect } from '../../src/react.js';
 import { ToastProvider } from '../../src/components/Toast.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Page } from './ui.jsx';
-import { startTheme, loadTheme, saveTheme } from '../../site/theme.js';
+import { startOvergearTheme } from '../theme-local.js';
 import { StoreProvider } from './store.jsx';
 import { useRoute, useMedia, go } from './util.js';
 import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';
@@ -15,15 +15,8 @@ import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
 import { Info } from './info.jsx';
 
-// Overgear has no floating bars and no glass but the dropdown menus (the theme asks for them) and the bottom bar, which asks for both itself
-// Enhanced animations are the default of Overgear: set once for a browser (so a stored basic setting is lifted), then the Theme page is free to change it
-try {
-  if (!localStorage.getItem('baseui-overgear-motion-default')) {
-    saveTheme({ ...loadTheme('baseui-overgear-theme'), motion: 'enhanced' }, 'baseui-overgear-theme');
-    localStorage.setItem('baseui-overgear-motion-default', '1');
-  }
-} catch { /* a browser without storage keeps what it has */ }
-startTheme('baseui-overgear-theme', { floating: false, glass: 'dropdowns' });
+// the global settings come from the Theme page; the bottom bar and the dropdowns have local ones that can be switched off there
+startOvergearTheme();
 
 function Body({ route, onLogin, mobile }) {
   const [first, second, third] = route.parts;
