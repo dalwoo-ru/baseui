@@ -111,7 +111,7 @@ export function Home() {
     setTimeout(() => { setLoaded((n) => n + 20); setLoadingMore(false); }, 700);
   };
   return (
-    <Page>
+    <Page roomy>
       <div className="og-hero">
         <div className="og-stack og-stack--tight og-hero__head">
           <h1>

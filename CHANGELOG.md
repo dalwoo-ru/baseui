@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear home page: more air between the blocks on a desktop
+
+- The main blocks of the home page are 48px apart on a desktop (40px on the other pages, and on a phone).
+
 ## Header 56, a bigger headline and headings on the desktop home page, the Popular tag
 
 - A new size of the header scale: **Header 56** (56px / 60px, the space between two paragraphs 24px), the next after Header 48; it is in `tokens.css`, the Tailwind theme and the typography pages.

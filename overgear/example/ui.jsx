@@ -29,12 +29,12 @@ export function PageHead({ crumbs, title, meta, children }) {
 }
 
 /** `fill`: the page is one block that takes the whole screen, centered (a login prompt, an empty cart). */
-export function Page({ children, fill }) {
+export function Page({ children, fill, roomy }) {
   // the title of a page belongs to the first block under it: they are one group, 16px apart; the other blocks are a section apart
   const kids = Children.toArray(children);
   const head = kids[0]?.type === PageHead;
   return (
-    <div className={`og-page${fill ? ' og-page--fill' : ''}`}>
+    <div className={`og-page${fill ? ' og-page--fill' : ''}${roomy ? ' og-page--roomy' : ''}`}>
       {head ? <div className="og-stack">{kids[0]}{kids[1]}</div> : kids[0]}
       {kids.slice(head ? 2 : 1)}
     </div>
