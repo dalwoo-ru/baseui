@@ -1438,9 +1438,9 @@
 .bui-bottombar__icon > svg { width: 24px; height: 24px; }
 .bui-bottombar__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--baseui-Typography-Text-12-Regular); }
 .bui-bottombar__item--active { color: var(--baseui-Text-and-Icon-Primary); }
-/* without labels the bar is a little taller (the item 48px, its icon pill 40px), so the icons have air and the target is comfortable */
-.bui-bottombar--compact .bui-bottombar__item { height: 48px; }
-.bui-bottombar--compact .bui-bottombar__icon { height: 40px; }
+/* without labels the bar is a little taller (the item 44px, its icon pill 36px), so the icons have air and the target is comfortable */
+.bui-bottombar--compact .bui-bottombar__item { height: 44px; }
+.bui-bottombar--compact .bui-bottombar__icon { height: 36px; }
 .bui-bottombar__item:disabled { cursor: not-allowed; color: var(--baseui-Text-and-Icon-Disabled); }
 .bui-bottombar__badge { position: absolute; top: -2px; left: calc(50% + 2px); }
 .bui-bottombar__badge.bui-badge--dot { top: 3px; left: calc(50% + 5px); }
@@ -1471,7 +1471,7 @@
 .bui-navbar--floating .bui-navbar__heading { justify-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--baseui-spacing-5, var(--baseui-spacing-5)); }
 .bui-bottombar--floating .bui-bottombar__bar { padding: var(--baseui-spacing-1); }
 .bui-bottombar--floating .bui-bottombar__item { height: 56px; border-radius: var(--baseui-radius-full); }
-.bui-bottombar--floating.bui-bottombar--compact .bui-bottombar__item { height: 52px; }
+.bui-bottombar--floating.bui-bottombar--compact .bui-bottombar__item { height: 48px; }
 .bui-bottombar--floating .bui-bottombar__icon { width: auto; height: auto; }
 .bui-bottombar--floating .bui-bottombar__pill { border-radius: var(--baseui-radius-full); }
 

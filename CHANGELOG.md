@@ -2,7 +2,7 @@
 
 ## BottomBar without labels is taller
 
-- A `BottomBar` with `showLabels={false}` (the compact bar) is taller: the item is 48px (was 40px) and its icon pill 40px (was 32px); the floating compact bar's item is 52px (was 44px), so the whole floating bar is 84px (was 76px). With labels nothing changes. Overgear's `--og-bottom` (the room the pages leave under the bar) is 88px.
+- A `BottomBar` with `showLabels={false}` (the compact bar) is taller: the item is 44px (was 40px) and its icon pill 36px (was 32px); the floating compact bar's item is 48px (was 44px), so the whole floating bar is 80px (was 76px). With labels nothing changes. Overgear's `--og-bottom` (the room the pages leave under the bar) is 84px.
 
 ## Overgear bottom bar: no labels
 
