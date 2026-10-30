@@ -223,9 +223,9 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (empty.length) add('U11', btn, `${describeEl(btn)} is disabled while ${empty.length} field${empty.length === 1 ? ' is' : 's are'} empty`);
   }
 
-  // D16: a link inside text has the color of the text and an underline (a link that is a whole list item is navigation)
+  // D16: a link inside text has the color of the text and an underline (a link that is a whole list item is navigation); a link inside a card is checked like any other, only the hit area of a clickable card is not a link in text
   for (const a of /** @type {any[]} */ ([...root.querySelectorAll('a[href]')])) {
-    if (!visible(a, win) || !a.parentElement || a.closest('nav, [role="navigation"], [role="tab"], [role="menu"], button, [data-slot="breadcrumbs"], .bui-breadcrumbs, [data-slot="card"], .bui-card, [data-constitution-example]')) continue;
+    if (!visible(a, win) || !a.parentElement || a.closest('nav, [role="navigation"], [role="tab"], [role="menu"], button, [data-slot="breadcrumbs"], .bui-breadcrumbs, [data-slot="card-hit"], .bui-card__hit, [data-constitution-example]')) continue;
     const item = a.closest('li, p, td, dd');
     if (!item || (item.tagName === 'LI' && a.textContent.trim() === item.textContent.trim())) continue;
     const own = win.getComputedStyle(a), around = win.getComputedStyle(a.parentElement);

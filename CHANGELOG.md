@@ -1,5 +1,10 @@
 # Changelog
 
+## D16 (links in the color of the text): the checkout fixed, the audit sees links in cards
+
+- The links of the legal text of the checkout ("Terms of Use", "Privacy Policy") were plain `<a>` with their own primary color inside a secondary paragraph. They are the `Link` component now (the color of the text around, underlined), and the stray `.og-fine a` style is gone.
+- The audit (`auditConstitution`) skipped every link inside a card, so it never saw this. It now checks them too; only the hit area of a clickable card is left out. Audit of the checkout, the cart, the home, a game, an offer, the account, an info page and the catalog finds no D16 problem.
+
 ## Constitution: two weights (H9) and an agent default; the cart title is bold
 
 - New rule **H9, Two weights: bold and regular**, and an agent default **Font weight**: when an agent sets a weight itself it takes bold (what leads: a title, a heading, a price, a name) or regular (the rest). Semi-bold comes from the components that carry it (buttons, tabs, labels, list titles), or from a direct request of the person. CONSTITUTION.md, AGENTS.md and CLAUDE.md are regenerated (61 rules).

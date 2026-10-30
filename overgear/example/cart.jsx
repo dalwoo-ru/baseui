@@ -9,6 +9,7 @@ import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Tooltip } from '../../src/components/Tooltip.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
+import { Link } from '../../src/components/Link.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go, href } from './util.js';
@@ -226,7 +227,7 @@ export function Checkout() {
                     <CashbackRow amount={amount} />
                   </div>
                   <Button className="og-buy" variant="primary" size="lg" width="100%" label="Pay" onClick={pay} />
-                  <p className="og-fine">By placing an order at overgear.com, you agree to our <a href={href('/info/terms')}>Terms of Use</a> and <a href={href('/info/privacy')}>Privacy Policy</a>. After your purchase, we may email you offers about products and services similar to your order.</p>
+                  <p className="og-fine">By placing an order at overgear.com, you agree to our <Link href={href('/info/terms')}>Terms of Use</Link> and <Link href={href('/info/privacy')}>Privacy Policy</Link>. After your purchase, we may email you offers about products and services similar to your order.</p>
                 </div>
               </Card>
             </div>
