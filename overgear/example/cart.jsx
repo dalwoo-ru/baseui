@@ -13,7 +13,8 @@ import { Divider } from '../../src/components/Divider.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go } from './util.js';
-import { money, PAYMENTS } from './data.js';
+import { money } from './data.js';
+import { PaymentLogos } from './shell.jsx';
 import { Page, PageHead } from './ui.jsx';
 import { useStore } from './store.jsx';
 
@@ -112,7 +113,7 @@ export function Checkout() {
               <h2 className="og-h3">Payment</h2>
               <RadioGroup title="Method" value={form.method} onValueChange={set('method')} options={[{ value: 'card', label: 'Card' }, { value: 'paypal', label: 'PayPal' }, { value: 'apple', label: 'Apple Pay or Google Pay' }, { value: 'sepa', label: 'SEPA transfer' }]} />
               {form.method === 'card' && <div className="og-grid" style={{ '--og-min': '180px' }}><TextField label="Card number" /><TextField label="Expiry" /><TextField label="CVC" /></div>}
-              <p className="og-meta">{PAYMENTS.join(' · ')}</p>
+              <PaymentLogos />
             </div>
           </Card>
           <Checkbox label="I accept the terms and the refund policy" checked={form.agree} onCheckedChange={set('agree')} error={tried && bad.agree} />

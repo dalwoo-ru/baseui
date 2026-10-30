@@ -14,11 +14,11 @@ import { useStore } from './store.jsx';
 import { usePrefs } from './prefs.jsx';
 import { CatalogColumns } from './catalog.jsx';
 import { go, href } from './util.js';
-import { GAMES, PAYMENTS } from './data.js';
+import { GAMES } from './data.js';
 
-// the logo of the real service, linked from its server (not copied); the style makes it one color
+// the logo of the real service, linked from its server (not copied)
 const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
-// the logo with the name, for the desktop header: the same, linked, flattened to one color
+// the logo with the name, for the desktop header: the same, linked
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 
 // brand marks of the three ways to sign in, drawn small and flat
@@ -221,8 +221,17 @@ export function MobileBar({ route }) {
   );
 }
 
+const PAY_LOGOS = [['mastercard', 'Mastercard'], ['visa', 'Visa'], ['paypal', 'PayPal'], ['apple-pay', 'Apple Pay'], ['google-pay', 'Google Pay'], ['jcb', 'JCB'], ['stripe', 'Stripe'], ['sepa', 'SEPA'], ['securecode', 'Mastercard SecureCode'], ['verified-by-visa', 'Verified by Visa'], ['pci-dss', 'PCI DSS']];
 const LEGAL_NOTE = 'Overgear is not endorsed by, directly affiliated with, maintained, or sponsored by Blizzard Entertainment, Bungie, Electronic Arts, Grinding Gear Games, Activision Publishing, Square Enix Co., Valve, Battlestate Games, Wargaming.net Limited, Amazon Technologies, Jagex Limited, Riot Games, Smilegate RPG, Digital Extremes';
 const OTHER_GAMES = ['Apex Legends', 'New World', 'EFT', 'Destiny 2', 'PoE', 'Fellowship', 'Lost Ark', 'Valorant', 'Diablo Immortal', 'EA Sports FC 27', 'Call of Duty', 'Diablo 4', 'World of Tanks', 'Counter-Strike 2', 'WoW Classic Hardcore', 'WoW Classic Era', 'Season of Discovery', 'The Finals', 'League of Legends', 'Last Epoch', 'Helldivers 2', 'Dota 2', 'Rainbow 6 Siege', 'The First Descendant', 'Albion Online', 'Overwatch', 'Genshin Impact', 'Arena Breakout Infinite', 'Old School Runescape', 'Warhammer 40k Space Marine 2', 'WoW Classic Fresh', 'Path of Exile 2', 'Marvel Rivals', 'Deadlock', 'Delta Force', 'Where Winds Meet', 'Guild Wars 2', 'Final Fantasy XIV', 'Diablo 2 Resurrected', 'Diablo 3', 'The Elder Scrolls Online', 'Monster Hunter Wilds', 'The Division 2', 'Dune Awakening', 'Sea of Thieves', 'Elden Ring Nightreign', 'Destiny Rising', 'Battlefield 6', 'ARC Raiders', 'Active Matter', 'Marathon', 'Arknights: Endfield', 'NBA 2K', 'WoW Forever', 'WARDOGS', 'Fortnite', 'Gears of War: E-Day', 'Torchlight: Infinite', 'Warframe'];
+
+export function PaymentLogos() {
+  return (
+    <ul className="og-pay" aria-label="Payment methods">
+      {PAY_LOGOS.map(([file, name]) => <li key={file}><img src={`./assets/payments/${file}.svg`} alt={name} loading="lazy" /></li>)}
+    </ul>
+  );
+}
 
 export function Footer() {
   const col = (title, links) => (
@@ -246,6 +255,7 @@ export function Footer() {
         </div>
         <Divider />
         <div className="og-stack og-stack--related">
+          <PaymentLogos />
           <p className="og-meta">{LEGAL_NOTE}</p>
           <div className="og-row og-row--between">
             <p className="og-meta">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>

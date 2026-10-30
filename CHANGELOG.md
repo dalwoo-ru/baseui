@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the logo in its own colors, payment logos in the footer and the cart
+
+- The logo of the header is shown in its real colors (the monochrome filter and its SVG filters are removed).
+- The payment and security logos of the site (Mastercard, Visa, PayPal, Apple Pay, Google Pay, JCB, Stripe, SEPA, SecureCode, Verified by Visa, PCI DSS) are saved as SVG in `overgear/example/assets/payments/` (the site embeds them inline, so there is no address to link) and shown in the footer and in the cart instead of the text list.
+
 ## Overgear home page: the content after the listing and the footer follow overgear.com
 
 - Sections below the listing use the real texts: "Overgear is streamlined and really easy to use" (4 steps with the pictures of the site), "Gamers trust Overgear to supply everything they're looking for in online games" with Start Your Journey and the three benefits (icons of the site), "What our clients say" with 12 real reviews, the hiring banner with Start earning with Overgear.

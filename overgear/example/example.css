@@ -115,11 +115,9 @@ a { color: inherit; }
 .og-orders { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 600; }
 .og-orders.is-bump { animation: og-orders var(--baseui-duration-300) var(--baseui-ease-out); }
 
-/* the logo is a picture of the real service: one flat color, the primary text color on the secondary background (black in the light theme, white in the dark one) */
-.og-brand__full { display: block; height: 32px; width: auto; filter: url(#og-mono-black); }
-[data-theme="dark"] .og-brand__full { filter: url(#og-mono-white); }
-.og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-black); }
-[data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-white); }
+/* the logo is a picture of the real service, shown in its own colors */
+.og-brand__full { display: block; height: 32px; width: auto; }
+.og-brand__mark img { display: block; width: 24px; height: auto; }
 
 /* marketplace tiles: two to a row on a phone, more on a wide screen */
 .og--mobile .og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-weight: 700; font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
@@ -207,3 +205,6 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-page--roomy { gap: var(--baseui-spacing-12); }
 .og-footer .og-stack--lg { gap: var(--bui-rel-section); }
 .og--mobile .og-grid--three, .og--mobile .og-steps { gap: var(--baseui-spacing-3); }
+
+.og-pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--baseui-spacing-2); }
+.og-pay img { display: block; height: 28px; width: auto; }
