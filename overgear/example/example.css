@@ -366,3 +366,10 @@ a { color: inherit; }
 
 /* the title of the cart panel is bold */
 .og-drawer__head .og-h3 { font-weight: 700; }
+
+/* the catalog icon: the lines of a menu turn into a cross and back (the top and the bottom line move to the middle and turn by 45 degrees, the middle one goes out) */
+.og-morph line { transform-box: fill-box; transform-origin: center; transition: transform var(--baseui-duration-300) var(--baseui-ease-out), opacity var(--baseui-duration-200, 200ms) var(--baseui-ease-out); }
+.og-morph[data-open] .og-morph__top { transform: translateY(6px) rotate(45deg) scaleX(0.943); }
+.og-morph[data-open] .og-morph__bottom { transform: translateY(-6px) rotate(-45deg) scaleX(0.943); }
+.og-morph[data-open] .og-morph__mid { transform: scaleX(0); opacity: 0; }
+[data-motion="off"] .og-morph line { transition: none; }

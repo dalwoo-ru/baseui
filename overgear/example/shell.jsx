@@ -119,8 +119,19 @@ function Account({ onLogin }) {
 }
 
 /** The button of the catalog (desktop): it opens and closes the catalog, the classifier of the pages, as a panel under the header. */
+/** The icon of the catalog button: the three lines of a menu turn into a cross when the panel opens, and back when it closes (the lines and the icons Menu02 and XClose of the set). */
+function MenuMorph({ open }) {
+  return (
+    <svg className="og-morph" data-open={open || undefined} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <line className="og-morph__top" x1="3" y1="6" x2="21" y2="6" />
+      <line className="og-morph__mid" x1="3" y1="12" x2="15" y2="12" />
+      <line className="og-morph__bottom" x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  );
+}
+
 function CatalogButton({ open, onToggle }) {
-  return <Button variant="secondary" size="md" textSize={14} icon={<Icon name={open ? 'XClose' : 'Menu02'} size={20} />} label="Catalog" aria-expanded={open} aria-controls="og-catalog-modal" onClick={onToggle} />;
+  return <Button variant="secondary" size="md" textSize={14} icon={<MenuMorph open={open} />} label="Catalog" aria-expanded={open} aria-controls="og-catalog-modal" onClick={onToggle} />;
 }
 
 export function Search({ query }) {

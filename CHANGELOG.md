@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear catalog button: the icon morphs
+
+- The icon of the Catalog button is one drawing of three lines (`MenuMorph`): when the panel opens the top and the bottom line move to the middle and turn into a cross while the middle line goes out; on closing it turns back. 300ms, the ease-out token; it follows the motion setting (nothing moves with Animation off or with reduced motion).
+
 ## Button: optical compensation for a leading icon
 
 - A button that hugs its content (no `width`) and starts with an icon has a smaller left padding: 4px less for `md` and `lg`, 3px for `sm`, 2px for `xsm` (the icon has air inside its box, so the content looked pushed to the right). The button gets `data-hug-icon`. Buttons with a set `width`, icon-only buttons and buttons without an icon are as before. The story snapshots, the registry and the types are updated.
