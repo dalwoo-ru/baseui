@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear game page: a bigger title and tabs, the chips next to them
+
+- The title of the listing of a game is 40px (32 on a phone) and the tabs of the versions are the medium size; the chips with the types of offers are 16px under the tabs, in one group with the title and the tabs; the sort and the listing are the next block.
+
 ## Overgear catalog panel: the whole height of the page
 
 - The catalog panel of a desktop opens from the header to the bottom of the window, with the columns on its whole height; the page behind it does not scroll; it closes with the Catalog button, Escape and a choice of a kind (there is no scrim any more: the panel covers the page).

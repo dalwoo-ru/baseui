@@ -81,12 +81,14 @@ export function Game({ slug, service = 'hot' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
-      <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="sm">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" big />
       <div className="og-stack og-stack--related">
+      <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="md">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
         <Bleed scroll className="og-chips">
           <ChipGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
         </Bleed>
+      </div>
+      <div className="og-stack og-stack--related">
         <div className="og-row og-row--between">
           <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>

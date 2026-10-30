@@ -80,6 +80,8 @@ a { color: inherit; }
 
 .og--mobile .og-hero h1 { font: var(--baseui-Typography-Header-32); }
 .og--mobile .og-title { font: var(--baseui-Typography-Header-28); }
+.og-title--big { font: var(--baseui-Typography-Header-40); font-family: var(--baseui-Typography-Headline-Font-Family); }
+.og--mobile .og-title--big { font: var(--baseui-Typography-Header-32); }
 @media (max-width: 767px) {
   .og-split, .og-split--right { display: contents; }
   .og-sticky { position: static; }
