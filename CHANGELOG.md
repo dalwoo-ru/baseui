@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear desktop: the search takes the width of the header
+
+- the desktop header has 16px between the logo, the search and the first icon, and the search takes all the width between them.
+
 ## Overgear desktop: the logo with the name, no category tabs in the header
 
 - The desktop header has the logo of the service with its name (linked from its server, flattened to one color), instead of the square mark and a text. The row of the category tabs under the header is gone.
