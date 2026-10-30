@@ -62,7 +62,7 @@ export function GameChip({ slug, width }) {
     <ClickableCard label={game.name} variant="default" padding={0} onClick={() => go(`/catalog/${slug}`)} style={{ width, flex: 'none' }}>
       <span className="og-gchip">
         <span className="og-gchip__name">{game.name}</span>
-        {GAME_TAGS[slug] && <span className="og-gchip__tag"><Badge variant="info" size="sm" label={GAME_TAGS[slug]} /></span>}
+        {GAME_TAGS[slug] && <span className="og-gchip__tag"><Badge variant="red" size="sm" label={GAME_TAGS[slug]} icon={<img src={EMOJI('Fire')} alt="" width="12" height="12" draggable="false" />} /></span>}
         {game.cover && <img className="og-gchip__art" src={game.cover} alt="" loading="lazy" draggable="false" />}
       </span>
     </ClickableCard>
