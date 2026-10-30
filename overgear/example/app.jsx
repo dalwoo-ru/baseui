@@ -40,6 +40,8 @@ function Shell() {
   const mobile = useMedia('(max-width: 767px)');
   const [login, setLogin] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
+  // on a phone the tabs of the bottom bar (Catalog, Favorites, Cart, Account) are screens of their own: no header and no footer
+  const tab = mobile && ((route.parts[0] === 'games' && !route.parts[1]) || ['cart', 'account'].includes(route.parts[0]));
   return (
     <div className={cx('og', mobile && 'og--mobile')}>
       {/* the logo of the real service is a gradient: these filters flatten it to one color (white or black), alpha cut at a threshold */}
@@ -47,11 +49,11 @@ function Shell() {
         <filter id="og-mono-white" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer></filter>
         <filter id="og-mono-black" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer></filter>
       </svg>
-      {mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
+      {tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
       <main className="og-wrap" key={route.path + (route.query.c || '') + (route.query.s || '')}>
         <Body route={route} onLogin={() => setLogin(true)} />
       </main>
-      <Footer />
+      {!tab && <Footer />}
       {mobile && <MobileBar route={route} />}
       <LoginModal open={login} onClose={() => setLogin(false)} />
     </div>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the tabs of the bottom bar have no header and no footer
+
+- On a phone, Catalog, Favorites, Cart and Account are screens of their own: the header and the footer are not shown there.
+
 ## Glass: no dark smear under the floating bars
 
 - The pieces of a floating bar on glass have only the lit edge, without the drop shadow, and the blur under the bar is no longer tinted with the page color: nothing dark shows through the glass under the icons.
