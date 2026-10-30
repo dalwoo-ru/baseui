@@ -3,7 +3,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font: var(--baseui-Typography-Text-16-Regular); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-:root { --og-bottom: 72px; }
+:root { --og-bottom: 88px; }
 .og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--baseui-spacing-6); }
 .og-header { position: sticky; top: 0; z-index: var(--baseui-z-index-30); background: var(--baseui-Background-Primary); }
 .og-top { display: flex; align-items: center; gap: var(--baseui-spacing-1); padding-block: var(--baseui-spacing-3); }
