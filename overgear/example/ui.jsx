@@ -104,41 +104,6 @@ function Wished({ id, inset, children }) {
   );
 }
 
-/** An offer of a game: art, badge, title, three points, the price and the time. */
-export function OfferCard({ offer }) {
-  const game = gameOf(offer.game);
-  return (
-    <Wished id={offer.id} inset="var(--baseui-spacing-4)">
-    <ClickableCard label={offer.title} variant="surface" padding={3} onClick={() => go(`/offer/${offer.id}`)}>
-      <span className="og-stack og-stack--lg">
-        <span className="og-art" role="img" aria-label={`${game.name}: ${offer.title}`}>
-          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : <Icon name="Image01" size={32} />}
-        </span>
-        <span className="og-stack--tight og-stack">
-          <span className="og-row og-row--between">
-            {offer.badge ? <Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} label={offer.badge} /> : <span />}
-            <span className="og-meta">{`${sold(offer.sold)} sold`}</span>
-          </span>
-          <span className="og-h3">{offer.title}</span>
-          <ul className="og-bullets">
-            {offer.bullets.map((b) => (
-              <li key={b}>
-                <Icon name="Check" size={16} />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </span>
-        <span className="og-row og-row--between og-row--nowrap">
-          <span className="og-price">{`From ${money(offer.price)}`}</span>
-          <Stars value={offer.rating} />
-        </span>
-      </span>
-    </ClickableCard>
-    </Wished>
-  );
-}
-
 /** A marketplace tile: a square picture with the badge over it, the price, the title in two lines, the rating and the time. Two to a row on a phone. */
 export function OfferTile({ offer }) {
   const game = gameOf(offer.game);

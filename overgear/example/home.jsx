@@ -9,7 +9,7 @@ import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { Page, Section, GameTile, GameChip, OfferCard, OfferTile, Stars } from './ui.jsx';
+import { Page, Section, GameTile, GameChip, OfferTile, Stars } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';

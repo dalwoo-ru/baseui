@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: one listing everywhere
+
+- The offers of a game, the search results and the similar offers are the same tiles as on the home page (the heart, the price in bold, the rating and the purchases); the wide offer card is gone.
+
 ## Overgear: the price on the tiles is bold
 
 - The price on the tiles is Bold (700), not Semi Bold.
