@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer page: the header on a card, the right column starts at its top
+
+- The header (the picture, the title, the badge, the rating, the purchases) is on a surface card the width of the left column; the checkout and the trust cards on the right start at the same height. The breadcrumbs stay above both. `Page` got a `crumbs` prop for a page whose breadcrumbs are not a `PageHead`.
+
 ## Overgear offer page: a square picture in the header
 
 - The picture of the offer is a 96px square (72px on a phone) before the title and its line (badge, rating, purchases); it is removed from the "About this offer" section. `PageHead` got a `media` prop for it.
