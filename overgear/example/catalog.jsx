@@ -1,12 +1,14 @@
 // The catalog: a classifier of the pages of the shop. It leads to the listings (games.jsx), where the products are.
 //   /catalog            the games, by group and by name
 //   /catalog/:slug      the kinds of offers of a game (a row opens the listing of that kind)
+// On a desktop both are one page of two columns: the games on the left, the kinds of the chosen game on the right.
 import { useState } from '../../src/react.js';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { ChipGroup } from '../../src/components/ChipGroup.jsx';
 import { TextField } from '../../src/components/TextField.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Status } from '../../src/components/Status.jsx';
+import { Card } from '../../src/components/Card.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go } from './util.js';
@@ -37,23 +39,50 @@ export function CatalogBar({ slug }) {
   return <Navbar title={game?.name || 'Game'} onBack={() => go('/catalog')} />;
 }
 
-/** The kinds of offers of a game, one row each; a row opens the listing of that kind. */
-export function CatalogGame({ slug, mobile }) {
-  const game = gameOf(slug);
-  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="Catalog" onAction={() => go('/catalog')} /></Page>;
-  const wow = game.category === 'World of Warcraft';
-  const kinds = wow ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }];
-  const open = (id) => go(id === 'gold' && wow ? '/games/wow/gold' : id === 'hot' ? `/games/${slug}` : `/games/${slug}?s=${id}`);
-  const list = (
-    <List aria-label={`${game.name} offers`}>
-      {kinds.map((k) => <ListItem key={k.id} onClick={() => open(k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-    </List>
-  );
-  if (mobile) return list;
+/** The kinds of offers of a game (the groups of its listings). */
+const kindsOf = (game) => (game.category === 'World of Warcraft' ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }]);
+const openKind = (game, id) => go(id === 'gold' && game.category === 'World of Warcraft' ? '/games/wow/gold' : id === 'hot' ? `/games/${game.slug}` : `/games/${game.slug}?s=${id}`);
+
+/** The catalog of a desktop: two columns, the games on the left and the kinds of offers of the chosen game on the right. */
+export function CatalogDesktop({ slug }) {
+  const [q, setQ] = useState('');
+  const game = gameOf(slug) || GAMES[0];
+  const list = GAMES.filter((g) => g.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <Page>
-      <PageHead title={game.name} />
-      {list}
+      <PageHead title="Catalog" />
+      <div className="og-catalog">
+        <div className="og-stack">
+          <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Card variant="surface" padding={2}>
+            <div className="og-catalog__games">
+              <List aria-label="Games">
+                {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => go(`/catalog/${g.slug}`)} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
+              </List>
+              {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
+            </div>
+          </Card>
+        </div>
+        <div className="og-stack">
+          <h2 className="og-h2">{game.name}</h2>
+          <Card variant="surface" padding={2}>
+            <List aria-label={`${game.name} offers`}>
+              {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => openKind(game, k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
+            </List>
+          </Card>
+        </div>
+      </div>
     </Page>
+  );
+}
+
+/** The kinds of offers of a game on a phone, one row each; a row opens the listing of that kind. */
+export function CatalogGame({ slug }) {
+  const game = gameOf(slug);
+  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="Catalog" onAction={() => go('/catalog')} /></Page>;
+  return (
+    <List aria-label={`${game.name} offers`}>
+      {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => openKind(game, k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
+    </List>
   );
 }

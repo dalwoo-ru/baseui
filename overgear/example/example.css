@@ -180,3 +180,7 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-hero h1 { max-width: 32ch; }
 .og:not(.og--mobile) .og-hero__stats { flex-direction: row; align-items: center; gap: 0; }
 .og:not(.og--mobile) .og-hero__stats > p + p { margin-inline-start: var(--baseui-spacing-4); padding-inline-start: var(--baseui-spacing-4); border-inline-start: 1px solid var(--baseui-Border-Primary); }
+
+/* the catalog of a desktop: the games on the left, the kinds of offers of the chosen game on the right */
+.og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--baseui-spacing-6); align-items: start; }
+.og-catalog__games { max-height: calc(100vh - 280px); overflow-y: auto; scrollbar-width: thin; }

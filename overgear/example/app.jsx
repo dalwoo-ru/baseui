@@ -9,7 +9,7 @@ import { useRoute, useMedia, go } from './util.js';
 import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';
 import { Home } from './home.jsx';
 import { Offers, Game, Gold, SearchResults } from './games.jsx';
-import { Catalog, CatalogGame, CatalogBar } from './catalog.jsx';
+import { Catalog, CatalogDesktop, CatalogGame, CatalogBar } from './catalog.jsx';
 import { Offer } from './offer.jsx';
 import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
@@ -22,7 +22,7 @@ function Body({ route, onLogin, mobile }) {
   const [first, second, third] = route.parts;
   if (!first) return <Home />;
   // the catalog is a classifier of the pages; the listings (games) are the shop with the products
-  if (first === 'catalog') return second ? <CatalogGame slug={second} mobile={mobile} /> : <Catalog category={route.query.c || 'All games'} />;
+  if (first === 'catalog') return !mobile ? <CatalogDesktop slug={second} /> : second ? <CatalogGame slug={second} /> : <Catalog category={route.query.c || 'All games'} />;
   if (first === 'games') {
     if (!second) return <Offers category={route.query.c || 'All games'} />;
     if (third === 'gold') return <Gold />;

@@ -1,5 +1,13 @@
 # Changelog
 
+## List: the details are centered
+
+- The details of a List row (a value, an icon, a chevron) are centered in the row: an icon in the details sat on the baseline of the text, a few pixels above the center.
+
+## Overgear desktop: the catalog in two columns
+
+- On a desktop the catalog is one page of two columns: the games on the left (with a search), the kinds of offers of the chosen game on the right; a row on the right opens the listing. `/catalog` opens the first game, `/catalog/:slug` the chosen one. The phone keeps its steps.
+
 ## Overgear: the catalog is not in the breadcrumbs
 
 - The breadcrumbs of the listings are Home → Games → game again; the catalog is a thing of its own and is not a step of that path, and its pages have no breadcrumbs.

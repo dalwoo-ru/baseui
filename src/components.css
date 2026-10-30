@@ -1246,6 +1246,8 @@
 .bui-list__details {
   white-space: nowrap;
   flex: none;
+  display: inline-flex;
+  align-items: center;
 }
 .bui-list__disabled .bui-list__subtitle,
 .bui-list__disabled .bui-list__details {
