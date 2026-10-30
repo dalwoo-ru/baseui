@@ -116,22 +116,16 @@ export function OfferCard({ offer }) {
 export function OfferTile({ offer }) {
   const game = gameOf(offer.game);
   return (
-    <ClickableCard label={offer.title} variant="surface" padding={0} onClick={() => go(`/offer/${offer.id}`)}>
+    <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
-        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? '' : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
+        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
           {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : offer.art ? <img className="og-tile-offer__object" src={EMOJI(offer.art)} alt="" loading="lazy" draggable="false" /> : <Icon name="Image01" size={32} />}
           {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
-          <span className="og-tile-offer__wish"><WishButton id={offer.id} /></span>
         </span>
-        <span className="og-tile-offer__dots" aria-hidden="true"><i data-on="" /><i /><i /><i /></span>
         <span className="og-tile-offer__body" data-spacing-ignore="">
-          <span className="og-tile-offer__price">
-            <span className="og-price og-price--sm">{money(offer.price)}</span>
-            {offer.pct > 0 && <><span className="og-old">{money(offer.old)}</span><span className="og-tile-offer__pct">{`−${offer.pct}%`}</span></>}
-          </span>
-          {offer.left > 0 && <span className="og-tile-offer__left">{`${offer.left} left`}</span>}
+          <span className="og-price og-price--sm">{money(offer.price)}</span>
           <span className="og-tile-offer__title">{offer.title}</span>
-          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{`${offer.reviews} reviews`}</span></span>
+          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{offer.eta}</span></span>
         </span>
       </span>
     </ClickableCard>

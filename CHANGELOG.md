@@ -1,9 +1,5 @@
 # Changelog
 
-## Overgear: a dense listing
-
-- The listing of products is denser: the tiles are 4px apart, two to a row on a phone, the picture runs out to the edges of the tile with a heart for the wishlist on it and dots of a carousel under it. Under the picture: the price, the old price and the discount in red, how many are left (for some products), the title in two lines, the rating and the number of reviews. The same tile is in Popular products, in the game listing, in the search, in the wishlist, in the cart and in the similar offers.
-
 ## Overgear: the game rows stagger
 
 - The two rows of the games block have different tile widths, so the edges of the tiles do not line up from row to row.

@@ -12,7 +12,7 @@ import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
-import { Page, PageHead, OfferTile } from './ui.jsx';
+import { Page, PageHead, OfferCard } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
@@ -44,7 +44,7 @@ export function Account({ tab = 'orders', onLogin }) {
           </div>
         </TabPanel>
         <TabPanel value="wishlist">
-          {wished.length ? <div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />}
+          {wished.length ? <div className="og-grid og-grid--cards">{wished.map((o) => <OfferCard key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />}
         </TabPanel>
         <TabPanel value="settings">
           <Card variant="surface" padding={5}>

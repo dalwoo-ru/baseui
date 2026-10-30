@@ -14,7 +14,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go } from './util.js';
 import { money, PAYMENTS } from './data.js';
-import { Page, PageHead, Section, OfferTile } from './ui.jsx';
+import { Page, PageHead, Section, OfferCard } from './ui.jsx';
 import { OFFERS } from './data.js';
 import { useStore } from './store.jsx';
 
@@ -45,7 +45,7 @@ export function Cart() {
     return (
       <Page>
         <Status status="neutral" icon={<Icon name="ShoppingCart01" size={28} />} title="Your cart is empty" description="Pick a game and add a service to start" actionLabel="Browse games" onAction={() => go('/games')} />
-        <Section title="Popular right now"><div className="og-grid og-grid--tiles">{OFFERS.slice(0, 4).map((o) => <OfferTile key={o.id} offer={o} />)}</div></Section>
+        <Section title="Popular right now"><div className="og-grid og-grid--cards">{OFFERS.slice(0, 3).map((o) => <OfferCard key={o.id} offer={o} />)}</div></Section>
       </Page>
     );
   }

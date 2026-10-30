@@ -16,7 +16,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf } from './data.js';
-import { Page, Section, OfferTile, Stars, WishButton } from './ui.jsx';
+import { Page, Section, OfferCard, Stars, WishButton } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -91,7 +91,7 @@ export function Offer({ id }) {
           </div>
         </Card>
       </div>
-      {related.length > 0 && <Section title="Similar offers"><div className="og-grid og-grid--tiles">{related.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Section>}
+      {related.length > 0 && <Section title="Similar offers"><div className="og-grid og-grid--cards">{related.map((o) => <OfferCard key={o.id} offer={o} />)}</div></Section>}
       <Section title="Questions"><Faq /></Section>
     </Page>
   );
