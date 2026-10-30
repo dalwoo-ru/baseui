@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: a grid icon for the catalog
+
+- The Catalog tab of the bottom bar has the grid icon (four squares) instead of the dice.
+
 ## A big heading stays with its content
 
 - The title of a page and the first block under it are one group, 16px apart (the example `Page`, the template kit `Page`); the other blocks are a section apart. The gap of a Section between its heading and its content is 16, and the head of a page is spaced by the ladder (8 / 12).

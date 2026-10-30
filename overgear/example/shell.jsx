@@ -168,7 +168,7 @@ export function MobileBar({ route }) {
         onValueChange={(v) => go(path[v])}
         items={[
           { value: 'home', label: 'Home', icon: <Icon name="Home01" size={24} />, activeIcon: <Icon name="Home01" size={24} filled /> },
-          { value: 'catalog', label: 'Catalog', icon: <Icon name="Dice1" size={24} />, activeIcon: <Icon name="Dice1" size={24} filled /> },
+          { value: 'catalog', label: 'Catalog', icon: <Icon name="LayoutGrid01" size={24} />, activeIcon: <Icon name="LayoutGrid01" size={24} filled /> },
           { value: 'favorites', label: 'Favorites', icon: <Icon name="Heart" size={24} />, activeIcon: <Icon name="Heart" size={24} filled />, badge: store.wishlist.length || undefined },
           { value: 'cart', label: 'Cart', icon: <Icon name="ShoppingCart01" size={24} />, activeIcon: <Icon name="ShoppingCart01" size={24} filled />, badge: store.count || undefined },
           { value: 'account', label: 'Account', icon: <Icon name="User01" size={24} />, activeIcon: <Icon name="User01" size={24} filled /> },
