@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear rating: one star
+
+- `Stars` is one filled star the size of the text (14px, 16px on the offer page) before the number, 4px apart, instead of five stars; the number and the count of ratings are as before. It is used everywhere `Stars` was (the offer page, the reliability column of the sellers table, reviews).
+
 ## Overgear rating line
 
 - `Stars` (the stars with the score): the number is 8px from the stars, regular and in the primary color; the count of ratings is secondary, without brackets, 4px after the number. On the offer page it is the bigger size (medium stars, 16px text).

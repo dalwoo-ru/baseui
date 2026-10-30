@@ -4,7 +4,6 @@ import { ClickableCard } from '../../src/components/Card.jsx';
 import { ProductListing } from '../../src/components/ProductListing.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
-import { RatingDisplay } from '../../src/components/Rating.jsx';
 import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
@@ -80,10 +79,10 @@ export function GameTile({ game }) {
   );
 }
 
-/** Stars with the number beside them (regular, primary) and the count of ratings (secondary, no brackets); `size="md"` is the bigger one for a page header. */
+/** The score: one star the size of the text, the number (regular, primary) and the count of ratings (secondary, no brackets); `size="md"` is the bigger text for a page header. */
 export const Stars = ({ value, reviews, size = 'sm' }) => (
   <span className="og-rate" data-size={size}>
-    <RatingDisplay value={Math.round(value)} size={size} />
+    <Icon name="Star01" size={size === 'md' ? 16 : 14} filled aria-hidden="true" className="og-rate__star" />
     <span className="og-rate__text">
       <span className="og-rate__value">{value.toFixed(1)}</span>
       {reviews ? <span className="og-rate__count">{reviews}</span> : null}

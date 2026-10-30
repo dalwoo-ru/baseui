@@ -250,8 +250,9 @@ a { color: inherit; }
 .og-trust__title { margin: 0; font: var(--baseui-Typography-Text-14-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary); }
 .og-art__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* the rating: the number is 8px from the stars, the count of ratings is beside the number */
-.og-rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
+/* the rating: one star the size of the text, 4px before the number; the count of ratings is beside the number */
+.og-rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); }
+.og-rate__star { flex: none; color: var(--baseui-Text-and-Icon-Primary); }
 .og-rate__text { display: inline-flex; align-items: baseline; gap: var(--baseui-spacing-1); font: var(--baseui-Typography-Text-14-Regular); }
 .og-rate[data-size="md"] .og-rate__text { font: var(--baseui-Typography-Text-16-Regular); }
 .og-rate__value { color: var(--baseui-Text-and-Icon-Primary); }
