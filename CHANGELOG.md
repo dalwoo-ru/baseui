@@ -1,5 +1,9 @@
 # Changelog
 
+## Glass: no dark smear under the floating bars
+
+- The pieces of a floating bar on glass have only the lit edge, without the drop shadow, and the blur under the bar is no longer tinted with the page color: nothing dark shows through the glass under the icons.
+
 ## Bottom Bar: the active item on glass
 
 - With the glass on, the active pill of the bottom bar is a tint of the text color (8%, with a very faint edge) instead of a gray that melts into the glass: it reads on any backdrop, in the light and the dark theme, and is not a bright fill.

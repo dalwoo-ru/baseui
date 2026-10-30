@@ -2800,9 +2800,9 @@ textarea.bui-input {
     background-color: color-mix(in srgb, var(--baseui-Extensions-Background-Surface) var(--bui-glass-fill), transparent);
     background-image: var(--bui-glass-light);
     -webkit-backdrop-filter: var(--bui-glass-filter); backdrop-filter: var(--bui-glass-filter);
-    box-shadow: var(--bui-glass-rim), var(--baseui-shadow-md);
+    box-shadow: var(--bui-glass-rim);
   }
-  &::before { background: color-mix(in srgb, var(--baseui-Background-Primary) 35%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  &::before { background: none; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 }
 :is([data-glass="on"] .bui-navbar--floating:not([data-glass="off"]), .bui-navbar--floating[data-glass="on"])::before { -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); }
 :is([data-glass="on"] .bui-bottombar--floating:not([data-glass="off"]), .bui-bottombar--floating[data-glass="on"])::before { -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); }
