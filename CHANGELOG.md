@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: enhanced animations by default
+
+- The example runs with the enhanced animations (highlights slide, menus grow from their trigger). It is set once for a browser, so a stored basic setting is lifted too; after that the Animation setting of the Theme page works as before, and its Reset goes back to enhanced.
+
 ## Overgear cart panel: details
 
 - The title is "Shopping Cart 2": the count is the same size, secondary and regular, without the word "items".

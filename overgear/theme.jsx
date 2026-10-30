@@ -11,8 +11,8 @@ import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { applyTheme, saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
 
 export const COOKIE = 'baseui-overgear-theme';
-// Overgear starts from the default of the system; the brand stays the default one (white in the dark theme)
-const START = { ...DEFAULT };
+// Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
+const START = { ...DEFAULT, motion: 'enhanced' };
 /** Floating bars and glass are off in Overgear, except the bottom bar of the example, which asks for them itself. */
 export const FORCED = { floating: false, glass: false };
 
