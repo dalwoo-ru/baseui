@@ -86,7 +86,7 @@ function Account({ onLogin }) {
       value={null}
       options={[
         { value: 'orders', label: 'My orders', icon: <Icon name="Package" size={20} /> },
-        { value: 'wishlist', label: 'Wishlist', icon: <Icon name="Heart" size={20} /> },
+        { value: 'wishlist', label: 'Favorites', icon: <Icon name="Heart" size={20} /> },
         { value: 'settings', label: 'Settings', icon: <Icon name="Settings01" size={20} /> },
         { type: 'divider' },
         { value: 'logout', label: 'Log out', icon: <Icon name="LogOut01" size={20} /> },
@@ -118,7 +118,7 @@ export function Header({ route, onLogin }) {
           </a>
           <Search query={route.query.q} />
           <div className="og-actions">
-            <span title="Wishlist"><IconButton variant="ghost" label="Wishlist" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
+            <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
               <IconButton variant="ghost" label={`Cart, ${store.count} items`} icon={<Icon name="ShoppingCart01" size={24} />} onClick={() => go('/cart')} />
               {store.count > 0 && <span style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}><Badge type="counter" variant="info" size="sm" label={store.count} /></span>}

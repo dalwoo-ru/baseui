@@ -48,7 +48,7 @@ function Preferences({ before, children }) {
   );
 }
 
-/** The account: a list like the profile of the real service. The orders, the wishlist and the settings are screens behind its rows. */
+/** The account: a list like the profile of the real service. The orders, the favorites and the settings are screens behind its rows. */
 export function Account({ tab, onLogin }) {
   const store = useStore();
   const [name, setName] = useState(store.user?.name || '');
@@ -77,7 +77,7 @@ export function Account({ tab, onLogin }) {
           </List>
           <Preferences before={<>
             <ListItem icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} details={<Value>{store.orders.length}</Value>}>My orders</ListItem>
-            <ListItem icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} details={<Value>{wished.length}</Value>}>Wishlist</ListItem>
+            <ListItem icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} details={<Value>{wished.length}</Value>}>Favorites</ListItem>
             <ListItem icon={<Icon name="Settings01" size={24} />} onClick={() => go('/account?tab=settings')} details={<Value />}>Settings</ListItem>
           </>}>
             <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={out} details={<Value />}>Log out</ListItem>
@@ -86,7 +86,11 @@ export function Account({ tab, onLogin }) {
       </Page>
     );
   }
-  const titles = { orders: 'My orders', wishlist: 'Wishlist', settings: 'Settings' };
+  // nothing saved yet: the empty state is the whole screen, as in the cart
+  if (tab === 'wishlist' && !wished.length) {
+    return <Page fill><Status status="neutral" icon={<Icon name="Heart" size={28} />} title="Your favorites are empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} /></Page>;
+  }
+  const titles = { orders: 'My orders', wishlist: 'Favorites', settings: 'Settings' };
   return (
     <Page>
       <PageHead crumbs={tab === 'wishlist' ? undefined : [{ label: 'Account', href: '#/account' }, { label: titles[tab] || 'Account' }]} title={titles[tab] || 'Account'} />
@@ -100,7 +104,7 @@ export function Account({ tab, onLogin }) {
         ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'wishlist' && (
-        wished.length ? <Bleed className="og-listing"><div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
+        <Bleed className="og-listing"><div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed>
       )}
       {tab === 'settings' && (
         <Card variant="surface" padding={5}>

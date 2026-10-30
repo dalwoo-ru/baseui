@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: Wishlist is Favorites, and its empty state fills the screen
+
+- Wishlist is called Favorites everywhere. The empty Favorites screen is one Status over the whole height with the heart icon and no title, like the empty cart.
+
 ## Overgear: no breadcrumbs on Catalog and Favorites, no count on Catalog
 
 - The Catalog and Favorites screens have no breadcrumbs, and Catalog has no "61 games" line under the title.

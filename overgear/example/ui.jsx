@@ -91,7 +91,7 @@ export function WishButton({ id, compact }) {
   // the heart plays a short move when it is tapped: a pop when it fills, a quiet shrink when it empties
   const [move, setMove] = useState('');
   const icon = <span className={`og-heart${move ? ` is-${move}` : ''}`} onAnimationEnd={() => setMove('')}><Icon name="Heart" size={24} filled={on} /></span>;
-  return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
+  return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from favorites' : 'Add to favorites'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
 }
 
 /** A listing item with the heart over its picture. The heart is a button of its own, so it sits next to the card, not inside it. */
