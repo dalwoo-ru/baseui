@@ -195,7 +195,10 @@ a { color: inherit; }
 /* the desktop header: 16px between the logo, the search and the icons, the search takes the width between them */
 .og:not(.og--mobile) .og-top { gap: var(--baseui-spacing-4); }
 .og:not(.og--mobile) .og-search { max-width: none; }
-.og:not(.og--mobile) .og-actions { margin-inline-start: calc(var(--baseui-spacing-3) * -1); }   /* the first icon is a 48px button with a 24px icon: the 16px is measured to the icon */
+/* the catalog button and the search are one group, 8px apart; the group takes the width between the logo and the buttons, 16px from each */
+.og-find { display: flex; align-items: center; gap: var(--baseui-spacing-2); flex: 1; min-width: 0; }
+.og-find .og-search { flex: 1; }
+.og:not(.og--mobile) .og-actions { margin-inline-start: 0; }
 
 /* the headline of the home page is two lines on a desktop; the trust lines are one line with a divider */
 .og:not(.og--mobile) .og-hero h1 { max-width: 32ch; }

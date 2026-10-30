@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the catalog button is closer to the search, a new catalog icon
+
+- The catalog button and the search are one group, 8px apart; the group is 16px from the logo and 16px from the next button (measured to the button, not to its icon).
+- The catalog has the menu icon (three lines) in the header and in the bottom bar.
+
 ## Overgear: the game tiles have one radius, the two rows end at the same place
 
 - The picture of a game tile had the radius 12 inside a card of 20, so the corners on the side of the picture were different from the corners on the other side. The tile has the radius of its card now.

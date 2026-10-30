@@ -103,7 +103,7 @@ function CatalogMenu() {
     <Dropdown
       label="Catalog"
       placement="bottom-start"
-      trigger={<Button variant="secondary" size="md" textSize={14} icon={<Icon name="LayoutGrid01" size={20} />} label="Catalog" />}
+      trigger={<Button variant="secondary" size="md" textSize={14} icon={<Icon name="Menu02" size={20} />} label="Catalog" />}
       value={null}
       options={CATEGORIES.map((c) => ({ value: c, label: c }))}
       onValueChange={(v) => go(v === 'All games' ? '/games' : v === 'World of Warcraft' ? '/games/wow' : `/games?c=${encodeURIComponent(v)}`)}
@@ -129,8 +129,10 @@ export function Header({ route, onLogin }) {
           <a className="og-brand" href={href('/')} aria-label="Overgear">
             <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
-          <CatalogMenu />
-          <Search query={route.query.q} />
+          <div className="og-find">
+            <CatalogMenu />
+            <Search query={route.query.q} />
+          </div>
           <div className="og-actions">
             <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
@@ -177,7 +179,7 @@ export function MobileBar({ route }) {
         onValueChange={(v) => go(path[v])}
         items={[
           { value: 'home', label: 'Home', icon: <Icon name="Home01" size={24} />, activeIcon: <Icon name="Home01" size={24} filled /> },
-          { value: 'catalog', label: 'Catalog', icon: <Icon name="LayoutGrid01" size={24} />, activeIcon: <Icon name="LayoutGrid01" size={24} filled /> },
+          { value: 'catalog', label: 'Catalog', icon: <Icon name="Menu02" size={24} />, activeIcon: <Icon name="Menu02" size={24} filled /> },
           { value: 'favorites', label: 'Favorites', icon: <Icon name="Heart" size={24} />, activeIcon: <Icon name="Heart" size={24} filled />, badge: store.wishlist.length || undefined },
           { value: 'cart', label: 'Cart', icon: <Icon name="ShoppingCart01" size={24} />, activeIcon: <Icon name="ShoppingCart01" size={24} filled />, badge: store.count || undefined },
           { value: 'account', label: 'Account', icon: <Icon name="User01" size={24} />, activeIcon: <Icon name="User01" size={24} filled /> },
