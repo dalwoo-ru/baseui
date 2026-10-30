@@ -9,6 +9,7 @@ import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Tooltip } from '../../src/components/Tooltip.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
+import { ControlRow } from '../../src/components/Layout.jsx';
 import { Link } from '../../src/components/Link.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
@@ -47,10 +48,10 @@ function Promo() {
   const apply = () => { const ok = code.trim().toUpperCase() === 'WELCOME10'; setBad(!ok && !!code); store.setPromo(ok ? 'WELCOME10' : ''); };
   return (
     <Collapsible title="Apply promo code" defaultOpen={!!store.promo}>
-      <div className="og-promo">
+      <ControlRow size="md" align="start">
         <TextField label="Promo code" value={code} onChange={(e) => setCode(e.target.value)} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : store.promo ? 'Applied: 10% off' : 'Try WELCOME10'} />
         <Button variant="secondary" label="Apply" onClick={apply} />
-      </div>
+      </ControlRow>
     </Collapsible>
   );
 }

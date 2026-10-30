@@ -1,5 +1,11 @@
 # Changelog
 
+## ControlRow: controls in one row match (rule D15, extended)
+
+- **Rule D15** is now "Controls in one row match": the same height, the same text size and the same icon size (it was only a button beside an input). The audit also compares the icon of a button with the icon of the field beside it.
+- **New component `ControlRow`** (`size`: xsm / sm / md / lg, `gap`, `align`): a row that gives its controls one tier. A `Button` or an `IconButton` without a `size` takes the tier (32 / 40 / 48 / 56); a `TextField`, `Select` or `Autocomplete` without a `size` takes the field of that height (the 48px field for md, the 56px for lg); one icon size (16px in xsm, 20px otherwise) and one text size (12, 14, 16, 16) for all of them; a field takes the rest of the width. A size set on the control itself wins. The mechanism is `src/control-size.js` (a context), so any other component can read it.
+- Used in the Overgear example: the header (catalog button, search, favorites, cart, log in: all 48px, 16px text, 20px icons), the sort row of the catalog and the promo code row. The Button, TextField and FieldShell sizes have no default now and fall back to md as before outside a row. Tests (3 new), the registry and the types are updated.
+
 ## Overgear catalog button: the icon morphs
 
 - The icon of the Catalog button is one drawing of three lines (`MenuMorph`): when the panel opens the top and the bottom line move to the middle and turn into a cross while the middle line goes out; on closing it turns back. 300ms, the ease-out token; it follows the motion setting (nothing moves with Animation off or with reduced motion).

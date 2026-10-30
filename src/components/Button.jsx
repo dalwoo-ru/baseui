@@ -3,6 +3,7 @@ import { Button as BaseButton } from '@base-ui/react/button';
 import { Tooltip } from './Tooltip.jsx';
 import { Spinner } from './Spinner.jsx';
 import { describe } from '../doc.js';
+import { useControlSize } from '../control-size.js';
 
 // The spinner of a loading button follows its size.
 const SPINNER_PX = { xsm: 16, sm: 20, md: 24, lg: 24 };
@@ -19,7 +20,7 @@ export function Button({
   label,
   children,
   variant = 'secondary',
-  size = 'md',
+  size: sizeProp,
   textSize,
   disabled = false,
   loading = false,
@@ -40,6 +41,8 @@ export function Button({
   ref,
   ...rest
 }) {
+  const row = useControlSize();
+  const size = sizeProp ?? row ?? 'md';
   const [pending, setPending] = useState(false);
   const busy = loading || pending;
   const click = async (e) => {

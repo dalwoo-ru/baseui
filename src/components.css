@@ -2894,3 +2894,18 @@ textarea.bui-input {
   .bui-listing { --bui-bleed: var(--baseui-spacing-2); }
   .bui-listing__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--baseui-spacing-1); }
 }
+
+/* ---------- Control row ----------
+   One row of controls (ControlRow, rule D15). The components take the height and the text size from the tier through the context; here the row lays them out
+   and gives them one icon size (16px in xsm, 20px in the others) and one text size (12, 14, 16, 16: the text of a field is the text of the buttons). A field takes the rest of the width. */
+.bui-control-row { display: flex; min-width: 0; --row-icon: 20px; --row-text: 16px; }
+.bui-control-row[data-control-row="xsm"] { --row-icon: 16px; --row-text: 12px; }
+.bui-control-row[data-control-row="sm"] { --row-text: 14px; }
+.bui-control-row .bui-field .bui-input,
+.bui-control-row .bui-field__label { font-size: var(--row-text); }
+.bui-control-row > .bui-field { flex: 1 1 0; width: auto; min-width: 0; }
+.bui-control-row .bui-button { --btn-icon: var(--row-icon); }
+.bui-control-row .bui-button[data-slot="icon-button"] svg,
+.bui-control-row .bui-field__icon svg,
+.bui-control-row .bui-field__action svg,
+.bui-control-row .bui-input__icon-button svg { width: var(--row-icon); height: var(--row-icon); }

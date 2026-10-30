@@ -486,13 +486,13 @@ The interface is made of the system, not next to it
 - **Source:** baseui Text Input; needs a review
 - **Requests that lead here:** add a search box; search with a floating label; a different search icon; a search field
 
-### D15 A button beside an input matches it (must)
+### D15 Controls in one row match (must)
 
-- **Do:** When a button stands in one row with an input, give it the text size and the height of the input: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 14px text takes size md with textSize 14
-- **Don't:** put a default-size button next to a taller or shorter input, or set the button text in another size than the field text
-- **Why:** Controls in one row read as one line; a button that is shorter than the field or set in another size looks like a mistake
-- **Source:** baseui Button and Text Input; found by `auditConstitution()`
-- **Requests that lead here:** a button next to the field; an Apply button beside the input; a search button; a field with a submit button in the same row
+- **Do:** Controls that stand in one row (a button and an input, a search and a sort button, a row of chips and buttons) have the same height, the same text size and the same icon size. Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves. Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16, and every icon in the row is the same size
+- **Don't:** put a default-size button next to a taller or shorter input, set the button text in another size than the field text, or mix a 24px icon with a 20px one in a row
+- **Why:** Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake
+- **Source:** baseui ControlRow, Button and Text Input; found by `auditConstitution()`
+- **Requests that lead here:** a button next to the field; an Apply button beside the input; a search button; a field with a submit button in the same row; the icons are different sizes; not the same height
 
 ## Copy
 

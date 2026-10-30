@@ -8,6 +8,7 @@ import { ChipGroup } from '../../src/components/ChipGroup.jsx';
 import { TextField } from '../../src/components/TextField.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Status } from '../../src/components/Status.jsx';
+import { ControlRow } from '../../src/components/Layout.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { IconButton } from '../../src/components/Button.jsx';
@@ -85,17 +86,17 @@ export function CatalogColumns({ slug, onChoose, select }) {
   return (
     <div className="og-catalog">
       <div className="og-stack og-catalog__left">
-        <div className="og-catalog__find">
-          <TextField type="search" size="sm" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+        <ControlRow size="md">
+          <TextField type="search" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
           <Dropdown
             placement="bottom-end"
             label="Sort games"
             value={sort}
             onValueChange={setSort}
             options={[{ value: 'popular', label: 'By popularity' }, { value: 'az', label: 'A to Z' }, { value: 'za', label: 'Z to A' }]}
-            trigger={<IconButton variant="secondary" size="md" label="Sort games" tooltip={false} icon={<Icon name="SwitchVertical01" size={24} />} />}
+            trigger={<IconButton variant="secondary" label="Sort games" tooltip={false} icon={<Icon name="SwitchVertical01" size={24} />} />}
           />
-        </div>
+        </ControlRow>
         <div className="og-catalog__games">
           <List aria-label="Games">
             {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => (select ? select(g.slug) : setActive(g.slug))} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}

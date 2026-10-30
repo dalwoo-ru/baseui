@@ -925,6 +925,32 @@ export interface ConstitutionBannerProps {
 export function ConstitutionBanner(props: ConstitutionBannerProps): ReactElement | null;
 
 export function contrastRatio(...args: any[]): any;
+export interface ControlRowProps {
+  /**
+   * The tier of the row: 32 / 40 / 48 / 56 px. A field has 48 and 56 only, so with a field use md or lg
+   * @default 'md'
+   */
+  size?: 'xsm' | 'sm' | 'md' | 'lg';
+  /**
+   * Gap between the controls in steps of 4px
+   * @default 2
+   */
+  gap?: number;
+  /**
+   * Alignment across the row
+   * @default 'center'
+   */
+  align?: 'start' | 'center' | 'end' | 'stretch';
+  /**
+   * Buttons, icon buttons, fields, chips
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A row of controls with one height, one text size and one icon size: the controls take the size of the row unless they have their own */
+export function ControlRow(props: ControlRowProps): ReactElement | null;
+
 export interface DatePickerProps {
   /**
    * Selected date or range (controlled)

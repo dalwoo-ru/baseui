@@ -181,8 +181,6 @@ a { color: inherit; }
 /* the catalog of a desktop: the games on the left, the kinds of offers of the chosen game on the right */
 .og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) auto minmax(0, 1fr); gap: var(--baseui-spacing-8); align-items: start; }
 .og-catalog > .bui-divider { align-self: stretch; height: auto; }
-.og-catalog__find { display: flex; align-items: center; gap: var(--baseui-spacing-2); }
-.og-catalog__find .og-catalog__search { flex: 1; min-width: 0; }
 .og-catalog__title { margin: 0; font: var(--baseui-Typography-Header-32); font-family: var(--baseui-Typography-Headline-Font-Family); }
 /* the search is smaller (the small field) with the text of 16px */
 .og-catalog__search .bui-input, .og-catalog__search .bui-field__label { font-size: 16px; }

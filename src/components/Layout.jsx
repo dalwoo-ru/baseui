@@ -1,5 +1,6 @@
 import { cx } from '../react.js';
 import { describe } from '../doc.js';
+import { ControlSizeContext } from '../control-size.js';
 
 // a step of the spacing scale in gaps (1 gap = 4px): 4 is 16px
 const sp = (n) => (n === undefined ? undefined : `var(--baseui-spacing-${n})`);
@@ -70,6 +71,28 @@ export function Group({ title, titleAs: Title = 'h2', titleGap = 'tight', as = '
     </Tag>
   );
 }
+
+/**
+ * A row of controls (rule D15): buttons, icon buttons, fields, a search. The row gives them one tier, and every control without a `size` of its own takes it:
+ * the same height, the same text size and the same icon size, so the row reads as one line. A field has the sizes 48 and 56 only, so a row with a field is `md` or `lg`;
+ * a row of buttons and chips can also be `sm` or `xsm`.
+ */
+export function ControlRow({ size = 'md', gap = 2, align = 'center', as = 'div', className, style, children, ...rest }) {
+  const Tag = as;
+  return (
+    <ControlSizeContext.Provider value={size}>
+      <Tag data-slot="control-row" data-control-row={size} className={cx('bui-control-row', className)} style={{ gap: sp(gap), alignItems: ALIGN[align], ...style }} {...rest}>
+        {children}
+      </Tag>
+    </ControlSizeContext.Provider>
+  );
+}
+describe(ControlRow, 'A row of controls with one height, one text size and one icon size: the controls take the size of the row unless they have their own', {
+  size: ["'xsm' | 'sm' | 'md' | 'lg'", "'md'", 'The tier of the row: 32 / 40 / 48 / 56 px. A field has 48 and 56 only, so with a field use md or lg'],
+  gap: ['number', '2', 'Gap between the controls in steps of 4px'],
+  align: ["'start' | 'center' | 'end' | 'stretch'", "'center'", 'Alignment across the row'],
+  children: ['ReactNode', null, 'Buttons, icon buttons, fields, chips'],
+});
 
 /** A block that runs out to the edges of the screen: past the padding of the page, with the same padding inside, so its first item still stands on the edge of the text. With `outset` it is the container that reaches out, and the content keeps the edge. */
 export function Bleed({ scroll = false, outset, as = 'div', className, style, children, ...rest }) {

@@ -12,7 +12,7 @@ import { describe } from '../doc.js';
  */
 export function TextField({
   variant = 'filled',
-  size = 'md',
+  size,
   label,
   floatingLabel,
   caption,

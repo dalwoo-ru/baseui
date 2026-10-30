@@ -1,5 +1,6 @@
 import { cx } from '../react.js';
 import { Field } from '@base-ui/react/field';
+import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
 
 /**
  * The shared shell of the fields (Text Input, Selector, Typeahead): a box (filled or standard, medium or small), a floating label,
@@ -9,7 +10,7 @@ import { Field } from '@base-ui/react/field';
  */
 export function FieldShell({
   variant = 'filled',
-  size = 'md',
+  size: sizeProp,
   control = 'text',
   label,
   labelId,
@@ -29,6 +30,8 @@ export function FieldShell({
   onBlur,
   className,
 }) {
+  const row = useControlSize();
+  const size = sizeProp ?? (row ? FIELD_OF_TIER[row] : undefined) ?? 'md';
   const hasCaption = !loading && !!caption;
   return (
     <Field.Root

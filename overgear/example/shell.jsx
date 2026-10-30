@@ -17,6 +17,7 @@ import { CartDrawer } from './cart.jsx';
 import { go, href } from './util.js';
 import { GAMES } from './data.js';
 import { PaymentLogos, PAY_MAIN, PAY_BADGES } from './ui.jsx';
+import { ControlRow } from '../../src/components/Layout.jsx';
 
 // the logo of the real service, linked from its server (not copied); the phone header shows only its mark (cropped by CSS)
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
@@ -165,11 +166,11 @@ export function Header({ route, onLogin }) {
           <a className="og-brand" href={href('/')} aria-label="Overgear">
             <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
-          <div className="og-find">
+          <ControlRow className="og-find">
             <CatalogButton open={catalog} onToggle={() => setCatalog((o) => !o)} />
             <Search query={route.query.q} />
-          </div>
-          <div className="og-actions">
+          </ControlRow>
+          <ControlRow className="og-actions" gap={1}>
             {store.user && <IconButton variant="ghost" label="My orders" icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} />}
             <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
@@ -177,7 +178,7 @@ export function Header({ route, onLogin }) {
               {store.count > 0 && <span style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}><Badge type="counter" variant="info" size="sm" label={store.count} /></span>}
             </span>
             <Account onLogin={onLogin} />
-          </div>
+          </ControlRow>
         </div>
       </div>
       <CartDrawer open={cart} onClose={() => setCart(false)} />

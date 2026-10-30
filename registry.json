@@ -132,6 +132,11 @@
       "registryDependencies": [],
       "files": [
         {
+          "path": "src/control-size.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/control-size.js"
+        },
+        {
           "path": "src/doc.js",
           "type": "registry:lib",
           "target": "~/baseui/src/doc.js"
@@ -668,7 +673,7 @@
       "name": "layout",
       "type": "registry:ui",
       "title": "Stack",
-      "description": "A flex container with a consistent gap",
+      "description": "A row of controls with one height, one text size and one icon size: the controls take the size of the row unless they have their own",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",

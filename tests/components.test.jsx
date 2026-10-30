@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, Checkbox, Modal, OtpInput, Pagination, ProgressBar, Slider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, IconButton, ControlRow, Checkbox, Modal, OtpInput, Pagination, ProgressBar, Slider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -273,5 +273,35 @@ describe('Button text size', () => {
     expect(text({ size: 'md' })).toBe('16');
     expect(text({ size: 'md', textSize: 14 })).toBe('14');
     expect(text({ size: 'lg', textSize: 20 })).toBe('20');
+  });
+});
+
+describe('ControlRow', () => {
+  test('gives its controls one tier', () => {
+    const { container } = render(
+      <ControlRow size="md">
+        <TextField label="Promo code" />
+        <Button label="Apply" />
+        <IconButton label="Sort" icon={<span />} />
+      </ControlRow>,
+    );
+    expect(container.querySelector('[data-slot="control-row"]')).toHaveAttribute('data-control-row', 'md');
+    expect(container.querySelector('.bui-field')).toHaveAttribute('data-size', 'sm');   // the 48px field is the md tier
+    expect(screen.getByRole('button', { name: 'Apply' })).toHaveAttribute('data-size', 'md');
+    expect(screen.getByRole('button', { name: 'Sort' })).toHaveAttribute('data-size', 'md');
+  });
+  test('a lg row takes the 56px field, and a size of the control itself wins', () => {
+    const { container } = render(
+      <ControlRow size="lg">
+        <TextField label="Email" />
+        <Button label="Go" size="sm" />
+      </ControlRow>,
+    );
+    expect(container.querySelector('.bui-field')).toHaveAttribute('data-size', 'md');
+    expect(screen.getByRole('button', { name: 'Go' })).toHaveAttribute('data-size', 'sm');
+  });
+  test('outside a row the defaults are as before', () => {
+    render(<Button label="Alone" />);
+    expect(screen.getByRole('button', { name: 'Alone' })).toHaveAttribute('data-size', 'md');
   });
 });
