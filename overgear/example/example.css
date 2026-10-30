@@ -186,7 +186,7 @@ a { color: inherit; }
 .og-catalog__title { margin: 0; font: var(--baseui-Typography-Header-32); font-family: var(--baseui-Typography-Headline-Font-Family); }
 /* the search is smaller (the small field) with the text of 16px */
 .og-catalog__search .bui-input, .og-catalog__search .bui-field__label { font-size: 16px; }
-.og-catalog__games { max-height: calc(100vh - 280px); overflow-y: auto; scrollbar-width: thin; }
+.og-catalog__games { --bui-list-bleed: 0px; max-height: calc(100vh - 280px); overflow-y: auto; scrollbar-width: thin; }   /* the highlight of a row stays inside the scrolling box, it is not cut */
 
 /* the catalog of a desktop: a panel under the header that the Catalog button opens and closes, over a scrim */
 .og-catalog-modal { position: fixed; top: var(--og-header-h, 72px); bottom: 0; left: 0; right: 0; z-index: 1; display: flex; flex-direction: column; padding-block: var(--baseui-spacing-4) var(--baseui-spacing-6); background: var(--baseui-Background-Primary); }
@@ -312,3 +312,4 @@ a { color: inherit; }
 .og-block__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--baseui-spacing-2); font: var(--baseui-Typography-Text-14-Regular); }
 .og-block__list a { color: var(--baseui-Text-and-Icon-Secondary); text-decoration: none; }
 .og-block a:hover { color: var(--baseui-Text-and-Icon-Primary); }
+.og-stack--group { gap: var(--bui-rel-group); }

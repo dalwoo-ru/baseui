@@ -104,9 +104,11 @@ export function CatalogColumns({ slug, onChoose, select }) {
         </div>
       </div>
       <Divider orientation="vertical" />
-      <div className="og-stack og-catalog__right">
-        <h2 className="og-catalog__title">{game.name}</h2>
-        <QuickLinks game={game} onChoose={onChoose} />
+      <div className="og-stack og-stack--group og-catalog__right">
+        <div className="og-stack">
+          <h2 className="og-catalog__title">{game.name}</h2>
+          <QuickLinks game={game} onChoose={onChoose} />
+        </div>
         <CatalogBlocks game={game} onChoose={onChoose} />
       </div>
     </div>
