@@ -92,6 +92,7 @@ function Account({ onLogin }) {
       <Dropdown
         label="Profile"
         placement="bottom-end"
+        selectable={false}
         open={menu}
         onOpenChange={setMenu}
         onMouseEnter={() => hover(true)}
@@ -121,6 +122,7 @@ function CatalogMenu() {
   return (
     <Dropdown
       label="Catalog"
+      selectable={false}
       placement="bottom-start"
       trigger={<Button variant="secondary" size="md" textSize={14} icon={<Icon name="Menu02" size={20} />} label="Catalog" />}
       value={null}

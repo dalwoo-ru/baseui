@@ -1,5 +1,9 @@
 # Changelog
 
+## Dropdown: the details stand at the right edge in a menu of actions
+
+- A Dropdown reserved a 24px column for the check mark at the end of every row, also in a menu of actions, so the extra text on the right (the value of a setting) stood 36px from the edge. The new `selectable` prop (true by default) turns the column off for a menu of actions: nothing else takes the place at the end of the row, and the details stand at the right edge. The menus of the Overgear header use it.
+
 ## Overgear desktop: the profile and the orders icons
 
 - After the login the header has the same icon buttons as the favorites and the cart: My orders and Profile (a user icon instead of the avatar). The profile menu opens on hover and on a click, with the rows of the account list of the phone: My orders, Favorites, Settings, Currency, Language, Support, Log out. The currency and the language are shared with the account screen (`prefs.jsx`).

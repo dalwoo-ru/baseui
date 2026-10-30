@@ -17,6 +17,7 @@ export function Dropdown({
   onValueChange,
   multiple = false,
   selectAll = false,
+  selectable = true,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -143,9 +144,11 @@ export function Dropdown({
                   <DropdownItemContent
                     option={o}
                     check={
-                      <span data-slot="dropdown-check" className="bui-dropdown__check">
-                        <CheckMark />
-                      </span>
+                      selectable && (
+                        <span data-slot="dropdown-check" className="bui-dropdown__check">
+                          <CheckMark />
+                        </span>
+                      )
                     }
                   />
                 </div>
@@ -172,6 +175,7 @@ describe(
     onValueChange: ['(value) => void', null, 'Called when the selection changes'],
     multiple: ['boolean', 'false', 'Several items can be selected; the menu stays open'],
     selectAll: ['boolean', 'false', 'Multiple only: a "Select all" / "Remove all" row above the items'],
+    selectable: ['boolean', 'true', 'Whether the list shows what is chosen: a check mark column is reserved at the end of every row. false for a menu of actions: no column, so the details of a row stand at the right edge'],
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean) => void', null, 'Called when it opens or closes'],
