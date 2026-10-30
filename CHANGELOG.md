@@ -1,5 +1,9 @@
 # Changelog
 
+## Button: the icon and the gap follow the text size
+
+- A button with an icon and 16px text (the default of every size, `lg` included) takes a 20px icon 8px from the label; before, `lg` forced a 24px icon 12px away, which was too big and too far for 16px text. Now by the text: 12px text, a 16px icon 4px away; 14 and 16px text, 20px and 8px; 20px text, 24px and 12px. Icon-only buttons are not touched.
+
 ## The showcase text under a heading, and checks so it does not happen again
 
 - **The bug:** on the Overgear showcase a 14px secondary note sat 26px under a 24px heading, so it looked detached, quiet and too small. Now the text under a section heading is 16px in the primary color, 16px from its heading (a `ov-section__head` group), with 24px to the content; the quiet 14px text stays for the hints inside a setting row. The page header is regrouped (the eyebrow and the title together, the lead under them) and the rows of the weights are 12px apart.

@@ -149,12 +149,15 @@
 }
 .bui-button[data-size="xsm"] { --btn-h: 32px; --btn-px: var(--baseui-spacing-3); --btn-radius: var(--baseui-radius-custom-10); --btn-icon: 16px; }
 .bui-button[data-size="sm"] { --btn-h: 40px; --btn-px: var(--baseui-spacing-4); --btn-radius: var(--baseui-radius-xl); }
-.bui-button[data-size="lg"] { --btn-h: 56px; --btn-px: var(--baseui-spacing-6); --btn-icon: 24px; --btn-gap: var(--baseui-spacing-3); }
+.bui-button[data-size="lg"] { --btn-h: 56px; --btn-px: var(--baseui-spacing-6); }
 /* The size sets the height and the padding, the text size is its own choice inside the size: xsm 12, sm 12 or 14, md 14 or 16, lg 16 or 20 */
 .bui-button[data-text="12"] { font: var(--baseui-Typography-Text-12-Semi-Bold); }
 .bui-button[data-text="14"] { font: var(--baseui-Typography-Text-14-Semi-Bold); }
 .bui-button[data-text="16"] { font: var(--baseui-Typography-Text-16-Semi-Bold); }
 .bui-button[data-text="20"] { font: var(--baseui-Typography-Text-20-Semi-Bold); }
+/* the icon and the gap follow the text, not the size of the button: 16px text takes a 20px icon 8px away, 20px text a 24px icon 12px away, 12px text a 16px icon 4px away */
+.bui-button[data-text="12"] { --btn-icon: 16px; --btn-gap: var(--baseui-spacing-1); }
+.bui-button[data-text="20"] { --btn-icon: 24px; --btn-gap: var(--baseui-spacing-3); }
 .bui-button[data-slot="icon-button"] { width: var(--btn-h); padding-inline: 0; }
 .bui-button:focus-visible { outline: var(--baseui-focus-outline-width) solid var(--baseui-focus-outline-color); outline-offset: var(--baseui-focus-outline-offset); }
 .bui-button__content { display: inline-flex; align-items: center; gap: var(--btn-gap); }
