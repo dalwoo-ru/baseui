@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear fonts: the licensed file stays out of the repository
+
+- A link to the font on overgear.com was tried: the browser refuses it (the file is sent without a CORS header, `FontFace.load()` fails with a network error). So the file cannot be linked. The path `overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2` is in `.gitignore`: a licensed copy put there works on that machine and is never committed or pushed. On the deployed site Inter stands in.
+
 ## Overgear Theme: font sets
 
 - A new setting **Fonts** on the Theme page picks a whole font set: the heading font, the text font and their tracking together. **Apfel Grotezk** is the set that was there (bundled, SIL OFL); **Overgear.com** is the set of the live site: TT Interphases Pro for the headings and the text, with its tracking (-0.4px on headings, -0.2px on text), taken from the site's CSS. The choice is kept in the theme cookie, applies to the showcase and the example, and Reset goes back to Apfel Grotezk.
