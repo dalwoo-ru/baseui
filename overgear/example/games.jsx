@@ -32,7 +32,7 @@ export function Games({ category = 'All games' }) {
   const list = GAMES.filter((g) => (category === 'All games' || g.category === category) && g.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: category }]} title={category} meta={`${list.length} games`} />
+      <PageHead title={category} />
       <div className="og-stack">
         <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
         {list.length ? <div className="og-grid og-grid--games">{list.map((g) => <GameTile key={g.slug} game={g} />)}</div> : <Status status="neutral" title="No game found" description="Try another name" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />}

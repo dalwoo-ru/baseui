@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: no breadcrumbs on Catalog and Favorites, no count on Catalog
+
+- The Catalog and Favorites screens have no breadcrumbs, and Catalog has no "61 games" line under the title.
+
 ## Overgear: one listing everywhere
 
 - The offers of a game, the search results and the similar offers are the same tiles as on the home page (the heart, the price in bold, the rating and the purchases); the wide offer card is gone.

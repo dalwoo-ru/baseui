@@ -89,7 +89,7 @@ export function Account({ tab, onLogin }) {
   const titles = { orders: 'My orders', wishlist: 'Wishlist', settings: 'Settings' };
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Account', href: '#/account' }, { label: titles[tab] || 'Account' }]} title={titles[tab] || 'Account'} />
+      <PageHead crumbs={tab === 'wishlist' ? undefined : [{ label: 'Account', href: '#/account' }, { label: titles[tab] || 'Account' }]} title={titles[tab] || 'Account'} />
       {tab === 'orders' && (
         store.orders.length ? (
           <List aria-label="Orders">
