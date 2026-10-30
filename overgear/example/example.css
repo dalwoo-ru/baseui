@@ -330,7 +330,6 @@ a { color: inherit; }
 .og-line__price { font: var(--baseui-Typography-Text-16-Semi-Bold); white-space: nowrap; }
 .og-line__meta { margin: 0; display: flex; align-items: center; gap: var(--baseui-spacing-1); font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
 .og-line__meta svg { flex: none; }
-.og-line__meta b { font-weight: 600; color: var(--baseui-Text-and-Icon-Primary); }
 .og-sum__row { display: flex; justify-content: space-between; align-items: center; gap: var(--baseui-spacing-3); font: var(--baseui-Typography-Text-16-Regular); }
 .og-sum__label { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Secondary); }
 .og-sum__row--soft .og-sum__label, .og-sum__row--soft .og-sum__value { font: var(--baseui-Typography-Text-14-Regular); }
@@ -361,3 +360,9 @@ a { color: inherit; }
 .og--mobile .og-checkout__foot .og-row { flex-direction: column; align-items: flex-start; }
 .og-checkout > .og-wrap { width: 100%; }
 .og-checkout .bui-radio { align-items: center; }
+
+/* the cart panel: the count after the title is secondary and regular; every line lies on a card; the left corners of the panel are round */
+.og-h3__count { font-weight: 400; color: var(--baseui-Text-and-Icon-Secondary); }
+.og-lines--cards { gap: var(--bui-rel-related); }
+.og-lines--cards > .og-line { padding: var(--baseui-spacing-4); border-radius: var(--baseui-radius-2xl); background: var(--baseui-Background-Tertiary); }
+.og:not(.og--mobile) .og-drawer { border-radius: var(--baseui-radius-3xl) 0 0 var(--baseui-radius-3xl); overflow: hidden; }

@@ -1,5 +1,13 @@
 # Changelog
 
+## Overgear cart panel: details
+
+- The title is "Shopping Cart 2": the count is the same size, secondary and regular, without the word "items".
+- Every line of the cart lies on a card (Tertiary on the panel).
+- "Sold by Overgear" and "Delivery time: ..." are regular (they were bold).
+- The Item(s) row is removed from the cart summary (it stays in the checkout summary).
+- The left corners of the panel are round on a desktop.
+
 ## Overgear cart and checkout, as on Overgear
 
 - **Cart.** On a desktop the cart icon of the header opens a side panel (a scrim, Esc and the cross close it): "Shopping Cart (1 item)", the lines of the order (the picture, the name, the price, what it is, "Sold by Overgear", "Delivery time", a delete button), and at the bottom Item(s), "Apply promo code" (a section that opens into a field), Subtotal, "Cashback you will receive" with a hint and the amount in OG Coins, and the Secure checkout button. On a phone and by the link `/cart` the same parts are a page.

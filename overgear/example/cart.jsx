@@ -30,8 +30,8 @@ function CartLine({ item, onRemove }) {
           <span className="og-line__price">{money(item.price * item.qty)}</span>
         </div>
         <p className="og-line__meta">{item.qty > 1 ? `${item.sub} · × ${item.qty}` : item.sub}</p>
-        <p className="og-line__meta"><Icon name="User01" size={16} /><b>Sold by Overgear</b></p>
-        {item.eta && <p className="og-line__meta"><Icon name="Clock" size={16} /><span><b>Delivery time:</b> {item.eta}</span></p>}
+        <p className="og-line__meta"><Icon name="User01" size={16} />Sold by Overgear</p>
+        {item.eta && <p className="og-line__meta"><Icon name="Clock" size={16} />{`Delivery time: ${item.eta}`}</p>}
       </div>
       {onRemove && <IconButton variant="ghost" size="xsm" label={`Remove ${item.title}`} icon={<Icon name="Trash01" size={20} />} onClick={onRemove} />}
     </li>
@@ -73,7 +73,6 @@ function CartSummary({ onCheckout }) {
   return (
     <div className="og-stack og-stack--lg">
       <div className="og-stack">
-        <div className="og-sum__row"><span className="og-sum__label">Item(s)</span><span className="og-sum__value">{money(store.subtotal)}</span></div>
         {store.discount > 0 && <div className="og-sum__row"><span className="og-sum__label">Promo WELCOME10</span><span className="og-sum__value">{`−${money(store.discount)}`}</span></div>}
         <Promo />
         <div className="og-sum__row og-sum__row--big"><span>Subtotal</span><span>{money(store.total)}</span></div>
@@ -105,12 +104,12 @@ export function CartDrawer({ open, onClose }) {
       <div className="og-scrim" onClick={onClose} aria-hidden="true" />
       <aside className="og-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
         <div className="og-drawer__head">
-          <h2 className="og-h3">Shopping Cart <span className="og-meta">{`(${plural(store.count)})`}</span></h2>
+          <h2 className="og-h3">Shopping Cart <span className="og-h3__count">{store.count}</span></h2>
           <IconButton variant="ghost" size="sm" label="Close the cart" icon={<Icon name="XClose" size={24} />} onClick={onClose} />
         </div>
         {store.cart.length ? (
           <>
-            <ul className="og-lines og-drawer__body" aria-label="Cart items">
+            <ul className="og-lines og-lines--cards og-drawer__body" aria-label="Cart items">
               {store.cart.map((i) => <CartLine key={i.key} item={i} onRemove={() => store.remove(i.key)} />)}
             </ul>
             <div className="og-drawer__foot"><CartSummary onCheckout={() => { onClose(); go('/checkout'); }} /></div>
