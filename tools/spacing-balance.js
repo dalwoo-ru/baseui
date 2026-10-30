@@ -184,7 +184,9 @@ export function spacingBalance(root = document.body) {
   if (innerWidth < 768) {
     for (const [parent, s] of stacks) {
       if (s.axis !== 'y' || s.spread || s.kids.some((k) => k.matches('header, footer, main, nav, aside'))) continue;
-      s.gaps.forEach((g, i) => { if (g > 50) out.push({ kind: 'phone', element: s.kids[i + 1], selector: `${label(parent)} > ${label(s.kids[i + 1])}`, gap: Math.round(g), around: '40', suggestion: `${inGaps(40)} at most between sections on a phone (Stack relation="section")` }); });
+      // a block that is sticky, or the last block of a screen-high page that sticks to its bottom (a composer, a bar) is pushed by free space, not spaced by the design
+      const pinned = (i) => getComputedStyle(s.kids[i + 1]).position === 'sticky' || i === s.kids.length - 2 && parent.getBoundingClientRect().height >= innerHeight * 0.9 && Math.abs(parent.getBoundingClientRect().bottom - s.kids[i + 1].getBoundingClientRect().bottom) < 40;
+      s.gaps.forEach((g, i) => { if (g > 50 && !pinned(i)) out.push({ kind: 'phone', element: s.kids[i + 1], selector: `${label(parent)} > ${label(s.kids[i + 1])}`, gap: Math.round(g), around: '40', suggestion: `${inGaps(40)} at most between sections on a phone (Stack relation="section")` }); });
     }
   }
   // a heading leads the group below it: the gap above it is bigger than the gap below it (more after a heavy block, which pulls the eye)
