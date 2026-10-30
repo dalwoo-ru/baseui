@@ -8,7 +8,7 @@ import { StoreProvider } from './store.jsx';
 import { useRoute, useMedia, go } from './util.js';
 import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';
 import { Home } from './home.jsx';
-import { Games, Game, Gold, SearchResults } from './games.jsx';
+import { Games, Game, GameMenu, Gold, SearchResults } from './games.jsx';
 import { Offer } from './offer.jsx';
 import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
@@ -16,12 +16,14 @@ import { Info } from './info.jsx';
 
 startTheme('baseui-overgear-theme');
 
-function Body({ route, onLogin }) {
+function Body({ route, onLogin, mobile }) {
   const [first, second, third] = route.parts;
   if (!first) return <Home />;
   if (first === 'games') {
     if (!second) return <Games category={route.query.c || 'All games'} />;
     if (third === 'gold') return <Gold />;
+    // on a phone a game first opens the kinds of its offers; a row opens the listing
+    if (mobile && !route.query.s) return <GameMenu slug={second} />;
     return <Game slug={second} service={route.query.s || 'hot'} />;
   }
   if (first === 'search') return <SearchResults q={route.query.q} />;
@@ -41,7 +43,7 @@ function Shell() {
   const [login, setLogin] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
   // on a phone the tabs of the bottom bar (Catalog, Favorites, Cart, Account) are screens of their own: no header and no footer
-  const tab = mobile && ((route.parts[0] === 'games' && !route.parts[1]) || ['cart', 'account'].includes(route.parts[0]));
+  const tab = mobile && ((route.parts[0] === 'games' && (!route.parts[1] || (!route.parts[2] && !route.query.s))) || ['cart', 'account'].includes(route.parts[0]));
   return (
     <div className={cx('og', mobile && 'og--mobile', tab && 'og--tab')}>
       {/* the logo of the real service is a gradient: these filters flatten it to one color (white or black), alpha cut at a threshold */}
@@ -51,7 +53,7 @@ function Shell() {
       </svg>
       {tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
       <main className="og-wrap" key={route.path + (route.query.c || '') + (route.query.s || '')}>
-        <Body route={route} onLogin={() => setLogin(true)} />
+        <Body route={route} onLogin={() => setLogin(true)} mobile={mobile} />
       </main>
       {!tab && <Footer />}
       {mobile && <MobileBar route={route} />}

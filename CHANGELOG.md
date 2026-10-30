@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: step two of the catalog
+
+- On a phone a game of the catalog first opens the kinds of its offers (All offers, Gold, Raids, …) with a back button; a row opens the listing. The screen has no site header and no footer.
+
 ## Overgear: Wishlist is Favorites, and its empty state fills the screen
 
 - Wishlist is called Favorites everywhere. The empty Favorites screen is one Status over the whole height with the heart icon and no title, like the empty cart.

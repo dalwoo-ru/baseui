@@ -21,6 +21,7 @@ import { Banner } from '../../src/components/Banner.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
+import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
 import { Page, PageHead, Section, GameTile, OfferTile, Stars } from './ui.jsx';
@@ -65,6 +66,23 @@ function ServiceMenu({ current }) {
         ))}
       </List>
     </Card>
+  );
+}
+
+/** Step two of the catalog on a phone: the kinds of offers of a game, one row each; a row opens the listing. */
+export function GameMenu({ slug }) {
+  const game = gameOf(slug);
+  if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="All games" onAction={() => go('/games')} /></Page>;
+  const wow = game.category === 'World of Warcraft';
+  const kinds = wow ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }];
+  const open = (id) => go(id === 'gold' && wow ? '/games/wow/gold' : `/games/${slug}?s=${id}`);
+  return (
+    <div className="og-stack og-stack--related">
+      <Navbar title={game.name} onBack={() => go('/games')} />
+      <List aria-label={`${game.name} offers`}>
+        {kinds.map((k) => <ListItem key={k.id} onClick={() => open(k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
+      </List>
+    </div>
   );
 }
 
