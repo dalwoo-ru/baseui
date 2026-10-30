@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear Colors: the blue cast of the dark theme in five steps
+
+- A new setting at the top of the Colors page: **Blue cast of the dark theme**, 1 to 5. Step 1 is neutral gray, step 5 is the full cast of Overgear as it was. The steps keep the share 0, 25, 50, 75 and 100% of the chroma of the grays (text, backgrounds, hovers, borders, the surface), with their lightness and hue; the accent blue is not part of it. The palette below the setting is re-read at once, and the example follows the same cookie (`tint` in the theme cookie; Reset on the Theme page goes back to step 5).
+- It is made with relative colors in `overgear/overgear.css` (`oklch(from #11141a l calc(c * var(--og-tint)) h)`); a browser without them keeps the full cast.
+
 ## Overgear: the purchase buttons are the brand button
 
 - Buy now (offer), Secure checkout (cart and its panel) and Pay (checkout) are the plain primary button, in the brand color of the theme (`Background-Brand`: white in the dark theme by default, the color picked on the Theme page otherwise). The accent override of these buttons is removed.

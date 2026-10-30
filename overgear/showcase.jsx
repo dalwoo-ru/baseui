@@ -11,7 +11,9 @@ import { Table, proportional } from '../src/components/Table.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { Typography } from './typography.jsx';
 import { Theme } from './theme.jsx';
-import { startOvergearTheme } from './theme-local.js';
+import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
+import { loadTheme, saveTheme } from '../site/theme.js';
+import { COOKIE, TINT_DEFAULT, startOvergearTheme, applyOvergearTheme } from './theme-local.js';
 
 startOvergearTheme();
 
@@ -30,7 +32,7 @@ const hex = (css) => {
   const [r, g, b] = m[1].split(/[ ,/]+/).map(Number);
   return `#${[r, g, b].map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`;
 };
-function useValues(theme) {
+function useValues(theme, tint) {
   const ref = useRef(null);
   const [values, setValues] = useState({});
   useEffect(() => {
@@ -44,13 +46,13 @@ function useValues(theme) {
     }
     probe.remove();
     setValues(out);
-  }, [theme]);
+  }, [theme, tint]);
   return [ref, values];
 }
 
 /** One mode of the palette: its swatches and a few real components in it. */
-function Mode({ theme, title }) {
-  const [ref, values] = useValues(theme);
+function Mode({ theme, title, tint }) {
+  const [ref, values] = useValues(theme, tint);
   return (
     <div className="ov-mode" data-theme={theme} ref={ref}>
       <h3>{title}</h3>
@@ -127,13 +129,26 @@ const pageOf = () => {
 const LIGHT = false;
 
 function Colors() {
+  const [tint, setTint] = useState(() => loadTheme(COOKIE).tint ?? TINT_DEFAULT);
+  const change = (v) => {
+    const step = Number(v) - 1;
+    setTint(step);
+    const next = { ...loadTheme(COOKIE), tint: step };
+    saveTheme(next, COOKIE);
+    applyOvergearTheme(next);
+  };
   return (
     <>
       <section className="ov-section">
+        <h2 className="ov-h2">Blue cast of the dark theme</h2>
+        <p className="ov-note">How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the full cast of Overgear. The accent blue does not change. It applies to the example too</p>
+        <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String(tint + 1)} onValueChange={change} />
+      </section>
+      <section className="ov-section">
         <h2 className="ov-h2">{LIGHT ? 'Light and dark' : 'Dark'}</h2>
         <div className="ov-modes">
-          {LIGHT && <Mode theme="light" title="Light" />}
-          <Mode theme="dark" title="Dark" />
+          {LIGHT && <Mode theme="light" title="Light" tint={tint} />}
+          <Mode theme="dark" title="Dark" tint={tint} />
         </div>
       </section>
       <section className="ov-section">

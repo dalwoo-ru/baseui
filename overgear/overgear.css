@@ -31,3 +31,26 @@
   --baseui-Extensions-Background-Surface: #161a22;
   --baseui-Extensions-Background-Surface-Hover: #1c212b;
 }
+
+/* The blue cast of the dark theme has five steps: --og-tint is the share of the chroma of the grays above that stays (0, .25, .5, .75, 1; the Theme and
+   Colors pages set it, 1 is the full cast). Lightness and hue stay; the accent blue is not part of the cast. A browser without relative colors keeps the full cast. */
+@supports (color: oklch(from #000 l c h)) {
+  [data-theme="dark"] {
+    --baseui-Text-and-Icon-Primary: oklch(from #eceff5 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Text-and-Icon-Secondary: oklch(from #9aa3b5 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Text-and-Icon-Disabled: oklch(from #5f6778 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Primary: oklch(from #11141a l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Secondary: oklch(from #1c2029 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Tertiary: oklch(from #262b37 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Disabled: oklch(from #303644 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Primary-Hover: oklch(from #181b22 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Secondary-Hover: oklch(from #232835 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Background-Tertiary-Hover: oklch(from #2e3442 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Border-Primary: oklch(from #2a303c l calc(c * var(--og-tint, 1)) h);
+    --baseui-Border-Primary-Hover: oklch(from #384050 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Border-Accent: oklch(from #3d4658 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Border-Disabled: oklch(from #262b36 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Extensions-Background-Surface: oklch(from #161a22 l calc(c * var(--og-tint, 1)) h);
+    --baseui-Extensions-Background-Surface-Hover: oklch(from #1c212b l calc(c * var(--og-tint, 1)) h);
+  }
+}

@@ -10,10 +10,10 @@ import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { Switch } from '../src/components/Switch.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
-import { COOKIE, LOCAL_DEFAULT, applyOvergearTheme } from './theme-local.js';
+import { COOKIE, LOCAL_DEFAULT, TINT_DEFAULT, applyOvergearTheme } from './theme-local.js';
 
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
-const START = { ...DEFAULT, motion: 'enhanced', local: { ...LOCAL_DEFAULT } };
+const START = { ...DEFAULT, motion: 'enhanced', tint: TINT_DEFAULT, local: { ...LOCAL_DEFAULT } };
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
 function Row({ title, hint, children }) {
