@@ -1,5 +1,10 @@
 # Changelog
 
+## Constitution: two weights (H9) and an agent default; the cart title is bold
+
+- New rule **H9, Two weights: bold and regular**, and an agent default **Font weight**: when an agent sets a weight itself it takes bold (what leads: a title, a heading, a price, a name) or regular (the rest). Semi-bold comes from the components that carry it (buttons, tabs, labels, list titles), or from a direct request of the person. CONSTITUTION.md, AGENTS.md and CLAUDE.md are regenerated (61 rules).
+- The title of the cart panel, "Shopping Cart", is bold.
+
 ## Overgear: enhanced animations by default
 
 - The example runs with the enhanced animations (highlights slide, menus grow from their trigger). It is set once for a browser, so a stored basic setting is lifted too; after that the Animation setting of the Theme page works as before, and its Reset goes back to enhanced.

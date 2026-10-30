@@ -319,6 +319,14 @@ export const RULES = [
     signals: ['it did not move with it', 'a gap is left', 'move it and the rest', 'fixed height', 'the content stayed'],
   },
   {
+    id: 'H9', category: 'H', level: 'should', title: 'Two weights: bold and regular',
+    do: 'Set the text you write yourself in one of two weights: bold for what leads (a title, a heading, a price, a name) and regular for the rest. Semi-bold comes only from the components that carry it (buttons, tabs, labels, list titles), or when the person asks for it in so many words. When a component brings its own weight, leave it',
+    dont: 'Do not set semi-bold (500 or 600) on your own text, and do not add a third weight to make a line "a little" stronger or quieter: change its size or its color role instead',
+    why: 'Two weights make the hierarchy readable at a glance; a third one blurs the line between a heading and a label and has to be told apart by eye',
+    source: 'Design critique: type hierarchy; baseui Typography', check: 'review',
+    signals: ['make it semibold', 'a bit bolder', 'slightly heavier', 'medium weight', 'not so bold'],
+  },
+  {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
     do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…))',
     dont: 'Do not write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows',
@@ -568,6 +576,13 @@ export const AGENT_DEFAULTS = [
     text: [
       'Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title',
       'When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important',
+    ],
+  },
+  {
+    id: 'weight',
+    title: 'Font weight',
+    text: [
+      'When you set a font weight yourself, take bold or regular: bold for what leads (a title, a heading, a price, a name), regular for everything else. Semi-bold is never your choice: it comes from the components that carry it (buttons, tabs, labels, list titles), or from a direct request of the person',
     ],
   },
   {

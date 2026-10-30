@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 60 rules in 6 groups (35 must, 25 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 61 rules in 6 groups (35 must, 26 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -24,6 +24,10 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title
 - When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important
+
+### Font weight
+
+- When you set a font weight yourself, take bold or regular: bold for what leads (a title, a heading, a price, a name), regular for everything else. Semi-bold is never your choice: it comes from the components that carry it (buttons, tabs, labels, list titles), or from a direct request of the person
 
 ### Radius
 
@@ -349,6 +353,14 @@ The eye knows where to go first and what belongs together
 - **Why:** A fixed number holds only for the layout it was measured on; a relation holds for every change
 - **Source:** Layout: flow and constraints; baseui Layout; needs a review
 - **Requests that lead here:** it did not move with it; a gap is left; move it and the rest; fixed height; the content stayed
+
+### H9 Two weights: bold and regular (should)
+
+- **Do:** Set the text you write yourself in one of two weights: bold for what leads (a title, a heading, a price, a name) and regular for the rest. Semi-bold comes only from the components that carry it (buttons, tabs, labels, list titles), or when the person asks for it in so many words. When a component brings its own weight, leave it
+- **Don't:** set semi-bold (500 or 600) on your own text, and do not add a third weight to make a line "a little" stronger or quieter: change its size or its color role instead
+- **Why:** Two weights make the hierarchy readable at a glance; a third one blurs the line between a heading and a label and has to be told apart by eye
+- **Source:** Design critique: type hierarchy; baseui Typography; needs a review
+- **Requests that lead here:** make it semibold; a bit bolder; slightly heavier; medium weight; not so bold
 
 ## Design system
 
