@@ -15,28 +15,12 @@ import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf, sold } from './data.js';
-import { Page, PageHead, Section, OfferListing, Stars, WishButton } from './ui.jsx';
+import { Page, PageHead, Section, OfferListing, Stars, WishButton, CashbackMark, CASHBACK } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
 const MODES = [{ value: 'piloted', label: 'Piloted' }, { value: 'self', label: 'Self-play' }, { value: 'remote', label: 'Remote control' }];
 const EXTRAS = [{ value: 'express', label: 'Express start, +$12', price: 12 }, { value: 'stream', label: 'Live stream, +$8', price: 8 }, { value: 'loot', label: 'Priority loot, +$20', price: 20 }];
-// the cashback mark from the Overgear UI icons (CashbackBadgeIcon): a gold hexagon with a shield
-function CashbackMark() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <g clipPath="url(#og-cashback-clip)">
-        <path fill="url(#og-cashback-gradient)" d="M6.96.242a2.36 2.36 0 0 1 2.08 0l4.494 2.202A2.43 2.43 0 0 1 14.83 4.1l1.11 4.95a2.47 2.47 0 0 1-.463 2.063l-3.11 3.97a2.38 2.38 0 0 1-1.873.918H5.506a2.38 2.38 0 0 1-1.873-.918l-3.11-3.97A2.47 2.47 0 0 1 .06 9.05l1.11-4.95a2.43 2.43 0 0 1 1.296-1.655z" />
-        <path fill="#191A29" d="M12.584 4.578c-1.988-.7-3.228-.841-4.585-.841s-2.593.137-4.588.844a.27.27 0 0 0-.182.257c0 5.193 3.52 8.395 4.595 9.25a.28.28 0 0 0 .343.004c.686-.542 3.009-2.563 4.06-5.818a.28.28 0 0 0-.04-.239s-.004-.007-.008-.01a.3.3 0 0 0-.11-.087 10.179 10.179 0 0 0-4.023-.827h-.05a.274.274 0 0 0-.274.271v1.386c0 .148.124.27.274.27h.047a8 8 0 0 1 1.667.174 10.1 10.1 0 0 1-1.714 2.397 10 10 0 0 1-2.707-5.577c.92-.249 1.81-.371 2.71-.371.901 0 1.904.148 2.903.425l.033.011q.766.218 1.353.47a.3.3 0 0 0 .245-.011.28.28 0 0 0 .138-.199q.104-.754.102-1.52a.27.27 0 0 0-.182-.256z" />
-      </g>
-      <defs>
-        <linearGradient id="og-cashback-gradient" x1="2.37" x2="12.153" y1="13.434" y2="2.021" gradientUnits="userSpaceOnUse"><stop stopColor="#B9843D" /><stop offset="0.563" stopColor="#F5D56B" /><stop offset="1" stopColor="#FEFBAD" /></linearGradient>
-        <clipPath id="og-cashback-clip"><path fill="#fff" d="M0 0h16v16H0z" /></clipPath>
-      </defs>
-    </svg>
-  );
-}
-const CASHBACK = 3;
 const TRUST = [
   ['ShieldTick', '100% moneyback guarantee', 'The money is held until you confirm the result'],
   ['UserCheck01', 'ID-verified pros', 'Every player passes our selection and checks'],
@@ -62,7 +46,7 @@ export function Offer({ id }) {
   const unit = +(offer.price * k + extra + (mode === 'self' ? -offer.price * 0.1 : 0)).toFixed(2);
   const service = SERVICES.find((s) => s.id === offer.service) || { id: offer.service, label: 'Services' };
   const add = (buy) => {
-    store.add({ key: `${offer.id}-${mode}-${difficulty}-${extras.join()}`, title: offer.title, sub: `${MODES.find((m) => m.value === mode).label}, ${difficulty}${extras.length ? `, ${extras.length} extras` : ''}`, price: unit, qty });
+    store.add({ key: `${offer.id}-${mode}-${difficulty}-${extras.join()}`, id: offer.id, image: offer.image, eta: offer.eta, title: offer.title, sub: `${MODES.find((m) => m.value === mode).label}, ${difficulty}${extras.length ? `, ${extras.length} extras` : ''}`, price: unit, qty });
     if (buy) go('/checkout');
     else toast({ message: 'Added to the cart', status: 'success', action: { label: 'Open cart', onClick: () => go('/cart') } });
   };

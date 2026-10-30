@@ -46,15 +46,16 @@ function Shell() {
   useEffect(() => { window.scrollTo(0, 0); }, [route.path]);
   // on a phone the tabs of the bottom bar (Catalog, Favorites, Cart, Account) are screens of their own: no header and no footer
   const step2 = mobile && route.parts[0] === 'catalog' && !!route.parts[1];
+  const bare = route.parts[0] === 'checkout';   // the checkout has a slim top bar and no footer of its own shop
   const tab = mobile && (route.parts[0] === 'catalog' || ['cart', 'account'].includes(route.parts[0]));
   return (
     <div className={cx('og', mobile && 'og--mobile', tab && 'og--tab')}>
-      {step2 ? <CatalogBar slug={route.parts[1]} /> : tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
-      <main className="og-wrap" key={route.path + (route.query.c || '') + (route.query.s || '')}>
+      {bare ? null : step2 ? <CatalogBar slug={route.parts[1]} /> : tab ? null : mobile ? <MobileHeader route={route} onLogin={() => setLogin(true)} /> : <Header route={route} onLogin={() => setLogin(true)} />}
+      <main className={bare ? 'og-bare' : 'og-wrap'} key={route.path + (route.query.c || '') + (route.query.s || '')}>
         <Body route={route} onLogin={() => setLogin(true)} mobile={mobile} />
       </main>
-      {!tab && <Footer />}
-      {mobile && <MobileBar route={route} />}
+      {!tab && !bare && <Footer />}
+      {mobile && !bare && <MobileBar route={route} />}
       <LoginModal open={login} onClose={() => setLogin(false)} />
     </div>
   );

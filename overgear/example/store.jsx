@@ -30,7 +30,7 @@ export function StoreProvider({ children }) {
       login: (user) => patch(() => ({ user })),
       logout: () => patch(() => ({ user: null })),
       placeOrder: (info) => {
-        const order = { id: `OG-${Math.floor(100000 + Math.random() * 899999)}`, date: Date.now(), status: 'Paid', items: state.cart.map((i) => ({ title: i.title, qty: i.qty, price: i.price })), total, discount, info };
+        const order = { id: `OG-${Math.floor(100000 + Math.random() * 899999)}`, date: Date.now(), status: 'Paid', items: state.cart.map((i) => ({ title: i.title, qty: i.qty, price: i.price })), total: info?.total ?? total, discount, info };
         patch((s) => ({ orders: [order, ...s.orders], cart: [], promo: '' }));
         return order;
       },

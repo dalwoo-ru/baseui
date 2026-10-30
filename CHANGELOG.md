@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear cart and checkout, as on Overgear
+
+- **Cart.** On a desktop the cart icon of the header opens a side panel (a scrim, Esc and the cross close it): "Shopping Cart (1 item)", the lines of the order (the picture, the name, the price, what it is, "Sold by Overgear", "Delivery time", a delete button), and at the bottom Item(s), "Apply promo code" (a section that opens into a field), Subtotal, "Cashback you will receive" with a hint and the amount in OG Coins, and the Secure checkout button. On a phone and by the link `/cart` the same parts are a page.
+- **Checkout** has a slim top bar of its own (the logo, a back button and "Secure Checkout"), no header and no footer of the shop, and a small footer with the payment descriptor and the security badges. Left: "Review order" (the lines, an email field for a guest), "Payment method" (Card, Apple Pay, Google Pay, Klarna, Neteller with their service fees, "Show other payment methods" for PayPal, Cryptocurrency and Account balance) and "Apply promo code". Right: "Order summary" (Item(s), Payment fee, Amount to pay, Cashback) and Pay. On a phone the columns stack. The order is paid with the fee included.
+- Cashback is 1% of the amount in OG Coins (the offer page agrees). The payment logos and the cashback icon moved to `ui.jsx`; the cart lines keep the picture and the delivery time of the offer.
+
 ## Overgear desktop header: 16px text
 
 - On a desktop the Catalog and Log in buttons and the search text are 16px (they were 14px); a phone keeps its sizes.
