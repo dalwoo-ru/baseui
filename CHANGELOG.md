@@ -2,7 +2,7 @@
 
 ## Bottom Bar: the active item on glass
 
-- With the glass on, the active pill of the bottom bar is a tint of the text color (8%, with a thin edge) instead of a gray that melts into the glass: it reads on any backdrop, in the light and the dark theme, and is not a bright fill.
+- With the glass on, the active pill of the bottom bar is a tint of the text color (8%, with a very faint edge) instead of a gray that melts into the glass: it reads on any backdrop, in the light and the dark theme, and is not a bright fill.
 
 ## Icons: the standard stroke everywhere, no weight check
 

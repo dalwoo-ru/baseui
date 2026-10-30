@@ -2789,7 +2789,7 @@ textarea.bui-input {
 /* the active item of a bottom bar on glass: a tint of the text color (not a gray that melts into the glass, not a bright fill), so it reads on any backdrop and in both themes */
 :is([data-glass="on"] .bui-bottombar:not([data-glass="off"]), .bui-bottombar[data-glass="on"]) .bui-bottombar__pill {
   background: color-mix(in srgb, var(--baseui-Text-and-Icon-Primary) 8%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--baseui-Text-and-Icon-Primary) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--baseui-Text-and-Icon-Primary) 3%, transparent);
 }
 /* no blur available, or the user asked for less transparency: a solid fill, so the text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --bui-glass-fill: 96%; } }
