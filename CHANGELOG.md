@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the price on the tiles is bold
+
+- The price on the tiles is Bold (700), not Semi Bold.
+
 ## Overgear: the number of purchases instead of the time on the offer cards
 
 - The tiles and cards of the offers show how many times the offer was bought ("1.2K sold") instead of the delivery time. The time stays on the page of the offer.
