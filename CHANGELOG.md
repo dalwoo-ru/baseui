@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: no fire icon in the Popular products heading
+
+- The heading is plain text; the unused `og-title-ico` style is removed.
+
 ## Overgear: the Popular tag is white with a fire icon
 
 - The Popular tag of the World of Warcraft chip is the white (primary) Badge with the Fire emoji (linked from Fluent Emoji; the icon set has no flame).

@@ -126,8 +126,6 @@ a { color: inherit; }
 .og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
 
 .og-section--close { gap: var(--baseui-spacing-3); }
-.og-title-ico { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
-.og-title-ico img { width: 1.1em; height: 1.1em; display: block; }
 
 .og-art { position: relative; overflow: hidden; }
 

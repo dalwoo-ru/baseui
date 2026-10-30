@@ -139,7 +139,7 @@ export function Home() {
           </div>
         </Bleed>
       </section>
-      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
+      <Section title="Popular products" close>
         <Bleed scroll className="og-chips">
           <ChipGroup
             size="sm"
