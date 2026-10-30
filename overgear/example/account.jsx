@@ -10,6 +10,8 @@ import { Switch } from '../../src/components/Switch.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
+import { List, ListItem } from '../../src/components/List.jsx';
+import { ChoiceSheet } from '../../src/components/ChoiceSheet.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
 import { Page, PageHead, OfferCard } from './ui.jsx';
@@ -18,13 +20,37 @@ import { useStore } from './store.jsx';
 const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
 const dateOf = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
+const CURRENCIES = ['USD', 'EUR', 'GBP', 'PLN', 'UAH'].map((v) => ({ value: v, label: v }));
+const LANGUAGES = ['English', 'Deutsch', 'Español', 'Français', 'Polski', 'Українська'].map((v) => ({ value: v, label: v }));
+const kept = (key, fallback) => { try { return localStorage.getItem(`baseui-overgear-${key}`) || fallback; } catch { return fallback; } };
+const keep = (key, v) => { try { localStorage.setItem(`baseui-overgear-${key}`, v); } catch { /* storage unavailable */ } };
+
+/** What a visitor can set before logging in: the currency, the language, and the way to the support. */
+function Preferences() {
+  const [currency, setCurrency] = useState(() => kept('currency', 'USD'));
+  const [language, setLanguage] = useState(() => kept('language', 'English'));
+  const [sheet, setSheet] = useState(null);
+  const pick = (kind, set) => (v) => { set(v); keep(kind, v); setSheet(null); };
+  return (
+    <>
+      <List aria-label="Preferences">
+        <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={currency}>Currency</ListItem>
+        <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={language}>Language</ListItem>
+        <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')}>Support</ListItem>
+      </List>
+      <ChoiceSheet open={sheet === 'currency'} title="Currency" options={CURRENCIES} value={currency} commitOnSelect action="close" onCommit={pick('currency', setCurrency)} onOpenChange={(o) => !o && setSheet(null)} />
+      <ChoiceSheet open={sheet === 'language'} title="Language" options={LANGUAGES} value={language} commitOnSelect action="close" onCommit={pick('language', setLanguage)} onOpenChange={(o) => !o && setSheet(null)} />
+    </>
+  );
+}
+
 /** The account: orders, the wishlist and the settings. */
 export function Account({ tab = 'orders', onLogin }) {
   const store = useStore();
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
   if (!store.user) {
-    return <Page fill><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /></Page>;
+    return <Page fill><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /><Preferences /></Page>;
   }
   const wished = store.wishlist.map(offerOf).filter(Boolean);
   return (
