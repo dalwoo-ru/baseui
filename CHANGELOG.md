@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear home: the hiring block on a card
+
+- The hiring block (heading, text, button) is on a surface card with 40px padding, everything centered.
+
 ## Overgear home: steps, reviews and the hiring block
 
 - "Overgear is streamlined...": the screenshots are gone, the four steps are numbered (1 to 4) with a title and a text.

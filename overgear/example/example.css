@@ -268,3 +268,8 @@ a { color: inherit; }
 .og-stars { display: inline-flex; gap: var(--baseui-spacing-1); color: var(--baseui-Extensions-Text-and-Icon-Warning); }
 .og-arrows { display: flex; gap: var(--baseui-spacing-2); }
 .og--mobile .og-arrows { display: none; }
+
+/* the hiring block: a heading, a text and a button, centered on a card */
+.og-hire { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--bui-rel-related); }
+.og-hire p { max-width: 64ch; }
+.og--mobile .og-hire { gap: var(--bui-rel-related); }
