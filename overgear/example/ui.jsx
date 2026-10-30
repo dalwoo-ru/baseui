@@ -74,10 +74,10 @@ export const Stars = ({ value, reviews }) => (
   </span>
 );
 
-export function WishButton({ id }) {
+export function WishButton({ id, compact }) {
   const store = useStore();
   const on = store.wishlist.includes(id);
-  return <IconButton variant="ghost" size="md" label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={<Icon name="Heart" size={24} filled={on} />} onClick={(e) => { e.stopPropagation(); store.toggleWish(id); }} />;
+  return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from wishlist' : 'Add to wishlist'} icon={<Icon name="Heart" size={24} filled={on} />} onClick={(e) => { e.stopPropagation(); store.toggleWish(id); }} />;
 }
 
 /** A listing item with the heart over its picture. The heart is a button of its own, so it sits next to the card, not inside it. */
@@ -85,7 +85,7 @@ function Wished({ id, inset, children }) {
   return (
     <div className="og-wished" style={{ '--og-wish-inset': inset }}>
       {children}
-      <span className="og-wished__btn"><WishButton id={id} /></span>
+      <span className="og-wished__btn"><WishButton id={id} compact /></span>
     </div>
   );
 }

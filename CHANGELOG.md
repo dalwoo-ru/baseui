@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: a smaller heart on the listing items
+
+- The heart over a picture is a 24px icon on a 32px plate (it was a 48px button).
+
 ## Overgear: a heart on the items of a listing, the favorites are a listing
 
 - Every offer in a listing (the tiles and the cards) has a heart over the corner of its picture; the heart is active for the offers in the wishlist.

@@ -175,6 +175,6 @@ a { color: inherit; }
 /* a page that is one block (a login prompt, an empty cart) takes the whole screen above the bottom bar and centers it */
 .og--mobile .og-page--fill { min-height: calc(100svh - var(--og-bottom)); padding-bottom: var(--og-bottom); justify-content: center; }
 
-/* the heart of a listing item: over the top right corner of the picture, on a soft round plate */
+/* the heart of a listing item: a 24px icon on a soft round plate of 32px, over the top right corner of the picture */
 .og-wished { position: relative; min-width: 0; }
 .og-wished__btn { position: absolute; top: var(--og-wish-inset); right: var(--og-wish-inset); z-index: 1; display: grid; border-radius: var(--baseui-radius-full); background: color-mix(in srgb, var(--baseui-Background-Primary) 72%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
