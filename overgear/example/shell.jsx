@@ -158,8 +158,8 @@ export function MobileHeader({ route, onLogin }) {
 export function MobileBar({ route }) {
   const store = useStore();
   const first = route.parts[0] || 'home';
-  const value = ['home', 'games', 'cart', 'account'].includes(first) ? first : first === 'offer' ? 'games' : 'home';
-  const path = { home: '/', games: '/games', cart: '/cart', account: '/account' };
+  const value = first === 'account' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['games', 'offer'].includes(first) ? 'catalog' : 'home';
+  const path = { home: '/', catalog: '/games', favorites: '/account?tab=wishlist', cart: '/cart', account: '/account' };
   return (
     <div className="og-bottom">
       <BottomBar
@@ -168,7 +168,8 @@ export function MobileBar({ route }) {
         onValueChange={(v) => go(path[v])}
         items={[
           { value: 'home', label: 'Home', icon: <Icon name="Home01" size={24} />, activeIcon: <Icon name="Home01" size={24} filled /> },
-          { value: 'games', label: 'Games', icon: <Icon name="Dice1" size={24} />, activeIcon: <Icon name="Dice1" size={24} filled /> },
+          { value: 'catalog', label: 'Catalog', icon: <Icon name="Dice1" size={24} />, activeIcon: <Icon name="Dice1" size={24} filled /> },
+          { value: 'favorites', label: 'Favorites', icon: <Icon name="Heart" size={24} />, activeIcon: <Icon name="Heart" size={24} filled />, badge: store.wishlist.length || undefined },
           { value: 'cart', label: 'Cart', icon: <Icon name="ShoppingCart01" size={24} />, activeIcon: <Icon name="ShoppingCart01" size={24} filled />, badge: store.count || undefined },
           { value: 'account', label: 'Account', icon: <Icon name="User01" size={24} />, activeIcon: <Icon name="User01" size={24} filled /> },
         ]}

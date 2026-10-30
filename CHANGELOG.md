@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: five tabs in the bottom bar
+
+- The bottom bar of the example has Home, Catalog, Favorites, Cart and Account. Favorites opens the wishlist of the account and shows how many offers are in it.
+
 ## Overgear: its own theme settings, the light theme is off
 
 - The Overgear showcase has a Theme page: shape, radius, animation, floating, glass and brand. They are kept in a cookie of their own (`baseui-overgear-theme`) and apply to the showcase and the example only; the site keeps its theme. `loadTheme`, `saveTheme` and `startTheme` take the cookie name.
