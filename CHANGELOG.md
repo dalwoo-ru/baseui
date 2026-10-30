@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the purchase buttons are the brand button
+
+- Buy now (offer), Secure checkout (cart and its panel) and Pay (checkout) are the plain primary button, in the brand color of the theme (`Background-Brand`: white in the dark theme by default, the color picked on the Theme page otherwise). The accent override of these buttons is removed.
+
 ## Overgear Theme page: global floating and glass, local settings for the bottom bar and the dropdowns
 
 - The Theme page has the global settings **Floating** and **Glass** (off / on; both off by default). They are the theme settings: every element that has no setting of its own follows them.

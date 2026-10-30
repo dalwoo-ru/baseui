@@ -79,7 +79,7 @@ function CartSummary({ onCheckout }) {
         <div className="og-sum__row og-sum__row--big"><span>Subtotal</span><span>{money(store.total)}</span></div>
         <CashbackRow amount={store.total} />
       </div>
-      <Button className="og-buy" variant="primary" size="lg" width="100%" label="Secure checkout" onClick={onCheckout} />
+      <Button variant="primary" size="lg" width="100%" label="Secure checkout" onClick={onCheckout} />
     </div>
   );
 }
@@ -226,7 +226,7 @@ export function Checkout() {
                     <div className="og-sum__row og-sum__row--big"><span>Amount to pay</span><span>{money(amount)}</span></div>
                     <CashbackRow amount={amount} />
                   </div>
-                  <Button className="og-buy" variant="primary" size="lg" width="100%" label="Pay" onClick={pay} />
+                  <Button variant="primary" size="lg" width="100%" label="Pay" onClick={pay} />
                   <p className="og-fine">By placing an order at overgear.com, you agree to our <Link href={href('/info/terms')}>Terms of Use</Link> and <Link href={href('/info/privacy')}>Privacy Policy</Link>. After your purchase, we may email you offers about products and services similar to your order.</p>
                 </div>
               </Card>
