@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: every page title is 40px on a desktop
+
+- The `big` flag of the page head is gone: the title of every page of the example is 40px on a desktop (28px on a phone, as before), with no condition.
+
 ## Relative layout: a rule, and the game page follows its chips
 
 - New rule **H8** (layout is relative, not fixed) and an entry **Relative layout** in the defaults for agents: blocks are placed by the gap of their container and sizes come from content or neighbours; blocks that move together are one container, so a change moves everything after it, and the neighbours of a change are checked for a hole or an overlap.

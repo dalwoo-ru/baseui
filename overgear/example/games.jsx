@@ -81,7 +81,7 @@ export function Game({ slug, service = 'hot' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" big />
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
       <div className="og-stack og-stack--related">
       <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="md">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
         <Bleed scroll className="og-chips">
