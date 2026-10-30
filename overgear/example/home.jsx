@@ -128,7 +128,7 @@ export function Home() {
           <Icon name="Star01" size={20} filled />
           <span className="og-text">4.9 out of 5 from our clients</span>
         </p>
-        <p className="og-text"><Orders start={2318976} /> orders completed</p>
+        <p className="og-text og-hero__orders"><Orders start={2318976} /> orders completed</p>
       </div>
       <section className="og-section og-section--pull" aria-label="Games">
         <div className="og-gscroll">

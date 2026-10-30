@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the orders line is closer to the rating
+
+- The line with the number of orders is 8px closer to the rating line.
+
 ## Overgear: the tags scroll sideways, the cards line up by their pictures
 
 - The tags of Popular products are one row that scrolls sideways out to the edges of the screen.

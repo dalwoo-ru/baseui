@@ -165,3 +165,5 @@ a { color: inherit; }
 .og-chips .bui-chip-group__field { display: flex; width: max-content; }
 .og-chips .bui-chip-group__list { flex-wrap: nowrap; }
 .og-chips .bui-chip { flex: none; }
+
+.og-hero__orders { margin: calc(var(--baseui-spacing-2) * -1) 0 0; }
