@@ -120,7 +120,7 @@ export function offerProps(o, store, key = o.id) {
 /** The offers as a listing of the design system: whole rows, "Show more" after the first two (the setting of the example). */
 export function OfferListing({ offers, ...rest }) {
   const store = useStore();
-  return <ProductListing items={offers.map((o, i) => offerProps(o, store, o.listKey ?? `${o.id}~${i}`))} {...rest} />;
+  return <ProductListing more="infinite" items={offers.map((o, i) => offerProps(o, store, o.listKey ?? `${o.id}~${i}`))} {...rest} />;
 }
 
 export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;

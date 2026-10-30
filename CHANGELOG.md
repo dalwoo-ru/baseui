@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: endless scroll in every listing
+
+- `OfferListing` (every listing of the example: home, games, offer, favorites) uses `more="infinite"`: the next rows appear on their own when the end of the listing comes near the screen, no Show more button.
+- The Popular products on the home page load 20 more at a time up to 100, so the footer can still be reached.
+
 ## Overgear home: the hiring block on a card
 
 - The hiring block (heading, text, button) is on a surface card with 40px padding, everything centered.

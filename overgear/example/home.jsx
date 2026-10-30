@@ -77,6 +77,7 @@ function useTakeTurns(count, every = 3600) {
 }
 
 const OG = 'https://overgear.com';
+const MAX_LOADED = 100;
 const BENEFITS = [
   ['benefit-1', 'Best value for your money', 'We carefully monitor the market every day to get you the best deals from the top level professional suppliers'],
   ['benefit-2', '100% Moneyback Guarantee', 'Our deals protection guarantees that you will get the currency, item, service you paid for or your money back!'],
@@ -126,7 +127,7 @@ export function Home() {
     for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
     return out;
   })();
-  // Popular products never end: the same products come again, a few rows at a time
+  // Popular products scroll on their own: the same products come again, a few rows at a time, up to MAX_LOADED (so the footer can be reached)
   const [loaded, setLoaded] = useState(20);
   const [loadingMore, setLoadingMore] = useState(false);
   useEffect(() => { setLoaded(20); }, [category]);
@@ -173,7 +174,7 @@ export function Home() {
               options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
             />
           </Bleed>
-          <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore loading={loadingMore} onLoadMore={loadMore} />
+          <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore={loaded < MAX_LOADED} loading={loadingMore} onLoadMore={loadMore} />
         </Section>
 
       </div>
