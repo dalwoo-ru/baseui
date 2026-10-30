@@ -59,6 +59,9 @@ export function Theme() {
           <Row title="Glass" hint="Translucent surfaces that blur what is behind them. It is the theme setting: menus, popovers, dialogs, toasts and bars follow it">
             <SegmentedControl label="Glass" items={seg(['off', 'on'])} value={onOff(theme.glass === true)} onValueChange={(v) => set({ glass: v === 'on' })} />
           </Row>
+          <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
+            <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
+          </Row>
           <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme">
             <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
           </Row>

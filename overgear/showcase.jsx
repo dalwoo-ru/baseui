@@ -11,9 +11,7 @@ import { Table, proportional } from '../src/components/Table.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
 import { Typography } from './typography.jsx';
 import { Theme } from './theme.jsx';
-import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
-import { loadTheme, saveTheme } from '../site/theme.js';
-import { COOKIE, TINT_DEFAULT, startOvergearTheme, applyOvergearTheme } from './theme-local.js';
+import { startOvergearTheme } from './theme-local.js';
 
 startOvergearTheme();
 
@@ -32,7 +30,7 @@ const hex = (css) => {
   const [r, g, b] = m[1].split(/[ ,/]+/).map(Number);
   return `#${[r, g, b].map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`;
 };
-function useValues(theme, tint) {
+function useValues(theme) {
   const ref = useRef(null);
   const [values, setValues] = useState({});
   useEffect(() => {
@@ -46,13 +44,13 @@ function useValues(theme, tint) {
     }
     probe.remove();
     setValues(out);
-  }, [theme, tint]);
+  }, [theme]);
   return [ref, values];
 }
 
 /** One mode of the palette: its swatches and a few real components in it. */
-function Mode({ theme, title, tint }) {
-  const [ref, values] = useValues(theme, tint);
+function Mode({ theme, title }) {
+  const [ref, values] = useValues(theme);
   return (
     <div className="ov-mode" data-theme={theme} ref={ref}>
       <h3>{title}</h3>
@@ -119,36 +117,23 @@ function Changes() {
   );
 }
 
-/** The pages of the showcase, by the hash of the address: #/colors and #/typography. */
-const PAGES = [['colors', 'Colors'], ['typography', 'Typography'], ['theme', 'Theme']];
+/** The pages of the showcase, by the hash of the address: #/theme, #/typography and #/colors. */
+const PAGES = [['theme', 'Theme'], ['typography', 'Typography'], ['colors', 'Colors']];
 const pageOf = () => {
   const id = location.hash.replace(/^#\/?/, '');
-  return PAGES.some(([p]) => p === id) ? id : 'colors';
+  return PAGES.some(([p]) => p === id) ? id : PAGES[0][0];
 };
 // the light theme of Overgear is off for now: the pages are dark only
 const LIGHT = false;
 
 function Colors() {
-  const [tint, setTint] = useState(() => loadTheme(COOKIE).tint ?? TINT_DEFAULT);
-  const change = (v) => {
-    const step = Number(v) - 1;
-    setTint(step);
-    const next = { ...loadTheme(COOKIE), tint: step };
-    saveTheme(next, COOKIE);
-    applyOvergearTheme(next);
-  };
   return (
     <>
       <section className="ov-section">
-        <h2 className="ov-h2">Blue cast of the dark theme</h2>
-        <p className="ov-note">How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change. It applies to the example too</p>
-        <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String(tint + 1)} onValueChange={change} />
-      </section>
-      <section className="ov-section">
         <h2 className="ov-h2">{LIGHT ? 'Light and dark' : 'Dark'}</h2>
         <div className="ov-modes">
-          {LIGHT && <Mode theme="light" title="Light" tint={tint} />}
-          <Mode theme="dark" title="Dark" tint={tint} />
+          {LIGHT && <Mode theme="light" title="Light" />}
+          <Mode theme="dark" title="Dark" />
         </div>
       </section>
       <section className="ov-section">
@@ -176,9 +161,9 @@ function App() {
           <h1 className="ov-title">{title}</h1>
           <p className="ov-lead">
             {page === 'theme'
-              ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
+              ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
               : page === 'colors'
-              ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast you can turn from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
+              ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
               : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
           </p>
         </div>

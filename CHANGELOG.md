@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear showcase: the blue cast on the Theme page, tabs Theme, Typography, Colors
+
+- The setting **Blue cast** (1 to 5) is a row of the Theme page, between Glass and Brand; the Colors page no longer has it (it shows the palette as the theme sets it).
+- The tabs are in the order Theme, Typography, Colors, and the showcase opens on Theme when the address has no page.
+
 ## Overgear: step 5 of the blue cast is the navy of overgear.com
 
 - The full cast (step 5) is now the navy scale of the real site: ground #050622, layers #131632 and #1e2242, borders #293054, text #ededf5 and #a7a7c8 (taken from its `--color-neutral-*` tokens). Step 1 is a neutral gray of the lightness of the old graphite; steps 2 to 4 mix the navy in by 25, 50 and 75% (`color-mix` in oklab, relative colors for the gray). The accent blue is as before. The old, weaker cast is gone, so the example is bluer than before by default.
