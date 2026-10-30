@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear game page: tabs for the versions, chips for the types of offers
+
+- The versions of the game are tabs again, 16px under the title (they belong to the page head, not to the title); the types of offers (All offers, Raids, Mythic+ Dungeons, …) are toggle chips over the sort and the listing, on a desktop and on a phone.
+
 ## Overgear game page: a missing variable
 
 - The game page on a desktop failed with "shown is not defined" after the listing was replaced by the Product Listing: the empty-state check still used the old variable. It uses the list now.

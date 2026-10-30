@@ -96,18 +96,16 @@ export function Game({ slug, service = 'hot' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service">
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
+      <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="sm">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
+      <div className="og-stack og-stack--related">
         <Bleed scroll className="og-chips">
-          <ChipGroup size="sm" aria-label="Game version" value={[version]} onValueChange={(v) => v.length && setVersion(v[v.length - 1])} options={WOW_VERSIONS.map((v) => ({ value: v, label: v }))} />
+          <ChipGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
         </Bleed>
-      </PageHead>
-      <div className="og-stack">
-        <div className="og-stack og-stack--lg">
-          <div className="og-row og-row--between">
-            <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
-          </div>
-          {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another version" />}
+        <div className="og-row og-row--between">
+          <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
+        {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another type" />}
       </div>
       <Section title="Questions about boosting"><Faq /></Section>
     </Page>
