@@ -1,5 +1,9 @@
 # Changelog
 
+## Tooltip: more rounded
+
+- The tooltip bubble has the radius `xl` (12px) instead of `lg` (8px), and is a pill with the circle shape of the theme, as the chips and the buttons.
+
 ## Dropdown: the icon stands in the middle of its box
 
 - The icon of a Dropdown row sat at the top of its 24px box when it was smaller (an icon of 20px), 2px above the center of the row. The box centers its icon now, as the icon of the List does.

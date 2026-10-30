@@ -2773,7 +2773,7 @@ textarea.bui-input {
 .bui-tooltip { position: relative; display: inline-flex; }
 .bui-tooltip__bubble {
   position: fixed; z-index: var(--baseui-z-index-50); width: max-content; max-width: 280px; pointer-events: none;
-  padding: var(--baseui-spacing-1-5) var(--baseui-spacing-3); border-radius: var(--baseui-radius-lg);
+  padding: var(--baseui-spacing-1-5) var(--baseui-spacing-3); border-radius: var(--baseui-radius-xl);
   background: var(--baseui-Extensions-Background-InversePrimary); color: var(--baseui-Extensions-Text-and-Icon-OnColor);
   font: var(--baseui-Typography-Text-14-Regular); animation: bui-fade var(--baseui-duration-150) var(--baseui-ease-out);
 }
@@ -2832,7 +2832,7 @@ textarea.bui-input {
    Button and Segmented Control also take a `shape` prop; the base radius of everything else follows the --baseui-radius-* tokens. */
 [data-shape="circle"] :is(button, a):is([data-slot="button"], [data-slot="icon-button"]),
 [data-shape="circle"] [data-slot="textfield-cell"]:not(:has(textarea)),
-[data-shape="circle"] :is([data-slot="chip"], [data-slot="autocomplete-chip"]),
+[data-shape="circle"] :is([data-slot="chip"], [data-slot="autocomplete-chip"], [data-slot="tooltip-bubble"]),
 [data-shape="circle"] .bui-segmented, [data-shape="circle"] .bui-segmented__item, [data-shape="circle"] .bui-segmented__thumb,
 .bui-shape-circle, .bui-shape-circle .bui-segmented__item, .bui-shape-circle .bui-segmented__thumb { border-radius: var(--baseui-radius-full); }
 /* Switch: the theme shape, or the shape prop on the switch itself (a rounded prop wins over a circle theme) */
