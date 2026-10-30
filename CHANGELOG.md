@@ -1,5 +1,9 @@
 # Changelog
 
+## Navbar: the back icon stands on the margin of the content
+
+- The padding of the Navbar is the padding of the page (`--bui-page-pad`), and the icon of the first and the last button of a bar stands on that margin: the 48px button reaches 12px past it. The back arrow now lines up with the text under it. Rule H7 says it.
+
 ## Overgear: no breadcrumbs in the cart
 
 - The cart has no breadcrumbs, as the other screens of the bottom bar.

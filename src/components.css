@@ -1400,9 +1400,12 @@
 .bui-list__control .bui-checkbox__indicator svg { width: 16px; height: 16px; }
 
 /* ---------- Mobile navigation: Navbar, Bottom Bar ---------- */
-.bui-navbar { position: relative; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--baseui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--baseui-spacing-2); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); }
+.bui-navbar { position: relative; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--baseui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-page-pad, var(--baseui-spacing-4)); background: var(--baseui-Background-Primary); color: var(--baseui-Text-and-Icon-Primary); }
 .bui-navbar__side { display: flex; align-items: center; gap: var(--baseui-spacing-1); }
 .bui-navbar__side--end { justify-content: flex-end; }
+/* the icon of the edge buttons stands on the margin of the content: the button (48px, icon 24px) reaches 12px past it */
+.bui-navbar:not(.bui-navbar--floating) .bui-navbar__side:not(.bui-navbar__side--end) > [data-slot="icon-button"]:first-child { margin-inline-start: calc(var(--baseui-spacing-3) * -1); }
+.bui-navbar:not(.bui-navbar--floating) .bui-navbar__side--end > [data-slot="icon-button"]:last-child { margin-inline-end: calc(var(--baseui-spacing-3) * -1); }
 .bui-navbar__heading { min-width: 0; text-align: center; }
 .bui-navbar__title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--baseui-Typography-Text-16-Regular); }
 .bui-navbar__subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--baseui-Typography-Text-12-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
