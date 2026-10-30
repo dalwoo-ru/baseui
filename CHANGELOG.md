@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear fonts: TT Interphases Pro is linked from the overgear repository
+
+- The font set **Overgear.com** loads TT Interphases Pro by a link to the file in the repository `dalwoo-ru/overgear` (`assets/fonts/tt-interphases.woff2`, the same file as on overgear.com: 126,372 bytes, byte for byte). The link is `raw.githubusercontent.com` pinned to a commit (it sends the CORS header the browser needs, unlike overgear.com), so nothing is copied into this repository. Inter stands in until it loads. The git-ignored local path from the previous change is removed.
+
 ## Overgear fonts: the licensed file stays out of the repository
 
 - A link to the font on overgear.com was tried: the browser refuses it (the file is sent without a CORS header, `FontFace.load()` fails with a network error). So the file cannot be linked. The path `overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2` is in `.gitignore`: a licensed copy put there works on that machine and is never committed or pushed. On the deployed site Inter stands in.

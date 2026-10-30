@@ -46,7 +46,7 @@ export function Theme() {
           <p className="ov-note">They apply at once to this showcase and to the example, and are kept on this device. The documentation site has its own theme</p>
         </div>
         <div className="ov-settings">
-          <Row title="Fonts" hint="A font set is the heading font, the text font and their tracking together. Apfel Grotezk is the font of this showcase; Overgear.com is the set of the live site: TT Interphases Pro (its licensed file goes to overgear/fonts/, Inter stands in without it)">
+          <Row title="Fonts" hint="A font set is the heading font, the text font and their tracking together. Apfel Grotezk is the font of this showcase; Overgear.com is the set of the live site: TT Interphases Pro, linked from the overgear repository">
             <SegmentedControl label="Fonts" items={FONT_SETS.map(([value, label]) => ({ value, label }))} value={theme.fonts === 'site' ? 'site' : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or pills">

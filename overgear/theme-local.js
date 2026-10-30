@@ -8,7 +8,7 @@ export const LOCAL_DEFAULT = { bottombar: true, dropdowns: true };
 /** The five steps of the blue cast of the dark theme: the share of the chroma of its grays that stays. The last one is the full cast of Overgear. */
 export const TINT_STEPS = [0, 0.25, 0.5, 0.75, 1];
 export const TINT_DEFAULT = TINT_STEPS.length - 1;
-/** The font sets: the one of Overgear (Apfel Grotezk, bundled) and the one of the live site (TT Interphases Pro, with Inter standing in when its file is absent). */
+/** The font sets: the one of Overgear (Apfel Grotezk, bundled) and the one of the live site (TT Interphases Pro, linked from the overgear repository; Inter stands in until it loads). */
 export const FONT_SETS = [['apfel', 'Apfel Grotezk'], ['site', 'Overgear.com']];
 export const FONTS_DEFAULT = 'apfel';
 

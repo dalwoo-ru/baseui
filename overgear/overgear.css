@@ -4,9 +4,9 @@
 @font-face { font-family: "Apfel Grotezk"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); }
 @font-face { font-family: "Apfel Grotezk"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); }
 /* The second font set, "Overgear.com": the one of the live site, TT Interphases Pro for the headings and the text (a variable font, 1 to 1000), with the tracking of the site:
-   -0.4px on the headings, -0.2px on the text. TT Interphases Pro is a commercial font of TypeType, so its file is not in this repository: put the licensed
-   file at overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2 and it is used; without it Inter (loaded from Google Fonts, SIL OFL) stands in. */
-@font-face { font-family: "TT Interphases Pro"; font-weight: 1 1000; font-style: normal; font-display: swap; src: local("TT Interphases Pro"), url("fonts/TT_Interphases_Pro_Variable_Latin.woff2") format("woff2"); }
+   -0.4px on the headings, -0.2px on the text. The font file is not in this repository: it is linked from the repository dalwoo-ru/overgear (a public repository of the
+   project, raw.githubusercontent.com sends the CORS header the browser asks for), pinned to a commit so the address does not move. The file is the one of overgear.com. */
+@font-face { font-family: "TT Interphases Pro"; font-weight: 1 1000; font-style: normal; font-display: swap; src: local("TT Interphases Pro"), url("https://raw.githubusercontent.com/dalwoo-ru/overgear/a0373607e594a5281dfeb168d0806132eb032941/assets/fonts/tt-interphases.woff2"); }
 :root {
   /* !important: the theme settings of the documentation site write the fonts inline, and Overgear keeps its own */
   --baseui-Typography-Font-Family: "Apfel Grotezk", system-ui, -apple-system, "Segoe UI", sans-serif !important;

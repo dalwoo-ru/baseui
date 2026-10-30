@@ -163,6 +163,3 @@ src/theming/_preview.js
 src/tools/RadiusCheck.stories.js
 src/tools/SizeBalance.stories.js
 src/tools/SpacingBalance.stories.js
-
-# the licensed font of overgear.com (TT Interphases Pro): put it here for your own use, it is never committed
-overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2
