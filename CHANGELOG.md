@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: one list in the account
+
+- My orders, Wishlist, Settings, Currency, Language, Support and Log out are one list, and Log out has a chevron too.
+
 ## Overgear: the account is a list
 
 - After the login the account is one list like the profile of the real service: the profile, My orders, Wishlist, Settings, Currency, Language, Support and Log out. Orders, wishlist and settings are screens behind the rows; the table of orders is replaced by a list.

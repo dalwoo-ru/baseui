@@ -27,7 +27,7 @@ const keep = (key, v) => { try { localStorage.setItem(`baseui-overgear-${key}`, 
 const Value = ({ children }) => <span className="og-row og-row--nowrap">{children}<Icon name="ChevronRight" size={20} /></span>;
 
 /** What a visitor can set before logging in: the currency, the language, and the way to the support. */
-function Preferences({ children }) {
+function Preferences({ before, children }) {
   const [currency, setCurrency] = useState(() => kept('currency', 'USD'));
   const [language, setLanguage] = useState(() => kept('language', 'English'));
   const [sheet, setSheet] = useState(null);
@@ -35,6 +35,7 @@ function Preferences({ children }) {
   return (
     <>
       <List aria-label="Preferences">
+        {before}
         <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={<Value>{currency}</Value>}>Currency</ListItem>
         <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={<Value>{language}</Value>}>Language</ListItem>
         <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')} details={<Value />}>Support</ListItem>
@@ -72,13 +73,12 @@ export function Account({ tab, onLogin }) {
           <List aria-label="Profile">
             <ListItem avatar={<Avatar name={store.user.name} size="lg" />} subtitle={store.user.email} onClick={() => go('/account?tab=settings')} details={<Value />}>{store.user.name}</ListItem>
           </List>
-          <List aria-label="Account">
+          <Preferences before={<>
             <ListItem icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} details={<Value>{store.orders.length}</Value>}>My orders</ListItem>
             <ListItem icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} details={<Value>{wished.length}</Value>}>Wishlist</ListItem>
             <ListItem icon={<Icon name="Settings01" size={24} />} onClick={() => go('/account?tab=settings')} details={<Value />}>Settings</ListItem>
-          </List>
-          <Preferences>
-            <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={out}>Log out</ListItem>
+          </>}>
+            <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={out} details={<Value />}>Log out</ListItem>
           </Preferences>
         </div>
       </Page>
