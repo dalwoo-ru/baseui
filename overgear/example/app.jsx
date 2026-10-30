@@ -14,7 +14,8 @@ import { Cart, Checkout, OrderDone } from './cart.jsx';
 import { Account } from './account.jsx';
 import { Info } from './info.jsx';
 
-startTheme('baseui-overgear-theme');
+// Overgear has no floating bars and no glass but the bottom bar, which asks for both itself
+startTheme('baseui-overgear-theme', { floating: false, glass: false });
 
 function Body({ route, onLogin, mobile }) {
   const [first, second, third] = route.parts;

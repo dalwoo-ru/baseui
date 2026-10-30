@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: no floating bars and no glass but the bottom bar
+
+- Floating and glass are off in Overgear, whatever the stored theme says; the bottom bar of the example asks for both itself (`floating`, `glass` on the BottomBar). The two switches are gone from the Theme page of the showcase. `startTheme(name, force)` takes the settings to lay over the stored theme.
+
 ## Overgear: step two of the catalog
 
 - On a phone a game of the catalog first opens the kinds of its offers (All offers, Gold, Raids, …) with a back button; a row opens the listing. The screen has no site header and no footer.

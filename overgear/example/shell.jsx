@@ -164,6 +164,8 @@ export function MobileBar({ route }) {
     <div className="og-bottom">
       <BottomBar
         label="Main"
+        floating
+        glass
         value={value}
         onValueChange={(v) => go(path[v])}
         items={[

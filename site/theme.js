@@ -84,9 +84,9 @@ export function applyTheme(t) {
   root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass ? 'on' : 'off';
 }
 
-/** Applies the stored theme now and again when the light/dark theme changes (the brand text color depends on it). */
-export function startTheme(name = COOKIE) {
-  const run = () => applyTheme(loadTheme(name));
+/** Applies the stored theme now (with `force` laid over it, for the settings a product fixes itself) and again when the light/dark theme changes (the brand text color depends on it). */
+export function startTheme(name = COOKIE, force = {}) {
+  const run = () => applyTheme({ ...loadTheme(name), ...force });
   run();
   new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }

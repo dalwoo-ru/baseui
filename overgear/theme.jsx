@@ -5,7 +5,6 @@ import { Button } from '../src/components/Button.jsx';
 import { Badge } from '../src/components/Badge.jsx';
 import { Card } from '../src/components/Card.jsx';
 import { TextField } from '../src/components/TextField.jsx';
-import { Switch } from '../src/components/Switch.jsx';
 import { Slider } from '../src/components/Slider.jsx';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
@@ -14,6 +13,8 @@ import { applyTheme, saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTION
 export const COOKIE = 'baseui-overgear-theme';
 // Overgear starts from the default of the system; the brand stays the default one (white in the dark theme)
 const START = { ...DEFAULT };
+/** Floating bars and glass are off in Overgear, except the bottom bar of the example, which asks for them itself. */
+export const FORCED = { floating: false, glass: false };
 
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
@@ -33,8 +34,8 @@ export function Theme() {
   const [theme, setTheme] = useState(() => loadTheme(COOKIE));
   const set = (patch) => setTheme((t) => ({ ...t, ...patch }));
   useEffect(() => {
-    applyTheme(theme);
-    saveTheme(theme, COOKIE);
+    applyTheme({ ...theme, ...FORCED });
+    saveTheme({ ...theme, ...FORCED }, COOKIE);
   }, [JSON.stringify(theme)]);
   return (
     <>
@@ -50,12 +51,6 @@ export function Theme() {
           </Row>
           <Row title="Animation" hint="Off: nothing moves. Basic: simple transitions. Enhanced: highlights slide, menus grow from their trigger">
             <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
-          </Row>
-          <Row title="Floating" hint="Bars and panels float above the content: rounded, inset, with a shadow">
-            <Switch label="Floating" checked={theme.floating} onCheckedChange={(floating) => set({ floating })} />
-          </Row>
-          <Row title="Glass" hint="Translucent, blurred surfaces for bars, menus, dialogs and toasts">
-            <Switch label="Glass" checked={theme.glass} onCheckedChange={(glass) => set({ glass })} />
           </Row>
           <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme">
             <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
