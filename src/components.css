@@ -1037,12 +1037,20 @@
 .bui-dropdown__icon {
   display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
 }
 .bui-dropdown__icon > * {
   width: 100%;
   height: 100%;
+}
+/* an icon smaller than the box (20px in 24px) stands in the middle of it, as in the List */
+.bui-dropdown__icon svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
 }
 .bui-dropdown__avatar {
   flex: none;

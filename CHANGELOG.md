@@ -1,5 +1,9 @@
 # Changelog
 
+## Dropdown: the icon stands in the middle of its box
+
+- The icon of a Dropdown row sat at the top of its 24px box when it was smaller (an icon of 20px), 2px above the center of the row. The box centers its icon now, as the icon of the List does.
+
 ## Dropdown: the details stand at the right edge in a menu of actions
 
 - A Dropdown reserved a 24px column for the check mark at the end of every row, also in a menu of actions, so the extra text on the right (the value of a setting) stood 36px from the edge. The new `selectable` prop (true by default) turns the column off for a menu of actions: nothing else takes the place at the end of the row, and the details stand at the right edge. The menus of the Overgear header use it.
