@@ -1,5 +1,12 @@
 # Changelog
 
+## Overgear home: steps, reviews and the hiring block
+
+- "Overgear is streamlined...": the screenshots are gone, the four steps are numbered (1 to 4) with a title and a text.
+- "Gamers trust Overgear...": the Start Your Journey button is removed.
+- Reviews: five orange stars (icons, no number); on a desktop two buttons (previous, next) in the section header scroll the row sideways, a phone swipes it.
+- The hiring block is a heading, a text and a button, not a banner.
+
 ## Overgear home: the game chips open the listing
 
 - A game chip of the home page opens the listing of the game (`/games/:slug`), not the catalog.

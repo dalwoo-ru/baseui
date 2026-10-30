@@ -1,15 +1,14 @@
 import { useState, useRef, useEffect } from '../../src/react.js';
-import { Button } from '../../src/components/Button.jsx';
+import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { ChipGroup } from '../../src/components/ChipGroup.jsx';
 import { Skeleton } from '../../src/components/Skeleton.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
-import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { Page, Section, GameTile, GameChip, OfferListing, Stars } from './ui.jsx';
+import { Page, Section, GameTile, GameChip, OfferListing } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
@@ -90,6 +89,30 @@ const STEPS = [
   ['Confirm Completion', 'This will automatically release the payment to the player'],
 ];
 
+/** The reviews: five orange stars each; on a desktop two buttons scroll the row sideways (a phone swipes it). */
+function Reviews() {
+  const row = useRef(null);
+  const by = (dir) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: 'smooth' });
+  return (
+    <Section
+      title="What our clients say"
+      action={<div className="og-arrows"><IconButton variant="secondary" size="sm" label="Previous reviews" icon={<Icon name="ChevronLeft" size={20} />} onClick={() => by(-1)} /><IconButton variant="secondary" size="sm" label="Next reviews" icon={<Icon name="ChevronRight" size={20} />} onClick={() => by(1)} /></div>}
+    >
+      <div className="og-scroller" ref={row}>
+        {REVIEWS.map(([name, text]) => (
+          <Card key={name} variant="surface" padding={5}>
+            <div className="og-stack">
+              <div className="og-row"><Avatar alt={name} size="sm" /><span className="og-text">{name}</span></div>
+              <span className="og-stars" role="img" aria-label="5 out of 5">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="Star01" size={16} filled aria-hidden="true" />)}</span>
+              <p className="og-text">{text}</p>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function Home() {
   const [playing, setPlaying] = useTakeTurns(3);
   const turn = (i) => ({ playing: playing === i, onPlay: () => setPlaying(i), onEnd: () => setPlaying(-1) });
@@ -160,14 +183,13 @@ export function Home() {
           <ol className="og-steps">
             {STEPS.map(([t, d], i) => (
               <li key={t}>
-                <img className="og-step-img" src={`${OG}/cdn-cgi/image/width=640,quality=85,format=auto/images/main-page/how-it-works/image${i + 1}.png`} alt="" loading="lazy" />
+                <span className="og-step-n" aria-hidden="true">{i + 1}</span>
                 <div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div>
               </li>
             ))}
           </ol>
         </Section>
         <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
-          <div><Button variant="primary" onClick={() => go('/games')}>Start Your Journey</Button></div>
           <div className="og-grid og-grid--three">
             {BENEFITS.map(([img, t, d]) => (
               <Card key={t} variant="surface" padding={5}>
@@ -176,26 +198,11 @@ export function Home() {
             ))}
           </div>
         </Section>
-        <Section title="What our clients say">
-          <div className="og-scroller">
-            {REVIEWS.map(([name, text]) => (
-              <Card key={name} variant="surface" padding={5}>
-                <div className="og-stack">
-                  <div className="og-row"><Avatar alt={name} size="sm" /><span className="og-text">{name}</span></div>
-                  <Stars value={5} />
-                  <p className="og-text">{text}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
+        <Reviews />
+        <Section title="We are hiring PRO Players to join our elite team">
+          <p className="og-text">Join our squad of 5,000+ hand-picked pros helping gamers worldwide. Pass our rigorous selection, prove your skills, and get paid for your gaming passion</p>
+          <div><Button variant="primary" onClick={() => go('/info/careers')}>Start earning with Overgear</Button></div>
         </Section>
-        <div className="og-stack og-stack--related">
-        <Banner status="info" title="We are hiring PRO Players to join our elite team">
-          Join our squad of 5,000+ hand-picked pros helping gamers worldwide. Pass our rigorous selection, prove your skills, and get paid for your gaming passion
-        </Banner>
-        <div><Button variant="primary" onClick={() => go('/info/careers')}>Start earning with Overgear</Button></div>
-        </div>
-
       </div>
     </Page>
   );
