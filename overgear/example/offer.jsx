@@ -15,7 +15,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
-import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf } from './data.js';
+import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf, sold } from './data.js';
 import { Page, PageHead, Section, OfferListing, Stars, WishButton } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
@@ -58,7 +58,7 @@ export function Offer({ id }) {
         <div className="og-row">
           {offer.badge && <Badge variant="info" label={offer.badge} />}
           <Stars value={offer.rating} reviews={offer.reviews} size="md" />
-          <span className="og-meta">{`Done in ${offer.eta}`}</span>
+          <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} sold`}</span></span>
         </div>
       </PageHead>
       <div className="og-split og-split--right">

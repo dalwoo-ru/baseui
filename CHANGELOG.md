@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer header: purchases instead of the time
+
+- Under the title of an offer: the badge, the star with the score, the count of ratings in brackets again, and the number of purchases ("2.1K sold") in the same size and color as the count of ratings. The "Done in ..." line is removed from the header.
+
 ## Overgear rating: one star
 
 - `Stars` is one filled star the size of the text (14px, 16px on the offer page) before the number, 4px apart, instead of five stars; the number and the count of ratings are as before. It is used everywhere `Stars` was (the offer page, the reliability column of the sellers table, reviews).
