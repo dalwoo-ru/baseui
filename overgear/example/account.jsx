@@ -53,12 +53,21 @@ export function Account({ tab = 'orders', onLogin }) {
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
   if (!store.user) {
-    return <Page><Button variant="primary" size="lg" width="100%" label="Log in" onClick={onLogin} /><Preferences /></Page>;
+    return (
+      <Page>
+        <div className="og-stack og-stack--lg">
+          <h1 className="og-title">Account</h1>
+          <Button variant="primary" size="lg" width="100%" label="Log in" onClick={onLogin} />
+          <Preferences />
+        </div>
+      </Page>
+    );
   }
   const wished = store.wishlist.map(offerOf).filter(Boolean);
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account' }]} title={`Hello, ${store.user.name}`} />
+      <Preferences />
       <Tabs value={tab} onValueChange={(v) => go(`/account?tab=${v}`)}>
         <TabList label="Account"><Tab value="orders" counter={store.orders.length}>Orders</Tab><Tab value="wishlist" counter={wished.length}>Wishlist</Tab><Tab value="settings">Settings</Tab></TabList>
         <TabPanel value="orders">

@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: a title over the login button, the list after the login
+
+- The account screen before the login has the title Account over the button, and the list is close under the button.
+- After the login the same list (currency, language, support) sits under the greeting.
+
 ## Overgear: a plain login button, chevrons on the list
 
 - The account screen before the login has a login button instead of the status block; the rows of the list have chevrons.
