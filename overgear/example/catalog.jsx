@@ -8,7 +8,9 @@ import { ChipGroup } from '../../src/components/ChipGroup.jsx';
 import { TextField } from '../../src/components/TextField.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Status } from '../../src/components/Status.jsx';
-import { Card } from '../../src/components/Card.jsx';
+import { Divider } from '../../src/components/Divider.jsx';
+import { Dropdown } from '../../src/components/Dropdown.jsx';
+import { IconButton } from '../../src/components/Button.jsx';
 import { Chip } from '../../src/components/Chip.jsx';
 import { CollapsibleGroup } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
@@ -77,20 +79,31 @@ export function CatalogColumns({ slug, onChoose, select }) {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(slug || GAMES[0].slug);
   const game = gameOf(active) || GAMES[0];
+  const [sort, setSort] = useState('popular');
   const list = GAMES.filter((g) => g.name.toLowerCase().includes(q.toLowerCase()));
+  if (sort !== 'popular') list.sort((a, b) => (sort === 'az' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)));
   return (
     <div className="og-catalog">
       <div className="og-stack og-catalog__left">
-        <TextField type="search" size="sm" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Card variant="surface" padding={2}>
-          <div className="og-catalog__games">
-            <List aria-label="Games">
-              {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => (select ? select(g.slug) : setActive(g.slug))} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
-            </List>
-            {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
-          </div>
-        </Card>
+        <div className="og-catalog__find">
+          <TextField type="search" size="sm" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+          <Dropdown
+            placement="bottom-end"
+            label="Sort games"
+            value={sort}
+            onValueChange={setSort}
+            options={[{ value: 'popular', label: 'By popularity' }, { value: 'az', label: 'A to Z' }, { value: 'za', label: 'Z to A' }]}
+            trigger={<IconButton variant="secondary" size="md" label="Sort games" tooltip={false} icon={<Icon name="SwitchVertical01" size={24} />} />}
+          />
+        </div>
+        <div className="og-catalog__games">
+          <List aria-label="Games">
+            {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => (select ? select(g.slug) : setActive(g.slug))} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
+          </List>
+          {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
+        </div>
       </div>
+      <Divider orientation="vertical" />
       <div className="og-stack og-catalog__right">
         <h2 className="og-catalog__title">{game.name}</h2>
         <QuickLinks game={game} onChoose={onChoose} />

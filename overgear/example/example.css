@@ -179,7 +179,10 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-hero__stats > p + p { margin-inline-start: var(--baseui-spacing-4); padding-inline-start: var(--baseui-spacing-4); border-inline-start: 1px solid var(--baseui-Border-Primary); }
 
 /* the catalog of a desktop: the games on the left, the kinds of offers of the chosen game on the right */
-.og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--baseui-spacing-12); align-items: start; }
+.og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) auto minmax(0, 1fr); gap: var(--baseui-spacing-8); align-items: start; }
+.og-catalog > .bui-divider { align-self: stretch; height: auto; }
+.og-catalog__find { display: flex; align-items: center; gap: var(--baseui-spacing-2); }
+.og-catalog__find .og-catalog__search { flex: 1; min-width: 0; }
 .og-catalog__title { margin: 0; font: var(--baseui-Typography-Header-32); font-family: var(--baseui-Typography-Headline-Font-Family); }
 /* the search is smaller (the small field) with the text of 16px */
 .og-catalog__search .bui-input, .og-catalog__search .bui-field__label { font-size: 16px; }
@@ -190,7 +193,7 @@ a { color: inherit; }
 .og-catalog-modal > .og-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; }
 .og-catalog-modal .og-catalog { flex: 1; min-height: 0; align-items: stretch; }
 .og-catalog-modal .og-catalog__left, .og-catalog-modal .og-catalog__right { min-height: 0; }
-.og-catalog-modal .og-catalog__left > .bui-card { flex: 1; min-height: 0; overflow: hidden; }
+.og-catalog-modal .og-catalog__games { flex: 1; min-height: 0; overflow: hidden; }
 .og-catalog-modal .og-catalog__games { max-height: none; height: 100%; }
 .og-catalog-modal .og-catalog__right { overflow-y: auto; scrollbar-width: thin; }
 

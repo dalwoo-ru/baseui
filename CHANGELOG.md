@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear catalog (desktop): no card under the games, a divider, a sorting button
+
+- The list of games is not on a card any more; the games and the offers of the chosen game are two zones split by a vertical divider (32px each side).
+- At the right of the search an icon button opens a menu: by popularity (the order of the shop), A to Z, Z to A.
+
 ## Overgear catalog: the groups of a game as blocks
 
 - Desktop (the catalog panel and `/catalog/:slug`): the right column of a chosen game is the name, a row of quick links (chips with a picture: Hot offers, WoW Gold, Season 2) and the groups of offers as blocks in columns: a heading (a link) and the kinds under it (Raids, Mythic+ Dungeons, Leveling, Character Boost, PvP, Delves, Achievements, Collectibles with the lines of the real menu). The columns are 220px at least, 40px between the rows, 24px between the columns.
