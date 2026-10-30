@@ -190,7 +190,7 @@ export function Home() {
             ))}
           </ol>
         </Section>
-        <Section center title="Gamers trust Overgear to supply everything they're looking for in online games">
+        <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
           <div className="og-grid og-grid--three">
             {BENEFITS.map(([img, t, d]) => (
               <Card key={t} variant="surface" padding={5}>

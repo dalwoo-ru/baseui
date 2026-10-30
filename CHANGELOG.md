@@ -1,9 +1,9 @@
 # Changelog
 
-## Overgear home: new icons and a centered trust block
+## Overgear home: new icons and centered cards in the trust block
 
 - The three icons of "Gamers trust Overgear..." are the new pictures (the diamond for Best value, the shield with swords for the moneyback guarantee, the globe for One-stop shop), saved as 320px PNG in `overgear/example/assets/benefits/` (about 90 KB each, from the 1254px originals) instead of the SVGs linked from the site; they are shown at 96px.
-- The block is centered: the heading in the middle of the page (up to 40 characters wide), and in every card the icon, the title and the text on the middle line. `Section` got a `center` prop for it.
+- In every card of the block the icon, the title and the text are on the middle line; the heading of the section stays on the left edge, like the other headings.
 
 ## Overgear fonts: TT Interphases Pro is linked from the overgear repository
 
