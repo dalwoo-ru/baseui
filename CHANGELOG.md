@@ -2,7 +2,7 @@
 
 ## Overgear: a colored mark in the phone header
 
-- The phone header shows the mark of the desktop logo in its colors: the full logo picture is cropped by CSS to the mark in the square, the name is hidden (no separate picture is needed).
+- The phone header shows the mark of the desktop logo in its colors: the full logo picture is cropped by CSS to the mark in the square, the name is hidden (no separate picture is needed). The grey `main-page/overgear-logo.svg` is no longer used.
 
 ## Overgear: fix the header broken by a class name clash
 
