@@ -177,6 +177,8 @@ a { color: inherit; }
 /* a page that is one block (a login prompt, an empty cart) takes the whole screen above the bottom bar and centers it */
 .og--mobile .og-page--fill { min-height: calc(100svh - var(--og-bottom)); padding-bottom: var(--og-bottom); justify-content: center; }
 
-/* the heart of a listing item: a 24px icon on a soft round plate of 32px, over the top right corner of the picture */
+/* the heart of a listing item: a 24px white heart over the top right corner of the picture, drawn with a thin dark edge instead of a plate */
 .og-wished { position: relative; min-width: 0; }
-.og-wished__btn { position: absolute; top: var(--og-wish-inset); right: var(--og-wish-inset); z-index: 1; display: grid; border-radius: var(--baseui-radius-full); background: color-mix(in srgb, var(--baseui-Background-Primary) 72%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.og-wished__btn { position: absolute; top: var(--og-wish-inset); right: var(--og-wish-inset); z-index: 1; display: grid; color: #fff; }
+.og-wished__btn .bui-button { background: none; color: #fff; }
+.og-wished__btn svg { filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.75)) drop-shadow(0 0 1px rgb(0 0 0 / 0.5)); }

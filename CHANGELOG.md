@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the heart without a plate
+
+- The heart over a picture has no plate: a white heart with a thin dark edge around it.
+
 ## Overgear: a grid icon for the catalog
 
 - The Catalog tab of the bottom bar has the grid icon (four squares) instead of the dice.
