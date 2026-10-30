@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 59 rules in 6 groups (35 must, 24 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 60 rules in 6 groups (35 must, 25 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -29,6 +29,10 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default
 - Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value
+
+### Relative layout
+
+- Place blocks by the gap of their container, not by fixed heights, offsets or margins that match a neighbour. Blocks that move together are one container (Stack, Group), so when one is moved, resized or removed, everything after it follows. After a change, look at the blocks around it and make sure no gap, hole or overlap is left
 
 ### Spacing
 
@@ -337,6 +341,14 @@ The eye knows where to go first and what belongs together
 - **Why:** Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked
 - **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check-spacing.mjs`)
 - **Requests that lead here:** without side margins; to the edge of the screen; the cards are too far apart; scroll sideways
+
+### H8 Layout is relative, not fixed (should)
+
+- **Do:** Build a layout as a flow: blocks are placed by the gap of their container (Stack, Group, relation), and their sizes come from their content or from their neighbours (fill the row, keep an aspect ratio). Put blocks that move together in one container, so when one of them grows, moves or goes away, everything after it follows. When a block is brought closer to another, the blocks that hang on it are brought with it
+- **Don't:** give a block a fixed height, an offset from the top or a margin made to match the position of a neighbour, and do not add a second gap to make up for the first: the next change will leave a hole or an overlap
+- **Why:** A fixed number holds only for the layout it was measured on; a relation holds for every change
+- **Source:** Layout: flow and constraints; baseui Layout; needs a review
+- **Requests that lead here:** it did not move with it; a gap is left; move it and the rest; fixed height; the content stayed
 
 ## Design system
 

@@ -87,8 +87,6 @@ export function Game({ slug, service = 'hot' }) {
         <Bleed scroll className="og-chips">
           <ChipGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
         </Bleed>
-      </div>
-      <div className="og-stack og-stack--related">
         <div className="og-row og-row--between">
           <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>

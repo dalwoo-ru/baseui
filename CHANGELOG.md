@@ -1,5 +1,10 @@
 # Changelog
 
+## Relative layout: a rule, and the game page follows its chips
+
+- New rule **H8** (layout is relative, not fixed) and an entry **Relative layout** in the defaults for agents: blocks are placed by the gap of their container and sizes come from content or neighbours; blocks that move together are one container, so a change moves everything after it, and the neighbours of a change are checked for a hole or an overlap.
+- The game page: the tabs, the chips, the sort and the listing are one group (16px apart), so the chips moved closer to the tabs and the content followed them.
+
 ## Overgear game page: a bigger title and tabs, the chips next to them
 
 - The title of the listing of a game is 40px (32 on a phone) and the tabs of the versions are the medium size; the chips with the types of offers are 16px under the tabs, in one group with the title and the tabs; the sort and the listing are the next block.

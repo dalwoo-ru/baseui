@@ -311,6 +311,14 @@ export const RULES = [
     signals: ['without side margins', 'to the edge of the screen', 'the cards are too far apart', 'scroll sideways'],
   },
   {
+    id: 'H8', category: 'H', level: 'should', title: 'Layout is relative, not fixed',
+    do: 'Build a layout as a flow: blocks are placed by the gap of their container (Stack, Group, relation), and their sizes come from their content or from their neighbours (fill the row, keep an aspect ratio). Put blocks that move together in one container, so when one of them grows, moves or goes away, everything after it follows. When a block is brought closer to another, the blocks that hang on it are brought with it',
+    dont: 'Do not give a block a fixed height, an offset from the top or a margin made to match the position of a neighbour, and do not add a second gap to make up for the first: the next change will leave a hole or an overlap',
+    why: 'A fixed number holds only for the layout it was measured on; a relation holds for every change',
+    source: 'Layout: flow and constraints; baseui Layout', check: 'review',
+    signals: ['it did not move with it', 'a gap is left', 'move it and the rest', 'fixed height', 'the content stayed'],
+  },
+  {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
     do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…))',
     dont: 'Do not write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows',
@@ -568,6 +576,13 @@ export const AGENT_DEFAULTS = [
     text: [
       'Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default',
       'Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value',
+    ],
+  },
+  {
+    id: 'layout',
+    title: 'Relative layout',
+    text: [
+      'Place blocks by the gap of their container, not by fixed heights, offsets or margins that match a neighbour. Blocks that move together are one container (Stack, Group), so when one is moved, resized or removed, everything after it follows. After a change, look at the blocks around it and make sure no gap, hole or overlap is left',
     ],
   },
   {
