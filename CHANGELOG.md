@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear footer: social icons are Icon Buttons
+
+- The social links are the `IconButton` component (secondary, sm, as links with a label and a tooltip); the marks are inline SVG in the text color, so the `assets/social` files are removed.
+
 ## Overgear footer: its own background, a tinted logo
 
 - The footer has no divider on top: it sits on the Secondary background, different from the page.
