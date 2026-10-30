@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear listings: the sorting at the right end of the chips row
+
+- On a desktop the sorting chip stands at the right end of the row of subcategory chips (the chips scroll, the sorting stays); on a phone it stays on its own row under them.
+
 ## Overgear home: Show more instead of the endless scroll
 
 - Popular products on the home page show two rows and a Show more button (each click adds rows, up to 100 products); the other listings keep the endless scroll.

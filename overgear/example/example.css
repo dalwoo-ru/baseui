@@ -278,3 +278,10 @@ a { color: inherit; }
 .og-stack--crumbs { gap: var(--baseui-spacing-4); }
 .og-page--crumbs { padding-top: calc(var(--baseui-spacing-8) - 4px); }
 .og--mobile .og-page--crumbs { padding-top: calc(var(--baseui-spacing-4) - 4px); }
+
+/* the chips of the subcategories and the sorting chip are one row: the chips scroll, the sorting stays at the right end; on a phone the sorting goes under them */
+.og-chiprow { display: flex; align-items: center; gap: var(--bui-rel-related); }
+.og-chiprow > .bui-bleed { flex: 1; min-width: 0; }
+.og-chiprow > :last-child { flex: none; }
+.og--mobile .og-chiprow { flex-direction: column; align-items: stretch; gap: var(--bui-rel-related); }
+.og--mobile .og-chiprow > :last-child { align-self: flex-start; }
