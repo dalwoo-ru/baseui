@@ -1,5 +1,10 @@
 # Changelog
 
+## Chip: `endIcon`; sorting as a chip with a chevron
+
+- `Chip` (and the options of `ChipGroup`) got `endIcon`: any icon at the right end of the chip, in the text color. The registry and the types are rebuilt.
+- Overgear listings: the "Sort by" select is replaced by a chip with the current method ("Popular", "Price, low to high", "Rating") and a chevron at its right end; it opens the list of methods. Same on the sellers table of WoW Gold (Price, Reliability).
+
 ## Overgear: breadcrumbs 4px higher, more air under them
 
 - On the pages that start with breadcrumbs (a game listing, an offer) the crumbs are 4px higher, and the title is 16px under them (it was 8px).

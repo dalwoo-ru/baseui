@@ -6,6 +6,8 @@ import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
+import { Chip } from '../../src/components/Chip.jsx';
+import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
 import { money, gameOf, GAME_TILES, GAME_TAGS, EMOJI, sold } from './data.js';
@@ -126,3 +128,18 @@ export function OfferListing({ offers, ...rest }) {
 
 export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;
 
+
+/** The way a listing is sorted: a chip with the current method and a chevron at its right end; it opens the list of methods (no "Sort by" label). */
+export function SortChip({ value, onValueChange, options, label = 'Sorting' }) {
+  const current = options.find((o) => o.value === value) || options[0];
+  return (
+    <Dropdown
+      size="sm"
+      label={label}
+      value={value}
+      onValueChange={onValueChange}
+      options={options}
+      trigger={<Chip size="sm" action="press" endIcon={<Icon name="ChevronDown" size={20} />}>{current.label}</Chip>}
+    />
+  );
+}

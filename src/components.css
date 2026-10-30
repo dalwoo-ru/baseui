@@ -495,6 +495,7 @@
   padding: var(--baseui-spacing-1) var(--baseui-spacing-3) var(--baseui-spacing-1) var(--baseui-spacing-1);
 }
 .bui-chip__icon,
+.bui-chip__end-icon,
 .bui-chip__action {
   flex-shrink: 0;
   justify-content: center;
@@ -505,6 +506,8 @@
 }
 .bui-chip__icon svg,
 .bui-chip__icon img,
+.bui-chip__end-icon svg,
+.bui-chip__end-icon img,
 .bui-chip__action svg,
 .bui-chip__action img {
   width: 100%;

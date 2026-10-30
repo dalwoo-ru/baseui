@@ -23,7 +23,7 @@ import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
-import { Page, PageHead, Section, GameTile, OfferListing, Stars } from './ui.jsx';
+import { Page, PageHead, Section, GameTile, OfferListing, Stars, SortChip } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 /** The offers of all the games: a listing like the page of a game, filtered by the group of games and sorted. */
@@ -39,7 +39,7 @@ export function Offers({ category = 'All games' }) {
           <ChipGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
         </Bleed>
         <div className="og-row og-row--between">
-          <Select size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
+          <SortChip value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another group of games" />}
       </div>
@@ -88,7 +88,7 @@ export function Game({ slug, service = 'hot' }) {
           <ChipGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
         </Bleed>
         <div className="og-row og-row--between">
-          <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
+          <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another type" />}
       </div>
@@ -137,7 +137,7 @@ export function Gold() {
           </div>
           <div className="og-row og-row--between">
             <Switch label="Seller online" checked={online} onCheckedChange={setOnline} />
-            <Select size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'price', label: 'Price' }, { value: 'reliability', label: 'Reliability' }]} />
+            <SortChip value={sort} onValueChange={setSort} options={[{ value: 'price', label: 'Price' }, { value: 'reliability', label: 'Reliability' }]} />
           </div>
           <div className="og-table-wrap">
             <Table

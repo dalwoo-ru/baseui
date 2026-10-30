@@ -15,6 +15,7 @@ export function Chip({
   icon,
   avatar,
   counter,
+  endIcon,
   action = false,
   onAction,
   actionLabel,
@@ -56,6 +57,11 @@ export function Chip({
     counter != null && (
       <span key="c" data-slot="chip-counter" className="bui-chip__counter">
         {counter}
+      </span>
+    ),
+    endIcon != null && (
+      <span key="e" data-slot="chip-end-icon" className="bui-chip__end-icon" aria-hidden="true">
+        {endIcon}
       </span>
     ),
     action === true && (
@@ -108,6 +114,7 @@ describe(Chip, 'A chip for selection or indication: a Base UI Toggle with a size
     'Leading avatar instead of the icon: reduces the left padding. The Avatar must fit the box of the chip: `sm` with `md`, `xsm` with `sm`',
   ],
   counter: ['ReactNode', null, 'Counter to the right of the label'],
+  endIcon: ['ReactNode', null, 'Any icon at the right end of the chip (a chevron for a chip that opens a menu); it follows the text color'],
   action: [
     "boolean | 'press'",
     'false',

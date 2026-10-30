@@ -713,6 +713,10 @@ export interface ChipProps {
    */
   counter?: ReactNode;
   /**
+   * Any icon at the right end of the chip (a chevron for a chip that opens a menu); it follows the text color
+   */
+  endIcon?: ReactNode;
+  /**
    * Not a toggle. `true`: a removable chip with a cross, a click calls `onAction`. `press`: a plain button, a click calls `onClick`
    * @default false
    */

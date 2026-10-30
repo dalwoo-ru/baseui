@@ -42,7 +42,7 @@ export function ChipGroup({
           {...rest}
         >
           {options.map((o) => (
-            <Chip key={o.value} value={o.value} size={size} disabled={o.disabled} icon={o.icon} avatar={o.avatar} counter={o.counter}>
+            <Chip key={o.value} value={o.value} size={size} disabled={o.disabled} icon={o.icon} avatar={o.avatar} counter={o.counter} endIcon={o.endIcon}>
               {o.label}
             </Chip>
           ))}
