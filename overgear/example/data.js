@@ -104,6 +104,30 @@ export const SERVICES = [
   { id: 'achievements', label: 'Achievements' }, { id: 'collectibles', label: 'Collectibles' },
 ];
 
+/** The catalog of a game: quick links (a row of chips) and the groups of offers, each a heading with the kinds under it. Every link opens the listing of its group. */
+const WOW_CATALOG = {
+  quick: [{ id: 'hot', label: 'Hot offers', emoji: 'Fire' }, { id: 'gold', label: 'WoW Gold', emoji: 'Coin' }, { id: 'hot', label: 'Season 2', emoji: 'Crescent moon' }],
+  groups: [
+    { id: 'raids', label: 'Raids', items: ['The Venomous Abyss', 'Venomous Abyss Heroic', 'Venomous Abyss Mythic', 'Unbinding of Kith’ix', 'Ula’tek', 'Single Bosses', 'Tidebound Grotto', 'Season 1 Raids', 'Legacy Raids', 'Timewalking Raids', 'The Worldcore'] },
+    { id: 'mythic', label: 'Mythic+ Dungeons', items: ['M+ 3+1 FREE', 'Any Mythic+ Keys', 'Mythic +10', 'Keystone Myth', 'Keystone Legend', 'Keystone Hero', 'Timewalking', 'Mistcrests'] },
+    { id: 'leveling', label: 'Leveling', items: ['Power Leveling', 'Renown', 'Campaigns'] },
+    { id: 'boost', label: 'Character Boost', items: ['Gearing', 'Mage Tower', 'Professions', 'Reputations', 'Coaching', 'Player Housing', 'Pathfinder Services'] },
+    { id: 'pvp', label: 'PvP', items: ['Elite PvP Transmog', 'Gladiator', 'PvP Gear', 'Battleground Blitz', 'Solo Shuffle', 'PvP Coaching'] },
+    { id: 'delves', label: 'Delves', items: ['Kindo’jan Challenge', 'The Labyrinth of Kindo’Jan', 'Azta’rec Challenge', 'Delves 3+1 FREE', 'Tiers Unlock', 'Ritual Sites'] },
+    { id: 'achievements', label: 'Achievements', items: ['Event Achievements', 'Glory Achievements', 'PvP Achievements', 'Titles'] },
+    { id: 'collectibles', label: 'Collectibles', items: ['Midnight Mounts', 'Black Market', 'BlizzCon Products', 'TCG Loot', 'Promo Products', 'Collector’s Editions', 'Raid & Dungeon Mounts', 'Transmog', 'Pets'] },
+  ],
+};
+const GENERIC_CATALOG = {
+  quick: [{ id: 'hot', label: 'Hot offers', emoji: 'Fire' }],
+  groups: [
+    { id: 'currency', label: 'Currency', items: ['Buy currency', 'Bulk packs'] },
+    { id: 'items', label: 'Items', items: ['Rare items', 'Sets', 'Bundles'] },
+    { id: 'boost', label: 'Boosting', items: ['Rank boost', 'Placement matches', 'Coaching'] },
+  ],
+};
+export const catalogOf = (game) => (game.category === 'World of Warcraft' ? WOW_CATALOG : GENERIC_CATALOG);
+
 const o = (id, service, title, price, eta, bullets, badge, rating = 4.9, reviews = 100) => ({ id, game: 'wow', service, title, price, eta, bullets, badge, rating, reviews });
 export const OFFERS = [
   o('venomous-abyss-heroic', 'raids', 'Venomous Abyss Heroic', 89, '3 hours', ['8/8 Heroic with Ahead of the Curve', 'Done in 3 hours', 'Piloted or self-play'], 'Hot Offer', 4.9, 412),

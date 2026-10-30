@@ -298,3 +298,14 @@ a { color: inherit; }
 
 /* the cashback tag sits at the right of the price */
 .og-pricerow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-rel-related); }
+
+/* the catalog of a game: quick links, then the groups of offers as blocks in columns (a heading, the kinds under it) */
+.og-quick { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); }
+.og--mobile .og-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.og-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--bui-rel-section) var(--bui-rel-group); }
+.og-block { display: flex; flex-direction: column; gap: var(--bui-rel-related); min-width: 0; }
+.og-block__title { margin: 0; font: var(--baseui-Typography-Text-16-Semi-Bold); font-weight: 600; }
+.og-block__title a { color: var(--baseui-Text-and-Icon-Primary); text-decoration: none; }
+.og-block__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--baseui-spacing-2); font: var(--baseui-Typography-Text-14-Regular); }
+.og-block__list a { color: var(--baseui-Text-and-Icon-Secondary); text-decoration: none; }
+.og-block a:hover { color: var(--baseui-Text-and-Icon-Primary); }

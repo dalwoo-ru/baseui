@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear catalog: the groups of a game as blocks
+
+- Desktop (the catalog panel and `/catalog/:slug`): the right column of a chosen game is the name, a row of quick links (chips with a picture: Hot offers, WoW Gold, Season 2) and the groups of offers as blocks in columns: a heading (a link) and the kinds under it (Raids, Mythic+ Dungeons, Leveling, Character Boost, PvP, Delves, Achievements, Collectibles with the lines of the real menu). The columns are 220px at least, 40px between the rows, 24px between the columns.
+- Phone (`/catalog/:slug`): the quick links, then a section per group (`CollapsibleGroup`, several can be open); a section opens into "All ..." and its kinds, one row each.
+- Every line opens the listing of its group (`/games/:slug?s=group`); the other games have three generic groups (Currency, Items, Boosting). The data is `catalogOf` in `data.js`.
+
 ## Product card: the picture grows on hover
 
 - The picture of a `ProductCard` (every listing) grows 6% when the pointer is over the card; only where hover exists and not with reduced motion. The motion uses the 300ms duration token.

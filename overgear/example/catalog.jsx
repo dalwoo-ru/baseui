@@ -9,10 +9,12 @@ import { TextField } from '../../src/components/TextField.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Card } from '../../src/components/Card.jsx';
+import { Chip } from '../../src/components/Chip.jsx';
+import { CollapsibleGroup } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
-import { go } from './util.js';
-import { GAMES, CATEGORIES, SERVICES, gameOf } from './data.js';
+import { go, href } from './util.js';
+import { GAMES, CATEGORIES, EMOJI, catalogOf, gameOf } from './data.js';
 import { Page, PageHead, GameTile } from './ui.jsx';
 
 /** The games of the shop, by group (the chips) and by name. */
@@ -39,9 +41,36 @@ export function CatalogBar({ slug }) {
   return <Navbar title={game?.name || 'Game'} onBack={() => go('/catalog')} />;
 }
 
-/** The kinds of offers of a game (the groups of its listings). */
-const kindsOf = (game) => (game.category === 'World of Warcraft' ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }]);
+/** Opens the listing of a group of offers of a game (the gold of WoW has its own page). */
 const openKind = (game, id) => go(id === 'gold' && game.category === 'World of Warcraft' ? '/games/wow/gold' : id === 'hot' ? `/games/${game.slug}` : `/games/${game.slug}?s=${id}`);
+
+/** The quick links of a game: a row of chips with a picture. */
+function QuickLinks({ game, onChoose }) {
+  return (
+    <div className="og-quick">
+      {catalogOf(game).quick.map((q) => (
+        <Chip key={q.label} action="press" icon={<img src={EMOJI(q.emoji)} alt="" width="20" height="20" draggable="false" />} onClick={() => { onChoose?.(); openKind(game, q.id); }}>{q.label}</Chip>
+      ))}
+    </div>
+  );
+}
+
+/** The groups of offers of a game on a desktop: blocks in columns, a heading and the kinds under it; every line opens a listing. */
+function CatalogBlocks({ game, onChoose }) {
+  const go1 = (id) => (e) => { e.preventDefault(); onChoose?.(); openKind(game, id); };
+  return (
+    <div className="og-blocks">
+      {catalogOf(game).groups.map((g) => (
+        <section key={g.id} className="og-block" aria-label={g.label}>
+          <h3 className="og-block__title"><a href={href(`/games/${game.slug}?s=${g.id}`)} onClick={go1(g.id)}>{g.label}</a></h3>
+          <ul className="og-block__list">
+            {g.items.map((it) => <li key={it}><a href={href(`/games/${game.slug}?s=${g.id}`)} onClick={go1(g.id)}>{it}</a></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
 
 /** The two columns of the catalog: the games on the left (with a search) and the kinds of offers of the chosen game on the right. A kind opens its listing. */
 export function CatalogColumns({ slug, onChoose, select }) {
@@ -64,11 +93,8 @@ export function CatalogColumns({ slug, onChoose, select }) {
       </div>
       <div className="og-stack og-catalog__right">
         <h2 className="og-catalog__title">{game.name}</h2>
-        <Card variant="surface" padding={2}>
-          <List aria-label={`${game.name} offers`}>
-            {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => { onChoose?.(); openKind(game, k.id); }} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-          </List>
-        </Card>
+        <QuickLinks game={game} onChoose={onChoose} />
+        <CatalogBlocks game={game} onChoose={onChoose} />
       </div>
     </div>
   );
@@ -84,13 +110,26 @@ export function CatalogDesktop({ slug }) {
   );
 }
 
-/** The kinds of offers of a game on a phone, one row each; a row opens the listing of that kind. */
+/** The groups of offers of a game on a phone: the quick links, then a section per group that opens into its kinds; every line opens a listing. */
 export function CatalogGame({ slug }) {
   const game = gameOf(slug);
   if (!game) return <Page><Status status="neutral" title="Game not found" actionLabel="Catalog" onAction={() => go('/catalog')} /></Page>;
   return (
-    <List aria-label={`${game.name} offers`}>
-      {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => openKind(game, k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-    </List>
+    <Page>
+      <QuickLinks game={game} />
+      <CollapsibleGroup
+        multiple
+        items={catalogOf(game).groups.map((g) => ({
+          value: g.id,
+          title: g.label,
+          content: (
+            <List aria-label={g.label}>
+              <ListItem onClick={() => openKind(game, g.id)} details={<Icon name="ChevronRight" size={20} />}>{`All ${g.label}`}</ListItem>
+              {g.items.map((it) => <ListItem key={it} onClick={() => openKind(game, g.id)} details={<Icon name="ChevronRight" size={20} />}>{it}</ListItem>)}
+            </List>
+          ),
+        }))}
+      />
+    </Page>
   );
 }
