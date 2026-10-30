@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: a light blue glow behind the headline
+
+- A soft radial gradient of blue sits behind the headline and the rating and orders lines at the start of the home page.
+
 ## Overgear: the orders line is closer to the rating
 
 - The line with the number of orders is 8px closer to the rating line.

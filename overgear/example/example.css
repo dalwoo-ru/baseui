@@ -167,3 +167,7 @@ a { color: inherit; }
 .og-chips .bui-chip { flex: none; }
 
 .og-hero__orders { margin: calc(var(--baseui-spacing-2) * -1) 0 0; }
+
+/* a light blue glow behind the headline and the lines under it: a radial gradient that fades out before the edges */
+.og-hero { position: relative; isolation: isolate; }
+.og-hero::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--baseui-spacing-8) * -1) calc(var(--og-pad, 24px) * -1) calc(var(--baseui-spacing-6) * -1); pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(70 130 255 / 22%), transparent 100%); }
