@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: a plain login button, chevrons on the list
+
+- The account screen before the login has a login button instead of the status block; the rows of the list have chevrons.
+
 ## Overgear: currency, language and support before the login
 
 - The account screen before the login has a list under the prompt: Currency and Language (each opens a sheet with the choices, the choice is kept on the device) and Support (opens Contact us). The currency of the prices does not change yet.

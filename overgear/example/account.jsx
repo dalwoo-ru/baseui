@@ -25,6 +25,9 @@ const LANGUAGES = ['English', 'Deutsch', 'Español', 'Français', 'Polski', 'У�
 const kept = (key, fallback) => { try { return localStorage.getItem(`baseui-overgear-${key}`) || fallback; } catch { return fallback; } };
 const keep = (key, v) => { try { localStorage.setItem(`baseui-overgear-${key}`, v); } catch { /* storage unavailable */ } };
 
+/** The value on the right of a row and the chevron after it. */
+const Value = ({ children }) => <span className="og-row og-row--nowrap">{children}<Icon name="ChevronRight" size={20} /></span>;
+
 /** What a visitor can set before logging in: the currency, the language, and the way to the support. */
 function Preferences() {
   const [currency, setCurrency] = useState(() => kept('currency', 'USD'));
@@ -34,9 +37,9 @@ function Preferences() {
   return (
     <>
       <List aria-label="Preferences">
-        <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={currency}>Currency</ListItem>
-        <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={language}>Language</ListItem>
-        <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')}>Support</ListItem>
+        <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={<Value>{currency}</Value>}>Currency</ListItem>
+        <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={<Value>{language}</Value>}>Language</ListItem>
+        <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')} details={<Value />}>Support</ListItem>
       </List>
       <ChoiceSheet open={sheet === 'currency'} title="Currency" options={CURRENCIES} value={currency} commitOnSelect action="close" onCommit={pick('currency', setCurrency)} onOpenChange={(o) => !o && setSheet(null)} />
       <ChoiceSheet open={sheet === 'language'} title="Language" options={LANGUAGES} value={language} commitOnSelect action="close" onCommit={pick('language', setLanguage)} onOpenChange={(o) => !o && setSheet(null)} />
@@ -50,7 +53,7 @@ export function Account({ tab = 'orders', onLogin }) {
   const [name, setName] = useState(store.user?.name || '');
   const [mail, setMail] = useState(true);
   if (!store.user) {
-    return <Page fill><Status status="neutral" icon={<Icon name="User01" size={28} />} title="Log in to see your account" description="Your orders, wishlist and settings are here" actionLabel="Log in" onAction={onLogin} /><Preferences /></Page>;
+    return <Page><Button variant="primary" size="lg" width="100%" label="Log in" onClick={onLogin} /><Preferences /></Page>;
   }
   const wished = store.wishlist.map(offerOf).filter(Boolean);
   return (
