@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: fix the header broken by a class name clash
+
+- The new wrapper of the home page's upper part had the class `og-top`, which the header already used: the header stacked in a column. The wrapper is now `og-lead`.
+- The sections of the lower part are 96px from the listing and 80px apart on a desktop (it was 80 and 80, which the spacing check rightly flagged once the clash was gone); on a phone 40 and 32.
+
 ## Overgear home page: a bigger lower part
 
 - From "Overgear is streamlined and really easy to use" down (the steps, the trust block, the reviews, the hiring banner) the section headings are Header 40 on a desktop (card and step titles 24 and 20), the heading is 24px from its content, the sections are 80px apart, and the lower part is 80px from the listing above.

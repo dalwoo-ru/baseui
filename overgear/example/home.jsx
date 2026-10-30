@@ -113,7 +113,7 @@ export function Home() {
   };
   return (
     <Page roomy>
-      <div className="og-top">
+      <div className="og-lead">
         <div className="og-hero">
           <div className="og-stack og-stack--tight og-hero__head">
             <h1>
