@@ -16,6 +16,7 @@ function FavoriteButton({ favorite }) {
         variant="ghost"
         size="xsm"
         label={text}
+        tooltip={false}
         icon={
           <span className={cx('bui-product-card__heart', move && `is-${move}`)} onAnimationEnd={() => setMove('')}>
             <Icon name="Heart" size={24} filled={active} />

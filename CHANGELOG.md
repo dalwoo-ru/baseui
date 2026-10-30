@@ -1,5 +1,9 @@
 # Changelog
 
+## Favorites heart: no tooltip
+
+- The heart of `ProductCard` and the `WishButton` of the example have no hover tooltip (`tooltip={false}`); the accessible name stays. The story snapshots are updated (the generated ids shift by the removed tooltips).
+
 ## Overgear: endless scroll in every listing
 
 - `OfferListing` (every listing of the example: home, games, offer, favorites) uses `more="infinite"`: the next rows appear on their own when the end of the listing comes near the screen, no Show more button.

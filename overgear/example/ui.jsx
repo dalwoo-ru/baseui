@@ -96,7 +96,7 @@ export function WishButton({ id, compact, variant = 'ghost' }) {
   // the heart plays a short move when it is tapped: a pop when it fills, a quiet shrink when it empties
   const [move, setMove] = useState('');
   const icon = <span className={`og-heart${move ? ` is-${move}` : ''}`} onAnimationEnd={() => setMove('')}><Icon name="Heart" size={24} filled={on} /></span>;
-  return <IconButton variant={variant} size={compact ? 'xsm' : 'md'} label={on ? 'Remove from favorites' : 'Add to favorites'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
+  return <IconButton variant={variant} size={compact ? 'xsm' : 'md'} tooltip={false} label={on ? 'Remove from favorites' : 'Add to favorites'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
 }
 
 /** The props of a ProductCard for an offer (the card of the design system), with the heart of the favorites. */
