@@ -63,13 +63,15 @@ export function Offer({ id }) {
       </PageHead>
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--xl">
-          <div className="og-stack og-stack--lg">
-              <SegmentedControl label="Difficulty" fullWidth size="sm" value={difficulty} onValueChange={setDifficulty} items={DIFFICULTY.map((d) => ({ value: d.value, label: d.label }))} />
-              <RadioGroup title="How it is played" value={mode} onValueChange={setMode} options={MODES} />
-              <CheckboxGroup title="Extras" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: e.label }))} />
-              <NumberInput label="Quantity" min={1} max={10} value={qty} onValueChange={(v) => setQty(v ?? 1)} />
-              <TextField label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
-          </div>
+          <Card variant="surface" padding={5}>
+            <div className="og-stack og-stack--lg">
+                <SegmentedControl label="Difficulty" fullWidth size="sm" value={difficulty} onValueChange={setDifficulty} items={DIFFICULTY.map((d) => ({ value: d.value, label: d.label }))} />
+                <RadioGroup title="How it is played" value={mode} onValueChange={setMode} options={MODES} />
+                <CheckboxGroup title="Extras" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: e.label }))} />
+                <NumberInput label="Quantity" min={1} max={10} value={qty} onValueChange={(v) => setQty(v ?? 1)} />
+                <TextField label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
+            </div>
+          </Card>
           <Section title="About this offer">
             <div className="og-art og-art--lg" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={48} />}</div>
             <Tabs defaultValue="about">

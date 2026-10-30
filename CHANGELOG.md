@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer page: the form on a card
+
+- The order form is on a surface card with the same padding as the checkout and trust cards on the right.
+
 ## Overgear offer page: the title like in the listing, two columns by purpose
 
 - The page starts like a listing: breadcrumbs, a 40px title, the badge, the rating and the time under it.
