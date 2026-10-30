@@ -3,7 +3,7 @@
 ## Overgear catalog: the row highlight is not cut, 8px more after the chips
 
 - The highlight of a game row (hover and the chosen one) bled 12px past the text and was cut by the scrolling box; the box now keeps it inside (`--bui-list-bleed: 0px`), so the rounded corners are whole.
-- In the right column the blocks are 24px under the quick-link chips (it was 16px).
+- In the right column the blocks are 32px under the quick-link chips (it was 16px).
 
 ## Overgear catalog (desktop): no card under the games, a divider, a sorting button
 

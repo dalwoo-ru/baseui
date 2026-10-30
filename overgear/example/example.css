@@ -313,3 +313,4 @@ a { color: inherit; }
 .og-block__list a { color: var(--baseui-Text-and-Icon-Secondary); text-decoration: none; }
 .og-block a:hover { color: var(--baseui-Text-and-Icon-Primary); }
 .og-stack--group { gap: var(--bui-rel-group); }
+.og-catalog__right.og-stack { gap: var(--baseui-spacing-8); }
