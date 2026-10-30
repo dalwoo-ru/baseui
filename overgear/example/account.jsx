@@ -57,7 +57,7 @@ export function Account({ tab, onLogin }) {
   if (!store.user && tab !== 'wishlist') {
     return (
       <Page>
-        <div className="og-stack og-stack--lg">
+        <div className="og-stack og-stack--related">
           <h1 className="og-title">Account</h1>
           <Button variant="primary" size="lg" width="100%" label="Log in" onClick={onLogin} />
           <Preferences />
@@ -70,7 +70,7 @@ export function Account({ tab, onLogin }) {
   if (!tab) {
     return (
       <Page>
-        <div className="og-stack og-stack--lg">
+        <div className="og-stack og-stack--related">
           <h1 className="og-title">Account</h1>
           <List aria-label="Profile">
             <ListItem avatar={<Avatar name={store.user.name} size="lg" />} subtitle={store.user.email} onClick={() => go('/account?tab=settings')} details={<Value />}>{store.user.name}</ListItem>

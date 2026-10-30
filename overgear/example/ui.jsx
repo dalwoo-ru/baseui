@@ -1,4 +1,5 @@
 // Small shared pieces of the Overgear example, built from the baseui components.
+import { Children } from '../../src/react.js';
 import { ClickableCard } from '../../src/components/Card.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -15,9 +16,9 @@ const BADGE_VARIANT = { 'Hot Offer': 'error', Sale: 'success', 'Save More': 'inf
 /** The head of a page: breadcrumbs, then the title with its line under it as one group. */
 export function PageHead({ crumbs, title, meta, children }) {
   return (
-    <div className="og-stack og-stack--lg">
+    <div className="og-stack og-stack--tight">
       {crumbs && <Breadcrumbs items={crumbs} />}
-      <div className="og-stack og-stack--tight">
+      <div className="og-stack og-stack--close">
         <h1 className="og-title">{title}</h1>
         {meta && <p className="og-meta">{meta}</p>}
         {children}
@@ -27,7 +28,17 @@ export function PageHead({ crumbs, title, meta, children }) {
 }
 
 /** `fill`: the page is one block that takes the whole screen, centered (a login prompt, an empty cart). */
-export const Page = ({ children, fill }) => <div className={`og-page${fill ? ' og-page--fill' : ''}`}>{children}</div>;
+export function Page({ children, fill }) {
+  // the title of a page belongs to the first block under it: they are one group, 16px apart; the other blocks are a section apart
+  const kids = Children.toArray(children);
+  const head = kids[0]?.type === PageHead;
+  return (
+    <div className={`og-page${fill ? ' og-page--fill' : ''}`}>
+      {head ? <div className="og-stack">{kids[0]}{kids[1]}</div> : kids[0]}
+      {kids.slice(head ? 2 : 1)}
+    </div>
+  );
+}
 
 export function Section({ title, action, close, children }) {
   return (

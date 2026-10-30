@@ -1,5 +1,10 @@
 # Changelog
 
+## A big heading stays with its content
+
+- The title of a page and the first block under it are one group, 16px apart (the example `Page`, the template kit `Page`); the other blocks are a section apart. The gap of a Section between its heading and its content is 16, and the head of a page is spaced by the ladder (8 / 12).
+- `tools/spacing-balance.js`: the new `drift` finding: a heading (24px and up) whose content is farther than 60% of its font size (16 at least) falls off its content. It walks from the heading and its subtitle to the next block.
+
 ## Spacing by relation: rules, components, tool
 
 - Rules: **H6** (two kinds of gap, what pulls close), **H7** (align by the content, let the container reach out) and **U12** (screens of a bottom bar, empty states); H3 now says to choose the step by how closely blocks belong together. The agent defaults have a **Spacing** entry with the numbers (inside an element 4 to 8, a heading to its content 8, related 16, groups 24, sections 40; a dense listing is 4 apart on a phone).

@@ -16,6 +16,7 @@
 //              from what is above it: a note belongs to the thing it explains
 //   pull       a block is pulled closer with a negative margin: it belongs to another group, so put it in the group it belongs to (Group,
 //              Stack relation); a row that must reach the screen edges is a Bleed, which is the only block allowed a negative margin
+//   drift      a heading is too far from the content it names: the gap below it is bigger than 60% of its font size (16 at least), so it falls off
 //   phone      on a phone (under 768px wide) the gap between two blocks is bigger than a section gap (40px): the page needs a shorter rhythm
 // For a group the suggestion is the gap to use between groups: the inner gap plus a step, on the 4px grid.
 // A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked.
@@ -167,6 +168,35 @@ export function spacingBalance(root = document.body) {
       const own = gaps[i - 1], above = gaps[i - 2];
       if (above > 0 && own > above + 2) out.push({ kind: 'weaker', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(own), around: `${Math.round(above)}`, suggestion: `${inGaps(floorGrid(Math.max(0, above - STEP)))} or less` });
     });
+  }
+  // a heading belongs to what follows it: a big heading must not hang far above its content. Walk from the heading (and the small
+  // lines right under it, its subtitle) to the next block of the page, climbing out of the containers that end there
+  for (const h of root.querySelectorAll(HEADING)) {
+    if (h.closest('[data-spacing-ignore]') || !visible(h)) continue;
+    const fs = parseFloat(getComputedStyle(h).fontSize);
+    if (fs < 24) continue;
+    let bottom = ink(h)?.bottom;
+    if (bottom == null) continue;
+    let node = h;
+    let next = null;
+    for (let up = 0; up < 5 && node && node !== root && !next; up++) {
+      let sib = node.nextElementSibling;
+      while (sib && (!visible(sib) || !inFlow(sib))) sib = sib.nextElementSibling;
+      // a subtitle: a small text line right under the heading is part of it
+      while (sib && isText(sib) && parseFloat(getComputedStyle(sib).fontSize) <= fs * 0.7) {
+        const b = ink(sib);
+        if (!b || b.top - bottom > 16) break;
+        bottom = b.bottom;
+        sib = sib.nextElementSibling;
+        while (sib && (!visible(sib) || !inFlow(sib))) sib = sib.nextElementSibling;
+      }
+      if (sib) next = sib; else node = node.parentElement;
+    }
+    const nb = next && ink(next);
+    if (!nb) continue;
+    const below = nb.top - bottom;
+    const limit = Math.max(16, Math.round((fs * 0.6) / 4) * 4);
+    if (below > limit + 5) out.push({ kind: 'drift', element: h, selector: label(h), gap: Math.round(below), around: `${limit}`, suggestion: `${inGaps(limit)} at most below a ${Math.round(fs)}px heading (Group, Stack relation="related")` });
   }
   // a negative margin is a block pulled by hand; only a Bleed (data-slot="bleed") reaches out on purpose
   for (const el of root.querySelectorAll('*')) {

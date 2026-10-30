@@ -1,15 +1,19 @@
 // Shared pieces of the templates: the page shell, small data displays built from tokens, and the mock data.
+import { Children } from '../react.js';
 import { Card } from '../components/Card.jsx';
 import { Stack, Grid } from '../components/Layout.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Icon } from '../components/Icon.jsx';
 
-/** The page of a template: a column that is centered and at most `width` wide. */
+/** The page of a template: a column that is centered and at most `width` wide. The title belongs to the first block under it (rule H6): they are one group, 16px apart, and the other blocks are a section apart. */
 export function Page({ width = 1120, padding = 6, gap, children, ...rest }) {
+  const kids = Children.toArray(children);
+  const head = kids[0]?.type === PageHeader && kids.length > 1;
   return (
     <main className="tpl-page" style={{ maxWidth: width, padding: `calc(var(--baseui-spacing-${padding}, 24px))`, ...(gap ? { gap: `var(--baseui-spacing-${gap})` } : {}) }} {...rest}>
-      {children}
+      {head ? <div className="tpl-page__head">{kids[0]}{kids[1]}</div> : kids[0]}
+      {kids.slice(head ? 2 : 1)}
     </main>
   );
 }

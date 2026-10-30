@@ -16,8 +16,11 @@ a { color: inherit; }
 .og-stack { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); min-width: 0; }
 .og-stack--lg { gap: var(--baseui-spacing-6); }
 .og-stack--xl { gap: var(--baseui-spacing-8); }
+.og-stack--related { gap: var(--bui-rel-related); }
 .og-stack--snug { gap: var(--baseui-spacing-2); }
 .og-stack--tight { gap: var(--baseui-spacing-3); }
+.og-stack--close { gap: var(--baseui-spacing-2); }
+.og-stack--hair { gap: var(--baseui-spacing-1); }
 .og-row { display: flex; align-items: center; gap: var(--baseui-spacing-3); flex-wrap: wrap; min-width: 0; }
 .og-row--between { justify-content: space-between; }
 .og-row--nowrap { flex-wrap: nowrap; }
@@ -26,7 +29,7 @@ a { color: inherit; }
 .og-h3 { margin: 0; font: var(--baseui-Typography-Text-20-Semi-Bold); }
 .og-text { margin: 0; font: var(--baseui-Typography-Text-16-Regular); color: var(--baseui-Text-and-Icon-Primary); }
 .og-meta { margin: 0; font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
-.og-section { display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
+.og-section { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .og-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--baseui-spacing-4); flex-wrap: wrap; }
 .og-hero { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); align-items: center; text-align: center; padding-top: var(--baseui-spacing-2); }
 .og-hero h1 { margin: 0; max-width: 20ch; font: var(--baseui-Typography-Header-48); font-family: var(--baseui-Typography-Headline-Font-Family); text-wrap: balance; }
@@ -78,8 +81,7 @@ a { color: inherit; }
 .og--mobile .og-hero h1 { font: var(--baseui-Typography-Header-32); }
 .og--mobile .og-title { font: var(--baseui-Typography-Header-28); }
 @media (max-width: 767px) {
-  .og-split, .og-split--right { grid-template-columns: minmax(0, 1fr); gap: var(--baseui-spacing-6); }
-  .og-split .og-stack--lg { gap: var(--baseui-spacing-4); }
+  .og-split, .og-split--right { display: contents; }
   .og-sticky { position: static; }
 }
 .og-grid > .bui-card, .og-scroller > .bui-card, .og-grid > .og-wished, .og-scroller > .og-wished, .og-wished > .bui-card { height: 100%; }
