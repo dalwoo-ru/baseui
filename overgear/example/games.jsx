@@ -33,7 +33,7 @@ export function Offers({ category = 'All games' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Offers' }]} title="Offers of all the games" />
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games' }]} title="Offers of all the games" />
       <div className="og-stack og-stack--related">
         <Bleed scroll className="og-chips">
           <ChipGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
@@ -81,7 +81,7 @@ export function Game({ slug, service = 'hot' }) {
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Catalog', href: '#/catalog' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
       <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="sm">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
       <div className="og-stack og-stack--related">
         <Bleed scroll className="og-chips">

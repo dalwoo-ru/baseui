@@ -52,7 +52,7 @@ export function CatalogGame({ slug, mobile }) {
   if (mobile) return list;
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Catalog', href: '#/catalog' }, { label: game.name }]} title={game.name} />
+      <PageHead title={game.name} />
       {list}
     </Page>
   );

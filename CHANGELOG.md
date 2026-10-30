@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the catalog is not in the breadcrumbs
+
+- The breadcrumbs of the listings are Home → Games → game again; the catalog is a thing of its own and is not a step of that path, and its pages have no breadcrumbs.
+
 ## Overgear: the catalog and the listings are two things
 
 - `/catalog` is the catalog, a classifier of the pages (`catalog.jsx`): the games by group and by name; `/catalog/:slug` the kinds of offers of a game (on a phone with the bar of the screen, on a desktop a page of its own). A row opens a listing. The Catalog button of the header (desktop) and the Catalog tab of the bottom bar open it; the games of the home page and of the search lead to it.
