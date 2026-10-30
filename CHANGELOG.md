@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the heart is closer to the corner
+
+- The heart over a picture is 4px closer to the corner.
+
 ## Overgear: the heart without a plate
 
 - The heart over a picture has no plate: a white heart with a thin dark edge around it.

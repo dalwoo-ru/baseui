@@ -105,7 +105,7 @@ function Wished({ id, inset, children }) {
 export function OfferCard({ offer }) {
   const game = gameOf(offer.game);
   return (
-    <Wished id={offer.id} inset="var(--baseui-spacing-5)">
+    <Wished id={offer.id} inset="var(--baseui-spacing-4)">
     <ClickableCard label={offer.title} variant="surface" padding={3} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-stack og-stack--lg">
         <span className="og-art" role="img" aria-label={`${game.name}: ${offer.title}`}>
@@ -140,7 +140,7 @@ export function OfferCard({ offer }) {
 export function OfferTile({ offer }) {
   const game = gameOf(offer.game);
   return (
-    <Wished id={offer.id} inset="var(--baseui-spacing-4)">
+    <Wished id={offer.id} inset="var(--baseui-spacing-3)">
     <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
         <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
