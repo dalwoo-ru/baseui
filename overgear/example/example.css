@@ -182,10 +182,17 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-hero__stats > p + p { margin-inline-start: var(--baseui-spacing-4); padding-inline-start: var(--baseui-spacing-4); border-inline-start: 1px solid var(--baseui-Border-Primary); }
 
 /* the catalog of a desktop: the games on the left, the kinds of offers of the chosen game on the right */
-.og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--baseui-spacing-6); align-items: start; }
+.og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: var(--baseui-spacing-12); align-items: start; }
+.og-catalog__title { margin: 0; font: var(--baseui-Typography-Header-32); font-family: var(--baseui-Typography-Headline-Font-Family); }
+/* the search is smaller (the small field) with the text of 16px */
+.og-catalog__search .bui-input, .og-catalog__search .bui-field__label { font-size: 16px; }
 .og-catalog__games { max-height: calc(100vh - 280px); overflow-y: auto; scrollbar-width: thin; }
 
 /* the catalog of a desktop: a panel under the header that the Catalog button opens and closes, over a scrim */
 .og-catalog-modal__scrim { position: fixed; inset: 0; top: var(--og-header-h, 72px); background: rgb(0 0 0 / 55%); z-index: 0; }
 .og-catalog-modal { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; padding-block: var(--baseui-spacing-4) var(--baseui-spacing-6); background: var(--baseui-Background-Primary); border-bottom-left-radius: var(--baseui-radius-3xl); border-bottom-right-radius: var(--baseui-radius-3xl); box-shadow: 0 24px 48px rgb(0 0 0 / 35%); }
-.og-catalog-modal .og-catalog__games { max-height: calc(100vh - 320px); }
+.og-catalog-modal .og-catalog { height: clamp(420px, calc(100vh - 240px), 720px); align-items: stretch; }
+.og-catalog-modal .og-catalog__left, .og-catalog-modal .og-catalog__right { min-height: 0; }
+.og-catalog-modal .og-catalog__left > .bui-card { flex: 1; min-height: 0; overflow: hidden; }
+.og-catalog-modal .og-catalog__games { max-height: none; height: 100%; }
+.og-catalog-modal .og-catalog__right { overflow-y: auto; scrollbar-width: thin; }

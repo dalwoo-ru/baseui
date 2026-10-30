@@ -51,8 +51,8 @@ export function CatalogColumns({ slug, onChoose, select }) {
   const list = GAMES.filter((g) => g.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="og-catalog">
-      <div className="og-stack">
-        <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="og-stack og-catalog__left">
+        <TextField type="search" size="sm" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
         <Card variant="surface" padding={2}>
           <div className="og-catalog__games">
             <List aria-label="Games">
@@ -62,8 +62,8 @@ export function CatalogColumns({ slug, onChoose, select }) {
           </div>
         </Card>
       </div>
-      <div className="og-stack">
-        <h2 className="og-h2">{game.name}</h2>
+      <div className="og-stack og-catalog__right">
+        <h2 className="og-catalog__title">{game.name}</h2>
         <Card variant="surface" padding={2}>
           <List aria-label={`${game.name} offers`}>
             {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => { onChoose?.(); openKind(game, k.id); }} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}

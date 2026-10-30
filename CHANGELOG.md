@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear catalog panel: a smaller search, a full-height list of games, a bigger title
+
+- The search of the catalog is the small field with the text of 16px; the list of the games takes the whole height of the panel (it scrolls inside); the columns are 48px apart; the title of the right column is 32px.
+
 ## Overgear desktop: the catalog is a panel under the header
 
 - The Catalog button of the desktop header opens and closes the catalog as a panel under the header (over a scrim; Escape, a click on the scrim, the Catalog button and a choice of a kind close it) with the two columns and no title; its icon turns into a cross while it is open. The page `/catalog` stays for a direct link.
