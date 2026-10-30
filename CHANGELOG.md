@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear offer page: the title like in the listing, two columns by purpose
+
+- The page starts like a listing: breadcrumbs, a 40px title, the badge, the rating and the time under it.
+- Left column: the order form (difficulty, how it is played, extras, quantity, a note), then "About this offer" (the picture of the offer, details, requirements, reviews).
+- Right column (sticky): the checkout card (price, Buy now, Add to cart, favorite) and a Trust and safety card (moneyback guarantee, ID-verified pros, secure payment, 24/7 support). On a phone the columns stack in the same order.
+
 ## Overgear: the Popular tag has equal margins
 
 - The Popular tag of the World of Warcraft chip is 12px from the left edge and 12px from the bottom edge (it was 15px from the bottom: the tag sat in an inline box with a line gap).

@@ -1,5 +1,4 @@
 import { useState } from '../../src/react.js';
-import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -17,12 +16,18 @@ import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf } from './data.js';
-import { Page, Section, OfferListing, Stars, WishButton } from './ui.jsx';
+import { Page, PageHead, Section, OfferListing, Stars, WishButton } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
 const MODES = [{ value: 'piloted', label: 'Piloted' }, { value: 'self', label: 'Self-play' }, { value: 'remote', label: 'Remote control' }];
 const EXTRAS = [{ value: 'express', label: 'Express start, +$12', price: 12 }, { value: 'stream', label: 'Live stream, +$8', price: 8 }, { value: 'loot', label: 'Priority loot, +$20', price: 20 }];
+const TRUST = [
+  ['ShieldTick', '100% moneyback guarantee', 'The money is held until you confirm the result'],
+  ['UserCheck01', 'ID-verified pros', 'Every player passes our selection and checks'],
+  ['Lock01', 'Secure payment', 'Cards and wallets are processed by certified providers'],
+  ['LifeBuoy01', '24/7 support', 'A human answers in the order chat at any hour'],
+];
 const DIFFICULTY = [{ value: 'normal', label: 'Normal', k: 0.6 }, { value: 'heroic', label: 'Heroic', k: 1 }, { value: 'mythic', label: 'Mythic', k: 2.2 }];
 
 /** An offer: what it gives, the options that change the price, the purchase panel, details and reviews. */
@@ -49,48 +54,61 @@ export function Offer({ id }) {
   const related = OFFERS.filter((o) => o.service === offer.service && o.id !== offer.id).slice(0, 3);
   return (
     <Page>
-      <Breadcrumbs items={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} />
+      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title}>
+        <div className="og-row">
+          {offer.badge && <Badge variant="info" label={offer.badge} />}
+          <Stars value={offer.rating} reviews={offer.reviews} />
+          <span className="og-meta">{`Done in ${offer.eta}`}</span>
+        </div>
+      </PageHead>
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--xl">
-          <div className="og-art og-art--lg" role="img" aria-label={offer.title}><Icon name="Image01" size={48} /></div>
           <div className="og-stack og-stack--lg">
-            <div className="og-row">{offer.badge && <Badge variant="info" label={offer.badge} />}<span className="og-meta">{`Done in ${offer.eta}`}</span></div>
-            <div className="og-stack og-stack--tight">
-              <h1 className="og-title">{offer.title}</h1>
-              <Stars value={offer.rating} reviews={offer.reviews} />
-            </div>
-          </div>
-          <Tabs defaultValue="about">
-            <TabList label="Offer details"><Tab value="about">About</Tab><Tab value="requirements">Requirements</Tab><Tab value="reviews" counter={REVIEWS.length}>Reviews</Tab></TabList>
-            <TabPanel value="about">
-              <div className="og-stack">
-                <ul className="og-bullets">{offer.bullets.map((b) => <li key={b}><Icon name="Check" size={16} />{b}</li>)}</ul>
-                <p className="og-text">A verified booster completes the content on your character. You can follow the progress in the order chat, and the money is released only when you confirm the result</p>
-              </div>
-            </TabPanel>
-            <TabPanel value="requirements"><ul className="og-bullets"><li><Icon name="Check" size={16} />An active game subscription</li><li><Icon name="Check" size={16} />A character at the required level</li><li><Icon name="Check" size={16} />Two-factor authentication is fine: we use a safe handover</li></ul></TabPanel>
-            <TabPanel value="reviews"><List aria-label="Reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List></TabPanel>
-          </Tabs>
-        </div>
-        <Card variant="surface" padding={5}>
-          <div className="og-stack og-stack--2xl og-sticky">
-            <div className="og-stack">
-              <p className="og-price og-price--lg">{money(unit * qty)}</p>
-              {qty > 1 && <p className="og-meta">{`${money(unit)} each`}</p>}
-            </div>
-            <div className="og-stack og-stack--lg">
               <SegmentedControl label="Difficulty" fullWidth size="sm" value={difficulty} onValueChange={setDifficulty} items={DIFFICULTY.map((d) => ({ value: d.value, label: d.label }))} />
               <RadioGroup title="How it is played" value={mode} onValueChange={setMode} options={MODES} />
               <CheckboxGroup title="Extras" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: e.label }))} />
               <NumberInput label="Quantity" min={1} max={10} value={qty} onValueChange={(v) => setQty(v ?? 1)} />
               <TextField label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
-            </div>
-            <div className="og-stack">
-              <Button variant="primary" size="lg" width="100%" label="Buy now" onClick={() => add(true)} />
-              <div className="og-row"><Button variant="secondary" label="Add to cart" onClick={() => add(false)} /><WishButton id={offer.id} /></div>
-            </div>
           </div>
-        </Card>
+          <Section title="About this offer">
+            <div className="og-art og-art--lg" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={48} />}</div>
+            <Tabs defaultValue="about">
+              <TabList label="Offer details"><Tab value="about">About</Tab><Tab value="requirements">Requirements</Tab><Tab value="reviews" counter={REVIEWS.length}>Reviews</Tab></TabList>
+                <TabPanel value="about">
+                  <div className="og-stack">
+                    <ul className="og-bullets">{offer.bullets.map((b) => <li key={b}><Icon name="Check" size={16} />{b}</li>)}</ul>
+                    <p className="og-text">A verified booster completes the content on your character. You can follow the progress in the order chat, and the money is released only when you confirm the result</p>
+                  </div>
+                </TabPanel>
+                <TabPanel value="requirements"><ul className="og-bullets"><li><Icon name="Check" size={16} />An active game subscription</li><li><Icon name="Check" size={16} />A character at the required level</li><li><Icon name="Check" size={16} />Two-factor authentication is fine: we use a safe handover</li></ul></TabPanel>
+                <TabPanel value="reviews"><List aria-label="Reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List></TabPanel>
+            </Tabs>
+          </Section>
+        </div>
+        <div className="og-stack og-sticky">
+          <Card variant="surface" padding={5}>
+            <div className="og-stack og-stack--xl">
+              <div className="og-stack">
+                <p className="og-price og-price--lg">{money(unit * qty)}</p>
+                {qty > 1 && <p className="og-meta">{`${money(unit)} each`}</p>}
+              </div>
+              <div className="og-stack">
+                <Button variant="primary" size="lg" width="100%" label="Buy now" onClick={() => add(true)} />
+                <div className="og-row"><Button variant="secondary" label="Add to cart" onClick={() => add(false)} /><WishButton id={offer.id} /></div>
+              </div>
+            </div>
+          </Card>
+          <Card variant="surface" padding={5}>
+            <div className="og-stack og-stack--lg">
+              <h2 className="og-h3">Trust and safety</h2>
+              <ul className="og-trust">
+                {TRUST.map(([icon, t, d]) => (
+                  <li key={t}><Icon name={icon} size={24} /><div className="og-stack og-stack--hair"><p className="og-trust__title">{t}</p><p className="og-meta">{d}</p></div></li>
+                ))}
+              </ul>
+            </div>
+          </Card>
+        </div>
       </div>
       {related.length > 0 && <Section title="Similar offers"><OfferListing offers={related} /></Section>}
       <Section title="Questions"><Faq /></Section>
