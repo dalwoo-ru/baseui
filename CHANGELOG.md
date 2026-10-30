@@ -2,7 +2,7 @@
 
 ## Overgear footer: a bigger logo
 
-- The logo in the footer is 32px high (was 28px).
+- The logo in the footer is 36px high (was 28px).
 
 ## Overgear footer: 14px text, white social buttons
 
