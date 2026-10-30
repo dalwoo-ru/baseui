@@ -280,7 +280,7 @@ export const RULES = [
   // ---------------------------------------------------------------- Design system
   {
     id: 'H6', category: 'H', level: 'should', title: 'Rhythm of the page, and what pulls close',
-    do: 'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container',
+    do: 'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it), and it is smaller than the gap above it. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container',
     dont: 'Do not put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to',
     why: 'One gap for everything makes related things drift apart; the page then needs manual corrections block by block',
     source: 'Design critique: spacing and rhythm; baseui Layout', check: 'tool', tool: 'tools/check-spacing.mjs',
@@ -559,7 +559,7 @@ export const AGENT_DEFAULTS = [
     title: 'Spacing',
     text: [
       'Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number',
-      'A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page',
+      'A heading is at most 60% of its font size from its content, 16 at least: a big heading never hangs far above what it names. A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page',
       'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`; the cards of a dense listing are 4 apart on a phone',
     ],
   },
