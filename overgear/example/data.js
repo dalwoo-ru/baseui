@@ -168,6 +168,13 @@ export const MORE_OFFERS = [
 ];
 
 OFFERS.push(...MORE_OFFERS);
+// a discount, the old price and the stock of an offer, fixed by its id (mock data)
+OFFERS.forEach((o) => {
+  const h = [...o.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  o.pct = [0, 10, 15, 20, 25, 30, 40][h % 7];
+  o.old = o.pct ? Math.round(o.price / (1 - o.pct / 100)) : 0;
+  o.left = h % 4 === 0 ? 3 + (h % 40) : 0;
+});
 export const offerOf = (id) => OFFERS.find((x) => x.id === id);
 
 export const REGIONS = ['EU', 'US'];
