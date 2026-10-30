@@ -250,6 +250,9 @@ export function Footer() {
         <PaymentLogos items={PAY_MAIN} />
         <Divider />
         <div className="og-row og-row--between">
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+            <filter id="og-tint" colorInterpolationFilters="sRGB"><feFlood style={{ floodColor: 'var(--baseui-Text-and-Icon-Secondary)' }} /><feComposite in2="SourceAlpha" operator="in" /></filter>
+          </svg>
           <img className="og-footer__logo" src={LOGO_FULL} alt="Overgear" />
           <ul className="og-social" aria-label="Social networks">
             {SOCIAL.map(([n, label, url]) => <li key={n}><a href={url} target="_blank" rel="noreferrer" aria-label={label}><span style={{ '--icon': `url(./assets/social/${n}.svg)` }} /></a></li>)}
@@ -270,7 +273,6 @@ export function Footer() {
           <p className="og-fine og-fine--dim">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
           <PaymentLogos items={PAY_BADGES} label="Security badges" />
         </div>
-        <p className="og-fine og-fine--dim">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
       </div>
     </footer>
   );

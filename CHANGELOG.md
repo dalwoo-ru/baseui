@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear footer: its own background, a tinted logo
+
+- The footer has no divider on top: it sits on the Secondary background, different from the page.
+- The logo in the footer is painted in Text-and-Icon-Secondary (an SVG filter, so it works for the linked picture); the social buttons are on Tertiary.
+- The line "A baseui example with mock data" is removed.
+
 ## Overgear footer follows the site's layout
 
 - Order as on the site: payment logos (8) in a row, a divider, the logo with the social icons (Facebook, Instagram, TikTok, YouTube, X; SVG saved in `overgear/example/assets/social/`, drawn in the text color through a mask), four columns with small uppercase headings, Other games in four columns, the full not-endorsed text, the copyright line with the SecureCode, Verified by Visa and PCI DSS badges on the right.
