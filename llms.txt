@@ -101,7 +101,7 @@
 - [Date Picker](docs/components/date-picker.md): A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come
 - [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline
 - [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red
-- [Number Input](docs/components/number-input.md): A text input for numbers
+- [Number Input](docs/components/number-input.md): A text input for numbers with a minus and a plus button. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel)
 - [OTP Input](docs/components/otp-input.md): A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced anim
 - [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red
 - [Rating](docs/components/rating.md): Collects a rating as stars. Only whole values can be chosen
@@ -121,6 +121,8 @@
 - [List Item](docs/components/list-item.md): A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text
 - [Pagination](docs/components/pagination.md): Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so 
 - [Popover](docs/components/popover.md): A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped b
+- [Product Listing](docs/components/product-listing.md): A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the defa
+- [Product Card](docs/components/product-card.md): The card of a product in a listing: a picture with a badge and a heart over it, the price, the title in two lines, the rating and one line of meta (for example 
 - [Progress Bar](docs/components/progress-bar.md): A linear progress indicator
 - [Rating Display](docs/components/rating-display.md): Shows a rating as stars, for example an average score. It cannot be changed
 - [Segmented Control](docs/components/segmented-control.md): A control for switching between a few exclusive options

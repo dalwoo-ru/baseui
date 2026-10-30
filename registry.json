@@ -845,6 +845,53 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "ProductCard",
+      "description": "The card of a product in a listing: a picture with a badge and a heart over it, the price, the title in two lines, the rating and one line of meta (for example how many were sold)",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ProductCard.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ProductCard.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "product-listing",
+      "type": "registry:ui",
+      "title": "ProductListing",
+      "description": "A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a \"Show more\" button (the default), an endless scroll or pagination, by setting",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/product-card.json",
+        "https://baseuikit.vercel.app/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ProductListing.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ProductListing.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "progress-bar",
       "type": "registry:ui",
       "title": "ProgressBar",

@@ -85,6 +85,7 @@ export default [
       { title: 'List', file: N('List'), lead: 'A vertical list of rows with an optional title and divider. Text, titles and dividers line up with the content edge; hover reaches beyond it', children: [{ title: 'List Item', file: N('ListItem'), lead: 'A row with an icon or avatar, text, details and a control: the Avatar, Switch, Checkbox and Badge of the design system' }] },
       { title: 'Pagination', file: N('Pagination') },
       { title: 'Popover', file: N('Popover') },
+      { title: 'Product Listing', file: N('ProductListing'), lead: 'A listing of products: cards that take the whole width of a row, whole rows, then Show more, an endless scroll or pagination by setting', children: [{ title: 'Product Card', file: N('ProductCard') }] },
       { title: 'Progress Bar', file: N('ProgressBar') },
       { title: 'Rating Display', file: N('RatingDisplay'), lead: 'Stars that show a rating, such as an average score' },
       { title: 'Segmented Control', file: N('SegmentedControl') },

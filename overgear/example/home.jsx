@@ -9,7 +9,7 @@ import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { Page, Section, GameTile, GameChip, OfferTile, Stars, useColumns } from './ui.jsx';
+import { Page, Section, GameTile, GameChip, OfferListing, Stars } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
@@ -60,18 +60,6 @@ function Orders({ start }) {
   return <span className={`og-orders${bump ? ' is-bump' : ''}`}>{text.toLocaleString('en-US')}</span>;
 }
 
-/** "Show more": a first batch, then a batch at a time after a short load that shows skeletons in the places of the tiles to come. */
-function useShowMore(total, first, step, resetKey) {
-  const [count, setCount] = useState(first);
-  const [loading, setLoading] = useState(false);
-  useEffect(() => { setCount(first); setLoading(false); }, [resetKey, first]);
-  useEffect(() => {
-    if (!loading) return undefined;
-    const t = setTimeout(() => { setCount((c) => Math.min(total, c + step)); setLoading(false); }, 800);
-    return () => clearTimeout(t);
-  }, [loading, total, step]);
-  return { shown: Math.min(count, total), loading, more: () => setLoading(true), done: count >= total, coming: Math.min(step, total - count) };
-}
 
 /** Which icon plays now: one after another every few seconds, unless the animations are off. */
 function useTakeTurns(count, every = 3600) {
@@ -114,11 +102,14 @@ export function Home() {
     for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) out.push(l[i]);
     return out;
   })();
-  // Popular products never end: the same products come again
-  const dealsMore = useShowMore(Infinity, 8, 8, category);
-  // the listing always ends a row: the number of cards is a multiple of the number of columns
-  const [gridRef, cols] = useColumns();
-  const rows = (n) => Math.ceil(n / cols) * cols;
+  // Popular products never end: the same products come again, a few rows at a time
+  const [loaded, setLoaded] = useState(20);
+  const [loadingMore, setLoadingMore] = useState(false);
+  useEffect(() => { setLoaded(20); }, [category]);
+  const loadMore = () => {
+    setLoadingMore(true);
+    setTimeout(() => { setLoaded((n) => n + 20); setLoadingMore(false); }, 700);
+  };
   return (
     <Page>
       <div className="og-hero">
@@ -157,13 +148,7 @@ export function Home() {
             options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
           />
         </Bleed>
-        <div className="og-stack og-stack--snug">
-          <Bleed className="og-listing"><div className="og-grid og-grid--tiles" ref={gridRef} aria-busy={dealsMore.loading || undefined}>
-            {Array.from({ length: rows(dealsMore.shown) }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}
-            {dealsMore.loading && Array.from({ length: rows(dealsMore.shown + dealsMore.coming) - rows(dealsMore.shown) }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
-          </div></Bleed>
-          <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />
-        </div>
+        <OfferListing offers={Array.from({ length: loaded }, (_, i) => ({ ...products[i % products.length], listKey: `${category}-${i}` }))} hasMore loading={loadingMore} onLoadMore={loadMore} />
       </Section>
       <Section title="How it works">
         <ol className="og-steps">

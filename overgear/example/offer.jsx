@@ -17,7 +17,7 @@ import { useToast } from '../../src/components/Toast.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf } from './data.js';
-import { Page, Section, OfferTile, Stars, WishButton } from './ui.jsx';
+import { Page, Section, OfferListing, Stars, WishButton } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -92,7 +92,7 @@ export function Offer({ id }) {
           </div>
         </Card>
       </div>
-      {related.length > 0 && <Section title="Similar offers"><Bleed className="og-listing"><div className="og-grid og-grid--tiles">{related.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed></Section>}
+      {related.length > 0 && <Section title="Similar offers"><OfferListing offers={related} /></Section>}
       <Section title="Questions"><Faq /></Section>
     </Page>
   );

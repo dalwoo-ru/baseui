@@ -228,6 +228,14 @@ export const RULES = [
     signals: ['remove the header', 'remove the footer', 'stretch the block', 'remove the recommendations'],
   },
   {
+    id: 'U13', category: 'U', level: 'should', title: 'Product listings',
+    do: 'Lay products in a ProductListing of ProductCards: the cards take the whole width of a row, the columns reflow, and the listing always shows whole rows (only the last row may be short, when there is nothing more). After the first rows put a "Show more" button (the default) or an endless scroll, chosen by setting',
+    dont: 'Do not lay product cards in a grid of your own, leave a row half full while more products are coming, or paginate by default: pagination is a setting and is not used unless it is asked for',
+    why: 'A row with a hole at its end looks like a mistake, and a page number is a place people have to remember',
+    source: 'Marketplace patterns: listing, load more', check: 'tool', tool: 'tools/check-spacing.mjs',
+    signals: ['listing of products', 'catalog of items', 'show more', 'infinite scroll', 'pagination in the listing'],
+  },
+  {
     id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
     do: 'Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb',
     dont: 'Do not recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link',

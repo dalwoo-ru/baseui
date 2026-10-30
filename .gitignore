@@ -49,6 +49,8 @@ src/components/NumberInput.js
 src/components/OtpInput.js
 src/components/Pagination.js
 src/components/Popover.js
+src/components/ProductCard.js
+src/components/ProductListing.js
 src/components/ProgressBar.js
 src/components/Radio.js
 src/components/RadioGroup.js
@@ -116,6 +118,8 @@ src/stories/NumberInput.stories.js
 src/stories/OtpInput.stories.js
 src/stories/Pagination.stories.js
 src/stories/Popover.stories.js
+src/stories/ProductCard.stories.js
+src/stories/ProductListing.stories.js
 src/stories/ProgressBar.stories.js
 src/stories/Radio.stories.js
 src/stories/RadioGroup.stories.js

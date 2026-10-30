@@ -65,6 +65,14 @@ export const USAGE = {
     do: ['Use it for a region of a page: a settings panel, a form group, a sidebar part', 'Pair it with a heading and a Stack'],
     dont: ['Use a Card when you mean a page region'],
   },
+  ProductCard: {
+    do: ['Use it for every product of a listing: a picture, the price, a title of two lines, the rating and one line of meta', 'Give the heart through `favorite` when the product can be kept', 'Put it inside a ProductListing, which lays the cards in rows'],
+    dont: ['Make a second card for the products of another page: the listing has one card', 'Add more lines to it (a description, three badges): a listing is scanned, not read'],
+  },
+  ProductListing: {
+    do: ['Let the cards take the whole width of a row: the columns reflow and the listing always shows whole rows', 'Use `more="button"` (the default) or `more="infinite"`; use pagination only when it is asked for', 'Set `hasMore`, `onLoadMore` and `loading` when the products come from a server'],
+    dont: ['Leave a gap at the end of a row, or end a loaded part in the middle of a row', 'Use pagination by default', 'Lay the cards in a grid of your own: use the listing'],
+  },
   Group: { do: ['Use it for a heading with its content: the heading sits tight (8px) to what it names', 'Put the content in one block and let the Stack around the groups set the distance between them'], dont: ['Space a heading from its content as far as from the block above', 'Pull a block closer with a negative margin: put it in the same Group'] },
   Bleed: { do: ['Use it for a row of tags, a scroller or a listing that must reach the screen edges', 'Keep the first item on the edge of the text: the padding stays inside', 'Use `outset` when only a card background should reach out and the picture keeps the edge'], dont: ['Write a negative margin for it by hand', 'Use it for text, which must keep its margin'] },
   Stack: {

@@ -1,6 +1,7 @@
 // Small shared pieces of the Overgear example, built from the baseui components.
-import { Children, useState, useRef, useEffect } from '../../src/react.js';
+import { Children, useState } from '../../src/react.js';
 import { ClickableCard } from '../../src/components/Card.jsx';
+import { ProductListing } from '../../src/components/ProductListing.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { RatingDisplay } from '../../src/components/Rating.jsx';
@@ -94,52 +95,29 @@ export function WishButton({ id, compact }) {
   return <IconButton variant="ghost" size={compact ? 'xsm' : 'md'} label={on ? 'Remove from favorites' : 'Add to favorites'} icon={icon} onClick={(e) => { e.stopPropagation(); setMove(on ? 'off' : 'on'); store.toggleWish(id); }} />;
 }
 
-/** A listing item with the heart over its picture. The heart is a button of its own, so it sits next to the card, not inside it. */
-function Wished({ id, inset, children }) {
-  return (
-    <div className="og-wished" style={{ '--og-wish-inset': inset }}>
-      {children}
-      <span className="og-wished__btn"><WishButton id={id} compact /></span>
-    </div>
-  );
+/** The props of a ProductCard for an offer (the card of the design system), with the heart of the favorites. */
+export function offerProps(o, store, key = o.id) {
+  const game = gameOf(o.game);
+  return {
+    id: key,
+    title: o.title,
+    price: money(o.price),
+    image: o.image,
+    imageAlt: `${game.name}: ${o.title}`,
+    badge: o.badge,
+    badgeVariant: BADGE_VARIANT[o.badge] || 'secondary',
+    rating: o.rating,
+    meta: `${sold(o.sold)} sold`,
+    onClick: () => go(`/offer/${o.id}`),
+    favorite: { active: store.wishlist.includes(o.id), onToggle: () => store.toggleWish(o.id) },
+  };
 }
 
-/** A marketplace tile: a square picture with the badge over it, the price, the title in two lines, the rating and the time. Two to a row on a phone. */
-export function OfferTile({ offer }) {
-  const game = gameOf(offer.game);
-  return (
-    <Wished id={offer.id} inset="var(--baseui-spacing-3)">
-    <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
-      <span className="og-tile-offer">
-        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art && !offer.image ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
-          {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : offer.art ? <img className="og-tile-offer__object" src={EMOJI(offer.art)} alt="" loading="lazy" draggable="false" /> : <Icon name="Image01" size={32} />}
-          {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
-        </span>
-        <span className="og-tile-offer__body" data-spacing-ignore="">
-          <span className="og-price og-price--sm">{money(offer.price)}</span>
-          <span className="og-tile-offer__title">{offer.title}</span>
-          <span className="og-tile-offer__meta"><span className="og-tile-offer__rate"><Icon name="Star01" size={16} filled />{offer.rating.toFixed(1)}</span><span className="og-meta">{`${sold(offer.sold)} sold`}</span></span>
-        </span>
-      </span>
-    </ClickableCard>
-    </Wished>
-  );
+/** The offers as a listing of the design system: whole rows, "Show more" after the first two (the setting of the example). */
+export function OfferListing({ offers, ...rest }) {
+  const store = useStore();
+  return <ProductListing items={offers.map((o, i) => offerProps(o, store, o.listKey ?? `${o.id}~${i}`))} {...rest} />;
 }
 
 export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;
 
-/** The number of columns of a grid (the ref goes on the grid): a listing ends a row when its cards are a multiple of it. */
-export function useColumns(initial = 2) {
-  const ref = useRef(null);
-  const [cols, setCols] = useState(initial);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const read = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(' ').length));
-    read();
-    const ro = new ResizeObserver(read);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return [ref, cols];
-}

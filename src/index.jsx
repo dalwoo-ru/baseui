@@ -20,6 +20,8 @@ export { NumberInput } from './components/NumberInput.jsx';
 export { OtpInput } from './components/OtpInput.jsx';
 export { Navbar, BottomBar } from './components/MobileNavigation.jsx';
 export { Pagination } from './components/Pagination.jsx';
+export { ProductCard } from './components/ProductCard.jsx';
+export { ProductListing, useColumns } from './components/ProductListing.jsx';
 export { Popover } from './components/Popover.jsx';
 export { ProgressBar } from './components/ProgressBar.jsx';
 export { SegmentedControl } from './components/SegmentedControl.jsx';

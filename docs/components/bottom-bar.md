@@ -10,6 +10,7 @@ The bar at the bottom of a mobile screen for switching sections
 
 - Use 2–6 top-level destinations, each with an icon and a short label
 - Use a filled icon for the active one
+- Render it outside the padded page, across the whole width of the screen
 
 **Don't**
 

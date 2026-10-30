@@ -1,5 +1,11 @@
 # Changelog
 
+## Product Card and Product Listing
+
+- New components. **ProductCard**: the card of a product in a listing (a 4:5 picture with a badge and a heart over it, the price in bold, a title of two lines, the rating and one line of meta); the heart is `favorite={{ active, onToggle }}` and plays a short move when it is tapped. **ProductListing**: the listing of the cards: they take the whole width of a row (the columns reflow), and the listing always shows whole rows, also while more products are loading (the cards that would start a new row wait). After the first `rows` it shows `more="button"` (Show more, the default), `more="infinite"` (an endless scroll) or `more="pagination"` (not used unless it is asked for). `hasMore`, `onLoadMore` and `loading` serve the products that come from a server; `useColumns` gives the number of columns of a grid.
+- Rule **U13** (product listings) with a check in `tools/spacing-balance.js` (`rows`: a listing that shows a row with a gap at its end while more products are coming). Usage, stories, documentation, types and registry are there.
+- The Overgear example uses them everywhere: the home page (Popular products, endless products with a Show more), the game page, the search, the favorites and the similar offers; its own tile, heart and grid are gone. The game page has no pagination now.
+
 ## Overgear game page: chips instead of tabs, no menu, no heading
 
 - The game versions are toggle chips (a row that scrolls out to the edges) instead of tabs; the menu of the services on the left and the heading above the offers ("Hot offers") are gone, on a desktop and on a phone. The listing is under the chips with the sort.

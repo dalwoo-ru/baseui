@@ -8,6 +8,7 @@ Containers that arrange content with consistent spacing
 
 **Do**
 
+- Use `relation` (tight, related, group, section) for the gap when the blocks belong together to a degree; use `gap` for a number of the scale
 - Use `gap` for the space between items, never margins on the children
 - Let items flow with `wrap` when they do not fit
 
@@ -21,6 +22,7 @@ Containers that arrange content with consistent spacing
 | --- | --- | --- | --- |
 | `direction` | `'row' \| 'column'` | `'column'` | Main axis |
 | `gap` | `number` | `4` | Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px |
+| `relation` | `'tight' \| 'related' \| 'group' \| 'section'` | — | The gap by how closely the blocks belong together (8 / 16 / 24 / 40px); it replaces `gap` |
 | `align` | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'` | — | Cross-axis alignment |
 | `justify` | `'start' \| 'center' \| 'end' \| 'between' \| 'around'` | — | Main-axis distribution |
 | `wrap` | `boolean` | `false` | Allow items to wrap |
@@ -28,7 +30,9 @@ Containers that arrange content with consistent spacing
 
 ## Examples
 
+- Bleed Row
 - Horizontal Stack
+- Relation
 - Vertical Stack
 
 Live page: https://baseuikit.vercel.app/#/components/layout

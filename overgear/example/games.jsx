@@ -24,7 +24,7 @@ import { Bleed } from '../../src/components/Layout.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
-import { Page, PageHead, Section, GameTile, OfferTile, Stars, useColumns } from './ui.jsx';
+import { Page, PageHead, Section, GameTile, OfferListing, Stars } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 /** All games, filtered by the category tab of the header and by a name. */
@@ -51,7 +51,7 @@ export function SearchResults({ q = '' }) {
     <Page>
       <PageHead title={q ? `Results for “${q}”` : 'Search'} meta={`${games.length} games, ${offers.length} offers`} />
       {games.length > 0 && <Section title="Games"><div className="og-grid og-grid--games">{games.map((g) => <GameTile key={g.slug} game={g} />)}</div></Section>}
-      {offers.length > 0 && <Section title="Offers"><Bleed className="og-listing"><div className="og-grid og-grid--tiles">{offers.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed></Section>}
+      {offers.length > 0 && <Section title="Offers"><OfferListing offers={offers} /></Section>}
       {!games.length && !offers.length && <Status status="neutral" title="Nothing found" description="Check the spelling or try a game name" actionLabel="All games" actionVariant="secondary" onAction={() => go('/games')} />}
     </Page>
   );
@@ -94,10 +94,6 @@ export function Game({ slug, service = 'hot' }) {
   }
   let list = OFFERS.filter((o) => service === 'hot' ? !!o.badge : o.service === service);
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
-  const [gridRef, cols] = useColumns();
-  const per = cols * 2;   // two whole rows a page
-  const pages = Math.max(1, Math.ceil(list.length / per));
-  const shown = list.slice((page - 1) * per, page * per);
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service">
@@ -110,8 +106,7 @@ export function Game({ slug, service = 'hot' }) {
           <div className="og-row og-row--between">
             <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
           </div>
-          {shown.length ? <Bleed className="og-listing"><div className="og-grid og-grid--tiles" ref={gridRef}>{shown.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed> : <Status status="neutral" title="No offers here yet" description="Choose another service" />}
-          {pages > 1 && <Pagination page={page} total={pages} onPageChange={setPage} />}
+          {shown.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Choose another service" />}
         </div>
       </div>
       <Section title="Questions about boosting"><Faq /></Section>

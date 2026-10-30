@@ -1676,6 +1676,127 @@ export interface PopoverProps {
 /** A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container */
 export function Popover(props: PopoverProps): ReactElement | null;
 
+export interface ProductCardProps {
+  /**
+   * Name of the product, two lines at most
+   */
+  title?: string;
+  /**
+   * Price, in bold
+   */
+  price?: ReactNode;
+  /**
+   * Picture url; it fills the 4:5 area. Without it the fallback icon is shown
+   */
+  image?: string;
+  /**
+   * Alternative text of the picture (empty when the title says the same)
+   * @default ''
+   */
+  imageAlt?: string;
+  /**
+   * Icon of the catalog shown when there is no picture
+   * @default 'Image01'
+   */
+  fallbackIcon?: string;
+  /**
+   * A mark over the top left corner of the picture: Sale, Hot offer
+   */
+  badge?: string;
+  /**
+   * Color of the badge
+   * @default 'secondary'
+   */
+  badgeVariant?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
+  /**
+   * Rating, shown with a star
+   */
+  rating?: number;
+  /**
+   * The line on the right of the rating: sold, delivery time
+   */
+  meta?: ReactNode;
+  /**
+   * The heart over the top right corner of the picture: filled when active; tapping it plays a short move
+   */
+  favorite?: { active?: boolean, onToggle?: (active: boolean) => void, label?: string };
+  /**
+   * Opens the product
+   */
+  onClick?: () => void;
+  /**
+   * Opens the product as a link
+   */
+  href?: string;
+  /**
+   * Accessible name of the card (the title by default)
+   */
+  label?: string;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** The card of a product in a listing: a picture with a badge and a heart over it, the price, the title in two lines, the rating and one line of meta (for example how many were sold) */
+export function ProductCard(props: ProductCardProps): ReactElement | null;
+
+export interface ProductListingProps {
+  /**
+   * The products: the props of a ProductCard (or what `renderItem` takes); an `id` is the key
+   */
+  items?: Array<object>;
+  /**
+   * Draws a card; by default a ProductCard with the props of the item
+   */
+  renderItem?: (item: any,index: any) => ReactNode;
+  /**
+   * What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Pagination is not used unless it is asked for
+   * @default 'button'
+   */
+  more?: 'button' | 'infinite' | 'pagination';
+  /**
+   * How many rows are shown at first, and how many come at a time
+   * @default 2
+   */
+  rows?: number;
+  /**
+   * More products can be loaded: with `onLoadMore`, and until they come the cards that would start a new row wait
+   * @default false
+   */
+  hasMore?: boolean;
+  /**
+   * Called when the listing needs more products than it has
+   */
+  onLoadMore?: () => void;
+  /**
+   * Loading: skeletons of the next rows are shown, and the button waits
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Pagination: the current page
+   */
+  page?: number;
+  /**
+   * Pagination: called with the new page
+   */
+  onPageChange?: (page: number) => void;
+  /**
+   * The label of the button
+   * @default 'Show more'
+   */
+  moreLabel?: string;
+  /**
+   * Accessible name of the list
+   * @default 'Products'
+   */
+  label?: string;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the default), an endless scroll or pagination, by setting */
+export function ProductListing(props: ProductListingProps): ReactElement | null;
+
 export interface ProgressBarProps {
   /**
    * Progress from 0 to 100; omit for indeterminate
@@ -2837,6 +2958,7 @@ export interface TooltipProps {
 /** A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way */
 export function Tooltip(props: TooltipProps): ReactElement | null;
 
+export function useColumns(...args: any[]): any;
 export function useToast(...args: any[]): any;
 export interface VStackProps {
   /**

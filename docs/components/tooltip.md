@@ -19,7 +19,7 @@ A short hint on hover or focus. It is never shown on a touch screen (no hover th
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `content` | `ReactNode` | — | Hint text |
-| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Side it appears on |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'top'` | Side it appears on; the opposite side is used when there is no room in the window, and it is kept inside the window |
 | `delay` | `number` | `300` | Show delay, ms |
 | `children` | `ReactElement` | — | Trigger element (receives `aria-describedby`) |
 

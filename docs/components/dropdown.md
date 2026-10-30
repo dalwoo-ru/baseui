@@ -20,13 +20,14 @@ The list that opens under a Selector or a Typeahead
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `trigger` | `ReactNode \| (props) => ReactElement` | — | What opens the menu; a render function receives the trigger props. Default: an Open button |
+| `trigger` | `ReactElement \| (props) => ReactElement` | — | What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button |
 | `options` | `Array<{ value; label; details?; icon?; avatar?; subitem?; disabled? } \| { type: 'group'; label } \| { type: 'divider' }>` | — | Items, group titles and dividers |
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
 | `onValueChange` | `(value) => void` | — | Called when the selection changes |
 | `multiple` | `boolean` | `false` | Several items can be selected; the menu stays open |
 | `selectAll` | `boolean` | `false` | Multiple only: a "Select all" / "Remove all" row above the items |
+| `selectable` | `boolean` | `true` | Whether the list shows what is chosen: a check mark column is reserved at the end of every row. false for a menu of actions: no column, so the details of a row stand at the right edge |
 | `open` | `boolean` | — | Open state (controlled) |
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean) => void` | — | Called when it opens or closes |

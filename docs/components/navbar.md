@@ -9,10 +9,12 @@ The bar at the top of a mobile screen
 **Do**
 
 - Use a short title; put the back button on the left and the actions on the right
+- Render it outside the padded page, so it spans the whole width of the screen at the top
 
 **Don't**
 
 - Put more than two or three actions in it: group them in a menu
+- Put it inside a container with side padding: it turns into a narrow strip
 
 ## Props
 

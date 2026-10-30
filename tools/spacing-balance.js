@@ -17,6 +17,7 @@
 //   pull       a block is pulled closer with a negative margin: it belongs to another group, so put it in the group it belongs to (Group,
 //              Stack relation); a row that must reach the screen edges is a Bleed, which is the only block allowed a negative margin
 //   drift      a heading is too far from the content it names: the gap below it is bigger than 60% of its font size (16 at least), so it falls off
+//   rows       a product listing that shows a row with a gap at its end while more products are coming (it must show whole rows)
 //   bar        a top or bottom bar that does not span the width of the screen: it sits inside a padded container, so put it outside
 //   phone      on a phone (under 768px wide) the gap between two blocks is bigger than a section gap (40px): the page needs a shorter rhythm
 // For a group the suggestion is the gap to use between groups: the inner gap plus a step, on the 4px grid.
@@ -199,6 +200,15 @@ export function spacingBalance(root = document.body) {
     const below = nb.top - bottom;
     const limit = Math.max(16, Math.round((fs * 0.6) / 4) * 4);
     if (below > limit + 5) out.push({ kind: 'drift', element: h, selector: label(h), gap: Math.round(below), around: `${limit}`, suggestion: `${inGaps(limit)} at most below a ${Math.round(fs)}px heading (Group, Stack relation="related")` });
+  }
+  // a listing shows whole rows: while more may come, the number of cards is a multiple of the columns
+  for (const l of root.querySelectorAll('[data-slot="product-listing"][data-has-more]')) {
+    if (l.closest('[data-spacing-ignore]') || !visible(l)) continue;
+    const grid = l.querySelector('[role="list"]');
+    if (!grid) continue;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const count = grid.querySelectorAll('[role="listitem"]').length;
+    if (count % cols !== 0) out.push({ kind: 'rows', element: l, selector: label(l), gap: count, around: `${cols}`, suggestion: 'show a multiple of the columns while more products are coming' });
   }
   // a bar of the screen (Navbar, BottomBar) spans the whole width: inside a padded page it is a narrow strip with the edges eaten
   for (const el of root.querySelectorAll('.bui-navbar:not(.bui-navbar--floating), .bui-bottombar:not(.bui-bottombar--floating)')) {

@@ -84,7 +84,7 @@ a { color: inherit; }
   .og-split, .og-split--right { display: contents; }
   .og-sticky { position: static; }
 }
-.og-grid > .bui-card, .og-scroller > .bui-card, .og-grid > .og-wished, .og-scroller > .og-wished, .og-wished > .bui-card { height: 100%; }
+.og-grid > .bui-card, .og-scroller > .bui-card { height: 100%; }
 
 .og-stack--2xl { gap: var(--baseui-spacing-10); }
 .og-cart { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--baseui-spacing-6); }
@@ -120,29 +120,17 @@ a { color: inherit; }
 [data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-white); }
 
 /* marketplace tiles: two to a row on a phone, more on a wide screen */
-.og-grid--tiles { --og-min: 200px; gap: var(--baseui-spacing-2); }
-.og--mobile .og-grid--tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.og-tile-offer { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); min-width: 0; }
-.og-tile-offer__art { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--baseui-radius-xl); display: grid; place-items: center; background: var(--baseui-Background-Tertiary); color: var(--baseui-Text-and-Icon-Primary); }
-.og-tile-offer__badge { position: absolute; top: var(--baseui-spacing-2); left: var(--baseui-spacing-2); }
-.og-tile-offer__body { display: flex; flex-direction: column; gap: var(--baseui-spacing-1); padding: var(--baseui-spacing-1) var(--baseui-spacing-1) var(--baseui-spacing-2); min-width: 0; }
-.og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-weight: 700; font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
-.og-tile-offer__title { font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; text-align: start; }
-.og-tile-offer__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--baseui-spacing-2); white-space: nowrap; font: var(--baseui-Typography-Text-14-Regular); }
-.og-tile-offer__meta .og-meta { overflow: hidden; text-overflow: ellipsis; }
-.og-tile-offer__rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Primary); }
+.og--mobile .og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-weight: 700; font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
 .og--mobile .og-footer { padding-bottom: calc(var(--og-bottom) + var(--baseui-spacing-8)); padding-top: var(--baseui-spacing-8); }
 
 /* skeletons of the tiles that are loading: the shape of the tile to come */
 .og-skel { width: 100%; }
 .og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
-.og-skel--deal { aspect-ratio: 3 / 5; border-radius: var(--baseui-radius-2xl); }
 
 .og-section--close { gap: var(--baseui-spacing-3); }
 .og-title-ico { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-title-ico img { width: 1.1em; height: 1.1em; display: block; }
 
-.og-tile-offer__art img, .og-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .og-art { position: relative; overflow: hidden; }
 
 /* the games block: two rows of light tiles of different widths that scroll sideways together, out to the edges of the page */
@@ -154,15 +142,8 @@ a { color: inherit; }
 .og-wrap { --og-pad: var(--baseui-spacing-6); --bui-page-pad: var(--og-pad); }
 .og--mobile .og-wrap { --og-pad: var(--baseui-spacing-4); }
 /* a product that is a 3D object stands on the color of its game */
-.og-tile-offer__art[data-object] { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c, #6a72ff) 55%, transparent) 0, transparent 70%), var(--baseui-Background-Tertiary); }
-.og-tile-offer__art[data-tone="red"] { --c: #e0483f; } .og-tile-offer__art[data-tone="orange"] { --c: #e8903a; } .og-tile-offer__art[data-tone="green"] { --c: #3fae6a; } .og-tile-offer__art[data-tone="pink"] { --c: #d65aa8; } .og-tile-offer__art[data-tone="blue-light"] { --c: #3fa4dd; }
-.og-tile-offer__art img.og-tile-offer__object { inset: 12%; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%)); }
 
 /* the pictures of the tiles line up with the page edge (and the tags), the card background reaches out by its padding; the tiles are 4px apart */
-.og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { gap: var(--baseui-spacing-1); }
-/* a listing: on a phone the card backgrounds reach out by their padding, so the pictures stand on the edge of the text */
-.og .og-listing { --bui-bleed: 0px; }
-.og--mobile .og-listing { --bui-bleed: var(--baseui-spacing-2); }
 
 
 /* the tags scroll sideways in one row, out to the edges of the screen */
@@ -179,13 +160,8 @@ a { color: inherit; }
 /* a page that is one block (a login prompt, an empty cart) takes the whole screen above the bottom bar and centers it */
 .og--mobile .og-page--fill { min-height: calc(100svh - var(--og-bottom)); padding-bottom: var(--og-bottom); justify-content: center; }
 
-/* the heart of a listing item: a 24px white heart over the top right corner of the picture, drawn with a thin dark edge instead of a plate */
-.og-wished { position: relative; min-width: 0; }
-.og-wished__btn { position: absolute; top: var(--og-wish-inset); right: var(--og-wish-inset); z-index: 1; display: grid; color: #fff; }
-.og-wished__btn .bui-button { background: none; color: #fff; }
-.og-wished__btn svg { filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.75)) drop-shadow(0 0 1px rgb(0 0 0 / 0.5)); }
 
-/* the heart plays a move when it is tapped: a pop when it fills, a quiet shrink when it empties */
+/* the heart of the offer page plays a move when it is tapped */
 .og-heart { display: inline-grid; place-items: center; }
 .og-heart.is-on { animation: og-heart-on var(--baseui-duration-500) var(--baseui-ease-out); }
 .og-heart.is-off { animation: og-heart-off var(--baseui-duration-300) var(--baseui-ease-out); }

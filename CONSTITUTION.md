@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 57 rules in 6 groups (35 must, 22 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -261,6 +261,14 @@ A person can finish what they came for, without guessing
 - **Why:** A tab is a place of its own; an empty state is for one next step
 - **Source:** Mobile patterns: tab bar; Material and HIG navigation; needs a review
 - **Requests that lead here:** remove the header; remove the footer; stretch the block; remove the recommendations
+
+### U13 Product listings (should)
+
+- **Do:** Lay products in a ProductListing of ProductCards: the cards take the whole width of a row, the columns reflow, and the listing always shows whole rows (only the last row may be short, when there is nothing more). After the first rows put a "Show more" button (the default) or an endless scroll, chosen by setting
+- **Don't:** lay product cards in a grid of your own, leave a row half full while more products are coming, or paginate by default: pagination is a setting and is not used unless it is asked for
+- **Why:** A row with a hole at its end looks like a mistake, and a page number is a place people have to remember
+- **Source:** Marketplace patterns: listing, load more; found by a script (`tools/check-spacing.mjs`)
+- **Requests that lead here:** listing of products; catalog of items; show more; infinite scroll; pagination in the listing
 
 ## Hierarchy and layout
 

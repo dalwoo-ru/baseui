@@ -13,7 +13,7 @@ import { usePrefs } from './prefs.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
-import { Page, PageHead, OfferTile } from './ui.jsx';
+import { Page, PageHead, OfferListing } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
@@ -95,7 +95,7 @@ export function Account({ tab, onLogin }) {
         ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'wishlist' && (
-        <Bleed className="og-listing"><div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed>
+        <OfferListing offers={wished} />
       )}
       {tab === 'settings' && (
         <Card variant="surface" padding={5}>
