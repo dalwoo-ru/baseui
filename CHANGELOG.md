@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: no breadcrumbs in the cart
+
+- The cart has no breadcrumbs, as the other screens of the bottom bar.
+
 ## The bars of a screen span the whole width
 
 - Step two of the Overgear catalog rendered its Navbar inside the padded page, so it was a narrow strip with the edges eaten. It is now rendered outside it, as the header is.

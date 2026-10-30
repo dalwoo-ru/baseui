@@ -50,7 +50,7 @@ export function Cart() {
   const apply = () => { const ok = code.trim().toUpperCase() === 'WELCOME10'; setBad(!ok && !!code); store.setPromo(ok ? 'WELCOME10' : ''); };
   return (
     <Page>
-      <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Cart' }]} title="Cart" />
+      <PageHead title="Cart" />
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--lg">
           <Card variant="surface" padding={5}>
