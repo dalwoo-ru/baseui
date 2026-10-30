@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: a colored mark in the phone header
+
+- The phone header shows the mark of the desktop logo in its colors: the full logo picture is cropped by CSS to the mark in the square, the name is hidden (no separate picture is needed).
+
 ## Overgear: fix the header broken by a class name clash
 
 - The new wrapper of the home page's upper part had the class `og-top`, which the header already used: the header stacked in a column. The wrapper is now `og-lead`.

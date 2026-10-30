@@ -16,9 +16,7 @@ import { CatalogColumns } from './catalog.jsx';
 import { go, href } from './util.js';
 import { GAMES } from './data.js';
 
-// the logo of the real service, linked from its server (not copied)
-const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
-// the logo with the name, for the desktop header: the same, linked
+// the logo of the real service, linked from its server (not copied); the phone header shows only its mark (cropped by CSS)
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 
 // brand marks of the three ways to sign in, drawn small and flat
@@ -186,7 +184,7 @@ export function MobileHeader({ route, onLogin }) {
       <div className="og-wrap">
         <div className="og-top">
           <a className="og-brand" href={href('/')}>
-            <span className="og-brand__mark" aria-hidden="true"><img src={LOGO} alt="" width="24" height="26" /></span>
+            <span className="og-brand__mark" aria-hidden="true"><span className="og-brand__crop"><img src={LOGO_FULL} alt="" width="145" height="32" /></span></span>
           </a>
           <Search query={route.query.q} />
           {!store.user && <div className="og-actions"><Account onLogin={onLogin} /></div>}

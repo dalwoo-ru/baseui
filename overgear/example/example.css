@@ -115,7 +115,9 @@ a { color: inherit; }
 
 /* the logo is a picture of the real service, shown in its own colors */
 .og-brand__full { display: block; height: 32px; width: auto; }
-.og-brand__mark img { display: block; width: 24px; height: auto; }
+/* the mark of the full logo, cropped: the box shows the first 29 of its 145 pixels (scaled to 28px high) and hides the name */
+.og-brand__crop { display: block; width: 25px; height: 28px; overflow: hidden; }
+.og-brand__crop img { display: block; height: 28px; width: auto; max-width: none; }
 
 /* marketplace tiles: two to a row on a phone, more on a wide screen */
 .og--mobile .og-price--sm { font: var(--baseui-Typography-Text-20-Semi-Bold); font-weight: 700; font-family: var(--baseui-Typography-Headline-Font-Family); margin: 0; }
