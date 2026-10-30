@@ -2,7 +2,7 @@
 
 ## Overgear: the game cards take a little of the colour of the game
 
-- The cards of the games block are tinted with the tone of the game (16%), so each one reads a bit in its own colour.
+- The cards of the games block are tinted (16%) with the main colour of the cover picture, worked out once and kept in `COVER_TINT`, so each card matches its picture.
 
 ## Overgear: the listing runs to the edges of the screen
 
