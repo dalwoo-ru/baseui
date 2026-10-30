@@ -197,7 +197,7 @@ a { color: inherit; }
 
 /* a desktop: the headings of the sections are one size up (24 to 28); the tag on a game tile stands at the bottom left, under the name */
 .og:not(.og--mobile) .og-h2 { font: var(--baseui-Typography-Header-28); font-family: var(--baseui-Typography-Headline-Font-Family); }
-.og-gchip__tag { position: absolute; left: var(--baseui-spacing-3); bottom: var(--baseui-spacing-3); z-index: 1; }
+.og-gchip__tag { display: flex; position: absolute; left: var(--baseui-spacing-3); bottom: var(--baseui-spacing-3); z-index: 1; }
 
 /* the home page on a desktop: the main blocks are 48px apart, a little more air than the other pages */
 .og:not(.og--mobile) .og-page--roomy { gap: var(--baseui-spacing-12); }

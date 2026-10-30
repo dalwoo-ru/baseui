@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: the Popular tag has equal margins
+
+- The Popular tag of the World of Warcraft chip is 12px from the left edge and 12px from the bottom edge (it was 15px from the bottom: the tag sat in an inline box with a line gap).
+
 ## Overgear footer: a bigger logo
 
 - The logo in the footer is 36px high (was 28px).
