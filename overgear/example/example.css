@@ -314,3 +314,7 @@ a { color: inherit; }
 .og-block a:hover { color: var(--baseui-Text-and-Icon-Primary); }
 .og-stack--group { gap: var(--bui-rel-group); }
 .og-catalog__right.og-stack { gap: var(--baseui-spacing-8); }
+
+/* desktop header: the Catalog and Log in buttons and the search have 16px text (a phone keeps its sizes) */
+.og:not(.og--mobile) .og-header .bui-button[data-text] { font: var(--baseui-Typography-Text-16-Semi-Bold); }
+.og:not(.og--mobile) .og-header .og-search .bui-input, .og:not(.og--mobile) .og-header .og-search .bui-field__label { font-size: 16px; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear desktop header: 16px text
+
+- On a desktop the Catalog and Log in buttons and the search text are 16px (they were 14px); a phone keeps its sizes.
+
 ## Overgear catalog: the row highlight is not cut, 8px more after the chips
 
 - The highlight of a game row (hover and the chosen one) bled 12px past the text and was cut by the scrolling box; the box now keeps it inside (`--bui-list-bleed: 0px`), so the rounded corners are whole.
