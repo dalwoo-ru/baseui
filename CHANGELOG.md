@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear footer: a bigger logo
+
+- The logo in the footer is 40px high (was 28px).
+
 ## Overgear footer: 14px text, white social buttons
 
 - The links and the small print of the footer are 14px (were 12px); the column headings stay small caps.
