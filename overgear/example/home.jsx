@@ -116,6 +116,19 @@ export function Home() {
   })();
   // Popular products never end: the same products come again
   const dealsMore = useShowMore(Infinity, 8, 8, category);
+  // the listing always ends a row: the number of cards is a multiple of the number of columns
+  const gridRef = useRef(null);
+  const [cols, setCols] = useState(2);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const read = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(' ').length));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const rows = (n) => Math.ceil(n / cols) * cols;
   return (
     <Page>
       <div className="og-hero">
@@ -155,9 +168,9 @@ export function Home() {
           />
         </Bleed>
         <div className="og-stack og-stack--snug">
-          <Bleed className="og-listing"><div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
-            {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}
-            {dealsMore.loading && Array.from({ length: dealsMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
+          <Bleed className="og-listing"><div className="og-grid og-grid--tiles" ref={gridRef} aria-busy={dealsMore.loading || undefined}>
+            {Array.from({ length: rows(dealsMore.shown) }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}
+            {dealsMore.loading && Array.from({ length: rows(dealsMore.shown + dealsMore.coming) - rows(dealsMore.shown) }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
           </div></Bleed>
           <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />
         </div>

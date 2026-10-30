@@ -1,5 +1,13 @@
 # Changelog
 
+## Overgear desktop: catalog button, a two-line headline, trust line, whole rows, game pictures
+
+- The desktop header has a Catalog button before the search: a menu of the groups of games.
+- The headline of the home page is two lines on a desktop; the rating and the orders are one line with a divider.
+- The listing of Popular products always ends a row: the number of cards (and of the skeletons that are loading) is a multiple of the columns.
+- Dropdown: a trigger given as an element now opens the menu (it gets the open handler and the ARIA attributes); before, only a render function was wired, so the account menu of the example did not open either.
+- The offers of the other games have pictures from the service cards on the game pages of the real service (linked, not copied) instead of the 3D objects.
+
 ## Overgear desktop: the search takes the width of the header
 
 - the desktop header has 16px between the logo, the search and the first icon, and the search takes all the width between them.

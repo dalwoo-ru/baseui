@@ -1,4 +1,4 @@
-import { cx, useEffect, useId, useMemo, useRef, useState, useControllable } from '../react.js';
+import { cx, cloneElement, isValidElement, useEffect, useId, useMemo, useRef, useState, useControllable } from '../react.js';
 import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 import { themeAttrs, usePresence, useMotion } from '../theme-flags.js';
@@ -92,7 +92,9 @@ export function Dropdown({
     <span ref={root} data-slot="dropdown-root" className={cx('bui-dropdown-root', className)} {...rest}>
       {typeof trigger === 'function'
         ? trigger(triggerProps)
-        : (trigger ?? (
+        : isValidElement(trigger)
+          ? cloneElement(trigger, { ...triggerProps, onClick: (e) => { trigger.props.onClick?.(e); triggerProps.onClick(); } })
+          : (trigger ?? (
             <Button variant="secondary" size={size} {...triggerProps}>
               Open
             </Button>
@@ -159,7 +161,7 @@ describe(
   Dropdown,
   'A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers',
   {
-    trigger: ['ReactNode | (props) => ReactElement', null, 'What opens the menu; a render function receives the trigger props. Default: an Open button'],
+    trigger: ['ReactElement | (props) => ReactElement', null, 'What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button'],
     options: [
       "Array<{ value; label; details?; icon?; avatar?; subitem?; disabled? } | { type: 'group'; label } | { type: 'divider' }>",
       null,

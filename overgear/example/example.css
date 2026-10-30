@@ -196,3 +196,8 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-top { gap: var(--baseui-spacing-4); }
 .og:not(.og--mobile) .og-search { max-width: none; }
 .og:not(.og--mobile) .og-actions { margin-inline-start: calc(var(--baseui-spacing-3) * -1); }   /* the first icon is a 48px button with a 24px icon: the 16px is measured to the icon */
+
+/* the headline of the home page is two lines on a desktop; the trust lines are one line with a divider */
+.og:not(.og--mobile) .og-hero h1 { max-width: 32ch; }
+.og:not(.og--mobile) .og-hero__stats { flex-direction: row; align-items: center; gap: 0; }
+.og:not(.og--mobile) .og-hero__stats > p + p { margin-inline-start: var(--baseui-spacing-4); padding-inline-start: var(--baseui-spacing-4); border-inline-start: 1px solid var(--baseui-Border-Primary); }

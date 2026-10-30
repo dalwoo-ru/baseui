@@ -136,6 +136,32 @@ const IMAGES = {
   "mythic-10-timed": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/88aee90a975e8bb576537a177a49bbe4.jpeg",
   "reputation": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/a8708c128f32fe0f4602163b398078cb.jpeg",
 };
+// Pictures of the offers of the other games: the cards of the services on the game pages of the real service (linked from its server, not copied).
+const EXTRA_IMAGES = {
+  "diablo-4-season-leveling-to-60": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8b9be95a4c4a98f34881db3d29f218a2.jpeg",
+  "diablo-4-uber-lilith-kill": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8e66cef9c2de4655b5d59f20780e7e1c.jpeg",
+  "diablo-4-mythic-gear-farm": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8dbb4b67f81bf4aae74f275dd2737139.jpeg",
+  "poe-2-divine-orbs-100": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/33d0016c7932a9ac3ac499bb8d9d5225.jpeg",
+  "poe-2-atlas-completion": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/9b33d617e18810ee2814f9e9ec56e7a8.jpeg",
+  "poe-2-boss-carry-pack": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/57dc3a2974a56d934e2e30476cc934f2.jpeg",
+  "last-epoch-empowered-monolith-push": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8304cdfabcd2af1952a4079399899fd0.jpeg",
+  "ffxiv-savage-raid-clear": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/19b869e9c7a79ab9c7f5c87d73843ea8.jpeg",
+  "ffxiv-gil-100m": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/1aac0ada60d7f07f4b6e5269e328f95b.jpeg",
+  "ffxiv-crafting-levels": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/c3f6a96f3ef3a2114c84493daa8e0b2a.jpeg",
+  "lost-ark-gold-100k": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/803ae93600810b201fbf9bcde2d6c253.jpeg",
+  "call-of-duty-camo-unlock-pack": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/61ccb25cceae72acafdbe65f5e065c22.jpeg",
+  "call-of-duty-rank-boost-to-prestige": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/bd4fd6b501689a5bb36e8aed65f15afb.jpeg",
+  "d2-raid-clear-day-one": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/27295a8525c59765e402a35956cdbe34.jpeg",
+  "d2-exotic-catalyst-pack": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/7b484f2119e60783ebdcc0fb66905847.jpeg",
+  "valorant-rank-boost-to-ascendant": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/d143e293f88cf201ab73a8002673ebf1.jpeg",
+  "valorant-coaching-session": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/156c7de946b6d779318486d34e6bc397.jpeg",
+  "cs2-premier-rating-boost": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/40271818a6b4b9f2873d1a770ae2a3a9.jpeg",
+  "genshin-impact-abyss-36-stars": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/8a98181834b0009a1c6e7b1b121b8648.jpeg",
+  "genshin-impact-primogems-top-up": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/afe9a41fc1059c22b75a7c425ca86078.jpeg",
+  "lol-duo-queue-boost": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/4b8ba267cbedc7820abffb5c1cbe8b86.jpeg",
+  "lol-placement-matches": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/23bafbcccb134fcc7844b76dac791448.jpeg",
+  "ea-sports-fc-coins-1m": "https://overgear.com/cdn-cgi/image/width=560,quality=85,format=auto/cdn/uploads/ae43e9f094465108ec7746adaa731e4a.jpeg"
+};
 OFFERS.forEach((o) => { o.image = IMAGES[o.id]; });
 
 // Offers of the other games. `art` is a 3D object (Microsoft Fluent Emoji, MIT, linked) shown on the color of the game.
@@ -168,6 +194,7 @@ export const MORE_OFFERS = [
 ];
 
 OFFERS.push(...MORE_OFFERS);
+OFFERS.forEach((o) => { o.image = o.image || EXTRA_IMAGES[o.id]; });
 // how many times an offer was bought (invented, grows with its reviews)
 OFFERS.forEach((o, i) => { o.sold = Math.round(o.reviews * (5 + (i % 4) * 1.5)) + 40; });
 export const sold = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}K` : String(n));

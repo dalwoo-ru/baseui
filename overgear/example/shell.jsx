@@ -13,7 +13,7 @@ import { BottomBar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
-import { GAMES, PAYMENTS } from './data.js';
+import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
 
 // the logo of the real service, linked from its server (not copied); the style makes it one color
 const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
@@ -97,6 +97,20 @@ function Account({ onLogin }) {
   );
 }
 
+/** The button of the catalog (desktop): a menu of the groups of games, next to the search. */
+function CatalogMenu() {
+  return (
+    <Dropdown
+      label="Catalog"
+      placement="bottom-start"
+      trigger={<Button variant="secondary" size="md" textSize={14} icon={<Icon name="LayoutGrid01" size={20} />} label="Catalog" />}
+      value={null}
+      options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+      onValueChange={(v) => go(v === 'All games' ? '/games' : v === 'World of Warcraft' ? '/games/wow' : `/games?c=${encodeURIComponent(v)}`)}
+    />
+  );
+}
+
 export function Search({ query }) {
   const [q, setQ] = useState(query || '');
   return (
@@ -115,6 +129,7 @@ export function Header({ route, onLogin }) {
           <a className="og-brand" href={href('/')} aria-label="Overgear">
             <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
+          <CatalogMenu />
           <Search query={route.query.q} />
           <div className="og-actions">
             <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>

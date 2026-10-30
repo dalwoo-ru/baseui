@@ -111,7 +111,7 @@ export function OfferTile({ offer }) {
     <Wished id={offer.id} inset="var(--baseui-spacing-3)">
     <ClickableCard label={offer.title} variant="surface" padding={2} onClick={() => go(`/offer/${offer.id}`)}>
       <span className="og-tile-offer">
-        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
+        <span className="og-tile-offer__art" data-tone={game.tone} data-object={offer.art && !offer.image ? "" : undefined} role="img" aria-label={`${game.name}: ${offer.title}`}>
           {offer.image ? <img src={offer.image} alt="" loading="lazy" /> : offer.art ? <img className="og-tile-offer__object" src={EMOJI(offer.art)} alt="" loading="lazy" draggable="false" /> : <Icon name="Image01" size={32} />}
           {offer.badge && <span className="og-tile-offer__badge"><Badge variant={BADGE_VARIANT[offer.badge] || 'secondary'} size="sm" label={offer.badge} /></span>}
         </span>
