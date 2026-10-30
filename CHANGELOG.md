@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear desktop: the catalog is a panel under the header
+
+- The Catalog button of the desktop header opens and closes the catalog as a panel under the header (over a scrim; Escape, a click on the scrim, the Catalog button and a choice of a kind close it) with the two columns and no title; its icon turns into a cross while it is open. The page `/catalog` stays for a direct link.
+
 ## List: the details are centered
 
 - The details of a List row (a value, an icon, a chevron) are centered in the row: an icon in the details sat on the baseline of the text, a few pixels above the center.

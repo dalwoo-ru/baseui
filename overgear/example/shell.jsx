@@ -1,5 +1,5 @@
 // The frame of every page: header with search, categories, cart and account; footer; and the bottom bar on a phone.
-import { useState, useRef } from '../../src/react.js';
+import { useState, useRef, useEffect } from '../../src/react.js';
 import { TextField } from '../../src/components/TextField.jsx';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -12,6 +12,7 @@ import { BottomBar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { usePrefs } from './prefs.jsx';
+import { CatalogColumns } from './catalog.jsx';
 import { go, href } from './util.js';
 import { GAMES, PAYMENTS } from './data.js';
 
@@ -117,9 +118,9 @@ function Account({ onLogin }) {
   );
 }
 
-/** The button of the catalog (desktop): it opens the catalog, the classifier of the pages, next to the search. */
-function CatalogButton() {
-  return <Button variant="secondary" size="md" textSize={14} icon={<Icon name="Menu02" size={20} />} label="Catalog" onClick={() => go('/catalog')} />;
+/** The button of the catalog (desktop): it opens and closes the catalog, the classifier of the pages, as a panel under the header. */
+function CatalogButton({ open, onToggle }) {
+  return <Button variant="secondary" size="md" textSize={14} icon={<Icon name={open ? 'XClose' : 'Menu02'} size={20} />} label="Catalog" aria-expanded={open} aria-controls="og-catalog-modal" onClick={onToggle} />;
 }
 
 export function Search({ query }) {
@@ -133,6 +134,15 @@ export function Search({ query }) {
 
 export function Header({ route, onLogin }) {
   const store = useStore();
+  const [catalog, setCatalog] = useState(false);
+  // the panel closes when the page changes and on Escape
+  useEffect(() => { setCatalog(false); }, [route.path, route.query.s, route.query.c]);
+  useEffect(() => {
+    if (!catalog) return undefined;
+    const key = (e) => e.key === 'Escape' && setCatalog(false);
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [catalog]);
   return (
     <header className="og-header">
       <div className="og-wrap">
@@ -141,7 +151,7 @@ export function Header({ route, onLogin }) {
             <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
           <div className="og-find">
-            <CatalogButton />
+            <CatalogButton open={catalog} onToggle={() => setCatalog((o) => !o)} />
             <Search query={route.query.q} />
           </div>
           <div className="og-actions">
@@ -155,6 +165,14 @@ export function Header({ route, onLogin }) {
           </div>
         </div>
       </div>
+      {catalog && (
+        <>
+          <div className="og-catalog-modal__scrim" onClick={() => setCatalog(false)} aria-hidden="true" />
+          <div id="og-catalog-modal" className="og-catalog-modal" role="dialog" aria-label="Catalog">
+            <div className="og-wrap"><CatalogColumns onChoose={() => setCatalog(false)} /></div>
+          </div>
+        </>
+      )}
     </header>
   );
 }

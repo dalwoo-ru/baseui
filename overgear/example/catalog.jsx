@@ -43,35 +43,43 @@ export function CatalogBar({ slug }) {
 const kindsOf = (game) => (game.category === 'World of Warcraft' ? SERVICES : [{ id: 'hot', label: 'All offers' }, { id: 'currency', label: 'Currency' }, { id: 'items', label: 'Items' }, { id: 'boost', label: 'Boosting' }]);
 const openKind = (game, id) => go(id === 'gold' && game.category === 'World of Warcraft' ? '/games/wow/gold' : id === 'hot' ? `/games/${game.slug}` : `/games/${game.slug}?s=${id}`);
 
-/** The catalog of a desktop: two columns, the games on the left and the kinds of offers of the chosen game on the right. */
-export function CatalogDesktop({ slug }) {
+/** The two columns of the catalog: the games on the left (with a search) and the kinds of offers of the chosen game on the right. A kind opens its listing. */
+export function CatalogColumns({ slug, onChoose, select }) {
   const [q, setQ] = useState('');
-  const game = gameOf(slug) || GAMES[0];
+  const [active, setActive] = useState(slug || GAMES[0].slug);
+  const game = gameOf(active) || GAMES[0];
   const list = GAMES.filter((g) => g.name.toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div className="og-catalog">
+      <div className="og-stack">
+        <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Card variant="surface" padding={2}>
+          <div className="og-catalog__games">
+            <List aria-label="Games">
+              {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => (select ? select(g.slug) : setActive(g.slug))} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
+            </List>
+            {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
+          </div>
+        </Card>
+      </div>
+      <div className="og-stack">
+        <h2 className="og-h2">{game.name}</h2>
+        <Card variant="surface" padding={2}>
+          <List aria-label={`${game.name} offers`}>
+            {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => { onChoose?.(); openKind(game, k.id); }} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
+          </List>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+/** The catalog as a page of a desktop (a direct link): the columns under a title. */
+export function CatalogDesktop({ slug }) {
   return (
     <Page>
       <PageHead title="Catalog" />
-      <div className="og-catalog">
-        <div className="og-stack">
-          <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
-          <Card variant="surface" padding={2}>
-            <div className="og-catalog__games">
-              <List aria-label="Games">
-                {list.map((g) => <ListItem key={g.slug} active={g.slug === game.slug} onClick={() => go(`/catalog/${g.slug}`)} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
-              </List>
-              {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
-            </div>
-          </Card>
-        </div>
-        <div className="og-stack">
-          <h2 className="og-h2">{game.name}</h2>
-          <Card variant="surface" padding={2}>
-            <List aria-label={`${game.name} offers`}>
-              {kindsOf(game).map((k) => <ListItem key={k.id} onClick={() => openKind(game, k.id)} details={<Icon name="ChevronRight" size={20} />}>{k.id === 'hot' ? 'All offers' : k.label}</ListItem>)}
-            </List>
-          </Card>
-        </div>
-      </div>
+      <CatalogColumns key={slug} slug={slug} select={(s) => go(`/catalog/${s}`)} />
     </Page>
   );
 }
