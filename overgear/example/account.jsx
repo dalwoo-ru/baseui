@@ -9,7 +9,7 @@ import { Switch } from '../../src/components/Switch.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
-import { ChoiceSheet } from '../../src/components/ChoiceSheet.jsx';
+import { usePrefs } from './prefs.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
@@ -19,31 +19,22 @@ import { useStore } from './store.jsx';
 const STATUS = { Paid: 'info', Completed: 'success', 'In progress': 'warning' };
 const dateOf = (t) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-const CURRENCIES = ['USD', 'EUR', 'GBP', 'PLN', 'UAH'].map((v) => ({ value: v, label: v }));
-const LANGUAGES = ['English', 'Deutsch', 'Español', 'Français', 'Polski', 'Українська'].map((v) => ({ value: v, label: v }));
-const kept = (key, fallback) => { try { return localStorage.getItem(`baseui-overgear-${key}`) || fallback; } catch { return fallback; } };
-const keep = (key, v) => { try { localStorage.setItem(`baseui-overgear-${key}`, v); } catch { /* storage unavailable */ } };
-
 /** The value on the right of a row and the chevron after it. */
 const Value = ({ children }) => <span className="og-row og-row--nowrap">{children}<Icon name="ChevronRight" size={20} /></span>;
 
 /** What a visitor can set before logging in: the currency, the language, and the way to the support. */
 function Preferences({ before, children }) {
-  const [currency, setCurrency] = useState(() => kept('currency', 'USD'));
-  const [language, setLanguage] = useState(() => kept('language', 'English'));
-  const [sheet, setSheet] = useState(null);
-  const pick = (kind, set) => (v) => { set(v); keep(kind, v); setSheet(null); };
+  const { currency, language, open, sheets } = usePrefs();
   return (
     <>
       <List aria-label="Preferences">
         {before}
-        <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => setSheet('currency')} details={<Value>{currency}</Value>}>Currency</ListItem>
-        <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => setSheet('language')} details={<Value>{language}</Value>}>Language</ListItem>
+        <ListItem icon={<Icon name="CoinsHand" size={24} />} onClick={() => open('currency')} details={<Value>{currency}</Value>}>Currency</ListItem>
+        <ListItem icon={<Icon name="Globe01" size={24} />} onClick={() => open('language')} details={<Value>{language}</Value>}>Language</ListItem>
         <ListItem icon={<Icon name="MessageChatCircle" size={24} />} onClick={() => go('/info/contact')} details={<Value />}>Support</ListItem>
         {children}
       </List>
-      <ChoiceSheet open={sheet === 'currency'} title="Currency" options={CURRENCIES} value={currency} commitOnSelect action="close" onCommit={pick('currency', setCurrency)} onOpenChange={(o) => !o && setSheet(null)} />
-      <ChoiceSheet open={sheet === 'language'} title="Language" options={LANGUAGES} value={language} commitOnSelect action="close" onCommit={pick('language', setLanguage)} onOpenChange={(o) => !o && setSheet(null)} />
+      {sheets}
     </>
   );
 }

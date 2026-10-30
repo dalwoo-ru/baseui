@@ -1,10 +1,9 @@
 // The frame of every page: header with search, categories, cart and account; footer; and the bottom bar on a phone.
-import { useState } from '../../src/react.js';
+import { useState, useRef } from '../../src/react.js';
 import { TextField } from '../../src/components/TextField.jsx';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
-import { Avatar } from '../../src/components/Avatar.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Modal } from '../../src/components/Modal.jsx';
 import { Link } from '../../src/components/Link.jsx';
@@ -12,6 +11,7 @@ import { OtpInput } from '../../src/components/OtpInput.jsx';
 import { BottomBar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
+import { usePrefs } from './prefs.jsx';
 import { go, href } from './util.js';
 import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
 
@@ -78,22 +78,41 @@ export function LoginModal({ open, onClose }) {
 
 function Account({ onLogin }) {
   const store = useStore();
+  const { currency, language, open, sheets } = usePrefs();
+  const [menu, setMenu] = useState(false);
+  const timer = useRef(null);
   if (!store.user) return <Button variant="secondary" size="md" textSize={14} label="Log in" onClick={onLogin} />;
+  // the profile menu opens on hover (and on a click) with the rows of the account list of the phone
+  const hover = (on) => { clearTimeout(timer.current); timer.current = setTimeout(() => setMenu(on), on ? 0 : 160); };
+  const choose = (v) => {
+    if (v === 'logout') { store.logout(); go('/'); } else if (v === 'currency' || v === 'language') open(v); else if (v === 'support') go('/info/contact'); else go(`/account?tab=${v}`);
+  };
   return (
-    <Dropdown
-      label="Account"
-      placement="bottom-end"
-      trigger={<IconButton variant="ghost" label="Account" icon={<Avatar alt={store.user.name} size="sm" />} />}
-      value={null}
-      options={[
-        { value: 'orders', label: 'My orders', icon: <Icon name="Package" size={20} /> },
-        { value: 'wishlist', label: 'Favorites', icon: <Icon name="Heart" size={20} /> },
-        { value: 'settings', label: 'Settings', icon: <Icon name="Settings01" size={20} /> },
-        { type: 'divider' },
-        { value: 'logout', label: 'Log out', icon: <Icon name="LogOut01" size={20} /> },
-      ]}
-      onValueChange={(v) => (v === 'logout' ? (store.logout(), go('/')) : go(`/account?tab=${v}`))}
-    />
+    <>
+      <Dropdown
+        label="Profile"
+        placement="bottom-end"
+        open={menu}
+        onOpenChange={setMenu}
+        onMouseEnter={() => hover(true)}
+        onMouseLeave={() => hover(false)}
+        trigger={<IconButton variant="ghost" label="Profile" tooltip={false} icon={<Icon name="User01" size={24} />} />}
+        value={null}
+        options={[
+          { value: 'orders', label: 'My orders', icon: <Icon name="ShoppingBag01" size={20} /> },
+          { value: 'wishlist', label: 'Favorites', icon: <Icon name="Heart" size={20} /> },
+          { value: 'settings', label: 'Settings', icon: <Icon name="Settings01" size={20} /> },
+          { type: 'divider' },
+          { value: 'currency', label: 'Currency', details: currency, icon: <Icon name="CoinsHand" size={20} /> },
+          { value: 'language', label: 'Language', details: language, icon: <Icon name="Globe01" size={20} /> },
+          { value: 'support', label: 'Support', icon: <Icon name="MessageChatCircle" size={20} /> },
+          { type: 'divider' },
+          { value: 'logout', label: 'Log out', icon: <Icon name="LogOut01" size={20} /> },
+        ]}
+        onValueChange={choose}
+      />
+      {sheets}
+    </>
   );
 }
 
@@ -134,6 +153,7 @@ export function Header({ route, onLogin }) {
             <Search query={route.query.q} />
           </div>
           <div className="og-actions">
+            {store.user && <IconButton variant="ghost" label="My orders" icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} />}
             <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
               <IconButton variant="ghost" label={`Cart, ${store.count} items`} icon={<Icon name="ShoppingCart01" size={24} />} onClick={() => go('/cart')} />

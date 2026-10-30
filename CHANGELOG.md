@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear desktop: the profile and the orders icons
+
+- After the login the header has the same icon buttons as the favorites and the cart: My orders and Profile (a user icon instead of the avatar). The profile menu opens on hover and on a click, with the rows of the account list of the phone: My orders, Favorites, Settings, Currency, Language, Support, Log out. The currency and the language are shared with the account screen (`prefs.jsx`).
+
 ## Tooltip: it keeps inside the window
 
 - The tooltip bubble is drawn in `<body>` with fixed coordinates, like the Dropdown and the Popover: it takes the opposite side when its side has not enough room in the window (a tooltip above a button at the top edge opens below it), is kept inside the window along the other axis, and is no longer cut by a container with `overflow`. The positioning is `useAnchoredSide` in `src/floating.js`.
