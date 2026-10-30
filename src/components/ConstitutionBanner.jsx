@@ -1,7 +1,7 @@
 import { cx, useEffect, useId, useState } from '../react.js';
 import { Icon } from '../icons.jsx';
 import { describe } from '../doc.js';
-import { dontBody, rule } from '../constitution/rules.js';
+import { dontBody, RULES } from '../constitution/rules.js';
 import { auditConstitution } from '../constitution/audit.js';
 
 export const CONSTITUTION_URL = 'https://baseuikit.vercel.app/#/foundations/constitution';
@@ -29,14 +29,19 @@ function useAudit(enabled) {
  * A strip across the top of a prototype that warns it breaks the design constitution. It lists the broken rules by id
  * and title, and opens to show what each rule asks for and what was done instead. It cannot be closed: it stays while a rule is broken.
  */
-export function ConstitutionBanner({ violations = [], audit = false, href = CONSTITUTION_URL, defaultOpen = false, sticky = true, className, ...rest }) {
+export function ConstitutionBanner({ violations = [], audit = false, href = CONSTITUTION_URL, defaultOpen = false, sticky = true, rules = RULES, className, ...rest }) {
   const [open, setOpen] = useState(defaultOpen);
   const listId = useId();
   const audited = useAudit(audit);
   const merged = new Map();
   // what the author declared comes first; the audit adds what it finds beyond that
   for (const v of [...normalize(violations), ...audited]) if (!merged.has(v.id)) merged.set(v.id, v);
-  const items = [...merged.values()].map((v) => ({ ...v, rule: rule(v.id) })).sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en', { numeric: true }));
+  const byId = new Map(rules.map((r) => [r.id, r]));
+  const items = [...merged.values()].map((v) => {
+    const found = byId.get(v.id);
+    if (!found) throw new Error(`Unknown constitution rule "${v.id}"`);
+    return { ...v, rule: found };
+  }).sort((a, b) => a.rule.id.localeCompare(b.rule.id, 'en', { numeric: true }));
   if (!items.length) return null;
   const musts = items.filter((i) => i.rule.level === 'must').length;
   return (
@@ -93,6 +98,7 @@ describe(
   {
     violations: ["Array<string | { id: string; note?: string }>", '[]', 'The broken rules by id (`A1`), each with an optional note on where it is broken. With none (and no audit) nothing renders'],
     audit: ['boolean', 'false', 'Also run auditConstitution() on the page and add what it finds; repeats when the page changes'],
+    rules: ["Array<{ id: string; title: string; level: 'must' | 'should'; do: string; dont: string }>", 'baseui rules', 'Definitions used to resolve violations; a product supplies its shared and local rules together'],
     href: ['string', 'the Constitution page', 'Where "Read the constitution" leads'],
     defaultOpen: ['boolean', 'false', 'Show the details of every rule at first'],
     sticky: ['boolean', 'true', 'Stay at the top of the screen while the page scrolls'],

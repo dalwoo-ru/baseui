@@ -102,7 +102,7 @@ export function ProductListing({
 describe(ProductListing, 'A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the default), an endless scroll or pagination, by setting', {
   items: ['Array<object>', null, 'The products: the props of a ProductCard (or what `renderItem` takes); an `id` is the key'],
   renderItem: ['(item, index) => ReactNode', null, 'Draws a card; by default a ProductCard with the props of the item'],
-  more: ["'button' | 'infinite' | 'pagination'", "'button'", 'What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Pagination is not used unless it is asked for'],
+  more: ["'button' | 'infinite' | 'pagination'", "'button'", 'What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Choose the mode that fits the product'],
   rows: ['number', '2', 'How many rows are shown at first, and how many come at a time'],
   hasMore: ['boolean', 'false', 'More products can be loaded: with `onLoadMore`, and until they come the cards that would start a new row wait'],
   onLoadMore: ['() => void', null, 'Called when the listing needs more products than it has'],

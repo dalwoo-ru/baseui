@@ -9,7 +9,7 @@
 // signals phrases in a request that lead to a violation; an agent matches them in any language.
 // source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
 
-export const CONSTITUTION_VERSION = '1.0';
+export const CONSTITUTION_VERSION = '1.1';
 
 export const CATEGORIES = [
   { id: 'A', title: 'Accessibility', lead: 'Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA' },
@@ -220,30 +220,6 @@ export const RULES = [
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
   },
   {
-    id: 'U12', category: 'U', level: 'should', title: 'Screens of a bottom bar, empty states',
-    do: 'On a phone the root screen of each tab of the bottom bar has no site header and no footer: the bar is the navigation. A login prompt or an empty screen with nothing else to show takes the whole screen and stands in the middle. Put a list of the few settings a visitor can change (currency, language, support) right under the login button',
-    dont: 'Do not repeat the site header and footer on the tab screens, show recommendations on an empty cart, or open a login prompt in the middle of a screen that is otherwise empty',
-    why: 'A tab is a place of its own; an empty state is for one next step',
-    source: 'Mobile patterns: tab bar; Material and HIG navigation', check: 'review',
-    signals: ['remove the header', 'remove the footer', 'stretch the block', 'remove the recommendations'],
-  },
-  {
-    id: 'U13', category: 'U', level: 'should', title: 'Product listings',
-    do: 'Lay products in a ProductListing of ProductCards: the cards take the whole width of a row, the columns reflow, and the listing always shows whole rows (only the last row may be short, when there is nothing more). After the first rows put a "Show more" button (the default) or an endless scroll, chosen by setting',
-    dont: 'Do not lay product cards in a grid of your own, leave a row half full while more products are coming, or paginate by default: pagination is a setting and is not used unless it is asked for',
-    why: 'A row with a hole at its end looks like a mistake, and a page number is a place people have to remember',
-    source: 'Marketplace patterns: listing, load more', check: 'tool', tool: 'tools/check-spacing.mjs',
-    signals: ['listing of products', 'catalog of items', 'show more', 'infinite scroll', 'pagination in the listing'],
-  },
-  {
-    id: 'U14', category: 'U', level: 'should', title: 'Catalog and listing are two things',
-    do: 'Keep the catalog and the listings apart, in the routes and in the code. The catalog is a classifier of the pages (groups, games, kinds of offers): it has no products and leads to a listing. A listing is the shop: filters, sort and the products in a ProductListing. The Catalog button of the header and of the bottom bar opens the catalog; a row of the catalog opens a listing',
-    dont: 'Do not open a listing from the Catalog button, or put products on a page of the catalog, or make a listing out of the classifier of the pages',
-    why: 'A person who browses and a person who buys need different pages, and a catalog that is a listing hides the structure of the shop',
-    source: 'E-commerce navigation: category pages and product listing pages', check: 'review',
-    signals: ['catalog page', 'classifier of the pages', 'category page', 'open the catalog'],
-  },
-  {
     id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
     do: 'Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb',
     dont: 'Do not recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link',
@@ -304,7 +280,7 @@ export const RULES = [
   },
   {
     id: 'H7', category: 'H', level: 'should', title: 'Align by the content, let the container reach out',
-    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)',
+    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)',
     dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar',
     why: 'Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked',
     source: 'Design critique: alignment; baseui Layout', check: 'tool', tool: 'tools/check-spacing.mjs',
@@ -606,7 +582,7 @@ export const AGENT_DEFAULTS = [
     text: [
       'Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number',
       'A heading is at most 60% of its font size from its content, 16 at least: a big heading never hangs far above what it names. A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page',
-      'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`; the cards of a dense listing are 4 apart on a phone',
+      'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`',
     ],
   },
 ];

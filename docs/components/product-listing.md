@@ -9,14 +9,13 @@ A listing of products: cards that take the whole width of a row, whole rows, the
 **Do**
 
 - Let the cards take the whole width of a row: the columns reflow and the listing always shows whole rows
-- Use `more="button"` (the default) or `more="infinite"`; use pagination only when it is asked for
+- Choose `more="button"`, `more="infinite"` or `more="pagination"` for the navigation the product needs
 - Set `hasMore`, `onLoadMore` and `loading` when the products come from a server
 
 **Don't**
 
 - Leave a gap at the end of a row, or end a loaded part in the middle of a row
-- Use pagination by default
-- Lay the cards in a grid of your own: use the listing
+- Mix loading and pagination state from different data sources
 
 ## Props
 
@@ -24,7 +23,7 @@ A listing of products: cards that take the whole width of a row, whole rows, the
 | --- | --- | --- | --- |
 | `items` | `Array<object>` | — | The products: the props of a ProductCard (or what `renderItem` takes); an `id` is the key |
 | `renderItem` | `(item, index) => ReactNode` | — | Draws a card; by default a ProductCard with the props of the item |
-| `more` | `'button' \| 'infinite' \| 'pagination'` | `'button'` | What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Pagination is not used unless it is asked for |
+| `more` | `'button' \| 'infinite' \| 'pagination'` | `'button'` | What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Choose the mode that fits the product |
 | `rows` | `number` | `2` | How many rows are shown at first, and how many come at a time |
 | `hasMore` | `boolean` | `false` | More products can be loaded: with `onLoadMore`, and until they come the cards that would start a new row wait |
 | `onLoadMore` | `() => void` | — | Called when the listing needs more products than it has |

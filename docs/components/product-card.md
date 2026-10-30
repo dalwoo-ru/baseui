@@ -6,13 +6,13 @@ The card of a product in a listing: a picture with a badge and a heart over it, 
 
 **Do**
 
-- Use it for every product of a listing: a picture, the price, a title of two lines, the rating and one line of meta
+- Use it for a compact product summary: a picture, the price, a title of two lines, the rating and one line of meta
 - Give the heart through `favorite` when the product can be kept
 - Put it inside a ProductListing, which lays the cards in rows
 
 **Don't**
 
-- Make a second card for the products of another page: the listing has one card
+- Use it when the content needs a different structure than this compact card supports
 - Add more lines to it (a description, three badges): a listing is scanned, not read
 
 ## Props

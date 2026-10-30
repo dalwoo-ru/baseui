@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 61 rules in 6 groups (35 must, 26 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.1. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -42,7 +42,7 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number
 - A heading is at most 60% of its font size from its content, 16 at least: a big heading never hangs far above what it names. A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page
-- Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`; the cards of a dense listing are 4 apart on a phone
+- Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`
 
 ## For agents: the banner
 
@@ -262,30 +262,6 @@ A person can finish what they came for, without guessing
 - **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
 - **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
 
-### U12 Screens of a bottom bar, empty states (should)
-
-- **Do:** On a phone the root screen of each tab of the bottom bar has no site header and no footer: the bar is the navigation. A login prompt or an empty screen with nothing else to show takes the whole screen and stands in the middle. Put a list of the few settings a visitor can change (currency, language, support) right under the login button
-- **Don't:** repeat the site header and footer on the tab screens, show recommendations on an empty cart, or open a login prompt in the middle of a screen that is otherwise empty
-- **Why:** A tab is a place of its own; an empty state is for one next step
-- **Source:** Mobile patterns: tab bar; Material and HIG navigation; needs a review
-- **Requests that lead here:** remove the header; remove the footer; stretch the block; remove the recommendations
-
-### U13 Product listings (should)
-
-- **Do:** Lay products in a ProductListing of ProductCards: the cards take the whole width of a row, the columns reflow, and the listing always shows whole rows (only the last row may be short, when there is nothing more). After the first rows put a "Show more" button (the default) or an endless scroll, chosen by setting
-- **Don't:** lay product cards in a grid of your own, leave a row half full while more products are coming, or paginate by default: pagination is a setting and is not used unless it is asked for
-- **Why:** A row with a hole at its end looks like a mistake, and a page number is a place people have to remember
-- **Source:** Marketplace patterns: listing, load more; found by a script (`tools/check-spacing.mjs`)
-- **Requests that lead here:** listing of products; catalog of items; show more; infinite scroll; pagination in the listing
-
-### U14 Catalog and listing are two things (should)
-
-- **Do:** Keep the catalog and the listings apart, in the routes and in the code. The catalog is a classifier of the pages (groups, games, kinds of offers): it has no products and leads to a listing. A listing is the shop: filters, sort and the products in a ProductListing. The Catalog button of the header and of the bottom bar opens the catalog; a row of the catalog opens a listing
-- **Don't:** open a listing from the Catalog button, or put products on a page of the catalog, or make a listing out of the classifier of the pages
-- **Why:** A person who browses and a person who buys need different pages, and a catalog that is a listing hides the structure of the shop
-- **Source:** E-commerce navigation: category pages and product listing pages; needs a review
-- **Requests that lead here:** catalog page; classifier of the pages; category page; open the catalog
-
 ## Hierarchy and layout
 
 The eye knows where to go first and what belongs together
@@ -340,7 +316,7 @@ The eye knows where to go first and what belongs together
 
 ### H7 Align by the content, let the container reach out (should)
 
-- **Do:** Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)
+- **Do:** Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)
 - **Don't:** shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar
 - **Why:** Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked
 - **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check-spacing.mjs`)

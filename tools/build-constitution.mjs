@@ -7,10 +7,10 @@ import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES, dontBody } from '../src/constitution/rules.js';
+import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES } from '../src/constitution/rules.js';
+import { ruleMarkdown } from './constitution-markdown.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CHECK = { auto: 'found by `auditConstitution()`', tool: 'found by a script', review: 'needs a review' };
 const musts = RULES.filter((r) => r.level === 'must').length;
 
 const md = [
@@ -49,16 +49,7 @@ const md = [
 for (const c of CATEGORIES) {
   md.push(`## ${c.title}`, '', c.lead, '');
   for (const r of RULES.filter((x) => x.category === c.id)) {
-    md.push(
-      `### ${r.id} ${r.title} (${r.level})`,
-      '',
-      `- **Do:** ${r.do}`,
-      `- **Don't:** ${dontBody(r)}`,
-      `- **Why:** ${r.why}`,
-      `- **Source:** ${r.source}; ${CHECK[r.check]}${r.tool ? ` (\`${r.tool}\`)` : ''}`,
-      `- **Requests that lead here:** ${r.signals.join('; ')}`,
-      '',
-    );
+    md.push(...ruleMarkdown(r));
   }
 }
 await writeFile(join(root, 'CONSTITUTION.md'), `${md.join('\n')}\n`);
@@ -78,6 +69,12 @@ const agents = [
   '4. Defaults when you generate:',
   '',
   ...AGENT_DEFAULTS.flatMap((d) => d.text.map((t) => `   - **${d.title}.** ${t}`)),
+  '',
+  '## Scope of rules',
+  '',
+  '- Shared rules in `src/constitution/rules.js` must apply across products. Store-specific navigation, commerce and brand decisions belong to the product sublibrary, not to the shared constitution, defaults, component usage guidance or audit tools',
+  '- For any request about Overgear, including one made from the repository root, read `overgear/AGENTS.md` and `overgear/CONSTITUTION.md`. Add new store rules to `overgear/constitution/rules.js` and their checks and tests under `overgear/`',
+  '- Keep dependencies one-way: a product may import baseui; shared runtime and rule modules must not import a product',
   '',
 ];
 await writeFile(join(root, 'AGENTS.md'), `${agents.join('\n')}\n`);

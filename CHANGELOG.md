@@ -1,5 +1,11 @@
 # Changelog
 
+## Isolate Overgear product rules
+
+- Moved U12–U14 to `overgear/constitution/rules.js` as OG1–OG3. The dense listing gap is also local; baseui keeps 58 shared rules with stable ids.
+- Added local generated constitution and agent instructions, an optional `baseui-kit/overgear` entry and a banner that combines shared and store rules. New Overgear rules and checks belong under `overgear/`.
+- Moved the whole-row listing audit to `check:overgear:spacing`; shared spacing checks no longer apply this store policy. Added dependency-boundary and rule tests.
+
 ## BottomBar without labels is taller
 
 - A `BottomBar` with `showLabels={false}` (the compact bar) is taller: the item is 44px (was 40px) and its icon pill 36px (was 32px); the floating compact bar's item is 48px (was 44px), so the whole floating bar is 80px (was 76px). With labels nothing changes. Overgear's `--og-bottom` (the room the pages leave under the bar) is 84px.

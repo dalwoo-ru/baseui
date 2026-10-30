@@ -899,6 +899,11 @@ export interface ConstitutionBannerProps {
    */
   audit?: boolean;
   /**
+   * Definitions used to resolve violations; a product supplies its shared and local rules together
+   * @default baseui rules
+   */
+  rules?: Array<{ id: string; title: string; level: 'must' | 'should'; do: string; dont: string }>;
+  /**
    * Where "Read the constitution" leads
    * @default the Constitution page
    */
@@ -1779,7 +1784,7 @@ export interface ProductListingProps {
    */
   renderItem?: (item: any,index: any) => ReactNode;
   /**
-   * What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Pagination is not used unless it is asked for
+   * What comes after the first rows: a Show more button (the default), an endless scroll, or pagination. Choose the mode that fits the product
    * @default 'button'
    */
   more?: 'button' | 'infinite' | 'pagination';

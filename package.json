@@ -42,7 +42,12 @@
     "./registry.json": "./registry.json",
     "./package.json": "./package.json",
     "./tailwind.css": "./tailwind.css",
-    "./constitution.md": "./CONSTITUTION.md"
+    "./constitution.md": "./CONSTITUTION.md",
+    "./overgear": {
+      "types": "./overgear/index.d.ts",
+      "default": "./overgear/index.js"
+    },
+    "./overgear/constitution.md": "./overgear/CONSTITUTION.md"
   },
   "files": [
     "src",
@@ -59,7 +64,15 @@
     "README.md",
     "CHANGELOG.md",
     "tailwind.css",
-    "CONSTITUTION.md"
+    "CONSTITUTION.md",
+    "overgear/index.js",
+    "overgear/index.d.ts",
+    "overgear/ConstitutionBanner.js",
+    "overgear/constitution/rules.js",
+    "overgear/CONSTITUTION.md",
+    "overgear/AGENTS.md",
+    "overgear/CLAUDE.md",
+    "overgear/README.md"
   ],
   "peerDependencies": {
     "react": ">=18",
@@ -73,14 +86,16 @@
     "registry": "node tools/build-registry.mjs",
     "types": "node tools/build-types.mjs",
     "build": "npm run build:js && npm run constitution && npm run registry && npm run types && npm run tailwind",
-    "test": "vitest run",
+    "test": "vitest run && npm run test:overgear",
     "build:js": "node tools/build-js.mjs",
     "dev": "node tools/build-js.mjs --watch",
     "prepack": "npm run build",
     "typecheck": "node tools/typecheck.mjs",
     "tailwind": "node tools/build-tailwind.mjs",
-    "constitution": "node tools/build-constitution.mjs",
+    "constitution": "node tools/build-constitution.mjs && node overgear/tools/build-constitution.mjs",
     "check:constitution": "node tools/check-constitution.mjs",
-    "check:spacing": "node tools/check-spacing.mjs"
+    "check:spacing": "node tools/check-spacing.mjs",
+    "test:overgear": "node --test overgear/tests/*.test.mjs",
+    "check:overgear:spacing": "node overgear/tools/check-spacing.mjs"
   }
 }
