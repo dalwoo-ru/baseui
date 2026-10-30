@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear offer page: back to the plain header, a smaller picture
+
+- The card under the header is gone (the previous change is reverted): the header is as before, with the picture before the title.
+- The square picture is smaller: 64px (48px on a phone), was 96px (72px).
+
 ## Overgear offer page: a square picture in the header
 
 - The picture of the offer is a 96px square (72px on a phone) before the title and its line (badge, rating, purchases); it is removed from the "About this offer" section. `PageHead` got a `media` prop for it.

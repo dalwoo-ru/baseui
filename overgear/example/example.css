@@ -293,5 +293,5 @@ a { color: inherit; }
 
 /* the picture of an offer is a square before the title; the title and its line stay together at its right */
 .og-head-row { display: flex; align-items: center; gap: var(--bui-rel-related); }
-.og-art--square { flex: none; width: 96px; height: 96px; aspect-ratio: 1; border-radius: var(--baseui-radius-2xl); }
-.og--mobile .og-art--square { width: 72px; height: 72px; border-radius: var(--baseui-radius-xl); }
+.og-art--square { flex: none; width: 64px; height: 64px; aspect-ratio: 1; border-radius: var(--baseui-radius-xl); }
+.og--mobile .og-art--square { width: 48px; height: 48px; border-radius: var(--baseui-radius-lg); }
