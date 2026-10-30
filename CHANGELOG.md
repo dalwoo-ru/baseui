@@ -1,5 +1,9 @@
 # Changelog
 
+## Product card: the picture grows on hover
+
+- The picture of a `ProductCard` (every listing) grows 6% when the pointer is over the card; only where hover exists and not with reduced motion. The motion uses the 300ms duration token.
+
 ## Status: a neutral info icon; Overgear: the same breadcrumbs on every game page
 
 - `Status` with the default `neutral` state shows the info icon (an "i" in a circle), not the inbox: the box is no longer pulled into every empty state. A different icon is still set with `icon`. The story snapshot and the registry are updated.
