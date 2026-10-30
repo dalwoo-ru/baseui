@@ -122,7 +122,7 @@ export default {
       size: { control: { type: 'range', min: 16, max: 64, step: 4 }, description: 'Icon size in px' },
     },
     description:
-      'A single icon catalog. The style is chosen with `variant`: `outline` (a contour whose stroke width is set with `strokeWidth` from 1 to 2.5, 2 by default) or `filled`. Click an icon to copy its import. The `Icon` component matches the stroke to the text beside it',
+      'A single icon catalog. The style is chosen with `variant`: `outline` (a contour whose stroke width is set with `strokeWidth` from 1 to 2.5, 2 by default) or `filled`. Click an icon to copy its import. The `Icon` component has the standard stroke everywhere',
   }),
   tags: ['!autodocs'],
 };

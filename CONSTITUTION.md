@@ -346,10 +346,10 @@ The interface is made of the system, not next to it
 
 ### D6 Icons (should)
 
-- **Do:** Take icons from the catalog, in one style (outline) and with Icon weight="auto" so the stroke matches the text. Use filled for the active or selected state
+- **Do:** Take icons from the catalog, in one style (outline) with the standard stroke, the same everywhere. Use filled for the active or selected state
 - **Don't:** mix icon libraries, emoji as icons, or outline and filled icons at random
 - **Why:** Mixed icon styles look like a collage
-- **Source:** baseui Icons; found by a script (`tools/check-icons.mjs`)
+- **Source:** baseui Icons; needs a review
 - **Requests that lead here:** use emoji as icons; icons from another library; mix icon styles
 
 ### D7 Color has a job (should)

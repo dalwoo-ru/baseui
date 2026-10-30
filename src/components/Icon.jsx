@@ -6,10 +6,10 @@ import { useIconWeight, DEFAULT_STROKE, MIN_STROKE, MAX_STROKE } from '../icon-w
 export const ICON_NAMES = Object.keys(line).filter((k) => typeof line[k] === 'function');
 
 /**
- * An icon of the catalog by name. With weight="auto" (the default) the stroke follows the text beside it
- * (see src/icon-weight.js); a text too bold for the thickest stroke gets the filled icon.
+ * An icon of the catalog by name. The outline icon has the standard stroke (2) everywhere. With weight="auto" the stroke follows the text
+ * beside it (see src/icon-weight.js); a text too bold for the thickest stroke gets the filled icon.
  */
-export function Icon({ name, size = 24, weight = 'auto', filled, ...rest }) {
+export function Icon({ name, size = 24, weight = DEFAULT_STROKE, filled, ...rest }) {
   const auto = weight === 'auto';
   const [ref, w] = useIconWeight(auto && filled === undefined, size);
   const solidNow = filled ?? (auto && w.filled);
@@ -23,13 +23,13 @@ export function Icon({ name, size = 24, weight = 'auto', filled, ...rest }) {
     </span>
   );
 }
-describe(Icon, 'An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon', {
+describe(Icon, 'An icon of the catalog. The outline icon has the standard stroke everywhere; `weight="auto"` makes it follow the text it stands next to', {
   name: ['string', null, 'Name in the catalog, for example `Star01`'],
   size: ['number', '24', 'Size in px'],
   weight: [
     "'auto' | number",
-    "'auto'",
-    `Stroke width from ${MIN_STROKE} to ${MAX_STROKE}: a number sets it, auto matches the weight of the text beside the icon`,
+    `${DEFAULT_STROKE}`,
+    `Stroke width from ${MIN_STROKE} to ${MAX_STROKE}; the standard one (${DEFAULT_STROKE}) by default. auto matches the weight of the text beside the icon, and is off unless you ask for it`,
   ],
-  filled: ['boolean', null, 'Force the filled (true) or the outline (false) icon; by default auto chooses'],
+  filled: ['boolean', null, 'Force the filled (true) or the outline (false) icon; by default the outline one (with weight auto, the text decides)'],
 });

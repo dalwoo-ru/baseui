@@ -648,7 +648,7 @@
       "name": "icon",
       "type": "registry:ui",
       "title": "Icon",
-      "description": "An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon",
+      "description": "An icon of the catalog. The outline icon has the standard stroke everywhere; `weight=\"auto\"` makes it follow the text it stands next to",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",

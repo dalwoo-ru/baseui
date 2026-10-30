@@ -328,7 +328,7 @@ export const USAGE = {
   AvatarGroup: { do: ['Use it to show a few people at once, with an overflow count for the rest'], dont: ['Use it for more than a handful of people without the overflow'] },
   Icon: {
     do: [
-      'Use `weight="auto"` so that the stroke follows the text beside the icon',
+      'Keep the standard stroke of the outline icon: do not set a weight to match the text',
       'Give an icon that stands alone a `label`',
       'Use one style of icon, outline, with filled for the active or selected state',
     ],

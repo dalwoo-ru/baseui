@@ -1,5 +1,10 @@
 # Changelog
 
+## Icons: the standard stroke everywhere, no weight check
+
+- The outline `Icon` has the standard stroke (2) by default, in the bottom bar and everywhere. `weight="auto"` (the stroke follows the text) is opt-in only.
+- Rule D6 no longer asks for `weight="auto"` and is a review rule; the icon weight audit (`tools/check-icons.mjs`) is not part of the rules any more.
+
 ## Overgear: five tabs in the bottom bar
 
 - The bottom bar of the example has Home, Catalog, Favorites, Cart and Account. Favorites opens the wishlist of the account and shows how many offers are in it.

@@ -312,10 +312,10 @@ export const RULES = [
   },
   {
     id: 'D6', category: 'D', level: 'should', title: 'Icons',
-    do: 'Take icons from the catalog, in one style (outline) and with Icon weight="auto" so the stroke matches the text. Use filled for the active or selected state',
+    do: 'Take icons from the catalog, in one style (outline) with the standard stroke, the same everywhere. Use filled for the active or selected state',
     dont: 'Do not mix icon libraries, emoji as icons, or outline and filled icons at random',
     why: 'Mixed icon styles look like a collage',
-    source: 'baseui Icons', check: 'tool', tool: 'tools/check-icons.mjs',
+    source: 'baseui Icons', check: 'review',
     signals: ['use emoji as icons', 'icons from another library', 'mix icon styles'],
   },
   {
