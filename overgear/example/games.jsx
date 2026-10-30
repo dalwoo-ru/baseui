@@ -24,7 +24,7 @@ import { Bleed } from '../../src/components/Layout.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
-import { Page, PageHead, Section, GameTile, OfferTile, Stars } from './ui.jsx';
+import { Page, PageHead, Section, GameTile, OfferTile, Stars, useColumns } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 /** All games, filtered by the category tab of the header and by a name. */
@@ -54,18 +54,6 @@ export function SearchResults({ q = '' }) {
       {offers.length > 0 && <Section title="Offers"><Bleed className="og-listing"><div className="og-grid og-grid--tiles">{offers.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed></Section>}
       {!games.length && !offers.length && <Status status="neutral" title="Nothing found" description="Check the spelling or try a game name" actionLabel="All games" actionVariant="secondary" onAction={() => go('/games')} />}
     </Page>
-  );
-}
-
-function ServiceMenu({ current }) {
-  return (
-    <Card variant="surface" padding={2}>
-      <List aria-label="Services">
-        {SERVICES.map((s) => (
-          <ListItem key={s.id} active={s.id === current} onClick={() => go(s.id === 'gold' ? '/games/wow/gold' : `/games/wow?s=${s.id}`)}>{s.label}</ListItem>
-        ))}
-      </List>
-    </Card>
   );
 }
 
@@ -106,23 +94,23 @@ export function Game({ slug, service = 'hot' }) {
   }
   let list = OFFERS.filter((o) => service === 'hot' ? !!o.badge : o.service === service);
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
-  const per = 6;
+  const [gridRef, cols] = useColumns();
+  const per = cols * 2;   // two whole rows a page
   const pages = Math.max(1, Math.ceil(list.length / per));
   const shown = list.slice((page - 1) * per, page * per);
-  const title = SERVICES.find((s) => s.id === service)?.label || 'Hot offers';
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service">
-        <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="sm">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
+        <Bleed scroll className="og-chips">
+          <ChipGroup size="sm" aria-label="Game version" value={[version]} onValueChange={(v) => v.length && setVersion(v[v.length - 1])} options={WOW_VERSIONS.map((v) => ({ value: v, label: v }))} />
+        </Bleed>
       </PageHead>
-      <div className="og-split">
-        <div className="og-sticky og-stack"><ServiceMenu current={service} /></div>
+      <div className="og-stack">
         <div className="og-stack og-stack--lg">
           <div className="og-row og-row--between">
-            <h2 className="og-h2">{title}</h2>
             <Select size="sm" label="Sort by" value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
           </div>
-          {shown.length ? <Bleed className="og-listing"><div className="og-grid og-grid--tiles">{shown.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed> : <Status status="neutral" title="No offers here yet" description="Choose another service" />}
+          {shown.length ? <Bleed className="og-listing"><div className="og-grid og-grid--tiles" ref={gridRef}>{shown.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed> : <Status status="neutral" title="No offers here yet" description="Choose another service" />}
           {pages > 1 && <Pagination page={page} total={pages} onPageChange={setPage} />}
         </div>
       </div>

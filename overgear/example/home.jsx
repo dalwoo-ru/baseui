@@ -9,7 +9,7 @@ import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { Page, Section, GameTile, GameChip, OfferTile, Stars } from './ui.jsx';
+import { Page, Section, GameTile, GameChip, OfferTile, Stars, useColumns } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
 const ART = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
@@ -117,17 +117,7 @@ export function Home() {
   // Popular products never end: the same products come again
   const dealsMore = useShowMore(Infinity, 8, 8, category);
   // the listing always ends a row: the number of cards is a multiple of the number of columns
-  const gridRef = useRef(null);
-  const [cols, setCols] = useState(2);
-  useEffect(() => {
-    const el = gridRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') return undefined;
-    const read = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(' ').length));
-    read();
-    const ro = new ResizeObserver(read);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const [gridRef, cols] = useColumns();
   const rows = (n) => Math.ceil(n / cols) * cols;
   return (
     <Page>

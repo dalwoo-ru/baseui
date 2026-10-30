@@ -1,5 +1,5 @@
 // Small shared pieces of the Overgear example, built from the baseui components.
-import { Children, useState } from '../../src/react.js';
+import { Children, useState, useRef, useEffect } from '../../src/react.js';
 import { ClickableCard } from '../../src/components/Card.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -127,3 +127,19 @@ export function OfferTile({ offer }) {
 }
 
 export const Link = ({ to, children, ...rest }) => <a href={href(to)} {...rest}>{children}</a>;
+
+/** The number of columns of a grid (the ref goes on the grid): a listing ends a row when its cards are a multiple of it. */
+export function useColumns(initial = 2) {
+  const ref = useRef(null);
+  const [cols, setCols] = useState(initial);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const read = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(' ').length));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, cols];
+}

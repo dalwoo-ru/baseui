@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear game page: chips instead of tabs, no menu, no heading
+
+- The game versions are toggle chips (a row that scrolls out to the edges) instead of tabs; the menu of the services on the left and the heading above the offers ("Hot offers") are gone, on a desktop and on a phone. The listing is under the chips with the sort.
+
 ## Tooltip: more rounded
 
 - The tooltip bubble has the radius `xl` (12px) instead of `lg` (8px), and is a pill with the circle shape of the theme, as the chips and the buttons.
