@@ -296,5 +296,5 @@ a { color: inherit; }
 .og-art--square { flex: none; width: 80px; height: 80px; aspect-ratio: 1; border-radius: var(--baseui-radius-xl); }
 .og--mobile .og-art--square { width: 60px; height: 60px; border-radius: var(--baseui-radius-lg); }
 
-/* the cashback sits at the left of the price */
+/* the cashback tag sits at the right of the price */
 .og-pricerow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-rel-related); }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer page: the cashback tag at the right of the price, the icon from Overgear UI
+
+- The "Cashback 3%" tag is at the right of the price. Its icon is the CashbackBadgeIcon from the Overgear UI icons page (an inline SVG in `offer.jsx`), instead of the linked picture of the site.
+
 ## Overgear offer page: the cashback beside the price
 
 - In the checkout card a "Cashback 3%" badge with the cashback mark of the real service (a white SVG linked from overgear.com, not copied) stands at the left of the price. The percent is a fixed example value.
