@@ -1,8 +1,8 @@
 # Changelog
 
-## Overgear: the Popular tag is red with a fire icon
+## Overgear: the Popular tag is white with a fire icon
 
-- The Popular tag of the World of Warcraft chip is the red Badge with the Fire emoji (linked from Fluent Emoji; the icon set has no flame).
+- The Popular tag of the World of Warcraft chip is the white (primary) Badge with the Fire emoji (linked from Fluent Emoji; the icon set has no flame).
 
 ## Overgear game chips: 14px name on a desktop, the picture grows on hover
 
