@@ -56,6 +56,48 @@ export function useAnchoredPosition(open, anchorRef, panelRef, placement, matchW
   return pos;
 }
 
+const OPPOSITE = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
+
+/**
+ * Where a small bubble (a tooltip) goes: `{ top, left, side }` for position: fixed. It opens on `placement` (top, bottom, left or right of the
+ * anchor), takes the opposite side when this one has not enough room in the window, and is kept inside the window along the other axis.
+ */
+export function useAnchoredSide(open, anchorRef, bubbleRef, placement = 'top') {
+  const [pos, setPos] = useState(null);
+  const update = useCallback(() => {
+    const anchor = anchorRef.current;
+    const bubble = bubbleRef.current;
+    if (!anchor || !bubble) return;
+    const r = anchor.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const w = bubble.offsetWidth;
+    const h = bubble.offsetHeight;
+    const room = { top: r.top - GAP - EDGE, bottom: vh - r.bottom - GAP - EDGE, left: r.left - GAP - EDGE, right: vw - r.right - GAP - EDGE };
+    const need = placement === 'top' || placement === 'bottom' ? h : w;
+    const side = room[placement] < need && room[OPPOSITE[placement]] > room[placement] ? OPPOSITE[placement] : placement;
+    const across = (start, size, limit) => Math.max(EDGE, Math.min(start, limit - size - EDGE));
+    let top;
+    let left;
+    if (side === 'top' || side === 'bottom') {
+      top = side === 'top' ? r.top - GAP - h : r.bottom + GAP;
+      left = across(r.left + r.width / 2 - w / 2, w, vw);
+    } else {
+      left = side === 'left' ? r.left - GAP - w : r.right + GAP;
+      top = across(r.top + r.height / 2 - h / 2, h, vh);
+    }
+    setPos((p) => (p && p.top === Math.round(top) && p.left === Math.round(left) && p.side === side ? p : { top: Math.round(top), left: Math.round(left), side }));
+  }, [anchorRef, bubbleRef, placement]);
+  useLayoutEffect(() => {
+    if (!open) { setPos(null); return undefined; }
+    update();
+    window.addEventListener('resize', update);
+    window.addEventListener('scroll', update, true);
+    return () => { window.removeEventListener('resize', update); window.removeEventListener('scroll', update, true); };
+  }, [open, update]);
+  return pos;
+}
+
 /** The inline style of a positioned panel; hidden for the one frame before it is measured. */
 export const panelStyle = (pos) => (pos
   ? { position: 'fixed', top: pos.top, left: pos.left, width: pos.width, maxHeight: pos.maxHeight }

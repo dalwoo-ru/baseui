@@ -2818,7 +2818,7 @@ export interface TooltipProps {
    */
   content?: ReactNode;
   /**
-   * Side it appears on
+   * Side it appears on; the opposite side is used when there is no room in the window, and it is kept inside the window
    * @default 'top'
    */
   placement?: 'top' | 'bottom' | 'left' | 'right';

@@ -1,5 +1,9 @@
 # Changelog
 
+## Tooltip: it keeps inside the window
+
+- The tooltip bubble is drawn in `<body>` with fixed coordinates, like the Dropdown and the Popover: it takes the opposite side when its side has not enough room in the window (a tooltip above a button at the top edge opens below it), is kept inside the window along the other axis, and is no longer cut by a container with `overflow`. The positioning is `useAnchoredSide` in `src/floating.js`.
+
 ## Overgear: the catalog button is closer to the search, a new catalog icon
 
 - The catalog button and the search are one group, 8px apart; the group is 16px from the logo and 16px from the next button (measured to the button, not to its icon).
