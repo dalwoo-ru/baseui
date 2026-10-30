@@ -14,7 +14,8 @@ export const Floating = ({ children }) => createPortal(children, document.body);
  * Where the open panel goes: `{ top, left, width?, maxHeight, placement }` for position: fixed.
  * @param anchorRef  the element the panel hangs on (the trigger)
  * @param panelRef   the panel itself, measured after it is rendered
- * @param placement  'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'; the opposite side is used when this one has no room
+ * @param placement  'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'; the opposite side is used when this one has no room, and the other alignment
+ *                  (left edge or right edge of the anchor) when this one runs out of the window
  * @param matchWidth give the panel the width of the anchor
  */
 export function useAnchoredPosition(open, anchorRef, panelRef, placement, matchWidth = false) {
@@ -35,7 +36,13 @@ export function useAnchoredPosition(open, anchorRef, panelRef, placement, matchW
     else if (side === 'top' && natural > above && below > above) side = 'bottom';
     const room = side === 'bottom' ? below : above;
     const height = Math.min(natural, room);
-    const end = placement.endsWith('end');
+    // aligned to the left edge of the anchor by default (`start`), to its right edge when that does not fit (and the other way round for `end`);
+    // never centered or shifted by a few pixels: only when neither fits is the panel kept inside the window
+    const fitsStart = r.left + width <= vw - EDGE;
+    const fitsEnd = r.right - width >= EDGE;
+    let end = placement.endsWith('end');
+    if (end && !fitsEnd && fitsStart) end = false;
+    else if (!end && !fitsStart && fitsEnd) end = true;
     const left = Math.max(EDGE, Math.min(end ? r.right - width : r.left, vw - width - EDGE));
     const top = side === 'bottom' ? r.bottom + GAP : r.top - GAP - height;
     setPos((p) => {

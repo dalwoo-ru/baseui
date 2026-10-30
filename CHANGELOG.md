@@ -1,5 +1,9 @@
 # Changelog
 
+## Dropdowns and popovers: left edge by default, right edge when it does not fit
+
+- The panel of a Dropdown or a Popover (`useAnchoredPosition`) is aligned with the left edge of its trigger by default. When it does not fit into the window that way it is aligned with the right edge of the trigger (and the other way round for `-end`). It is never centered or shifted by some pixels; only when neither alignment fits is it kept inside the window.
+
 ## Overgear offer page: the cashback tag at the right of the price, the icon from Overgear UI
 
 - The "Cashback 3%" tag is at the right of the price. Its icon is the CashbackBadgeIcon from the Overgear UI icons page (an inline SVG in `offer.jsx`), instead of the linked picture of the site.
