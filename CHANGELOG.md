@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: breadcrumbs 4px higher, more air under them
+
+- On the pages that start with breadcrumbs (a game listing, an offer) the crumbs are 4px higher, and the title is 16px under them (it was 8px).
+
 ## Favorites heart: no tooltip
 
 - The heart of `ProductCard` and the `WishButton` of the example have no hover tooltip (`tooltip={false}`); the accessible name stays. The story snapshots are updated (the generated ids shift by the removed tooltips).

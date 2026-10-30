@@ -273,3 +273,8 @@ a { color: inherit; }
 .og-hire { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--bui-rel-related); }
 .og-hire p { max-width: 64ch; }
 .og--mobile .og-hire { gap: var(--bui-rel-related); }
+
+/* a page that starts with breadcrumbs: the crumbs are 4px higher, and the title is 16px under them (it was 8px) */
+.og-stack--crumbs { gap: var(--baseui-spacing-4); }
+.og-page--crumbs { padding-top: calc(var(--baseui-spacing-8) - 4px); }
+.og--mobile .og-page--crumbs { padding-top: calc(var(--baseui-spacing-4) - 4px); }
