@@ -55,7 +55,7 @@ export function DataDashboard() {
   return (
     <Page>
       <PageHeader title="Data" subtitle="Compare segments over time" actions={<><Select label="Region" size="sm" options={['All regions', 'Europe', 'Americas', 'Asia'].map((v) => ({ value: v, label: v }))} defaultValue="All regions" /><Button label="Export" variant="secondary" size="sm" /></>} />
-      <Fluid min={200}>
+      <Fluid min={200} gap={3}>
         <Tile label="Active users" value="21,904" delta={8.2} spark={spark(3)} />
         <Tile label="Sessions per user" value="4.6" delta={1.9} spark={spark(6)} />
         <Tile label="Retention, day 30" value="38%" delta={-2.4} spark={spark(2)} />

@@ -151,7 +151,7 @@ export function spacingBalance(root = document.body) {
       const around = Math.min(...outer);
       const need = ceilGrid(Math.max(inner + STEP, inner * 1.25));
       // the ink of the text carries the leading of its lines, so a gap that is a step bigger and within 20% of what the ladder asks is a gap of the design
-      if (around + TOLERANCE >= need || (around >= inner + 2 && around >= need * 0.8)) return;
+      if (around + TOLERANCE >= need || (around + TOLERANCE >= inner + 2 && around + TOLERANCE >= need * 0.8)) return;
       out.push({ kind: around <= inner + TOLERANCE ? 'inversion' : 'weak', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(inner), around: outer.map(Math.round).join(' / '),
         suggestion: `${inGaps(need)} between groups, or ${inGaps(floorGrid(Math.max(0, around - STEP)))} inside` });
     });
