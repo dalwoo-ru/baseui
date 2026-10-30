@@ -221,6 +221,7 @@ export function MobileBar({ route }) {
     <div className="og-bottom">
       <BottomBar
         label="Main"
+        showLabels={false}
         floating={own || undefined}
         glass={own || undefined}
         value={value}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear bottom bar: no labels
+
+- The bottom bar of the example has icons only (`showLabels={false}`, the compact bar); every button keeps its name for a screen reader (Home, Catalog, Favorites, Cart, Account).
+
 ## Overgear home: new icons and centered cards in the trust block
 
 - The three icons of "Gamers trust Overgear..." are the new pictures (the diamond for Best value, the shield with swords for the moneyback guarantee, the globe for One-stop shop), saved as 320px PNG in `overgear/example/assets/benefits/` (about 90 KB each, from the 1254px originals) instead of the SVGs linked from the site; they are shown at 96px.
