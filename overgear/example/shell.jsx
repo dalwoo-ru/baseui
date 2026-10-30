@@ -141,7 +141,10 @@ export function Header({ route, onLogin }) {
     if (!catalog) return undefined;
     const key = (e) => e.key === 'Escape' && setCatalog(false);
     document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
+    // the page behind the panel does not scroll
+    const was = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = was; };
   }, [catalog]);
   return (
     <header className="og-header">
@@ -167,7 +170,6 @@ export function Header({ route, onLogin }) {
       </div>
       {catalog && (
         <>
-          <div className="og-catalog-modal__scrim" onClick={() => setCatalog(false)} aria-hidden="true" />
           <div id="og-catalog-modal" className="og-catalog-modal" role="dialog" aria-label="Catalog">
             <div className="og-wrap"><CatalogColumns onChoose={() => setCatalog(false)} /></div>
           </div>

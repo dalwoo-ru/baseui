@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear catalog panel: the whole height of the page
+
+- The catalog panel of a desktop opens from the header to the bottom of the window, with the columns on its whole height; the page behind it does not scroll; it closes with the Catalog button, Escape and a choice of a kind (there is no scrim any more: the panel covers the page).
+
 ## Overgear catalog panel: a smaller search, a full-height list of games, a bigger title
 
 - The search of the catalog is the small field with the text of 16px; the list of the games takes the whole height of the panel (it scrolls inside); the columns are 48px apart; the title of the right column is 32px.
