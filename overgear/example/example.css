@@ -114,6 +114,8 @@ a { color: inherit; }
 .og-orders.is-bump { animation: og-orders var(--baseui-duration-300) var(--baseui-ease-out); }
 
 /* the logo is a picture of the real service: one flat color, the primary text color on the secondary background (black in the light theme, white in the dark one) */
+.og-brand__full { display: block; height: 32px; width: auto; filter: url(#og-mono-black); }
+[data-theme="dark"] .og-brand__full { filter: url(#og-mono-white); }
 .og-brand__mark img { display: block; width: 24px; height: auto; filter: url(#og-mono-black); }
 [data-theme="dark"] .og-brand__mark img { filter: url(#og-mono-white); }
 

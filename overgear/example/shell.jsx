@@ -3,7 +3,6 @@ import { useState } from '../../src/react.js';
 import { TextField } from '../../src/components/TextField.jsx';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
-import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
@@ -14,10 +13,12 @@ import { BottomBar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
-import { CATEGORIES, GAMES, PAYMENTS } from './data.js';
+import { GAMES, PAYMENTS } from './data.js';
 
 // the logo of the real service, linked from its server (not copied); the style makes it one color
 const LOGO = 'https://overgear.com/images/main-page/overgear-logo.svg';
+// the logo with the name, for the desktop header: the same, linked, flattened to one color
+const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 
 // brand marks of the three ways to sign in, drawn small and flat
 const BRANDS = {
@@ -107,14 +108,12 @@ export function Search({ query }) {
 
 export function Header({ route, onLogin }) {
   const store = useStore();
-  const cat = route.parts[0] === 'games' ? (route.parts[1] ? 'World of Warcraft' : route.query.c || 'All games') : null;
   return (
     <header className="og-header">
       <div className="og-wrap">
         <div className="og-top">
-          <a className="og-brand" href={href('/')}>
-            <span className="og-brand__mark" aria-hidden="true"><img src={LOGO} alt="" width="24" height="26" /></span>
-            Overgear
+          <a className="og-brand" href={href('/')} aria-label="Overgear">
+            <img className="og-brand__full" src={LOGO_FULL} alt="" width="145" height="32" />
           </a>
           <Search query={route.query.q} />
           <div className="og-actions">
@@ -125,13 +124,6 @@ export function Header({ route, onLogin }) {
             </span>
             <Account onLogin={onLogin} />
           </div>
-        </div>
-        <div className="og-cats">
-          <Tabs value={cat || ''} onValueChange={(v) => go(v === 'World of Warcraft' ? '/games/wow' : `/games?c=${encodeURIComponent(v)}`)}>
-            <TabList label="Categories" size="sm">
-              {CATEGORIES.map((c) => <Tab key={c} value={c}>{c}</Tab>)}
-            </TabList>
-          </Tabs>
         </div>
       </div>
     </header>

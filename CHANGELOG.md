@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear desktop: the logo with the name, no category tabs in the header
+
+- The desktop header has the logo of the service with its name (linked from its server, flattened to one color), instead of the square mark and a text. The row of the category tabs under the header is gone.
+
 ## Number Input: bigger buttons, balanced to the edge, the states of the Text Input
 
 - The minus and plus are 36px buttons (32px in the small field) with 24px (20px) icons of the library instead of two 28px signs; the gap to the right edge of the field equals the gap above and below the buttons.
