@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the tags scroll sideways, the cards line up by their pictures
+
+- The tags of Popular products are one row that scrolls sideways out to the edges of the screen.
+- The pictures of the cards line up with the page edge and the tags; the card background reaches 8px past them.
+
 ## Overgear: the home blocks are closer
 
 - The game tiles are 16px closer to the orders line, and Popular products are 16px closer to the tiles.

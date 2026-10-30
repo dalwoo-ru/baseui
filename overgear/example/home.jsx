@@ -142,13 +142,15 @@ export function Home() {
         </div>
       </section>
       <Section pull title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
-        <ChipGroup
-          size="sm"
-          aria-label="Category"
-          value={[category]}
-          onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
-          options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
-        />
+        <div className="og-chips">
+          <ChipGroup
+            size="sm"
+            aria-label="Category"
+            value={[category]}
+            onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
+            options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
+          />
+        </div>
         <div className="og-stack og-stack--snug">
           <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
             {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}

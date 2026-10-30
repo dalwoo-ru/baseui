@@ -153,8 +153,15 @@ a { color: inherit; }
 .og-tile-offer__art[data-tone="red"] { --c: #e0483f; } .og-tile-offer__art[data-tone="orange"] { --c: #e8903a; } .og-tile-offer__art[data-tone="green"] { --c: #3fae6a; } .og-tile-offer__art[data-tone="pink"] { --c: #d65aa8; } .og-tile-offer__art[data-tone="blue-light"] { --c: #3fa4dd; }
 .og-tile-offer__art img.og-tile-offer__object { inset: 12%; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%)); }
 
-/* the listing runs out to the edges of the screen on a phone and the tiles are 4px apart */
-.og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { margin-inline: calc(var(--og-pad, 16px) * -1); gap: var(--baseui-spacing-1); }
+/* the pictures of the tiles line up with the page edge (and the tags), the card background reaches out by its padding; the tiles are 4px apart */
+.og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { margin-inline: calc(var(--baseui-spacing-2) * -1); gap: var(--baseui-spacing-1); }
 
 /* a block that belongs to the one above it: the gap of the page is shortened by 16px */
 .og-section--pull { margin-top: calc(var(--baseui-spacing-4) * -1); }
+
+/* the tags scroll sideways in one row, out to the edges of the screen */
+.og-chips { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--og-pad, 24px) * -1); padding-inline: var(--og-pad, 24px); }
+.og-chips::-webkit-scrollbar { display: none; }
+.og-chips .bui-chip-group__field { display: flex; width: max-content; }
+.og-chips .bui-chip-group__list { flex-wrap: nowrap; }
+.og-chips .bui-chip { flex: none; }
