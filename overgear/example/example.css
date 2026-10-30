@@ -258,3 +258,10 @@ a { color: inherit; }
 .og-rate__value { color: var(--baseui-Text-and-Icon-Primary); }
 .og-rate__count { color: var(--baseui-Text-and-Icon-Secondary); }
 .og-rate__text--md { display: inline-flex; font: var(--baseui-Typography-Text-16-Regular); }
+
+/* the buy button of an offer is the accent (brand) color of Overgear; the second row is the cart button stretched up to the heart */
+.bui-button.og-buy[data-variant="primary"] { background-color: var(--baseui-Background-Accent); color: var(--baseui-Extensions-Text-and-Icon-OnColor); }
+.bui-button.og-buy[data-variant="primary"]:hover:not(:disabled) { background-color: var(--baseui-Background-Accent); filter: brightness(1.1); }
+.og-buyrow { display: flex; gap: var(--baseui-spacing-2); align-items: center; }
+.og-buyrow > :first-child { flex: 1; min-width: 0; }
+.og-buyrow > :last-child { flex: none; }

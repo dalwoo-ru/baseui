@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear offer page: the checkout card
+
+- Buy now is 16px under the price, in the accent color of Overgear, with a shield icon.
+- Add to cart has a cart icon and is stretched up to the heart; the heart is a secondary Icon Button (with a background). `WishButton` got a `variant` prop (ghost by default).
+
 ## Overgear offer header: purchases instead of the time
 
 - Under the title of an offer: the badge, the star with the score, the count of ratings in brackets again, and the number of purchases ("2.1K sold") in the same size and color as the count of ratings. The "Done in ..." line is removed from the header.

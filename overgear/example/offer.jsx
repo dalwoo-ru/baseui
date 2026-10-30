@@ -89,14 +89,17 @@ export function Offer({ id }) {
         </div>
         <div className="og-stack og-sticky">
           <Card variant="surface" padding={5}>
-            <div className="og-stack og-stack--xl">
+            <div className="og-stack">
               <div className="og-stack">
                 <p className="og-price og-price--lg">{money(unit * qty)}</p>
                 {qty > 1 && <p className="og-meta">{`${money(unit)} each`}</p>}
               </div>
               <div className="og-stack">
-                <Button variant="primary" size="lg" width="100%" label="Buy now" onClick={() => add(true)} />
-                <div className="og-row"><Button variant="secondary" label="Add to cart" onClick={() => add(false)} /><WishButton id={offer.id} /></div>
+                <Button className="og-buy" variant="primary" size="lg" width="100%" label="Buy now" icon={<Icon name="ShieldTick" size={24} />} onClick={() => add(true)} />
+                <div className="og-buyrow">
+                  <Button variant="secondary" width="100%" label="Add to cart" icon={<Icon name="ShoppingCart01" size={24} />} onClick={() => add(false)} />
+                  <WishButton id={offer.id} variant="secondary" />
+                </div>
               </div>
             </div>
           </Card>
