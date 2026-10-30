@@ -21,6 +21,9 @@ import { Faq } from './games.jsx';
 
 const MODES = [{ value: 'piloted', label: 'Piloted' }, { value: 'self', label: 'Self-play' }, { value: 'remote', label: 'Remote control' }];
 const EXTRAS = [{ value: 'express', label: 'Express start, +$12', price: 12 }, { value: 'stream', label: 'Live stream, +$8', price: 8 }, { value: 'loot', label: 'Priority loot, +$20', price: 20 }];
+// the cashback mark of the real service (white), linked from its server, not copied
+const CASHBACK_ICON = 'https://overgear.com/og-frontent-4_static/_next/static/media/coin-hand.0z.rgquiex6cy.svg';
+const CASHBACK = 3;
 const TRUST = [
   ['ShieldTick', '100% moneyback guarantee', 'The money is held until you confirm the result'],
   ['UserCheck01', 'ID-verified pros', 'Every player passes our selection and checks'],
@@ -88,7 +91,10 @@ export function Offer({ id }) {
           <Card variant="surface" padding={5}>
             <div className="og-stack">
               <div className="og-stack">
-                <p className="og-price og-price--lg">{money(unit * qty)}</p>
+                <div className="og-pricerow">
+                  <Badge variant="secondary" size="lg" label={`Cashback ${CASHBACK}%`} icon={<img src={CASHBACK_ICON} alt="" width="20" height="20" draggable="false" />} />
+                  <p className="og-price og-price--lg">{money(unit * qty)}</p>
+                </div>
                 {qty > 1 && <p className="og-meta">{`${money(unit)} each`}</p>}
               </div>
               <div className="og-stack">

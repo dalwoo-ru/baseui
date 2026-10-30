@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear offer page: the cashback beside the price
+
+- In the checkout card a "Cashback 3%" badge with the cashback mark of the real service (a white SVG linked from overgear.com, not copied) stands at the left of the price. The percent is a fixed example value.
+
 ## Overgear offer page: back to the plain header, a smaller picture
 
 - The card under the header is gone (the previous change is reverted): the header is as before, with the picture before the title.
