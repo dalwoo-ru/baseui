@@ -1458,14 +1458,29 @@ export interface NumberInputProps {
    */
   label?: string;
   /**
-   * Input size (same as Text Input)
+   * Input size (same as Text Input): the buttons are 36px in md and 32px in sm
    */
   size?: 'sm' | 'md';
+  /**
+   * Disabled state of the field and of its buttons
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Loading state of the field (the buttons are off)
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * The value can be read and copied but not changed: the buttons and the arrow keys are off
+   * @default false
+   */
+  readOnly?: boolean;
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers */
+/** A text input for numbers with a minus and a plus button. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {

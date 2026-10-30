@@ -1,5 +1,10 @@
 # Changelog
 
+## Number Input: bigger buttons, balanced to the edge, the states of the Text Input
+
+- The minus and plus are 36px buttons (32px in the small field) with 24px (20px) icons of the library instead of two 28px signs; the gap to the right edge of the field equals the gap above and below the buttons.
+- The field takes the states of the Text Input: `disabled`, `loading` and `readOnly` switch the buttons and the arrow keys off too; `variant`, `status`, `caption`, `prefix`, `suffix`, `floatingLabel` and `ref` pass through.
+
 ## Navbar: the back icon stands on the margin of the content
 
 - The padding of the Navbar is the padding of the page (`--bui-page-pad`), and the icon of the first and the last button of a bar stands on that margin: the 48px button reaches 12px past it. The back arrow now lines up with the text under it. Rule H7 says it.

@@ -1453,11 +1453,16 @@
 .bui-bottombar--floating .bui-bottombar__pill { border-radius: var(--baseui-radius-full); }
 
 /* ---------- Number Input ---------- */
-.bui-stepper-btns { display: inline-flex; gap: var(--baseui-spacing-0-5); }
+/* the buttons are 36px in a 56px field (32px in 48px), so the gap to the right edge of the field equals the gap above and below them: the border (2) and the padding (14) are pulled back to that (measured from the outer edge of the field) */
+.bui-stepper-btns { --stp: 36px; display: inline-flex; gap: var(--baseui-spacing-1); margin-inline-end: calc((var(--fs-height) - var(--stp)) / 2 - 16px); }
+.bui-field__small .bui-stepper-btns { --stp: 32px; }
 .bui-stepper-btns button {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: var(--baseui-radius-lg);
-  font: var(--baseui-Typography-Text-16-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary);
+  all: unset; box-sizing: border-box; cursor: pointer; width: var(--stp); height: var(--stp); display: inline-grid; place-items: center; border-radius: var(--baseui-radius-xl);
+  color: var(--baseui-Text-and-Icon-Primary);
 }
+.bui-stepper-btns button svg { display: block; width: 24px; height: 24px; }
+.bui-field__small .bui-stepper-btns button svg { width: 20px; height: 20px; }
+.bui-stepper-btns button:focus-visible { outline: var(--baseui-focus-outline-width) var(--baseui-focus-outline-style) var(--baseui-focus-outline-color); outline-offset: var(--baseui-focus-outline-offset); }
 @media (hover: hover) { .bui-stepper-btns button:hover:not(:disabled) { background: var(--baseui-Background-Transparent-Hover); } }
 .bui-stepper-btns button:disabled { cursor: not-allowed; color: var(--baseui-Text-and-Icon-Disabled); }
 
