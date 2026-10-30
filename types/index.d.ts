@@ -234,6 +234,28 @@ export interface BannerProps {
 /** An inline message with a status */
 export function Banner(props: BannerProps): ReactElement | null;
 
+export interface BleedProps {
+  /**
+   * Scrolls sideways, without a scrollbar
+   * @default false
+   */
+  scroll?: boolean;
+  /**
+   * In gaps: instead of reaching the screen edge, reach out by this much (a card background that goes past the picture)
+   */
+  outset?: number;
+  /**
+   * HTML tag
+   * @default 'div'
+   */
+  as?: ElementType;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A block that runs out to the edges of the screen with the padding of the page kept inside: a row of tags, a scroller or a listing */
+export function Bleed(props: BleedProps): ReactElement | null;
+
 export interface BottomBarProps {
   /**
    * The destinations (2 to 6); only the first six are shown. `activeIcon` (for example a filled icon) replaces `icon` when selected; `badge: true` shows a dot and a number shows a counter
@@ -1000,6 +1022,33 @@ export interface GridProps {
 /** A CSS grid with equal columns */
 export function Grid(props: GridProps): ReactElement | null;
 
+export interface GroupProps {
+  /**
+   * Heading of the group
+   */
+  title?: ReactNode;
+  /**
+   * Heading tag
+   * @default 'h2'
+   */
+  titleAs?: ElementType;
+  /**
+   * The distance between the heading and the content: 8px (tight) or 16px (related)
+   * @default 'tight'
+   */
+  titleGap?: 'tight' | 'related';
+  /**
+   * HTML tag
+   * @default 'section'
+   */
+  as?: ElementType;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A block with its heading: the heading sits close to the content, the group takes its distance from the Stack around it */
+export function Group(props: GroupProps): ReactElement | null;
+
 export interface HStackProps {
   /**
    * Gap in gaps (1 gap = 4px), a step of the spacing scale
@@ -1024,19 +1073,19 @@ export interface IconProps {
    */
   size?: number;
   /**
-   * Stroke width from 1 to 2.5: a number sets it, auto matches the weight of the text beside the icon
-   * @default 'auto'
+   * Stroke width from 1 to 2.5; the standard one (2) by default. auto matches the weight of the text beside the icon, and is off unless you ask for it
+   * @default 2
    */
   weight?: 'auto' | number;
   /**
-   * Force the filled (true) or the outline (false) icon; by default auto chooses
+   * Force the filled (true) or the outline (false) icon; by default the outline one (with weight auto, the text decides)
    */
   filled?: boolean;
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** An icon of the catalog. Its stroke follows the text it stands next to; a text that is bolder than the thickest stroke gets the filled icon */
+/** An icon of the catalog. The outline icon has the standard stroke everywhere; `weight="auto"` makes it follow the text it stands next to */
 export function Icon(props: IconProps): ReactElement | null;
 
 export interface IconButtonProps {
@@ -2224,6 +2273,10 @@ export interface StackProps {
    * @default 4
    */
   gap?: number;
+  /**
+   * The gap by how closely the blocks belong together (8 / 16 / 24 / 40px); it replaces `gap`
+   */
+  relation?: 'tight' | 'related' | 'group' | 'section';
   /**
    * Cross-axis alignment
    */

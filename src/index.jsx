@@ -13,7 +13,7 @@ export { Calendar, DatePicker } from './components/Calendar.jsx';
 export { Collapsible, CollapsibleGroup } from './components/Collapsible.jsx';
 export { Divider } from './components/Divider.jsx';
 export { Status } from './components/Status.jsx';
-export { Stack, HStack, VStack, Center, Grid, Section } from './components/Layout.jsx';
+export { Stack, HStack, VStack, Center, Grid, Section, Group, Bleed } from './components/Layout.jsx';
 export { Icon } from './components/Icon.jsx';
 export { Link } from './components/Link.jsx';
 export { NumberInput } from './components/NumberInput.jsx';

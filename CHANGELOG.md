@@ -1,5 +1,12 @@
 # Changelog
 
+## Spacing by relation: rules, components, tool
+
+- Rules: **H6** (two kinds of gap, what pulls close), **H7** (align by the content, let the container reach out) and **U12** (screens of a bottom bar, empty states); H3 now says to choose the step by how closely blocks belong together. The agent defaults have a **Spacing** entry with the numbers (inside an element 4 to 8, a heading to its content 8, related 16, groups 24, sections 40; a dense listing is 4 apart on a phone).
+- `Stack` takes `relation` (`tight`, `related`, `group`, `section`: 8 / 16 / 24 / 40px) instead of a number. New `Group` (a heading with its content, tight) and `Bleed` (a row, a scroller or a listing that runs to the screen edges and keeps the page padding inside; `outset` for a card background that reaches out). Tokens `--bui-rel-*` and `--bui-page-pad`.
+- `tools/spacing-balance.js` finds two more things: `pull` (a block pulled by a negative margin, only a Bleed may reach out) and `phone` (a gap over 40 between sections on a phone). The lead check does not take an icon plate for a heavy block.
+- Overgear example: the tags, the games and the listings are `Bleed`; the hacks with a negative margin (`og-section--pull`, the orders line) are gone and the blocks are grouped; the gap of the page on a phone is the section gap (40, it was 48); a split and a footer on a phone are spaced by the ladder. The icon of a Status is a step farther from its title.
+
 ## Overgear: a smaller heart on the listing items
 
 - The heart over a picture is a 24px icon on a 32px plate (it was a 48px button).

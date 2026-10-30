@@ -101,7 +101,7 @@ The banner is not dismissible and stays while a rule is broken; `<ConstitutionBa
 | `site/` | Documentation site and its page tree (`manifest.js`) |
 | `src/templates/` | 47 page templates by category (dashboards, tables, forms, settings, login, tools, content, AI chat, galleries, shells) built from the components with mock data; `registry.js` lists them. Each installs with `npx shadcn@latest add <url>/r/template-<id>.json` and is shown in the Templates section of the site |
 | `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build-registry.mjs`, `node tools/build-docs.mjs <url>` |
-| `tools/` | Scripts that look after the system: the radius check (`radius-check.js` in the browser, `check-radii.mjs` over every page) and the size balance (`size-balance.js`, `check-sizes.mjs` over the example products), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`) and the icon weight (`icon-weight.js`, `check-icons.mjs`); described in the Tools section of the docs |
+| `tools/` | Scripts that look after the system: the radius check (`radius-check.js` in the browser, `check-radii.mjs` over every page) and the size balance (`size-balance.js`, `check-sizes.mjs` over the example products), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon weight (`icon-weight.js`, `check-icons.mjs`); described in the Tools section of the docs |
 
 ## Tokens
 

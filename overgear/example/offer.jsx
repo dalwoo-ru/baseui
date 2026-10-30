@@ -14,6 +14,7 @@ import { Avatar } from '../../src/components/Avatar.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
+import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf } from './data.js';
 import { Page, Section, OfferCard, Stars, WishButton } from './ui.jsx';
@@ -91,7 +92,7 @@ export function Offer({ id }) {
           </div>
         </Card>
       </div>
-      {related.length > 0 && <Section title="Similar offers"><div className="og-grid og-grid--cards">{related.map((o) => <OfferCard key={o.id} offer={o} />)}</div></Section>}
+      {related.length > 0 && <Section title="Similar offers"><Bleed className="og-listing"><div className="og-grid og-grid--cards">{related.map((o) => <OfferCard key={o.id} offer={o} />)}</div></Bleed></Section>}
       <Section title="Questions"><Faq /></Section>
     </Page>
   );

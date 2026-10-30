@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.0. 54 rules in 6 groups (35 must, 19 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.0. 57 rules in 6 groups (35 must, 22 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -29,6 +29,12 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default
 - Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value
+
+### Spacing
+
+- Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number
+- A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page
+- Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`; the cards of a dense listing are 4 apart on a phone
 
 ## For agents: the banner
 
@@ -248,6 +254,14 @@ A person can finish what they came for, without guessing
 - **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
 - **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
 
+### U12 Screens of a bottom bar, empty states (should)
+
+- **Do:** On a phone the root screen of each tab of the bottom bar has no site header and no footer: the bar is the navigation. A login prompt or an empty screen with nothing else to show takes the whole screen and stands in the middle. Put a list of the few settings a visitor can change (currency, language, support) right under the login button
+- **Don't:** repeat the site header and footer on the tab screens, show recommendations on an empty cart, or open a login prompt in the middle of a screen that is otherwise empty
+- **Why:** A tab is a place of its own; an empty state is for one next step
+- **Source:** Mobile patterns: tab bar; Material and HIG navigation; needs a review
+- **Requests that lead here:** remove the header; remove the footer; stretch the block; remove the recommendations
+
 ## Hierarchy and layout
 
 The eye knows where to go first and what belongs together
@@ -270,7 +284,7 @@ The eye knows where to go first and what belongs together
 
 ### H3 Proximity (should)
 
-- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (for example 8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page (tools/check-spacing.mjs)
+- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page: choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check-spacing.mjs)
 - **Don't:** space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing
 - **Why:** Distance is how people read grouping before they read a word
 - **Source:** Design critique: visual hierarchy; found by a script (`tools/check-spacing.mjs`)
@@ -291,6 +305,22 @@ The eye knows where to go first and what belongs together
 - **Why:** Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads
 - **Source:** baseui Typography; WCAG 1.4.3; found by `auditConstitution()`
 - **Requests that lead here:** make the text gray; softer text color; secondary color for the body text; muted paragraphs; light gray description
+
+### H6 Rhythm of the page, and what pulls close (should)
+
+- **Do:** Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container
+- **Don't:** put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to
+- **Why:** One gap for everything makes related things drift apart; the page then needs manual corrections block by block
+- **Source:** Design critique: spacing and rhythm; baseui Layout; found by a script (`tools/check-spacing.mjs`)
+- **Requests that lead here:** bring it closer; closer to the title; less space between them; move it up
+
+### H7 Align by the content, let the container reach out (should)
+
+- **Do:** Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone)
+- **Don't:** shift a row or a listing by hand with a negative margin or a copy of the page padding, and do not align the edge of the container instead of its content
+- **Why:** Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked
+- **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check-spacing.mjs`)
+- **Requests that lead here:** without side margins; to the edge of the screen; the cards are too far apart; scroll sideways
 
 ## Design system
 

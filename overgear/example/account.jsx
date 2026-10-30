@@ -10,6 +10,7 @@ import { Status } from '../../src/components/Status.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { ChoiceSheet } from '../../src/components/ChoiceSheet.jsx';
+import { Bleed } from '../../src/components/Layout.jsx';
 import { go } from './util.js';
 import { money, OFFERS, offerOf } from './data.js';
 import { Page, PageHead, OfferTile } from './ui.jsx';
@@ -99,7 +100,7 @@ export function Account({ tab, onLogin }) {
         ) : <Status status="neutral" title="No orders yet" description="Your orders will be here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'wishlist' && (
-        wished.length ? <div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
+        wished.length ? <Bleed className="og-listing"><div className="og-grid og-grid--tiles">{wished.map((o) => <OfferTile key={o.id} offer={o} />)}</div></Bleed> : <Status status="neutral" title="Your wishlist is empty" description="Tap the heart on an offer to keep it here" actionLabel="Browse games" onAction={() => go('/games')} />
       )}
       {tab === 'settings' && (
         <Card variant="surface" padding={5}>

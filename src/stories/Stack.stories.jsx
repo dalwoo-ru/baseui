@@ -1,4 +1,5 @@
-import { Stack, HStack, VStack } from '../components/Layout.jsx';
+import { Stack, HStack, VStack, Group, Bleed } from '../components/Layout.jsx';
+import { Chip } from '../components/Chip.jsx';
 import { meta, playground, example, Box } from './_helpers.jsx';
 
 export default meta({
@@ -36,4 +37,43 @@ export const VerticalStack = example({
   ),
   source: `<VStack gap={2}>…</VStack>`,
 });
-export const __namedExportsOrder = ['Playground', 'HorizontalStack', 'VerticalStack'];
+export const Relation = example({
+  name: 'Relation',
+  description: 'The gap is chosen by how closely the blocks belong together: tight 8, related 16, group 24, section 40. The heading of a Group sits tight to its content, and the Stack around it keeps the distance between groups',
+  render: () => (
+    <div style={{ width: 360, maxWidth: '100%' }}>
+      <Stack relation="section">
+        <Group title="Popular">
+          <Stack relation="related">
+            <Box>Tile</Box>
+            <Box>Tile</Box>
+          </Stack>
+        </Group>
+        <Group title="How it works">
+          <Stack relation="related">
+            <Box>Step</Box>
+          </Stack>
+        </Group>
+      </Stack>
+    </div>
+  ),
+  source: `<Stack relation="section">
+  <Group title="Popular"><Stack relation="related">…</Stack></Group>
+  <Group title="How it works">…</Group>
+</Stack>`,
+});
+export const BleedRow = example({
+  name: 'Bleed',
+  description: 'A row that scrolls out to the screen edges: it reaches past the page padding and keeps the padding inside, so the first chip stands on the edge of the text',
+  render: () => (
+    <div style={{ width: 360, padding: '0 var(--baseui-spacing-4)', overflow: 'hidden', boxSizing: 'border-box' }}>
+      <Bleed scroll>
+        <HStack gap={2} wrap={false}>
+          {['All games', 'World of Warcraft', 'Action RPG', 'MMO', 'Shooters'].map((t) => <Chip key={t} size="sm">{t}</Chip>)}
+        </HStack>
+      </Bleed>
+    </div>
+  ),
+  source: `<Bleed scroll><HStack gap={2}>{chips}</HStack></Bleed>`,
+});
+export const __namedExportsOrder = ['Playground', 'HorizontalStack', 'VerticalStack', 'Relation', 'BleedRow'];

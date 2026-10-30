@@ -8,6 +8,7 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { go } from './util.js';
 import { GAMES, OFFERS, REVIEWS, CATEGORIES, TILE_ROWS, gameOf } from './data.js';
+import { Bleed } from '../../src/components/Layout.jsx';
 import { Page, Section, GameTile, GameChip, OfferCard, OfferTile, Stars } from './ui.jsx';
 
 // 3D icons: Microsoft Fluent Emoji (MIT), linked from a CDN
@@ -124,14 +125,16 @@ export function Home() {
             <Word art="Coin/3D/coin_3d.png" kind="spin" {...turn(1)}>currency</Word> and <Word art="Trophy/3D/trophy_3d.png" kind="jump" {...turn(2)}>skills</Word>
           </h1>
         </div>
-        <p className="og-hero__rating">
-          <Icon name="Star01" size={20} filled />
-          <span className="og-text">4.9 out of 5 from our clients</span>
-        </p>
-        <p className="og-text og-hero__orders"><Orders start={2318976} /> orders completed</p>
+        <div className="og-stack og-stack--tight og-hero__stats">
+          <p className="og-hero__rating">
+            <Icon name="Star01" size={20} filled />
+            <span className="og-text">4.9 out of 5 from our clients</span>
+          </p>
+          <p className="og-text"><Orders start={2318976} /> orders completed</p>
+        </div>
       </div>
-      <section className="og-section og-section--pull" aria-label="Games">
-        <div className="og-gscroll">
+      <section className="og-section" aria-label="Games">
+        <Bleed scroll>
           <div className="og-grows">
             {TILE_ROWS.map((row, i) => (
               <div key={i} className="og-grow">
@@ -139,10 +142,10 @@ export function Home() {
               </div>
             ))}
           </div>
-        </div>
+        </Bleed>
       </section>
-      <Section pull title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
-        <div className="og-chips">
+      <Section title={<span className="og-title-ico"><img src={`${ART}/Fire/3D/fire_3d.png`} alt="" width="32" height="32" />Popular products</span>} close>
+        <Bleed scroll className="og-chips">
           <ChipGroup
             size="sm"
             aria-label="Category"
@@ -150,12 +153,12 @@ export function Home() {
             onValueChange={(v) => v.length && setCategory(v[v.length - 1])}
             options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All Games' : c }))}
           />
-        </div>
+        </Bleed>
         <div className="og-stack og-stack--snug">
-          <div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
+          <Bleed className="og-listing"><div className="og-grid og-grid--tiles" aria-busy={dealsMore.loading || undefined}>
             {Array.from({ length: dealsMore.shown }, (_, i) => <OfferTile key={`${category}${i}`} offer={products[i % products.length]} />)}
             {dealsMore.loading && Array.from({ length: dealsMore.coming }, (_, i) => <Skeleton key={`s${i}`} variant="rect" height="auto" className="og-skel og-skel--deal" />)}
-          </div>
+          </div></Bleed>
           <Button variant="secondary" size="lg" textSize={16} width="100%" label="Show more" disabled={dealsMore.loading} loading={dealsMore.loading} onClick={dealsMore.more} />
         </div>
       </Section>

@@ -16,7 +16,7 @@ a { color: inherit; }
 .og-stack { display: flex; flex-direction: column; gap: var(--baseui-spacing-4); min-width: 0; }
 .og-stack--lg { gap: var(--baseui-spacing-6); }
 .og-stack--xl { gap: var(--baseui-spacing-8); }
-.og-stack--snug { gap: var(--baseui-spacing-4); }
+.og-stack--snug { gap: var(--baseui-spacing-2); }
 .og-stack--tight { gap: var(--baseui-spacing-3); }
 .og-row { display: flex; align-items: center; gap: var(--baseui-spacing-3); flex-wrap: wrap; min-width: 0; }
 .og-row--between { justify-content: space-between; }
@@ -64,6 +64,7 @@ a { color: inherit; }
 .og-scroller > * { scroll-snap-align: start; }
 .og-footer { border-top: 1px solid var(--baseui-Border-Primary); padding-block: var(--baseui-spacing-10); background: var(--baseui-Background-Primary); }
 .og-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--baseui-spacing-8); }
+.og--mobile .og-footer__cols { gap: var(--baseui-spacing-10); }
 .og-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--baseui-spacing-2); font: var(--baseui-Typography-Text-14-Regular); }
 .og-links a { text-decoration: none; color: var(--baseui-Text-and-Icon-Secondary); }
 .og-links a:hover { color: var(--baseui-Text-and-Icon-Primary); }
@@ -71,12 +72,14 @@ a { color: inherit; }
 .og-qty { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--baseui-z-index-30); }
 .og--mobile .og-wrap { padding-inline: var(--baseui-spacing-4); }
-.og--mobile .og-page { padding-bottom: calc(var(--og-bottom) + var(--baseui-spacing-8)); padding-top: var(--baseui-spacing-4); gap: var(--baseui-spacing-12); }
+.og--mobile .og-page { padding-bottom: var(--bui-rel-section); padding-top: var(--baseui-spacing-4); gap: var(--bui-rel-section); }
+.og--mobile.og--tab .og-wrap { padding-bottom: var(--og-bottom); }
 
 .og--mobile .og-hero h1 { font: var(--baseui-Typography-Header-32); }
 .og--mobile .og-title { font: var(--baseui-Typography-Header-28); }
 @media (max-width: 767px) {
-  .og-split, .og-split--right { grid-template-columns: minmax(0, 1fr); }
+  .og-split, .og-split--right { grid-template-columns: minmax(0, 1fr); gap: var(--baseui-spacing-6); }
+  .og-split .og-stack--lg { gap: var(--baseui-spacing-4); }
   .og-sticky { position: static; }
 }
 .og-grid > .bui-card, .og-scroller > .bui-card, .og-grid > .og-wished, .og-scroller > .og-wished, .og-wished > .bui-card { height: 100%; }
@@ -124,14 +127,14 @@ a { color: inherit; }
 .og-tile-offer__meta { display: flex; align-items: center; justify-content: space-between; gap: var(--baseui-spacing-2); white-space: nowrap; font: var(--baseui-Typography-Text-14-Regular); }
 .og-tile-offer__meta .og-meta { overflow: hidden; text-overflow: ellipsis; }
 .og-tile-offer__rate { display: inline-flex; align-items: center; gap: var(--baseui-spacing-1); color: var(--baseui-Text-and-Icon-Primary); }
-.og--mobile .og-footer { padding-bottom: calc(var(--og-bottom) + var(--baseui-spacing-10)); }
+.og--mobile .og-footer { padding-bottom: calc(var(--og-bottom) + var(--baseui-spacing-8)); padding-top: var(--baseui-spacing-8); }
 
 /* skeletons of the tiles that are loading: the shape of the tile to come */
 .og-skel { width: 100%; }
 .og-skel--game { aspect-ratio: 2 / 1; border-radius: var(--baseui-radius-2xl); }
 .og-skel--deal { aspect-ratio: 3 / 5; border-radius: var(--baseui-radius-2xl); }
 
-.og-section--close { gap: var(--baseui-spacing-2); }
+.og-section--close { gap: var(--baseui-spacing-3); }
 .og-title-ico { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); }
 .og-title-ico img { width: 1.1em; height: 1.1em; display: block; }
 
@@ -139,14 +142,12 @@ a { color: inherit; }
 .og-art { position: relative; overflow: hidden; }
 
 /* the games block: two rows of light tiles of different widths that scroll sideways together, out to the edges of the page */
-.og-gscroll { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--og-pad, 24px) * -1); padding-inline: var(--og-pad, 24px); }
-.og-gscroll::-webkit-scrollbar { display: none; }
 .og-grows { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); width: max-content; }
 .og-grow { display: flex; gap: var(--baseui-spacing-2); }
 .og-gchip { position: relative; display: block; height: 76px; overflow: hidden; border-radius: var(--baseui-radius-xl); }
 .og-gchip__name { position: absolute; top: var(--baseui-spacing-3); left: var(--baseui-spacing-3); right: 40%; z-index: 1; font: var(--baseui-Typography-Text-12-Semi-Bold); color: var(--baseui-Text-and-Icon-Primary); text-align: start; }
 .og-gchip__art { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; height: 100%; object-fit: cover; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
-.og-wrap { --og-pad: var(--baseui-spacing-6); }
+.og-wrap { --og-pad: var(--baseui-spacing-6); --bui-page-pad: var(--og-pad); }
 .og--mobile .og-wrap { --og-pad: var(--baseui-spacing-4); }
 /* a product that is a 3D object stands on the color of its game */
 .og-tile-offer__art[data-object] { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c, #6a72ff) 55%, transparent) 0, transparent 70%), var(--baseui-Background-Tertiary); }
@@ -154,19 +155,18 @@ a { color: inherit; }
 .og-tile-offer__art img.og-tile-offer__object { inset: 12%; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 8px 12px rgb(0 0 0 / 25%)); }
 
 /* the pictures of the tiles line up with the page edge (and the tags), the card background reaches out by its padding; the tiles are 4px apart */
-.og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { margin-inline: calc(var(--baseui-spacing-2) * -1); gap: var(--baseui-spacing-1); }
+.og--mobile .og-grid--tiles, .og--mobile .og-grid--cards { gap: var(--baseui-spacing-1); }
+/* a listing: on a phone the card backgrounds reach out by their padding, so the pictures stand on the edge of the text */
+.og .og-listing { --bui-bleed: 0px; }
+.og--mobile .og-listing { --bui-bleed: var(--baseui-spacing-2); }
 
-/* a block that belongs to the one above it: the gap of the page is shortened by 16px */
-.og-section--pull { margin-top: calc(var(--baseui-spacing-4) * -1); }
 
 /* the tags scroll sideways in one row, out to the edges of the screen */
-.og-chips { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--og-pad, 24px) * -1); padding-inline: var(--og-pad, 24px); }
-.og-chips::-webkit-scrollbar { display: none; }
 .og-chips .bui-chip-group__field { display: flex; width: max-content; }
 .og-chips .bui-chip-group__list { flex-wrap: nowrap; }
 .og-chips .bui-chip { flex: none; }
 
-.og-hero__orders { margin: calc(var(--baseui-spacing-2) * -1) 0 0; }
+.og-hero__stats { align-items: center; }
 
 /* a light blue glow behind the headline and the lines under it: a radial gradient that fades out before the edges */
 .og-hero { position: relative; isolation: isolate; }

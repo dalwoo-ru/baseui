@@ -43,7 +43,7 @@ function Shell() {
   // on a phone the tabs of the bottom bar (Catalog, Favorites, Cart, Account) are screens of their own: no header and no footer
   const tab = mobile && ((route.parts[0] === 'games' && !route.parts[1]) || ['cart', 'account'].includes(route.parts[0]));
   return (
-    <div className={cx('og', mobile && 'og--mobile')}>
+    <div className={cx('og', mobile && 'og--mobile', tab && 'og--tab')}>
       {/* the logo of the real service is a gradient: these filters flatten it to one color (white or black), alpha cut at a threshold */}
       <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
         <filter id="og-mono-white" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" /><feComponentTransfer><feFuncA type="discrete" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer></filter>

@@ -14,6 +14,9 @@
 //              (a surface, a code block, a card), the bigger: a heading that sits as close to the block above as to its own text reads as its caption
 //   weaker     a text that is visually weaker than the one above it (smaller, thinner or lighter) is farther from it than that text is
 //              from what is above it: a note belongs to the thing it explains
+//   pull       a block is pulled closer with a negative margin: it belongs to another group, so put it in the group it belongs to (Group,
+//              Stack relation); a row that must reach the screen edges is a Bleed, which is the only block allowed a negative margin
+//   phone      on a phone (under 768px wide) the gap between two blocks is bigger than a section gap (40px): the page needs a shorter rhythm
 // For a group the suggestion is the gap to use between groups: the inner gap plus a step, on the 4px grid.
 // A group that paints its own surface or border (a button, a card, a bubble) is closed by it and is not checked.
 // An element inside [data-spacing-ignore] is skipped.
@@ -152,7 +155,8 @@ export function spacingBalance(root = document.body) {
     });
     // one container, gaps that differ a lot: two groups hide in it
     const pos = gaps.filter((g) => g > 0);
-    if (pos.length >= 2 && !s.spread && s.axis === 'y') {
+    // the chrome of an app (header, main, footer) is spaced by the page, not by a design gap
+    if (pos.length >= 2 && !s.spread && s.axis === 'y' && !kids.some((k) => k.matches('header, footer, main, nav, aside'))) {
       const hi = Math.max(...pos), lo = Math.min(...pos);
       if (hi >= lo * 2 && hi - lo >= 8) out.push({ kind: 'uneven', element: kids[gaps.indexOf(hi) + 1], selector: `${label(parent)} > ${label(kids[gaps.indexOf(hi) + 1])}`, gap: Math.round(hi), around: `${Math.round(lo)}`, suggestion: 'wrap the items that go together in a container' });
     }
@@ -163,6 +167,25 @@ export function spacingBalance(root = document.body) {
       const own = gaps[i - 1], above = gaps[i - 2];
       if (above > 0 && own > above + 2) out.push({ kind: 'weaker', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(own), around: `${Math.round(above)}`, suggestion: `${inGaps(floorGrid(Math.max(0, above - STEP)))} or less` });
     });
+  }
+  // a negative margin is a block pulled by hand; only a Bleed (data-slot="bleed") reaches out on purpose
+  for (const el of root.querySelectorAll('*')) {
+    if (el.closest('[data-spacing-ignore], [data-slot="bleed"]') || !visible(el) || !inFlow(el)) continue;
+    // the parts of a library component keep their own margins; the layout blocks (Stack, Grid, Group, Section) and the author's are checked
+    const own = el.dataset.slot || (typeof el.className === 'string' && /(^|\s)bui-(?!stack|grid|group|section|center)/.test(el.className));
+    if (own && !/^(stack|grid|group|section|center)$/.test(el.dataset.slot || '')) continue;
+    const cs = getComputedStyle(el);
+    const wide = el.getBoundingClientRect().width >= innerWidth * 0.9;
+    const vertical = parseFloat(cs.marginTop) < 0 || parseFloat(cs.marginBottom) < 0;
+    const horizontal = wide && (parseFloat(cs.marginLeft) < 0 || parseFloat(cs.marginRight) < 0);
+    if (vertical || horizontal) out.push({ kind: 'pull', element: el, selector: label(el), gap: Math.round(Math.min(parseFloat(cs.marginTop), parseFloat(cs.marginBottom), parseFloat(cs.marginLeft), parseFloat(cs.marginRight))), around: '0', suggestion: vertical ? 'put the block in the group it belongs to (Group, Stack relation) instead of pulling it' : 'use Bleed for a block that runs to the screen edges' });
+  }
+  // on a phone the gap between sections is 40 at most (the ink of the text adds up to 8px)
+  if (innerWidth < 768) {
+    for (const [parent, s] of stacks) {
+      if (s.axis !== 'y' || s.spread || s.kids.some((k) => k.matches('header, footer, main, nav, aside'))) continue;
+      s.gaps.forEach((g, i) => { if (g > 50) out.push({ kind: 'phone', element: s.kids[i + 1], selector: `${label(parent)} > ${label(s.kids[i + 1])}`, gap: Math.round(g), around: '40', suggestion: `${inGaps(40)} at most between sections on a phone (Stack relation="section")` }); });
+    }
   }
   // a heading leads the group below it: the gap above it is bigger than the gap below it (more after a heavy block, which pulls the eye)
   for (const [parent, s] of stacks) {
@@ -176,7 +199,7 @@ export function spacingBalance(root = document.body) {
       const above = gaps[i - 1], below = gaps[i];
       if (!(above > 0) || !(below > 0)) return;
       const prev = kids[i - 1];
-      const heavy = paints(prev, getComputedStyle(prev)) && boxes[i - 1].bottom - boxes[i - 1].top >= 48;
+      const heavy = paints(prev, getComputedStyle(prev)) && boxes[i - 1].bottom - boxes[i - 1].top >= 48 && prev.textContent.trim().length > 0;   // an icon plate is not a heavy block
       const need = ceilGrid(Math.max(below + STEP, below * (heavy ? 2 : 1.5)));
       if (above + TOLERANCE >= need) return;
       out.push({ kind: 'lead', element: k, selector: `${label(parent)} > ${label(k)}`, gap: Math.round(above), around: `${Math.round(below)}`, suggestion: `${inGaps(need)} above the heading${heavy ? ' (it follows a heavy block)' : ''}, or wrap the heading and its content in one container` });

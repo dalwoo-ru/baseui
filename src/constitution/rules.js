@@ -220,6 +220,14 @@ export const RULES = [
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
   },
   {
+    id: 'U12', category: 'U', level: 'should', title: 'Screens of a bottom bar, empty states',
+    do: 'On a phone the root screen of each tab of the bottom bar has no site header and no footer: the bar is the navigation. A login prompt or an empty screen with nothing else to show takes the whole screen and stands in the middle. Put a list of the few settings a visitor can change (currency, language, support) right under the login button',
+    dont: 'Do not repeat the site header and footer on the tab screens, show recommendations on an empty cart, or open a login prompt in the middle of a screen that is otherwise empty',
+    why: 'A tab is a place of its own; an empty state is for one next step',
+    source: 'Mobile patterns: tab bar; Material and HIG navigation', check: 'review',
+    signals: ['remove the header', 'remove the footer', 'stretch the block', 'remove the recommendations'],
+  },
+  {
     id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
     do: 'Set a link in the color of the text around it and underline it (the Link component does it by default). Use `underline="hover"` or `"none"` only for links that are clearly navigation: a menu, a footer list, a breadcrumb',
     dont: 'Do not recolor a link in a paragraph, a list or a hint, and do not remove its underline, so that color is the only mark of a link',
@@ -245,7 +253,7 @@ export const RULES = [
   },
   {
     id: 'H3', category: 'H', level: 'should', title: 'Proximity',
-    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (for example 8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page (tools/check-spacing.mjs)',
+    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page: choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check-spacing.mjs)',
     dont: 'Do not space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing',
     why: 'Distance is how people read grouping before they read a word',
     source: 'Design critique: visual hierarchy', check: 'tool', tool: 'tools/check-spacing.mjs',
@@ -270,6 +278,22 @@ export const RULES = [
   },
 
   // ---------------------------------------------------------------- Design system
+  {
+    id: 'H6', category: 'H', level: 'should', title: 'Rhythm of the page, and what pulls close',
+    do: 'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container',
+    dont: 'Do not put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to',
+    why: 'One gap for everything makes related things drift apart; the page then needs manual corrections block by block',
+    source: 'Design critique: spacing and rhythm; baseui Layout', check: 'tool', tool: 'tools/check-spacing.mjs',
+    signals: ['bring it closer', 'closer to the title', 'less space between them', 'move it up'],
+  },
+  {
+    id: 'H7', category: 'H', level: 'should', title: 'Align by the content, let the container reach out',
+    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). Keep the gap between the items of a dense listing small (4 on a phone)',
+    dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, and do not align the edge of the container instead of its content',
+    why: 'Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked',
+    source: 'Design critique: alignment; baseui Layout', check: 'tool', tool: 'tools/check-spacing.mjs',
+    signals: ['without side margins', 'to the edge of the screen', 'the cards are too far apart', 'scroll sideways'],
+  },
   {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
     do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…))',
@@ -528,6 +552,15 @@ export const AGENT_DEFAULTS = [
     text: [
       'Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default',
       'Use a custom radius in two cases only: the person asks for it, or rule D4 (concentric corners) needs it. For a background around an entity (a tray around a button, a card around an image), the background gets the radius of the entity plus the padding between them, and an entity inside a background gets the radius of the background minus that padding. When the result is not on the named scale (12 − 2 = 10, 16 − 2 = 14, 24 − 4 = 20, 32 − 4 = 28), take the custom radius with that value',
+    ],
+  },
+  {
+    id: 'spacing',
+    title: 'Spacing',
+    text: [
+      'Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number',
+      'A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page',
+      'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`; the cards of a dense listing are 4 apart on a phone',
     ],
   },
 ];

@@ -29,9 +29,9 @@ export function PageHead({ crumbs, title, meta, children }) {
 /** `fill`: the page is one block that takes the whole screen, centered (a login prompt, an empty cart). */
 export const Page = ({ children, fill }) => <div className={`og-page${fill ? ' og-page--fill' : ''}`}>{children}</div>;
 
-export function Section({ title, action, close, pull, children }) {
+export function Section({ title, action, close, children }) {
   return (
-    <section className={`og-section${close ? ' og-section--close' : ''}${pull ? ' og-section--pull' : ''}`}>
+    <section className={`og-section${close ? ' og-section--close' : ''}`}>
       {(title || action) && (
         <div className="og-section__head">
           {title && <h2 className="og-h2">{title}</h2>}
