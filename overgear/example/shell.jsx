@@ -222,27 +222,39 @@ export function MobileBar({ route }) {
 }
 
 const PAY_LOGOS = [['mastercard', 'Mastercard'], ['visa', 'Visa'], ['paypal', 'PayPal'], ['apple-pay', 'Apple Pay'], ['google-pay', 'Google Pay'], ['jcb', 'JCB'], ['stripe', 'Stripe'], ['sepa', 'SEPA'], ['securecode', 'Mastercard SecureCode'], ['verified-by-visa', 'Verified by Visa'], ['pci-dss', 'PCI DSS']];
-const LEGAL_NOTE = 'Overgear is not endorsed by, directly affiliated with, maintained, or sponsored by Blizzard Entertainment, Bungie, Electronic Arts, Grinding Gear Games, Activision Publishing, Square Enix Co., Valve, Battlestate Games, Wargaming.net Limited, Amazon Technologies, Jagex Limited, Riot Games, Smilegate RPG, Digital Extremes';
+const LEGAL_NOTE = "Overgear is not endorsed by, directly affiliated with, maintained, or sponsored by Blizzard Entertainment, Bungie, Electronic Arts, Grinding Gear Games, Activision Publishing, Square Enix Co., Valve, Battlestate Games, Wargaming.net Limited, Amazon Technologies, Jagex Limited, Riot Games, Smilegate RPG, Digital Extremes. The views and opinions expressed by Overgear do not reflect those of anyone officially associated with producing or managing their game franchises. Copyrighted art submitted to or through Overgear remains the intellectual property of the respective copyright holder. Overgear does not engage in the sale of in-game items. Instead, our service focuses on enhancing players' in-game skills and occasionally gifting in-game items to users";
 const OTHER_GAMES = ['Apex Legends', 'New World', 'EFT', 'Destiny 2', 'PoE', 'Fellowship', 'Lost Ark', 'Valorant', 'Diablo Immortal', 'EA Sports FC 27', 'Call of Duty', 'Diablo 4', 'World of Tanks', 'Counter-Strike 2', 'WoW Classic Hardcore', 'WoW Classic Era', 'Season of Discovery', 'The Finals', 'League of Legends', 'Last Epoch', 'Helldivers 2', 'Dota 2', 'Rainbow 6 Siege', 'The First Descendant', 'Albion Online', 'Overwatch', 'Genshin Impact', 'Arena Breakout Infinite', 'Old School Runescape', 'Warhammer 40k Space Marine 2', 'WoW Classic Fresh', 'Path of Exile 2', 'Marvel Rivals', 'Deadlock', 'Delta Force', 'Where Winds Meet', 'Guild Wars 2', 'Final Fantasy XIV', 'Diablo 2 Resurrected', 'Diablo 3', 'The Elder Scrolls Online', 'Monster Hunter Wilds', 'The Division 2', 'Dune Awakening', 'Sea of Thieves', 'Elden Ring Nightreign', 'Destiny Rising', 'Battlefield 6', 'ARC Raiders', 'Active Matter', 'Marathon', 'Arknights: Endfield', 'NBA 2K', 'WoW Forever', 'WARDOGS', 'Fortnite', 'Gears of War: E-Day', 'Torchlight: Infinite', 'Warframe'];
 
-export function PaymentLogos() {
+const PAY_MAIN = PAY_LOGOS.slice(0, 8);
+const PAY_BADGES = PAY_LOGOS.slice(8);
+const SOCIAL = [['facebook', 'Facebook', 'https://www.facebook.com/overgearcom'], ['instagram', 'Instagram', 'https://www.instagram.com/overgearcom/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@overgearcom'], ['youtube', 'YouTube', 'https://www.youtube.com/@Overgear_com'], ['x', 'X (Twitter)', 'https://x.com/overgear_com']];
+
+export function PaymentLogos({ items = PAY_LOGOS, label = 'Payment methods' }) {
   return (
-    <ul className="og-pay" aria-label="Payment methods">
-      {PAY_LOGOS.map(([file, name]) => <li key={file}><img src={`./assets/payments/${file}.svg`} alt={name} loading="lazy" /></li>)}
+    <ul className="og-pay" aria-label={label}>
+      {items.map(([file, name]) => <li key={file}><img src={`./assets/payments/${file}.svg`} alt={name} loading="lazy" /></li>)}
     </ul>
   );
 }
 
 export function Footer() {
   const col = (title, links) => (
-    <div className="og-stack">
-      <h2 className="og-h3">{title}</h2>
+    <div className="og-stack og-stack--related">
+      <h2 className="og-caps">{title}</h2>
       <ul className="og-links">{links.map(([l, to]) => <li key={l}><a href={href(to)}>{l}</a></li>)}</ul>
     </div>
   );
   return (
     <footer className="og-footer">
       <div className="og-wrap og-stack og-stack--lg">
+        <PaymentLogos items={PAY_MAIN} />
+        <Divider />
+        <div className="og-row og-row--between">
+          <img className="og-footer__logo" src={LOGO_FULL} alt="Overgear" />
+          <ul className="og-social" aria-label="Social networks">
+            {SOCIAL.map(([n, label, url]) => <li key={n}><a href={url} target="_blank" rel="noreferrer" aria-label={label}><span style={{ '--icon': `url(./assets/social/${n}.svg)` }} /></a></li>)}
+          </ul>
+        </div>
         <div className="og-footer__cols">
           {col('Overgear', [['About us', '/info/about'], ['Work with us', '/info/careers'], ['Guides', '/info/guides'], ['Contact us', '/info/contact'], ['Get help', '/info/help'], ['Guarantees', '/info/guarantees']])}
           {col('Legal', [['Terms and conditions', '/info/terms'], ['Privacy policy', '/info/privacy'], ['Refund policy', '/info/refund'], ['Cookies policy', '/info/cookies'], ['Consent Preferences', '/info/consent'], ['Credential on File Agreement', '/info/credential']])}
@@ -250,18 +262,15 @@ export function Footer() {
           {col('WoW Mists of Pandaria', [['Mists of Pandaria Boosting', '/games/wow'], ['Mists of Pandaria Gold', '/games/wow/gold'], ['Mists of Pandaria Power Leveling', '/games/wow'], ['Mists of Pandaria Raids', '/games/wow?s=raids'], ['Mists of Pandaria PvP Boosting', '/games/wow?s=pvp']])}
         </div>
         <div className="og-stack og-stack--related">
-          <h2 className="og-h3">Other games</h2>
-          <ul className="og-links og-links--wrap">{OTHER_GAMES.map((n) => <li key={n}><a href={href('/search?q=' + encodeURIComponent(n))}>{n}</a></li>)}</ul>
+          <h2 className="og-caps">Other games</h2>
+          <ul className="og-links og-footer__games">{OTHER_GAMES.map((n) => <li key={n}><a href={href('/search?q=' + encodeURIComponent(n))}>{n}</a></li>)}</ul>
         </div>
-        <Divider />
-        <PaymentLogos />
-        <div className="og-stack og-stack--related">
-          <p className="og-meta">{LEGAL_NOTE}</p>
-          <div className="og-row og-row--between">
-            <p className="og-meta">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
-            <p className="og-meta">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
-          </div>
+        <p className="og-fine">{LEGAL_NOTE}</p>
+        <div className="og-row og-row--between og-footer__bottom">
+          <p className="og-fine og-fine--dim">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
+          <PaymentLogos items={PAY_BADGES} label="Security badges" />
         </div>
+        <p className="og-fine og-fine--dim">A baseui example with mock data, not the real service. <Link href="../">Overgear colors</Link></p>
       </div>
     </footer>
   );

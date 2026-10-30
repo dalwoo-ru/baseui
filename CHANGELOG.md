@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear footer follows the site's layout
+
+- Order as on the site: payment logos (8) in a row, a divider, the logo with the social icons (Facebook, Instagram, TikTok, YouTube, X; SVG saved in `overgear/example/assets/social/`, drawn in the text color through a mask), four columns with small uppercase headings, Other games in four columns, the full not-endorsed text, the copyright line with the SecureCode, Verified by Visa and PCI DSS badges on the right.
+- Links are 12px, on a phone the columns are two per row.
+
 ## Overgear: the logo in its own colors, payment logos in the footer and the cart
 
 - The logo of the header is shown in its real colors (the monochrome filter and its SVG filters are removed).
