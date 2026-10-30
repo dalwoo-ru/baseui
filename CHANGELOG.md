@@ -1,5 +1,9 @@
 # Changelog
 
+## Button: optical compensation for a leading icon
+
+- A button that hugs its content (no `width`) and starts with an icon has a smaller left padding: 4px less for `md` and `lg`, 3px for `sm`, 2px for `xsm` (the icon has air inside its box, so the content looked pushed to the right). The button gets `data-hug-icon`. Buttons with a set `width`, icon-only buttons and buttons without an icon are as before. The story snapshots, the registry and the types are updated.
+
 ## Button: the icon and the gap follow the text size
 
 - A button with an icon and 16px text (the default of every size, `lg` included) takes a 20px icon 8px from the label; before, `lg` forced a 24px icon 12px away, which was too big and too far for 16px text. Now by the text: 12px text, a 16px icon 4px away; 14 and 16px text, 20px and 8px; 20px text, 24px and 12px. Icon-only buttons are not touched.

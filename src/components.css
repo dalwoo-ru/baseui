@@ -159,6 +159,10 @@
 .bui-button[data-text="12"] { --btn-icon: 16px; --btn-gap: var(--baseui-spacing-1); }
 .bui-button[data-text="20"] { --btn-icon: 24px; --btn-gap: var(--baseui-spacing-3); }
 .bui-button[data-slot="icon-button"] { width: var(--btn-h); padding-inline: 0; }
+/* a button that hugs its content and starts with an icon: the icon has air inside its box, so the left padding is a little smaller (optical compensation: 4px, 3px for sm, 2px for xsm) */
+.bui-button[data-hug-icon] { padding-inline-start: calc(var(--btn-px) - var(--btn-pull, 4px)); }
+.bui-button[data-size="sm"] { --btn-pull: 3px; }
+.bui-button[data-size="xsm"] { --btn-pull: 2px; }
 .bui-button:focus-visible { outline: var(--baseui-focus-outline-width) solid var(--baseui-focus-outline-color); outline-offset: var(--baseui-focus-outline-offset); }
 .bui-button__content { display: inline-flex; align-items: center; gap: var(--btn-gap); }
 .bui-button__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

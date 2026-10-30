@@ -60,6 +60,7 @@ export function Button({
       data-variant={variant}
       data-size={size}
       data-text={textOf(size, textSize)}
+      data-hug-icon={width == null && !iconOnly && icon != null ? '' : undefined}
       className={cx('bui-button', shape === 'circle' && 'bui-shape-circle', className)}
       style={{ width, ...style }}
       disabled={disabled || busy}
