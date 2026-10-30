@@ -3,6 +3,10 @@
 @font-face { font-family: "Apfel Grotezk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Apfel Grotezk"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Mittel.woff2") format("woff2"); }
 @font-face { font-family: "Apfel Grotezk"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Fett.woff2") format("woff2"); }
+/* The second font set, "Overgear.com": the one of the live site, TT Interphases Pro for the headings and the text (a variable font, 1 to 1000), with the tracking of the site:
+   -0.4px on the headings, -0.2px on the text. TT Interphases Pro is a commercial font of TypeType, so its file is not in this repository: put the licensed
+   file at overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2 and it is used; without it Inter (loaded from Google Fonts, SIL OFL) stands in. */
+@font-face { font-family: "TT Interphases Pro"; font-weight: 1 1000; font-style: normal; font-display: swap; src: local("TT Interphases Pro"), url("fonts/TT_Interphases_Pro_Variable_Latin.woff2") format("woff2"); }
 :root {
   /* !important: the theme settings of the documentation site write the fonts inline, and Overgear keeps its own */
   --baseui-Typography-Font-Family: "Apfel Grotezk", system-ui, -apple-system, "Segoe UI", sans-serif !important;
@@ -55,3 +59,11 @@
     --baseui-Extensions-Background-Surface-Hover: color-mix(in oklab, #131632 calc(var(--og-tint, 1) * 100%), oklch(from #1c212b l 0 h));
   }
 }
+
+/* the font set of the site (the Theme page sets data-og-fonts="site" on <html>) */
+html[data-og-fonts="site"] {
+  --baseui-Typography-Font-Family: "TT Interphases Pro", Inter, Arial, Helvetica, sans-serif !important;
+  --baseui-Typography-Headline-Font-Family: "TT Interphases Pro", Inter, Arial, Helvetica, sans-serif !important;
+}
+html[data-og-fonts="site"] body { letter-spacing: -0.2px; }
+html[data-og-fonts="site"] :is(h1, h2, h3, h4, h5, h6) { letter-spacing: -0.4px; }

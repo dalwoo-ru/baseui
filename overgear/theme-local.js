@@ -8,6 +8,9 @@ export const LOCAL_DEFAULT = { bottombar: true, dropdowns: true };
 /** The five steps of the blue cast of the dark theme: the share of the chroma of its grays that stays. The last one is the full cast of Overgear. */
 export const TINT_STEPS = [0, 0.25, 0.5, 0.75, 1];
 export const TINT_DEFAULT = TINT_STEPS.length - 1;
+/** The font sets: the one of Overgear (Apfel Grotezk, bundled) and the one of the live site (TT Interphases Pro, with Inter standing in when its file is absent). */
+export const FONT_SETS = [['apfel', 'Apfel Grotezk'], ['site', 'Overgear.com']];
+export const FONTS_DEFAULT = 'apfel';
 
 /** The theme as the page applies it: the glass of the dropdown menus alone is written when only their local setting asks for it. */
 export function resolveTheme(t) {
@@ -19,6 +22,14 @@ export function resolveTheme(t) {
 /** Writes the settings on <html>; `data-og-bottombar` tells the bottom bar whether it keeps its own floating and glass. */
 export function applyOvergearTheme(t) {
   applyTheme(resolveTheme(t));
+  const fonts = t.fonts === 'site' ? 'site' : FONTS_DEFAULT;
+  document.documentElement.dataset.ogFonts = fonts;
+  if (fonts === 'site' && !document.querySelector('link[data-font="Inter"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet'; link.dataset.font = 'Inter';
+    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+    document.head.append(link);
+  }
   document.documentElement.style.setProperty('--og-tint', String(TINT_STEPS[t.tint ?? TINT_DEFAULT] ?? 1));
   document.documentElement.dataset.ogBottombar = { ...LOCAL_DEFAULT, ...t.local }.bottombar ? 'own' : 'theme';
 }

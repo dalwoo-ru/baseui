@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear Theme: font sets
+
+- A new setting **Fonts** on the Theme page picks a whole font set: the heading font, the text font and their tracking together. **Apfel Grotezk** is the set that was there (bundled, SIL OFL); **Overgear.com** is the set of the live site: TT Interphases Pro for the headings and the text, with its tracking (-0.4px on headings, -0.2px on text), taken from the site's CSS. The choice is kept in the theme cookie, applies to the showcase and the example, and Reset goes back to Apfel Grotezk.
+- TT Interphases Pro is a commercial font of TypeType, and the site's file cannot be linked from another origin (no CORS header), so it is not in the repository. The set declares `local()` and `overgear/fonts/TT_Interphases_Pro_Variable_Latin.woff2`: a licensed file put there is used at once. Without it Inter (Google Fonts, SIL OFL) stands in, which is the closest open font.
+
 ## Navbar: pinned to the top
 
 - The `Navbar` is `position: sticky; top: 0` (as the bottom bar is sticky at the bottom): it stays in view while the screen scrolls, in every product, not only in the example. Rule H7 says so. Checked in the Overgear mobile checkout: after scrolling 600px the bar is still at the top.
