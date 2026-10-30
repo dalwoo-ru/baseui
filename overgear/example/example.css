@@ -371,3 +371,10 @@ a { color: inherit; }
 .og-morph[data-open] .og-morph__bottom { transform: translateY(-6px) rotate(-45deg) scaleX(0.943); }
 .og-morph[data-open] .og-morph__mid { transform: scaleX(0); opacity: 0; }
 [data-motion="off"] .og-morph line { transition: none; }
+
+/* a centered block: the heading in the middle of the page, and the content of a card on its middle line */
+.og-section--center .og-section__head { justify-content: center; text-align: center; }
+.og-section--center .og-h2 { max-width: 40ch; margin-inline: auto; }
+.og-center { align-items: center; text-align: center; }
+.og-center > .og-stack { align-items: center; }
+.og-center img { display: block; object-fit: contain; }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear home: new icons and a centered trust block
+
+- The three icons of "Gamers trust Overgear..." are the new pictures (the diamond for Best value, the shield with swords for the moneyback guarantee, the globe for One-stop shop), saved as 320px PNG in `overgear/example/assets/benefits/` (about 90 KB each, from the 1254px originals) instead of the SVGs linked from the site; they are shown at 96px.
+- The block is centered: the heading in the middle of the page (up to 40 characters wide), and in every card the icon, the title and the text on the middle line. `Section` got a `center` prop for it.
+
 ## Overgear fonts: TT Interphases Pro is linked from the overgear repository
 
 - The font set **Overgear.com** loads TT Interphases Pro by a link to the file in the repository `dalwoo-ru/overgear` (`assets/fonts/tt-interphases.woff2`, the same file as on overgear.com: 126,372 bytes, byte for byte). The link is `raw.githubusercontent.com` pinned to a commit (it sends the CORS header the browser needs, unlike overgear.com), so nothing is copied into this repository. Inter stands in until it loads. The git-ignored local path from the previous change is removed.

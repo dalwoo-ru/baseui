@@ -79,9 +79,9 @@ function useTakeTurns(count, every = 3600) {
 const OG = 'https://overgear.com';
 const MAX_LOADED = 100;
 const BENEFITS = [
-  ['benefit-1', 'Best value for your money', 'We carefully monitor the market every day to get you the best deals from the top level professional suppliers'],
-  ['benefit-2', '100% Moneyback Guarantee', 'Our deals protection guarantees that you will get the currency, item, service you paid for or your money back!'],
-  ['benefit-3', 'One-stop shop for all your gaming needs', 'Whether you seek top quality services or to bargain with sellers on the marketplace - we got you covered'],
+  ['diamond', 'Best value for your money', 'We carefully monitor the market every day to get you the best deals from the top level professional suppliers'],
+  ['shield', '100% Moneyback Guarantee', 'Our deals protection guarantees that you will get the currency, item, service you paid for or your money back!'],
+  ['globe', 'One-stop shop for all your gaming needs', 'Whether you seek top quality services or to bargain with sellers on the marketplace - we got you covered'],
 ];
 const STEPS = [
   ['Browse our catalog and select a service or a product', 'Choose from our catalog of carefully picked and ID-verified players'],
@@ -190,11 +190,11 @@ export function Home() {
             ))}
           </ol>
         </Section>
-        <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
+        <Section center title="Gamers trust Overgear to supply everything they're looking for in online games">
           <div className="og-grid og-grid--three">
             {BENEFITS.map(([img, t, d]) => (
               <Card key={t} variant="surface" padding={5}>
-                <div className="og-stack og-stack--related"><img src={`${OG}/images/main-page/${img}.svg`} alt="" width="64" height="64" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
+                <div className="og-stack og-stack--related og-center"><img src={`./assets/benefits/${img}.png`} alt="" width="96" height="96" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
               </Card>
             ))}
           </div>
