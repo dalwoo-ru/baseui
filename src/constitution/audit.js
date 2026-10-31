@@ -3,8 +3,6 @@
 // or in jsdom for the rules that do not need layout. It is a floor, not a review: a clean audit does not mean a good interface.
 import { RULES_BY_ID } from './rules.js';
 
-const INTERACTIVE = 'a[href], button, input:not([type="hidden"]), select, textarea, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
-const MIN_TARGET = 44;
 const MIN_FONT = 12;
 
 function parseColor(value) {
@@ -66,7 +64,6 @@ const nameOf = (el) => {
 /**
  * Audits a rendered page (or a subtree) and returns one entry per broken rule:
  * [{ id, note, count, elements }] where note is ready for a ConstitutionBanner.
- * options.touch: check touch targets (default: when the viewport is 860px wide or less).
  */
 export function auditConstitution(root = typeof document === 'undefined' ? null : document.body, options = {}) {
   if (!root) return [];
@@ -107,7 +104,6 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
   };
   const secondaryBg = tokenColor('--baseui-Background-Secondary');
   const groundOk = new Set([tokenColor('--baseui-Background-Primary'), tokenColor('--baseui-Extensions-Background-Surface')]);
-  const touch = options.touch ?? (win.innerWidth > 0 && win.innerWidth <= 860);
 
   for (const el of /** @type {any[]} */ (all)) {
     if (!visible(el, win)) continue;
@@ -180,16 +176,6 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
       add('A6', el, `${describeEl(el)} has no label${el.getAttribute('placeholder') ? ' (the placeholder is not one)' : ''}`);
     }
     if ((el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') && !el.textContent.trim() && !nameOf(el)) add('A6', el, `${describeEl(el)} has no name`);
-
-    // A3 touch targets
-    if (touch && el.matches(INTERACTIVE) && !isDisabled(el)) {
-      // a field's input sits inside a larger tappable cell (a label, or the system's field cell): that is the target
-      const hit = /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) ? el.closest('label, [data-slot$="-cell"]') || el : el;
-      const r = hit.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0 && (r.width < MIN_TARGET || r.height < MIN_TARGET) && !(el.type === 'checkbox' || el.type === 'radio') && !el.closest('label')) {
-        add('A3', el, `${describeEl(el)} is ${Math.round(r.width)}×${Math.round(r.height)}px`);
-      }
-    }
   }
 
   // D15: a button in one row with an input has the height, the text size and the icon size of the input

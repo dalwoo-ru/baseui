@@ -1,5 +1,9 @@
 # Changelog
 
+## Rule A3 (touch targets) removed
+
+- A3 is gone from `src/constitution/rules.js` and the audit (the 44×44 px check on a phone); CONSTITUTION.md has 57 rules. The other ids keep their numbers, A3 is not reused. The options `touch` of `auditConstitution` no longer does anything.
+
 ## Refactor 6: a clean type check, fewer constitution findings
 
 - **`npm run typecheck` passes** (0 problems). Seven errors were fixed in the sources in a way that survives the compile (`Dialog`, `Icon`, `Table`, `dropdown-parts`), with no change in behaviour.

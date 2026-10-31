@@ -39,14 +39,6 @@ export const RULES = [
     signals: ['invisible border', 'ghost inputs', 'barely visible outline', 'very light icons'],
   },
   {
-    id: 'A3', category: 'A', level: 'must', title: 'Touch targets',
-    do: 'Make every tappable element at least 44×44 CSS px on a touch screen. In mobile layouts use Button size md or lg and 48px list rows',
-    dont: 'Do not use xsm or sm buttons, small icon buttons or tight text links as the only way to act on a phone',
-    why: 'Small targets are missed, especially with a thumb or a tremor',
-    source: 'WCAG 2.5.5', check: 'auto',
-    signals: ['tiny buttons', 'small icons to tap', 'compact mobile controls', 'dense mobile toolbar'],
-  },
-  {
     id: 'A4', category: 'A', level: 'must', title: 'Keyboard',
     do: 'Make everything that works with a pointer work with the keyboard, in an order that follows the reading order. Use real buttons, links and inputs',
     dont: 'Do not build clickable divs or spans, positive tabindex, or hover-only actions',

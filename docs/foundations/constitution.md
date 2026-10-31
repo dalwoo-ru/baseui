@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.1. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.1. 57 rules in 6 groups (34 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -81,14 +81,6 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Why:** A control that cannot be seen cannot be found
 - **Source:** WCAG 1.4.11; needs a review
 - **Requests that lead here:** invisible border; ghost inputs; barely visible outline; very light icons
-
-### A3 Touch targets (must)
-
-- **Do:** Make every tappable element at least 44×44 CSS px on a touch screen. In mobile layouts use Button size md or lg and 48px list rows
-- **Don't:** use xsm or sm buttons, small icon buttons or tight text links as the only way to act on a phone
-- **Why:** Small targets are missed, especially with a thumb or a tremor
-- **Source:** WCAG 2.5.5; found by `auditConstitution()`
-- **Requests that lead here:** tiny buttons; small icons to tap; compact mobile controls; dense mobile toolbar
 
 ### A4 Keyboard (must)
 
