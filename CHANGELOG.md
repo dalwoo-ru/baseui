@@ -1,5 +1,9 @@
 # Changelog
 
+## Refactor 2: one browser harness for the check scripts
+
+- **`tools/lib/sweep.mjs`.** `check-icons`, `check-radii`, `check-sizes`, `check-constitution` and the spacing runner each carried their own copy of the Playwright loop (launch, open the page, wait, audit, group, report). They now share `launch`, `sweep` and `report`, and keep only what is specific to them: the in-page audit and the text of a finding. Output and exit codes are unchanged (same counts as before on the docs and the Overgear example).
+
 ## Refactor 1: one public entry, clear icon names, a stable calendar test
 
 - **Public entry (`src/index.jsx`).** It lacked `Autocomplete`, `ChipGroup`, `ChoiceSheet` and `Dropdown` (a consumer of the package could not import them) and took `TextField`, `Switch`, `Chip`, `Select` and `Modal` through a "compatibility" barrel, `src/base.jsx`, that the code itself used. The barrel is deleted: every file imports a component from its own file, the entry exports every component in alphabetical order, and the types (87 exports now) and the registry follow.

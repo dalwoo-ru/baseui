@@ -163,11 +163,6 @@
           "target": "~/baseui/src/icon-weight.js"
         },
         {
-          "path": "src/icons.js",
-          "type": "registry:lib",
-          "target": "~/baseui/src/icons.js"
-        },
-        {
           "path": "src/react.js",
           "type": "registry:lib",
           "target": "~/baseui/src/react.js"

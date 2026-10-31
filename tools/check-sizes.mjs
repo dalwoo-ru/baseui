@@ -10,37 +10,23 @@
 // The exit code is 1 when something is found, so it can run in CI.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { launch, sweep, report, openFirstRow, arg } from './lib/sweep.mjs';
 
-const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
+const base = arg(2, 'http://localhost:8000');
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['overgear/example/'];
-let chromium;
-try { ({ chromium } = await import('playwright')); } catch { console.error('Playwright is not installed: npm i -D playwright'); process.exit(2); }
 const source = await readFile(fileURLToPath(new URL('./size-balance.js', import.meta.url)), 'utf8');
 
-const browser = await chromium.launch();
-const found = new Map();
-for (const path of paths) {
-  for (const width of [1500, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
-    await page.goto(`${base}/${path}`);
-    await page.waitForTimeout(1200);
-    const row = page.locator('[data-slot=list-item-header]').first();
-    if (await row.count()) { await row.click().catch(() => {}); await page.waitForTimeout(700); }
-    const rows = await page.evaluate(async (src) => {
+const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
+const found = await sweep({
+  browser, base, paths, widths: [1500, 390],
+  audit: async (page) => {
+    await openFirstRow(page);
+    return page.evaluate(async (src) => {
       const m = await import(`data:text/javascript,${encodeURIComponent(src)}`);
       return m.sizeBalance(document.body).map((f) => ({ kind: f.kind, selector: f.selector, found: f.found, suggestion: f.suggestion }));
     }, source);
-    for (const r of rows) {
-      const key = `${r.kind.padEnd(11)} ${r.selector}: ${r.found} -> ${r.suggestion}`;
-      if (!found.has(key)) found.set(key, new Set());
-      found.get(key).add(`${path} @${width}`);
-    }
-    await page.close();
-  }
-}
+  },
+  key: (r) => `${r.kind.padEnd(11)} ${r.selector}: ${r.found} -> ${r.suggestion}`,
+});
 await browser.close();
-
-if (!found.size) { console.log(`Size balance: ${paths.length} pages, everything is on the ladder.`); process.exit(0); }
-for (const [key, where] of found) console.log(`${key}\n    ${[...where].join('  ')}`);
-console.log(`\nSize balance: ${found.size} problem${found.size === 1 ? '' : 's'} on ${paths.length} pages.`);
-process.exit(1);
+process.exit(report(found, { name: 'Size balance', pages: paths.length, clean: 'everything is on the ladder' }));
