@@ -1,14 +1,14 @@
 // Dropdown parts shared by the standalone Dropdown, Selector and Typeahead: the item markup, groups, dividers and the select-all row,
 // plus the adapter that draws them with the Base UI parts of a Select or a Combobox. Specs follow the Figma "Menu" and "Menu Item".
 import { Fragment, useMemo } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 
 /** Entries of `options`: an option `{ value, label, details?, icon?, avatar?, subitem?, disabled? }`, a group title `{ type: 'group', label }` or a divider `{ type: 'divider' }`. */
 export const isOption = (o) => o && o.type !== 'group' && o.type !== 'divider';
 /** The text of an option for matching and for the accessible name: its `textValue`, a string label, or the fallback. */
 export const optionLabel = (o, fallback) => (o ? (o.textValue ? o.textValue : typeof o.label === 'string' ? o.label : fallback) : fallback);
 
-export const CheckMark = () => <Icon name="check" size={24} aria-hidden="true" />;
+export const CheckMark = () => <BuiltinIcon name="check" size={24} aria-hidden="true" />;
 
 const Avatar = (o) => o.avatar && <img data-slot="dropdown-avatar" className="bui-dropdown__avatar" src={o.avatar} alt="" aria-hidden="true" />;
 const OptionIcon = (o) =>

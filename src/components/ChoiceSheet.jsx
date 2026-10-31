@@ -2,7 +2,7 @@ import { cx, useState, useEffect, useMemo, useRef, useId } from '../react.js';
 import { Modal } from './Modal.jsx';
 import { TextField } from './TextField.jsx';
 import { Button } from './Button.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
 
 const matches = (option, query) => optionLabel(option, option.value).toLocaleLowerCase().includes(query);
@@ -125,7 +125,7 @@ export function ChoiceSheet({
                     </span>
                   )}
                   <span className="bui-choice-popup__indicator" aria-hidden="true">
-                    {on && <Icon name="check" size={24} />}
+                    {on && <BuiltinIcon name="check" size={24} />}
                   </span>
                 </button>
               );

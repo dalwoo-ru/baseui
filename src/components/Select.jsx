@@ -3,7 +3,7 @@ import { Select as BaseSelect } from '@base-ui/react/select';
 import { FieldShell } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption } from './dropdown-parts.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
@@ -206,7 +206,7 @@ export function Select({
           <BaseSelect.Value className="bui-select__value" placeholder={placeholder ?? label} />
           {suffix && <span className="bui-select__affix">{suffix}</span>}
           <BaseSelect.Icon className="bui-select__chevron">
-            <Icon name="chevronDown" size={24} aria-hidden="true" />
+            <BuiltinIcon name="chevronDown" size={24} aria-hidden="true" />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
       )}

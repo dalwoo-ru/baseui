@@ -4,7 +4,7 @@ import { FieldShell } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
 import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Select.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
@@ -18,7 +18,7 @@ const PARTS = {
   Empty: Combobox.Empty,
 };
 const text = (node) => (typeof node === 'string' || typeof node === 'number' ? String(node) : undefined);
-const Clear = () => <Icon name="close" size={24} aria-hidden="true" />;
+const Clear = () => <BuiltinIcon name="close" size={24} aria-hidden="true" />;
 
 function inputProps({
   inputId,

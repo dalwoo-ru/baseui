@@ -1,5 +1,6 @@
 import { useState } from '../react.js';
-import { Select, Modal } from '../base.jsx';
+import { Select } from '../components/Select.jsx';
+import { Modal } from '../components/Modal.jsx';
 import { Button, IconButton } from '../components/Button.jsx';
 import { meta, example, Row } from './_helpers.jsx';
 import { Settings02 } from './_ui.jsx';

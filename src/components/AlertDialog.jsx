@@ -1,4 +1,4 @@
-import { Modal } from '../base.jsx';
+import { Modal } from './Modal.jsx';
 import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 

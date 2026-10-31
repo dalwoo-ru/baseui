@@ -22,7 +22,7 @@ overgear/typography.js
 site/app.js
 site/story.js
 site/templates-ui.js
-src/base.js
+src/builtin-icons.js
 src/components/AlertDialog.js
 src/components/Autocomplete.js
 src/components/Avatar.js
@@ -84,7 +84,6 @@ src/foundations/Shadow.stories.js
 src/foundations/Spacing.stories.js
 src/foundations/Typography.stories.js
 src/foundations/_kit.js
-src/icons.js
 src/index.js
 src/stories/AlertDialog.stories.js
 src/stories/Autocomplete.stories.js

@@ -2,14 +2,18 @@ import { documentControls } from './controls-docs.js';
 import { createRoot } from 'react-dom/client';
 import { React } from '../src/react.js';
 import manifest from './manifest.js';
-import { TextField, Switch, Chip, ChipGroup, Modal } from '../src/base.jsx';
+import { TextField } from '../src/components/TextField.jsx';
+import { Switch } from '../src/components/Switch.jsx';
+import { Chip } from '../src/components/Chip.jsx';
+import { ChipGroup } from '../src/components/ChipGroup.jsx';
+import { Modal } from '../src/components/Modal.jsx';
 import { List, ListItem } from '../src/components/List.jsx';
 import { Button, IconButton } from '../src/components/Button.jsx';
 import { LOGO_PATHS } from './logo.js';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Slider } from '../src/components/Slider.jsx';
 import { Skeleton } from '../src/components/Skeleton.jsx';
-import { Icon } from '../src/icons.jsx';
+import { BuiltinIcon } from '../src/builtin-icons.jsx';
 import { Table, pixel, proportional } from '../src/components/Table.jsx';
 import { composeStory, StoryCanvas, Boundary } from './story.jsx';
 import { startTheme } from './theme.js';
@@ -369,7 +373,7 @@ function UsageBlock({ component }) {
       <div className="usage">
         <div className="usage__col usage__col--do">
           <h3>
-            <Icon name="success" size={20} aria-hidden="true" /> Do
+            <BuiltinIcon name="success" size={20} aria-hidden="true" /> Do
           </h3>
           <ul>
             {usage.do.map((t) => (
@@ -381,7 +385,7 @@ function UsageBlock({ component }) {
         </div>
         <div className="usage__col usage__col--dont">
           <h3>
-            <Icon name="error" size={20} aria-hidden="true" /> Don&apos;t
+            <BuiltinIcon name="error" size={20} aria-hidden="true" /> Don&apos;t
           </h3>
           <ul>
             {usage.dont.map((t) => (

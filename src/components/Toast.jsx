@@ -1,5 +1,5 @@
 import { cx, createContext, useContext, useState, useRef, useCallback, useEffect, useMemo } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 import { themeAttrs } from '../theme-flags.js';
 import { Button } from './Button.jsx';
@@ -67,7 +67,7 @@ function ToastItem({ item, onDismiss, onGone }) {
         >
           {(icon || status !== 'neutral') && (
             <span data-slot="toast-icon" className="bui-toast__icon">
-              {icon || <Icon name={status} size={24} />}
+              {icon || <BuiltinIcon name={status} size={24} />}
             </span>
           )}
           <div data-slot="toast-text" className="bui-toast__text">
@@ -87,7 +87,7 @@ function ToastItem({ item, onDismiss, onGone }) {
             </Button>
           )}
           <button type="button" data-slot="toast-close" className="bui-toast__close" aria-label="Dismiss notification" onClick={() => onDismiss(item.id)}>
-            <Icon name="close" size={24} />
+            <BuiltinIcon name="close" size={24} />
           </button>
         </div>
       </div>

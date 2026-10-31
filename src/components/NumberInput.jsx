@@ -1,5 +1,5 @@
 import { useControllable } from '../react.js';
-import { TextField } from '../base.jsx';
+import { TextField } from './TextField.jsx';
 import { Icon } from './Icon.jsx';
 import { describe } from '../doc.js';
 

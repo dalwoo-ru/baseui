@@ -1,5 +1,11 @@
 # Changelog
 
+## Refactor 1: one public entry, clear icon names, a stable calendar test
+
+- **Public entry (`src/index.jsx`).** It lacked `Autocomplete`, `ChipGroup`, `ChoiceSheet` and `Dropdown` (a consumer of the package could not import them) and took `TextField`, `Switch`, `Chip`, `Select` and `Modal` through a "compatibility" barrel, `src/base.jsx`, that the code itself used. The barrel is deleted: every file imports a component from its own file, the entry exports every component in alphabetical order, and the types (87 exports now) and the registry follow.
+- **Two things called `Icon`.** The marks that components draw for their own state (check, cross, chevron, status) are `BuiltinIcon` in `src/builtin-icons.jsx` (was `Icon` in `src/icons.jsx`); `Icon` is only the catalog icon of `components/Icon.jsx`.
+- **The stories snapshot test no longer depends on the date**: the clock of the test stands at 30 October 2026, because the calendar stories draw "today" and every snapshot of a date broke at midnight.
+
 ## Isolate Overgear product rules
 
 - Moved U12–U14 to `overgear/constitution/rules.js` as OG1–OG3. The dense listing gap is also local; baseui keeps 58 shared rules with stable ids.

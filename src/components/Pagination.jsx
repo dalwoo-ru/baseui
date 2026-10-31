@@ -1,5 +1,5 @@
 import { cx, useEffect, useRef, useState } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -60,7 +60,7 @@ export function Pagination({
       {...rest}
     >
       <button type="button" data-slot="page" className="bui-page" aria-label="Previous page" disabled={page <= 1} onClick={() => go(page - 1)}>
-        <Icon name="chevronLeft" size={18} />
+        <BuiltinIcon name="chevronLeft" size={18} />
       </button>
       {items.map((p, i) => {
         if (p !== '…')
@@ -93,7 +93,7 @@ export function Pagination({
         );
       })}
       <button type="button" data-slot="page" className="bui-page" aria-label="Next page" disabled={page >= total} onClick={() => go(page + 1)}>
-        <Icon name="chevronRight" size={18} />
+        <BuiltinIcon name="chevronRight" size={18} />
       </button>
     </nav>
   );

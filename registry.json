@@ -13,7 +13,8 @@
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/button.json"
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/modal.json"
       ],
       "files": [
         {
@@ -132,6 +133,11 @@
       "registryDependencies": [],
       "files": [
         {
+          "path": "src/builtin-icons.jsx",
+          "type": "registry:lib",
+          "target": "~/baseui/src/builtin-icons.jsx"
+        },
+        {
           "path": "src/control-size.js",
           "type": "registry:lib",
           "target": "~/baseui/src/control-size.js"
@@ -157,9 +163,9 @@
           "target": "~/baseui/src/icon-weight.js"
         },
         {
-          "path": "src/icons.jsx",
+          "path": "src/icons.js",
           "type": "registry:lib",
-          "target": "~/baseui/src/icons.jsx"
+          "target": "~/baseui/src/icons.js"
         },
         {
           "path": "src/react.js",
@@ -368,7 +374,9 @@
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
         "https://baseuikit.vercel.app/r/button.json",
-        "https://baseuikit.vercel.app/r/popover.json"
+        "https://baseuikit.vercel.app/r/modal.json",
+        "https://baseuikit.vercel.app/r/popover.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
       ],
       "files": [
         {
@@ -779,7 +787,8 @@
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/icon.json"
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/text-field.json"
       ],
       "files": [
         {

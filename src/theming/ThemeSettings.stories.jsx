@@ -5,7 +5,9 @@ import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Progress, PhoneDemo } from './_preview.jsx';
-import { TextField, Switch, Chip } from '../base.jsx';
+import { TextField } from '../components/TextField.jsx';
+import { Switch } from '../components/Switch.jsx';
+import { Chip } from '../components/Chip.jsx';
 import { Plus } from '../stories/_ui.jsx';
 import { Card } from '../components/Card.jsx';
 import {

@@ -1,7 +1,7 @@
 import { cx } from '../react.js';
 import { Toggle } from '@base-ui/react/toggle';
 import { Button } from '@base-ui/react/button';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -66,7 +66,7 @@ export function Chip({
     ),
     action === true && (
       <span key="x" data-slot="chip-action" className="bui-chip__action" aria-hidden="true">
-        <Icon name="close" size={24} />
+        <BuiltinIcon name="close" size={24} />
       </span>
     ),
   ];

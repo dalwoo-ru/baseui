@@ -1,5 +1,5 @@
 import { cx, useEffect, useId, useState } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 import { dontBody, RULES } from '../constitution/rules.js';
 import { auditConstitution } from '../constitution/audit.js';
@@ -54,7 +54,7 @@ export function ConstitutionBanner({ violations = [], audit = false, href = CONS
       {...rest}
     >
       <div data-slot="constitution-bar" className="bui-constitution__bar">
-        <Icon name="warning" size={24} className="bui-constitution__icon" />
+        <BuiltinIcon name="warning" size={24} className="bui-constitution__icon" />
         <p className="bui-constitution__summary">
           <strong>{items.length === 1 ? '1 rule of the design constitution is broken' : `${items.length} rules of the design constitution are broken`}</strong>
           <span className="bui-constitution__ids">

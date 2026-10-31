@@ -1,5 +1,5 @@
 import { cx, Fragment } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 export function Breadcrumbs({ items: all, showCurrent = true, label = 'Breadcrumbs', className, ...rest }) {
@@ -30,7 +30,7 @@ export function Breadcrumbs({ items: all, showCurrent = true, label = 'Breadcrum
               <li>{content}</li>
               {!last && (
                 <li aria-hidden="true" data-slot="breadcrumbs-sep" className="bui-breadcrumbs__sep">
-                  <Icon name="chevronRight" size={16} />
+                  <BuiltinIcon name="chevronRight" size={16} />
                 </li>
               )}
             </Fragment>

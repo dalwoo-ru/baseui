@@ -1,5 +1,5 @@
 import { cx, useRef, useControllable } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { IconButton } from './Button.jsx';
 import { Badge } from './Badge.jsx';
 import { describe } from '../doc.js';
@@ -12,7 +12,7 @@ export function Navbar({ title, subtitle, showBack = true, onBack, backLabel = '
   return (
     <header data-slot="navbar" className={cx('bui-navbar', isFloating && 'bui-navbar--floating', className)} {...themeAttrs({ glass })} {...rest}>
       <div data-slot="navbar-side" className="bui-navbar__side">
-        {showBack && <IconButton variant="ghost" size="md" label={backLabel} tooltip={false} icon={<Icon name="chevronLeft" size={24} />} onClick={onBack} />}
+        {showBack && <IconButton variant="ghost" size="md" label={backLabel} tooltip={false} icon={<BuiltinIcon name="chevronLeft" size={24} />} onClick={onBack} />}
       </div>
       <div data-slot="navbar-heading" className="bui-navbar__heading">
         <h1 data-slot="navbar-title" className="bui-navbar__title">

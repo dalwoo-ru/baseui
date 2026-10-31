@@ -1,5 +1,5 @@
 import { cx } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 export function Banner({ status = 'info', title, children, onClose, closeLabel = 'Close', className, ...rest }) {
@@ -11,7 +11,7 @@ export function Banner({ status = 'info', title, children, onClose, closeLabel =
       className={cx('bui-banner', `bui-banner--${status}`, className)}
       {...rest}
     >
-      <Icon name={status} size={24} data-slot="banner-icon" className="bui-banner__icon" />
+      <BuiltinIcon name={status} size={24} data-slot="banner-icon" className="bui-banner__icon" />
       <div data-slot="banner-body" className="bui-banner__body">
         {title && (
           <div data-slot="banner-title" className="bui-banner__title">
@@ -26,7 +26,7 @@ export function Banner({ status = 'info', title, children, onClose, closeLabel =
       </div>
       {onClose && (
         <button type="button" data-slot="banner-close" className="bui-banner__close" aria-label={closeLabel} onClick={onClose}>
-          <Icon name="close" size={20} />
+          <BuiltinIcon name="close" size={20} />
         </button>
       )}
     </div>

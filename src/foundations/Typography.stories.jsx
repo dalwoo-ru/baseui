@@ -1,7 +1,7 @@
 import { Fragment } from '../react.js';
 import { Collapsible } from '../components/Collapsible.jsx';
 import { useTokens, section, Loading } from './_kit.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { AGENT_DEFAULTS } from '../constitution/rules.js';
 
 export default {
@@ -95,7 +95,7 @@ function Periods() {
       <div className="usage">
         <div className="usage__col usage__col--do">
           <h3>
-            <Icon name="success" size={20} aria-hidden="true" /> Do
+            <BuiltinIcon name="success" size={20} aria-hidden="true" /> Do
           </h3>
           <p style={text}>Your plan renews on 1 March. You can cancel at any time</p>
           <p style={text}>Changes saved</p>
@@ -103,7 +103,7 @@ function Periods() {
         </div>
         <div className="usage__col usage__col--dont">
           <h3>
-            <Icon name="error" size={20} aria-hidden="true" /> Don&apos;t
+            <BuiltinIcon name="error" size={20} aria-hidden="true" /> Don&apos;t
           </h3>
           <p style={text} data-constitution-example="">
             Your plan renews on 1 March. You can cancel at any time.
@@ -149,7 +149,7 @@ function TextColor() {
       <div className="usage">
         <div className="usage__col usage__col--do">
           <h3>
-            <Icon name="success" size={20} aria-hidden="true" /> Do
+            <BuiltinIcon name="success" size={20} aria-hidden="true" /> Do
           </h3>
           <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)' }}>Your plan renews on 1 March</p>
           <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Primary)' }}>You can change or cancel it at any time before then. We will send a receipt to your email after each payment</p>
@@ -157,7 +157,7 @@ function TextColor() {
         </div>
         <div className="usage__col usage__col--dont">
           <h3>
-            <Icon name="error" size={20} aria-hidden="true" /> Don&apos;t
+            <BuiltinIcon name="error" size={20} aria-hidden="true" /> Don&apos;t
           </h3>
           <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)', color: 'var(--baseui-Text-and-Icon-Secondary)' }}>Your plan renews on 1 March</p>
           <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Secondary)' }} data-constitution-example="">

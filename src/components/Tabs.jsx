@@ -1,5 +1,5 @@
 import { cx, useId, useRef, useState, useEffect, createContext, useContext, useControllable } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { Badge } from './Badge.jsx';
 import { IconButton } from './Button.jsx';
 import { describe } from '../doc.js';
@@ -93,7 +93,7 @@ export function TabList({
               label="Slide left"
               tooltip={false}
               tabIndex={-1}
-              icon={<Icon name="chevronLeft" size={24} />}
+              icon={<BuiltinIcon name="chevronLeft" size={24} />}
               onClick={() => slide(-1)}
             />
           </div>
@@ -133,7 +133,7 @@ export function TabList({
               label="Slide right"
               tooltip={false}
               tabIndex={-1}
-              icon={<Icon name="chevronRight" size={24} />}
+              icon={<BuiltinIcon name="chevronRight" size={24} />}
               onClick={() => slide(1)}
             />
           </div>

@@ -1,5 +1,5 @@
 import { cx, useId, useControllable } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 export function Collapsible({ title, open, defaultOpen = false, onOpenChange, disabled = false, children, className, ...rest }) {
@@ -19,7 +19,7 @@ export function Collapsible({ title, open, defaultOpen = false, onOpenChange, di
           onClick={() => setOpen(!isOpen)}
         >
           <span>{title}</span>
-          <Icon name="chevronDown" size={20} data-slot="collapsible-chevron" className="bui-collapsible__chevron" />
+          <BuiltinIcon name="chevronDown" size={20} data-slot="collapsible-chevron" className="bui-collapsible__chevron" />
         </button>
       </h3>
       <div data-slot="collapsible-panel" className="bui-collapsible__panel" data-open={isOpen || undefined}>

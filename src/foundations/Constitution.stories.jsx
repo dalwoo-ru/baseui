@@ -3,7 +3,7 @@ import { Block } from './_kit.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { ConstitutionBanner } from '../components/ConstitutionBanner.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES, dontBody } from '../constitution/rules.js';
 
 export default {
@@ -32,13 +32,13 @@ function Rule({ rule }) {
       </header>
       <div className="const-rule__cols">
         <p className="const-rule__do">
-          <Icon name="success" size={20} aria-hidden="true" />
+          <BuiltinIcon name="success" size={20} aria-hidden="true" />
           <span>
             <b>Do</b> {rule.do}
           </span>
         </p>
         <p className="const-rule__dont">
-          <Icon name="error" size={20} aria-hidden="true" />
+          <BuiltinIcon name="error" size={20} aria-hidden="true" />
           <span>
             <b>Don&apos;t</b> {dontBody(rule)}
           </span>

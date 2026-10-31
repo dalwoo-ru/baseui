@@ -1,6 +1,6 @@
 import { cx, Fragment, createContext, useContext, useState, useId, Children } from '../react.js';
 import { Button } from '@base-ui/react/button';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 const SizeContext = createContext('md');
@@ -103,7 +103,7 @@ export function ListItem({
       {details != null && <span className="bui-list__details">{details}</span>}
       {expandable && (
         <span className="bui-list__chevron" aria-hidden="true">
-          <Icon name="chevronDown" size={24} />
+          <BuiltinIcon name="chevronDown" size={24} />
         </span>
       )}
     </>

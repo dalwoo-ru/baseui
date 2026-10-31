@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useEffect, useLayoutEffect } from '../react.js';
 import { Dialog } from '@base-ui/react/dialog';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useFloating } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
@@ -166,7 +166,7 @@ export function Modal({
                     aria-label={backLabel}
                     data-testid="modal-back-button"
                   >
-                    <Icon name="arrowLeft" size={24} aria-hidden="true" />
+                    <BuiltinIcon name="arrowLeft" size={24} aria-hidden="true" />
                   </button>
                 )}
                 <div data-slot="modal-title-block" className="bui-modal__title-block">
@@ -183,7 +183,7 @@ export function Modal({
                 </div>
                 {hasClose && (
                   <Dialog.Close className="bui-modal__icon-button bui-modal__close-button" aria-label={closeLabel} data-testid="modal-close-button">
-                    <Icon name="close" size={24} aria-hidden="true" />
+                    <BuiltinIcon name="close" size={24} aria-hidden="true" />
                   </Dialog.Close>
                 )}
               </header>

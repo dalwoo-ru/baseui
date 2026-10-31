@@ -1,6 +1,7 @@
 import { cx, React, useEffect, useId, useMemo, useRef, useState, useControllable } from '../react.js';
-import { Icon } from '../icons.jsx';
-import { TextField, Modal } from '../base.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
+import { TextField } from './TextField.jsx';
+import { Modal } from './Modal.jsx';
 import { Button } from './Button.jsx';
 import { Popover } from './Popover.jsx';
 import { describe } from '../doc.js';
@@ -284,13 +285,13 @@ export function Calendar({
           disabled={!canPrev}
           onClick={() => goMonth(-1)}
         >
-          <Icon name="chevronLeft" size={24} />
+          <BuiltinIcon name="chevronLeft" size={24} />
         </button>
         <div id={titleId} data-slot="calendar-title" className="bui-calendar__title" aria-live="polite">
           {title}
         </div>
         <button type="button" data-slot="calendar-nav" className="bui-calendar__nav" aria-label="Next month" disabled={!canNext} onClick={() => goMonth(1)}>
-          <Icon name="chevronRight" size={24} />
+          <BuiltinIcon name="chevronRight" size={24} />
         </button>
       </div>
       <div data-slot="calendar-months" className="bui-calendar__months">
@@ -379,7 +380,7 @@ export function DatePicker({
         readOnly
         value={text}
         onChange={() => {}}
-        startIcon={<Icon name="calendar" size={field.size === 'sm' ? 20 : 24} />}
+        startIcon={<BuiltinIcon name="calendar" size={field.size === 'sm' ? 20 : 24} />}
         floatingLabel={field.floatingLabel !== false && !!text}
         aria-haspopup="dialog"
         aria-expanded={extra['aria-expanded']}

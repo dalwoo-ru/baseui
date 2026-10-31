@@ -1,6 +1,6 @@
 import { cx } from '../react.js';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
 export const SIZE_DOC = 'sm is a 20px control with a 14px label; md is 24px with a 16px label';
@@ -26,8 +26,8 @@ export function Checkbox({ label, error, size = 'md', motion, className, ref, ..
           {...rest}
         >
           <BaseCheckbox.Indicator data-slot="checkbox-indicator" className="bui-checkbox__indicator">
-            <Icon name="check" size={16} strokeWidth={3} />
-            <Icon name="minus" size={16} strokeWidth={3} />
+            <BuiltinIcon name="check" size={16} strokeWidth={3} />
+            <BuiltinIcon name="minus" size={16} strokeWidth={3} />
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
         {label && <span>{label}</span>}

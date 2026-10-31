@@ -3,7 +3,11 @@
 import { readdirSync } from 'node:fs';
 import { createElement } from 'react';
 import { cleanup, render as mount } from '@testing-library/react';
-import { describe, expect, test } from 'vitest';
+import { beforeAll, afterAll, describe, expect, test, vi } from 'vitest';
+
+// The calendar stories draw "today": the clock stands still, or every snapshot of a date would change at midnight
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-10-30T12:00:00')); });
+afterAll(() => vi.useRealTimers());
 
 const dirs = ['src/stories', 'src/foundations', 'src/theming'];
 // sources are .jsx; a .js beside one is its build output

@@ -2,8 +2,9 @@
 // A template is shown in an iframe (templates/frame/), so its media queries answer to the width of the frame, not of this page.
 import { React } from '../src/react.js';
 import { Button } from '../src/components/Button.jsx';
-import { Chip, ChipGroup } from '../src/base.jsx';
-import { Icon } from '../src/icons.jsx';
+import { Chip } from '../src/components/Chip.jsx';
+import { ChipGroup } from '../src/components/ChipGroup.jsx';
+import { BuiltinIcon } from '../src/builtin-icons.jsx';
 import { TEMPLATES, TEMPLATES_BY_ID, TEMPLATE_CATEGORIES } from '../src/templates/registry.js';
 
 const { useState, useEffect, useRef, createContext, useContext } = React;
@@ -110,7 +111,7 @@ export function TemplatePage({ entry, routeOf, pages }) {
       <section className="section" id="preview" data-anchor="Preview">
         <div className="tpl-toolbar">
           <span className="tpl-toolbar__hint">{mobile ? 'Mobile width, 390px' : 'Desktop width'}</span>
-          <Button variant="secondary" size="sm" href={frameSrc(t.id, theme)} icon={<Icon name="chevronRight" size={20} />}>
+          <Button variant="secondary" size="sm" href={frameSrc(t.id, theme)} icon={<BuiltinIcon name="chevronRight" size={20} />}>
             Open in a new tab
           </Button>
         </div>

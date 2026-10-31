@@ -1,7 +1,7 @@
 import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
 import { FieldShell } from './FieldShell.jsx';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { Icon as CatalogIcon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
@@ -89,8 +89,8 @@ export function TextField({
     </button>
   );
   let trailing = null;
-  if (isPassword) trailing = !disabled && iconButton('bui-input__revealable', reveal, <Icon name={shown ? 'eyeOff' : 'eye'} size={24} />);
-  else if (clearable) trailing = !disabled && iconButton('bui-input__clear-btn', clear, <Icon name="close" size={24} />);
+  if (isPassword) trailing = !disabled && iconButton('bui-input__revealable', reveal, <BuiltinIcon name={shown ? 'eyeOff' : 'eye'} size={24} />);
+  else if (clearable) trailing = !disabled && iconButton('bui-input__clear-btn', clear, <BuiltinIcon name="close" size={24} />);
   else if (action) trailing = action;
   const props = { ...rest, value: current, onChange: change, ref: setRef, className: 'bui-input', disabled: disabled || loading };
   return (

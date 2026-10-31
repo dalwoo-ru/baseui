@@ -1,5 +1,5 @@
 import { cx } from '../react.js';
-import { Icon } from '../icons.jsx';
+import { BuiltinIcon } from '../builtin-icons.jsx';
 import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 
@@ -17,7 +17,7 @@ export function Status({ status = 'neutral', icon, title, description, action, a
   return (
     <div data-slot="status" data-status={status} className={cx('bui-status', className)} {...rest}>
       <div data-slot="status-icon" className={cx('bui-status__icon', `bui-status__icon--${status}`)} aria-hidden="true">
-        {icon || <Icon name={p.icon} size={28} />}
+        {icon || <BuiltinIcon name={p.icon} size={28} />}
       </div>
       <div data-slot="status-title" className="bui-status__title">
         {title || p.title}

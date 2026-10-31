@@ -2,7 +2,9 @@ import { Fragment } from '../react.js';
 import { useTokens, section, Block, TokenTable, Loading } from './_kit.jsx';
 import { Button, IconButton } from '../components/Button.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { TextField, Checkbox, Switch } from '../base.jsx';
+import { TextField } from '../components/TextField.jsx';
+import { Checkbox } from '../components/Checks.jsx';
+import { Switch } from '../components/Switch.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Heart } from '../stories/_ui.jsx';
 

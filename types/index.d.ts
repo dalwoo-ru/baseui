@@ -52,6 +52,148 @@ export interface AlertDialogProps {
 export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
+export interface AutocompleteProps {
+  /**
+   * Options
+   */
+  options?: Array<{ value: string; label: ReactNode; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any }>;
+  /**
+   * Selected value, or the values when `multiple` (controlled)
+   */
+  value?: string | string[] | null;
+  /**
+   * Initial selection (uncontrolled)
+   */
+  defaultValue?: string | string[] | null;
+  /**
+   * Called when the selection changes
+   */
+  onValueChange?: (value: any) => void;
+  /**
+   * Field label (a single field only; a multiple field shows chips)
+   */
+  label?: ReactNode;
+  /**
+   * Placeholder of the search input
+   */
+  placeholder?: string;
+  /**
+   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder
+   * @default true
+   */
+  floatingLabel?: boolean;
+  /**
+   * Visual variant: `filled` has a background (the main one), `standard` has none
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * The only text under the field: a gray hint, and with `status` a colored message
+   */
+  caption?: ReactNode;
+  /**
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
+   */
+  status?: 'error' | 'warning' | 'success';
+  /**
+   * Prefix before the value (a single field)
+   */
+  prefix?: ReactNode;
+  /**
+   * Suffix after the value (a single field)
+   */
+  suffix?: ReactNode;
+  /**
+   * Icon at the start of the field (24px)
+   */
+  startIcon?: ReactNode;
+  /**
+   * Several options can be selected
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * How the selected values are shown in multiple mode
+   * @default 'chips'
+   */
+  multipleDisplay?: 'chips' | 'counter';
+  /**
+   * Multiple only: a "Select all" / "Remove all" row above the options
+   * @default false
+   */
+  selectAll?: boolean;
+  /**
+   * Content of the empty state after filtering
+   * @default 'Nothing found'
+   */
+  emptyText?: ReactNode;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Loading state: a skeleton instead of the content, input is blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Block the page behind the open list
+   * @default true
+   */
+  modal?: boolean;
+  /**
+   * Open state (controlled)
+   */
+  open?: boolean;
+  /**
+   * Initially open
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when the list opens or closes
+   */
+  onOpenChange?: (open: boolean,details: any) => void;
+  /**
+   * Open the list when the input is clicked
+   * @default true
+   */
+  openOnInputClick?: boolean;
+  /**
+   * Settings of the Modal used instead of the dropdown below 768px
+   */
+  mobileModalProps?: object;
+  /**
+   * Placeholder of the search input inside the sheet
+   * @default 'Type'
+   */
+  mobileSearchPlaceholder?: string;
+  /**
+   * Accessible name of the search input inside the sheet
+   * @default 'Search'
+   */
+  mobileSearchLabel?: string;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the visible search input
+   */
+  ref?: Ref<HTMLInputElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search */
+export function Autocomplete(props: AutocompleteProps): ReactElement | null;
+
 export interface AvatarProps {
   /**
    * Source of the initials and the default alt text
@@ -769,6 +911,64 @@ export interface ChipProps {
 /** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain */
 export function Chip(props: ChipProps): ReactElement | null;
 
+export interface ChipGroupProps {
+  /**
+   * Group title
+   */
+  title?: ReactNode;
+  /**
+   * The chips of a managed group
+   */
+  options?: Array<{ value: string; label: ReactNode; disabled?: boolean; icon?: any; avatar?: any; counter?: any }>;
+  /**
+   * Chips of a free layout (without `options`)
+   */
+  children?: ReactNode;
+  /**
+   * Size of the chips and the title
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * Several chips can be selected
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * Selected values (controlled)
+   */
+  value?: string[];
+  /**
+   * Initially selected values (uncontrolled)
+   */
+  defaultValue?: string[];
+  /**
+   * Called with the new array of selected values
+   */
+  onValueChange?: (value: string[]) => void;
+  /**
+   * Caption under the group
+   */
+  caption?: ReactNode;
+  /**
+   * Error text under the group (replaces the caption)
+   */
+  error?: ReactNode;
+  /**
+   * Extra class on the wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the group
+   */
+  ref?: Ref<HTMLDivElement>;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout */
+export function ChipGroup(props: ChipGroupProps): ReactElement | null;
+
+export const ChoiceSheet: ComponentType<any>;
 export interface ClickableCardProps {
   /**
    * Accessible name
@@ -1039,6 +1239,86 @@ export interface DividerProps {
 export function Divider(props: DividerProps): ReactElement | null;
 
 export function dontBody(...args: any[]): any;
+export interface DropdownProps {
+  /**
+   * What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button
+   */
+  trigger?: any;
+  /**
+   * Items, group titles and dividers
+   */
+  options?: Array<{ value: any; label: any; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any } | { type: 'group'; label: any } | { type: 'divider' }>;
+  /**
+   * Selected value, or the values when `multiple` (controlled)
+   */
+  value?: string | string[] | null;
+  /**
+   * Initial selection (uncontrolled)
+   */
+  defaultValue?: string | string[] | null;
+  /**
+   * Called when the selection changes
+   */
+  onValueChange?: (value: any) => void;
+  /**
+   * Several items can be selected; the menu stays open
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * Multiple only: a "Select all" / "Remove all" row above the items
+   * @default false
+   */
+  selectAll?: boolean;
+  /**
+   * Whether the list shows what is chosen: a check mark column is reserved at the end of every row. false for a menu of actions: no column, so the details of a row stand at the right edge
+   * @default true
+   */
+  selectable?: boolean;
+  /**
+   * Open state (controlled)
+   */
+  open?: boolean;
+  /**
+   * Initially open
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when it opens or closes
+   */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Where the menu appears
+   * @default 'bottom-start'
+   */
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+  /**
+   * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Selector and Typeahead do it by themselves
+   * @default 'md'
+   */
+  size?: 'sm' | 'md';
+  /**
+   * Accessible name of the menu
+   */
+  label?: string;
+  /**
+   * Animation of opening and closing: off, basic (a quick fade), or enhanced (the menu grows from its trigger, and it plays out when it closes); by default the Animations setting of the theme
+   * @default theme
+   */
+  motion?: 'off' | 'basic' | 'enhanced';
+  /**
+   * Translucent, blurred menu; true or false overrides the Glass setting of the theme
+   * @default theme
+   */
+  glass?: boolean;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers */
+export function Dropdown(props: DropdownProps): ReactElement | null;
+
 export interface GridProps {
   /**
    * Number of columns or a template string

@@ -1,7 +1,7 @@
 // Shared by the List and List Item pages: the same row content settings, built from the design system itself
 // (Avatar, Switch, Checkbox, Badge and the icons), so the lists are shown the way they are used.
 
-import { Switch } from '../base.jsx';
+import { Switch } from '../components/Switch.jsx';
 import { Checkbox } from '../components/Checks.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Avatar } from '../components/Avatar.jsx';

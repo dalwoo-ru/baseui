@@ -1,4 +1,5 @@
-// A minimal set of internal icons for components (24×24, stroke currentColor).
+// The built-in icons of the components themselves (24×24, stroke currentColor): the few marks a component draws for its own state (a check, a cross, a chevron, a status).
+// Not to be confused with the icon catalog (components/Icon.jsx), which is the library a product draws from.
 
 const PATHS = {
   info: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 'M12 16v-4', 'M12 8h.01'],
@@ -23,7 +24,7 @@ const PATHS = {
   calendar: ['M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'M8 2v4', 'M16 2v4', 'M3 10h18'],
 };
 
-export function Icon({ name, size = 20, ...rest }) {
+export function BuiltinIcon({ name, size = 20, ...rest }) {
   return (
     <svg
       viewBox="0 0 24 24"
