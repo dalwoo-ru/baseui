@@ -262,7 +262,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
 
   // U1 one primary action per container
   const groups = new Map();
-  for (const b of root.querySelectorAll('[data-variant="primary"]')) {
+  for (const b of root.querySelectorAll('button[data-variant="primary"], a[data-variant="primary"]')) {
     if (!visible(b, win) || isDisabled(b)) continue;
     const scope = b.closest('[role="dialog"], .bui-card, form, section, article, main') || root;
     groups.set(scope, [...(groups.get(scope) || []), b]);

@@ -5,7 +5,8 @@
 - **`npm run typecheck` passes** (0 problems). Seven errors were fixed in the sources in a way that survives the compile (`Dialog`, `Icon`, `Table`, `dropdown-parts`), with no change in behaviour.
 - **Badge text meets A1 (4.5:1).** The colored badges `success`, `error`, `green`, `red`, `pink` and `blue-light` carried white text on light fills (2.0–3.3:1); they now use the always-dark text color like `warning` and `orange`. The look of these badges changes.
 - **Overgear example:** the fine print is `og-caption` (a caption, so H5 holds), a review in a row is set in Primary (H5), the reviews have no final period (C6). The D13 audit no longer takes a name like "Season 2" for a count.
-- `check:constitution` goes from 20 findings to 9, all of them A3 (touch targets on a phone) and U1 (several primary buttons in one place).
+- **U1**: the footer social buttons of the example are secondary (one primary action per page); the audit counts only buttons and links, not badges.
+- `check:constitution` goes from 20 findings to 7, all of them A3 (touch targets on a phone).
 
 ## Refactor 5: the old names are gone from CSS, slots and props
 
