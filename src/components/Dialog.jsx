@@ -79,7 +79,7 @@ export function Dialog({
   const isOpen = open ?? innerOpen;
   const hasTitle = title != null && title !== false;
   const hasSubtitle = hasTitle && subtitle != null && subtitle !== false;
-  const hasHeader = /** @type {unknown} */ (header) !== false;
+  const hasHeader = Boolean(header);
   const hasClose = WITH_CLOSE.includes(header);
   const hasActions = primaryAction !== undefined || secondaryAction !== undefined;
   const keyboard = keyboardStyle(useVisualViewport(isOpen));

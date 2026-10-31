@@ -239,7 +239,7 @@ export const SELLERS = names.map((name, i) => {
 export const REVIEWS = [
   ["Shellmeadowstinger", "BEST players ever , never hesitate to call them for any help, versatile and useful, MORE than just gladiators, but Awesome people and teachers, feel free to call for their services ! in one hour I got my desired items! SUPER quick!"],
   ["Zane", "totally awesome ! i loved the gameplay and the skills i've learned, Best players that can carry you even if you play like a sheep! Totally recommend this website and the players that are here!No stress , QUICK , big Damage"],
-  ["Crocushollowscribe", "Absolutely fantastic booster, was done within 5 hours of the Elite PvP Set order being placed, very impressive."],
+  ["Crocushollowscribe", "Absolutely fantastic booster, was done within 5 hours of the Elite PvP Set order being placed, very impressive"],
   ["MahoSlime", "Great Service Fast And Trusting First time letting anyone pilot my account and was having a panic attack but the service was top notch"],
   ["Emberpricklehyena", "Awesome team on the website (was assisted by Dean), awesome pilot (thanks again Sunasuna) - fast, efficient, great communication, trustworthy !"],
   ["Sagethreadpiper", "The best and most effective booster ExpertSagar does a good job, I am satisfied with his services. Good mood. Interesting talk. Game knowledge. Execution speed"],

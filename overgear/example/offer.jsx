@@ -81,7 +81,7 @@ export function Offer({ id }) {
               <ul className="og-bullets"><li><Icon name="Check" size={16} />An active game subscription</li><li><Icon name="Check" size={16} />A character at the required level</li><li><Icon name="Check" size={16} />Two-factor authentication is fine: we use a safe handover</li></ul>
             </Section>
             <Section title={<>Reviews <span className="og-count">{REVIEWS.length}</span></>}>
-              <List aria-label="Reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List>
+              <List aria-label="Reviews" className="og-reviews">{REVIEWS.slice(0, 4).map(([n, t]) => <ListItem key={n} avatar={<Avatar alt={n} />} subtitle={t}>{n}</ListItem>)}</List>
             </Section>
           </div>
         </div>

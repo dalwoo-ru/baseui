@@ -10,7 +10,7 @@ export const ICON_NAMES = Object.keys(line).filter((k) => typeof line[k] === 'fu
  * beside it (see src/icon-weight.js); a text too bold for the thickest stroke gets the filled icon.
  */
 export function Icon({ name, size = 24, weight = DEFAULT_STROKE, filled, ...rest }) {
-  const auto = weight === 'auto';
+  const auto = String(weight) === 'auto';
   const [ref, w] = useIconWeight(auto && filled === undefined, size);
   const solidNow = filled ?? (auto && w.filled);
   const stroke = auto ? w.stroke : Math.max(MIN_STROKE, Math.min(MAX_STROKE, Number(weight) || DEFAULT_STROKE));

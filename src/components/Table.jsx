@@ -5,7 +5,7 @@ import { describe } from '../doc.js';
 
 /** Column widths: `pixel(120)` is fixed, `proportional(2)` shares the free space by weight. */
 export const pixel = (value) => ({ type: 'pixel', value });
-export const proportional = (value = 1, { minWidth } = /** @type {{ minWidth?: number }} */ ({})) => ({ type: 'proportional', value, minWidth });
+export const proportional = (value = 1, options) => ({ type: 'proportional', value, minWidth: options?.minWidth });
 
 const TableContext = createContext({});
 const SELECT_WIDTH = 48;
@@ -66,7 +66,7 @@ export function Table({
 }) {
   const [sortState, setSort] = useControllable(sort, defaultSort, onSortChange);
   const [selected, setSelected] = useControllable(selectedKeys, defaultSelectedKeys, onSelectionChange);
-  const keyOf = (item, i) => (typeof rowKey === 'function' ? /** @type {Function} */ (rowKey)(item) : (item[/** @type {string} */ (rowKey)] ?? i));
+  const keyOf = (item, i) => (typeof rowKey === 'function' ? Reflect.apply(rowKey, null, [item]) : (item[String(rowKey)] ?? i));
 
   const rows = useMemo(() => {
     if (!data) return [];

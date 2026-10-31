@@ -236,7 +236,7 @@ export function Checkout() {
                     <CashbackRow amount={amount} />
                   </div>
                   <Button variant="primary" size="lg" width="100%" label="Pay" onClick={pay} />
-                  <p className="og-fine">By placing an order at overgear.com, you agree to our <Link href={href('/info/terms')}>Terms of Use</Link> and <Link href={href('/info/privacy')}>Privacy Policy</Link>. After your purchase, we may email you offers about products and services similar to your order.</p>
+                  <p className="og-caption">By placing an order at overgear.com, you agree to our <Link href={href('/info/terms')}>Terms of Use</Link> and <Link href={href('/info/privacy')}>Privacy Policy</Link>. After your purchase, we may email you offers about products and services similar to your order.</p>
                 </div>
               </Card>
             </div>
@@ -245,7 +245,7 @@ export function Checkout() {
       </div>
       <div className="og-checkout__foot">
         <div className="og-wrap og-row og-row--between">
-          <p className="og-fine og-fine--dim">This payment will show on your account as OVERGEAR LIMITED. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
+          <p className="og-caption og-caption--dim">This payment will show on your account as OVERGEAR LIMITED. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
           <PaymentLogos items={PAY_BADGES} label="Security badges" />
         </div>
       </div>

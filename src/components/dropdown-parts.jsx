@@ -20,16 +20,16 @@ const OptionIcon = (o) =>
   );
 
 /** The inside of an item: icon or avatar, label, details and a check mark for the selected one. */
-export function DropdownItemContent({ option: o, ids = /** @type {{ label?: string, details?: string }} */ ({}), check }) {
+export function DropdownItemContent({ option: o, ids, check }) {
   return (
     <>
       {Avatar(o)}
       {OptionIcon(o)}
-      <span id={ids.label} data-slot="dropdown-label" className="bui-dropdown__label">
+      <span id={ids?.label} data-slot="dropdown-label" className="bui-dropdown__label">
         {o.label}
       </span>
       {o.details && (
-        <span id={ids.details} data-slot="dropdown-details" className="bui-dropdown__details">
+        <span id={ids?.details} data-slot="dropdown-details" className="bui-dropdown__details">
           {o.details}
         </span>
       )}

@@ -280,9 +280,9 @@ export function Footer() {
           <h2 className="og-caps">Other games</h2>
           <ul className="og-links og-footer__games">{OTHER_GAMES.map((n) => <li key={n}><a href={href('/search?q=' + encodeURIComponent(n))}>{n}</a></li>)}</ul>
         </div>
-        <p className="og-fine">{LEGAL_NOTE}</p>
+        <p className="og-caption">{LEGAL_NOTE}</p>
         <div className="og-row og-row--between og-footer__bottom">
-          <p className="og-fine og-fine--dim">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
+          <p className="og-caption og-caption--dim">© Overgear 2018-2026. All rights reserved. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
           <PaymentLogos items={PAY_BADGES} label="Security badges" />
         </div>
       </div>
