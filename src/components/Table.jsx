@@ -1,5 +1,5 @@
 import { cx, createContext, useContext, useMemo, useState, useControllable } from '../react.js';
-import { Checkbox } from './Checks.jsx';
+import { Checkbox } from './Checkbox.jsx';
 import { Skeleton } from './Skeleton.jsx';
 import { describe } from '../doc.js';
 

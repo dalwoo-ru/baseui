@@ -2,7 +2,7 @@
 // smaller than the gaps between that container and its neighbours, level by level: the deeper the nesting, the tighter the gap.
 // Run it in the browser (import this module, or paste spacingBalance in the console); it needs no dependencies.
 //
-//   import { spacingBalance } from './tools/spacing-balance.js';
+//   import { spacingBalance } from './tools/audits/spacing-balance.js';
 //   console.table(spacingBalance(document.body));
 //
 // It looks at every stack (siblings one under another, or side by side) and measures the gaps between the visible content of the

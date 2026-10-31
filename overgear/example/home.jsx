@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from '../../src/react.js';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
-import { ChipGroup } from '../../src/components/ChipGroup.jsx';
+import { TokenGroup } from '../../src/components/TokenGroup.jsx';
 import { Skeleton } from '../../src/components/Skeleton.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
@@ -166,7 +166,7 @@ export function Home() {
         </section>
         <Section title="Popular products" close>
           <Bleed scroll className="og-chips">
-            <ChipGroup
+            <TokenGroup
               size="sm"
               aria-label="Category"
               value={[category]}

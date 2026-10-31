@@ -187,8 +187,8 @@ export const RULES = [
   },
   {
     id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
-    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select for one of many, Typeahead for a long or remote list, Dropdown for actions',
-    dont: 'Do not use a Select for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
+    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Selector for one of many, Typeahead for a long or remote list, Dropdown for actions',
+    dont: 'Do not use a Selector for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
     why: 'The shape of the control tells people how many choices there are and when the choice takes effect',
     source: 'Astryx guidelines (adapted); design critique: usability', check: 'review',
     signals: ['a dropdown for yes or no', 'a toggle in a form with a save button', 'radio buttons for twenty countries', 'a select with two options'],

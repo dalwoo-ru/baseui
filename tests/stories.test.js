@@ -21,7 +21,9 @@ function renderStory(meta, story) {
   let Story = () => (render ? render(args, ctx) : createElement(meta.component, args));
   for (const deco of decorators) { const Prev = Story; Story = () => deco(() => createElement(Prev), ctx); }
   mount(createElement(Story));
-  const html = document.body.innerHTML;
+  // React's useId counter depends on the order in which the files run, so ids are renumbered by first appearance (links between ids stay intact).
+  const seen = new Map();
+  const html = document.body.innerHTML.replace(/_r_[0-9a-z]+_/g, (id) => `_r_${seen.get(id) ?? seen.set(id, seen.size).get(id)}_`);
   cleanup();
   return html;
 }

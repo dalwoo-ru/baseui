@@ -1,4 +1,4 @@
-import { Modal } from './Modal.jsx';
+import { Dialog } from './Dialog.jsx';
 import { Button } from './Button.jsx';
 import { describe } from '../doc.js';
 
@@ -15,7 +15,7 @@ export function AlertDialog({
 }) {
   const close = () => onOpenChange(false);
   return (
-    <Modal
+    <Dialog
       open={open}
       onOpenChange={onOpenChange}
       title={title}
@@ -39,7 +39,7 @@ export function AlertDialog({
       }
     >
       {description}
-    </Modal>
+    </Dialog>
   );
 }
 describe(AlertDialog, 'A dialog that asks the user to confirm or cancel', {

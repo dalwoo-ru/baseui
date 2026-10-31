@@ -3,7 +3,7 @@ import { Block } from '../foundations/_kit.jsx';
 import { Button } from '../components/Button.jsx';
 import { Status } from '../components/Status.jsx';
 import { Table, proportional, pixel } from '../components/Table.jsx';
-import { spacingBalance } from '../../tools/spacing-balance.js';
+import { spacingBalance } from '../../tools/audits/spacing-balance.js';
 
 export default {
   title: 'Tools/Spacing Balance',
@@ -101,7 +101,7 @@ export function page() {
       </Block>
       <Block title="In the browser">
         <p className="doc-p">
-          <code>tools/spacing-balance.js</code>
+          <code>tools/audits/spacing-balance.js</code>
           {' has no dependencies. Import it and give it any element; an element inside '}
           <code>[data-spacing-ignore]</code>
           {' is skipped:'}
@@ -109,7 +109,7 @@ export function page() {
         <pre>
           <code>
             {
-              "import { spacingBalance } from './tools/spacing-balance.js';\nconsole.table(spacingBalance(document.body));\n// [{ kind, selector, gap, around, suggestion }, …]"
+              "import { spacingBalance } from './tools/audits/spacing-balance.js';\nconsole.table(spacingBalance(document.body));\n// [{ kind, selector, gap, around, suggestion }, …]"
             }
           </code>
         </pre>

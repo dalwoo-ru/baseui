@@ -3,9 +3,10 @@ import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
-import { RadioGroup, CheckboxGroup } from '../../src/components/Checks.jsx';
-import { Select } from '../../src/components/Select.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
+import { RadioGroup } from '../../src/components/RadioGroup.jsx';
+import { CheckboxGroup } from '../../src/components/CheckboxGroup.jsx';
+import { Selector } from '../../src/components/Selector.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
 import { NumberInput } from '../../src/components/NumberInput.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
@@ -68,7 +69,7 @@ export function Offer({ id }) {
                 <RadioGroup title="How it is played" value={mode} onValueChange={setMode} options={MODES} />
                 <CheckboxGroup title="Extras" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: e.label }))} />
                 <NumberInput label="Quantity" min={1} max={10} value={qty} onValueChange={(v) => setQty(v ?? 1)} />
-                <TextField label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
+                <TextInput label="Note for the booster" multiline minRows={2} value={note} onChange={(e) => setNote(e.target.value)} />
             </div>
           </Card>
           <div className="og-stack og-stack--xl og-offer-info">

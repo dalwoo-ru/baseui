@@ -1,5 +1,5 @@
 // Dropdown parts shared by the standalone Dropdown, Selector and Typeahead: the item markup, groups, dividers and the select-all row,
-// plus the adapter that draws them with the Base UI parts of a Select or a Combobox. Specs follow the Figma "Menu" and "Menu Item".
+// plus the adapter that draws them with the Base UI parts of a Selector or a Combobox. Specs follow the Figma "Menu" and "Menu Item".
 import { Fragment, useMemo } from '../react.js';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 

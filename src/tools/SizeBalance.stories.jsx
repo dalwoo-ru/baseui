@@ -3,7 +3,7 @@ import { Block } from '../foundations/_kit.jsx';
 import { Button, IconButton } from '../components/Button.jsx';
 import { Status } from '../components/Status.jsx';
 import { Table, proportional, pixel } from '../components/Table.jsx';
-import { sizeBalance, TEXT_LADDER, TIERS } from '../../tools/size-balance.js';
+import { sizeBalance, TEXT_LADDER, TIERS } from '../../tools/audits/size-balance.js';
 
 export default {
   title: 'Tools/Size Balance',
@@ -118,7 +118,7 @@ export function page() {
       </Block>
       <Block title="In the browser">
         <p className="doc-p">
-          <code>tools/size-balance.js</code>
+          <code>tools/audits/size-balance.js</code>
           {' has no dependencies. Import it and give it any element; an element inside '}
           <code>[data-size-ignore]</code>
           {' is skipped:'}
@@ -126,7 +126,7 @@ export function page() {
         <pre>
           <code>
             {
-              "import { sizeBalance } from './tools/size-balance.js';\nconsole.table(sizeBalance(document.body));\n// [{ kind, selector, found, suggestion }, …]"
+              "import { sizeBalance } from './tools/audits/size-balance.js';\nconsole.table(sizeBalance(document.body));\n// [{ kind, selector, found, suggestion }, …]"
             }
           </code>
         </pre>

@@ -12,7 +12,7 @@ A dialog that asks the user to confirm or cancel
 
 **Don't**
 
-- Use it for an action that is not destructive: use Modal
+- Use it for an action that is not destructive: use Dialog
 - Signal danger by color alone: the label has to say it
 
 ## Props

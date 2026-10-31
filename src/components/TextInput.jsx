@@ -10,7 +10,7 @@ import { describe } from '../doc.js';
  * the label, the control and the caption; the field adds the actions (clear, reveal a password, a custom one), a prefix and a suffix,
  * and an auto-sizing multiline mode. Without `label` give the field a name with `aria-label` or `aria-labelledby`.
  */
-export function TextField({
+export function TextInput({
   variant = 'filled',
   size,
   label,
@@ -120,7 +120,7 @@ export function TextField({
     </FieldShell>
   );
 }
-describe(TextField, 'A single-line or multi-line text field with a floating label, built on the Base UI Input', {
+describe(TextInput, 'A single-line or multi-line text field with a floating label, built on the Base UI Input', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",

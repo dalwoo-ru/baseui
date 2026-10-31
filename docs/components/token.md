@@ -26,13 +26,14 @@ A small chip that can be selected or removed
 | `icon` | `ReactNode` | — | Leading icon; it follows the text color |
 | `avatar` | `ReactNode` | — | Leading avatar instead of the icon: reduces the left padding. The Avatar must fit the box of the chip: `sm` with `md`, `xsm` with `sm` |
 | `counter` | `ReactNode` | — | Counter to the right of the label |
+| `endIcon` | `ReactNode` | — | Any icon at the right end of the chip (a chevron for a chip that opens a menu); it follows the text color |
 | `action` | `boolean \| 'press'` | `false` | Not a toggle. `true`: a removable chip with a cross, a click calls `onAction`. `press`: a plain button, a click calls `onClick` |
 | `onAction` | `() => void` | — | Called when a removable chip is pressed |
 | `actionLabel` | `string` | — | Accessible name of an `action` chip without visible text |
 | `pressed` | `boolean` | — | Selected state (controlled) |
 | `defaultPressed` | `boolean` | `false` | Initially selected (uncontrolled) |
 | `onPressedChange` | `(pressed: boolean) => void` | — | Called when the selected state changes |
-| `value` | `string` | — | The value of the chip in a ChipGroup |
+| `value` | `string` | — | The value of the chip in a TokenGroup |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `children` | `ReactNode` | — | Label |
 | `className` | `string` | — | Extra class (merged) |

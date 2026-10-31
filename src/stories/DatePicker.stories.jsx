@@ -1,5 +1,5 @@
 import { DatePicker } from '../components/Calendar.jsx';
-import TextFieldStory from './TextField.stories.jsx';
+import TextFieldStory from './TextInput.stories.jsx';
 import { meta, playground, example } from './_helpers.jsx';
 
 // The field is a Text Input: its settings and their docs come from Text Input.

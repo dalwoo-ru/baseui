@@ -4,9 +4,9 @@ import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Button } from '../components/Button.jsx';
-import { Chip } from '../components/Chip.jsx';
-import { Select } from '../components/Select.jsx';
-import { TextField } from '../components/TextField.jsx';
+import { Token } from '../components/Token.jsx';
+import { Selector } from '../components/Selector.jsx';
+import { TextInput } from '../components/TextInput.jsx';
 import { Table, proportional } from '../components/Table.jsx';
 import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
 import { Status } from '../components/Status.jsx';
@@ -32,7 +32,7 @@ export function SearchableTable() {
   return (
     <Page>
       <PageHeader title="People" subtitle={`${rows.length} of ${PEOPLE.length} shown`} actions={<Button variant="primary" label="Invite" size="sm" />} />
-      <TextField type="search" label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
+      <TextInput type="search" label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
       <Table data={rows} columns={cols} caption="People" emptyState={<Status title="No one found" description="Try another name, team or city" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />} />
       <Stack align="center"><Pagination page={1} total={5} onPageChange={() => {}} /></Stack>
     </Page>
@@ -51,8 +51,8 @@ export function FilterableTable() {
       <PageHeader title="Team" subtitle="Filters stack; the table narrows as you add them" />
       <Tabs value={view} onValueChange={setView}><TabList label="Saved views"><Tab value="all">All people</Tab><Tab value="eng">Engineering</Tab></TabList></Tabs>
       <Stack direction="row" gap={2} wrap align="center">
-        {['Active', 'Away', 'Invited'].map((f) => <Chip key={f} pressed={filters.includes(f)} onPressedChange={() => toggle(f)}>{f}</Chip>)}
-        <Select size="sm" label="Team" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
+        {['Active', 'Away', 'Invited'].map((f) => <Token key={f} pressed={filters.includes(f)} onPressedChange={() => toggle(f)}>{f}</Token>)}
+        <Selector size="sm" label="Team" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
       </Stack>
       <div className="tpl-split">
         <Table data={rows} columns={cols.slice(0, 4)} caption="Team" hoverable onRowClick={(r) => setSelected(r.id)} />
@@ -119,7 +119,7 @@ export function InboxTable() {
         <Panel title={mail.subject} subtitle={`From ${mail.from}`} actions={<Button label={reply ? 'Cancel' : 'Reply'} variant="secondary" size="sm" onClick={() => setReply(!reply)} />}>
           <p className="tpl-text">{`${mail.preview}. Let me know what works for you and I will update the invite`}</p>
           {reply && (
-            <Stack gap={3}><TextField label="Your reply" multiline minRows={3} /><Stack direction="row" justify="flex-end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
+            <Stack gap={3}><TextInput label="Your reply" multiline minRows={3} /><Stack direction="row" justify="flex-end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
           )}
         </Panel>
       </div>

@@ -1,7 +1,7 @@
 import { cx, React, useEffect, useId, useMemo, useRef, useState, useControllable } from '../react.js';
 import { BuiltinIcon } from '../builtin-icons.jsx';
-import { TextField } from './TextField.jsx';
-import { Modal } from './Modal.jsx';
+import { TextInput } from './TextInput.jsx';
+import { Dialog } from './Dialog.jsx';
 import { Button } from './Button.jsx';
 import { Popover } from './Popover.jsx';
 import { describe } from '../doc.js';
@@ -374,7 +374,7 @@ export function DatePicker({
         }
       }}
     >
-      <TextField
+      <TextInput
         {...field}
         label={label}
         readOnly
@@ -399,7 +399,7 @@ export function DatePicker({
           },
           'aria-expanded': open,
         })}
-        <Modal
+        <Dialog
           open={open}
           onOpenChange={setOpen}
           title={label}
@@ -421,7 +421,7 @@ export function DatePicker({
           }
         >
           <Calendar {...cal} fluid value={draft} onValueChange={setDraft} />
-        </Modal>
+        </Dialog>
       </div>
     );
   }

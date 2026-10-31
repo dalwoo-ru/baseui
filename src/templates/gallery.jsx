@@ -4,11 +4,12 @@ import { Card, ClickableCard } from '../components/Card.jsx';
 import { Stack, Grid } from '../components/Layout.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Button } from '../components/Button.jsx';
-import { Chip } from '../components/Chip.jsx';
-import { ChipGroup } from '../components/ChipGroup.jsx';
-import { Select } from '../components/Select.jsx';
+import { Token } from '../components/Token.jsx';
+import { TokenGroup } from '../components/TokenGroup.jsx';
+import { Selector } from '../components/Selector.jsx';
 import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
-import { Checkbox, CheckboxGroup } from '../components/Checks.jsx';
+import { Checkbox } from '../components/Checkbox.jsx';
+import { CheckboxGroup } from '../components/CheckboxGroup.jsx';
 import { RatingDisplay } from '../components/Rating.jsx';
 import { Status } from '../components/Status.jsx';
 import { Icon } from '../components/Icon.jsx';
@@ -40,7 +41,7 @@ export function ClassicGallery() {
   return (
     <Page width={960}>
       <PageHeader title="Gallery" />
-      <Stack direction="row" gap={2} wrap>{['All', ...KINDS].map((k) => <Chip key={k} pressed={kind === k} onPressedChange={() => setKind(k)}>{k}</Chip>)}</Stack>
+      <Stack direction="row" gap={2} wrap>{['All', ...KINDS].map((k) => <Token key={k} pressed={kind === k} onPressedChange={() => setKind(k)}>{k}</Token>)}</Stack>
       <Grid columns="repeat(auto-fill, minmax(min(200px, 100%), 1fr))" gap={3}>{shown.map((i) => <Pic key={i.id} label={i.title} ratio="1 / 1" />)}</Grid>
     </Page>
   );
@@ -67,8 +68,8 @@ export function ProductGallery() {
   const list = [...PRODUCTS].sort((a, b) => (sort === 'low' ? a.price - b.price : sort === 'high' ? b.price - a.price : a.id - b.id));
   return (
     <Page>
-      <PageHeader title="Workspace" subtitle={`${list.length} products`} actions={<Select size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'low', label: 'Price, low to high' }, { value: 'high', label: 'Price, high to low' }]} />} />
-      <ChipGroup size="sm" title="Filter" options={['All', 'Desks', 'Chairs', 'Accessories'].map((v) => ({ value: v, label: v }))} defaultValue={['All']} />
+      <PageHeader title="Workspace" subtitle={`${list.length} products`} actions={<Selector size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'low', label: 'Price, low to high' }, { value: 'high', label: 'Price, high to low' }]} />} />
+      <TokenGroup size="sm" title="Filter" options={['All', 'Desks', 'Chairs', 'Accessories'].map((v) => ({ value: v, label: v }))} defaultValue={['All']} />
       <Grid columns="repeat(auto-fill, minmax(min(220px, 100%), 1fr))" gap={4}>{list.map((p) => <ProductCard key={p.id} p={p} />)}</Grid>
     </Page>
   );

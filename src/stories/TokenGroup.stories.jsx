@@ -1,5 +1,5 @@
-import { ChipGroup } from '../components/ChipGroup.jsx';
-import { Chip } from '../components/Chip.jsx';
+import { TokenGroup } from '../components/TokenGroup.jsx';
+import { Token } from '../components/Token.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Heart } from './_ui.jsx';
 import { meta, playground, example } from './_helpers.jsx';
@@ -12,7 +12,7 @@ const options = [
 ];
 export default meta({
   title: 'Components/TokenGroup',
-  component: ChipGroup,
+  component: TokenGroup,
   args: { title: 'Topics', options, multiple: true, defaultValue: ['design'], size: 'md', caption: '', error: '' },
   argTypes: {
     title: { control: 'text' },
@@ -28,41 +28,41 @@ export const Single = story(
   'Single',
   'Single selection: `multiple` is off',
   { multiple: false, defaultValue: ['design'] },
-  `<ChipGroup options={options} defaultValue={['design']} />`,
+  `<TokenGroup options={options} defaultValue={['design']} />`,
 );
 export const CaptionAndError = story(
   'Caption and Error',
   'A caption, or an error that replaces it',
   { caption: 'Pick the topics you follow', error: '' },
-  `<ChipGroup options={options} error="Pick at least one topic" />`,
+  `<TokenGroup options={options} error="Pick at least one topic" />`,
 );
-export const Small = story('Small', 'Size `sm`', { size: 'sm' }, `<ChipGroup size="sm" options={options} />`);
+export const Small = story('Small', 'Size `sm`', { size: 'sm' }, `<TokenGroup size="sm" options={options} />`);
 export const WithIcons = story(
   'With Icons',
   'Options with icons',
   { options: options.map((o) => ({ ...o, icon: <Heart /> })) },
-  `<ChipGroup options={[{ value: 'a', label: 'A', icon: <Heart /> }]} />`,
+  `<TokenGroup options={[{ value: 'a', label: 'A', icon: <Heart /> }]} />`,
 );
 export const WithAvatars = story(
   'With Avatars',
   'Options with avatars, for example a filter by people',
   { options: ['Maya Chen', 'Leo Fischer', 'Nora Haddad'].map((n) => ({ value: n, label: n, avatar: <Avatar name={n} size="sm" tooltip={false} /> })) },
-  `<ChipGroup options={people} />`,
+  `<TokenGroup options={people} />`,
 );
 export const FreeLayout = example({
   name: 'Free Layout',
   description: 'A free layout through `children`: you control the chips',
   render: () => (
-    <ChipGroup title="Tags">
-      <Chip action actionLabel="Remove design" onAction={() => {}}>
+    <TokenGroup title="Tags">
+      <Token action actionLabel="Remove design" onAction={() => {}}>
         Design
-      </Chip>
-      <Chip action actionLabel="Remove code" onAction={() => {}}>
+      </Token>
+      <Token action actionLabel="Remove code" onAction={() => {}}>
         Code
-      </Chip>
-      <Chip action="press">Add</Chip>
-    </ChipGroup>
+      </Token>
+      <Token action="press">Add</Token>
+    </TokenGroup>
   ),
-  source: `<ChipGroup title="Tags"><Chip action onAction={remove}>Design</Chip></ChipGroup>`,
+  source: `<TokenGroup title="Tags"><Token action onAction={remove}>Design</Token></TokenGroup>`,
 });
 export const __namedExportsOrder = ['Playground', 'Single', 'CaptionAndError', 'Small', 'WithIcons', 'WithAvatars', 'FreeLayout'];

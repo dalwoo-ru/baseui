@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from '../src/react.js';
 import { Button } from '../src/components/Button.jsx';
 import { Card } from '../src/components/Card.jsx';
 import { Badge } from '../src/components/Badge.jsx';
-import { TextField } from '../src/components/TextField.jsx';
+import { TextInput } from '../src/components/TextInput.jsx';
 import { Switch } from '../src/components/Switch.jsx';
 import { Banner } from '../src/components/Banner.jsx';
 import { Table, proportional } from '../src/components/Table.jsx';
@@ -73,7 +73,7 @@ function Mode({ theme, title }) {
         <Card variant="surface" padding={4}>
           <div className="ov-preview">
             <div className="ov-row"><Button variant="primary" label="Buy now" /><Button variant="secondary" label="Add to cart" /><Badge variant="info" label="Hot Offer" /></div>
-            <TextField label="Email" defaultValue="name@example.com" />
+            <TextInput label="Email" defaultValue="name@example.com" />
             <Switch label="Seller online" defaultChecked />
           </div>
         </Card>

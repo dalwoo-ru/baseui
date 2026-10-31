@@ -13,7 +13,7 @@ A text field that suggests options as you type
 
 **Don't**
 
-- Use it for a short fixed list: use Select
+- Use it for a short fixed list: use Selector
 - Place several of them side by side without clear labels
 
 ## Props
@@ -45,7 +45,7 @@ A text field that suggests options as you type
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
 | `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
-| `mobileModalProps` | `object` | — | Settings of the Modal used instead of the dropdown below 768px |
+| `mobileModalProps` | `object` | — | Settings of the Dialog used instead of the dropdown below 768px |
 | `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
 | `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |

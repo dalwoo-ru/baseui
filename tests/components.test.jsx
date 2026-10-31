@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, IconButton, ControlRow, Checkbox, Modal, OtpInput, Pagination, ProgressBar, Slider, Rating, Select, Switch, Tab, TabList, TabPanel, Tabs, TextField } from '../src/index.jsx';
+import { Breadcrumbs, Button, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tab, TabList, TabPanel, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -99,10 +99,10 @@ describe('Tabs', () => {
   });
 });
 
-describe('Modal', () => {
+describe('Dialog', () => {
   test('opens, shows content, closes on Escape', async () => {
     const onOpenChange = vi.fn();
-    render(<Modal open title="Rename" onOpenChange={onOpenChange}>Body text</Modal>);
+    render(<Dialog open title="Rename" onOpenChange={onOpenChange}>Body text</Dialog>);
     expect(await screen.findByRole('dialog', { name: /Rename/ })).toBeInTheDocument();
     expect(screen.getByText('Body text')).toBeInTheDocument();
     await userEvent.keyboard('{Escape}');
@@ -110,47 +110,47 @@ describe('Modal', () => {
   });
   test('the close button asks to close', async () => {
     const onOpenChange = vi.fn();
-    render(<Modal open title="T" onOpenChange={onOpenChange}>x</Modal>);
+    render(<Dialog open title="T" onOpenChange={onOpenChange}>x</Dialog>);
     await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
   });
   test('actions are rendered', async () => {
-    render(<Modal open title="T" primaryAction={<Button label="Confirm" variant="primary" />} secondaryAction={<Button label="Cancel" />}>x</Modal>);
+    render(<Dialog open title="T" primaryAction={<Button label="Confirm" variant="primary" />} secondaryAction={<Button label="Cancel" />}>x</Dialog>);
     expect(await screen.findByRole('button', { name: 'Confirm' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
   });
 });
 
-describe('Select', () => {
+describe('Selector', () => {
   const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
   test('picks an option', async () => {
     const onValueChange = vi.fn();
-    render(<Select label="Letter" options={options} onValueChange={onValueChange} />);
+    render(<Selector label="Letter" options={options} onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
     expect(onValueChange).toHaveBeenCalledWith('b');
   });
   test('shows the chosen label', () => {
-    render(<Select label="Letter" options={options} defaultValue="a" />);
+    render(<Selector label="Letter" options={options} defaultValue="a" />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Alpha');
   });
   test('disabled does not open', async () => {
-    render(<Select label="Letter" options={options} disabled />);
+    render(<Selector label="Letter" options={options} disabled />);
     await userEvent.click(screen.getByRole('combobox'));
     expect(screen.queryByRole('option')).toBeNull();
   });
 });
 
-describe('TextField', () => {
+describe('TextInput', () => {
   test('types and reports the value', async () => {
     const onChange = vi.fn();
-    render(<TextField label="Name" onChange={onChange} />);
+    render(<TextInput label="Name" onChange={onChange} />);
     await userEvent.type(screen.getByLabelText('Name'), 'Ann');
     expect(screen.getByLabelText('Name')).toHaveValue('Ann');
     expect(onChange).toHaveBeenCalled();
   });
   test('status error marks the input invalid and shows the caption', () => {
-    render(<TextField label="Email" status="error" caption="Wrong address" />);
+    render(<TextInput label="Email" status="error" caption="Wrong address" />);
     expect(screen.getByLabelText('Email')).toBeInvalid();
     expect(screen.getByText('Wrong address')).toBeInTheDocument();
   });
@@ -251,10 +251,10 @@ describe('ProgressBar', () => {
   });
 });
 
-describe('TextField type="search"', () => {
+describe('TextInput type="search"', () => {
   test('is a placeholder-style field with the search icon and a clear button', async () => {
-    const { TextField } = await import('../src/components/TextField.jsx');
-    const { container } = render(<TextField type="search" defaultValue="abc" />);
+    const { TextInput: TextInput } = await import('../src/components/TextInput.jsx');
+    const { container } = render(<TextInput type="search" defaultValue="abc" />);
     const field = container.querySelector('[data-slot="textfield"]');
     expect(field.getAttribute('data-float')).not.toBe('floating');
     expect(container.querySelector('[data-slot="textfield-label"]').textContent).toBe('Search');
@@ -280,7 +280,7 @@ describe('ControlRow', () => {
   test('gives its controls one tier', () => {
     const { container } = render(
       <ControlRow size="md">
-        <TextField label="Promo code" />
+        <TextInput label="Promo code" />
         <Button label="Apply" />
         <IconButton label="Sort" icon={<span />} />
       </ControlRow>,
@@ -293,7 +293,7 @@ describe('ControlRow', () => {
   test('a lg row takes the 56px field, and a size of the control itself wins', () => {
     const { container } = render(
       <ControlRow size="lg">
-        <TextField label="Email" />
+        <TextInput label="Email" />
         <Button label="Go" size="sm" />
       </ControlRow>,
     );

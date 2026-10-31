@@ -6,10 +6,10 @@ import { describe } from '../doc.js';
 
 /**
  * A chip (a token): a small element for selection or indication. It is a Base UI Toggle (`pressed`, `defaultPressed`,
- * `onPressedChange`, or the value of a ChipGroup), or with `action` a button: a removable chip or a plain one.
+ * `onPressedChange`, or the value of a TokenGroup), or with `action` a button: a removable chip or a plain one.
  * A chip is always a `<button>`; without visible text give it `aria-label`.
  */
-export function Chip({
+export function Token({
   size = 'md',
   status,
   icon,
@@ -104,7 +104,7 @@ export function Chip({
     </Toggle>
   );
 }
-describe(Chip, 'A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain', {
+describe(Token, 'A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain', {
   size: ["'md' | 'sm'", "'md'", 'Size'],
   status: ["'success' | 'error'", null, 'Semantic status: colors the fill'],
   icon: ['ReactNode', null, 'Leading icon; it follows the text color'],
@@ -125,7 +125,7 @@ describe(Chip, 'A chip for selection or indication: a Base UI Toggle with a size
   pressed: ['boolean', null, 'Selected state (controlled)'],
   defaultPressed: ['boolean', 'false', 'Initially selected (uncontrolled)'],
   onPressedChange: ['(pressed: boolean) => void', null, 'Called when the selected state changes'],
-  value: ['string', null, 'The value of the chip in a ChipGroup'],
+  value: ['string', null, 'The value of the chip in a TokenGroup'],
   disabled: ['boolean', 'false', 'Disabled state'],
   children: ['ReactNode', null, 'Label'],
   className: ['string', null, 'Extra class (merged)'],

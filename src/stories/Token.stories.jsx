@@ -1,11 +1,11 @@
-import { Chip } from '../components/Chip.jsx';
+import { Token } from '../components/Token.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Heart } from './_ui.jsx';
 import { meta, playground, example, Row, Stack } from './_helpers.jsx';
 
 export default meta({
   title: 'Components/Token',
-  component: Chip,
+  component: Token,
   args: { children: 'Label', size: 'md', status: 'none', action: false, disabled: false },
   argTypes: {
     children: { control: 'text' },
@@ -21,26 +21,26 @@ export const States = example({
   description: 'Enabled, selected, disabled, disabled and selected',
   render: () => (
     <Row>
-      <Chip>Enabled</Chip>
-      <Chip defaultPressed>Selected</Chip>
-      <Chip disabled>Disabled</Chip>
-      <Chip disabled defaultPressed>
+      <Token>Enabled</Token>
+      <Token defaultPressed>Selected</Token>
+      <Token disabled>Disabled</Token>
+      <Token disabled defaultPressed>
         Disabled selected
-      </Chip>
+      </Token>
     </Row>
   ),
-  source: `<Chip defaultPressed>Selected</Chip>`,
+  source: `<Token defaultPressed>Selected</Token>`,
 });
 export const Status = example({
   name: 'Status',
   description: 'Success and error colour the fill',
   render: () => (
     <Row>
-      <Chip status="success">Success</Chip>
-      <Chip status="error">Error</Chip>
+      <Token status="success">Success</Token>
+      <Token status="error">Error</Token>
     </Row>
   ),
-  source: `<Chip status="success">Success</Chip>`,
+  source: `<Token status="success">Success</Token>`,
 });
 export const Slots = example({
   name: 'Slots',
@@ -48,40 +48,40 @@ export const Slots = example({
   render: () => (
     <Stack gap="var(--baseui-spacing-3)">
       <Row>
-        <Chip>Label</Chip>
-        <Chip icon={<Heart />}>Label</Chip>
-        <Chip avatar={<Avatar name="Maya Chen" size="sm" tooltip={false} />}>Label</Chip>
-        <Chip counter={6}>Label</Chip>
-        <Chip icon={<Heart />} aria-label="Add to favorites" />
+        <Token>Label</Token>
+        <Token icon={<Heart />}>Label</Token>
+        <Token avatar={<Avatar name="Maya Chen" size="sm" tooltip={false} />}>Label</Token>
+        <Token counter={6}>Label</Token>
+        <Token icon={<Heart />} aria-label="Add to favorites" />
       </Row>
       <Row>
-        <Chip size="sm" icon={<Heart />}>
+        <Token size="sm" icon={<Heart />}>
           Label
-        </Chip>
-        <Chip size="sm" icon={<Heart />} defaultPressed>
+        </Token>
+        <Token size="sm" icon={<Heart />} defaultPressed>
           Label
-        </Chip>
-        <Chip size="sm" avatar={<Avatar name="Maya Chen" size="xsm" tooltip={false} />}>
+        </Token>
+        <Token size="sm" avatar={<Avatar name="Maya Chen" size="xsm" tooltip={false} />}>
           Label
-        </Chip>
+        </Token>
       </Row>
     </Stack>
   ),
-  source: `<Chip icon={<Heart />} counter={6}>Label</Chip>`,
+  source: `<Token icon={<Heart />} counter={6}>Label</Token>`,
 });
 export const Removable = example({
   name: 'Removable',
   description: '`action`: a click anywhere on the chip removes it; the cross is decorative',
   render: () => (
     <Row>
-      <Chip action actionLabel="Remove design" onAction={() => {}}>
+      <Token action actionLabel="Remove design" onAction={() => {}}>
         Design
-      </Chip>
-      <Chip action="press" onClick={() => {}}>
+      </Token>
+      <Token action="press" onClick={() => {}}>
         Press
-      </Chip>
+      </Token>
     </Row>
   ),
-  source: `<Chip action onAction={remove}>Design</Chip>`,
+  source: `<Token action onAction={remove}>Design</Token>`,
 });
 export const __namedExportsOrder = ['Playground', 'States', 'Status', 'Slots', 'Removable'];

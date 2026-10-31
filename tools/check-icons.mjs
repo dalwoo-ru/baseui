@@ -15,7 +15,7 @@ const given = process.argv.slice(3);
 const pages = given.length ? given : [...await docsLinks(browser, base), 'overgear/example/'];
 const found = await sweep({
   browser, base, paths: pages, settle: 900,
-  audit: (page) => page.evaluate(async (origin) => (await import(`${origin}/tools/icon-weight.js`)).auditIcons(document.body), base),
+  audit: (page) => page.evaluate(async (origin) => (await import(`${origin}/tools/audits/icon-audit.js`)).auditIcons(document.body), base),
   key: (r) => `${r.selector} next to “${r.text}” (${r.fontSize}px/${r.fontWeight}, icon ${r.iconSize}px): stroke ${r.stroke}, ${r.filled ? `needs ${r.wanted} → filled` : `recommended ${r.recommended}`}`,
 });
 await browser.close();

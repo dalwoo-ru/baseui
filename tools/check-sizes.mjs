@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs the size balance (tools/size-balance.js) on the example products and prints what is off the 16px-centered ladder.
+// Runs the size balance (tools/audits/size-balance.js) on the example products and prints what is off the 16px-centered ladder.
 // Needs Playwright (npm i -D playwright) and the repository served over HTTP:
 //
 //   python3 -m http.server 8000 &
@@ -14,7 +14,7 @@ import { launch, sweep, report, openFirstRow, arg } from './lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['overgear/example/'];
-const source = await readFile(fileURLToPath(new URL('./size-balance.js', import.meta.url)), 'utf8');
+const source = await readFile(fileURLToPath(new URL('./audits/size-balance.js', import.meta.url)), 'utf8');
 
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const found = await sweep({

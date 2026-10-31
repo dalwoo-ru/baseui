@@ -4,7 +4,7 @@ import { useState, useEffect } from '../src/react.js';
 import { Button } from '../src/components/Button.jsx';
 import { Badge } from '../src/components/Badge.jsx';
 import { Card } from '../src/components/Card.jsx';
-import { TextField } from '../src/components/TextField.jsx';
+import { TextInput } from '../src/components/TextInput.jsx';
 import { Slider } from '../src/components/Slider.jsx';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
@@ -100,7 +100,7 @@ export function Theme() {
             <Badge label="Secondary" />
           </div>
           <div className="ov-row">
-            <div style={{ width: 240 }}><TextField label="Search" defaultValue="" /></div>
+            <div style={{ width: 240 }}><TextInput label="Search" defaultValue="" /></div>
             <SegmentedControl label="Range" items={seg(['day', 'week', 'month'])} defaultValue="week" />
           </div>
           <Tabs defaultValue="a">

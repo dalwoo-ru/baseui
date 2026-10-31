@@ -4,7 +4,7 @@ import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
@@ -100,8 +100,8 @@ export function Account({ tab, onLogin }) {
       {tab === 'settings' && (
         <Card variant="surface" padding={5}>
           <div className="og-stack" style={{ maxWidth: 480 }}>
-            <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-            <TextField label="Email" value={store.user?.email || ''} disabled />
+            <TextInput label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+            <TextInput label="Email" value={store.user?.email || ''} disabled />
             <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
             <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={out} /></div>
           </div>

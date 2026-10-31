@@ -1,13 +1,13 @@
 import { cx, useId } from '../react.js';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
-import { Chip } from './Chip.jsx';
+import { Token } from './Token.jsx';
 import { describe } from '../doc.js';
 
 /**
  * A group of chips: a title, a wrapping container and a caption or an error. With `options` it is a Base UI ToggleGroup
  * (the value is the array of the selected `value`s); with `children` a free layout of chips.
  */
-export function ChipGroup({
+export function TokenGroup({
   title,
   options,
   children,
@@ -42,9 +42,9 @@ export function ChipGroup({
           {...rest}
         >
           {options.map((o) => (
-            <Chip key={o.value} value={o.value} size={size} disabled={o.disabled} icon={o.icon} avatar={o.avatar} counter={o.counter} endIcon={o.endIcon}>
+            <Token key={o.value} value={o.value} size={size} disabled={o.disabled} icon={o.icon} avatar={o.avatar} counter={o.counter} endIcon={o.endIcon}>
               {o.label}
-            </Chip>
+            </Token>
           ))}
         </ToggleGroup>
       ) : (
@@ -63,7 +63,7 @@ export function ChipGroup({
   );
 }
 describe(
-  ChipGroup,
+  TokenGroup,
   'A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout',
   {
     title: ['ReactNode', null, 'Group title'],

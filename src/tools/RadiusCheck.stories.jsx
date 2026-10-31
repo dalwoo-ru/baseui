@@ -3,7 +3,7 @@ import { Block } from '../foundations/_kit.jsx';
 import { Button } from '../components/Button.jsx';
 import { Status } from '../components/Status.jsx';
 import { Table, proportional, pixel } from '../components/Table.jsx';
-import { checkRadii } from '../../tools/radius-check.js';
+import { checkRadii } from '../../tools/audits/radius-check.js';
 
 export default {
   title: 'Tools/Radius Check',
@@ -95,13 +95,13 @@ export function page() {
       </Block>
       <Block title="In the browser">
         <p className="doc-p">
-          <code>tools/radius-check.js</code>
+          <code>tools/audits/radius-check.js</code>
           {' has no dependencies. Import it and give it any element:'}
         </p>
         <pre>
           <code>
             {
-              "import { checkRadii } from './tools/radius-check.js';\nconsole.table(checkRadii(document.body));\n// [{ selector, corner, outer, inset, expected, actual }, …]"
+              "import { checkRadii } from './tools/audits/radius-check.js';\nconsole.table(checkRadii(document.body));\n// [{ selector, corner, outer, inset, expected, actual }, …]"
             }
           </code>
         </pre>

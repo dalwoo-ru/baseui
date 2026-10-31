@@ -3,11 +3,11 @@ import { useState } from '../react.js';
 import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
 import { Button } from '../components/Button.jsx';
-import { TextField } from '../components/TextField.jsx';
-import { Select } from '../components/Select.jsx';
+import { TextInput } from '../components/TextInput.jsx';
+import { Selector } from '../components/Selector.jsx';
 import { Switch } from '../components/Switch.jsx';
-import { RadioGroup } from '../components/Checks.jsx';
-import { Modal } from '../components/Modal.jsx';
+import { RadioGroup } from '../components/RadioGroup.jsx';
+import { Dialog } from '../components/Dialog.jsx';
 import { Tabs, TabList, Tab, TabPanel } from '../components/Tabs.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Avatar } from '../components/Avatar.jsx';
@@ -20,9 +20,9 @@ const opts = (...v) => v.map((x) => ({ value: x, label: x }));
 const Profile = () => (
   <Stack gap={4}>
     <Stack direction="row" gap={4} align="center"><Avatar alt="Amelia Brooks" size="lg" /><Button label="Change photo" variant="secondary" size="sm" /></Stack>
-    <TextField label="Name" defaultValue="Amelia Brooks" />
-    <TextField label="Email" defaultValue="amelia@acme.com" type="email" />
-    <Select label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
+    <TextInput label="Name" defaultValue="Amelia Brooks" />
+    <TextInput label="Email" defaultValue="amelia@acme.com" type="email" />
+    <Selector label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
   </Stack>
 );
 const Notifications = () => (
@@ -74,7 +74,7 @@ export function SettingsDialog() {
     <Page width={640}>
       <PageHeader title="Workspace" actions={<Button label="Preferences" onClick={() => setOpen(true)} variant="secondary" />} />
       <p className="tpl-text">The page stays where it is while preferences open in a dialog</p>
-      <Modal open={open} onOpenChange={setOpen} title="Preferences" primaryAction={<Button variant="primary" label="Done" onClick={() => setOpen(false)} />}>
+      <Dialog open={open} onOpenChange={setOpen} title="Preferences" primaryAction={<Button variant="primary" label="Done" onClick={() => setOpen(false)} />}>
         <Tabs defaultValue="profile">
           <TabList label="Preferences"><Tab value="profile">Profile</Tab><Tab value="alerts">Alerts</Tab><Tab value="look">Look</Tab></TabList>
           <Divider />
@@ -82,7 +82,7 @@ export function SettingsDialog() {
           <TabPanel value="alerts"><Notifications /></TabPanel>
           <TabPanel value="look"><Appearance /></TabPanel>
         </Tabs>
-      </Modal>
+      </Dialog>
     </Page>
   );
 }

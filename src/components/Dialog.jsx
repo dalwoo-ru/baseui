@@ -1,5 +1,5 @@
 import { cx, useState, useRef, useEffect, useLayoutEffect } from '../react.js';
-import { Dialog } from '@base-ui/react/dialog';
+import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useFloating } from '../theme-flags.js';
 import { describe } from '../doc.js';
@@ -46,7 +46,7 @@ const keyboardStyle = (box) =>
  * The dialog of the design system, on the Base UI Dialog: a centered window on a wide screen and a bottom sheet below 768px, which can be
  * dragged down by its header to close. A header (a title, a subtitle, the close and back buttons), a scrolling content and a footer of actions.
  */
-export function Modal({
+export function Dialog({
   title,
   subtitle,
   header = MODAL_HEADER.close,
@@ -132,11 +132,11 @@ export function Modal({
           },
         };
   return (
-    <Dialog.Root {...rest} defaultOpen={defaultOpen} modal={modal} open={open} onOpenChange={change}>
-      <Dialog.Portal container={portalContainer} keepMounted={keepMounted}>
-        <Dialog.Backdrop data-slot="modal-backdrop" className="bui-modal__backdrop" forceRender />
-        <Dialog.Viewport data-slot="modal-viewport" className="bui-modal__viewport" style={keyboard} data-testid="modal-viewport">
-          <Dialog.Popup
+    <BaseDialog.Root {...rest} defaultOpen={defaultOpen} modal={modal} open={open} onOpenChange={change}>
+      <BaseDialog.Portal container={portalContainer} keepMounted={keepMounted}>
+        <BaseDialog.Backdrop data-slot="modal-backdrop" className="bui-modal__backdrop" forceRender />
+        <BaseDialog.Viewport data-slot="modal-viewport" className="bui-modal__viewport" style={keyboard} data-testid="modal-viewport">
+          <BaseDialog.Popup
             ref={ref}
             data-slot="modal"
             className={cx('bui-modal__popup', isFloating && 'bui-dialog--floating', className)}
@@ -171,28 +171,28 @@ export function Modal({
                 )}
                 <div data-slot="modal-title-block" className="bui-modal__title-block">
                   {hasTitle && (
-                    <Dialog.Title data-slot="modal-title" className="bui-modal__title">
+                    <BaseDialog.Title data-slot="modal-title" className="bui-modal__title">
                       {title}
-                    </Dialog.Title>
+                    </BaseDialog.Title>
                   )}
                   {hasSubtitle && (
-                    <Dialog.Description data-slot="modal-subtitle" className="bui-modal__subtitle">
+                    <BaseDialog.Description data-slot="modal-subtitle" className="bui-modal__subtitle">
                       {subtitle}
-                    </Dialog.Description>
+                    </BaseDialog.Description>
                   )}
                 </div>
                 {hasClose && (
-                  <Dialog.Close className="bui-modal__icon-button bui-modal__close-button" aria-label={closeLabel} data-testid="modal-close-button">
+                  <BaseDialog.Close className="bui-modal__icon-button bui-modal__close-button" aria-label={closeLabel} data-testid="modal-close-button">
                     <BuiltinIcon name="close" size={24} aria-hidden="true" />
-                  </Dialog.Close>
+                  </BaseDialog.Close>
                 )}
               </header>
             )}
-            {!hasHeader && hasTitle && <Dialog.Title className="bui-modal__visually-hidden">{title}</Dialog.Title>}
+            {!hasHeader && hasTitle && <BaseDialog.Title className="bui-modal__visually-hidden">{title}</BaseDialog.Title>}
             {!hasClose && (
-              <Dialog.Close className="bui-modal__visually-hidden" data-testid="modal-close-button">
+              <BaseDialog.Close className="bui-modal__visually-hidden" data-testid="modal-close-button">
                 {closeLabel}
-              </Dialog.Close>
+              </BaseDialog.Close>
             )}
             <div
               data-slot="modal-content"
@@ -217,14 +217,14 @@ export function Modal({
                 )}
               </footer>
             )}
-          </Dialog.Popup>
-        </Dialog.Viewport>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </BaseDialog.Popup>
+        </BaseDialog.Viewport>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 }
 describe(
-  Modal,
+  Dialog,
   'The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close',
   {
     open: ['boolean', null, 'Open state (controlled)'],

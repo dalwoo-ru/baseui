@@ -52,148 +52,6 @@ export interface AlertDialogProps {
 export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
-export interface AutocompleteProps {
-  /**
-   * Options
-   */
-  options?: Array<{ value: string; label: ReactNode; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any }>;
-  /**
-   * Selected value, or the values when `multiple` (controlled)
-   */
-  value?: string | string[] | null;
-  /**
-   * Initial selection (uncontrolled)
-   */
-  defaultValue?: string | string[] | null;
-  /**
-   * Called when the selection changes
-   */
-  onValueChange?: (value: any) => void;
-  /**
-   * Field label (a single field only; a multiple field shows chips)
-   */
-  label?: ReactNode;
-  /**
-   * Placeholder of the search input
-   */
-  placeholder?: string;
-  /**
-   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder
-   * @default true
-   */
-  floatingLabel?: boolean;
-  /**
-   * Visual variant: `filled` has a background (the main one), `standard` has none
-   * @default 'filled'
-   */
-  variant?: 'filled' | 'standard';
-  /**
-   * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
-   * @default 'md'
-   */
-  size?: 'md' | 'sm';
-  /**
-   * The only text under the field: a gray hint, and with `status` a colored message
-   */
-  caption?: ReactNode;
-  /**
-   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
-   */
-  status?: 'error' | 'warning' | 'success';
-  /**
-   * Prefix before the value (a single field)
-   */
-  prefix?: ReactNode;
-  /**
-   * Suffix after the value (a single field)
-   */
-  suffix?: ReactNode;
-  /**
-   * Icon at the start of the field (24px)
-   */
-  startIcon?: ReactNode;
-  /**
-   * Several options can be selected
-   * @default false
-   */
-  multiple?: boolean;
-  /**
-   * How the selected values are shown in multiple mode
-   * @default 'chips'
-   */
-  multipleDisplay?: 'chips' | 'counter';
-  /**
-   * Multiple only: a "Select all" / "Remove all" row above the options
-   * @default false
-   */
-  selectAll?: boolean;
-  /**
-   * Content of the empty state after filtering
-   * @default 'Nothing found'
-   */
-  emptyText?: ReactNode;
-  /**
-   * Disabled state
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Loading state: a skeleton instead of the content, input is blocked
-   * @default false
-   */
-  loading?: boolean;
-  /**
-   * Block the page behind the open list
-   * @default true
-   */
-  modal?: boolean;
-  /**
-   * Open state (controlled)
-   */
-  open?: boolean;
-  /**
-   * Initially open
-   * @default false
-   */
-  defaultOpen?: boolean;
-  /**
-   * Called when the list opens or closes
-   */
-  onOpenChange?: (open: boolean,details: any) => void;
-  /**
-   * Open the list when the input is clicked
-   * @default true
-   */
-  openOnInputClick?: boolean;
-  /**
-   * Settings of the Modal used instead of the dropdown below 768px
-   */
-  mobileModalProps?: object;
-  /**
-   * Placeholder of the search input inside the sheet
-   * @default 'Type'
-   */
-  mobileSearchPlaceholder?: string;
-  /**
-   * Accessible name of the search input inside the sheet
-   * @default 'Search'
-   */
-  mobileSearchLabel?: string;
-  /**
-   * Extra class on the outer wrapper (merged)
-   */
-  className?: string;
-  /**
-   * Ref to the visible search input
-   */
-  ref?: Ref<HTMLInputElement>;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search */
-export function Autocomplete(props: AutocompleteProps): ReactElement | null;
-
 export interface AvatarProps {
   /**
    * Source of the initials and the default alt text
@@ -832,142 +690,6 @@ export interface CheckboxGroupProps {
 /** A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red */
 export function CheckboxGroup(props: CheckboxGroupProps): ReactElement | null;
 
-export interface ChipProps {
-  /**
-   * Size
-   * @default 'md'
-   */
-  size?: 'md' | 'sm';
-  /**
-   * Semantic status: colors the fill
-   */
-  status?: 'success' | 'error';
-  /**
-   * Leading icon; it follows the text color
-   */
-  icon?: ReactNode;
-  /**
-   * Leading avatar instead of the icon: reduces the left padding. The Avatar must fit the box of the chip: `sm` with `md`, `xsm` with `sm`
-   */
-  avatar?: ReactNode;
-  /**
-   * Counter to the right of the label
-   */
-  counter?: ReactNode;
-  /**
-   * Any icon at the right end of the chip (a chevron for a chip that opens a menu); it follows the text color
-   */
-  endIcon?: ReactNode;
-  /**
-   * Not a toggle. `true`: a removable chip with a cross, a click calls `onAction`. `press`: a plain button, a click calls `onClick`
-   * @default false
-   */
-  action?: boolean | 'press';
-  /**
-   * Called when a removable chip is pressed
-   */
-  onAction?: () => void;
-  /**
-   * Accessible name of an `action` chip without visible text
-   */
-  actionLabel?: string;
-  /**
-   * Selected state (controlled)
-   */
-  pressed?: boolean;
-  /**
-   * Initially selected (uncontrolled)
-   * @default false
-   */
-  defaultPressed?: boolean;
-  /**
-   * Called when the selected state changes
-   */
-  onPressedChange?: (pressed: boolean) => void;
-  /**
-   * The value of the chip in a ChipGroup
-   */
-  value?: string;
-  /**
-   * Disabled state
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Label
-   */
-  children?: ReactNode;
-  /**
-   * Extra class (merged)
-   */
-  className?: string;
-  /**
-   * Ref to the button
-   */
-  ref?: Ref<HTMLButtonElement>;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain */
-export function Chip(props: ChipProps): ReactElement | null;
-
-export interface ChipGroupProps {
-  /**
-   * Group title
-   */
-  title?: ReactNode;
-  /**
-   * The chips of a managed group
-   */
-  options?: Array<{ value: string; label: ReactNode; disabled?: boolean; icon?: any; avatar?: any; counter?: any }>;
-  /**
-   * Chips of a free layout (without `options`)
-   */
-  children?: ReactNode;
-  /**
-   * Size of the chips and the title
-   * @default 'md'
-   */
-  size?: 'md' | 'sm';
-  /**
-   * Several chips can be selected
-   * @default false
-   */
-  multiple?: boolean;
-  /**
-   * Selected values (controlled)
-   */
-  value?: string[];
-  /**
-   * Initially selected values (uncontrolled)
-   */
-  defaultValue?: string[];
-  /**
-   * Called with the new array of selected values
-   */
-  onValueChange?: (value: string[]) => void;
-  /**
-   * Caption under the group
-   */
-  caption?: ReactNode;
-  /**
-   * Error text under the group (replaces the caption)
-   */
-  error?: ReactNode;
-  /**
-   * Extra class on the wrapper (merged)
-   */
-  className?: string;
-  /**
-   * Ref to the group
-   */
-  ref?: Ref<HTMLDivElement>;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout */
-export function ChipGroup(props: ChipGroupProps): ReactElement | null;
-
 export const ChoiceSheet: ComponentType<any>;
 export interface ClickableCardProps {
   /**
@@ -1216,6 +938,117 @@ export interface DatePickerProps {
 }
 /** A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input */
 export function DatePicker(props: DatePickerProps): ReactElement | null;
+
+export interface DialogProps {
+  /**
+   * Open state (controlled)
+   */
+  open?: boolean;
+  /**
+   * Initially open (uncontrolled)
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when the dialog opens or closes
+   */
+  onOpenChange?: (open: boolean,details: any) => void;
+  /**
+   * Title of the window
+   */
+  title?: ReactNode;
+  /**
+   * Subtitle. Shown only together with the title and always takes one line
+   */
+  subtitle?: ReactNode;
+  /**
+   * Header variant: close, back and close, title only, or no header
+   * @default 'close'
+   */
+  header?: 'close' | 'close-and-back' | 'title-only' | false;
+  /**
+   * Height by content or the whole available viewport
+   * @default 'content'
+   */
+  height?: 'content' | 'viewport';
+  /**
+   * A floating sheet on small screens: margins at the bottom and the sides, rounded on every side; by default it follows the Floating setting of the theme. On a wide screen the dialog already floats in the middle
+   * @default theme
+   */
+  floating?: boolean;
+  /**
+   * Main content of the window
+   */
+  children?: ReactNode;
+  /**
+   * The primary action, usually a Button with variant="primary"
+   */
+  primaryAction?: ReactNode;
+  /**
+   * The secondary action, usually a Button with variant="secondary"
+   */
+  secondaryAction?: ReactNode;
+  /**
+   * Handler of the back button for header="close-and-back"
+   */
+  onBack?: () => void;
+  /**
+   * Swipe down on the header to close the bottom sheet (touch and mouse drag, narrow screens only)
+   * @default true
+   */
+  swipeToClose?: boolean;
+  /**
+   * Accessible name of the close button
+   * @default 'Close'
+   */
+  closeLabel?: string;
+  /**
+   * Accessible name of the back button
+   * @default 'Back'
+   */
+  backLabel?: string;
+  /**
+   * Accessible name of the dialog when there is no visual title
+   */
+  "aria-label"?: string;
+  /**
+   * Extra class of the popup
+   */
+  className?: string;
+  /**
+   * Extra class of the content part
+   */
+  contentClassName?: string;
+  /**
+   * Container of the portal; the body by default
+   */
+  portalContainer?: HTMLElement;
+  /**
+   * Keep the portal mounted after closing
+   */
+  keepMounted?: boolean;
+  /**
+   * Initial focus after opening
+   */
+  initialFocus?: RefObject<any> | boolean | ((...args: any[]) => any);
+  /**
+   * Focus after closing
+   */
+  finalFocus?: RefObject<any> | boolean | ((...args: any[]) => any);
+  /**
+   * Block the page behind the dialog
+   * @default true
+   */
+  modal?: boolean;
+  /**
+   * Ref to the popup
+   */
+  ref?: Ref<HTMLDivElement>;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close */
+export function Dialog(props: DialogProps): ReactElement | null;
 
 export interface DividerProps {
   /**
@@ -1585,117 +1418,6 @@ export interface ListItemProps {
 }
 /** A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text */
 export function ListItem(props: ListItemProps): ReactElement | null;
-
-export interface ModalProps {
-  /**
-   * Open state (controlled)
-   */
-  open?: boolean;
-  /**
-   * Initially open (uncontrolled)
-   * @default false
-   */
-  defaultOpen?: boolean;
-  /**
-   * Called when the dialog opens or closes
-   */
-  onOpenChange?: (open: boolean,details: any) => void;
-  /**
-   * Title of the window
-   */
-  title?: ReactNode;
-  /**
-   * Subtitle. Shown only together with the title and always takes one line
-   */
-  subtitle?: ReactNode;
-  /**
-   * Header variant: close, back and close, title only, or no header
-   * @default 'close'
-   */
-  header?: 'close' | 'close-and-back' | 'title-only' | false;
-  /**
-   * Height by content or the whole available viewport
-   * @default 'content'
-   */
-  height?: 'content' | 'viewport';
-  /**
-   * A floating sheet on small screens: margins at the bottom and the sides, rounded on every side; by default it follows the Floating setting of the theme. On a wide screen the dialog already floats in the middle
-   * @default theme
-   */
-  floating?: boolean;
-  /**
-   * Main content of the window
-   */
-  children?: ReactNode;
-  /**
-   * The primary action, usually a Button with variant="primary"
-   */
-  primaryAction?: ReactNode;
-  /**
-   * The secondary action, usually a Button with variant="secondary"
-   */
-  secondaryAction?: ReactNode;
-  /**
-   * Handler of the back button for header="close-and-back"
-   */
-  onBack?: () => void;
-  /**
-   * Swipe down on the header to close the bottom sheet (touch and mouse drag, narrow screens only)
-   * @default true
-   */
-  swipeToClose?: boolean;
-  /**
-   * Accessible name of the close button
-   * @default 'Close'
-   */
-  closeLabel?: string;
-  /**
-   * Accessible name of the back button
-   * @default 'Back'
-   */
-  backLabel?: string;
-  /**
-   * Accessible name of the dialog when there is no visual title
-   */
-  "aria-label"?: string;
-  /**
-   * Extra class of the popup
-   */
-  className?: string;
-  /**
-   * Extra class of the content part
-   */
-  contentClassName?: string;
-  /**
-   * Container of the portal; the body by default
-   */
-  portalContainer?: HTMLElement;
-  /**
-   * Keep the portal mounted after closing
-   */
-  keepMounted?: boolean;
-  /**
-   * Initial focus after opening
-   */
-  initialFocus?: RefObject<any> | boolean | ((...args: any[]) => any);
-  /**
-   * Focus after closing
-   */
-  finalFocus?: RefObject<any> | boolean | ((...args: any[]) => any);
-  /**
-   * Block the page behind the dialog
-   * @default true
-   */
-  modal?: boolean;
-  /**
-   * Ref to the popup
-   */
-  ref?: Ref<HTMLDivElement>;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close */
-export function Modal(props: ModalProps): ReactElement | null;
 
 export interface NavbarProps {
   /**
@@ -2419,7 +2141,67 @@ export interface SegmentedControlProps {
 /** A control for switching between a few exclusive options */
 export function SegmentedControl(props: SegmentedControlProps): ReactElement | null;
 
-export interface SelectProps {
+export interface SelectableCardProps {
+  /**
+   * Accessible name
+   */
+  label?: string;
+  /**
+   * Selected (controlled)
+   */
+  checked?: boolean;
+  /**
+   * Initially selected (uncontrolled)
+   * @default false
+   */
+  defaultChecked?: boolean;
+  /**
+   * Called with the next state
+   */
+  onCheckedChange?: (checked: boolean) => void;
+  /**
+   * Disables the card
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
+   * @default 'default'
+   */
+  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  /**
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * @default 4
+   */
+  padding?: number;
+  /**
+   * Shadow depth
+   * @default 'none'
+   */
+  elevation?: 'none' | 'low' | 'med' | 'high';
+  /**
+   * Number is px
+   */
+  width?: number | string;
+  /**
+   * Number is px
+   */
+  height?: number | string;
+  /**
+   * Number is px
+   */
+  maxWidth?: number | string;
+  /**
+   * Card content
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A card that can be selected, like a checkbox */
+export function SelectableCard(props: SelectableCardProps): ReactElement | null;
+
+export interface SelectorProps {
   /**
    * Options, group titles and dividers
    */
@@ -2522,7 +2304,7 @@ export interface SelectProps {
    */
   onOpenChange?: (open: boolean,details: any) => void;
   /**
-   * Settings of the Modal used instead of the dropdown below 768px
+   * Settings of the Dialog used instead of the dropdown below 768px
    */
   mobileModalProps?: object;
   /**
@@ -2538,67 +2320,7 @@ export interface SelectProps {
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
 /** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet */
-export function Select(props: SelectProps): ReactElement | null;
-
-export interface SelectableCardProps {
-  /**
-   * Accessible name
-   */
-  label?: string;
-  /**
-   * Selected (controlled)
-   */
-  checked?: boolean;
-  /**
-   * Initially selected (uncontrolled)
-   * @default false
-   */
-  defaultChecked?: boolean;
-  /**
-   * Called with the next state
-   */
-  onCheckedChange?: (checked: boolean) => void;
-  /**
-   * Disables the card
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
-   * @default 'default'
-   */
-  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
-  /**
-   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
-   * @default 4
-   */
-  padding?: number;
-  /**
-   * Shadow depth
-   * @default 'none'
-   */
-  elevation?: 'none' | 'low' | 'med' | 'high';
-  /**
-   * Number is px
-   */
-  width?: number | string;
-  /**
-   * Number is px
-   */
-  height?: number | string;
-  /**
-   * Number is px
-   */
-  maxWidth?: number | string;
-  /**
-   * Card content
-   */
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A card that can be selected, like a checkbox */
-export function SelectableCard(props: SelectableCardProps): ReactElement | null;
+export function Selector(props: SelectorProps): ReactElement | null;
 
 export interface SkeletonProps {
   /**
@@ -3081,7 +2803,7 @@ export interface TabsProps {
 /** Switches between related views */
 export function Tabs(props: TabsProps): ReactElement | null;
 
-export interface TextFieldProps {
+export interface TextInputProps {
   /**
    * Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat)
    * @default 'filled'
@@ -3192,7 +2914,7 @@ export interface TextFieldProps {
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
 /** A single-line or multi-line text field with a floating label, built on the Base UI Input */
-export function TextField(props: TextFieldProps): ReactElement | null;
+export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {
   /**
@@ -3248,6 +2970,142 @@ export interface ToastProviderProps {
 /** Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one */
 export function ToastProvider(props: ToastProviderProps): ReactElement | null;
 
+export interface TokenProps {
+  /**
+   * Size
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * Semantic status: colors the fill
+   */
+  status?: 'success' | 'error';
+  /**
+   * Leading icon; it follows the text color
+   */
+  icon?: ReactNode;
+  /**
+   * Leading avatar instead of the icon: reduces the left padding. The Avatar must fit the box of the chip: `sm` with `md`, `xsm` with `sm`
+   */
+  avatar?: ReactNode;
+  /**
+   * Counter to the right of the label
+   */
+  counter?: ReactNode;
+  /**
+   * Any icon at the right end of the chip (a chevron for a chip that opens a menu); it follows the text color
+   */
+  endIcon?: ReactNode;
+  /**
+   * Not a toggle. `true`: a removable chip with a cross, a click calls `onAction`. `press`: a plain button, a click calls `onClick`
+   * @default false
+   */
+  action?: boolean | 'press';
+  /**
+   * Called when a removable chip is pressed
+   */
+  onAction?: () => void;
+  /**
+   * Accessible name of an `action` chip without visible text
+   */
+  actionLabel?: string;
+  /**
+   * Selected state (controlled)
+   */
+  pressed?: boolean;
+  /**
+   * Initially selected (uncontrolled)
+   * @default false
+   */
+  defaultPressed?: boolean;
+  /**
+   * Called when the selected state changes
+   */
+  onPressedChange?: (pressed: boolean) => void;
+  /**
+   * The value of the chip in a TokenGroup
+   */
+  value?: string;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Label
+   */
+  children?: ReactNode;
+  /**
+   * Extra class (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the button
+   */
+  ref?: Ref<HTMLButtonElement>;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain */
+export function Token(props: TokenProps): ReactElement | null;
+
+export interface TokenGroupProps {
+  /**
+   * Group title
+   */
+  title?: ReactNode;
+  /**
+   * The chips of a managed group
+   */
+  options?: Array<{ value: string; label: ReactNode; disabled?: boolean; icon?: any; avatar?: any; counter?: any }>;
+  /**
+   * Chips of a free layout (without `options`)
+   */
+  children?: ReactNode;
+  /**
+   * Size of the chips and the title
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * Several chips can be selected
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * Selected values (controlled)
+   */
+  value?: string[];
+  /**
+   * Initially selected values (uncontrolled)
+   */
+  defaultValue?: string[];
+  /**
+   * Called with the new array of selected values
+   */
+  onValueChange?: (value: string[]) => void;
+  /**
+   * Caption under the group
+   */
+  caption?: ReactNode;
+  /**
+   * Error text under the group (replaces the caption)
+   */
+  error?: ReactNode;
+  /**
+   * Extra class on the wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the group
+   */
+  ref?: Ref<HTMLDivElement>;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout */
+export function TokenGroup(props: TokenGroupProps): ReactElement | null;
+
 export interface TooltipProps {
   /**
    * Hint text
@@ -3272,6 +3130,148 @@ export interface TooltipProps {
 }
 /** A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way */
 export function Tooltip(props: TooltipProps): ReactElement | null;
+
+export interface TypeaheadProps {
+  /**
+   * Options
+   */
+  options?: Array<{ value: string; label: ReactNode; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any }>;
+  /**
+   * Selected value, or the values when `multiple` (controlled)
+   */
+  value?: string | string[] | null;
+  /**
+   * Initial selection (uncontrolled)
+   */
+  defaultValue?: string | string[] | null;
+  /**
+   * Called when the selection changes
+   */
+  onValueChange?: (value: any) => void;
+  /**
+   * Field label (a single field only; a multiple field shows chips)
+   */
+  label?: ReactNode;
+  /**
+   * Placeholder of the search input
+   */
+  placeholder?: string;
+  /**
+   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder
+   * @default true
+   */
+  floatingLabel?: boolean;
+  /**
+   * Visual variant: `filled` has a background (the main one), `standard` has none
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * The only text under the field: a gray hint, and with `status` a colored message
+   */
+  caption?: ReactNode;
+  /**
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
+   */
+  status?: 'error' | 'warning' | 'success';
+  /**
+   * Prefix before the value (a single field)
+   */
+  prefix?: ReactNode;
+  /**
+   * Suffix after the value (a single field)
+   */
+  suffix?: ReactNode;
+  /**
+   * Icon at the start of the field (24px)
+   */
+  startIcon?: ReactNode;
+  /**
+   * Several options can be selected
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * How the selected values are shown in multiple mode
+   * @default 'chips'
+   */
+  multipleDisplay?: 'chips' | 'counter';
+  /**
+   * Multiple only: a "Select all" / "Remove all" row above the options
+   * @default false
+   */
+  selectAll?: boolean;
+  /**
+   * Content of the empty state after filtering
+   * @default 'Nothing found'
+   */
+  emptyText?: ReactNode;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Loading state: a skeleton instead of the content, input is blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Block the page behind the open list
+   * @default true
+   */
+  modal?: boolean;
+  /**
+   * Open state (controlled)
+   */
+  open?: boolean;
+  /**
+   * Initially open
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when the list opens or closes
+   */
+  onOpenChange?: (open: boolean,details: any) => void;
+  /**
+   * Open the list when the input is clicked
+   * @default true
+   */
+  openOnInputClick?: boolean;
+  /**
+   * Settings of the Dialog used instead of the dropdown below 768px
+   */
+  mobileModalProps?: object;
+  /**
+   * Placeholder of the search input inside the sheet
+   * @default 'Type'
+   */
+  mobileSearchPlaceholder?: string;
+  /**
+   * Accessible name of the search input inside the sheet
+   * @default 'Search'
+   */
+  mobileSearchLabel?: string;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the visible search input
+   */
+  ref?: Ref<HTMLInputElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search */
+export function Typeahead(props: TypeaheadProps): ReactElement | null;
 
 export function useColumns(...args: any[]): any;
 export function useToast(...args: any[]): any;

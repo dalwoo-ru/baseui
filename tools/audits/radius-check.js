@@ -1,7 +1,7 @@
 // Radius check: nested rounded corners must be concentric, so the inner radius = the outer radius - the inset between them.
 // Run it in the browser (import this module, or paste checkRadii in the console); it needs no dependencies.
 //
-//   import { checkRadii } from './tools/radius-check.js';
+//   import { checkRadii } from './tools/audits/radius-check.js';
 //   console.table(checkRadii(document.body));
 //
 // For every element with a rounded corner it takes the nearest ancestor that is rounded too. When a corner of the element

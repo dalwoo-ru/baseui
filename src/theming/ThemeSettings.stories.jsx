@@ -5,9 +5,9 @@ import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Progress, PhoneDemo } from './_preview.jsx';
-import { TextField } from '../components/TextField.jsx';
+import { TextInput } from '../components/TextInput.jsx';
 import { Switch } from '../components/Switch.jsx';
-import { Chip } from '../components/Chip.jsx';
+import { Token } from '../components/Token.jsx';
 import { Plus } from '../stories/_ui.jsx';
 import { Card } from '../components/Card.jsx';
 import {
@@ -51,7 +51,7 @@ export function ThemePreview(theme) {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--baseui-spacing-4)', alignItems: 'flex-start' }}>
         <div style={{ width: 240 }}>
-          <TextField label="Email" defaultValue="name@example.com" />
+          <TextInput label="Email" defaultValue="name@example.com" />
         </div>
         <SegmentedControl items={items} defaultValue="week" label="Range" />
       </div>
@@ -65,7 +65,7 @@ export function ThemePreview(theme) {
         </TabList>
       </Tabs>
       <div style={row}>
-        <Chip size="sm">Token</Chip>
+        <Token size="sm">Token</Token>
         <Badge variant="primary" label="Primary" />
         <Badge label="Secondary" />
         <Badge variant="success" label="Success" />

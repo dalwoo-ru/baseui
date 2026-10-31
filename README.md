@@ -49,7 +49,7 @@ npm i baseui-kit react react-dom
 ```
 
 ```js
-import { Button, Switch, Select } from 'baseui-kit';
+import { Button, Switch, Selector } from 'baseui-kit';
 import 'baseui-kit/styles.css';              // tokens + components
 ```
 
@@ -105,7 +105,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 | `site/` | Documentation site and its page tree (`manifest.js`) |
 | `src/templates/` | 47 page templates by category (dashboards, tables, forms, settings, login, tools, content, AI chat, galleries, shells) built from the components with mock data; `registry.js` lists them. Each installs with `npx shadcn@latest add <url>/r/template-<id>.json` and is shown in the Templates section of the site |
 | `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build-registry.mjs`, `node tools/build-docs.mjs <url>` |
-| `tools/` | Scripts that look after the system: the radius check (`radius-check.js` in the browser, `check-radii.mjs` over every page) and the size balance (`size-balance.js`, `check-sizes.mjs` over the example products), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon weight (`icon-weight.js`, `check-icons.mjs`); described in the Tools section of the docs |
+| `tools/` | Build scripts (`build-*.mjs`) and checks (`check-*.mjs`, which share one browser harness in `tools/lib/sweep.mjs`). The audits that run in the browser live in `tools/audits/`: the radius check (`radius-check.js`, `check-radii.mjs` over every page), the size balance (`size-balance.js`, `check-sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon audit (`icon-audit.js`, `check-icons.mjs`); described in the Tools section of the docs |
 
 ## Tokens
 
@@ -123,8 +123,9 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 
 ## Conventions
 
+- **One name per component.** The title of its page in the menu, the story file, the component file, the export from `src/index.jsx` (never an alias) and the registry item (kebab-case) are the same word: Selector, Typeahead, Token, TokenGroup, TextInput, Dialog. `tests/naming.test.js` fails when one of them differs. CSS classes (`bui-*`) and `data-slot` may keep an older word, they are not API.
 - **Props follow Base UI:** `disabled`, `loading`, `open` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `checked` / `defaultChecked` / `onCheckedChange`; plain adjectives for flags (`striped`, `hoverable`, `grouped`). `label`, `variant` and `size` (`xsm · sm · md · lg · xl`) as before.
-- **Base UI first.** A component is built from the Base UI parts (`src/base.js`) when Base UI has them; the DS adds the look and what a product needs on top. Wrappers of compiled components keep their docs with `describeWrapper()`.
+- **Base UI first.** A component is built from the Base UI parts (`@base-ui/react`) when Base UI has them; the DS adds the look and what a product needs on top. Wrappers of compiled components keep their docs with `describeWrapper()`.
 - **Hooks for styles and tests.** Every element a DS component renders has `data-slot` (its name: `button`, `tablist`, `otp-cell`…). Size, variant and state go to `data-size`, `data-variant`, `data-status`, `data-checked`. Product CSS selects these or the readable `bui-<component>__<part>` classes.
 - **Theme settings are data attributes.** The theme writes `data-motion` (`off · basic · enhanced`), `data-glass` (`on · off`) and `data-floating` on `<html>`; a `motion` or `glass` prop writes the same attribute on the component (`themeAttrs()` in `src/theme-flags.js`). CSS reads the nearest one; `--bui-fx` is 1 only on enhanced. Floating is read with `useFloating()`.
 - **Shared behaviour lives in one place:** `useDismiss` (outside click, Escape, focus back to the trigger) in `src/floating.js`, `useHighlight` (the sliding underline, thumb, pill and OTP ring, measured by layout offsets) in `src/highlight.js`, `useReady`, `usePresence`, `useMediaQuery`, `useTouchScreen` in `src/theme-flags.js`.
@@ -137,7 +138,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 
 ## Add a component
 
-1. `src/components/Name.jsx`, ending with `describe(Name, 'One sentence.', { prop: [type, default, 'Short fragment'] })`.
+1. Pick the name once, as it is titled in the menu; `Name` is the file, the export, the story and the registry item. `src/components/Name.jsx`, ending with `describe(Name, 'One sentence.', { prop: [type, default, 'Short fragment'] })`.
 2. Styles in `src/components.css`, prefix `.bui-`, tokens only.
 3. `src/stories/Name.stories.jsx` with `meta()`, `Playground` and a few examples.
 4. An entry in `site/manifest.js`.

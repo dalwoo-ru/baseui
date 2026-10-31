@@ -1,5 +1,5 @@
 import { Fragment } from '../react.js';
-import { Autocomplete } from '../components/Autocomplete.jsx';
+import { Typeahead } from '../components/Typeahead.jsx';
 import { SearchSm } from './_ui.jsx';
 import { meta, playground } from './_helpers.jsx';
 
@@ -18,8 +18,8 @@ const width = (gap) => (Story) => (
 );
 
 export default meta({
-  title: 'Components/Autocomplete',
-  component: Autocomplete,
+  title: 'Components/Typeahead',
+  component: Typeahead,
   description:
     'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. It filters the options by label and supports single and multiple selection',
   args: { label: 'Team', options: OPTIONS, floatingLabel: true, emptyText: 'Nothing found', disabled: false },
@@ -49,15 +49,15 @@ export const States = story(
   'Empty, filled, disabled and validation',
   () => (
     <>
-      <Autocomplete label="Team" options={OPTIONS} />
-      <Autocomplete label="Team" options={OPTIONS} defaultValue="design" />
-      <Autocomplete label="Team" options={OPTIONS} disabled />
-      <Autocomplete label="Team" options={OPTIONS} defaultValue="design" status="error" caption="Choose a team" />
-      <Autocomplete label="Team" options={OPTIONS} defaultValue="design" status="warning" caption="Check your choice" />
-      <Autocomplete label="Team" options={OPTIONS} defaultValue="design" status="success" caption="Team is available" />
+      <Typeahead label="Team" options={OPTIONS} />
+      <Typeahead label="Team" options={OPTIONS} defaultValue="design" />
+      <Typeahead label="Team" options={OPTIONS} disabled />
+      <Typeahead label="Team" options={OPTIONS} defaultValue="design" status="error" caption="Choose a team" />
+      <Typeahead label="Team" options={OPTIONS} defaultValue="design" status="warning" caption="Check your choice" />
+      <Typeahead label="Team" options={OPTIONS} defaultValue="design" status="success" caption="Team is available" />
     </>
   ),
-  `<Autocomplete label="Team" options={options} status="error" caption="Choose a team" />`,
+  `<Typeahead label="Team" options={options} status="error" caption="Choose a team" />`,
   'var(--baseui-spacing-3)',
 );
 export const IconAndLoading = story(
@@ -65,43 +65,43 @@ export const IconAndLoading = story(
   'startIcon, loading, prefix and suffix: the chrome shared with the Text Input.',
   () => (
     <>
-      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} />
-      <Autocomplete label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} defaultValue="design" />
-      <Autocomplete label="Team" options={OPTIONS} loading />
-      <Autocomplete label="Amount" options={OPTIONS} prefix="$" suffix="₽" defaultValue="design" />
+      <Typeahead label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} />
+      <Typeahead label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} defaultValue="design" />
+      <Typeahead label="Team" options={OPTIONS} loading />
+      <Typeahead label="Amount" options={OPTIONS} prefix="$" suffix="₽" defaultValue="design" />
     </>
   ),
-  `<Autocomplete label="Team" options={options} startIcon={<SearchSm />} />`,
+  `<Typeahead label="Team" options={options} startIcon={<SearchSm />} />`,
   12,
 );
 export const Opened = story(
   'Opened',
   'The input filters the options by label',
-  () => <Autocomplete label="Team" options={OPTIONS} defaultOpen />,
-  `<Autocomplete label="Team" options={options} defaultOpen />`,
+  () => <Typeahead label="Team" options={OPTIONS} defaultOpen />,
+  `<Typeahead label="Team" options={options} defaultOpen />`,
 );
 export const Multiple = story(
   'Multiple',
   'One, a few, a counter and many chips',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
-      <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
-      <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />
-      <Autocomplete multiple label="Teams" options={OPTIONS} multipleDisplay="counter" defaultValue={OPTIONS.map((o) => o.value)} />
-      <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={OPTIONS.map((o) => o.value)} />
+      <Typeahead multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
+      <Typeahead multiple label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />
+      <Typeahead multiple label="Teams" options={OPTIONS} multipleDisplay="counter" defaultValue={OPTIONS.map((o) => o.value)} />
+      <Typeahead multiple label="Teams" options={OPTIONS} defaultValue={OPTIONS.map((o) => o.value)} />
     </div>
   ),
-  `<Autocomplete multiple label="Teams" options={options} multipleDisplay="counter" />`,
+  `<Typeahead multiple label="Teams" options={options} multipleDisplay="counter" />`,
 );
 export const MobileSheet = story(
   'Mobile Sheet',
   'On viewports below 768px the search moves to a separate input inside a bottom sheet',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
-      <Autocomplete label="Team" options={OPTIONS} />
-      <Autocomplete multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
+      <Typeahead label="Team" options={OPTIONS} />
+      <Typeahead multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
     </div>
   ),
-  `<Autocomplete label="Team" options={options} />`,
+  `<Typeahead label="Team" options={options} />`,
 );
 export const __namedExportsOrder = ['Playground', 'States', 'IconAndLoading', 'Opened', 'Multiple', 'MobileSheet'];

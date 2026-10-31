@@ -1,5 +1,5 @@
 // Overgear's spacing audit adds OG2 to the shared layout checks.
-import { spacingBalance as baseSpacingBalance } from '../../tools/spacing-balance.js';
+import { spacingBalance as baseSpacingBalance } from '../../tools/audits/spacing-balance.js';
 
 export function listingBalance(root = document.body) {
   const win = root.ownerDocument.defaultView;

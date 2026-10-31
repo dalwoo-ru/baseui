@@ -2,11 +2,11 @@ import { documentControls } from './controls-docs.js';
 import { createRoot } from 'react-dom/client';
 import { React } from '../src/react.js';
 import manifest from './manifest.js';
-import { TextField } from '../src/components/TextField.jsx';
+import { TextInput } from '../src/components/TextInput.jsx';
 import { Switch } from '../src/components/Switch.jsx';
-import { Chip } from '../src/components/Chip.jsx';
-import { ChipGroup } from '../src/components/ChipGroup.jsx';
-import { Modal } from '../src/components/Modal.jsx';
+import { Token } from '../src/components/Token.jsx';
+import { TokenGroup } from '../src/components/TokenGroup.jsx';
+import { Dialog } from '../src/components/Dialog.jsx';
 import { List, ListItem } from '../src/components/List.jsx';
 import { Button, IconButton } from '../src/components/Button.jsx';
 import { LOGO_PATHS } from './logo.js';
@@ -116,13 +116,13 @@ const loadModule = (file) => {
     );
   return modules.get(file);
 };
-const ui = { Button, TextField, Switch, Chip };
+const ui = { Button, TextInput, Switch, Token };
 
 /* ---------------------------------------------------------------- controls */
 
 function Control({ name, spec, value, onChange, args }) {
   if (spec.if && args[spec.if.arg] !== spec.if.eq) return null;
-  const { Switch, TextField } = ui;
+  const { Switch, TextInput } = ui;
   const type = typeof spec.control === 'string' ? spec.control : spec.control?.type;
   let input = null;
   if (type === 'boolean') {
@@ -130,7 +130,7 @@ function Control({ name, spec, value, onChange, args }) {
   } else if (type === 'inline-radio' || type === 'radio' || type === 'select') {
     const options = spec.options || [];
     input = (
-      <ChipGroup
+      <TokenGroup
         size="sm"
         title={name}
         value={[String(value)]}
@@ -146,7 +146,7 @@ function Control({ name, spec, value, onChange, args }) {
     input = <Slider min={min} max={max} step={step} value={value ?? min} label={name} showValue onValueChange={onChange} />;
   } else if (type === 'number') {
     input = (
-      <TextField
+      <TextInput
         label={name}
         type="number"
         size="sm"
@@ -157,7 +157,7 @@ function Control({ name, spec, value, onChange, args }) {
   } else if (type === 'color') {
     input = (
       <div className="color-row">
-        <TextField label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} />
+        <TextInput label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} />
         <input
           type="color"
           className="swatch"
@@ -168,7 +168,7 @@ function Control({ name, spec, value, onChange, args }) {
       </div>
     );
   } else if (type === 'text') {
-    input = <TextField label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
+    input = <TextInput label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
   }
   if (!input) return null;
   return <div className="control">{input}</div>;
@@ -258,9 +258,9 @@ function Toc({ items }) {
   return (
     <nav className="toc" aria-label="On this page">
       {items.map((a) => (
-        <ui.Chip key={a.id} size="sm" action="press" onClick={() => go(a.id)}>
+        <ui.Token key={a.id} size="sm" action="press" onClick={() => go(a.id)}>
           {a.name}
-        </ui.Chip>
+        </ui.Token>
       ))}
     </nav>
   );
@@ -731,7 +731,7 @@ function App() {
   useEffect(() => {
     document.title = entry ? `${entry.title} — baseui` : 'baseui';
   }, [entry]);
-  const { Button, TextField } = ui;
+  const { Button, TextInput } = ui;
   const dark = theme === 'dark';
 
   const skip = (e) => {
@@ -768,7 +768,7 @@ function App() {
   );
   const catalog = [
     <div className="search" key="search">
-      <TextField
+      <TextInput
         type="search"
         size="sm"
         value={q}
@@ -826,10 +826,10 @@ function App() {
             Settings
           </Button>
         )}
-        <Modal open={menu} onOpenChange={_setMenu} title="Catalog" height="viewport">
+        <Dialog open={menu} onOpenChange={_setMenu} title="Catalog" height="viewport">
           <div className="catalog-sheet">{catalog}</div>
-        </Modal>
-        <Modal
+        </Dialog>
+        <Dialog
           open={sheet && !!settings}
           onOpenChange={setSheet}
           title="Settings"
@@ -851,7 +851,7 @@ function App() {
               <Controls {...settings} title={null} showReset={false} />
             </div>
           )}
-        </Modal>
+        </Dialog>
       </div>
       </AppContext.Provider>
     </SettingsContext.Provider>

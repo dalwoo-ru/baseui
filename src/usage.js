@@ -166,7 +166,7 @@ export const USAGE = {
   },
 
   // ------------------------------------------------------------------ overlays
-  Modal: {
+  Dialog: {
     do: [
       'Give it a clear title, so that a person knows at once what it asks',
       'Keep it to a single task, with a primary and a secondary action',
@@ -184,7 +184,7 @@ export const USAGE = {
       'Say in the text what will happen and what cannot be undone',
       'Keep Cancel as the safe default',
     ],
-    dont: ['Use it for an action that is not destructive: use Modal', 'Signal danger by color alone: the label has to say it'],
+    dont: ['Use it for an action that is not destructive: use Dialog', 'Signal danger by color alone: the label has to say it'],
   },
   Dropdown: {
     do: ['Keep items short and about an action', 'Group related items in sections when there are many'],
@@ -200,7 +200,7 @@ export const USAGE = {
   },
 
   // ------------------------------------------------------------------ inputs
-  TextField: {
+  TextInput: {
     do: [
       'Give every field a visible label',
       'Explain a validation error in words, next to the field: "Email must include @", with `status="error"` and a caption',
@@ -213,7 +213,7 @@ export const USAGE = {
       'Mark every field as required',
     ],
   },
-  Select: {
+  Selector: {
     do: [
       'Give it a visible label and a placeholder that says what to choose ("Choose a country")',
       'Group the options in sections when there are more than about 8',
@@ -226,9 +226,9 @@ export const USAGE = {
       'Put more than about 20 options in without sections: use Typeahead',
     ],
   },
-  Autocomplete: {
+  Typeahead: {
     do: ['Use it for long lists and remote search, with a placeholder that says what can be searched', 'Keep the typed text and the chosen value as separate things'],
-    dont: ['Use it for a short fixed list: use Select', 'Place several of them side by side without clear labels'],
+    dont: ['Use it for a short fixed list: use Selector', 'Place several of them side by side without clear labels'],
   },
   Switch: {
     do: ['Use it for a setting that applies at once, with no save', 'Give it a short label that names the setting'],
@@ -239,13 +239,13 @@ export const USAGE = {
     dont: ['Use one when only one choice is possible: use Radio'],
   },
   CheckboxGroup: {
-    do: ['Keep it to 3–7 options; beyond that use Select with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
+    do: ['Keep it to 3–7 options; beyond that use Selector with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
     dont: ['Use it when only one thing can be chosen: use RadioGroup'],
   },
   Radio: { do: ['Use it inside a RadioGroup with a clear label'], dont: ['Use it alone: a single radio cannot be turned off'] },
   RadioGroup: {
     do: ['Keep it to 2–7 options', 'Pre-select a sensible default', 'Use clear labels that differ at a glance'],
-    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use Select', 'Lay out more than 4 options in a row'],
+    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use Selector', 'Lay out more than 4 options in a row'],
   },
   SegmentedControl: {
     do: ['Use it to switch between 2–5 views or modes where all options should stay visible', 'Give it a label'],
@@ -257,13 +257,13 @@ export const USAGE = {
   },
   NumberInput: {
     do: ['Set `min`, `max` and `step` to guide toward valid values', 'Show the unit'],
-    dont: ['Use it for free text that has numbers in it: use TextField'],
+    dont: ['Use it for free text that has numbers in it: use TextInput'],
   },
   OtpInput: {
     do: ['Match the number of cells to the code that was sent', 'Show an error next to the cells when the code is wrong'],
     dont: ['Mask the digits unless the code is secret'],
   },
-  Chip: {
+  Token: {
     do: [
       'Use it for a filter or a tag a person switches on (`pressed`) or takes away (`action`)',
       'Keep the label to one to three words',
@@ -271,7 +271,7 @@ export const USAGE = {
     ],
     dont: ['Use a chip for a main action or for navigation: use Button or Link', 'Hide the label unless the icon is universally understood'],
   },
-  ChipGroup: {
+  TokenGroup: {
     do: ['Use it for filters and tags a person can pick or remove', 'Keep a group to a handful of chips; beyond that give it a search'],
     dont: ['Mix chips that do different things (filter, remove, status) in one group'],
   },

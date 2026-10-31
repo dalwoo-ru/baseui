@@ -97,7 +97,7 @@ const PARTS = {
  * Select.Root so that the filled state reaches the Field). Single and multiple selection. Below 768px the list is a bottom sheet.
  * For searching the options use the Typeahead.
  */
-export function Select({
+export function Selector({
   trigger,
   options,
   label,
@@ -265,7 +265,7 @@ export function Select({
   );
 }
 describe(
-  Select,
+  Selector,
   'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet',
   {
     options: [
@@ -307,7 +307,7 @@ describe(
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
-    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown below 768px'],
+    mobileModalProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],
     ref: ['Ref<HTMLButtonElement>', null, 'Ref to the trigger button (`<button role="combobox">`)'],
   },

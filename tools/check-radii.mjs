@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { launch, docsLinks, sweep, report, arg } from './lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
-const source = await readFile(fileURLToPath(new URL('./radius-check.js', import.meta.url)), 'utf8');
+const source = await readFile(fileURLToPath(new URL('./audits/radius-check.js', import.meta.url)), 'utf8');
 
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const hrefs = await docsLinks(browser, base);

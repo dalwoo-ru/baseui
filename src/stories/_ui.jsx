@@ -1,9 +1,9 @@
 // Components and icons shared by the stories.
 export { Button } from '../components/Button.jsx';
-export { TextField } from '../components/TextField.jsx';
+export { TextInput } from '../components/TextInput.jsx';
 export { Switch } from '../components/Switch.jsx';
-export { Chip } from '../components/Chip.jsx';
-export { Checkbox } from '../components/Checks.jsx';
+export { Token } from '../components/Token.jsx';
+export { Checkbox } from '../components/Checkbox.jsx';
 
 const icons = await import('../../lib/line-HpXc8B8J.js');
 export const { Home01, User01, Share01, DotsHorizontal, Heart, InfoCircle, Settings02, SearchLg, SearchSm, Star01, Plus, Bell01, Menu01, Grid01, Map01, Table } = icons;

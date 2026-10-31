@@ -2,8 +2,8 @@
 import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
 import { Button } from '../components/Button.jsx';
-import { TextField } from '../components/TextField.jsx';
-import { Checkbox } from '../components/Checks.jsx';
+import { TextInput } from '../components/TextInput.jsx';
+import { Checkbox } from '../components/Checkbox.jsx';
 import { Link } from '../components/Link.jsx';
 import { Divider } from '../components/Divider.jsx';
 import { Collapsible } from '../components/Collapsible.jsx';
@@ -11,8 +11,8 @@ import { Icon } from '../components/Icon.jsx';
 
 const Credentials = ({ remember = true }) => (
   <Stack gap={4}>
-    <TextField label="Email" type="email" />
-    <TextField label="Password" type="password" />
+    <TextInput label="Email" type="email" />
+    <TextInput label="Password" type="password" />
     {remember && <Stack direction="row" justify="space-between" align="center"><Checkbox label="Remember this device" defaultChecked /><Link href="#">Forgot password?</Link></Stack>}
     <Button label="Sign in" width="100%" variant="primary" />
   </Stack>

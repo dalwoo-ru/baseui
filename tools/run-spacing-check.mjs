@@ -1,7 +1,7 @@
 // Browser runner shared by product-independent and product-specific audit commands.
 import { launch, sweep, report, openFirstRow } from './lib/sweep.mjs';
 
-export async function runSpacingCheck({ base, paths, modulePath = 'tools/spacing-balance.js' }) {
+export async function runSpacingCheck({ base, paths, modulePath = 'tools/audits/spacing-balance.js' }) {
   const root = base.replace(/\/$/, '');
   const url = new URL(modulePath, `${root}/`).href;
   const browser = await launch();

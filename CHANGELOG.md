@@ -1,5 +1,12 @@
 # Changelog
 
+## Refactor 3: one name per component, audits in their own folder
+
+- **Components are named as their documentation pages.** `Select` → `Selector`, `Autocomplete` → `Typeahead`, `Chip` → `Token`, `ChipGroup` → `TokenGroup`, `TextField` → `TextInput`, `Modal` → `Dialog` (components, story files, exports, registry items `selector`, `typeahead`, `token`, `token-group`, `text-input`, `dialog`, usage guidance, docs, the Overgear example). The aliases in `src/index.jsx` and in the stories kit are gone, and the `Checks` barrel too: `Checkbox`, `CheckboxGroup`, `Radio` and `RadioGroup` are exported from their own files. **Breaking** for code that imported the old names; CSS classes (`bui-chip`…) and `data-slot` values are unchanged.
+- **`tests/naming.test.js`** keeps it so: a page title, its story file, the component file, the export (no `as` aliases) and the registry item must be the same word; a new component named differently fails the test. The list of the few deliberate exceptions is in the test.
+- **Browser audits moved to `tools/audits/`** (`spacing-balance.js`, `size-balance.js`, `radius-check.js`, and `icon-weight.js` renamed `icon-audit.js` so it is not mixed up with the runtime `src/icon-weight.js`).
+- **The stories snapshot no longer depends on test file order**: React's `useId` ids are renumbered by first appearance, so adding or renaming a story file does not touch the other snapshots.
+
 ## Refactor 2: one browser harness for the check scripts
 
 - **`tools/lib/sweep.mjs`.** `check-icons`, `check-radii`, `check-sizes`, `check-constitution` and the spacing runner each carried their own copy of the Playwright loop (launch, open the page, wait, audit, group, report). They now share `launch`, `sweep` and `report`, and keep only what is specific to them: the in-page audit and the text of a finding. Output and exit codes are unchanged (same counts as before on the docs and the Overgear example).

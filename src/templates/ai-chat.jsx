@@ -3,8 +3,8 @@ import { useState } from '../react.js';
 import { Stack } from '../components/Layout.jsx';
 import { Button } from '../components/Button.jsx';
 import { IconButton } from '../components/Button.jsx';
-import { TextField } from '../components/TextField.jsx';
-import { Chip } from '../components/Chip.jsx';
+import { TextInput } from '../components/TextInput.jsx';
+import { Token } from '../components/Token.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from './_kit.jsx';
@@ -13,7 +13,7 @@ const Composer = ({ onSend }) => {
   const [text, setText] = useState('');
   return (
     <form className="tpl-composer" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onSend && onSend(text); setText(''); } }}>
-      <TextField label="Message" value={text} onChange={(e) => setText(e.target.value)} action={<IconButton icon={<Icon name="Send01" size={20} />} label="Send" variant="primary" size="sm" onClick={() => { if (text.trim()) { onSend && onSend(text); setText(''); } }} />} />
+      <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} action={<IconButton icon={<Icon name="Send01" size={20} />} label="Send" variant="primary" size="sm" onClick={() => { if (text.trim()) { onSend && onSend(text); setText(''); } }} />} />
     </form>
   );
 };
@@ -44,7 +44,7 @@ export function AiChatLanding() {
         <Stack gap={4} align="center">
         <h1>What can I help with?</h1>
         <Stack direction="row" gap={2} justify="center" wrap>
-          {['Plan my week', 'Draft an email', 'Explain a metric', 'Review my copy'].map((s) => <Chip key={s} pressed={picked === s} onPressedChange={() => setPicked(s)}>{s}</Chip>)}
+          {['Plan my week', 'Draft an email', 'Explain a metric', 'Review my copy'].map((s) => <Token key={s} pressed={picked === s} onPressedChange={() => setPicked(s)}>{s}</Token>)}
         </Stack>
         </Stack>
       </div>

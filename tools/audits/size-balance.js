@@ -2,7 +2,7 @@
 // follow one ladder, so a button is not 56px high next to a 40px field, and a caption is not 11px.
 // Run it in the browser (import this module, or paste sizeBalance in the console); it needs no dependencies.
 //
-//   import { sizeBalance } from './tools/size-balance.js';
+//   import { sizeBalance } from './tools/audits/size-balance.js';
 //   console.table(sizeBalance(document.body));
 //
 // The ladder (anchored at 16 = md):   text 12 · 14 · 16 · 20 · 24 · 32     control tier xsm 32 · sm 40 · md 48 · lg 56

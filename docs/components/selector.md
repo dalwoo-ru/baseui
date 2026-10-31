@@ -46,7 +46,7 @@ A field, or any element, that opens a list of options
 | `open` | `boolean` | — | Open state (controlled) |
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
-| `mobileModalProps` | `object` | — | Settings of the Modal used instead of the dropdown below 768px |
+| `mobileModalProps` | `object` | — | Settings of the Dialog used instead of the dropdown below 768px |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLButtonElement>` | — | Ref to the trigger button (`<button role="combobox">`) |
 

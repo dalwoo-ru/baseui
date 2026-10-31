@@ -1,5 +1,5 @@
 import { useControllable } from '../react.js';
-import { TextField } from './TextField.jsx';
+import { TextInput } from './TextInput.jsx';
 import { Icon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
@@ -21,7 +21,7 @@ export function NumberInput({ value, defaultValue, onValueChange, min = -Infinit
     </span>
   );
   return (
-    <TextField
+    <TextInput
       label={label}
       size={size}
       disabled={disabled}

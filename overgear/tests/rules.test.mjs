@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { RULES as BASE_RULES, rule as baseRule } from '../../src/constitution/rules.js';
 import { RULES, APPLICABLE_RULES, rule } from '../constitution/rules.js';
 import { listingBalance, spacingBalance } from '../tools/spacing-balance.js';
-import { spacingBalance as baseSpacingBalance } from '../../tools/spacing-balance.js';
+import { spacingBalance as baseSpacingBalance } from '../../tools/audits/spacing-balance.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
@@ -49,7 +49,7 @@ test('shared runtime and spacing audit do not depend on Overgear, even transitiv
     }
   };
   walk('src/index.jsx');
-  walk('tools/spacing-balance.js');
+  walk('tools/audits/spacing-balance.js');
 });
 
 test('shared generated documents and registry do not ship store rules', () => {

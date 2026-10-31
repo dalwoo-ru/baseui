@@ -2,7 +2,7 @@
 // (Avatar, Switch, Checkbox, Badge and the icons), so the lists are shown the way they are used.
 
 import { Switch } from '../components/Switch.jsx';
-import { Checkbox } from '../components/Checks.jsx';
+import { Checkbox } from '../components/Checkbox.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Badge } from '../components/Badge.jsx';

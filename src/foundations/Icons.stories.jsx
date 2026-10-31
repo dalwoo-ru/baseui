@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useDeferredValue, memo } from '../react.js';
-import { TextField } from '../components/TextField.jsx';
+import { TextInput } from '../components/TextInput.jsx';
 import { ToastProvider, useToast } from '../components/Toast.jsx';
 import { meta } from '../stories/_helpers.jsx';
 import { MIN_STROKE, MAX_STROKE } from '../icon-weight.js';
@@ -74,7 +74,7 @@ function Gallery({ variant, strokeWidth, size }) {
     <div className="icon-gallery">
       <div className="icon-toolbar">
         <div style={{ flex: '1 1 auto' }}>
-          <TextField
+          <TextInput
             label="Search"
             floatingLabel={false}
             size="sm"

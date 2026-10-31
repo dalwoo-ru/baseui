@@ -6,7 +6,7 @@ import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { IconButton } from '../../src/components/Button.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
-import { Chip } from '../../src/components/Chip.jsx';
+import { Token } from '../../src/components/Token.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { useStore } from './store.jsx';
 import { go, href } from './util.js';
@@ -142,7 +142,7 @@ export function SortChip({ value, onValueChange, options, label = 'Sorting' }) {
       value={value}
       onValueChange={onValueChange}
       options={options}
-      trigger={<Chip size="sm" action="press" endIcon={<Icon name="ChevronDown" size={20} />}>{current.label}</Chip>}
+      trigger={<Token size="sm" action="press" endIcon={<Icon name="ChevronDown" size={20} />}>{current.label}</Token>}
     />
   );
 }

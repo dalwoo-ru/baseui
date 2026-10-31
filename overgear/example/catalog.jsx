@@ -4,15 +4,15 @@
 // On a desktop both are one page of two columns: the games on the left, the kinds of the chosen game on the right.
 import { useState } from '../../src/react.js';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { ChipGroup } from '../../src/components/ChipGroup.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
+import { TokenGroup } from '../../src/components/TokenGroup.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { ControlRow } from '../../src/components/Layout.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { IconButton } from '../../src/components/Button.jsx';
-import { Chip } from '../../src/components/Chip.jsx';
+import { Token } from '../../src/components/Token.jsx';
 import { CollapsibleGroup } from '../../src/components/Collapsible.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
@@ -28,9 +28,9 @@ export function Catalog({ category = 'All games' }) {
     <Page>
       <PageHead title="Catalog" />
       <div className="og-stack">
-        <TextField type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+        <TextInput type="search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
         <Bleed scroll className="og-chips">
-          <ChipGroup size="sm" aria-label="Groups of games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/catalog' : `/catalog?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All games' : c }))} />
+          <TokenGroup size="sm" aria-label="Groups of games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/catalog' : `/catalog?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All games' : c }))} />
         </Bleed>
         {list.length ? <div className="og-grid og-grid--games">{list.map((g) => <GameTile key={g.slug} game={g} />)}</div> : <Status status="neutral" title="No game found" description="Try another name" actionLabel="Clear" actionVariant="secondary" onAction={() => setQ('')} />}
       </div>
@@ -52,7 +52,7 @@ function QuickLinks({ game, onChoose }) {
   return (
     <div className="og-quick">
       {catalogOf(game).quick.map((q) => (
-        <Chip key={q.label} action="press" icon={<img src={EMOJI(q.emoji)} alt="" width="20" height="20" draggable="false" />} onClick={() => { onChoose?.(); openKind(game, q.id); }}>{q.label}</Chip>
+        <Token key={q.label} action="press" icon={<img src={EMOJI(q.emoji)} alt="" width="20" height="20" draggable="false" />} onClick={() => { onChoose?.(); openKind(game, q.id); }}>{q.label}</Token>
       ))}
     </div>
   );
@@ -87,7 +87,7 @@ export function CatalogColumns({ slug, onChoose, select }) {
     <div className="og-catalog">
       <div className="og-stack og-catalog__left">
         <ControlRow size="md">
-          <TextField type="search" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+          <TextInput type="search" className="og-catalog__search" label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
           <Dropdown
             placement="bottom-end"
             label="Sort games"

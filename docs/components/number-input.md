@@ -11,7 +11,7 @@ A text input for numbers with a minus and a plus button. It takes the props of t
 
 **Don't**
 
-- Use it for free text that has numbers in it: use TextField
+- Use it for free text that has numbers in it: use TextInput
 
 ## Props
 

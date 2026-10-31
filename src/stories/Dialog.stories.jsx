@@ -1,7 +1,7 @@
 import { Fragment, useState } from '../react.js';
-import { Modal } from '../components/Modal.jsx';
+import { Dialog } from '../components/Dialog.jsx';
 import { Button } from '../components/Button.jsx';
-import { TextField } from '../components/TextField.jsx';
+import { TextInput } from '../components/TextInput.jsx';
 import { meta } from './_helpers.jsx';
 
 const TEXT =
@@ -13,14 +13,14 @@ function Demo({ initialOpen = true, ...props }) {
   const [open, setOpen] = useState(initialOpen);
   return (
     <>
-      {!open && <Button onClick={() => setOpen(true)}>Open Modal</Button>}
-      <Modal {...props} open={open} onOpenChange={setOpen} />
+      {!open && <Button onClick={() => setOpen(true)}>Open Dialog</Button>}
+      <Dialog {...props} open={open} onOpenChange={setOpen} />
     </>
   );
 }
 export default meta({
-  title: 'Components/Modal',
-  component: Modal,
+  title: 'Components/Dialog',
+  component: Dialog,
   description: 'The dialog: a bottom sheet below 768px and a centered 480px window on a desktop, built on the Base UI Dialog',
   args: {
     title: 'A Simple and Neutral Two-Line Title',
@@ -46,22 +46,22 @@ export default meta({
 const render = (args) => <Demo {...args} />;
 const story = (name, args, source) => ({ name, args, render, parameters: { docs: { source: { originalSource: source } } } });
 export const Playground = { render, parameters: { docs: { source: { originalSource: '{}' } } } };
-export const Viewport = story('Viewport', { height: 'viewport' }, `<Modal height="viewport" title="Title">…</Modal>`);
+export const Viewport = story('Viewport', { height: 'viewport' }, `<Dialog height="viewport" title="Title">…</Dialog>`);
 export const CloseAndBack = story(
   'Close And Back',
   { header: 'close-and-back', onBack: () => undefined },
-  `<Modal header="close-and-back" onBack={back} title="Title">…</Modal>`,
+  `<Dialog header="close-and-back" onBack={back} title="Title">…</Dialog>`,
 );
-export const TitleOnly = story('Title Only', { header: 'title-only' }, `<Modal header="title-only" title="Title">…</Modal>`);
+export const TitleOnly = story('Title Only', { header: 'title-only' }, `<Dialog header="title-only" title="Title">…</Dialog>`);
 export const WithoutHeader = story(
   'Without Header',
-  { header: false, title: 'Modal without header', subtitle: undefined },
-  `<Modal header={false} title="Modal without header">…</Modal>`,
+  { header: false, title: 'Dialog without header', subtitle: undefined },
+  `<Dialog header={false} title="Dialog without header">…</Dialog>`,
 );
 export const Scroll = story(
   'Scroll',
   { height: 'viewport', title: 'A Simple and Neutral Two-Line Title That Becomes Shorter on Scroll', children: PARAGRAPHS.map((p) => <p key={p}>{TEXT}</p>) },
-  `<Modal height="viewport" title="A long title">{paragraphs}</Modal>`,
+  `<Dialog height="viewport" title="A long title">{paragraphs}</Dialog>`,
 );
 export const Keyboard = story(
   'Keyboard',
@@ -70,7 +70,7 @@ export const Keyboard = story(
     title: 'Keyboard viewport',
     children: (
       <>
-        <TextField label="Quantity" inputMode="numeric" data-testid="modal-keyboard-input" />
+        <TextInput label="Quantity" inputMode="numeric" data-testid="modal-keyboard-input" />
         {PARAGRAPHS.slice(0, 4).map((p) => (
           <p key={p}>{TEXT}</p>
         ))}
@@ -83,6 +83,6 @@ export const Keyboard = story(
     ),
     secondaryAction: undefined,
   },
-  `<Modal height="viewport" title="Keyboard viewport"><TextField label="Quantity" /></Modal>`,
+  `<Dialog height="viewport" title="Keyboard viewport"><TextInput label="Quantity" /></Dialog>`,
 );
 export const __namedExportsOrder = ['Playground', 'Viewport', 'CloseAndBack', 'TitleOnly', 'WithoutHeader', 'Scroll', 'Keyboard'];

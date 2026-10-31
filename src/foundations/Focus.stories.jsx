@@ -2,8 +2,8 @@ import { Fragment } from '../react.js';
 import { useTokens, section, Block, TokenTable, Loading } from './_kit.jsx';
 import { Button, IconButton } from '../components/Button.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { TextField } from '../components/TextField.jsx';
-import { Checkbox } from '../components/Checks.jsx';
+import { TextInput } from '../components/TextInput.jsx';
+import { Checkbox } from '../components/Checkbox.jsx';
 import { Switch } from '../components/Switch.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Heart } from '../stories/_ui.jsx';
@@ -34,7 +34,7 @@ export function page() {
             ]}
           />
           <div className="focus-demo__field">
-            <TextField label="Text Input" />
+            <TextInput label="Text Input" />
           </div>
         </div>
       </Block>
@@ -48,13 +48,13 @@ export function page() {
                 </p>
         <div className="focus-demo">
           <div className="focus-demo__field">
-            <TextField label="Focused" defaultValue="Tab here" />
+            <TextInput label="Focused" defaultValue="Tab here" />
           </div>
           <div className="focus-demo__field">
-            <TextField label="Error" status="error" caption="Error text" defaultValue="Value" />
+            <TextInput label="Error" status="error" caption="Error text" defaultValue="Value" />
           </div>
           <div className="focus-demo__field">
-            <TextField label="Success" status="success" caption="All good" defaultValue="Value" />
+            <TextInput label="Success" status="success" caption="All good" defaultValue="Value" />
           </div>
         </div>
       </Block>

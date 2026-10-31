@@ -3,7 +3,7 @@ import { Combobox } from '@base-ui/react/combobox';
 import { FieldShell } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
-import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Select.jsx';
+import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Selector.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
@@ -104,7 +104,7 @@ function SingleControl({ prefix, suffix, ...input }) {
  * A typeahead: a text field that suggests options as you type. The Base UI Combobox in the shared field shell (the shell sits outside the root
  * so that the filled state reaches the Field). The text you type and the selected value are separate states. Below 768px the list is a bottom sheet with a search.
  */
-export function Autocomplete({
+export function Typeahead({
   options,
   label,
   placeholder,
@@ -275,7 +275,7 @@ export function Autocomplete({
   );
 }
 describe(
-  Autocomplete,
+  Typeahead,
   'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search',
   {
     options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
@@ -307,7 +307,7 @@ describe(
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
     openOnInputClick: ['boolean', 'true', 'Open the list when the input is clicked'],
-    mobileModalProps: ['object', null, 'Settings of the Modal used instead of the dropdown below 768px'],
+    mobileModalProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     mobileSearchPlaceholder: ['string', "'Type'", 'Placeholder of the search input inside the sheet'],
     mobileSearchLabel: ['string', "'Search'", 'Accessible name of the search input inside the sheet'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],

@@ -1,5 +1,5 @@
 import { Stack, HStack, VStack, Group, Bleed } from '../components/Layout.jsx';
-import { Chip } from '../components/Chip.jsx';
+import { Token } from '../components/Token.jsx';
 import { meta, playground, example, Box } from './_helpers.jsx';
 
 export default meta({
@@ -69,7 +69,7 @@ export const BleedRow = example({
     <div style={{ width: 360, padding: '0 var(--baseui-spacing-4)', overflow: 'hidden', boxSizing: 'border-box' }}>
       <Bleed scroll>
         <HStack gap={2} wrap={false}>
-          {['All games', 'World of Warcraft', 'Action RPG', 'MMO', 'Shooters'].map((t) => <Chip key={t} size="sm">{t}</Chip>)}
+          {['All games', 'World of Warcraft', 'Action RPG', 'MMO', 'Shooters'].map((t) => <Token key={t} size="sm">{t}</Token>)}
         </HStack>
       </Bleed>
     </div>

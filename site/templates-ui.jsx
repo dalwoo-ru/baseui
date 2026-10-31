@@ -2,8 +2,8 @@
 // A template is shown in an iframe (templates/frame/), so its media queries answer to the width of the frame, not of this page.
 import { React } from '../src/react.js';
 import { Button } from '../src/components/Button.jsx';
-import { Chip } from '../src/components/Chip.jsx';
-import { ChipGroup } from '../src/components/ChipGroup.jsx';
+import { Token } from '../src/components/Token.jsx';
+import { TokenGroup } from '../src/components/TokenGroup.jsx';
 import { BuiltinIcon } from '../src/builtin-icons.jsx';
 import { TEMPLATES, TEMPLATES_BY_ID, TEMPLATE_CATEGORIES } from '../src/templates/registry.js';
 
@@ -14,7 +14,7 @@ export const AppContext = createContext({ theme: 'light', viewport: 'desktop', s
 const frameSrc = (id, theme) => `templates/frame/?t=${id}&theme=${theme}`;
 
 // names of the components in the registry -> the titles of their pages
-const PAGE_TITLE = { Modal: 'Dialog', Select: 'Selector', Autocomplete: 'Typeahead', TextField: 'Text Input', Chip: 'Token', ChipGroup: 'Token Group', RadioGroup: 'Radio', CheckboxGroup: 'Checkbox', CollapsibleGroup: 'Collapsible', Status: 'Status', ClickableCard: 'Clickable Card', Dropdown: 'Dropdown' };
+const PAGE_TITLE = { Dialog: 'Dialog', Selector: 'Selector', Typeahead: 'Typeahead', TextInput: 'Text Input', Token: 'Token', TokenGroup: 'Token Group', RadioGroup: 'Radio', CheckboxGroup: 'Checkbox', CollapsibleGroup: 'Collapsible', Status: 'Status', ClickableCard: 'Clickable Card', Dropdown: 'Dropdown' };
 const kebab = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A live frame whose height follows its content. */
@@ -59,7 +59,7 @@ export function TemplatesGallery({ routeOf, find }) {
       <section className="section" id="templates" data-anchor="Templates">
         <h2>Templates</h2>
         <p className="doc-p">Ready pages built from the components of the system, with mock data. Each one is a starting point: open it, look at the components it uses and copy what you need</p>
-        <ChipGroup
+        <TokenGroup
           size="sm"
           title="Category"
           value={[category]}

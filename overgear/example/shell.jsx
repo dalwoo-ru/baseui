@@ -1,11 +1,11 @@
 // The frame of every page: header with search, categories, cart and account; footer; and the bottom bar on a phone.
 import { useState, useRef, useEffect } from '../../src/react.js';
-import { TextField } from '../../src/components/TextField.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
-import { Modal } from '../../src/components/Modal.jsx';
+import { Dialog } from '../../src/components/Dialog.jsx';
 import { Link } from '../../src/components/Link.jsx';
 import { OtpInput } from '../../src/components/OtpInput.jsx';
 import { BottomBar } from '../../src/components/MobileNavigation.jsx';
@@ -44,12 +44,12 @@ export function LoginModal({ open, onClose }) {
   };
   const close = () => { setStep('email'); setTried(false); onClose(); };
   return (
-    <Modal open={open} onOpenChange={(o) => !o && close()} title={step === 'email' ? 'Enter your email to get started' : 'Check your email'}>
+    <Dialog open={open} onOpenChange={(o) => !o && close()} title={step === 'email' ? 'Enter your email to get started' : 'Check your email'}>
       <div className="og-login">
         {step === 'email' ? (
           <>
             <form className="og-stack og-stack--lg" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-              <TextField id="og-login-email" type="email" label="Email" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
+              <TextInput id="og-login-email" type="email" label="Email" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
               <Button variant="primary" size="lg" textSize={16} width="100%" label="Continue" type="submit" />
             </form>
             <Divider label="Or" />
@@ -74,7 +74,7 @@ export function LoginModal({ open, onClose }) {
           </>
         )}
       </div>
-    </Modal>
+    </Dialog>
   );
 }
 
@@ -139,7 +139,7 @@ export function Search({ query }) {
   const [q, setQ] = useState(query || '');
   return (
     <form className="og-search" role="search" onSubmit={(e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(q)}`); }}>
-      <TextField type="search" size="sm" label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
+      <TextInput type="search" size="sm" label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
     </form>
   );
 }

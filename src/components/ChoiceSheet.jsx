@@ -1,6 +1,6 @@
 import { cx, useState, useEffect, useMemo, useRef, useId } from '../react.js';
-import { Modal } from './Modal.jsx';
-import { TextField } from './TextField.jsx';
+import { Dialog } from './Dialog.jsx';
+import { TextInput } from './TextInput.jsx';
 import { Button } from './Button.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
@@ -9,7 +9,7 @@ const matches = (option, query) => optionLabel(option, option.value).toLocaleLow
 
 /**
  * The mobile list of a Selector or a Typeahead: a bottom sheet with the options (and a search for a Typeahead), which picks the value
- * at once (`commitOnSelect`) or on Apply. It is a Modal; the options are plain buttons, so the page keeps its own scroll and keyboard.
+ * at once (`commitOnSelect`) or on Apply. It is a Dialog; the options are plain buttons, so the page keeps its own scroll and keyboard.
  */
 export function ChoiceSheet({
   open,
@@ -61,7 +61,7 @@ export function ChoiceSheet({
   );
   const heading = modalProps?.title === undefined ? title : modalProps.title;
   return (
-    <Modal
+    <Dialog
       {...modalProps}
       ref={modalRef}
       open={open}
@@ -77,7 +77,7 @@ export function ChoiceSheet({
     >
       <div className="bui-choice-sheet__body" data-testid="choice-field-mobile-modal-body">
         {searchable && (
-          <TextField
+          <TextInput
             ref={search}
             className="bui-choice-sheet__search"
             size="sm"
@@ -137,6 +137,6 @@ export function ChoiceSheet({
           </div>
         )}
       </div>
-    </Modal>
+    </Dialog>
   );
 }

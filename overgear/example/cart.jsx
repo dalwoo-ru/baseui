@@ -3,8 +3,8 @@
 import { useState, useEffect } from '../../src/react.js';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
-import { RadioGroup } from '../../src/components/Checks.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
+import { RadioGroup } from '../../src/components/RadioGroup.jsx';
 import { Collapsible } from '../../src/components/Collapsible.jsx';
 import { Tooltip } from '../../src/components/Tooltip.jsx';
 import { Status } from '../../src/components/Status.jsx';
@@ -50,7 +50,7 @@ function Promo() {
   return (
     <Collapsible title="Apply promo code" defaultOpen={!!store.promo}>
       <ControlRow size="md" align="start">
-        <TextField label="Promo code" value={code} onChange={(e) => setCode(e.target.value)} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : store.promo ? 'Applied: 10% off' : 'Try WELCOME10'} />
+        <TextInput label="Promo code" value={code} onChange={(e) => setCode(e.target.value)} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : store.promo ? 'Applied: 10% off' : 'Try WELCOME10'} />
         <Button variant="secondary" label="Apply" onClick={apply} />
       </ControlRow>
     </Collapsible>
@@ -210,7 +210,7 @@ export function Checkout() {
               <div className="og-stack">
                 <h2 className="og-h2">Review order <span className="og-meta">{`(${plural(store.count)})`}</span></h2>
                 <Card variant="surface" padding={4}><ul className="og-lines" aria-label="Order items">{store.cart.map((i) => <CartLine key={i.key} item={i} onRemove={() => store.remove(i.key)} />)}</ul></Card>
-                {!store.user && <TextField label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} status={tried && badEmail ? 'error' : undefined} caption={tried && badEmail ? 'Enter an email we can send the receipt to' : 'The receipt and the order chat link come here'} />}
+                {!store.user && <TextInput label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} status={tried && badEmail ? 'error' : undefined} caption={tried && badEmail ? 'Enter an email we can send the receipt to' : 'The receipt and the order chat link come here'} />}
               </div>
               <div className="og-stack">
                 <h2 className="og-h2">Payment method</h2>

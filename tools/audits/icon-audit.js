@@ -1,9 +1,9 @@
 // Icon weight tool (browser module): finds the outline icons that stand next to text and matches their stroke to the weight of that text.
-//   import { auditIcons, applyIconWeight } from './tools/icon-weight.js';
+//   import { auditIcons, applyIconWeight } from './tools/audits/icon-audit.js';
 //   auditIcons(document.body)       // → [{ selector, text, fontSize, fontWeight, iconSize, stroke, wanted, filled }] for icons whose stroke is off
 //   applyIconWeight(document.body)  // sets the matching stroke on every such icon; returns the icons that need the filled variant
 // The Icon component does the same for itself (weight="auto"); this is for icons drawn by other means and for the audit of a page.
-import { weightNear, DEFAULT_STROKE } from '../src/icon-weight.js';
+import { weightNear, DEFAULT_STROKE } from '../../src/icon-weight.js';
 
 const isOutlineIcon = (svg) => svg.getAttribute('viewBox') === '0 0 24 24' && svg.querySelector('path[stroke="currentColor"]') && !svg.closest('[data-icon-weight="off"], [data-slot="story-canvas-icons"]');
 const strokeOf = (svg) => parseFloat(svg.querySelector('path[stroke="currentColor"]').getAttribute('stroke-width') || svg.getAttribute('stroke-width') || DEFAULT_STROKE);

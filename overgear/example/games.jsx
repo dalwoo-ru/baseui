@@ -1,10 +1,10 @@
 import { useMemo, useState } from '../../src/react.js';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
-import { Chip } from '../../src/components/Chip.jsx';
-import { ChipGroup } from '../../src/components/ChipGroup.jsx';
+import { Token } from '../../src/components/Token.jsx';
+import { TokenGroup } from '../../src/components/TokenGroup.jsx';
 import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
-import { Select } from '../../src/components/Select.jsx';
+import { Selector } from '../../src/components/Selector.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Table, proportional } from '../../src/components/Table.jsx';
 import { Collapsible, CollapsibleGroup } from '../../src/components/Collapsible.jsx';
@@ -14,9 +14,9 @@ import { Badge } from '../../src/components/Badge.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Pagination } from '../../src/components/Pagination.jsx';
 import { NumberInput } from '../../src/components/NumberInput.jsx';
-import { RadioGroup } from '../../src/components/Checks.jsx';
+import { RadioGroup } from '../../src/components/RadioGroup.jsx';
 import { Slider } from '../../src/components/Slider.jsx';
-import { TextField } from '../../src/components/TextField.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
@@ -37,7 +37,7 @@ export function Offers({ category = 'All games' }) {
       <div className="og-stack og-stack--related">
         <div className="og-chiprow">
           <Bleed scroll className="og-chips">
-            <ChipGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
+            <TokenGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
           </Bleed>
             <SortChip value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
@@ -88,7 +88,7 @@ export function Game({ slug, service = 'hot' }) {
       <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="md">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
         <div className="og-chiprow">
           <Bleed scroll className="og-chips">
-            <ChipGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
+            <TokenGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
           </Bleed>
             <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
@@ -133,9 +133,9 @@ export function Gold() {
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--lg">
           <div className="og-row">
-            <Select size="sm" label="Region" value={region} onValueChange={(v) => { setRegion(v); setRealm(REALMS[v][0]); }} options={REGIONS.map((r) => ({ value: r, label: r }))} />
-            <Select size="sm" label="Realm" value={realm} onValueChange={setRealm} options={REALMS[region].map((r) => ({ value: r, label: r }))} />
-            <Select size="sm" label="Faction" value={faction} onValueChange={setFaction} options={FACTIONS.map((r) => ({ value: r, label: r }))} />
+            <Selector size="sm" label="Region" value={region} onValueChange={(v) => { setRegion(v); setRealm(REALMS[v][0]); }} options={REGIONS.map((r) => ({ value: r, label: r }))} />
+            <Selector size="sm" label="Realm" value={realm} onValueChange={setRealm} options={REALMS[region].map((r) => ({ value: r, label: r }))} />
+            <Selector size="sm" label="Faction" value={faction} onValueChange={setFaction} options={FACTIONS.map((r) => ({ value: r, label: r }))} />
           </div>
           <div className="og-row og-row--between">
             <Switch label="Seller online" checked={online} onCheckedChange={setOnline} />
@@ -165,7 +165,7 @@ export function Gold() {
             <h2 className="og-h3">{seller.name}</h2>
             <Slider label="Gold, thousands" min={50} max={Math.max(100, seller.stock)} step={50} value={Math.min(amount, seller.stock)} onValueChange={(v) => setAmount(v)} showValue />
             <RadioGroup title="Delivery" value={method} onValueChange={setMethod} options={[{ value: 'mail', label: 'Mail' }, { value: 'trade', label: 'Trade' }, { value: 'express', label: 'Express, +10%' }]} />
-            <TextField id="og-character" label="Character name" value={character} onChange={(e) => { setCharacter(e.target.value); setTried(false); }} status={tried && noName ? 'error' : undefined} caption={tried && noName ? 'Enter the name of the character that gets the gold' : 'Check the spelling: gold goes to this character'} />
+            <TextInput id="og-character" label="Character name" value={character} onChange={(e) => { setCharacter(e.target.value); setTried(false); }} status={tried && noName ? 'error' : undefined} caption={tried && noName ? 'Enter the name of the character that gets the gold' : 'Check the spelling: gold goes to this character'} />
             <div className="og-stack">
               <p className="og-price">{money(price)}</p>
               <Button variant="primary" size="lg" width="100%" label="Add to cart" onClick={add} />
