@@ -35,7 +35,7 @@ export function FieldShell({
   const hasCaption = !loading && !!caption;
   return (
     <Field.Root
-      data-slot="textfield"
+      data-slot="textinput"
       data-variant={variant}
       data-size={size}
       className={cx(
@@ -57,7 +57,7 @@ export function FieldShell({
     >
       <span
         ref={cellRef}
-        data-slot="textfield-cell"
+        data-slot="textinput-cell"
         className="bui-field__cell"
         onBlur={onBlur}
         onMouseDown={
@@ -79,20 +79,20 @@ export function FieldShell({
         }
       >
         {startIcon && (
-          <span data-slot="textfield-icon" className="bui-field__icon">
+          <span data-slot="textinput-icon" className="bui-field__icon">
             {startIcon}
           </span>
         )}
-        <span data-slot="textfield-inner" className="bui-field__inner">
+        <span data-slot="textinput-inner" className="bui-field__inner">
           {label && (
-            <Field.Label id={labelId} data-slot="textfield-label" className="bui-field__label">
+            <Field.Label id={labelId} data-slot="textinput-label" className="bui-field__label">
               {label}
             </Field.Label>
           )}
           {children}
         </span>
         {trailing && (
-          <span data-slot="textfield-action" className="bui-field__action">
+          <span data-slot="textinput-action" className="bui-field__action">
             {trailing}
           </span>
         )}
@@ -100,7 +100,7 @@ export function FieldShell({
       {hasCaption && (
         <Field.Description
           id={captionId}
-          data-slot="textfield-caption"
+          data-slot="textinput-caption"
           className="bui-field__caption"
           data-test={status === 'error' ? 'inputError' : undefined}
         >

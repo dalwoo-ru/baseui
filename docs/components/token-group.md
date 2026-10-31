@@ -9,11 +9,11 @@ A group of tokens with single or multiple selection
 **Do**
 
 - Use it for filters and tags a person can pick or remove
-- Keep a group to a handful of chips; beyond that give it a search
+- Keep a group to a handful of tokens; beyond that give it a search
 
 **Don't**
 
-- Mix chips that do different things (filter, remove, status) in one group
+- Mix tokens that do different things (filter, remove, status) in one group
 
 ## Props
 

@@ -4,8 +4,8 @@ import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useFloating } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
-export const MODAL_HEADER = { close: 'close', closeAndBack: 'close-and-back', titleOnly: 'title-only' };
-const WITH_CLOSE = [MODAL_HEADER.close, MODAL_HEADER.closeAndBack];
+export const DIALOG_HEADER = { close: 'close', closeAndBack: 'close-and-back', titleOnly: 'title-only' };
+const WITH_CLOSE = [DIALOG_HEADER.close, DIALOG_HEADER.closeAndBack];
 // the visual viewport shrinks when the keyboard of a phone is open: the sheet then follows it
 const KEYBOARD_GAP = 120;
 
@@ -39,7 +39,7 @@ function useVisualViewport(enabled) {
 }
 const keyboardStyle = (box) =>
   box !== null && box.scale === 1 && box.height < window.innerHeight - KEYBOARD_GAP
-    ? { '--modal-visual-viewport-height': `${box.height}px`, '--modal-visual-viewport-offset-top': `${box.offsetTop}px` }
+    ? { '--dialog-visual-viewport-height': `${box.height}px`, '--dialog-visual-viewport-offset-top': `${box.offsetTop}px` }
     : undefined;
 
 /**
@@ -49,7 +49,7 @@ const keyboardStyle = (box) =>
 export function Dialog({
   title,
   subtitle,
-  header = MODAL_HEADER.close,
+  header = DIALOG_HEADER.close,
   height = 'content',
   children,
   primaryAction,
@@ -134,84 +134,84 @@ export function Dialog({
   return (
     <BaseDialog.Root {...rest} defaultOpen={defaultOpen} modal={modal} open={open} onOpenChange={change}>
       <BaseDialog.Portal container={portalContainer} keepMounted={keepMounted}>
-        <BaseDialog.Backdrop data-slot="modal-backdrop" className="bui-modal__backdrop" forceRender />
-        <BaseDialog.Viewport data-slot="modal-viewport" className="bui-modal__viewport" style={keyboard} data-testid="modal-viewport">
+        <BaseDialog.Backdrop data-slot="dialog-backdrop" className="bui-dialog__backdrop" forceRender />
+        <BaseDialog.Viewport data-slot="dialog-viewport" className="bui-dialog__viewport" style={keyboard} data-testid="dialog-viewport">
           <BaseDialog.Popup
             ref={ref}
-            data-slot="modal"
-            className={cx('bui-modal__popup', isFloating && 'bui-dialog--floating', className)}
+            data-slot="dialog"
+            className={cx('bui-dialog__popup', isFloating && 'bui-dialog--floating', className)}
             data-height={height}
             data-scrolled={scrolled || undefined}
-            data-testid="modal-root"
+            data-testid="dialog-root"
             aria-label={ariaLabel}
             initialFocus={initialFocus}
             finalFocus={finalFocus}
           >
             {hasHeader && (
               <header
-                data-slot="modal-header"
-                className="bui-modal__header"
+                data-slot="dialog-header"
+                className="bui-dialog__header"
                 {...swipe}
                 data-swipe={swipe.onPointerDown ? '' : undefined}
                 data-header={header}
                 data-scrolled={scrolled || undefined}
               >
-                {header === MODAL_HEADER.closeAndBack && (
+                {header === DIALOG_HEADER.closeAndBack && (
                   <button
-                    data-slot="modal-icon-button"
-                    className="bui-modal__icon-button"
+                    data-slot="dialog-icon-button"
+                    className="bui-dialog__icon-button"
                     type="button"
                     onClick={onBack}
                     disabled={!onBack}
                     aria-label={backLabel}
-                    data-testid="modal-back-button"
+                    data-testid="dialog-back-button"
                   >
                     <BuiltinIcon name="arrowLeft" size={24} aria-hidden="true" />
                   </button>
                 )}
-                <div data-slot="modal-title-block" className="bui-modal__title-block">
+                <div data-slot="dialog-title-block" className="bui-dialog__title-block">
                   {hasTitle && (
-                    <BaseDialog.Title data-slot="modal-title" className="bui-modal__title">
+                    <BaseDialog.Title data-slot="dialog-title" className="bui-dialog__title">
                       {title}
                     </BaseDialog.Title>
                   )}
                   {hasSubtitle && (
-                    <BaseDialog.Description data-slot="modal-subtitle" className="bui-modal__subtitle">
+                    <BaseDialog.Description data-slot="dialog-subtitle" className="bui-dialog__subtitle">
                       {subtitle}
                     </BaseDialog.Description>
                   )}
                 </div>
                 {hasClose && (
-                  <BaseDialog.Close className="bui-modal__icon-button bui-modal__close-button" aria-label={closeLabel} data-testid="modal-close-button">
+                  <BaseDialog.Close className="bui-dialog__icon-button bui-dialog__close-button" aria-label={closeLabel} data-testid="dialog-close-button">
                     <BuiltinIcon name="close" size={24} aria-hidden="true" />
                   </BaseDialog.Close>
                 )}
               </header>
             )}
-            {!hasHeader && hasTitle && <BaseDialog.Title className="bui-modal__visually-hidden">{title}</BaseDialog.Title>}
+            {!hasHeader && hasTitle && <BaseDialog.Title className="bui-dialog__visually-hidden">{title}</BaseDialog.Title>}
             {!hasClose && (
-              <BaseDialog.Close className="bui-modal__visually-hidden" data-testid="modal-close-button">
+              <BaseDialog.Close className="bui-dialog__visually-hidden" data-testid="dialog-close-button">
                 {closeLabel}
               </BaseDialog.Close>
             )}
             <div
-              data-slot="modal-content"
-              className={cx('bui-modal__content', contentClassName)}
+              data-slot="dialog-content"
+              className={cx('bui-dialog__content', contentClassName)}
               data-without-header={!hasHeader || undefined}
-              data-testid="modal-content"
+              data-testid="dialog-content"
               onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}
             >
               {children}
             </div>
             {hasActions && (
-              <footer data-slot="modal-footer" className="bui-modal__actions">
+              <footer data-slot="dialog-footer" className="bui-dialog__actions">
                 {primaryAction !== undefined && (
-                  <div data-slot="modal-action" className="bui-modal__action">
+                  <div data-slot="dialog-action" className="bui-dialog__action">
                     {primaryAction}
                   </div>
                 )}
                 {secondaryAction !== undefined && (
-                  <div data-slot="modal-action" className="bui-modal__action">
+                  <div data-slot="dialog-action" className="bui-dialog__action">
                     {secondaryAction}
                   </div>
                 )}

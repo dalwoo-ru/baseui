@@ -269,11 +269,11 @@ export const USAGE = {
       'Keep the label to one to three words',
       'Use `status` only for a real state, success or error',
     ],
-    dont: ['Use a chip for a main action or for navigation: use Button or Link', 'Hide the label unless the icon is universally understood'],
+    dont: ['Use a token for a main action or for navigation: use Button or Link', 'Hide the label unless the icon is universally understood'],
   },
   TokenGroup: {
-    do: ['Use it for filters and tags a person can pick or remove', 'Keep a group to a handful of chips; beyond that give it a search'],
-    dont: ['Mix chips that do different things (filter, remove, status) in one group'],
+    do: ['Use it for filters and tags a person can pick or remove', 'Keep a group to a handful of tokens; beyond that give it a search'],
+    dont: ['Mix tokens that do different things (filter, remove, status) in one group'],
   },
   Calendar: {
     do: ['Limit the dates with `min`, `max` and constraints when only some are valid'],

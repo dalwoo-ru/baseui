@@ -70,14 +70,14 @@ export const Keyboard = story(
     title: 'Keyboard viewport',
     children: (
       <>
-        <TextInput label="Quantity" inputMode="numeric" data-testid="modal-keyboard-input" />
+        <TextInput label="Quantity" inputMode="numeric" data-testid="dialog-keyboard-input" />
         {PARAGRAPHS.slice(0, 4).map((p) => (
           <p key={p}>{TEXT}</p>
         ))}
       </>
     ),
     primaryAction: (
-      <Button variant="primary" data-testid="modal-keyboard-action">
+      <Button variant="primary" data-testid="dialog-keyboard-action">
         Done
       </Button>
     ),

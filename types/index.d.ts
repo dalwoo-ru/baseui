@@ -2306,7 +2306,7 @@ export interface SelectorProps {
   /**
    * Settings of the Dialog used instead of the dropdown below 768px
    */
-  mobileModalProps?: object;
+  mobileDialogProps?: object;
   /**
    * Extra class on the outer wrapper (merged)
    */
@@ -3149,7 +3149,7 @@ export interface TypeaheadProps {
    */
   onValueChange?: (value: any) => void;
   /**
-   * Field label (a single field only; a multiple field shows chips)
+   * Field label (a single field only; a multiple field shows tokens)
    */
   label?: ReactNode;
   /**
@@ -3198,9 +3198,9 @@ export interface TypeaheadProps {
   multiple?: boolean;
   /**
    * How the selected values are shown in multiple mode
-   * @default 'chips'
+   * @default 'tokens'
    */
-  multipleDisplay?: 'chips' | 'counter';
+  multipleDisplay?: 'tokens' | 'counter';
   /**
    * Multiple only: a "Select all" / "Remove all" row above the options
    * @default false
@@ -3247,7 +3247,7 @@ export interface TypeaheadProps {
   /**
    * Settings of the Dialog used instead of the dropdown below 768px
    */
-  mobileModalProps?: object;
+  mobileDialogProps?: object;
   /**
    * Placeholder of the search input inside the sheet
    * @default 'Type'

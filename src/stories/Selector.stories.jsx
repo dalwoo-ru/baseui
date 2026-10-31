@@ -32,7 +32,7 @@ export default meta({
     status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
     disabled: { control: 'boolean' },
     options: { control: false },
-    mobileModalProps: { control: false },
+    mobileDialogProps: { control: false },
   },
   decorators: [width()],
 });

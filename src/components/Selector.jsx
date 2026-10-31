@@ -13,16 +13,16 @@ export const SHEET_QUERY = '(max-width: 767px)';
 /** Focus leaving the field for its own list (the popup or the sheet) is not a blur: the host gets `onBlur` only when the focus really goes elsewhere. */
 export function useChoiceBlur(onBlur) {
   const positionerRef = useRef(null);
-  const modalRef = useRef(null);
+  const dialogRef = useRef(null);
   return {
     positionerRef,
-    modalRef,
+    dialogRef,
     handleBlur: (e) => {
       const next = e.relatedTarget;
       if (
         (next instanceof Node && e.currentTarget.contains(next)) ||
         (next instanceof Node && positionerRef.current?.contains(next)) ||
-        (next instanceof Node && modalRef.current?.contains(next))
+        (next instanceof Node && dialogRef.current?.contains(next))
       )
         return;
       onBlur?.(e);
@@ -121,7 +121,7 @@ export function Selector({
   prefix,
   suffix,
   modal = true,
-  mobileModalProps,
+  mobileDialogProps,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -136,14 +136,14 @@ export function Selector({
     isValidElement(trigger) ? (
       trigger
     ) : (
-      <button type="button" className="bui-select-trigger">
+      <button type="button" className="bui-selector-trigger">
         {trigger}
       </button>
     )
   ) : null;
   const idBase = useId();
   const captionId = useId();
-  const { positionerRef, modalRef, handleBlur } = useChoiceBlur(onBlur);
+  const { positionerRef, dialogRef, handleBlur } = useChoiceBlur(onBlur);
   const cell = useRef(null);
   const [inner, setInner] = useState(() => defaultValue ?? (multiple ? [] : null));
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
@@ -197,15 +197,15 @@ export function Selector({
       ) : (
         <BaseSelect.Trigger
           {...triggerProps}
-          className="bui-select__trigger"
-          data-testid="select-trigger"
+          className="bui-selector__trigger"
+          data-testid="selector-trigger"
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
         >
-          {prefix && <span className="bui-select__affix">{prefix}</span>}
-          <BaseSelect.Value className="bui-select__value" placeholder={placeholder ?? label} />
-          {suffix && <span className="bui-select__affix">{suffix}</span>}
-          <BaseSelect.Icon className="bui-select__chevron">
+          {prefix && <span className="bui-selector__affix">{prefix}</span>}
+          <BaseSelect.Value className="bui-selector__value" placeholder={placeholder ?? label} />
+          {suffix && <span className="bui-selector__affix">{suffix}</span>}
+          <BaseSelect.Icon className="bui-selector__chevron">
             <BuiltinIcon name="chevronDown" size={24} aria-hidden="true" />
           </BaseSelect.Icon>
         </BaseSelect.Trigger>
@@ -233,8 +233,8 @@ export function Selector({
           multiple={multiple}
           action={multiple ? 'apply' : 'close'}
           commitOnSelect={!multiple}
-          modalProps={mobileModalProps}
-          modalRef={modalRef}
+          dialogProps={mobileDialogProps}
+          dialogRef={dialogRef}
           onCommit={change}
           onOpenChange={(o, d) => setOpen(o, d)}
         />
@@ -258,7 +258,7 @@ export function Selector({
       multiple={multiple}
       onBlur={handleBlur}
       cellRef={cell}
-      className={cx(suffix && 'bui-select__has-suffix', className)}
+      className={cx(suffix && 'bui-selector__has-suffix', className)}
     >
       {body}
     </FieldShell>
@@ -307,7 +307,7 @@ describe(
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
-    mobileModalProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
+    mobileDialogProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],
     ref: ['Ref<HTMLButtonElement>', null, 'Ref to the trigger button (`<button role="combobox">`)'],
   },

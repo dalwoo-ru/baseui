@@ -31,41 +31,41 @@ export function Token({
   ...rest
 }) {
   const cls = cx(
-    'bui-chip',
-    'bui-chip__filled',
-    `bui-chip__${size === 'sm' ? 'small' : 'medium'}`,
-    status && `bui-chip__${status}`,
-    avatar != null && 'bui-chip__has-avatar',
+    'bui-token',
+    'bui-token__filled',
+    `bui-token__${size === 'sm' ? 'small' : 'medium'}`,
+    status && `bui-token__${status}`,
+    avatar != null && 'bui-token__has-avatar',
     className,
   );
   const content = [
     avatar != null && (
-      <span key="a" data-slot="chip-avatar" className="bui-chip__avatar">
+      <span key="a" data-slot="token-avatar" className="bui-token__avatar">
         {avatar}
       </span>
     ),
     icon != null && (
-      <span key="i" data-slot="chip-icon" className="bui-chip__icon">
+      <span key="i" data-slot="token-icon" className="bui-token__icon">
         {icon}
       </span>
     ),
     children != null && (
-      <span key="l" data-slot="chip-label" className="bui-chip__label">
+      <span key="l" data-slot="token-label" className="bui-token__label">
         {children}
       </span>
     ),
     counter != null && (
-      <span key="c" data-slot="chip-counter" className="bui-chip__counter">
+      <span key="c" data-slot="token-counter" className="bui-token__counter">
         {counter}
       </span>
     ),
     endIcon != null && (
-      <span key="e" data-slot="chip-end-icon" className="bui-chip__end-icon" aria-hidden="true">
+      <span key="e" data-slot="token-end-icon" className="bui-token__end-icon" aria-hidden="true">
         {endIcon}
       </span>
     ),
     action === true && (
-      <span key="x" data-slot="chip-action" className="bui-chip__action" aria-hidden="true">
+      <span key="x" data-slot="token-action" className="bui-token__action" aria-hidden="true">
         <BuiltinIcon name="close" size={24} />
       </span>
     ),
@@ -81,7 +81,7 @@ export function Token({
           onClick?.(e);
           onAction?.();
         }}
-        data-slot="chip"
+        data-slot="token"
         {...rest}
       >
         {content}
@@ -97,7 +97,7 @@ export function Token({
       value={value}
       onClick={onClick}
       className={cls}
-      data-slot="chip"
+      data-slot="token"
       {...rest}
     >
       {content}

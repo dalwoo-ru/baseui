@@ -2,7 +2,7 @@
 
 A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain
 
-A small chip that can be selected or removed
+A small token that can be selected or removed
 
 ## Usage
 
@@ -14,7 +14,7 @@ A small chip that can be selected or removed
 
 **Don't**
 
-- Use a chip for a main action or for navigation: use Button or Link
+- Use a token for a main action or for navigation: use Button or Link
 - Hide the label unless the icon is universally understood
 
 ## Props

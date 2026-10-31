@@ -6,7 +6,7 @@ import { Page } from './ui.jsx';
 import { startOvergearTheme } from '../theme.js';
 import { StoreProvider } from './store.jsx';
 import { useRoute, useMedia, go } from './util.js';
-import { Header, MobileHeader, MobileBar, Footer, LoginModal } from './shell.jsx';
+import { Header, MobileHeader, MobileBar, Footer, LoginDialog } from './shell.jsx';
 import { Home } from './home.jsx';
 import { Offers, Game, Gold, SearchResults } from './games.jsx';
 import { Catalog, CatalogDesktop, CatalogGame, CatalogBar } from './catalog.jsx';
@@ -56,7 +56,7 @@ function Shell() {
       </main>
       {!tab && !bare && <Footer />}
       {mobile && !bare && <MobileBar route={route} />}
-      <LoginModal open={login} onClose={() => setLogin(false)} />
+      <LoginDialog open={login} onClose={() => setLogin(false)} />
     </div>
   );
 }

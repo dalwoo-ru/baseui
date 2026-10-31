@@ -20,7 +20,7 @@ export const BODY = 16;
 export const TIERS = ['xsm', 'sm', 'md', 'lg'];
 const TIER_HEIGHT = { xsm: 32, sm: 40, md: 48, lg: 56 };
 // controls that take part in the balance, by their data-slot
-const CONTROL = /^(button|icon-button|textfield|chip|segmented|switch|tab)$/;
+const CONTROL = /^(button|icon-button|textinput|token|segmented|switch|tab)$/;
 const SECONDARY = /(subtitle|caption|meta|time|overline|details|description)$/;
 const PRIMARY = /(title|label|heading|text)$/;
 
@@ -67,7 +67,7 @@ export function sizeBalance(root = document.body) {
   }
 
   // controls
-  const controls = all.filter((el) => CONTROL.test(el.dataset.slot || '') && !el.closest('[data-slot=segmented], [data-slot=textfield]:not(:scope)') || el.matches('[data-slot=segmented], [data-slot=textfield]'));
+  const controls = all.filter((el) => CONTROL.test(el.dataset.slot || '') && !el.closest('[data-slot=segmented], [data-slot=textinput]:not(:scope)') || el.matches('[data-slot=segmented], [data-slot=textinput]'));
   // rows: the same parent, overlapping vertically, different heights
   const byParent = new Map();
   for (const el of controls) if (!el.querySelector('textarea')) (byParent.get(el.parentElement) || byParent.set(el.parentElement, []).get(el.parentElement)).push(el);
@@ -80,8 +80,8 @@ export function sizeBalance(root = document.body) {
   // fields: every text-field-like control of one form, dialog or page shares one size
   const fieldGroups = new Map();
   for (const el of all) {
-    if (el.dataset.slot !== 'textfield') continue;
-    const scope = el.closest('[role=dialog], [data-slot=modal], form, main, aside, section') || root;
+    if (el.dataset.slot !== 'textinput') continue;
+    const scope = el.closest('[role=dialog], [data-slot=dialog], form, main, aside, section') || root;
     (fieldGroups.get(scope) || fieldGroups.set(scope, []).get(scope)).push(el);
   }
   for (const group of fieldGroups.values()) {

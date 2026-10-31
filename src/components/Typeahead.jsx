@@ -38,7 +38,7 @@ function inputProps({
   return {
     id: inputId,
     ref: inputRef,
-    className: 'bui-autocomplete__input',
+    className: 'bui-typeahead__input',
     placeholder,
     ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
     ...(ariaLabelledBy ? { 'aria-labelledby': ariaLabelledBy } : {}),
@@ -53,17 +53,17 @@ function inputProps({
   };
 }
 
-/** The control of a multiple field: the selected values as chips (or one counter chip) and the search input. */
+/** The control of a multiple field: the selected values as tokens (or one counter token) and the search input. */
 function MultipleControl({ display, optionByValue, ...input }) {
   return (
-    <Combobox.Chips className="bui-autocomplete__chips">
+    <Combobox.Chips className="bui-typeahead__tokens">
       <Combobox.Value>
         {(values) =>
           display === 'counter' && values.length > 0 ? (
-            <Combobox.Clear className="bui-autocomplete__counter-chip" aria-label="Clear selected values">
+            <Combobox.Clear className="bui-typeahead__counter-token" aria-label="Clear selected values">
               <span>Items</span>
-              <span className="bui-autocomplete__counter-count">{values.length}</span>
-              <span className="bui-autocomplete__counter-remove" aria-hidden="true">
+              <span className="bui-typeahead__counter-count">{values.length}</span>
+              <span className="bui-typeahead__counter-remove" aria-hidden="true">
                 <Clear />
               </span>
             </Combobox.Clear>
@@ -71,9 +71,9 @@ function MultipleControl({ display, optionByValue, ...input }) {
             values.map((v) => {
               const o = optionByValue.get(v);
               return (
-                <Combobox.Chip key={v} data-slot="autocomplete-chip" className="bui-autocomplete__chip">
-                  <span className="bui-autocomplete__chip-text">{o?.label ?? v}</span>
-                  <Combobox.ChipRemove className="bui-autocomplete__chip-remove" aria-label={`Remove ${optionLabel(o, v)}`}>
+                <Combobox.Chip key={v} data-slot="typeahead-token" className="bui-typeahead__token">
+                  <span className="bui-typeahead__token-text">{o?.label ?? v}</span>
+                  <Combobox.ChipRemove className="bui-typeahead__token-remove" aria-label={`Remove ${optionLabel(o, v)}`}>
                     <Clear />
                   </Combobox.ChipRemove>
                 </Combobox.Chip>
@@ -90,10 +90,10 @@ function MultipleControl({ display, optionByValue, ...input }) {
 function SingleControl({ prefix, suffix, ...input }) {
   return (
     <div style={{ display: 'contents' }}>
-      {prefix && <span className="bui-autocomplete__affix">{prefix}</span>}
+      {prefix && <span className="bui-typeahead__affix">{prefix}</span>}
       <Combobox.Input {...inputProps(input)} />
-      {suffix && <span className="bui-autocomplete__affix">{suffix}</span>}
-      <Combobox.Clear className="bui-autocomplete__clear" aria-label="Clear field">
+      {suffix && <span className="bui-typeahead__affix">{suffix}</span>}
+      <Combobox.Clear className="bui-typeahead__clear" aria-label="Clear field">
         <Clear />
       </Combobox.Clear>
     </div>
@@ -119,7 +119,7 @@ export function Typeahead({
   onBlur,
   className,
   emptyText = 'Nothing found',
-  multipleDisplay = 'chips',
+  multipleDisplay = 'tokens',
   ref,
   id,
   disabled = false,
@@ -130,7 +130,7 @@ export function Typeahead({
   prefix,
   suffix,
   modal = true,
-  mobileModalProps,
+  mobileDialogProps,
   mobileSearchPlaceholder = 'Type',
   mobileSearchLabel,
   open,
@@ -148,7 +148,7 @@ export function Typeahead({
   const labelId = useId();
   const idBase = useId();
   const captionId = useId();
-  const { positionerRef, modalRef, handleBlur } = useChoiceBlur(onBlur);
+  const { positionerRef, dialogRef, handleBlur } = useChoiceBlur(onBlur);
   const cell = useRef(null);
   const [inner, setInner] = useState(() => defaultValue ?? (multiple ? [] : null));
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
@@ -214,7 +214,7 @@ export function Typeahead({
       multiple={multiple}
       onBlur={handleBlur}
       cellRef={cell}
-      className={cx(suffix && !multiple && 'bui-autocomplete__has-suffix', className)}
+      className={cx(suffix && !multiple && 'bui-typeahead__has-suffix', className)}
     >
       <Combobox.Root
         {...rest}
@@ -231,7 +231,7 @@ export function Typeahead({
         onOpenChange={rootOpenChange}
         onValueChange={(v) => change(v)}
       >
-        <Combobox.InputGroup className="bui-autocomplete__control">
+        <Combobox.InputGroup className="bui-typeahead__control">
           {multiple ? (
             <MultipleControl {...input} display={multipleDisplay} optionByValue={optionByValue} />
           ) : (
@@ -264,8 +264,8 @@ export function Typeahead({
             searchPlaceholder={mobileSearchPlaceholder}
             searchLabel={mobileSearchLabel ?? (plainLabel ? `Search: ${plainLabel}` : 'Search')}
             action="apply"
-            modalProps={mobileModalProps}
-            modalRef={modalRef}
+            dialogProps={mobileDialogProps}
+            dialogRef={dialogRef}
             onCommit={change}
             onOpenChange={(o, d) => setOpen(o, d)}
           />
@@ -282,7 +282,7 @@ describe(
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
     onValueChange: ['(value) => void', null, 'Called when the selection changes'],
-    label: ['ReactNode', null, 'Field label (a single field only; a multiple field shows chips)'],
+    label: ['ReactNode', null, 'Field label (a single field only; a multiple field shows tokens)'],
     placeholder: ['string', null, 'Placeholder of the search input'],
     floatingLabel: ['boolean', 'true', 'Label behavior on focus/value: true floats it up in small text, false works like a placeholder'],
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
@@ -297,7 +297,7 @@ describe(
     suffix: ['ReactNode', null, 'Suffix after the value (a single field)'],
     startIcon: ['ReactNode', null, 'Icon at the start of the field (24px)'],
     multiple: ['boolean', 'false', 'Several options can be selected'],
-    multipleDisplay: ["'chips' | 'counter'", "'chips'", 'How the selected values are shown in multiple mode'],
+    multipleDisplay: ["'tokens' | 'counter'", "'tokens'", 'How the selected values are shown in multiple mode'],
     selectAll: ['boolean', 'false', 'Multiple only: a "Select all" / "Remove all" row above the options'],
     emptyText: ['ReactNode', "'Nothing found'", 'Content of the empty state after filtering'],
     disabled: ['boolean', 'false', 'Disabled state'],
@@ -307,7 +307,7 @@ describe(
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
     openOnInputClick: ['boolean', 'true', 'Open the list when the input is clicked'],
-    mobileModalProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
+    mobileDialogProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     mobileSearchPlaceholder: ['string', "'Type'", 'Placeholder of the search input inside the sheet'],
     mobileSearchLabel: ['string', "'Search'", 'Accessible name of the search input inside the sheet'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],

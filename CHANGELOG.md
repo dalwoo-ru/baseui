@@ -1,5 +1,10 @@
 # Changelog
 
+## Refactor 5: the old names are gone from CSS, slots and props
+
+- **CSS classes and `data-slot` values follow the component names**: `bui-chip*` → `bui-token*`, `bui-chip-group*` → `bui-token-group*`, `bui-modal*` → `bui-dialog*`, `bui-select*` → `bui-selector*`, `bui-autocomplete*` → `bui-typeahead*` (its chips are `__token`), slots `chip*` → `token*`, `modal*` → `dialog*`, `textfield*` → `textinput*`, test ids `modal-*` → `dialog-*`, `select-trigger` → `selector-trigger`, the property `--modal-visual-viewport-*` → `--dialog-visual-viewport-*`. **Breaking** for product CSS that selects them (the Overgear example is updated).
+- **Props**: `mobileModalProps` → `mobileDialogProps` (Selector, Typeahead), `multipleDisplay="chips"` → `"tokens"` (Typeahead), `DIALOG_HEADER` (was `MODAL_HEADER`). The audits and the constitution check use the new slots.
+
 ## Refactor 4: tools and Overgear by purpose
 
 - **`tools/` has three folders.** `build/` (js, registry, types, tailwind, vendor, docs, constitution; the `build-` prefix is gone from the file names), `check/` (the browser sweeps and the type check; `check-` and `run-` prefixes gone, `run-spacing-check` is `run-spacing`) and `audits/` (the modules that run inside a page), with `lib/sweep.mjs` shared. The `npm run` names are unchanged; `tool:` fields of the rules, the docs and the stories point to the new paths. The type check no longer crashes on the missing `examples/` folder (it reads `overgear/` now).

@@ -30,7 +30,7 @@ const BRANDS = {
 };
 
 /** The sign-in sheet: an email, then the code that was sent to it, or one of three services. */
-export function LoginModal({ open, onClose }) {
+export function LoginDialog({ open, onClose }) {
   const store = useStore();
   const [step, setStep] = useState('email');
   const [email, setEmail] = useState('');

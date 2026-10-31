@@ -24,16 +24,16 @@ export function TokenGroup({
 }) {
   const titleId = useId();
   return (
-    <div className={cx('bui-chip-group__field', size === 'sm' && 'bui-chip-group__small', className)}>
+    <div className={cx('bui-token-group__field', size === 'sm' && 'bui-token-group__small', className)}>
       {title && (
-        <div id={titleId} className="bui-chip-group__title">
+        <div id={titleId} className="bui-token-group__title">
           {title}
         </div>
       )}
       {options ? (
         <ToggleGroup
           ref={ref}
-          className="bui-chip-group__list"
+          className="bui-token-group__list"
           multiple={multiple}
           value={value}
           defaultValue={defaultValue}
@@ -48,16 +48,16 @@ export function TokenGroup({
           ))}
         </ToggleGroup>
       ) : (
-        <div ref={ref} className="bui-chip-group__list">
+        <div ref={ref} className="bui-token-group__list">
           {children}
         </div>
       )}
       {error ? (
-        <span className="bui-chip-group__error" data-test="inputError">
+        <span className="bui-token-group__error" data-test="inputError">
           {error}
         </span>
       ) : (
-        caption && <span className="bui-chip-group__caption">{caption}</span>
+        caption && <span className="bui-token-group__caption">{caption}</span>
       )}
     </div>
   );

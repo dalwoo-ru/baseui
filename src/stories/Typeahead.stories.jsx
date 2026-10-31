@@ -32,7 +32,7 @@ export default meta({
     emptyText: { control: 'text' },
     disabled: { control: 'boolean' },
     mobileSearchPlaceholder: { control: 'text' },
-    mobileModalProps: { control: false },
+    mobileDialogProps: { control: false },
     options: { control: false },
   },
   decorators: [width()],
@@ -82,7 +82,7 @@ export const Opened = story(
 );
 export const Multiple = story(
   'Multiple',
-  'One, a few, a counter and many chips',
+  'One, a few, a counter and many tokens',
   () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--baseui-spacing-3)' }}>
       <Typeahead multiple label="Teams" options={OPTIONS} defaultValue={['design']} />

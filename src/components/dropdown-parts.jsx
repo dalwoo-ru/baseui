@@ -170,7 +170,7 @@ export function DropdownList({
       <Positioner
         ref={positionerRef}
         data-slot="dropdown-positioner"
-        className={`bui-choice-popup__positioner${menu ? ' bui-select-menu' : ''}`}
+        className={`bui-choice-popup__positioner${menu ? ' bui-selector-menu' : ''}`}
         anchor={menu ? undefined : anchor}
         sideOffset={8}
         align="start"
@@ -181,7 +181,7 @@ export function DropdownList({
           ref={trackSelection}
           data-slot="dropdown-popup"
           data-size={size || 'md'}
-          className={`bui-choice-popup__popup bui-dropdown${menu ? ' bui-select-menu__popup' : ''}`}
+          className={`bui-choice-popup__popup bui-dropdown${menu ? ' bui-selector-menu__popup' : ''}`}
         >
           {selectAll && <DropdownSelectAll {...selectAll} />}
           {mode === 'select' ? (

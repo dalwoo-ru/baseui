@@ -144,9 +144,9 @@ a { color: inherit; }
 
 
 /* the tags scroll sideways in one row, out to the edges of the screen */
-.og-chips .bui-chip-group__field { display: flex; width: max-content; }
-.og-chips .bui-chip-group__list { flex-wrap: nowrap; }
-.og-chips .bui-chip { flex: none; }
+.og-chips .bui-token-group__field { display: flex; width: max-content; }
+.og-chips .bui-token-group__list { flex-wrap: nowrap; }
+.og-chips .bui-token { flex: none; }
 
 .og-hero__stats { align-items: center; }
 

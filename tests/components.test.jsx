@@ -255,9 +255,9 @@ describe('TextInput type="search"', () => {
   test('is a placeholder-style field with the search icon and a clear button', async () => {
     const { TextInput: TextInput } = await import('../src/components/TextInput.jsx');
     const { container } = render(<TextInput type="search" defaultValue="abc" />);
-    const field = container.querySelector('[data-slot="textfield"]');
+    const field = container.querySelector('[data-slot="textinput"]');
     expect(field.getAttribute('data-float')).not.toBe('floating');
-    expect(container.querySelector('[data-slot="textfield-label"]').textContent).toBe('Search');
+    expect(container.querySelector('[data-slot="textinput-label"]').textContent).toBe('Search');
     expect(container.querySelector('[aria-label="Clear search"]')).toBeTruthy();
     expect(container.querySelector('svg')).toBeTruthy();
   });

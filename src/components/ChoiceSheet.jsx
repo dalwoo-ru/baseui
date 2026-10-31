@@ -23,8 +23,8 @@ export function ChoiceSheet({
   searchLabel = 'Search',
   action,
   commitOnSelect = false,
-  modalProps,
-  modalRef,
+  dialogProps,
+  dialogRef,
   onCommit,
   onOpenChange,
 }) {
@@ -59,23 +59,23 @@ export function ChoiceSheet({
       {action === 'close' ? 'Close' : 'Apply'}
     </Button>
   );
-  const heading = modalProps?.title === undefined ? title : modalProps.title;
+  const heading = dialogProps?.title === undefined ? title : dialogProps.title;
   return (
     <Dialog
-      {...modalProps}
-      ref={modalRef}
+      {...dialogProps}
+      ref={dialogRef}
       open={open}
       title={heading}
-      header={modalProps?.header ?? (heading ? 'close' : false)}
-      closeLabel={modalProps?.closeLabel ?? (searchable ? 'Close' : 'Close the sheet')}
-      contentClassName={modalProps?.contentClassName}
-      initialFocus={modalProps?.initialFocus ?? (searchable ? search : false)}
-      finalFocus={modalProps?.finalFocus ?? false}
+      header={dialogProps?.header ?? (heading ? 'close' : false)}
+      closeLabel={dialogProps?.closeLabel ?? (searchable ? 'Close' : 'Close the sheet')}
+      contentClassName={dialogProps?.contentClassName}
+      initialFocus={dialogProps?.initialFocus ?? (searchable ? search : false)}
+      finalFocus={dialogProps?.finalFocus ?? false}
       primaryAction={action === 'apply' ? button : undefined}
       secondaryAction={action === 'close' ? button : undefined}
       onOpenChange={onOpenChange}
     >
-      <div className="bui-choice-sheet__body" data-testid="choice-field-mobile-modal-body">
+      <div className="bui-choice-sheet__body" data-testid="choice-field-mobile-dialog-body">
         {searchable && (
           <TextInput
             ref={search}

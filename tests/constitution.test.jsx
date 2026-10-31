@@ -277,7 +277,7 @@ describe('D13: a count is a counter', () => {
   test('finds a count in the label of a segment, a tab and a token', () => {
     expect(audit('<span data-slot="segmented-label">All 48</span>').D13).toBeTruthy();
     expect(audit('<span data-slot="tab-label">Inbox (3)</span>').D13).toBeTruthy();
-    expect(audit('<span data-slot="chip-label">Open 12</span>').D13).toBeTruthy();
+    expect(audit('<span data-slot="token-label">Open 12</span>').D13).toBeTruthy();
   });
   test('accepts a label without a count', () => {
     expect(audit('<span data-slot="segmented-label">All</span><span data-slot="segmented-counter">48</span>').D13).toBeUndefined();
