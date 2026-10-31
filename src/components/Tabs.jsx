@@ -27,7 +27,17 @@ describe(Tabs, 'Switches between related views', {
   onValueChange: ['(value: string) => void', null, 'Called when the selected tab changes'],
 });
 
-export function TabList({ size = 'md', showIcon = true, showCounter = true, showBadge = true, motion, label, children, className, ...rest }) {
+export function TabList({
+  size = 'md',
+  showIcon = true,
+  showCounter = true,
+  showBadge = true,
+  motion,
+  label,
+  children,
+  className,
+  ...rest
+}) {
   const { current, setCurrent } = useTabs();
   const ref = useRef(null);
   const [edge, setEdge] = useState({ left: false, right: false });
@@ -53,8 +63,6 @@ export function TabList({ size = 'md', showIcon = true, showCounter = true, show
   // The underline is one element that slides to the selected tab.
   const [bar] = useHighlight(ref, (row) => row.querySelector('[aria-selected="true"]'), [current, children, size, showIcon, showCounter, showBadge]);
   useAppear(indicator, ref, bar && `${bar.x}/${bar.w}`);
-  // The slide buttons are for the large rows; a small or medium row only fades out at the edge and is scrolled by touch or the wheel.
-  const slides = size === 'lg' || size === 'xl';
   const slide = (dir) => ref.current.scrollBy({ left: dir * ref.current.clientWidth * 0.6, behavior: 'smooth' });
   const onKeyDown = (e) => {
     const tabs = [...ref.current.querySelectorAll('[role="tab"]:not(:disabled)')];
@@ -78,18 +86,16 @@ export function TabList({ size = 'md', showIcon = true, showCounter = true, show
         className={cx('bui-tablist-wrap', `bui-tablist-wrap--${size}`, ready && 'bui-tablist-wrap--ready', className)}
       >
         {edge.left && (
-          <div data-slot="tablist-slide" className={cx('bui-tablist__slide', 'bui-tablist__slide--left', !slides && 'bui-tablist__slide--fade')}>
-            {slides && (
-              <IconButton
-                variant="ghost"
-                size="xsm"
-                label="Slide left"
-                tooltip={false}
-                tabIndex={-1}
-                icon={<BuiltinIcon name="chevronLeft" size={24} />}
-                onClick={() => slide(-1)}
-              />
-            )}
+          <div data-slot="tablist-slide" className="bui-tablist__slide bui-tablist__slide--left">
+            <IconButton
+              variant="ghost"
+              size="xsm"
+              label="Slide left"
+              tooltip={false}
+              tabIndex={-1}
+              icon={<BuiltinIcon name="chevronLeft" size={24} />}
+              onClick={() => slide(-1)}
+            />
           </div>
         )}
         <div
@@ -120,40 +126,34 @@ export function TabList({ size = 'md', showIcon = true, showCounter = true, show
           )}
         </div>
         {edge.right && (
-          <div data-slot="tablist-slide" className={cx('bui-tablist__slide', 'bui-tablist__slide--right', !slides && 'bui-tablist__slide--fade')}>
-            {slides && (
-              <IconButton
-                variant="ghost"
-                size="xsm"
-                label="Slide right"
-                tooltip={false}
-                tabIndex={-1}
-                icon={<BuiltinIcon name="chevronRight" size={24} />}
-                onClick={() => slide(1)}
-              />
-            )}
+          <div data-slot="tablist-slide" className="bui-tablist__slide bui-tablist__slide--right">
+            <IconButton
+              variant="ghost"
+              size="xsm"
+              label="Slide right"
+              tooltip={false}
+              tabIndex={-1}
+              icon={<BuiltinIcon name="chevronRight" size={24} />}
+              onClick={() => slide(1)}
+            />
           </div>
         )}
       </div>
     </TabListContext.Provider>
   );
 }
-describe(
-  TabList,
-  'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls; the large sizes (lg, xl) get slide buttons, the small ones (sm, md) only a fade at the edge',
-  {
-    size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
-    showIcon: ['boolean', 'true', 'Show the tab icons'],
-    showCounter: ['boolean', 'true', 'Show the tab counters'],
-    showBadge: ['boolean', 'true', 'Show the tab badges'],
-    motion: [
-      "'off' | 'basic' | 'enhanced'",
-      'theme',
-      'Animations of this row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme',
-    ],
-    label: ['string', null, 'Accessible name'],
-  },
-);
+describe(TabList, 'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons and a fade at the edges; below the lg breakpoint (1024px) both are hidden and the row is scrolled by touch or the wheel', {
+  size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
+  showIcon: ['boolean', 'true', 'Show the tab icons'],
+  showCounter: ['boolean', 'true', 'Show the tab counters'],
+  showBadge: ['boolean', 'true', 'Show the tab badges'],
+  motion: [
+    "'off' | 'basic' | 'enhanced'",
+    'theme',
+    'Animations of this row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme',
+  ],
+  label: ['string', null, 'Accessible name'],
+});
 
 export function Tab({ value, icon, counter, badge, disabled = false, children, className, ...rest }) {
   const { current, setCurrent, uid } = useTabs();

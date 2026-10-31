@@ -1,8 +1,8 @@
 # Changelog
 
-## Tabs: no slide buttons on small and medium rows
+## Tabs: no slide buttons and no fade below the lg breakpoint
 
-- A `TabList` of size `sm` or `md` that is wider than its container no longer shows the slide arrows; it scrolls by touch or the wheel and fades out at the edge (the fade lets the pointer through). The sizes `lg` and `xl` keep the slide buttons. This applies everywhere, the Overgear example included.
+- The slide buttons of a `TabList` (and the fade under them) are hidden on screens narrower than 1024px (below lg, the sm and md breakpoints and the phone), where the row is scrolled by touch or the wheel. From 1024px they are shown as before, for every size of the component. (The first version of this change hid them by component size; that is reverted.)
 
 ## Rule A3 (touch targets) removed
 

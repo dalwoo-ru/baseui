@@ -2768,7 +2768,7 @@ export interface TabListProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls; the large sizes (lg, xl) get slide buttons, the small ones (sm, md) only a fade at the edge */
+/** The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons and a fade at the edges; below the lg breakpoint (1024px) both are hidden and the row is scrolled by touch or the wheel */
 export function TabList(props: TabListProps): ReactElement | null;
 
 export interface TabPanelProps {
