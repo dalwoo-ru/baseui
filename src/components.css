@@ -1877,6 +1877,7 @@
 @media (hover: hover) { .bui-tab:hover:not(:disabled):not([aria-selected="true"]) { color: var(--baseui-Text-and-Icon-Primary); } }
 .bui-tab:disabled { cursor: not-allowed; color: var(--baseui-Text-and-Icon-Disabled); }
 .bui-tablist__slide { position: absolute; top: 0; z-index: 1; display: flex; align-items: center; width: 72px; height: var(--tab-block); }
+.bui-tablist__slide--fade { width: 40px; pointer-events: none; }
 .bui-tablist__slide--left { left: 0; justify-content: flex-start; background: linear-gradient(90deg, var(--baseui-Background-Primary) 55%, transparent); }
 .bui-tablist__slide--right { right: 0; justify-content: flex-end; background: linear-gradient(270deg, var(--baseui-Background-Primary) 55%, transparent); }
 .bui-tab .bui-badge { flex: none; }
