@@ -3,14 +3,14 @@
 // The pages map the bare names (react, react-dom, @base-ui/react/…) to these files with an import map (see index.html);
 // an application that installs the package gets its own react from node_modules and never loads vendor/.
 //
-//   npm i && node tools/build-vendor.mjs
+//   npm i && node tools/build/vendor.mjs
 import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import { mkdir, writeFile, rm, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const require = createRequire(join(root, 'package.json'));
 const out = join(root, 'vendor');
 await rm(out, { recursive: true, force: true });
@@ -77,7 +77,7 @@ for (const page of pages) {
   const map = JSON.stringify({ imports: Object.fromEntries(Object.entries(importMap).map(([k, v]) => [k, v.replace('./', prefix)])) }, null, 2).replace(/^/gm, '  ');
   const file = join(root, page);
   const html = await readFile(file, 'utf8');
-  const block = `<!-- importmap:start (tools/build-vendor.mjs) -->\n<script type="importmap">\n${map}\n  </script>\n  <!-- importmap:end -->`;
+  const block = `<!-- importmap:start (tools/build/vendor.mjs) -->\n<script type="importmap">\n${map}\n  </script>\n  <!-- importmap:end -->`;
   const next = html.includes('<!-- importmap:start') ? html.replace(/<!-- importmap:start[\s\S]*?<!-- importmap:end -->/, block) : html.replace('</head>', `  ${block}\n</head>`);
   await writeFile(file, next);
 }

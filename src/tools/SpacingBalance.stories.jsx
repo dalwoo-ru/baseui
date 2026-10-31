@@ -116,11 +116,11 @@ export function page() {
       </Block>
       <Block title="A product">
         <p className="doc-p">
-          <code>tools/check-spacing.mjs</code>
+          <code>tools/check/spacing.mjs</code>
           {' opens the example products and every template on a wide and a narrow screen (and the first row of a list) and prints the groups that are not separated enough'}
         </p>
         <pre>
-          <code>{'python3 -m http.server 8000 &\nnode tools/check-spacing.mjs http://localhost:8000 [path …]'}</code>
+          <code>{'python3 -m http.server 8000 &\nnode tools/check/spacing.mjs http://localhost:8000 [path …]'}</code>
         </pre>
       </Block>
     </>

@@ -133,13 +133,13 @@ export function page() {
       </Block>
       <Block title="A product">
         <p className="doc-p">
-          <code>tools/check-sizes.mjs</code>
+          <code>tools/check/sizes.mjs</code>
           {
             ' opens the example products on a wide and a narrow screen (and the first row of a list) and prints what is off the ladder. The pages of this documentation are galleries that show every size on purpose, so they are not swept'
           }
         </p>
         <pre>
-          <code>{'python3 -m http.server 8000 &\nnode tools/check-sizes.mjs http://localhost:8000 [path …]'}</code>
+          <code>{'python3 -m http.server 8000 &\nnode tools/check/sizes.mjs http://localhost:8000 [path …]'}</code>
         </pre>
       </Block>
     </>

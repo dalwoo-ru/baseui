@@ -4,13 +4,13 @@
 // Needs Playwright (npm i -D playwright) and the site served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/build-docs.mjs http://localhost:8000
+//   node tools/build/docs.mjs http://localhost:8000
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // the site is read from `base`, but the links in the files point to the published site
 const publicBase = (process.env.PUBLIC_URL || 'https://baseuikit.vercel.app').replace(/\/$/, '');
 let chromium;
@@ -84,4 +84,4 @@ for (const r of data) {
 await writeFile(join(root, 'llms.txt'), `${index.join('\n')}\n`);
 console.log(`${data.length} pages -> llms.txt and docs/`);
 // the Constitution page is a long list of rules: its markdown is the whole constitution
-await import('./build-constitution.mjs');
+await import('./constitution.mjs');

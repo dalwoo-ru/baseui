@@ -5,14 +5,14 @@
 //                   and baseui-icons (the icon catalog)
 // Files keep the layout of this repository under baseui/ (target ~/baseui/...), so the relative imports between them hold.
 //
-//   node tools/build-registry.mjs
-//   REGISTRY_URL=http://localhost:8765 node tools/build-registry.mjs     # for a local test
+//   node tools/build/registry.mjs
+//   REGISTRY_URL=http://localhost:8765 node tools/build/registry.mjs     # for a local test
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, resolve } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const nameOf = (f) => f.replace(/\.jsx?$/, '').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 const BASE = (process.env.REGISTRY_URL || 'https://baseuikit.vercel.app').replace(/\/$/, '');
@@ -95,7 +95,7 @@ for (const f of components) {
   await emit(it);
 }
 // templates: a page and its shared kit and styles; each is a registry:block that installs next to the components it uses
-const { TEMPLATES } = await import('../src/templates/registry.js');
+const { TEMPLATES } = await import('../../src/templates/registry.js');
 const itemOf = {};
 for (const f of components) for (const m of (await readFile(join(root, f), 'utf8')).matchAll(/export (?:function|const|class) ([A-Z]\w*)/g)) itemOf[m[1]] = nameOf(f.split('/').pop());
 for (const t of TEMPLATES) {

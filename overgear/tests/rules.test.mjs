@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { RULES as BASE_RULES, rule as baseRule } from '../../src/constitution/rules.js';
 import { RULES, APPLICABLE_RULES, rule } from '../constitution/rules.js';
-import { listingBalance, spacingBalance } from '../tools/spacing-balance.js';
+import { listingBalance, spacingBalance } from '../tools/audits/spacing-balance.js';
 import { spacingBalance as baseSpacingBalance } from '../../tools/audits/spacing-balance.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));

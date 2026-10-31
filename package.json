@@ -82,20 +82,20 @@
     "@base-ui/react": "^1.9.0"
   },
   "scripts": {
-    "vendor": "node tools/build-vendor.mjs",
-    "registry": "node tools/build-registry.mjs",
-    "types": "node tools/build-types.mjs",
+    "vendor": "node tools/build/vendor.mjs",
+    "registry": "node tools/build/registry.mjs",
+    "types": "node tools/build/types.mjs",
     "build": "npm run build:js && npm run constitution && npm run registry && npm run types && npm run tailwind",
     "test": "vitest run && npm run test:overgear",
-    "build:js": "node tools/build-js.mjs",
-    "dev": "node tools/build-js.mjs --watch",
+    "build:js": "node tools/build/js.mjs",
+    "dev": "node tools/build/js.mjs --watch",
     "prepack": "npm run build",
-    "typecheck": "node tools/typecheck.mjs",
-    "tailwind": "node tools/build-tailwind.mjs",
-    "constitution": "node tools/build-constitution.mjs && node overgear/tools/build-constitution.mjs",
-    "check:constitution": "node tools/check-constitution.mjs",
-    "check:spacing": "node tools/check-spacing.mjs",
+    "typecheck": "node tools/check/typecheck.mjs",
+    "tailwind": "node tools/build/tailwind.mjs",
+    "constitution": "node tools/build/constitution.mjs && node overgear/tools/build/constitution.mjs",
+    "check:constitution": "node tools/check/constitution.mjs",
+    "check:spacing": "node tools/check/spacing.mjs",
     "test:overgear": "node --test overgear/tests/*.test.mjs",
-    "check:overgear:spacing": "node overgear/tools/check-spacing.mjs"
+    "check:overgear:spacing": "node overgear/tools/check/spacing.mjs"
   }
 }

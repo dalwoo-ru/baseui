@@ -41,7 +41,7 @@ The old ids are retired from baseui; update declared violations to the local ids
 - **Do:** Lay products in a ProductListing of ProductCards: the cards take the whole width of a row, the columns reflow, and the listing always shows whole rows (only the last row may be short, when there is nothing more). After the first rows put a "Show more" button (the default) or an endless scroll, chosen by setting. Keep the gap between cards of a dense listing at 4px on a phone
 - **Don't:** lay product cards in a grid of your own, leave a row half full while more products are coming, or paginate by default: pagination is a setting and is not used unless it is asked for
 - **Why:** A row with a hole at its end looks like a mistake, and a page number is a place people have to remember
-- **Source:** Marketplace patterns: listing, load more; found by a script (`overgear/tools/check-spacing.mjs`)
+- **Source:** Marketplace patterns: listing, load more; found by a script (`overgear/tools/check/spacing.mjs`)
 - **Requests that lead here:** listing of products; catalog of items; show more; infinite scroll; pagination in the listing
 
 ### OG3 Catalog and listing are two things (should)

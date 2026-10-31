@@ -326,7 +326,10 @@
 .bui-checkbox__box[data-indeterminate] .bui-checkbox__indicator svg:last-child {
   display: block;
 }
-.bui-checkbox__error {
+.bui-checkbox__error,
+.bui-checkbox-group__error,
+.bui-radio-group__error,
+.bui-chip-group__error {
   font: var(--baseui-Typography-Text-14-Regular);
   color: var(--baseui-Extensions-Text-and-Icon-Error);
 }
@@ -336,7 +339,9 @@
   flex-direction: column;
   display: inline-flex;
 }
-.bui-checkbox-group__title {
+.bui-checkbox-group__title,
+.bui-radio-group__title,
+.bui-chip-group__title {
   font: var(--baseui-Typography-Text-16-Semi-Bold);
   color: var(--baseui-Text-and-Icon-Primary);
 }
@@ -348,13 +353,11 @@
 .bui-checkbox-group__subgroup {
   padding-left: 36px;
 }
-.bui-checkbox-group__caption {
+.bui-checkbox-group__caption,
+.bui-radio-group__caption,
+.bui-chip-group__caption {
   font: var(--baseui-Typography-Text-14-Regular);
   color: var(--baseui-Text-and-Icon-Secondary);
-}
-.bui-checkbox-group__error {
-  font: var(--baseui-Typography-Text-14-Regular);
-  color: var(--baseui-Extensions-Text-and-Icon-Error);
 }
 .bui-radio {
   align-items: flex-start;
@@ -416,22 +419,10 @@
   flex-direction: column;
   display: inline-flex;
 }
-.bui-radio-group__title {
-  font: var(--baseui-Typography-Text-16-Semi-Bold);
-  color: var(--baseui-Text-and-Icon-Primary);
-}
 .bui-radio-group__list {
   gap: var(--baseui-spacing-3);
   flex-direction: column;
   display: flex;
-}
-.bui-radio-group__caption {
-  font: var(--baseui-Typography-Text-14-Regular);
-  color: var(--baseui-Text-and-Icon-Secondary);
-}
-.bui-radio-group__error {
-  font: var(--baseui-Typography-Text-14-Regular);
-  color: var(--baseui-Extensions-Text-and-Icon-Error);
 }
 @media (hover: hover) {
   .bui-checkbox:hover:not(:has([data-disabled])) .bui-checkbox__box:not([data-checked]):not([data-indeterminate]) {
@@ -575,10 +566,6 @@
   flex-direction: column;
   display: inline-flex;
 }
-.bui-chip-group__title {
-  font: var(--baseui-Typography-Text-16-Semi-Bold);
-  color: var(--baseui-Text-and-Icon-Primary);
-}
 .bui-chip-group__small .bui-chip-group__title {
   font: var(--baseui-Typography-Text-14-Semi-Bold);
 }
@@ -587,14 +574,6 @@
   gap: var(--baseui-spacing-2);
   flex-wrap: wrap;
   display: flex;
-}
-.bui-chip-group__caption {
-  font: var(--baseui-Typography-Text-14-Regular);
-  color: var(--baseui-Text-and-Icon-Secondary);
-}
-.bui-chip-group__error {
-  font: var(--baseui-Typography-Text-14-Regular);
-  color: var(--baseui-Extensions-Text-and-Icon-Error);
 }
 
 

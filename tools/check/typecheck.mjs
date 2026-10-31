@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Type-checks the sources with tsc (checkJs): .jsx and plain .js under src, site and examples; the .js files built from .jsx are skipped.
 //
-//   node tools/typecheck.mjs
+//   node tools/check/typecheck.mjs
 import { readdir, writeFile, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const files = [];
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -18,7 +18,7 @@ async function walk(dir) {
     else if (e.name.endsWith('.jsx') || (e.name.endsWith('.js') && !names.has(`${e.name}x`))) files.push(p.slice(root.length + 1));
   }
 }
-for (const d of ['src', 'site', 'examples']) await walk(join(root, d));
+for (const d of ['src', 'site', 'overgear']) await walk(join(root, d));
 
 const config = join(root, 'tsconfig.check.json');
 await writeFile(config, JSON.stringify({

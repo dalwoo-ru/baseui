@@ -1,5 +1,11 @@
 # Changelog
 
+## Refactor 4: tools and Overgear by purpose
+
+- **`tools/` has three folders.** `build/` (js, registry, types, tailwind, vendor, docs, constitution; the `build-` prefix is gone from the file names), `check/` (the browser sweeps and the type check; `check-` and `run-` prefixes gone, `run-spacing-check` is `run-spacing`) and `audits/` (the modules that run inside a page), with `lib/sweep.mjs` shared. The `npm run` names are unchanged; `tool:` fields of the rules, the docs and the stories point to the new paths. The type check no longer crashes on the missing `examples/` folder (it reads `overgear/` now).
+- **`overgear/` follows the same shape.** `tools/build/`, `tools/check/`, `tools/audits/`; the showcase pages are in `overgear/showcase/` (`app`, `theme-page`, `typography-page`, `showcase.css`) and `theme-local.js` is `theme.js` (the Overgear theme, next to `overgear.css`). The addresses `overgear/` and `overgear/example/` are the same. `overgear/README.md` has the layout.
+- **One CSS rule for the title, the caption and the error line of a field group** (checkbox group, radio group, token group, checkbox) instead of copies.
+
 ## Refactor 3: one name per component, audits in their own folder
 
 - **Components are named as their documentation pages.** `Select` → `Selector`, `Autocomplete` → `Typeahead`, `Chip` → `Token`, `ChipGroup` → `TokenGroup`, `TextField` → `TextInput`, `Modal` → `Dialog` (components, story files, exports, registry items `selector`, `typeahead`, `token`, `token-group`, `text-input`, `dialog`, usage guidance, docs, the Overgear example). The aliases in `src/index.jsx` and in the stories kit are gone, and the `Checks` barrel too: `Checkbox`, `CheckboxGroup`, `Radio` and `RadioGroup` are exported from their own files. **Breaking** for code that imported the old names; CSS classes (`bui-chip`…) and `data-slot` values are unchanged.

@@ -25,7 +25,7 @@ python3 -m http.server 8000   # any static server
 | `npm run build` | all of the generated files (`.js`, registry, types, tailwind) |
 | `npm run vendor` | the `vendor/` bundles and import maps (react, react-dom, Base UI) |
 
-Vercel runs `node tools/build-js.mjs` (see `vercel.json`).
+Vercel runs `node tools/build/js.mjs` (see `vercel.json`).
 
 ## Use
 
@@ -103,9 +103,10 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 | `lib/` | Icon bundles (line, solid) and the React shim for the import map |
 | `src/` | Components as plain ES modules, their docs pages and styles |
 | `site/` | Documentation site and its page tree (`manifest.js`) |
+| `overgear/` | The Overgear sublibrary, its showcase and its example store (see `overgear/README.md`) |
 | `src/templates/` | 47 page templates by category (dashboards, tables, forms, settings, login, tools, content, AI chat, galleries, shells) built from the components with mock data; `registry.js` lists them. Each installs with `npx shadcn@latest add <url>/r/template-<id>.json` and is shown in the Templates section of the site |
-| `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build-registry.mjs`, `node tools/build-docs.mjs <url>` |
-| `tools/` | Build scripts (`build-*.mjs`) and checks (`check-*.mjs`, which share one browser harness in `tools/lib/sweep.mjs`). The audits that run in the browser live in `tools/audits/`: the radius check (`radius-check.js`, `check-radii.mjs` over every page), the size balance (`size-balance.js`, `check-sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon audit (`icon-audit.js`, `check-icons.mjs`); described in the Tools section of the docs |
+| `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build/registry.mjs`, `node tools/build/docs.mjs <url>` |
+| `tools/` | `build/` (generators: js, registry, types, tailwind, vendor, docs, constitution), `check/` (scripts that sweep the pages in a browser, sharing one harness in `tools/lib/sweep.mjs`, and the type check) and `audits/` (the modules that run inside the page): the radius check (`radius-check.js`, `check/radii.mjs` over every page), the size balance (`size-balance.js`, `check/sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon audit (`icon-audit.js`, `check/icons.mjs`); described in the Tools section of the docs |
 
 ## Tokens
 
@@ -131,7 +132,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 - **Shared behaviour lives in one place:** `useDismiss` (outside click, Escape, focus back to the trigger) in `src/floating.js`, `useHighlight` (the sliding underline, thumb, pill and OTP ring, measured by layout offsets) in `src/highlight.js`, `useReady`, `usePresence`, `useMediaQuery`, `useTouchScreen` in `src/theme-flags.js`.
 - **Focus has three placements,** all from the focus tokens: around (`outline-offset: var(--baseui-focus-outline-offset)`), inside (offset minus the width, for items in a container: segments, calendar days, table rows, bar items) and flush (offset 0, fields: Text Input, OTP cells).
 - **Fixed heights, flexible widths.** Buttons and fields take their height from `size`; a menu opened from a field or a button takes the same size.
-- **Outline icons have the standard stroke.** The `Icon` component draws every outline icon with a stroke of 2, and the weight is not checked against the text. `weight="auto"` is still there for who wants the stroke to follow the text beside the icon (from 1 to 2.5; `tools/icon-weight.js`); `tools/check-icons.mjs` audits that for the pages that use it and is not part of the rules.
+- **Outline icons have the standard stroke.** The `Icon` component draws every outline icon with a stroke of 2, and the weight is not checked against the text. `weight="auto"` is still there for who wants the stroke to follow the text beside the icon (from 1 to 2.5; `tools/icon-weight.js`); `tools/check/icons.mjs` audits that for the pages that use it and is not part of the rules.
 - **No outlines.** Fills, spacing and shadows separate elements. Rings appear for focus and selection.
 - **Accessible by default.** Text contrast ≥ 4.5:1, visible focus, reduced motion, no tooltips on touch screens.
 - **`src/components.css` order:** base, focus, theme motion, components A–Z, glass, theme shape last (shape and glass override the component rules at the same specificity).

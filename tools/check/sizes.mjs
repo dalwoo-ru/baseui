@@ -3,18 +3,18 @@
 // Needs Playwright (npm i -D playwright) and the repository served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/check-sizes.mjs http://localhost:8000 [path …]      # default: overgear/example/
+//   node tools/check/sizes.mjs http://localhost:8000 [path …]      # default: overgear/example/
 //
 // The pages of the documentation are galleries that show every size on purpose, so they are not swept; check a product, or any page you pass.
 // Each page is checked on a wide and a narrow screen; the first row of a list is opened, so a chat or a detail view is checked too.
 // The exit code is 1 when something is found, so it can run in CI.
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { launch, sweep, report, openFirstRow, arg } from './lib/sweep.mjs';
+import { launch, sweep, report, openFirstRow, arg } from '../lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : ['overgear/example/'];
-const source = await readFile(fileURLToPath(new URL('./audits/size-balance.js', import.meta.url)), 'utf8');
+const source = await readFile(fileURLToPath(new URL('../audits/size-balance.js', import.meta.url)), 'utf8');
 
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const found = await sweep({

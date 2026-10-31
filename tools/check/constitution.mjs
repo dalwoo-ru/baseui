@@ -3,10 +3,10 @@
 // and prints what it finds. Needs Playwright (npm i -D playwright) and the repository served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/check-constitution.mjs http://localhost:8000 [path …]     # default: the pages of Overgear below
+//   node tools/check/constitution.mjs http://localhost:8000 [path …]     # default: the pages of Overgear below
 //
 // Each page is checked on a wide and a narrow screen. The exit code is 1 when something is found, so it can run in CI.
-import { launch, sweep, report, arg } from './lib/sweep.mjs';
+import { launch, sweep, report, arg } from '../lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
 const PAGES = ['overgear/#/theme', 'overgear/#/typography', 'overgear/#/colors', 'overgear/example/#/', 'overgear/example/#/games/wow', 'overgear/example/#/offer/venomous-abyss-heroic', 'overgear/example/#/catalog', 'overgear/example/#/account', 'overgear/example/#/info/terms'];

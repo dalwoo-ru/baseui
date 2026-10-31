@@ -2,15 +2,15 @@
 // Builds CONSTITUTION.md (the rules and the agent protocol, for people and agents) and AGENTS.md (the short instruction agents read first)
 // from src/constitution/rules.js, the single source.
 //
-//   node tools/build-constitution.mjs
+//   node tools/build/constitution.mjs
 import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES } from '../src/constitution/rules.js';
+import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RULES } from '../../src/constitution/rules.js';
 import { ruleMarkdown } from './constitution-markdown.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const musts = RULES.filter((r) => r.level === 'must').length;
 
 const md = [

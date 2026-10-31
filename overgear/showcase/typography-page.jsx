@@ -1,5 +1,5 @@
 // The Typography page of the Overgear showcase: the font, its weights, and the scale of the system set in it (without the colors of text).
-import { Collapsible } from '../src/components/Collapsible.jsx';
+import { Collapsible } from '../../src/components/Collapsible.jsx';
 
 // the three weights of the family: Regular 400, Mittel 500 (Semi-Bold), Fett 700 (Bold)
 const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [700, 'Fett']];

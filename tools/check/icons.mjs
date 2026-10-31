@@ -4,10 +4,10 @@
 // Needs Playwright and the site served over HTTP:
 //
 //   python3 -m http.server 8000 &
-//   node tools/check-icons.mjs http://localhost:8000 [path …]      # default: every page of the docs, overgear/example/
+//   node tools/check/icons.mjs http://localhost:8000 [path …]      # default: every page of the docs, overgear/example/
 //
 // Icons of the catalog page are skipped on purpose. The exit code is 1 when something is found.
-import { launch, docsLinks, sweep, report, arg } from './lib/sweep.mjs';
+import { launch, docsLinks, sweep, report, arg } from '../lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });

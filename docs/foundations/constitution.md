@@ -284,10 +284,10 @@ The eye knows where to go first and what belongs together
 
 ### H3 Proximity (should)
 
-- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page: choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check-spacing.mjs)
+- **Do:** Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page: choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check/spacing.mjs)
 - **Don't:** space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing
 - **Why:** Distance is how people read grouping before they read a word
-- **Source:** Design critique: visual hierarchy; found by a script (`tools/check-spacing.mjs`)
+- **Source:** Design critique: visual hierarchy; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** same gap everywhere; cram everything together; no whitespace; a heading in a flat list of blocks
 
 ### H4 Line length and leading (should)
@@ -311,7 +311,7 @@ The eye knows where to go first and what belongs together
 - **Do:** Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it), and it is smaller than the gap above it. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container
 - **Don't:** put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to
 - **Why:** One gap for everything makes related things drift apart; the page then needs manual corrections block by block
-- **Source:** Design critique: spacing and rhythm; baseui Layout; found by a script (`tools/check-spacing.mjs`)
+- **Source:** Design critique: spacing and rhythm; baseui Layout; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** bring it closer; closer to the title; less space between them; move it up
 
 ### H7 Align by the content, let the container reach out (should)
@@ -319,7 +319,7 @@ The eye knows where to go first and what belongs together
 - **Do:** Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)
 - **Don't:** shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar
 - **Why:** Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked
-- **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check-spacing.mjs`)
+- **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** without side margins; to the edge of the screen; the cards are too far apart; scroll sideways
 
 ### H8 Layout is relative, not fixed (should)
@@ -371,15 +371,15 @@ The interface is made of the system, not next to it
 - **Do:** Use the spacing tokens, counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px)
 - **Don't:** use 5px, 7px, 15px or 18px gaps
 - **Why:** A scale makes rhythm; off-scale values make noise
-- **Source:** Design system: spacing; found by a script (`tools/check-spacing.mjs`)
+- **Source:** Design system: spacing; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** add 15px padding; odd margins; pixel-nudge
 
 ### D4 Concentric corners (should)
 
-- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check-radii.mjs). When the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)
+- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check/radii.mjs). When the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)
 - **Don't:** put a large radius inside a small one, or mix sharp and round on one surface
 - **Why:** Mismatched corners look unfinished
-- **Source:** baseui Radius; found by a script (`tools/check-radii.mjs`)
+- **Source:** baseui Radius; found by a script (`tools/check/radii.mjs`)
 - **Requests that lead here:** same radius for everything; round the inner box more
 
 ### D5 Same thing, same look, same name (must)

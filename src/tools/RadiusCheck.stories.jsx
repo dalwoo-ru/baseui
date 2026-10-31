@@ -108,13 +108,13 @@ export function page() {
       </Block>
       <Block title="Every page of the site">
         <p className="doc-p">
-          <code>tools/check-radii.mjs</code>
+          <code>tools/check/radii.mjs</code>
           {
             ' opens every page of the documentation (and the first menu of each one), runs the check and prints what breaks the rule. The exit code is 1 when something does, so it fits CI. It needs Playwright and the site served over HTTP:'
           }
         </p>
         <pre>
-          <code>{'python3 -m http.server 8000 &\nnode tools/check-radii.mjs http://localhost:8000'}</code>
+          <code>{'python3 -m http.server 8000 &\nnode tools/check/radii.mjs http://localhost:8000'}</code>
         </pre>
       </Block>
     </>

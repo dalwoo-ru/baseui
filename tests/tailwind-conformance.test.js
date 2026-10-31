@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { compile } from '@tailwindcss/node';
 import { describe, expect, test } from 'vitest';
-import { TAILWIND_RADIUS } from '../tools/build-tailwind.mjs';
+import { TAILWIND_RADIUS } from '../tools/build/tailwind.mjs';
 
 const tokens = readFileSync('tokens.css', 'utf8');
 const px = (name) => parseFloat(tokens.match(new RegExp(`--baseui-${name}:\\s*([\\d.]+)px`))?.[1]);

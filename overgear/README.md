@@ -8,10 +8,19 @@ Read the shared [constitution](../CONSTITUTION.md), then the local [constitution
 
 - `constitution/rules.js` is the single source for store rules; add new ones here with stable `OG`-prefixed ids
 - `CONSTITUTION.md`, `AGENTS.md` and `CLAUDE.md` are generated; regenerate with `npm run constitution`
-- `tools/` holds store checks and the local document generator
+- `tools/` holds store checks and the local document generator (`build/`, `check/`, `audits/`, like the root `tools/`)
 - `tests/` protects the boundary and checks store-specific behavior; run `npm run test:overgear`
 
 The rules moved from baseui are `U12 → OG1` (mobile tab screens and empty states), `U13 → OG2` (product listings, including the 4px mobile card gap), and `U14 → OG3` (catalog versus listing). The other baseui ids stay unchanged.
+
+## Layout
+
+| Folder | What it is |
+| --- | --- |
+| `index.jsx`, `ConstitutionBanner.jsx`, `theme.js`, `overgear.css`, `fonts/` | The sublibrary: what `baseui-kit/overgear` ships. `theme.js` is the Overgear theme (one cookie for the showcase and the example) |
+| `constitution/`, `tools/`, `tests/` | Store rules, their generator, checks and tests |
+| `showcase/` | The showcase pages (theme, typography, colors); opened by `overgear/index.html` |
+| `example/` | The example store; opened by `overgear/example/index.html` |
 
 ## Use
 

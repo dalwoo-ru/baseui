@@ -1,17 +1,17 @@
 // The Overgear showcase. For now it has one section: the colors of Overgear, light and dark, and what the dark theme changes against the default.
 import { createRoot } from 'react-dom/client';
-import { useState, useEffect, useRef } from '../src/react.js';
-import { Button } from '../src/components/Button.jsx';
-import { Card } from '../src/components/Card.jsx';
-import { Badge } from '../src/components/Badge.jsx';
-import { TextInput } from '../src/components/TextInput.jsx';
-import { Switch } from '../src/components/Switch.jsx';
-import { Banner } from '../src/components/Banner.jsx';
-import { Table, proportional } from '../src/components/Table.jsx';
-import { Tabs, TabList, Tab } from '../src/components/Tabs.jsx';
-import { Typography } from './typography.jsx';
-import { Theme } from './theme.jsx';
-import { startOvergearTheme } from './theme-local.js';
+import { useState, useEffect, useRef } from '../../src/react.js';
+import { Button } from '../../src/components/Button.jsx';
+import { Card } from '../../src/components/Card.jsx';
+import { Badge } from '../../src/components/Badge.jsx';
+import { TextInput } from '../../src/components/TextInput.jsx';
+import { Switch } from '../../src/components/Switch.jsx';
+import { Banner } from '../../src/components/Banner.jsx';
+import { Table, proportional } from '../../src/components/Table.jsx';
+import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
+import { Typography } from './typography-page.jsx';
+import { Theme } from './theme-page.jsx';
+import { startOvergearTheme } from '../theme.js';
 
 startOvergearTheme();
 
