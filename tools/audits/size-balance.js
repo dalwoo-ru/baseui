@@ -8,7 +8,7 @@
 // The ladder (anchored at 16 = md):   text 12 · 14 · 16 · 20 · 24 · 32     control tier xsm 32 · sm 40 · md 48 · lg 56
 // It reports six kinds of finding, each with a suggestion:
 //   small-text   text under 12px
-//   off-ladder   a text size that is not on the ladder (initials of an avatar and the like are skipped)
+//   off-ladder   a text size that is not on the ladder; headings may also use 28 · 40 · 48 · 56 (initials of an avatar and the like are skipped)
 //   row          controls in one row whose heights differ (a row is the controls with the same parent that overlap vertically)
 //   field-size   text fields (inputs, selects, date pickers…) of one form or dialog with different sizes
 //   anchor       a control whose label is bigger than the 16px body (a lg button, a md tab): one tier down keeps 16 the center
@@ -16,6 +16,8 @@
 // An element inside [data-size-ignore] is skipped.
 
 export const TEXT_LADDER = [12, 14, 16, 20, 24, 32];
+// a heading may also use the display steps of the type scale (Header-28 … Header-56)
+export const HEADING_LADDER = [...TEXT_LADDER, 28, 40, 48, 56];
 export const BODY = 16;
 export const TIERS = ['xsm', 'sm', 'md', 'lg'];
 const TIER_HEIGHT = { xsm: 32, sm: 40, md: 48, lg: 56 };
@@ -55,7 +57,7 @@ export function sizeBalance(root = document.body) {
     if (!own || el.closest('[data-slot=avatar]')) continue;
     const px = parseFloat(getComputedStyle(el).fontSize);
     if (px < 12) add('small-text', el, `${px}px`, '12px, the smallest text of the system');
-    else if (!TEXT_LADDER.includes(px)) add('off-ladder', el, `${px}px`, `${TEXT_LADDER.reduce((b, v) => (Math.abs(v - px) < Math.abs(b - px) ? v : b))}px`);
+    else if (!(el.closest('h1, h2, h3, [role=heading]') ? HEADING_LADDER : TEXT_LADDER).includes(px)) add('off-ladder', el, `${px}px`, `${TEXT_LADDER.reduce((b, v) => (Math.abs(v - px) < Math.abs(b - px) ? v : b))}px`);
     titleOf.set(el, px);
   }
   // hierarchy: inside one parent a secondary text must be smaller than the primary one

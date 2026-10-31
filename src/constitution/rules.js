@@ -460,7 +460,7 @@ export const RULES = [
 
   {
     id: 'C6', category: 'C', level: 'should', title: 'No period after the last sentence',
-    do: 'Write the last sentence of any piece of text without a period: a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph. Periods stay between sentences inside the text, and a question mark, an exclamation mark or an ellipsis stays where it is',
+    do: 'Write the last sentence of any piece of text without a period: a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph. Periods stay between sentences inside the text, and a question mark, an exclamation mark or an ellipsis stays where it is. A text written by a person (a review, a comment) is shown as it is: mark it `data-user-content`',
     dont: 'Do not end a label, a caption, a list item, a button, a tooltip or a paragraph with a period',
     why: 'A period at the end of a single line is noise, and it makes short interface text read like a document',
     source: 'baseui Typography; UX writing: concise', check: 'auto',

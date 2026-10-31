@@ -14,6 +14,7 @@
     "@types/react": "^19.3.0",
     "esbuild": "^0.28.2",
     "jsdom": "^29.1.1",
+    "playwright": ">=1.56.1",
     "prettier": "^3.9.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -86,6 +87,7 @@
     "registry": "node tools/build/registry.mjs",
     "types": "node tools/build/types.mjs",
     "build": "npm run build:js && npm run constitution && npm run registry && npm run types && npm run tailwind",
+    "pretest": "node tools/build/js.mjs && npm run constitution && npm run registry && npm run types",
     "test": "vitest run && npm run test:overgear",
     "build:js": "node tools/build/js.mjs",
     "dev": "node tools/build/js.mjs --watch",
@@ -96,6 +98,9 @@
     "check:constitution": "node tools/check/constitution.mjs",
     "check:spacing": "node tools/check/spacing.mjs",
     "test:overgear": "node --test overgear/tests/*.test.mjs",
-    "check:overgear:spacing": "node overgear/tools/check/spacing.mjs"
+    "check:overgear:spacing": "node overgear/tools/check/spacing.mjs",
+    "check": "node tools/check/all.mjs",
+    "verify": "npm run typecheck && npm test && npm run check",
+    "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md overgear/CONSTITUTION.md overgear/AGENTS.md overgear/CLAUDE.md"
   }
 }

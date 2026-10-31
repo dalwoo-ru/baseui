@@ -105,7 +105,7 @@ function Reviews() {
             <div className="og-stack">
               <div className="og-row"><Avatar alt={name} size="sm" /><span className="og-text">{name}</span></div>
               <span className="og-stars" role="img" aria-label="5 out of 5">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="Star01" size={16} filled aria-hidden="true" />)}</span>
-              <p className="og-text">{text}</p>
+              <p className="og-text" data-user-content>{text}</p>
             </div>
           </Card>
         ))}

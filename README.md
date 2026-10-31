@@ -106,7 +106,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 | `overgear/` | The Overgear sublibrary, its showcase and its example store (see `overgear/README.md`) |
 | `src/templates/` | 47 page templates by category (dashboards, tables, forms, settings, login, tools, content, AI chat, galleries, shells) built from the components with mock data; `registry.js` lists them. Each installs with `npx shadcn@latest add <url>/r/template-<id>.json` and is shown in the Templates section of the site |
 | `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build/registry.mjs`, `node tools/build/docs.mjs <url>` |
-| `tools/` | `build/` (generators: js, registry, types, tailwind, vendor, docs, constitution), `check/` (scripts that sweep the pages in a browser, sharing one harness in `tools/lib/sweep.mjs`, and the type check) and `audits/` (the modules that run inside the page): the radius check (`radius-check.js`, `check/radii.mjs` over every page), the size balance (`size-balance.js`, `check/sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone) and the icon audit (`icon-audit.js`, `check/icons.mjs`); described in the Tools section of the docs |
+| `tools/` | `build/` (generators: js, registry, types, tailwind, vendor, docs, constitution), `check/` (scripts that sweep the pages in a browser, sharing one harness in `tools/lib/sweep.mjs`, and the type check) and `audits/` (the modules that run inside the page): the radius check (`radius-check.js`, `check/radii.mjs` over every page), the size balance (`size-balance.js`, `check/sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone); described in the Tools section of the docs |
 
 ## Tokens
 
@@ -136,6 +136,13 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 - **No outlines.** Fills, spacing and shadows separate elements. Rings appear for focus and selection.
 - **Accessible by default.** Text contrast ≥ 4.5:1, visible focus, reduced motion, no tooltips on touch screens.
 - **`src/components.css` order:** base, focus, theme motion, components A–Z, glass, theme shape last (shape and glass override the component rules at the same specificity).
+
+## Checks
+
+- `npm test` rebuilds the generated files first (`pretest`), then runs vitest and the Overgear tests. Every story must render, with no duplicate ids and a name on every button and link; the markup of ten complex components is also a snapshot.
+- `npm run typecheck` checks the `.jsx` sources (the built `.js` files are output and are not judged).
+- `npm run check` starts its own static server and runs the browser checks (radius, size ladder, constitution audit, spacing of the templates and of Overgear); it needs Playwright and takes a few minutes. `npm run verify` runs all three.
+- `npm run check:generated` rebuilds and fails if `registry.json`, `r/`, `types/` or the constitution files differ from what is committed. They stay in git on purpose: the registry is served from the repository and agents read `CONSTITUTION.md` and `AGENTS.md` from it.
 
 ## Add a component
 

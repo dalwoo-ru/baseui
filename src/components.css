@@ -2179,6 +2179,8 @@
   opacity: 0;
   transform: scale(0.98);
 }
+/* the popup is 20px round with 8px of padding: its rows are 12px (D4) */
+.bui-choice-popup__popup .bui-dropdown__item { border-radius: var(--baseui-radius-xl); }
 .bui-choice-popup__list {
   max-height: min(var(--available-height) - 16px, 304px);
   outline: none;

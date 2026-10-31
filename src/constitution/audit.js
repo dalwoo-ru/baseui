@@ -115,7 +115,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
       // jsdom leaves em and keyword sizes unresolved; a browser always returns px
       const size = cs.fontSize.endsWith('px') ? parseFloat(cs.fontSize) : NaN;
       // H5: a sentence or more of main-size text in Secondary is main text set too quiet
-      if (secondaryColor && cs.color === secondaryColor && size >= 14 && own.length >= 70 && !el.closest('[data-constitution-example], [data-slot*="caption"], [class*="caption"], [class*="details"], [class*="muted"], small, figcaption, label, [role="tooltip"]')) add('H5', el, `${describeEl(el)} sets ${own.length} characters of main text in Secondary`);
+      if (secondaryColor && cs.color === secondaryColor && size >= 14 && own.length >= 70 && !el.closest('[data-constitution-example], [data-slot*="caption"], [class*="caption"], [class*="details"], [class*="muted"], [class*="subtitle"], [class*="description"], [class*="hint"], small, figcaption, label, [role="tooltip"]')) add('H5', el, `${describeEl(el)} sets ${own.length} characters of main text in Secondary`);
       // A1 contrast, H2 size
       if (size < MIN_FONT) add('H2', el, `${describeEl(el)} is ${size}px`);
       const fg = parseColor(cs.color);
@@ -130,7 +130,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     }
 
     // C6: a leaf of text that ends with a period (the last sentence of a piece of text has none)
-    if (hasText && el.children.length === 0 && /^(P|LI|SPAN|DIV|TD|TH|BUTTON|A|LABEL|H[1-6]|FIGCAPTION|CAPTION|DD|DT|SMALL|STRONG|EM|B|OUTPUT)$/.test(el.tagName) && /[^.\s]\.$/.test(own) && !/(\b(e\.g|i\.e|etc|vs)|\.\.)\.?$/i.test(own) && !/\s\p{L}\.$/u.test(own) && !el.closest('pre, code, kbd, textarea, [contenteditable], [data-constitution-example]')) {
+    if (hasText && el.children.length === 0 && /^(P|LI|SPAN|DIV|TD|TH|BUTTON|A|LABEL|H[1-6]|FIGCAPTION|CAPTION|DD|DT|SMALL|STRONG|EM|B|OUTPUT)$/.test(el.tagName) && /[^.\s]\.$/.test(own) && !/(\b(e\.g|i\.e|etc|vs)|\.\.)\.?$/i.test(own) && !/\s\p{L}\.$/u.test(own) && !el.closest('pre, code, kbd, textarea, [contenteditable], [data-user-content], [data-constitution-example]')) {
       add('C6', el, `${describeEl(el)} ends with a period`);
     }
 

@@ -16,6 +16,7 @@ import { startOvergearTheme } from '../theme.js';
 startOvergearTheme();
 
 // the tokens the page shows, in groups
+/** @type {Array<[string, string[]]>} */
 const GROUPS = [
   ['Text and icons', ['Text-and-Icon-Primary', 'Text-and-Icon-Secondary', 'Text-and-Icon-Disabled', 'Text-and-Icon-Accent']],
   ['Backgrounds', ['Background-Primary', 'Background-Secondary', 'Background-Tertiary', 'Background-Disabled', 'Background-Accent', 'Background-Brand', 'Extensions-Background-Surface']],

@@ -1,5 +1,15 @@
 # Changelog
 
+## Checks: fewer, quieter, and enforced
+
+- **Audits fixed at the source.** Radius: the rows of the choice popup are 12px in its 20px popup, the template thumbnail follows its card (14px inset, 10px corner); the radius check is clean on 58 pages. Size balance: a heading may use the display steps of the type scale (28, 40, 48, 56), so the hero of the example is on the ladder. Spacing was already clean on the templates and on Overgear.
+- **The icon-weight audit is removed** (`tools/audits/icon-audit.js`, `check/icons.mjs`): icons have the standard stroke 2 and are no longer matched to the text, so there was nothing left to check. `weight="auto"` of `Icon` stays.
+- **Rules less crude.** U1 counts only buttons and links; D13 knows names such as "Season 2"; C6 skips a text marked `data-user-content` (a review, a comment); H5 skips subtitles, descriptions and hints (secondary by design).
+- **`npm run check`** runs every browser check on a server it starts itself; `npm run verify` is the type check, the tests and the checks. Playwright is a dev dependency now.
+- **Tests.** Stories are no longer snapshotted one by one: each must render, without duplicate ids and with a name on every button and link, and ten complex components keep a snapshot. Controls with a `mapping` are applied (one Navbar story had failed silently, recorded as an "ERROR" in the snapshot). The unhandled `fetch` of `tokens.css` that made `vitest` exit with 1 is answered from the disk.
+- **Type check** reads the `.jsx` sources and ignores what tsc says about the built `.js`; the tests folders are skipped.
+- **Generated files** stay in git (the registry is served from the repository, agents read the constitution there); `npm test` regenerates them first and `npm run check:generated` fails when the committed ones are stale.
+
 ## Tabs: no slide buttons and no fade below the lg breakpoint
 
 - The slide buttons of a `TabList` (and the fade under them) are hidden on screens narrower than 1024px (below lg, the sm and md breakpoints and the phone), where the row is scrolled by touch or the wheel. From 1024px they are shown as before, for every size of the component. (The first version of this change hid them by component size; that is reverted.)

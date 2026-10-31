@@ -410,14 +410,15 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 
 /* Templates and themes */
 .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--baseui-spacing-5); margin-top: var(--baseui-spacing-5); }
-.tpl-card { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); padding: var(--baseui-spacing-3); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-3xl); color: inherit; text-decoration: none; }
+/* 12px of padding plus the 1px border: the thumbnail corner is the card corner minus 14 (D4) */
+.tpl-card { display: flex; flex-direction: column; gap: var(--baseui-spacing-2); padding: calc(var(--baseui-spacing-3) + 1px); border: 1px solid var(--baseui-Border-Primary); border-radius: var(--baseui-radius-3xl); color: inherit; text-decoration: none; }
 @media (hover: hover) { .tpl-card:hover { background: var(--baseui-Background-Transparent-Hover); } }
 .tpl-card:focus-visible { outline: var(--baseui-focus-outline-width) var(--baseui-focus-outline-style) var(--baseui-focus-outline-color); outline-offset: var(--baseui-focus-outline-offset); }
 .tpl-card__meta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--baseui-spacing-3); padding-inline: var(--baseui-spacing-1); }
 .tpl-card__title { font: var(--baseui-Typography-Text-16-Semi-Bold); }
 .tpl-card__cat { font: var(--baseui-Typography-Text-12-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
 .tpl-card__text { padding-inline: var(--baseui-spacing-1); padding-bottom: var(--baseui-spacing-1); font: var(--baseui-Typography-Text-14-Regular); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.tpl-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--baseui-radius-2xl); background: var(--baseui-Background-Secondary); }
+.tpl-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--baseui-radius-custom-10); background: var(--baseui-Background-Secondary); }
 .tpl-thumb iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; background: var(--baseui-Background-Primary); }
 .tpl-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--baseui-spacing-3); margin-bottom: var(--baseui-spacing-3); }
 .tpl-toolbar__hint { font: var(--baseui-Typography-Text-14-Regular); color: var(--baseui-Text-and-Icon-Secondary); }
