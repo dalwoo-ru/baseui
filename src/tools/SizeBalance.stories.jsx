@@ -18,7 +18,7 @@ export default {
 };
 
 const card = {
-  background: 'var(--baseui-Extensions-Background-Surface)',
+  background: 'var(--baseui-extensions-background-surface)',
   borderRadius: 16,
   padding: 16,
   display: 'flex',

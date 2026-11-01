@@ -23,11 +23,11 @@ const SECOND = 'A second paragraph follows after the paragraph spacing of this s
 function Scale() {
   const tokens = section('Typography', useTokens());
   if (!tokens) return <Loading />;
-  const paragraphs = Object.fromEntries(tokens.groups[0].tokens.filter((t) => t.name.startsWith('Typography-Paragraph-')).map((t) => [t.name.replace(/^Typography-Paragraph-/, ''), t.value]));
-  const styles = tokens.groups[0].tokens.filter((t) => /^Typography-(Header|Text)-/.test(t.name));
+  const paragraphs = Object.fromEntries(tokens.groups[0].tokens.filter((t) => t.name.startsWith('typography-paragraph-')).map((t) => [t.name.replace(/^typography-paragraph-/, ''), t.value]));
+  const styles = tokens.groups[0].tokens.filter((t) => /^typography-(header|text)-/.test(t.name));
   const groups = [
-    ['Headers', styles.filter((t) => t.name.startsWith('Typography-Header-')), HEADER_SETTING],
-    ['Text', styles.filter((t) => t.name.startsWith('Typography-Text-')), TEXT_SETTING],
+    ['Headers', styles.filter((t) => t.name.startsWith('typography-header-')), HEADER_SETTING],
+    ['Text', styles.filter((t) => t.name.startsWith('typography-text-')), TEXT_SETTING],
   ];
   return (
     <div className="type-page">
@@ -37,8 +37,8 @@ function Scale() {
           <div className="type-list">
             {list.map((t) => {
               const varName = `baseui-${t.name}`,
-                name = t.name.replace(/^Typography-/, ''),
-                paragraph = t.name.replace(/^Typography-(Text-)?/, '').split('-').slice(0, t.name.startsWith('Typography-Header-') ? 2 : 1).join('-');
+                name = t.name.replace(/^typography-/, ''),
+                paragraph = t.name.replace(/^typography-(text-)?/, '').split('-').slice(0, t.name.startsWith('typography-header-') ? 2 : 1).join('-');
               return (
                 <Collapsible
                   key={t.name}
@@ -55,14 +55,14 @@ function Scale() {
                     </span>
                   }
                 >
-                  <div className="type-setting" style={{ font: `var(--${varName})`, '--para': paragraph ? `var(--baseui-Typography-Paragraph-${paragraph})` : undefined }}>
+                  <div className="type-setting" style={{ font: `var(--${varName})`, '--para': paragraph ? `var(--baseui-typography-paragraph-${paragraph})` : undefined }}>
                     <p>{setting}</p>
                     {paragraph && <p>{title === 'Headers' ? SECOND_HEADER : SECOND}</p>}
                   </div>
                   <p className="type-token">
                     <code>{`var(--${varName})`}</code>
                     <code>{t.value}</code>
-                    {paragraph && <code>{`paragraph spacing var(--baseui-Typography-Paragraph-${paragraph}): ${paragraphs[paragraph]}`}</code>}
+                    {paragraph && <code>{`paragraph spacing var(--baseui-typography-paragraph-${paragraph}): ${paragraphs[paragraph]}`}</code>}
                   </p>
                 </Collapsible>
               );
@@ -78,7 +78,7 @@ export const Scale_ = {
   render: () => <Scale />,
   parameters: {
     docs: {
-      description: { story: 'Type styles `--baseui-Typography-*` from tokens.css, grouped into headers and text. Open a row to see a text set in that style' },
+      description: { story: 'Type styles `--baseui-typography-*` from tokens.css, grouped into headers and text. Open a row to see a text set in that style' },
       source: { originalSource: '<Typography />' },
     },
   },
@@ -86,7 +86,7 @@ export const Scale_ = {
 export { Scale_ as Scale };
 function Periods() {
   const defaults = AGENT_DEFAULTS.find((d) => d.id === 'punctuation');
-  const text = { margin: 0, font: 'var(--baseui-Typography-Text-16-Regular)' };
+  const text = { margin: 0, font: 'var(--baseui-typography-text-16-regular)' };
   return (
     <div className="type-page">
       <p className="doc-p">
@@ -139,28 +139,28 @@ export const __namedExportsOrder = ['Scale', 'TextColor', 'Periods'];
 
 function TextColor() {
   const defaults = AGENT_DEFAULTS.find((d) => d.id === 'typography');
-  const sample = { margin: 0, font: 'var(--baseui-Typography-Text-16-Regular)' };
-  const note = { margin: 'var(--baseui-spacing-1) 0 0', font: 'var(--baseui-Typography-Text-12-Regular)', color: 'var(--baseui-Text-and-Icon-Secondary)' };
+  const sample = { margin: 0, font: 'var(--baseui-typography-text-16-regular)' };
+  const note = { margin: 'var(--baseui-spacing-1) 0 0', font: 'var(--baseui-typography-text-12-regular)', color: 'var(--baseui-text-and-icon-secondary)' };
   return (
     <div className="type-page">
       <p className="doc-p">
-        The main text, what a person has to read, is set in <code>Text-and-Icon-Primary</code>. <code>Text-and-Icon-Secondary</code> is for supporting text: a caption, a hint, metadata, a timestamp, the helper line under a title. It has less contrast, so a paragraph set in it is harder to read, and when everything is quiet nothing leads. <code>Text-and-Icon-Disabled</code> is only for disabled controls
+        The main text, what a person has to read, is set in <code>text-and-icon-primary</code>. <code>text-and-icon-secondary</code> is for supporting text: a caption, a hint, metadata, a timestamp, the helper line under a title. It has less contrast, so a paragraph set in it is harder to read, and when everything is quiet nothing leads. <code>text-and-icon-disabled</code> is only for disabled controls
             </p>
       <div className="usage">
         <div className="usage__col usage__col--do">
           <h3>
             <BuiltinIcon name="success" size={20} aria-hidden="true" /> Do
           </h3>
-          <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)' }}>Your plan renews on 1 March</p>
-          <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Primary)' }}>You can change or cancel it at any time before then. We will send a receipt to your email after each payment</p>
+          <p style={{ ...sample, font: 'var(--baseui-typography-text-16-semi-bold)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, color: 'var(--baseui-text-and-icon-primary)' }}>You can change or cancel it at any time before then. We will send a receipt to your email after each payment</p>
           <p style={note}>Billed monthly · Visa ending in 4242</p>
         </div>
         <div className="usage__col usage__col--dont">
           <h3>
             <BuiltinIcon name="error" size={20} aria-hidden="true" /> Don&apos;t
           </h3>
-          <p style={{ ...sample, font: 'var(--baseui-Typography-Text-16-Semi-Bold)', color: 'var(--baseui-Text-and-Icon-Secondary)' }}>Your plan renews on 1 March</p>
-          <p style={{ ...sample, color: 'var(--baseui-Text-and-Icon-Secondary)' }} data-constitution-example="">
+          <p style={{ ...sample, font: 'var(--baseui-typography-text-16-semi-bold)', color: 'var(--baseui-text-and-icon-secondary)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, color: 'var(--baseui-text-and-icon-secondary)' }} data-constitution-example="">
                       You can change or cancel it at any time before then. We will send a receipt to your email after each payment
                     </p>
           <p style={note}>Billed monthly · Visa ending in 4242</p>
@@ -180,7 +180,7 @@ export const TextColor_ = {
   parameters: {
     docs: {
       description: { story: 'Primary for the main text, Secondary only for supporting text' },
-      source: { originalSource: '<p style={{ color: "var(--baseui-Text-and-Icon-Primary)" }}>…</p>' },
+      source: { originalSource: '<p style={{ color: "var(--baseui-text-and-icon-primary)" }}>…</p>' },
     },
   },
 };

@@ -110,9 +110,11 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 
 ## Tokens
 
+Every custom property is `--baseui-` plus lowercase kebab-case, with no exceptions and no aliases; `tests/token-names.test.js` fails on a capital letter and on a `var(--baseui-…)` that nothing defines.
+
 | Group | Names |
 |---|---|
-| Color | baseui names: `Text-and-Icon-*`, `Background-*`, `Border-*`, `Accent-Colors-*`, `Extensions-*` |
+| Color | `text-and-icon-*`, `background-*`, `border-*`, `accent-colors-*`, `extensions-*` (the roles of the Figma library, in kebab-case: `extensions-text-and-icon-on-color`) |
 | Spacing | `spacing-0, 0-5, 1 … 20`: 1 gap = 4px, a token is its number of gaps (`spacing-4` is 16px) |
 | Radius | Tailwind's names: `radius-none · sm · md · lg · xl · 2xl · 3xl · 4xl · full` (4, 6, 8, 12, 16, 24, 32px), plus the custom radii `radius-custom-10 · 14 · 20 · 28`: agents do not use them by default, only on request or to keep corners concentric (see Foundations / Radius) |
 | Shadow | `shadow-sm · md · lg` |
@@ -120,7 +122,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 | Motion | `duration-150 · 300 · 500` (0 when motion is off), `ease-in · out · in-out` (Tailwind's curves) |
 | Z-index | `z-index-10 … 50` |
 | Breakpoints | `breakpoint-sm · md · lg · xl · 2xl` (640, 768, 1024, 1280, 1536px): mobile below md, sheets below xl |
-| Typography | `Typography-Text-*`, `Typography-Header-*` |
+| Typography | `typography-text-*`, `typography-header-*` (a `font` shorthand each), `typography-paragraph-*` |
 
 ## Conventions
 

@@ -34,8 +34,8 @@ export const Box = ({ children, style }) => (
     style={{
       padding: 'var(--baseui-spacing-3) var(--baseui-spacing-4)',
       borderRadius: 'var(--baseui-radius-xl)',
-      background: 'var(--baseui-Background-Secondary)',
-      font: 'var(--baseui-Typography-Text-14-Regular)',
+      background: 'var(--baseui-background-secondary)',
+      font: 'var(--baseui-typography-text-14-regular)',
       ...style,
     }}
   >
@@ -61,15 +61,15 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
     height,
     borderRadius: 'var(--baseui-radius-3xl, 24px)',
     overflow: 'hidden',
-    background: 'var(--baseui-Background-Primary)',
+    background: 'var(--baseui-background-primary)',
   };
   const content = {
     flex: 1,
     margin: '0 var(--baseui-spacing-2)',
     padding: 'var(--baseui-spacing-4)',
     borderRadius: 'var(--baseui-radius-2xl, 16px)',
-    background: 'var(--baseui-Background-Secondary)',
-    font: 'var(--baseui-Typography-Text-14-Regular)',
+    background: 'var(--baseui-background-secondary)',
+    font: 'var(--baseui-typography-text-14-regular)',
   };
   if (!overlay)
     return (
@@ -79,10 +79,10 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
         {bottom}
       </div>
     );
-  const blob = (x, y, c) => `radial-gradient(circle at ${x}% ${y}%, var(--baseui-Accent-Colors-${c}) 0, transparent 38%)`;
+  const blob = (x, y, c) => `radial-gradient(circle at ${x}% ${y}%, var(--baseui-accent-colors-${c}) 0, transparent 38%)`;
   return (
     <div
-      style={{ ...frame, background: `${blob(15, 30, 'Blue-Light')}, ${blob(85, 55, 'Pink')}, ${blob(40, 95, 'Orange')}, var(--baseui-Background-Secondary)` }}
+      style={{ ...frame, background: `${blob(15, 30, 'Blue-Light')}, ${blob(85, 55, 'Pink')}, ${blob(40, 95, 'Orange')}, var(--baseui-background-secondary)` }}
     >
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 }}>{top}</div>
       <div
@@ -90,8 +90,8 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
           flex: 1,
           padding: 'var(--baseui-spacing-4)',
           paddingTop: 72,
-          font: 'var(--baseui-Typography-Text-14-Regular)',
-          color: 'var(--baseui-Text-and-Icon-Primary)',
+          font: 'var(--baseui-typography-text-14-regular)',
+          color: 'var(--baseui-text-and-icon-primary)',
         }}
       >
         {children}

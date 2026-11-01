@@ -3,8 +3,8 @@
 
 const BRANDS = {
   default: null,
-  blue: 'var(--baseui-Accent-Colors-Blue)', green: 'var(--baseui-Accent-Colors-Green)', pink: 'var(--baseui-Accent-Colors-Pink)', orange: 'var(--baseui-Accent-Colors-Orange)',
-  red: 'var(--baseui-Accent-Colors-Red)', 'blue-light': 'var(--baseui-Accent-Colors-Blue-Light)', 'green-light': 'var(--baseui-Accent-Colors-Green-Light)',
+  blue: 'var(--baseui-accent-colors-blue)', green: 'var(--baseui-accent-colors-green)', pink: 'var(--baseui-accent-colors-pink)', orange: 'var(--baseui-accent-colors-orange)',
+  red: 'var(--baseui-accent-colors-red)', 'blue-light': 'var(--baseui-accent-colors-blue-light)', 'green-light': 'var(--baseui-accent-colors-green-light)',
 };
 export const BRAND_OPTIONS = [...Object.keys(BRANDS), 'custom'];
 
@@ -53,7 +53,7 @@ const loadFont = (name, weights) => {
 };
 const family = (name, weights) => (weights == null ? GEIST : `"${name}", system-ui, -apple-system, "Segoe UI", sans-serif`);
 
-// White or near-black text, whichever reads better on the brand color: it becomes Extensions-Text-and-Icon-OnBrand.
+// White or near-black text, whichever reads better on the brand color: it becomes extensions-text-and-icon-on-brand.
 function onColor(css) {
   const probe = document.createElement('span');
   probe.style.color = css; document.body.append(probe);
@@ -68,9 +68,9 @@ export function applyTheme(t) {
   const set = (k, v) => (v == null ? root.style.removeProperty(k) : root.style.setProperty(k, v));
   delete root.dataset.pack;
   const brand = t.brand === 'custom' ? t.brandColor : BRANDS[t.brand];
-  set('--baseui-Background-Brand', brand);
-  set('--baseui-Background-Brand-Hover', brand && `color-mix(in srgb, ${brand} 88%, black)`);
-  set('--baseui-Extensions-Text-and-Icon-OnBrand', brand && onColor(brand));
+  set('--baseui-background-brand', brand);
+  set('--baseui-background-brand-hover', brand && `color-mix(in srgb, ${brand} 88%, black)`);
+  set('--baseui-extensions-text-and-icon-on-brand', brand && onColor(brand));
   root.dataset.shape = t.shape;
   const k = t.radius / DEFAULT.radius;
   // the radius tokens follow --baseui-radius-scale in CSS; a browser without round() gets every value set here
@@ -79,8 +79,8 @@ export function applyTheme(t) {
   for (const [name, n] of RADII) set(`--baseui-radius-${name}`, scaled || k === 1 ? null : `${Math.round(Number(n) * k * 2) / 2}px`);
   const head = HEADLINE_FONTS[t.headingFont], text = TEXT_FONTS[t.textFont];
   loadFont(t.headingFont, head); loadFont(t.textFont, text);
-  set('--baseui-Typography-Headline-Font-Family', family(t.headingFont, head));
-  set('--baseui-Typography-Font-Family', family(t.textFont, text));
+  set('--baseui-typography-headline-font-family', family(t.headingFont, head));
+  set('--baseui-typography-font-family', family(t.textFont, text));
   root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass === 'dropdowns' ? 'dropdowns' : t.glass ? 'on' : 'off';
 }
 

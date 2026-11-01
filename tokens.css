@@ -15,115 +15,115 @@
   color-scheme: light;
 
   /* Text and Icon */
-  --baseui-Text-and-Icon-Primary: #171717;
-  --baseui-Text-and-Icon-Secondary: #5f6877;
-  --baseui-Text-and-Icon-Disabled: #babfca;
-  --baseui-Text-and-Icon-Accent: #575df6;
+  --baseui-text-and-icon-primary: #171717;
+  --baseui-text-and-icon-secondary: #5f6877;
+  --baseui-text-and-icon-disabled: #babfca;
+  --baseui-text-and-icon-accent: #575df6;
 
   /* Background */
-  --baseui-Background-Primary: #ffffff;
-  --baseui-Background-Secondary: #eff2f6;
-  --baseui-Background-Tertiary: #d4dae2;
-  --baseui-Background-Disabled: #f0f0f0;
-  --baseui-Background-Accent: #575df6;
-  --baseui-Background-Brand: #171717;
+  --baseui-background-primary: #ffffff;
+  --baseui-background-secondary: #eff2f6;
+  --baseui-background-tertiary: #d4dae2;
+  --baseui-background-disabled: #f0f0f0;
+  --baseui-background-accent: #575df6;
+  --baseui-background-brand: #171717;
 
   /* Border */
-  --baseui-Border-Primary: #e0e2e6;
-  --baseui-Border-Accent: #ccd4e1;
-  --baseui-Border-Disabled: #dfe0e2;
+  --baseui-border-primary: #e0e2e6;
+  --baseui-border-accent: #ccd4e1;
+  --baseui-border-disabled: #dfe0e2;
 
   /* Accent Colors */
-  --baseui-Accent-Colors-Green-Light: #bbfb60;
-  --baseui-Accent-Colors-Pink: #ef9ffa;
-  --baseui-Accent-Colors-Blue: #575df6;
-  --baseui-Accent-Colors-Green: #53b67d;
-  --baseui-Accent-Colors-Orange: #f5ba44;
-  --baseui-Accent-Colors-Blue-Light: #8abafa;
-  --baseui-Accent-Colors-Red: #e8634c;
+  --baseui-accent-colors-green-light: #bbfb60;
+  --baseui-accent-colors-pink: #ef9ffa;
+  --baseui-accent-colors-blue: #575df6;
+  --baseui-accent-colors-green: #53b67d;
+  --baseui-accent-colors-orange: #f5ba44;
+  --baseui-accent-colors-blue-light: #8abafa;
+  --baseui-accent-colors-red: #e8634c;
 
   /* Extensions / Text and Icon */
-  --baseui-Extensions-Text-and-Icon-Error: #e8634c;
-  --baseui-Extensions-Text-and-Icon-Warning: #f5ba44;
-  --baseui-Extensions-Text-and-Icon-Success: #44cf5e;
-  --baseui-Extensions-Text-and-Icon-AlwaysDark: #171717;
-  --baseui-Extensions-Text-and-Icon-AlwaysLight: #ffffff;
-  --baseui-Extensions-Text-and-Icon-OnColor: #ffffff;
-  --baseui-Extensions-Text-and-Icon-OnBrand: #ffffff;
+  --baseui-extensions-text-and-icon-error: #e8634c;
+  --baseui-extensions-text-and-icon-warning: #f5ba44;
+  --baseui-extensions-text-and-icon-success: #44cf5e;
+  --baseui-extensions-text-and-icon-always-dark: #171717;
+  --baseui-extensions-text-and-icon-always-light: #ffffff;
+  --baseui-extensions-text-and-icon-on-color: #ffffff;
+  --baseui-extensions-text-and-icon-on-brand: #ffffff;
 
   /* Extensions / Background */
-  --baseui-Extensions-Background-Surface: #ffffff;
-  --baseui-Extensions-Background-InversePrimary: #171717;
-  --baseui-Extensions-Background-OverlayDark: rgba(0, 0, 0, 0.5);
-  --baseui-Extensions-Background-OverlayLight: rgba(255, 255, 255, 0.7);
-  --baseui-Extensions-Background-AlwaysDark: #171717;
-  --baseui-Extensions-Background-AlwaysLight: #ffffff;
-  --baseui-Extensions-Background-Error: #e8634c;
-  --baseui-Extensions-Background-Warning: #f5ba44;
-  --baseui-Extensions-Background-Success: #44cf5e;
-  --baseui-Extensions-Background-LightSuccess: #dff7e3;
-  --baseui-Extensions-Background-LightAccent: #e7e8fe;
-  --baseui-Extensions-Background-LightError: #f9d8d2;
-  --baseui-Extensions-Background-LightWarning: #fbe2b2;
+  --baseui-extensions-background-surface: #ffffff;
+  --baseui-extensions-background-inverse-primary: #171717;
+  --baseui-extensions-background-overlay-dark: rgba(0, 0, 0, 0.5);
+  --baseui-extensions-background-overlay-light: rgba(255, 255, 255, 0.7);
+  --baseui-extensions-background-always-dark: #171717;
+  --baseui-extensions-background-always-light: #ffffff;
+  --baseui-extensions-background-error: #e8634c;
+  --baseui-extensions-background-warning: #f5ba44;
+  --baseui-extensions-background-success: #44cf5e;
+  --baseui-extensions-background-light-success: #dff7e3;
+  --baseui-extensions-background-light-accent: #e7e8fe;
+  --baseui-extensions-background-light-error: #f9d8d2;
+  --baseui-extensions-background-light-warning: #fbe2b2;
 
   /* Extensions / Border */
-  --baseui-Extensions-Border-Selected: #171717;
-  --baseui-Extensions-Border-SelectedAlwaysDark: #171717;
-  --baseui-Extensions-Border-SelectedAlwaysLight: #ffffff;
-  --baseui-Extensions-Border-Accent: #575df6;
-  --baseui-Extensions-Border-Error: #e8634c;
-  --baseui-Extensions-Border-Warning: #f5ba44;
-  --baseui-Extensions-Border-Success: #44cf5e;
+  --baseui-extensions-border-selected: #171717;
+  --baseui-extensions-border-selected-always-dark: #171717;
+  --baseui-extensions-border-selected-always-light: #ffffff;
+  --baseui-extensions-border-accent: #575df6;
+  --baseui-extensions-border-error: #e8634c;
+  --baseui-extensions-border-warning: #f5ba44;
+  --baseui-extensions-border-success: #44cf5e;
 
   /* Hover */
-  --baseui-Background-Primary-Hover: #f5f7fa;
-  --baseui-Background-Secondary-Hover: #e5e9ef;
-  --baseui-Background-Tertiary-Hover: #c8cfd9;
-  --baseui-Background-Accent-Hover: #4b51ec;
-  --baseui-Background-Brand-Hover: #3b3b3b;
-  --baseui-Background-Transparent-Hover: rgba(88, 122, 172, 0.06);
-  --baseui-Extensions-Background-Surface-Hover: #f5f7fa;
-  --baseui-Extensions-Background-Error-Hover: #d9523b;
-  --baseui-Extensions-Background-Warning-Hover: #e7a92c;
-  --baseui-Extensions-Background-Success-Hover: #37bd51;
-  --baseui-Extensions-Background-LightAccent-Hover: #dcdefd;
-  --baseui-Text-and-Icon-Primary-Hover: #2c2c2c;
-  --baseui-Text-and-Icon-Secondary-Hover: #464f5d;
-  --baseui-Extensions-Text-and-Icon-OnColor-Hover: #e1e1e1;
-  --baseui-Extensions-Text-and-Icon-OnBrand-Hover: #e1e1e1;
-  --baseui-Text-and-Icon-Disabled-Hover: #9ea3ad;
-  --baseui-Text-and-Icon-Accent-Hover: #423ed6;
-  --baseui-Background-Disabled-Hover: #e3e3e3;
-  --baseui-Border-Primary-Hover: #c9cbcf;
-  --baseui-Border-Accent-Hover: #b6bdca;
-  --baseui-Border-Disabled-Hover: #c8c9cb;
-  --baseui-Accent-Colors-Green-Light-Hover: #aeed51;
-  --baseui-Accent-Colors-Pink-Hover: #db8ce6;
-  --baseui-Accent-Colors-Blue-Hover: #4949e1;
-  --baseui-Accent-Colors-Green-Hover: #3ea36b;
-  --baseui-Accent-Colors-Orange-Hover: #e1a72a;
-  --baseui-Accent-Colors-Blue-Light-Hover: #78a7e6;
-  --baseui-Accent-Colors-Red-Hover: #d3503a;
-  --baseui-Extensions-Text-and-Icon-Error-Hover: #c84630;
-  --baseui-Extensions-Text-and-Icon-Warning-Hover: #d79d19;
-  --baseui-Extensions-Text-and-Icon-Success-Hover: #15b241;
-  --baseui-Extensions-Text-and-Icon-AlwaysDark-Hover: #2c2c2c;
-  --baseui-Extensions-Text-and-Icon-AlwaysLight-Hover: #e1e1e1;
-  --baseui-Extensions-Background-InversePrimary-Hover: #252525;
-  --baseui-Extensions-Background-OverlayDark-Hover: rgba(0, 0, 0, 0.6);
-  --baseui-Extensions-Background-OverlayLight-Hover: rgba(255, 255, 255, 0.8);
-  --baseui-Extensions-Background-AlwaysDark-Hover: #252525;
-  --baseui-Extensions-Background-AlwaysLight-Hover: #f2f2f2;
-  --baseui-Extensions-Background-LightSuccess-Hover: #d2ead6;
-  --baseui-Extensions-Background-LightError-Hover: #eccbc5;
-  --baseui-Extensions-Background-LightWarning-Hover: #eed5a5;
-  --baseui-Extensions-Border-Selected-Hover: #272727;
-  --baseui-Extensions-Border-SelectedAlwaysDark-Hover: #272727;
-  --baseui-Extensions-Border-SelectedAlwaysLight-Hover: #e8e8e8;
-  --baseui-Extensions-Border-Accent-Hover: #4645dd;
-  --baseui-Extensions-Border-Error-Hover: #cf4c37;
-  --baseui-Extensions-Border-Warning-Hover: #dea425;
-  --baseui-Extensions-Border-Success-Hover: #23b847;
+  --baseui-background-primary-hover: #f5f7fa;
+  --baseui-background-secondary-hover: #e5e9ef;
+  --baseui-background-tertiary-hover: #c8cfd9;
+  --baseui-background-accent-hover: #4b51ec;
+  --baseui-background-brand-hover: #3b3b3b;
+  --baseui-background-transparent-hover: rgba(88, 122, 172, 0.06);
+  --baseui-extensions-background-surface-hover: #f5f7fa;
+  --baseui-extensions-background-error-hover: #d9523b;
+  --baseui-extensions-background-warning-hover: #e7a92c;
+  --baseui-extensions-background-success-hover: #37bd51;
+  --baseui-extensions-background-light-accent-hover: #dcdefd;
+  --baseui-text-and-icon-primary-hover: #2c2c2c;
+  --baseui-text-and-icon-secondary-hover: #464f5d;
+  --baseui-extensions-text-and-icon-on-color-hover: #e1e1e1;
+  --baseui-extensions-text-and-icon-on-brand-hover: #e1e1e1;
+  --baseui-text-and-icon-disabled-hover: #9ea3ad;
+  --baseui-text-and-icon-accent-hover: #423ed6;
+  --baseui-background-disabled-hover: #e3e3e3;
+  --baseui-border-primary-hover: #c9cbcf;
+  --baseui-border-accent-hover: #b6bdca;
+  --baseui-border-disabled-hover: #c8c9cb;
+  --baseui-accent-colors-green-light-hover: #aeed51;
+  --baseui-accent-colors-pink-hover: #db8ce6;
+  --baseui-accent-colors-blue-hover: #4949e1;
+  --baseui-accent-colors-green-hover: #3ea36b;
+  --baseui-accent-colors-orange-hover: #e1a72a;
+  --baseui-accent-colors-blue-light-hover: #78a7e6;
+  --baseui-accent-colors-red-hover: #d3503a;
+  --baseui-extensions-text-and-icon-error-hover: #c84630;
+  --baseui-extensions-text-and-icon-warning-hover: #d79d19;
+  --baseui-extensions-text-and-icon-success-hover: #15b241;
+  --baseui-extensions-text-and-icon-always-dark-hover: #2c2c2c;
+  --baseui-extensions-text-and-icon-always-light-hover: #e1e1e1;
+  --baseui-extensions-background-inverse-primary-hover: #252525;
+  --baseui-extensions-background-overlay-dark-hover: rgba(0, 0, 0, 0.6);
+  --baseui-extensions-background-overlay-light-hover: rgba(255, 255, 255, 0.8);
+  --baseui-extensions-background-always-dark-hover: #252525;
+  --baseui-extensions-background-always-light-hover: #f2f2f2;
+  --baseui-extensions-background-light-success-hover: #d2ead6;
+  --baseui-extensions-background-light-error-hover: #eccbc5;
+  --baseui-extensions-background-light-warning-hover: #eed5a5;
+  --baseui-extensions-border-selected-hover: #272727;
+  --baseui-extensions-border-selected-always-dark-hover: #272727;
+  --baseui-extensions-border-selected-always-light-hover: #e8e8e8;
+  --baseui-extensions-border-accent-hover: #4645dd;
+  --baseui-extensions-border-error-hover: #cf4c37;
+  --baseui-extensions-border-warning-hover: #dea425;
+  --baseui-extensions-border-success-hover: #23b847;
 
 }
 
@@ -131,115 +131,115 @@
   color-scheme: dark;
 
   /* Text and Icon */
-  --baseui-Text-and-Icon-Primary: #ffffff;
-  --baseui-Text-and-Icon-Secondary: #999999;
-  --baseui-Text-and-Icon-Disabled: #7a7a7a;
-  --baseui-Text-and-Icon-Accent: #575df6;
+  --baseui-text-and-icon-primary: #ffffff;
+  --baseui-text-and-icon-secondary: #999999;
+  --baseui-text-and-icon-disabled: #7a7a7a;
+  --baseui-text-and-icon-accent: #575df6;
 
   /* Background */
-  --baseui-Background-Primary: #171717;
-  --baseui-Background-Secondary: #2e2e2e;
-  --baseui-Background-Tertiary: #373737;
-  --baseui-Background-Disabled: #454545;
-  --baseui-Background-Accent: #575df6;
-  --baseui-Background-Brand: #ffffff;
+  --baseui-background-primary: #171717;
+  --baseui-background-secondary: #2e2e2e;
+  --baseui-background-tertiary: #373737;
+  --baseui-background-disabled: #454545;
+  --baseui-background-accent: #575df6;
+  --baseui-background-brand: #ffffff;
 
   /* Border */
-  --baseui-Border-Primary: #383838;
-  --baseui-Border-Accent: #5a5a5a;
-  --baseui-Border-Disabled: #404040;
+  --baseui-border-primary: #383838;
+  --baseui-border-accent: #5a5a5a;
+  --baseui-border-disabled: #404040;
 
   /* Accent Colors */
-  --baseui-Accent-Colors-Green-Light: #bbfb60;
-  --baseui-Accent-Colors-Pink: #ef9ffa;
-  --baseui-Accent-Colors-Blue: #575df6;
-  --baseui-Accent-Colors-Green: #53b67d;
-  --baseui-Accent-Colors-Orange: #f5ba44;
-  --baseui-Accent-Colors-Blue-Light: #8abafa;
-  --baseui-Accent-Colors-Red: #e8634c;
+  --baseui-accent-colors-green-light: #bbfb60;
+  --baseui-accent-colors-pink: #ef9ffa;
+  --baseui-accent-colors-blue: #575df6;
+  --baseui-accent-colors-green: #53b67d;
+  --baseui-accent-colors-orange: #f5ba44;
+  --baseui-accent-colors-blue-light: #8abafa;
+  --baseui-accent-colors-red: #e8634c;
 
   /* Extensions / Text and Icon */
-  --baseui-Extensions-Text-and-Icon-Error: #e8634c;
-  --baseui-Extensions-Text-and-Icon-Warning: #f5ba44;
-  --baseui-Extensions-Text-and-Icon-Success: #44cf5e;
-  --baseui-Extensions-Text-and-Icon-AlwaysDark: #171717;
-  --baseui-Extensions-Text-and-Icon-AlwaysLight: #ffffff;
-  --baseui-Extensions-Text-and-Icon-OnColor: #171717;
-  --baseui-Extensions-Text-and-Icon-OnBrand: #171717;
+  --baseui-extensions-text-and-icon-error: #e8634c;
+  --baseui-extensions-text-and-icon-warning: #f5ba44;
+  --baseui-extensions-text-and-icon-success: #44cf5e;
+  --baseui-extensions-text-and-icon-always-dark: #171717;
+  --baseui-extensions-text-and-icon-always-light: #ffffff;
+  --baseui-extensions-text-and-icon-on-color: #171717;
+  --baseui-extensions-text-and-icon-on-brand: #171717;
 
   /* Extensions / Background */
-  --baseui-Extensions-Background-Surface: #222222;
-  --baseui-Extensions-Background-InversePrimary: #ffffff;
-  --baseui-Extensions-Background-OverlayDark: rgba(0, 0, 0, 0.7);
-  --baseui-Extensions-Background-OverlayLight: rgba(23, 23, 23, 0.7);
-  --baseui-Extensions-Background-AlwaysDark: #171717;
-  --baseui-Extensions-Background-AlwaysLight: #ffffff;
-  --baseui-Extensions-Background-Error: #e8634c;
-  --baseui-Extensions-Background-Warning: #f5ba44;
-  --baseui-Extensions-Background-Success: #44cf5e;
-  --baseui-Extensions-Background-LightSuccess: #114119;
-  --baseui-Extensions-Background-LightAccent: #24276a;
-  --baseui-Extensions-Background-LightError: #51150a;
-  --baseui-Extensions-Background-LightWarning: #503806;
+  --baseui-extensions-background-surface: #222222;
+  --baseui-extensions-background-inverse-primary: #ffffff;
+  --baseui-extensions-background-overlay-dark: rgba(0, 0, 0, 0.7);
+  --baseui-extensions-background-overlay-light: rgba(23, 23, 23, 0.7);
+  --baseui-extensions-background-always-dark: #171717;
+  --baseui-extensions-background-always-light: #ffffff;
+  --baseui-extensions-background-error: #e8634c;
+  --baseui-extensions-background-warning: #f5ba44;
+  --baseui-extensions-background-success: #44cf5e;
+  --baseui-extensions-background-light-success: #114119;
+  --baseui-extensions-background-light-accent: #24276a;
+  --baseui-extensions-background-light-error: #51150a;
+  --baseui-extensions-background-light-warning: #503806;
 
   /* Extensions / Border */
-  --baseui-Extensions-Border-Selected: #ffffff;
-  --baseui-Extensions-Border-SelectedAlwaysDark: #171717;
-  --baseui-Extensions-Border-SelectedAlwaysLight: #ffffff;
-  --baseui-Extensions-Border-Accent: #575df6;
-  --baseui-Extensions-Border-Error: #e8634c;
-  --baseui-Extensions-Border-Warning: #f5ba44;
-  --baseui-Extensions-Border-Success: #44cf5e;
+  --baseui-extensions-border-selected: #ffffff;
+  --baseui-extensions-border-selected-always-dark: #171717;
+  --baseui-extensions-border-selected-always-light: #ffffff;
+  --baseui-extensions-border-accent: #575df6;
+  --baseui-extensions-border-error: #e8634c;
+  --baseui-extensions-border-warning: #f5ba44;
+  --baseui-extensions-border-success: #44cf5e;
 
   /* Hover */
-  --baseui-Background-Primary-Hover: #232323;
-  --baseui-Background-Secondary-Hover: #3a3a3a;
-  --baseui-Background-Tertiary-Hover: #444444;
-  --baseui-Background-Accent-Hover: #6a6ff8;
-  --baseui-Background-Brand-Hover: #e0e0e0;
-  --baseui-Background-Transparent-Hover: rgba(255, 255, 255, 0.05);
-  --baseui-Extensions-Background-Surface-Hover: #2b2b2b;
-  --baseui-Extensions-Background-Error-Hover: #ee7561;
-  --baseui-Extensions-Background-Warning-Hover: #f8c866;
-  --baseui-Extensions-Background-Success-Hover: #5bda73;
-  --baseui-Extensions-Background-LightAccent-Hover: #2d3180;
-  --baseui-Text-and-Icon-Primary-Hover: #e1e1e1;
-  --baseui-Text-and-Icon-Secondary-Hover: #b5b5b5;
-  --baseui-Extensions-Text-and-Icon-OnColor-Hover: #2c2c2c;
-  --baseui-Extensions-Text-and-Icon-OnBrand-Hover: #2c2c2c;
-  --baseui-Text-and-Icon-Disabled-Hover: #959595;
-  --baseui-Text-and-Icon-Accent-Hover: #7383fc;
-  --baseui-Background-Disabled-Hover: #555555;
-  --baseui-Border-Primary-Hover: #4a4a4a;
-  --baseui-Border-Accent-Hover: #6a6a6a;
-  --baseui-Border-Disabled-Hover: #505050;
-  --baseui-Accent-Colors-Green-Light-Hover: #aeed51;
-  --baseui-Accent-Colors-Pink-Hover: #db8ce6;
-  --baseui-Accent-Colors-Blue-Hover: #4949e1;
-  --baseui-Accent-Colors-Green-Hover: #3ea36b;
-  --baseui-Accent-Colors-Orange-Hover: #e1a72a;
-  --baseui-Accent-Colors-Blue-Light-Hover: #78a7e6;
-  --baseui-Accent-Colors-Red-Hover: #d3503a;
-  --baseui-Extensions-Text-and-Icon-Error-Hover: #fe8871;
-  --baseui-Extensions-Text-and-Icon-Warning-Hover: #d79d19;
-  --baseui-Extensions-Text-and-Icon-Success-Hover: #15b241;
-  --baseui-Extensions-Text-and-Icon-AlwaysDark-Hover: #2c2c2c;
-  --baseui-Extensions-Text-and-Icon-AlwaysLight-Hover: #e1e1e1;
-  --baseui-Extensions-Background-InversePrimary-Hover: #f2f2f2;
-  --baseui-Extensions-Background-OverlayDark-Hover: rgba(0, 0, 0, 0.8);
-  --baseui-Extensions-Background-OverlayLight-Hover: rgba(23, 23, 23, 0.8);
-  --baseui-Extensions-Background-AlwaysDark-Hover: #252525;
-  --baseui-Extensions-Background-AlwaysLight-Hover: #f2f2f2;
-  --baseui-Extensions-Background-LightSuccess-Hover: #235129;
-  --baseui-Extensions-Background-LightError-Hover: #63261a;
-  --baseui-Extensions-Background-LightWarning-Hover: #634508;
-  --baseui-Extensions-Border-Selected-Hover: #e8e8e8;
-  --baseui-Extensions-Border-SelectedAlwaysDark-Hover: #272727;
-  --baseui-Extensions-Border-SelectedAlwaysLight-Hover: #e8e8e8;
-  --baseui-Extensions-Border-Accent-Hover: #6c7aff;
-  --baseui-Extensions-Border-Error-Hover: #fd7d65;
-  --baseui-Extensions-Border-Warning-Hover: #dea425;
-  --baseui-Extensions-Border-Success-Hover: #23b847;
+  --baseui-background-primary-hover: #232323;
+  --baseui-background-secondary-hover: #3a3a3a;
+  --baseui-background-tertiary-hover: #444444;
+  --baseui-background-accent-hover: #6a6ff8;
+  --baseui-background-brand-hover: #e0e0e0;
+  --baseui-background-transparent-hover: rgba(255, 255, 255, 0.05);
+  --baseui-extensions-background-surface-hover: #2b2b2b;
+  --baseui-extensions-background-error-hover: #ee7561;
+  --baseui-extensions-background-warning-hover: #f8c866;
+  --baseui-extensions-background-success-hover: #5bda73;
+  --baseui-extensions-background-light-accent-hover: #2d3180;
+  --baseui-text-and-icon-primary-hover: #e1e1e1;
+  --baseui-text-and-icon-secondary-hover: #b5b5b5;
+  --baseui-extensions-text-and-icon-on-color-hover: #2c2c2c;
+  --baseui-extensions-text-and-icon-on-brand-hover: #2c2c2c;
+  --baseui-text-and-icon-disabled-hover: #959595;
+  --baseui-text-and-icon-accent-hover: #7383fc;
+  --baseui-background-disabled-hover: #555555;
+  --baseui-border-primary-hover: #4a4a4a;
+  --baseui-border-accent-hover: #6a6a6a;
+  --baseui-border-disabled-hover: #505050;
+  --baseui-accent-colors-green-light-hover: #aeed51;
+  --baseui-accent-colors-pink-hover: #db8ce6;
+  --baseui-accent-colors-blue-hover: #4949e1;
+  --baseui-accent-colors-green-hover: #3ea36b;
+  --baseui-accent-colors-orange-hover: #e1a72a;
+  --baseui-accent-colors-blue-light-hover: #78a7e6;
+  --baseui-accent-colors-red-hover: #d3503a;
+  --baseui-extensions-text-and-icon-error-hover: #fe8871;
+  --baseui-extensions-text-and-icon-warning-hover: #d79d19;
+  --baseui-extensions-text-and-icon-success-hover: #15b241;
+  --baseui-extensions-text-and-icon-always-dark-hover: #2c2c2c;
+  --baseui-extensions-text-and-icon-always-light-hover: #e1e1e1;
+  --baseui-extensions-background-inverse-primary-hover: #f2f2f2;
+  --baseui-extensions-background-overlay-dark-hover: rgba(0, 0, 0, 0.8);
+  --baseui-extensions-background-overlay-light-hover: rgba(23, 23, 23, 0.8);
+  --baseui-extensions-background-always-dark-hover: #252525;
+  --baseui-extensions-background-always-light-hover: #f2f2f2;
+  --baseui-extensions-background-light-success-hover: #235129;
+  --baseui-extensions-background-light-error-hover: #63261a;
+  --baseui-extensions-background-light-warning-hover: #634508;
+  --baseui-extensions-border-selected-hover: #e8e8e8;
+  --baseui-extensions-border-selected-always-dark-hover: #272727;
+  --baseui-extensions-border-selected-always-light-hover: #e8e8e8;
+  --baseui-extensions-border-accent-hover: #6c7aff;
+  --baseui-extensions-border-error-hover: #fd7d65;
+  --baseui-extensions-border-warning-hover: #dea425;
+  --baseui-extensions-border-success-hover: #23b847;
 
 }
 
@@ -249,22 +249,22 @@
  * They only point at the colors above, so they follow the theme (also a nested [data-theme]). */
 :root,
 [data-theme] {
-  --baseui-surface: var(--baseui-Background-Primary);
-  --baseui-on-surface: var(--baseui-Text-and-Icon-Primary);
-  --baseui-on-surface-muted: var(--baseui-Text-and-Icon-Secondary);
-  --baseui-muted: var(--baseui-Background-Secondary);
-  --baseui-on-muted: var(--baseui-Text-and-Icon-Primary);
-  --baseui-popover: var(--baseui-Extensions-Background-Surface);
-  --baseui-on-popover: var(--baseui-Text-and-Icon-Primary);
-  --baseui-accent: var(--baseui-Background-Accent);
-  --baseui-on-accent: var(--baseui-Extensions-Text-and-Icon-OnColor);
-  --baseui-brand: var(--baseui-Background-Brand);
-  --baseui-on-brand: var(--baseui-Extensions-Text-and-Icon-OnBrand);
-  --baseui-destructive: var(--baseui-Extensions-Background-Error);
-  --baseui-on-destructive: var(--baseui-Extensions-Text-and-Icon-OnColor);
-  --baseui-border: var(--baseui-Border-Primary);
-  --baseui-disabled: var(--baseui-Background-Disabled);
-  --baseui-on-disabled: var(--baseui-Text-and-Icon-Disabled);
+  --baseui-surface: var(--baseui-background-primary);
+  --baseui-on-surface: var(--baseui-text-and-icon-primary);
+  --baseui-on-surface-muted: var(--baseui-text-and-icon-secondary);
+  --baseui-muted: var(--baseui-background-secondary);
+  --baseui-on-muted: var(--baseui-text-and-icon-primary);
+  --baseui-popover: var(--baseui-extensions-background-surface);
+  --baseui-on-popover: var(--baseui-text-and-icon-primary);
+  --baseui-accent: var(--baseui-background-accent);
+  --baseui-on-accent: var(--baseui-extensions-text-and-icon-on-color);
+  --baseui-brand: var(--baseui-background-brand);
+  --baseui-on-brand: var(--baseui-extensions-text-and-icon-on-brand);
+  --baseui-destructive: var(--baseui-extensions-background-error);
+  --baseui-on-destructive: var(--baseui-extensions-text-and-icon-on-color);
+  --baseui-border: var(--baseui-border-primary);
+  --baseui-disabled: var(--baseui-background-disabled);
+  --baseui-on-disabled: var(--baseui-text-and-icon-disabled);
 }
 
 /* ---------- Spacing ---------- */
@@ -352,17 +352,17 @@
 
 /* ---------- Shadow ---------- */
 :root {
-  --baseui-Shadow-Color: rgb(from var(--baseui-Extensions-Background-AlwaysDark) r g b / 12%);
-  --baseui-shadow-sm: 0 2px 8px 0 var(--baseui-Shadow-Color);
-  --baseui-shadow-md: 0 6px 20px 0 var(--baseui-Shadow-Color);
-  --baseui-shadow-lg: 0 4px 28px 0 var(--baseui-Shadow-Color);
+  --baseui-shadow-color: rgb(from var(--baseui-extensions-background-always-dark) r g b / 12%);
+  --baseui-shadow-sm: 0 2px 8px 0 var(--baseui-shadow-color);
+  --baseui-shadow-md: 0 6px 20px 0 var(--baseui-shadow-color);
+  --baseui-shadow-lg: 0 4px 28px 0 var(--baseui-shadow-color);
 }
 
 /* ---------- Focus ---------- */
 :root {
   --baseui-focus-outline-width: 2px;
   --baseui-focus-outline-style: solid;
-  --baseui-focus-outline-color: var(--baseui-Text-and-Icon-Primary);
+  --baseui-focus-outline-color: var(--baseui-text-and-icon-primary);
   --baseui-focus-outline-offset: 2px;
 }
 
@@ -417,35 +417,35 @@
   --baseui-font-weight-semibold: 600;
   --baseui-font-weight-bold: 700;
 
-  --baseui-Typography-Font-Family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --baseui-Typography-Font-Family-Mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --baseui-Typography-Header-56:700 56px / 60px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-48:700 48px / 52px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-40:700 40px / 44px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-32:700 32px / 36px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-28:700 28px / 32px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-24:700 24px / 28px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Header-20:700 20px / 24px var(--baseui-Typography-Headline-Font-Family, var(--baseui-Typography-Font-Family));
-  --baseui-Typography-Text-20-Semi-Bold:600 20px / 28px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-20-Regular:400 20px / 28px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Bold:700 16px / 24px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Semi-Bold:600 16px / 24px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-16-Regular:400 16px / 24px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-14-Bold:700 14px / 20px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-14-Semi-Bold:600 14px / 20px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-14-Regular:400 14px / 20px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-12-Regular:400 12px / 16px var(--baseui-Typography-Font-Family);
-  --baseui-Typography-Text-12-Semi-Bold:600 12px / 16px var(--baseui-Typography-Font-Family);
+  --baseui-typography-font-family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --baseui-typography-font-family-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --baseui-typography-header-56:700 56px / 60px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-48:700 48px / 52px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-40:700 40px / 44px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-32:700 32px / 36px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-28:700 28px / 32px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-24:700 24px / 28px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-header-20:700 20px / 24px var(--baseui-typography-headline-font-family, var(--baseui-typography-font-family));
+  --baseui-typography-text-20-semi-bold:600 20px / 28px var(--baseui-typography-font-family);
+  --baseui-typography-text-20-regular:400 20px / 28px var(--baseui-typography-font-family);
+  --baseui-typography-text-16-bold:700 16px / 24px var(--baseui-typography-font-family);
+  --baseui-typography-text-16-semi-bold:600 16px / 24px var(--baseui-typography-font-family);
+  --baseui-typography-text-16-regular:400 16px / 24px var(--baseui-typography-font-family);
+  --baseui-typography-text-14-bold:700 14px / 20px var(--baseui-typography-font-family);
+  --baseui-typography-text-14-semi-bold:600 14px / 20px var(--baseui-typography-font-family);
+  --baseui-typography-text-14-regular:400 14px / 20px var(--baseui-typography-font-family);
+  --baseui-typography-text-12-regular:400 12px / 16px var(--baseui-typography-font-family);
+  --baseui-typography-text-12-semi-bold:600 12px / 16px var(--baseui-typography-font-family);
   /* Space between two paragraphs set in a style of that size (the weights share it): about half to 0.6 of the line height for text, half of it for headers, on the 4px grid. Header lines are the size plus 4px */
-  --baseui-Typography-Paragraph-Header-56:24px;
-  --baseui-Typography-Paragraph-Header-48:20px;
-  --baseui-Typography-Paragraph-Header-40:16px;
-  --baseui-Typography-Paragraph-Header-32:16px;
-  --baseui-Typography-Paragraph-Header-28:12px;
-  --baseui-Typography-Paragraph-Header-24:12px;
-  --baseui-Typography-Paragraph-Header-20:8px;
-  --baseui-Typography-Paragraph-20:16px;
-  --baseui-Typography-Paragraph-16:12px;
-  --baseui-Typography-Paragraph-14:12px;
-  --baseui-Typography-Paragraph-12:8px;
+  --baseui-typography-paragraph-header-56:24px;
+  --baseui-typography-paragraph-header-48:20px;
+  --baseui-typography-paragraph-header-40:16px;
+  --baseui-typography-paragraph-header-32:16px;
+  --baseui-typography-paragraph-header-28:12px;
+  --baseui-typography-paragraph-header-24:12px;
+  --baseui-typography-paragraph-header-20:8px;
+  --baseui-typography-paragraph-20:16px;
+  --baseui-typography-paragraph-16:12px;
+  --baseui-typography-paragraph-14:12px;
+  --baseui-typography-paragraph-12:8px;
 }

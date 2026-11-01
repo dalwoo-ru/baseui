@@ -81,7 +81,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
   const all = [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-constitution-banner], script, style'));
   // the Secondary text color of the page, for H5; null when the tokens are not loaded (jsdom, a page without tokens.css)
   const secondaryColor = (() => {
-    const raw = win.getComputedStyle(doc.documentElement).getPropertyValue('--baseui-Text-and-Icon-Secondary').trim();
+    const raw = win.getComputedStyle(doc.documentElement).getPropertyValue('--baseui-text-and-icon-secondary').trim();
     if (!raw) return null;
     // the token's own value, put through a probe so that it is in the form the computed style of text has
     const probe = doc.createElement('span');
@@ -102,8 +102,8 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     probe.remove();
     return c;
   };
-  const secondaryBg = tokenColor('--baseui-Background-Secondary');
-  const groundOk = new Set([tokenColor('--baseui-Background-Primary'), tokenColor('--baseui-Extensions-Background-Surface')]);
+  const secondaryBg = tokenColor('--baseui-background-secondary');
+  const groundOk = new Set([tokenColor('--baseui-background-primary'), tokenColor('--baseui-extensions-background-surface')]);
 
   for (const el of /** @type {any[]} */ (all)) {
     if (!visible(el, win)) continue;
@@ -143,7 +143,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
         const k = parseColor(c.backgroundColor);
         if (k && k.a === 1) { ground = c.backgroundColor; break; }
       }
-      if (ground && !groundOk.has(ground)) add('D11', el, `${describeEl(el)} has Background-Secondary on ${ground}`);
+      if (ground && !groundOk.has(ground)) add('D11', el, `${describeEl(el)} has background-secondary on ${ground}`);
     }
 
     // D12: a filled element inside the box of the container that holds it

@@ -30,7 +30,7 @@ export const PhoneDemo = () => {
         height: 360,
         overflow: 'hidden',
         borderRadius: 'var(--baseui-radius-3xl)',
-        background: 'linear-gradient(135deg, var(--baseui-Accent-Colors-Blue-Light), var(--baseui-Accent-Colors-Pink) 55%, var(--baseui-Accent-Colors-Orange))',
+        background: 'linear-gradient(135deg, var(--baseui-accent-colors-blue-light), var(--baseui-accent-colors-pink) 55%, var(--baseui-accent-colors-orange))',
       }}
     >
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 }}>

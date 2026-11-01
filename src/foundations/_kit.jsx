@@ -32,7 +32,7 @@ function parse(css) {
         if (c) {
           if (current.tokens.length) groups.push(current);
           current = { title: c[1], tokens: [] };
-        } else if (t && !/-scale$|^corner-|^(on-)?(surface|muted|popover|accent|brand|destructive|disabled)(-|$)|^border$/.test(t[1]))
+        } else if (t && !/-scale$|^corner-|^(on-)?(surface|muted|popover|accent|brand|destructive|disabled|surface-muted)$|^border$/.test(t[1]))
           current.tokens.push({ name: t[1], value: t[2] }); // helper variables (scales) are not tokens of the table
       }
       if (current.tokens.length) groups.push(current);
@@ -43,7 +43,7 @@ function parse(css) {
       const dark = groupsOf(blocks.find((b) => b.selector.includes('dark')).body);
       const darkBy = Object.fromEntries(dark.flatMap((g) => g.tokens).map((t) => [t.name, t.value]));
       // `X-Hover` tokens are not listed: each color row shows its hover next to the base swatch.
-      const hovers = new Set(light.filter((g) => g.title === 'Hover').flatMap((g) => g.tokens.map((t) => t.name.replace(/-Hover$/, ''))));
+      const hovers = new Set(light.filter((g) => g.title === 'Hover').flatMap((g) => g.tokens.map((t) => t.name.replace(/-hover$/, ''))));
       return {
         title,
         themed: true,
@@ -89,7 +89,7 @@ export const colorPreview =
   (t) => (
     <span className="tok-pair">
       <Swatch name={t.name} size={size} />
-      {color.hovers.has(t.name) && <Swatch name={`${t.name}-Hover`} size={size} />}
+      {color.hovers.has(t.name) && <Swatch name={`${t.name}-hover`} size={size} />}
     </span>
   );
 

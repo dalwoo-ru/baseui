@@ -7,8 +7,8 @@ const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 01234567
 const HEADER_SETTING = 'Save your time getting items, currency and skills';
 const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
 
-const HEADERS = [48, 40, 32, 28, 24, 20].map((n) => ({ id: `Header-${n}`, label: `Header ${n}`, token: `Typography-Header-${n}`, para: `Typography-Paragraph-Header-${n}` }));
-const TEXTS = [['20', 'Semi-Bold'], ['20', 'Regular'], ['16', 'Bold'], ['16', 'Semi-Bold'], ['16', 'Regular'], ['14', 'Bold'], ['14', 'Semi-Bold'], ['14', 'Regular'], ['12', 'Semi-Bold'], ['12', 'Regular']].map(([n, w]) => ({ id: `Text-${n}-${w}`, label: `Text ${n} ${w.replace('-', ' ')}`, token: `Typography-Text-${n}-${w}`, para: `Typography-Paragraph-${n}` }));
+const HEADERS = [48, 40, 32, 28, 24, 20].map((n) => ({ id: `Header-${n}`, label: `Header ${n}`, token: `typography-header-${n}`, para: `typography-paragraph-Header-${n}` }));
+const TEXTS = [['20', 'Semi-Bold'], ['20', 'Regular'], ['16', 'Bold'], ['16', 'Semi-Bold'], ['16', 'Regular'], ['14', 'Bold'], ['14', 'Semi-Bold'], ['14', 'Regular'], ['12', 'Semi-Bold'], ['12', 'Regular']].map(([n, w]) => ({ id: `Text-${n}-${w}`, label: `Text ${n} ${w.replace('-', ' ')}`, token: `typography-text-${n}-${w}`, para: `typography-paragraph-${n}` }));
 
 const valueOf = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--baseui-${name}`).trim().replace(/\s+/g, ' ');
 
@@ -39,7 +39,7 @@ export function Typography() {
     <>
       <section className="ov-section">
         <h2 className="ov-h2">Apfel Grotezk</h2>
-        <div className="ov-mode" style={{ background: 'var(--baseui-Background-Primary)' }}>
+        <div className="ov-mode" style={{ background: 'var(--baseui-background-primary)' }}>
           <p className="ov-type-big" aria-label="Aa">Aa</p>
           <p className="ov-type-alphabet">{ALPHABET}</p>
           <div className="ov-type-weights">

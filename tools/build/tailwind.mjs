@@ -18,10 +18,10 @@ const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const valueOf = (n) => css.match(new RegExp(`--baseui-${n}\\s*:\\s*([^;]+);`))[1].trim();
 const colorName = (n) => {
   let m;
-  if ((m = n.match(/^(?:Extensions-)?Text-and-Icon-(.+)$/))) return `fg-${kebab(m[1])}`;
-  if ((m = n.match(/^(?:Extensions-)?Background-(.+)$/))) return `bg-${kebab(m[1])}`;
-  if ((m = n.match(/^(?:Extensions-)?Border-(.+)$/))) return `border-${kebab(m[1])}`;
-  if ((m = n.match(/^Accent-Colors-(.+)$/))) return kebab(m[1]);
+  if ((m = n.match(/^(?:extensions-)?text-and-icon-(.+)$/))) return `fg-${kebab(m[1])}`;
+  if ((m = n.match(/^(?:extensions-)?background-(.+)$/))) return `bg-${kebab(m[1])}`;
+  if ((m = n.match(/^(?:extensions-)?border-(.+)$/))) return `border-${kebab(m[1])}`;
+  if ((m = n.match(/^accent-colors-(.+)$/))) return kebab(m[1]);
   return null;
 };
 
@@ -29,8 +29,8 @@ const colors = new Map();
 for (const n of names) {
   let c = colorName(n);
   if (!c) continue;
-  // an Extensions token with the name of a core one (Border-Accent) gets an -ext suffix; the core names come first in tokens.css
-  if (colors.has(c) && n.startsWith('Extensions-')) c = `${c}-ext`;
+  // an Extensions token with the name of a core one (border-accent) gets an -ext suffix; the core names come first in tokens.css
+  if (colors.has(c) && n.startsWith('extensions-')) c = `${c}-ext`;
   if (colors.has(c)) throw new Error(`two tokens map to --color-${c}: ${colors.get(c)} and ${n}`);
   colors.set(c, n);
 }
@@ -59,16 +59,16 @@ const lines = [
   ...pick(/^text-(xs|sm|base|xl|2xl)(--line-height)?$/).map((n) => `  --${n.replace(/^text-/, 'text-')}: var(--baseui-${n});`),
   ...pick(/^font-weight-/).map((n) => `  --${n}: var(--baseui-${n});`),
   '',
-  '  --font-sans: var(--baseui-Typography-Font-Family);',
-  '  --font-mono: var(--baseui-Typography-Font-Family-Mono);',
+  '  --font-sans: var(--baseui-typography-font-family);',
+  '  --font-mono: var(--baseui-typography-font-family-mono);',
   '',
   '}',
   '',
   '/* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */',
-  ...pick(/^Typography-(Text|Header)-/).flatMap((n) => [`@utility type-${n.slice(11).toLowerCase()} {`, `  font: var(--baseui-${n});`, '}']),
+  ...pick(/^typography-(text|header)-/).flatMap((n) => [`@utility type-${n.slice(11).toLowerCase()} {`, `  font: var(--baseui-${n});`, '}']),
   '',
   '/* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */',
-  ...pick(/^Typography-Paragraph-/).flatMap((n) => [`@utility paragraphs-${n.slice(21).toLowerCase()} {`, `  & p + p {`, `    margin-top: var(--baseui-${n});`, `  }`, '}']),
+  ...pick(/^typography-paragraph-/).flatMap((n) => [`@utility paragraphs-${n.slice(21).toLowerCase()} {`, `  & p + p {`, `    margin-top: var(--baseui-${n});`, `  }`, '}']),
   '',
   '/* Tailwind\'s duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */',
   ...pick(/^duration-/).flatMap((n) => [`@utility ${n} {`, `  transition-duration: var(--baseui-${n});`, '}']),

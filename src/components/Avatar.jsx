@@ -166,7 +166,7 @@ export function AvatarStatusDot({ variant = 'success', label, icon, className, s
       role={parent == null ? 'img' : undefined}
       aria-label={parent == null ? label : undefined}
       title={label}
-      style={{ width: size, height: size, boxShadow: `0 0 0 ${border}px var(--baseui-Background-Primary)`, ...style }}
+      style={{ width: size, height: size, boxShadow: `0 0 0 ${border}px var(--baseui-background-primary)`, ...style }}
       {...rest}
     >
       {icon && tier !== 'sm' ? (

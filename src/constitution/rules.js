@@ -24,7 +24,7 @@ export const RULES = [
   // ---------------------------------------------------------------- Accessibility
   {
     id: 'A1', category: 'A', level: 'must', title: 'Text contrast',
-    do: 'Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use Text-and-Icon-Primary or Secondary on Background-Primary or Secondary',
+    do: 'Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use text-and-icon-primary or Secondary on background-primary or Secondary',
     dont: 'Do not set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception',
     why: 'Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it',
     source: 'WCAG 1.4.3', check: 'auto',
@@ -254,7 +254,7 @@ export const RULES = [
 
   {
     id: 'H5', category: 'H', level: 'must', title: 'Primary text for the main text',
-    do: 'Set the main text, the paragraphs, lists and descriptions a person has to read, in Text-and-Icon-Primary. Use Text-and-Icon-Secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title',
+    do: 'Set the main text, the paragraphs, lists and descriptions a person has to read, in text-and-icon-primary. Use text-and-icon-secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title',
     dont: 'Do not set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls',
     why: 'Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads',
     source: 'baseui Typography; WCAG 1.4.3', check: 'auto',
@@ -377,8 +377,8 @@ export const RULES = [
   },
   {
     id: 'D11', category: 'D', level: 'must', title: 'Secondary background sits on Primary or Surface',
-    do: 'Put an element with Background-Secondary (a card, a filled field, a panel) on Background-Primary or on Extensions-Background-Surface. In the light theme a Surface carries a shadow, in the dark theme it has none',
-    dont: 'Do not put a Background-Secondary element on Background-Secondary, on Background-Tertiary or on a colored fill: it disappears into its ground or reads as a hole',
+    do: 'Put an element with background-secondary (a card, a filled field, a panel) on background-primary or on extensions-background-surface. In the light theme a Surface carries a shadow, in the dark theme it has none',
+    dont: 'Do not put a background-secondary element on background-secondary, on background-tertiary or on a colored fill: it disappears into its ground or reads as a hole',
     why: 'Every layer has to differ from the one under it, or the structure is lost; the dark theme shows it first',
     source: 'baseui Color: backgrounds and surfaces', check: 'auto',
     signals: ['a card on a gray page', 'a field inside a card', 'gray panel on a gray background', 'nested cards'],
@@ -542,7 +542,7 @@ export const AGENT_DEFAULTS = [
     id: 'typography',
     title: 'Text color',
     text: [
-      'Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title',
+      'Set the main text in text-and-icon-primary: paragraphs, list items, descriptions and anything a person has to read. text-and-icon-secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title',
       'When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important',
     ],
   },

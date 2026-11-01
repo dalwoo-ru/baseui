@@ -18,11 +18,11 @@ startOvergearTheme();
 // the tokens the page shows, in groups
 /** @type {Array<[string, string[]]>} */
 const GROUPS = [
-  ['Text and icons', ['Text-and-Icon-Primary', 'Text-and-Icon-Secondary', 'Text-and-Icon-Disabled', 'Text-and-Icon-Accent']],
-  ['Backgrounds', ['Background-Primary', 'Background-Secondary', 'Background-Tertiary', 'Background-Disabled', 'Background-Accent', 'Background-Brand', 'Extensions-Background-Surface']],
-  ['Borders', ['Border-Primary', 'Border-Accent', 'Border-Disabled']],
+  ['Text and icons', ['text-and-icon-primary', 'text-and-icon-secondary', 'text-and-icon-disabled', 'text-and-icon-accent']],
+  ['Backgrounds', ['background-primary', 'background-secondary', 'background-tertiary', 'background-disabled', 'background-accent', 'background-brand', 'extensions-background-surface']],
+  ['Borders', ['border-primary', 'border-accent', 'border-disabled']],
 ];
-const CHANGED = ['Text-and-Icon-Primary', 'Text-and-Icon-Secondary', 'Text-and-Icon-Disabled', 'Text-and-Icon-Accent', 'Background-Primary', 'Background-Secondary', 'Background-Tertiary', 'Background-Disabled', 'Background-Accent', 'Border-Primary', 'Border-Accent', 'Border-Disabled', 'Extensions-Background-Surface'];
+const CHANGED = ['text-and-icon-primary', 'text-and-icon-secondary', 'text-and-icon-disabled', 'text-and-icon-accent', 'background-primary', 'background-secondary', 'background-tertiary', 'background-disabled', 'background-accent', 'border-primary', 'border-accent', 'border-disabled', 'extensions-background-surface'];
 
 /** The value of a token in a scope with data-theme: read from the computed style, as a hex. */
 const hex = (css) => {
@@ -61,7 +61,7 @@ function Mode({ theme, title }) {
           <div className="ov-swatches">
             {names.map((n) => (
               <div key={n} className="ov-swatch">
-                <div className="ov-swatch__chip" style={{ background: `var(--baseui-${n})`, color: n.startsWith('Text') ? undefined : 'var(--baseui-Text-and-Icon-Primary)' }}>{n.startsWith('Text') ? 'Aa' : ''}</div>
+                <div className="ov-swatch__chip" style={{ background: `var(--baseui-${n})`, color: n.startsWith('Text') ? undefined : 'var(--baseui-text-and-icon-primary)' }}>{n.startsWith('Text') ? 'Aa' : ''}</div>
                 <span className="ov-swatch__name">{n}</span>
                 <span className="ov-swatch__value">{values[n] || ''}</span>
               </div>
@@ -103,7 +103,7 @@ function Changes() {
   const rows = CHANGED.map((n) => ({ id: n, name: n, was: (defaults[n] || '').toLowerCase(), now: now[n] || '' }));
   const swatch = (v) => <span className="ov-dot" style={{ background: v }} aria-hidden="true" />;
   return (
-    <div className="ov-table" data-theme="dark" ref={ref} style={{ borderRadius: 'var(--baseui-radius-2xl)', background: 'var(--baseui-Background-Primary)' }}>
+    <div className="ov-table" data-theme="dark" ref={ref} style={{ borderRadius: 'var(--baseui-radius-2xl)', background: 'var(--baseui-background-primary)' }}>
       <Table
         data={rows}
         rowKey="id"

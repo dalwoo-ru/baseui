@@ -33,7 +33,7 @@ export const Colors = example({
       {COLORS.filter((c) => c !== 'on-color').map((c) => (
         <Spinner key={c} color={c} />
       ))}
-      <span style={{ display: 'inline-flex', padding: 12, borderRadius: 'var(--baseui-radius-xl)', background: 'var(--baseui-Background-Accent)' }}>
+      <span style={{ display: 'inline-flex', padding: 12, borderRadius: 'var(--baseui-radius-xl)', background: 'var(--baseui-background-accent)' }}>
         <Spinner color="on-color" />
       </span>
     </Row>

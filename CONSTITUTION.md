@@ -22,7 +22,7 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 ### Text color
 
-- Set the main text in Text-and-Icon-Primary: paragraphs, list items, descriptions and anything a person has to read. Text-and-Icon-Secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title
+- Set the main text in text-and-icon-primary: paragraphs, list items, descriptions and anything a person has to read. text-and-icon-secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title
 - When you are unsure which it is, take Primary. Disabled is for disabled controls, never for text that is merely less important
 
 ### Font weight
@@ -68,7 +68,7 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 
 ### A1 Text contrast (must)
 
-- **Do:** Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use Text-and-Icon-Primary or Secondary on Background-Primary or Secondary
+- **Do:** Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use text-and-icon-primary or Secondary on background-primary or Secondary
 - **Don't:** set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception
 - **Why:** Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it
 - **Source:** WCAG 1.4.3; found by `auditConstitution()`
@@ -292,7 +292,7 @@ The eye knows where to go first and what belongs together
 
 ### H5 Primary text for the main text (must)
 
-- **Do:** Set the main text, the paragraphs, lists and descriptions a person has to read, in Text-and-Icon-Primary. Use Text-and-Icon-Secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title
+- **Do:** Set the main text, the paragraphs, lists and descriptions a person has to read, in text-and-icon-primary. Use text-and-icon-secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title
 - **Don't:** set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls
 - **Why:** Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads
 - **Source:** baseui Typography; WCAG 1.4.3; found by `auditConstitution()`
@@ -424,8 +424,8 @@ The interface is made of the system, not next to it
 
 ### D11 Secondary background sits on Primary or Surface (must)
 
-- **Do:** Put an element with Background-Secondary (a card, a filled field, a panel) on Background-Primary or on Extensions-Background-Surface. In the light theme a Surface carries a shadow, in the dark theme it has none
-- **Don't:** put a Background-Secondary element on Background-Secondary, on Background-Tertiary or on a colored fill: it disappears into its ground or reads as a hole
+- **Do:** Put an element with background-secondary (a card, a filled field, a panel) on background-primary or on extensions-background-surface. In the light theme a Surface carries a shadow, in the dark theme it has none
+- **Don't:** put a background-secondary element on background-secondary, on background-tertiary or on a colored fill: it disappears into its ground or reads as a hole
 - **Why:** Every layer has to differ from the one under it, or the structure is lost; the dark theme shows it first
 - **Source:** baseui Color: backgrounds and surfaces; found by `auditConstitution()`
 - **Requests that lead here:** a card on a gray page; a field inside a card; gray panel on a gray background; nested cards

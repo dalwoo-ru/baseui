@@ -1,5 +1,10 @@
 # Changelog
 
+## Tokens: one naming style
+
+- **All 126 Figma-style tokens are lowercase kebab-case**: `--baseui-Text-and-Icon-Primary` → `--baseui-text-and-icon-primary`, `--baseui-Typography-Text-16-Semi-Bold` → `--baseui-typography-text-16-semi-bold`, `--baseui-Extensions-Background-AlwaysLight` → `--baseui-extensions-background-always-light` (camelCase is split: `OnColor` → `on-color`). The spacing, radius, shadow, motion and layout tokens were already in this style. **Breaking, with no aliases:** every CSS, source, test, doc and the constitution text now use the new names (the Tailwind theme is generated from them and has the same utilities).
+- **`tests/token-names.test.js`**: no capital letters in a `--baseui` name, and every `var(--baseui-…)` a source reads is defined (a renamed token cannot leave a silent hole). Checked against the previous build: the computed styles of 14 pages (the docs, the Overgear showcase and example, a template) are identical; the one difference, the Color page missing 96 swatches, was a filter in the Foundations kit that matched `accent-…` and is fixed.
+
 ## Checks: fewer, quieter, and enforced
 
 - **Audits fixed at the source.** Radius: the rows of the choice popup are 12px in its 20px popup, the template thumbnail follows its card (14px inset, 10px corner); the radius check is clean on 58 pages. Size balance: a heading may use the display steps of the type scale (28, 40, 48, 56), so the hero of the example is on the ladder. Spacing was already clean on the templates and on Overgear.

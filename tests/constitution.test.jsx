@@ -176,8 +176,8 @@ describe('usage guidance', () => {
 describe('H5: primary for the main text', () => {
   // jsdom does not resolve var(); the token is set on the page and the text uses its value, as the browser computes it
   const withTokens = (html) => {
-    document.documentElement.style.setProperty('--baseui-Text-and-Icon-Secondary', 'rgb(95, 104, 119)');
-    document.documentElement.style.setProperty('--baseui-Text-and-Icon-Primary', 'rgb(23, 23, 23)');
+    document.documentElement.style.setProperty('--baseui-text-and-icon-secondary', 'rgb(95, 104, 119)');
+    document.documentElement.style.setProperty('--baseui-text-and-icon-primary', 'rgb(23, 23, 23)');
     const host = document.createElement('div');
     host.innerHTML = html;
     document.body.append(host);
@@ -245,9 +245,9 @@ describe('C6: no period after the last sentence', () => {
 describe('D11: Secondary background on Primary or Surface', () => {
   const audit = (html) => {
     const root = document.documentElement.style;
-    root.setProperty('--baseui-Background-Primary', 'rgb(255, 255, 255)');
-    root.setProperty('--baseui-Background-Secondary', 'rgb(239, 242, 246)');
-    root.setProperty('--baseui-Extensions-Background-Surface', 'rgb(34, 34, 34)');
+    root.setProperty('--baseui-background-primary', 'rgb(255, 255, 255)');
+    root.setProperty('--baseui-background-secondary', 'rgb(239, 242, 246)');
+    root.setProperty('--baseui-extensions-background-surface', 'rgb(34, 34, 34)');
     const host = document.createElement('div');
     host.innerHTML = html;
     document.body.append(host);
@@ -257,7 +257,7 @@ describe('D11: Secondary background on Primary or Surface', () => {
   };
   const secondary = 'background-color: rgb(239, 242, 246)';
   test('finds a Secondary element on Secondary', () => {
-    expect(audit(`<div style="${secondary}"><div style="${secondary}">x</div></div>`).D11.note).toMatch(/Background-Secondary on/);
+    expect(audit(`<div style="${secondary}"><div style="${secondary}">x</div></div>`).D11.note).toMatch(/background-secondary on/);
   });
   test('accepts Secondary on Primary and on Surface', () => {
     expect(audit(`<div style="background-color: rgb(255, 255, 255)"><div style="${secondary}">x</div></div>`).D11).toBeUndefined();
