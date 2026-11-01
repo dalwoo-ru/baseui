@@ -52,6 +52,7 @@ export interface AlertDialogProps {
 export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
+export function auditTabs(...args: any[]): any;
 export interface AvatarProps {
   /**
    * Source of the initials and the default alt text

@@ -13,9 +13,17 @@ const useTabs = () => useContext(TabsContext);
 export function Tabs({ value, defaultValue, onValueChange, children, className, ...rest }) {
   const [current, setCurrent] = useControllable(value, defaultValue, onValueChange);
   const uid = useId();
+  const root = useRef(null);
+  // Rule D17: what a tab shows is a TabPanel under the tablist. Tabs that have a tablist and no panel are driving content somewhere else.
+  useEffect(() => {
+    const el = root.current;
+    if (el?.querySelector('[role="tablist"]') && !el.querySelector('[role="tabpanel"]')) {
+      console.warn('baseui Tabs: no TabPanel inside this Tabs. Put the content of each tab in a TabPanel under the TabList, so that a tab changes only what is below it (rule D17).');
+    }
+  }, []);
   return (
     <TabsContext.Provider value={{ current, setCurrent, uid }}>
-      <div data-slot="tabs" className={cx('bui-tabs', className)} {...rest}>
+      <div ref={root} data-slot="tabs" className={cx('bui-tabs', className)} {...rest}>
         {children}
       </div>
     </TabsContext.Provider>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule D17: tabs change only what is below them
+
+- **The rule** (shared, must): the page goes in this order, what is true for the whole page, then the tabs, then everything that belongs to one tab inside its `TabPanel`. Switching a tab must not change the title, the lead or any block above the tablist.
+- **Enforced two ways.** `auditTabs()` (`src/constitution/audit-tabs.js`, exported) presses every tab of every tablist, compares the text above the tablist before and after, and puts the page back; `tools/check/constitution.mjs` runs it on every page, so `npm run check` fails on a page that breaks D17. And `Tabs` warns in the console when it has a tablist and no `TabPanel`, which is how content gets driven from outside. Tests cover both.
+- **The Overgear showcase follows it.** The page is now: Overgear Showcase (title, general lead, the two buttons), the tabs, and under them the heading, the lead and the content of the selected tab, in a `TabPanel`. The tab pages use `h3` for their sections (h1, then h2 for the tab, then h3). The decorative tabs of the Theme preview got panels.
+
 ## ButtonGroup
 
 - **`ButtonGroup`** (page "Button Group" under Button): the layout of the buttons of one decision belongs to the group, not to each button. Horizontal is a row that wraps; **vertical is a column in which every button fills the width** (done in CSS by the container, so links and wrapped buttons stretch too, and no button needs `width="100%"`). `stackOnMobile` turns a row into a column below 768px, `size` gives the buttons one tier (like `ControlRow`), `justify` places a row, `label` names the group for a screen reader (`role="group"`).

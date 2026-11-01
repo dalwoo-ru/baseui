@@ -38,7 +38,7 @@ export function Typography() {
   return (
     <>
       <section className="ov-section">
-        <h2 className="ov-h2">Apfel Grotezk</h2>
+        <h3 className="ov-h2">Apfel Grotezk</h3>
         <div className="ov-mode" style={{ background: 'var(--baseui-background-primary)' }}>
           <p className="ov-type-big" aria-label="Aa">Aa</p>
           <p className="ov-type-alphabet">{ALPHABET}</p>
@@ -53,11 +53,11 @@ export function Typography() {
         </div>
       </section>
       <section className="ov-section">
-        <h2 className="ov-h2">Headers</h2>
+        <h3 className="ov-h2">Headers</h3>
         <div className="ov-type-list">{HEADERS.map((h) => <Style key={h.id} item={h} setting={HEADER_SETTING} header />)}</div>
       </section>
       <section className="ov-section">
-        <h2 className="ov-h2">Text</h2>
+        <h3 className="ov-h2">Text</h3>
         <div className="ov-type-list">{TEXTS.map((t) => <Style key={t.id} item={t} setting={TEXT_SETTING} />)}</div>
       </section>
     </>

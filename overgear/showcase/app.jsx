@@ -9,7 +9,7 @@ import { TextInput } from '../../src/components/TextInput.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { Table, proportional } from '../../src/components/Table.jsx';
-import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
+import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
 import { Typography } from './typography-page.jsx';
 import { Theme } from './theme-page.jsx';
 import { startOvergearTheme } from '../theme.js';
@@ -119,8 +119,12 @@ function Changes() {
   );
 }
 
-/** The pages of the showcase, by the hash of the address: #/theme, #/typography and #/colors. */
-const PAGES = [['theme', 'Theme'], ['typography', 'Typography'], ['colors', 'Colors']];
+/** The pages of the showcase, by the hash of the address: #/theme, #/typography and #/colors. Each has its heading and its lead, which are shown inside its panel, under the tabs. */
+const PAGES = [
+  ['theme', 'Theme', 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'],
+  ['typography', 'Typography', 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'],
+  ['colors', 'Colors', 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'],
+];
 const pageOf = () => {
   const id = location.hash.replace(/^#\/?/, '');
   return PAGES.some(([p]) => p === id) ? id : PAGES[0][0];
@@ -132,7 +136,7 @@ function Colors() {
   return (
     <>
       <section className="ov-section">
-        <h2 className="ov-h2">{LIGHT ? 'Light and dark' : 'Dark'}</h2>
+        <h3 className="ov-h2">{LIGHT ? 'Light and dark' : 'Dark'}</h3>
         <div className="ov-modes">
           {LIGHT && <Mode theme="light" title="Light" />}
           <Mode theme="dark" title="Dark" />
@@ -140,7 +144,7 @@ function Colors() {
       </section>
       <section className="ov-section">
         <div className="ov-section__head">
-          <h2 className="ov-h2">What the dark theme changes</h2>
+          <h3 className="ov-h2">What the dark theme changes</h3>
           <p className="ov-note">The tokens of the dark theme that Overgear sets in overgear/overgear.css, against the default dark theme</p>
         </div>
         <Changes />
@@ -156,34 +160,35 @@ function App() {
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);
-  const title = PAGES.find(([id]) => id === page)[1];
+  const content = { theme: <Theme />, typography: <Typography />, colors: <Colors /> };
+  // the order of the page (rule D17): what is true for the whole showcase, then the tabs, then what belongs to one tab, inside its panel
   return (
     <main className="ov">
       <header className="ov-head">
         <div className="ov-head__text">
           <div className="ov-head__title">
-            <p className="ov-eyebrow">Overgear showcase</p>
-            <h1 className="ov-title">{title}</h1>
+            <p className="ov-eyebrow">Overgear</p>
+            <h1 className="ov-title">Showcase</h1>
           </div>
-          <div className="ov-head__main">
-            <p className="ov-lead">
-              {page === 'theme'
-                ? 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'
-                : page === 'colors'
-                ? 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'
-                : 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'}
-            </p>
-          </div>
+          <p className="ov-lead">The sublibrary of the Overgear store on top of baseui: its own theme, its type and its colors, and the example store that is built from them. The pages below show the settings and the tokens that only Overgear sets</p>
         </div>
         <ButtonGroup stackOnMobile>
           <Button variant="primary" label="Open the example" href="example/" />
           <Button variant="secondary" label="Back to the documentation" href="../" />
         </ButtonGroup>
-        <Tabs value={page} onValueChange={(v) => { location.hash = `#/${v}`; }}>
-          <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
-        </Tabs>
       </header>
-      {page === 'colors' ? <Colors /> : page === 'theme' ? <Theme /> : <Typography />}
+      <Tabs value={page} onValueChange={(v) => { location.hash = `#/${v}`; }}>
+        <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
+        {PAGES.map(([id, label, lead]) => (
+          <TabPanel key={id} value={id} className="ov-panel">
+            <div className="ov-panel__head">
+              <h2 className="ov-panel__title">{label}</h2>
+              <p className="ov-lead">{lead}</p>
+            </div>
+            <div className="ov-panel__body">{content[id]}</div>
+          </TabPanel>
+        ))}
+      </Tabs>
     </main>
   );
 }

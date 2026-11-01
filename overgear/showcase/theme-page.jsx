@@ -2,12 +2,13 @@
 // the documentation site keeps its theme and Overgear (the showcase and the example) keeps this one.
 import { useState, useEffect } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
+import { ButtonGroup } from '../../src/components/ButtonGroup.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { TextInput } from '../../src/components/TextInput.jsx';
 import { Slider } from '../../src/components/Slider.jsx';
 import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
-import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
+import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../../site/theme.js';
 import { COOKIE, LOCAL_DEFAULT, TINT_DEFAULT, FONT_SETS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
@@ -42,7 +43,7 @@ export function Theme() {
     <>
       <section className="ov-section">
         <div className="ov-section__head">
-          <h2 className="ov-h2">Settings</h2>
+          <h3 className="ov-h2">Settings</h3>
           <p className="ov-note">They apply at once to this showcase and to the example, and are kept on this device. The documentation site has its own theme</p>
         </div>
         <div className="ov-settings">
@@ -71,11 +72,11 @@ export function Theme() {
             <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
           </Row>
         </div>
-        <Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} />
+        <ButtonGroup><Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} /></ButtonGroup>
       </section>
       <section className="ov-section">
         <div className="ov-section__head">
-          <h2 className="ov-h2">Elements with settings of their own</h2>
+          <h3 className="ov-h2">Elements with settings of their own</h3>
           <p className="ov-note">These elements keep their own floating and glass whatever the theme says. Switch one off and it follows the theme settings above</p>
         </div>
         <div className="ov-settings">
@@ -88,7 +89,7 @@ export function Theme() {
         </div>
       </section>
       <section className="ov-section">
-        <h2 className="ov-h2">Preview</h2>
+        <h3 className="ov-h2">Preview</h3>
         <div className="ov-mode">
           <div className="ov-row">
             <Button variant="primary" label="Primary" />
@@ -103,6 +104,9 @@ export function Theme() {
           </div>
           <Tabs defaultValue="a">
             <TabList label="Sections"><Tab value="a">Overview</Tab><Tab value="b">Activity</Tab><Tab value="c">Settings</Tab></TabList>
+            <TabPanel value="a">What the tabs of Overgear look like in this theme</TabPanel>
+            <TabPanel value="b">Each tab shows its own panel under the row</TabPanel>
+            <TabPanel value="c">Nothing above the tabs changes when one is pressed</TabPanel>
           </Tabs>
           <Card variant="surface" padding={4}><span className="ov-note">A card with a surface</span></Card>
         </div>

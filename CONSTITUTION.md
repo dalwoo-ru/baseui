@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.1. 57 rules in 6 groups (34 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.1. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -465,6 +465,14 @@ The interface is made of the system, not next to it
 - **Why:** Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake
 - **Source:** baseui ControlRow, Button and Text Input; found by `auditConstitution()`
 - **Requests that lead here:** a button next to the field; an Apply button beside the input; a search button; a field with a submit button in the same row; the icons are different sizes; not the same height
+
+### D17 Tabs change only what is below them (must)
+
+- **Do:** Put the page in this order: what is true for the whole page (title, lead, actions), then the tabs, then everything that belongs to one tab (its heading, its text, its content), inside `TabPanel`. Switching a tab changes the panel and nothing above it
+- **Don't:** change the title, the lead or any block above the tablist when a tab is pressed, and do not drive content outside `TabPanel` with the value of the tabs
+- **Why:** Tabs read as a control for the area under them; when the heading above them changes too, the page jumps and the person cannot tell what the tabs own
+- **Source:** baseui Tabs; found by a script (`tools/check/constitution.mjs`)
+- **Requests that lead here:** the title changes with the tab; a different heading for each tab; tabs under the page title that switch it; a lead that depends on the tab
 
 ## Copy
 

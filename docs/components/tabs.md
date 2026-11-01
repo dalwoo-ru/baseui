@@ -7,10 +7,13 @@ Switches between related views
 **Do**
 
 - Use tabs to move between views of the same thing, with short labels
+- Order the page: what is true for the whole page, then the tabs, then the heading and the content of the tab, all inside its `TabPanel`
 - Use a counter or a badge for what is waiting in a tab
 
 **Don't**
 
+- Change the title, the lead or anything above the tablist when a tab is pressed (D17)
+- Drive content outside `TabPanel` with the value of the tabs: Tabs warns when it has no panel
 - Use tabs for actions, or for the steps of a form
 - Hide critical content in a tab nobody opens
 

@@ -17,7 +17,9 @@ const found = await sweep({
   browser, base, paths, widths: [1500, 390], settle: 1800,
   audit: (page) => page.evaluate(async () => {
     const m = await import('/src/constitution/audit.js');
-    return m.auditConstitution(document.body).map((v) => ({ id: v.id, note: v.note }));
+    const tabs = await import('/src/constitution/audit-tabs.js');
+    // the static audit first, then the one that presses the tabs (D17); it puts the page back
+    return [...m.auditConstitution(document.body), ...(await tabs.auditTabs(document.body))].map((v) => ({ id: v.id, note: v.note }));
   }),
   key: (r) => `${r.id.padEnd(4)} ${r.note}`,
 });
