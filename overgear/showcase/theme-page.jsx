@@ -71,9 +71,7 @@ export function Theme() {
             <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
           </Row>
         </div>
-        <div className="ov-actions">
-          <Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} />
-        </div>
+        <Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} />
       </section>
       <section className="ov-section">
         <div className="ov-section__head">

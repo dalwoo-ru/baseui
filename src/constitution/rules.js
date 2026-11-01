@@ -577,4 +577,11 @@ export const AGENT_DEFAULTS = [
       'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`',
     ],
   },
+  {
+    id: 'buttons',
+    title: 'Button groups',
+    text: [
+      'Put the buttons of one decision in a `ButtonGroup` and let it lay them out: horizontal is a row, vertical is a column in which every button is full width. Do not set a width on each button of a stack, and give the group one primary button',
+    ],
+  },
 ];

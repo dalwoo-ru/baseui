@@ -400,6 +400,49 @@ export interface ButtonProps {
 /** Triggers an action or navigates. A label that does not fit in the width of the button is cut with an ellipsis, never wrapped */
 export function Button(props: ButtonProps): ReactElement | null;
 
+export interface ButtonGroupProps {
+  /**
+   * Horizontal is a row; vertical is a column and the buttons take the full width of the group
+   * @default 'horizontal'
+   */
+  orientation?: 'horizontal' | 'vertical';
+  /**
+   * A horizontal group becomes vertical below 768px (the mobile breakpoint), so the buttons of a dialog or a card are full width on a phone
+   * @default false
+   */
+  stackOnMobile?: boolean;
+  /**
+   * One tier for the buttons of the group: the same height, text size and icon size. A button with its own size keeps it
+   */
+  size?: 'xsm' | 'sm' | 'md' | 'lg';
+  /**
+   * Gap between the buttons in steps of 4px
+   * @default 3
+   */
+  gap?: number;
+  /**
+   * Horizontal only: where the buttons stand in the row
+   */
+  justify?: 'start' | 'center' | 'end' | 'between';
+  /**
+   * The name of the group for a screen reader (aria-label), when the buttons alone do not say what they are for
+   */
+  label?: string;
+  /**
+   * The element of the group
+   * @default 'div'
+   */
+  as?: ElementType;
+  /**
+   * Buttons, icon buttons and links that look like buttons
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** Lays out the buttons of one decision: a row that wraps (horizontal) or a column in which every button fills the width (vertical). The layout is the group’s, so a button needs no width of its own */
+export function ButtonGroup(props: ButtonGroupProps): ReactElement | null;
+
 export interface CalendarProps {
   /**
    * Selected date (`YYYY-MM-DD`), or the range when `mode="range"` (controlled)

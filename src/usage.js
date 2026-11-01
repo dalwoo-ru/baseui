@@ -7,6 +7,18 @@
 
 export const USAGE = {
   // ------------------------------------------------------------------ actions
+  ButtonGroup: {
+    do: [
+      'Put the buttons of one decision in a ButtonGroup; let the group, not the buttons, decide the width',
+      'Use `orientation="vertical"` when the buttons are stacked: they fill the width of the group',
+      'In a vertical group put the primary action first; use `stackOnMobile` for a footer that is a row on a desktop and a column on a phone',
+    ],
+    dont: [
+      'Set `width="100%"` on each button of a stack by hand: the group does it',
+      'Put two primary buttons in one group: one primary, the rest secondary or ghost',
+      'Use it for unrelated buttons or for a toolbar of icon buttons: use ControlRow',
+    ],
+  },
   Button: {
     do: [
       'Give one primary button to the most important action of a view; use secondary or ghost for the rest',

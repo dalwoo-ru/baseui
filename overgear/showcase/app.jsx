@@ -2,6 +2,7 @@
 import { createRoot } from 'react-dom/client';
 import { useState, useEffect, useRef } from '../../src/react.js';
 import { Button } from '../../src/components/Button.jsx';
+import { ButtonGroup } from '../../src/components/ButtonGroup.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { TextInput } from '../../src/components/TextInput.jsx';
@@ -174,10 +175,10 @@ function App() {
             </p>
           </div>
         </div>
-        <div className="ov-actions">
+        <ButtonGroup stackOnMobile>
           <Button variant="primary" label="Open the example" href="example/" />
           <Button variant="secondary" label="Back to the documentation" href="../" />
-        </div>
+        </ButtonGroup>
         <Tabs value={page} onValueChange={(v) => { location.hash = `#/${v}`; }}>
           <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
         </Tabs>

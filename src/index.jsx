@@ -6,6 +6,7 @@ export { Badge } from './components/Badge.jsx';
 export { Banner } from './components/Banner.jsx';
 export { Breadcrumbs } from './components/Breadcrumbs.jsx';
 export { Button, IconButton } from './components/Button.jsx';
+export { ButtonGroup } from './components/ButtonGroup.jsx';
 export { Calendar, DatePicker } from './components/Calendar.jsx';
 export { Card, ClickableCard, SelectableCard } from './components/Card.jsx';
 export { Checkbox } from './components/Checkbox.jsx';

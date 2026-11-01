@@ -1,6 +1,7 @@
 import { useState } from '../../src/react.js';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
+import { ButtonGroup } from '../../src/components/ButtonGroup.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
@@ -103,7 +104,7 @@ export function Account({ tab, onLogin }) {
             <TextInput label="Name" value={name} onChange={(e) => setName(e.target.value)} />
             <TextInput label="Email" value={store.user?.email || ''} disabled />
             <Switch label="Email me about my orders" checked={mail} onCheckedChange={setMail} />
-            <div className="og-row"><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={out} /></div>
+            <ButtonGroup stackOnMobile><Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} /><Button variant="secondary" label="Log out" onClick={out} /></ButtonGroup>
           </div>
         </Card>
       )}

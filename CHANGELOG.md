@@ -1,5 +1,11 @@
 # Changelog
 
+## ButtonGroup
+
+- **`ButtonGroup`** (page "Button Group" under Button): the layout of the buttons of one decision belongs to the group, not to each button. Horizontal is a row that wraps; **vertical is a column in which every button fills the width** (done in CSS by the container, so links and wrapped buttons stretch too, and no button needs `width="100%"`). `stackOnMobile` turns a row into a column below 768px, `size` gives the buttons one tier (like `ControlRow`), `justify` places a row, `label` names the group for a screen reader (`role="group"`).
+- The shared agent default "Button groups" and the usage guidance say it: use `ButtonGroup`, one primary button, the primary first in a vertical group.
+- The Overgear showcase (the Open the example / Back to the documentation pair) and the account form use it; both are a full-width column on a phone.
+
 ## Tokens: one naming style
 
 - **All 126 Figma-style tokens are lowercase kebab-case**: `--baseui-Text-and-Icon-Primary` → `--baseui-text-and-icon-primary`, `--baseui-Typography-Text-16-Semi-Bold` → `--baseui-typography-text-16-semi-bold`, `--baseui-Extensions-Background-AlwaysLight` → `--baseui-extensions-background-always-light` (camelCase is split: `OnColor` → `on-color`). The spacing, radius, shadow, motion and layout tokens were already in this style. **Breaking, with no aliases:** every CSS, source, test, doc and the constitution text now use the new names (the Tailwind theme is generated from them and has the same utilities).

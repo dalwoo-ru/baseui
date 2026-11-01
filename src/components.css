@@ -147,6 +147,12 @@
   height: var(--btn-h); min-height: var(--btn-h); padding-inline: var(--btn-px); border-radius: var(--btn-radius);
   font: var(--baseui-typography-text-16-semi-bold); cursor: pointer; background-color: var(--baseui-background-secondary); color: var(--baseui-text-and-icon-primary);
 }
+/* A group of buttons: a row that wraps, or a column in which every button fills the width. The group decides, the buttons stay unaware. */
+.bui-button-group { display: flex; flex-wrap: wrap; align-items: center; min-width: 0; }
+.bui-button-group[data-orientation="vertical"] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+@media (max-width: 767px) {
+  .bui-button-group[data-stack="mobile"] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start !important; }
+}
 .bui-button[data-size="xsm"] { --btn-h: 32px; --btn-px: var(--baseui-spacing-3); --btn-radius: var(--baseui-radius-custom-10); --btn-icon: 16px; }
 .bui-button[data-size="sm"] { --btn-h: 40px; --btn-px: var(--baseui-spacing-4); --btn-radius: var(--baseui-radius-xl); }
 .bui-button[data-size="lg"] { --btn-h: 56px; --btn-px: var(--baseui-spacing-6); }

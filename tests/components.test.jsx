@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tab, TabList, TabPanel, Tabs, TextInput } from '../src/index.jsx';
+import { Breadcrumbs, Button, ButtonGroup, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tab, TabList, TabPanel, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -303,5 +303,28 @@ describe('ControlRow', () => {
   test('outside a row the defaults are as before', () => {
     render(<Button label="Alone" />);
     expect(screen.getByRole('button', { name: 'Alone' })).toHaveAttribute('data-size', 'md');
+  });
+});
+
+describe('ButtonGroup', () => {
+  test('is a labelled group, horizontal by default', () => {
+    render(<ButtonGroup label="Actions"><Button label="One" /><Button label="Two" /></ButtonGroup>);
+    const group = screen.getByRole('group', { name: 'Actions' });
+    expect(group).toHaveAttribute('data-orientation', 'horizontal');
+    expect(group).not.toHaveAttribute('data-stack');
+    expect(group.children).toHaveLength(2);
+  });
+  test('vertical and stack on mobile are data attributes the CSS reads', () => {
+    render(<ButtonGroup orientation="vertical" data-testid="v"><Button label="One" /></ButtonGroup>);
+    expect(screen.getByTestId('v')).toHaveAttribute('data-orientation', 'vertical');
+    render(<ButtonGroup stackOnMobile data-testid="m"><Button label="One" /></ButtonGroup>);
+    expect(screen.getByTestId('m')).toHaveAttribute('data-stack', 'mobile');
+  });
+  test('justify applies to a row only, and a size is given to the buttons', () => {
+    render(<ButtonGroup justify="end" size="sm" data-testid="h"><Button label="One" /></ButtonGroup>);
+    expect(screen.getByTestId('h').style.justifyContent).toBe('flex-end');
+    expect(screen.getByRole('button', { name: 'One' })).toHaveAttribute('data-size', 'sm');
+    render(<ButtonGroup orientation="vertical" justify="end" data-testid="v2"><Button label="Two" /></ButtonGroup>);
+    expect(screen.getByTestId('v2').style.justifyContent).toBe('');
   });
 });
