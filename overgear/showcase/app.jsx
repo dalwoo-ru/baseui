@@ -9,7 +9,7 @@ import { TextInput } from '../../src/components/TextInput.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { Table, proportional } from '../../src/components/Table.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
+import { Tabs } from '../../src/components/Tabs.jsx';
 import { Typography } from './typography-page.jsx';
 import { Theme } from './theme-page.jsx';
 import { startOvergearTheme } from '../theme.js';
@@ -177,17 +177,19 @@ function App() {
           <Button variant="secondary" label="Back to the documentation" href="../" />
         </ButtonGroup>
       </header>
-      <Tabs value={page} onValueChange={(v) => { location.hash = `#/${v}`; }}>
-        <TabList label="Showcase pages">{PAGES.map(([id, label]) => <Tab key={id} value={id}>{label}</Tab>)}</TabList>
-        {PAGES.map(([id, label, lead]) => (
-          <TabPanel key={id} value={id} className="ov-panel">
-            <div className="ov-panel__head">
-              <h2 className="ov-panel__title">{label}</h2>
-              <p className="ov-lead">{lead}</p>
-            </div>
-            <div className="ov-panel__body">{content[id]}</div>
-          </TabPanel>
-        ))}
+      <Tabs label="Showcase pages" value={page} onValueChange={(v) => { location.hash = `#/${v}`; }} items={PAGES.map(([id, label]) => ({ value: id, label }))} panelClassName="ov-panel">
+        {(id) => {
+          const [, label, lead] = PAGES.find(([p]) => p === id);
+          return (
+            <>
+              <div className="ov-panel__head">
+                <h2 className="ov-panel__title">{label}</h2>
+                <p className="ov-lead">{lead}</p>
+              </div>
+              {content[id]}
+            </>
+          );
+        }}
       </Tabs>
     </main>
   );

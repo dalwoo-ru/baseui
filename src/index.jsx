@@ -40,7 +40,7 @@ export { Spinner } from './components/Spinner.jsx';
 export { Status } from './components/Status.jsx';
 export { Switch } from './components/Switch.jsx';
 export { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell, pixel, proportional } from './components/Table.jsx';
-export { Tabs, TabList, Tab, TabPanel } from './components/Tabs.jsx';
+export { Tabs } from './components/Tabs.jsx';
 export { TextInput } from './components/TextInput.jsx';
 export { ToastProvider, useToast } from './components/Toast.jsx';
 export { Token } from './components/Token.jsx';

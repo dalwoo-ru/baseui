@@ -300,12 +300,11 @@ export const USAGE = {
   Tabs: {
     do: [
       'Use tabs to move between views of the same thing, with short labels',
-      'Order the page: what is true for the whole page, then the tabs, then the heading and the content of the tab, all inside its `TabPanel`',
+      'Put what a tab owns in the panel: the `content` of its item, or `children` (a node or a function of the selected value). The page order is: what is true for the whole page, the tabs, then the panel',
       'Use a counter or a badge for what is waiting in a tab',
     ],
     dont: [
-      'Change the title, the lead or anything above the tablist when a tab is pressed (D17)',
-      'Drive content outside `TabPanel` with the value of the tabs: Tabs warns when it has no panel',
+      'Change the title, the lead or anything above the row when a tab is pressed (D17): the panel is the place for it',
       'Use tabs for actions, or for the steps of a form',
       'Hide critical content in a tab nobody opens',
     ],

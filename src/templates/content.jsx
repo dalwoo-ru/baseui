@@ -7,7 +7,7 @@ import { Button } from '../components/Button.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Breadcrumbs } from '../components/Breadcrumbs.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { Selector } from '../components/Selector.jsx';
 import { RatingDisplay } from '../components/Rating.jsx';
 import { Token } from '../components/Token.jsx';
@@ -142,11 +142,11 @@ export function ProductDetail() {
             <Button label="Add to cart" size="lg" variant="primary" width="100%" />
           </Stack>
           </Stack>
-          <Tabs defaultValue="about"><TabList label="Product"><Tab value="about">About</Tab><Tab value="specs">Specs</Tab><Tab value="shipping">Shipping</Tab></TabList>
-            <TabPanel value="about"><p className="tpl-text">A sturdy electric desk with memory presets and a quiet motor</p></TabPanel>
-            <TabPanel value="specs"><p className="tpl-text">Height 62 to 128 cm, load 120 kg, two motors</p></TabPanel>
-            <TabPanel value="shipping"><p className="tpl-text">Ships in three working days, free returns for 30 days</p></TabPanel>
-          </Tabs>
+          <Tabs label="Product" items={[
+            { value: 'about', label: 'About', content: <p className="tpl-text">A sturdy electric desk with memory presets and a quiet motor</p> },
+            { value: 'specs', label: 'Specs', content: <p className="tpl-text">Height 62 to 128 cm, load 120 kg, two motors</p> },
+            { value: 'shipping', label: 'Shipping', content: <p className="tpl-text">Ships in three working days, free returns for 30 days</p> },
+          ]} />
         </Stack>
       </Grid>
     </Page>

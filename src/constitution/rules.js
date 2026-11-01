@@ -418,8 +418,8 @@ export const RULES = [
 
   {
     id: 'D17', category: 'D', level: 'must', title: 'Tabs change only what is below them',
-    do: 'Put the page in this order: what is true for the whole page (title, lead, actions), then the tabs, then everything that belongs to one tab (its heading, its text, its content), inside `TabPanel`. Switching a tab changes the panel and nothing above it',
-    dont: 'Do not change the title, the lead or any block above the tablist when a tab is pressed, and do not drive content outside `TabPanel` with the value of the tabs',
+    do: 'Put the page in this order: what is true for the whole page (title, lead, actions), then the tabs, then everything that belongs to one tab (its heading, its text, its content), in the panel of `Tabs` (the `content` of an item, or its `children`). Switching a tab changes the panel and nothing above it',
+    dont: 'Do not change the title, the lead or any block above the tablist when a tab is pressed, and do not drive content somewhere else with the value of the tabs: the panel of `Tabs` is the place for it',
     why: 'Tabs read as a control for the area under them; when the heading above them changes too, the page jumps and the person cannot tell what the tabs own',
     source: 'baseui Tabs', check: 'tool', tool: 'tools/check/constitution.mjs',
     signals: ['the title changes with the tab', 'a different heading for each tab', 'tabs under the page title that switch it', 'a lead that depends on the tab'],

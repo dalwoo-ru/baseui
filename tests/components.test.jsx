@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, ButtonGroup, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tab, TabList, TabPanel, Tabs, TextInput } from '../src/index.jsx';
+import { Breadcrumbs, Button, ButtonGroup, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -72,11 +72,7 @@ describe('Button', () => {
 
 describe('Tabs', () => {
   const tabs = (props) => (
-    <Tabs defaultValue="a" {...props}>
-      <TabList label="Demo"><Tab value="a">First</Tab><Tab value="b">Second</Tab></TabList>
-      <TabPanel value="a">First panel</TabPanel>
-      <TabPanel value="b">Second panel</TabPanel>
-    </Tabs>
+    <Tabs label="Demo" defaultValue="a" items={[{ value: 'a', label: 'First', content: 'First panel' }, { value: 'b', label: 'Second', content: 'Second panel' }]} {...props} />
   );
   test('selecting a tab shows its panel', async () => {
     render(tabs());
@@ -90,6 +86,18 @@ describe('Tabs', () => {
     render(tabs({ onValueChange }));
     await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
     expect(onValueChange).toHaveBeenCalledWith('b');
+  });
+  test('the panel is labelled by the selected tab, and children fill it for tabs without content', async () => {
+    render(<Tabs label="Demo" items={[{ value: 'a', label: 'First' }, { value: 'b', label: 'Second' }]}>{(v) => `panel of ${v}`}</Tabs>);
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('panel of a');
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', screen.getByRole('tab', { name: 'First' }).id);
+    await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('panel of b');
+  });
+  test('tabs without a panel render no tabpanel', () => {
+    render(<Tabs label="Nav" items={[{ value: 'a', label: 'One' }, { value: 'b', label: 'Two' }]} />);
+    expect(screen.queryByRole('tabpanel')).toBeNull();
+    expect(screen.getByRole('tab', { name: 'One' })).not.toHaveAttribute('aria-controls');
   });
   test('arrow keys move between tabs', async () => {
     render(tabs());

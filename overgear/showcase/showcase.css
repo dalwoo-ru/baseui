@@ -8,10 +8,9 @@ body { margin: 0; font: var(--baseui-typography-text-16-regular); background: va
 .ov-eyebrow { margin: 0; font: var(--baseui-typography-text-14-regular); color: var(--baseui-text-and-icon-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
 .ov-title { margin: 0; font: var(--baseui-typography-header-40); font-family: var(--baseui-typography-headline-font-family); }
 .ov-lead { margin: 0; max-width: 64ch; font: var(--baseui-typography-text-16-regular); }
-.ov-panel { display: flex; flex-direction: column; gap: var(--bui-rel-group); padding-top: var(--baseui-spacing-6); }
+.ov-panel { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-top: var(--baseui-spacing-6); }
 .ov-panel__head { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .ov-panel__title { margin: 0; font: var(--baseui-typography-header-32); font-family: var(--baseui-typography-headline-font-family); }
-.ov-panel__body { display: flex; flex-direction: column; gap: var(--bui-rel-section); }
 .ov-section { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .ov-section:has(> .ov-section__head) { gap: var(--bui-rel-group); }
 .ov-section__head { display: flex; flex-direction: column; gap: var(--bui-rel-related); }

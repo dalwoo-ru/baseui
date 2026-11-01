@@ -3,7 +3,7 @@ import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Button } from '../../src/components/Button.jsx';
 import { Token } from '../../src/components/Token.jsx';
 import { TokenGroup } from '../../src/components/TokenGroup.jsx';
-import { Tabs, TabList, Tab } from '../../src/components/Tabs.jsx';
+import { Tabs } from '../../src/components/Tabs.jsx';
 import { Selector } from '../../src/components/Selector.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Table, proportional } from '../../src/components/Table.jsx';
@@ -84,8 +84,8 @@ export function Game({ slug, service = 'hot' }) {
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
-      <div className="og-stack og-stack--related">
-      <Tabs value={version} onValueChange={setVersion}><TabList label="Game version" size="md">{WOW_VERSIONS.map((v) => <Tab key={v} value={v}>{v}</Tab>)}</TabList></Tabs>
+      <Tabs label="Game version" size="md" value={version} onValueChange={setVersion} items={WOW_VERSIONS.map((v) => ({ value: v, label: v }))}>
+        <div className="og-stack og-stack--related">
         <div className="og-chiprow">
           <Bleed scroll className="og-chips">
             <TokenGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
@@ -93,7 +93,8 @@ export function Game({ slug, service = 'hot' }) {
             <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another type" />}
-      </div>
+        </div>
+      </Tabs>
       <Section title="Questions about boosting"><Faq /></Section>
     </Page>
   );

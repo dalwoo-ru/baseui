@@ -10,32 +10,74 @@ const TabsContext = createContext(null);
 const TabListContext = createContext({ size: 'md', showIcon: true, showCounter: true, showBadge: true });
 const useTabs = () => useContext(TabsContext);
 
-export function Tabs({ value, defaultValue, onValueChange, children, className, ...rest }) {
-  const [current, setCurrent] = useControllable(value, defaultValue, onValueChange);
+/**
+ * Tabs: a row of tabs and, under it, the panel of the selected tab, in one component. The content a tab owns goes into the panel (the `content` of its item,
+ * or `children`, which is a node or a function of the selected value), so the part of a page that a tab switches is always the part below the row (rule D17).
+ */
+export function Tabs({
+  items = [],
+  value,
+  defaultValue,
+  onValueChange,
+  size = 'md',
+  showIcon = true,
+  showCounter = true,
+  showBadge = true,
+  motion,
+  label,
+  children,
+  className,
+  panelClassName,
+  ...rest
+}) {
+  const [current, setCurrent] = useControllable(value, defaultValue ?? items.find((i) => !i.disabled)?.value, onValueChange);
   const uid = useId();
-  const root = useRef(null);
-  // Rule D17: what a tab shows is a TabPanel under the tablist. Tabs that have a tablist and no panel are driving content somewhere else.
-  useEffect(() => {
-    const el = root.current;
-    if (el?.querySelector('[role="tablist"]') && !el.querySelector('[role="tabpanel"]')) {
-      console.warn('baseui Tabs: no TabPanel inside this Tabs. Put the content of each tab in a TabPanel under the TabList, so that a tab changes only what is below it (rule D17).');
-    }
-  }, []);
+  const item = items.find((i) => i.value === current);
+  const body = item?.content ?? (typeof children === 'function' ? children(current) : children);
+  const hasPanel = body != null && body !== false;
   return (
-    <TabsContext.Provider value={{ current, setCurrent, uid }}>
-      <div ref={root} data-slot="tabs" className={cx('bui-tabs', className)} {...rest}>
-        {children}
+    <TabsContext.Provider value={{ current, setCurrent, uid, hasPanel }}>
+      <div data-slot="tabs" className={cx('bui-tabs', className)} {...rest}>
+        <TabList size={size} showIcon={showIcon} showCounter={showCounter} showBadge={showBadge} motion={motion} label={label}>
+          {items.map((i) => (
+            <Tab key={i.value} value={i.value} icon={i.icon} counter={i.counter} badge={i.badge} disabled={i.disabled}>
+              {i.label}
+            </Tab>
+          ))}
+        </TabList>
+        {hasPanel && <TabPanel className={panelClassName}>{body}</TabPanel>}
       </div>
     </TabsContext.Provider>
   );
 }
-describe(Tabs, 'Switches between related views', {
-  value: ['string', null, 'Selected tab'],
-  defaultValue: ['string', null, 'Initially selected tab'],
-  onValueChange: ['(value: string) => void', null, 'Called when the selected tab changes'],
-});
+describe(
+  Tabs,
+  'Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from the lg breakpoint (1024px); below it the row is scrolled by touch or the wheel',
+  {
+    items: [
+      'Array<{ value: string; label: ReactNode; icon?: ReactNode; counter?: number | string; badge?: ReactNode | string; disabled?: boolean; content?: ReactNode }>',
+      null,
+      'The tabs. `content` is the panel of the tab; a badge is red by default (sm for sm and md tabs, md otherwise)',
+    ],
+    value: ['string', null, 'Selected tab (controlled)'],
+    defaultValue: ['string', 'the first enabled tab', 'Initially selected tab'],
+    onValueChange: ['(value: string) => void', null, 'Called when the selected tab changes'],
+    children: ['ReactNode | ((value: string) => ReactNode)', null, 'The panel under the row for tabs that have no `content`: a node, or a function of the selected value. Everything a tab switches goes here'],
+    size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
+    showIcon: ['boolean', 'true', 'Show the tab icons'],
+    showCounter: ['boolean', 'true', 'Show the tab counters'],
+    showBadge: ['boolean', 'true', 'Show the tab badges'],
+    motion: [
+      "'off' | 'basic' | 'enhanced'",
+      'theme',
+      'Animations of the row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme',
+    ],
+    label: ['string', null, 'Accessible name of the row'],
+    panelClassName: ['string', null, 'Class of the panel under the row'],
+  },
+);
 
-export function TabList({
+function TabList({
   size = 'md',
   showIcon = true,
   showCounter = true,
@@ -150,21 +192,9 @@ export function TabList({
     </TabListContext.Provider>
   );
 }
-describe(TabList, 'The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons and a fade at the edges; below the lg breakpoint (1024px) both are hidden and the row is scrolled by touch or the wheel', {
-  size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
-  showIcon: ['boolean', 'true', 'Show the tab icons'],
-  showCounter: ['boolean', 'true', 'Show the tab counters'],
-  showBadge: ['boolean', 'true', 'Show the tab badges'],
-  motion: [
-    "'off' | 'basic' | 'enhanced'",
-    'theme',
-    'Animations of this row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme',
-  ],
-  label: ['string', null, 'Accessible name'],
-});
 
-export function Tab({ value, icon, counter, badge, disabled = false, children, className, ...rest }) {
-  const { current, setCurrent, uid } = useTabs();
+function Tab({ value, icon, counter, badge, disabled = false, children, className, ...rest }) {
+  const { current, setCurrent, uid, hasPanel } = useTabs();
   const { size, showIcon, showCounter, showBadge } = useContext(TabListContext);
   const selected = current === value;
   const hasIcon = showIcon && icon;
@@ -175,7 +205,7 @@ export function Tab({ value, icon, counter, badge, disabled = false, children, c
       id={`${uid}-t-${value}`}
       data-value={value}
       aria-selected={selected}
-      aria-controls={`${uid}-p-${value}`}
+      aria-controls={hasPanel ? `${uid}-p` : undefined}
       tabIndex={selected ? 0 : -1}
       disabled={disabled}
       data-slot="tab"
@@ -207,29 +237,12 @@ export function Tab({ value, icon, counter, badge, disabled = false, children, c
     </button>
   );
 }
-describe(Tab, 'A tab button', {
-  value: ['string', null, 'Identifier matching a `TabPanel`'],
-  icon: ['ReactNode', null, 'Icon before the label'],
-  counter: ['number | string', null, 'Counter after the label'],
-  badge: ['ReactNode | string', null, 'A Badge after the counter (red by default; sm for sm and md tabs, md otherwise)'],
-  disabled: ['boolean', 'false', 'Disable the tab'],
-});
 
-export function TabPanel({ value, children, className, ...rest }) {
+function TabPanel({ children, className }) {
   const { current, uid } = useTabs();
-  if (current !== value) return null;
   return (
-    <div
-      role="tabpanel"
-      id={`${uid}-p-${value}`}
-      aria-labelledby={`${uid}-t-${value}`}
-      tabIndex={0}
-      data-slot="tabpanel"
-      className={cx('bui-tabpanel', className)}
-      {...rest}
-    >
+    <div role="tabpanel" id={`${uid}-p`} aria-labelledby={`${uid}-t-${current}`} tabIndex={0} data-slot="tabpanel" className={cx('bui-tabpanel', className)}>
       {children}
     </div>
   );
 }
-describe(TabPanel, 'The content of a tab', { value: ['string', null, 'Identifier of its `Tab`'] });

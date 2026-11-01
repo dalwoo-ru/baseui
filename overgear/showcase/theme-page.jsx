@@ -8,7 +8,7 @@ import { Card } from '../../src/components/Card.jsx';
 import { TextInput } from '../../src/components/TextInput.jsx';
 import { Slider } from '../../src/components/Slider.jsx';
 import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../../src/components/Tabs.jsx';
+import { Tabs } from '../../src/components/Tabs.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../../site/theme.js';
 import { COOKIE, LOCAL_DEFAULT, TINT_DEFAULT, FONT_SETS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
@@ -102,12 +102,7 @@ export function Theme() {
             <div style={{ width: 240 }}><TextInput label="Search" defaultValue="" /></div>
             <SegmentedControl label="Range" items={seg(['day', 'week', 'month'])} defaultValue="week" />
           </div>
-          <Tabs defaultValue="a">
-            <TabList label="Sections"><Tab value="a">Overview</Tab><Tab value="b">Activity</Tab><Tab value="c">Settings</Tab></TabList>
-            <TabPanel value="a">What the tabs of Overgear look like in this theme</TabPanel>
-            <TabPanel value="b">Each tab shows its own panel under the row</TabPanel>
-            <TabPanel value="c">Nothing above the tabs changes when one is pressed</TabPanel>
-          </Tabs>
+          <Tabs label="Sections" items={[{ value: 'a', label: 'Overview' }, { value: 'b', label: 'Activity' }, { value: 'c', label: 'Settings' }]} />
           <Card variant="surface" padding={4}><span className="ov-note">A card with a surface</span></Card>
         </div>
       </section>

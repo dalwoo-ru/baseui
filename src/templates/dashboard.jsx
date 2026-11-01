@@ -7,7 +7,7 @@ import { Button } from '../components/Button.jsx';
 import { Selector } from '../components/Selector.jsx';
 import { Table, proportional } from '../components/Table.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { ProgressBar } from '../components/ProgressBar.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { Status } from '../components/Status.jsx';
@@ -61,16 +61,11 @@ export function DataDashboard() {
         <Tile label="Retention, day 30" value="38%" delta={-2.4} spark={spark(2)} />
         <Tile label="Support tickets" value="312" delta={-9.7} tone="success" spark={spark(5)} />
       </Fluid>
-      <Tabs defaultValue="plan">
-        <TabList label="Breakdown">
-          <Tab value="plan">By plan</Tab>
-          <Tab value="device">By device</Tab>
-          <Tab value="source">By source</Tab>
-        </TabList>
-        <TabPanel value="plan"><Panel title="Active users by plan"><HBars series={[{ label: 'Free', value: 12400 }, { label: 'Team', value: 6100 }, { label: 'Business', value: 2700 }, { label: 'Enterprise', value: 704 }]} /></Panel></TabPanel>
-        <TabPanel value="device"><Panel title="Active users by device"><HBars series={[{ label: 'Desktop', value: 11800 }, { label: 'Mobile', value: 8200 }, { label: 'Tablet', value: 1904 }]} /></Panel></TabPanel>
-        <TabPanel value="source"><Panel title="Active users by source"><HBars series={[{ label: 'Organic', value: 9400 }, { label: 'Paid', value: 5600 }, { label: 'Referral', value: 4200 }, { label: 'Other', value: 2704 }]} /></Panel></TabPanel>
-      </Tabs>
+      <Tabs label="Breakdown" items={[
+        { value: 'plan', label: 'By plan', content: <Panel title="Active users by plan"><HBars series={[{ label: 'Free', value: 12400 }, { label: 'Team', value: 6100 }, { label: 'Business', value: 2700 }, { label: 'Enterprise', value: 704 }]} /></Panel> },
+        { value: 'device', label: 'By device', content: <Panel title="Active users by device"><HBars series={[{ label: 'Desktop', value: 11800 }, { label: 'Mobile', value: 8200 }, { label: 'Tablet', value: 1904 }]} /></Panel> },
+        { value: 'source', label: 'By source', content: <Panel title="Active users by source"><HBars series={[{ label: 'Organic', value: 9400 }, { label: 'Paid', value: 5600 }, { label: 'Referral', value: 4200 }, { label: 'Other', value: 2704 }]} /></Panel> },
+      ]} />
       <Panel title="Goal progress" subtitle="Quarter to date">
         <Stack gap={4}>
           <ProgressBar label="New customers" value={72} showValue />

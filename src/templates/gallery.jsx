@@ -7,7 +7,7 @@ import { Button } from '../components/Button.jsx';
 import { Token } from '../components/Token.jsx';
 import { TokenGroup } from '../components/TokenGroup.jsx';
 import { Selector } from '../components/Selector.jsx';
-import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
 import { CheckboxGroup } from '../components/CheckboxGroup.jsx';
 import { RatingDisplay } from '../components/Rating.jsx';
@@ -23,15 +23,17 @@ const useKind = () => {
   const [kind, setKind] = useState('All');
   return [kind, setKind, ITEMS.filter((i) => kind === 'All' || i.kind === kind)];
 };
-const KindTabs = ({ kind, setKind }) => <Tabs value={kind} onValueChange={setKind}><TabList label="Category">{['All', ...KINDS].map((k) => <Tab key={k} value={k}>{k}</Tab>)}</TabList></Tabs>;
+// the tabs own what they filter: the items are their panel
+const KindTabs = ({ kind, setKind, children }) => <Tabs label="Category" value={kind} onValueChange={setKind} items={['All', ...KINDS].map((k) => ({ value: k, label: k }))}>{children}</Tabs>;
 
 export function CardGrid() {
   const [kind, setKind, shown] = useKind();
   return (
     <Page>
       <PageHeader title="Collection" subtitle={`${shown.length} items`} />
-      <KindTabs kind={kind} setKind={setKind} />
+      <KindTabs kind={kind} setKind={setKind}>
       {shown.length ? <Grid columns="repeat(auto-fill, minmax(min(240px, 100%), 1fr))" gap={4}>{shown.map((i) => <ClickableCard variant="surface" key={i.id} label={i.title} padding={3} onClick={() => {}}><Stack gap={3}><Pic label={i.title} /><Stack direction="row" justify="space-between" align="center"><span className="tpl-text">{i.title}</span><Badge variant="secondary" label={i.kind} /></Stack></Stack></ClickableCard>)}</Grid> : <Status title="Nothing here" description="Try another category" />}
+      </KindTabs>
     </Page>
   );
 }
@@ -52,8 +54,9 @@ export function MixedGallery() {
   return (
     <Page>
       <PageHeader title="Moodboard" />
-      <KindTabs kind={kind} setKind={setKind} />
+      <KindTabs kind={kind} setKind={setKind}>
       <div className="tpl-masonry">{shown.map((i) => <div key={i.id} className="tpl-masonry__item"><Pic label={i.title} ratio={i.tall ? '3 / 4' : '4 / 3'} /></div>)}</div>
+      </KindTabs>
     </Page>
   );
 }

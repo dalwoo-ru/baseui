@@ -6,9 +6,8 @@ import { describe, expect, test } from 'vitest';
 import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, RULES, RULES_BY_ID, rule } from '../src/constitution/rules.js';
 import { auditConstitution, contrastRatio } from '../src/constitution/audit.js';
 import { auditTabs } from '../src/constitution/audit-tabs.js';
-import { Button, ConstitutionBanner, Tab, TabList, TabPanel, Tabs } from '../src/index.jsx';
+import { Button, ConstitutionBanner, Tabs } from '../src/index.jsx';
 import { useState } from 'react';
-import { vi } from 'vitest';
 
 describe('rules', () => {
   test('ids are unique and belong to a category', () => {
@@ -336,16 +335,13 @@ describe('Link', () => {
 });
 
 describe('D17: tabs change only what is below them', () => {
+  const items = [{ value: 'a', label: 'A', content: <h2>Page A</h2> }, { value: 'b', label: 'B', content: <h2>Page B</h2> }];
   const Good = () => {
     const [v, setV] = useState('a');
     return (
       <main>
         <h1>Showcase</h1>
-        <Tabs value={v} onValueChange={setV}>
-          <TabList label="Pages"><Tab value="a">A</Tab><Tab value="b">B</Tab></TabList>
-          <TabPanel value="a"><h2>Page A</h2></TabPanel>
-          <TabPanel value="b"><h2>Page B</h2></TabPanel>
-        </Tabs>
+        <Tabs label="Pages" value={v} onValueChange={setV} items={items} />
       </main>
     );
   };
@@ -354,9 +350,7 @@ describe('D17: tabs change only what is below them', () => {
     return (
       <main>
         <h1>{v === 'a' ? 'Page A' : 'Page B'}</h1>
-        <Tabs value={v} onValueChange={setV}>
-          <TabList label="Pages"><Tab value="a">A</Tab><Tab value="b">B</Tab></TabList>
-        </Tabs>
+        <Tabs label="Pages" value={v} onValueChange={setV} items={items.map(({ content, ...i }) => i)} />
         <p>{v}</p>
       </main>
     );
@@ -373,14 +367,5 @@ describe('D17: tabs change only what is below them', () => {
     expect(found[0].id).toBe('D17');
     expect(found[0].note).toMatch(/"B"/);
     expect(screen.getByRole('tab', { name: 'A' })).toHaveAttribute('aria-selected', 'true');
-  });
-  test('Tabs with no TabPanel warn', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(<Tabs defaultValue="a"><TabList label="Pages"><Tab value="a">A</Tab></TabList></Tabs>);
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('D17'));
-    warn.mockClear();
-    render(<Tabs defaultValue="a"><TabList label="Pages"><Tab value="a">A</Tab></TabList><TabPanel value="a">x</TabPanel></Tabs>);
-    expect(warn).not.toHaveBeenCalled();
-    warn.mockRestore();
   });
 });

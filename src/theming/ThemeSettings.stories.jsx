@@ -2,7 +2,7 @@ import { useEffect } from '../react.js';
 import { describe } from '../doc.js';
 import { Button, IconButton } from '../components/Button.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
-import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Progress, PhoneDemo } from './_preview.jsx';
 import { TextInput } from '../components/TextInput.jsx';
@@ -55,15 +55,7 @@ export function ThemePreview(theme) {
         </div>
         <SegmentedControl items={items} defaultValue="week" label="Range" />
       </div>
-      <Tabs defaultValue="a">
-        <TabList label="Sections">
-          <Tab value="a" counter={4}>
-            Overview
-          </Tab>
-          <Tab value="b">Activity</Tab>
-          <Tab value="c">Settings</Tab>
-        </TabList>
-      </Tabs>
+      <Tabs label="Sections" items={[{ value: 'a', label: 'Overview', counter: 4 }, { value: 'b', label: 'Activity' }, { value: 'c', label: 'Settings' }]} />
       <div style={row}>
         <Token size="sm">Token</Token>
         <Badge variant="primary" label="Primary" />

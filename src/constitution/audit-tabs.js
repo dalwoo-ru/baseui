@@ -29,7 +29,7 @@ export async function auditTabs(root = document.body, { settle = 150 } = {}) {
       tab.click();
       await wait();
       if (above() !== before) {
-        out.push({ id: 'D17', note: `Switching to "${nameOf(tab)}" changes the content above the tabs: put what a tab shows in its TabPanel, below the tablist` });
+        out.push({ id: 'D17', note: `Switching to "${nameOf(tab)}" changes the content above the tabs: put what a tab shows in the panel of Tabs, below the row` });
         break;
       }
     }

@@ -37,7 +37,7 @@ Vercel runs `node tools/build/js.mjs` (see `vercel.json`).
 Theme: `data-theme="light|dark"` on `<html>`.
 
 ```js
-import { Button, Card, Tabs, TabList, Tab, TabPanel } from './src/index.js';
+import { Button, Card, Tabs } from './src/index.js';
 ```
 
 ## Install

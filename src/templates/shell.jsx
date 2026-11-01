@@ -5,7 +5,7 @@ import { Button } from '../components/Button.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Card } from '../components/Card.jsx';
-import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { BottomBar } from '../components/MobileNavigation.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page, PageHeader, Fluid, Tile, Panel, SideNav, NAV } from './_kit.jsx';
@@ -24,7 +24,7 @@ export function TopNav() {
     <div>
       <header className="tpl-topbar">
         <strong className="tpl-sidenav__brand">Acme</strong>
-        <Tabs value={tab} onValueChange={setTab}><TabList label="Main">{NAV.map((n) => <Tab key={n.label} value={n.label}>{n.label}</Tab>)}</TabList></Tabs>
+        <Tabs label="Main" value={tab} onValueChange={setTab} items={NAV.map((n) => ({ value: n.label, label: n.label }))} />
         <Avatar alt="Amelia Brooks" />
       </header>
       <Body title={tab} />

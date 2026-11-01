@@ -1,5 +1,11 @@
 # Changelog
 
+## Tabs: the panel is a slot of the component (breaking)
+
+- **`Tabs` is data-driven and owns its panel**, like `Dialog` owns its body: `<Tabs items={[{ value, label, icon, counter, badge, disabled, content }]} …>` renders the row and, under it, the panel of the selected tab. The content of a tab is the `content` of its item, or `children` (a node, or a function of the selected value) for tabs that have none. `Tab`, `TabList` and `TabPanel` are no longer exported, so the row and its panel cannot be pulled apart and a tab has one natural place for what it switches. The size, `showIcon`/`showCounter`/`showBadge`, `motion` and `label` are props of `Tabs`; `panelClassName` styles the panel; the first enabled tab is selected by default. With no content the component is only a row (navigation, a view switcher), and renders no `tabpanel`.
+- **D17 stays as the guard for what is above the row** (`auditTabs`, run by `npm run check`): a component cannot stop a page from changing its heading, but the audit fails the page. The console warning for "no TabPanel" is gone with the old parts.
+- Moved to the new API: the templates (product, dashboard, settings dialog, top nav, gallery, table), the Overgear showcase and the game page, the docs of Tabs. The Overgear showcase panel is one flat column (heading and lead, then the sections), the Team template groups its filters and table in the panel.
+
 ## Rule D17: tabs change only what is below them
 
 - **The rule** (shared, must): the page goes in this order, what is true for the whole page, then the tabs, then everything that belongs to one tab inside its `TabPanel`. Switching a tab must not change the title, the lead or any block above the tablist.

@@ -8,7 +8,7 @@ import { Selector } from '../components/Selector.jsx';
 import { Switch } from '../components/Switch.jsx';
 import { RadioGroup } from '../components/RadioGroup.jsx';
 import { Dialog } from '../components/Dialog.jsx';
-import { Tabs, TabList, Tab, TabPanel } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Divider } from '../components/Divider.jsx';
@@ -75,13 +75,7 @@ export function SettingsDialog() {
       <PageHeader title="Workspace" actions={<Button label="Preferences" onClick={() => setOpen(true)} variant="secondary" />} />
       <p className="tpl-text">The page stays where it is while preferences open in a dialog</p>
       <Dialog open={open} onOpenChange={setOpen} title="Preferences" primaryAction={<Button variant="primary" label="Done" onClick={() => setOpen(false)} />}>
-        <Tabs defaultValue="profile">
-          <TabList label="Preferences"><Tab value="profile">Profile</Tab><Tab value="alerts">Alerts</Tab><Tab value="look">Look</Tab></TabList>
-          <Divider />
-          <TabPanel value="profile"><Profile /></TabPanel>
-          <TabPanel value="alerts"><Notifications /></TabPanel>
-          <TabPanel value="look"><Appearance /></TabPanel>
-        </Tabs>
+        <Tabs label="Preferences" items={[{ value: 'profile', label: 'Profile', content: <Profile /> }, { value: 'alerts', label: 'Alerts', content: <Notifications /> }, { value: 'look', label: 'Look', content: <Appearance /> }]} panelClassName="tpl-settings-panel" />
       </Dialog>
     </Page>
   );

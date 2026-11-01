@@ -8,7 +8,7 @@ import { Token } from '../components/Token.jsx';
 import { Selector } from '../components/Selector.jsx';
 import { TextInput } from '../components/TextInput.jsx';
 import { Table, proportional } from '../components/Table.jsx';
-import { Tabs, TabList, Tab } from '../components/Tabs.jsx';
+import { Tabs } from '../components/Tabs.jsx';
 import { Status } from '../components/Status.jsx';
 import { Pagination } from '../components/Pagination.jsx';
 import { Collapsible, CollapsibleGroup } from '../components/Collapsible.jsx';
@@ -49,19 +49,22 @@ export function FilterableTable() {
   return (
     <Page>
       <PageHeader title="Team" subtitle="Filters stack; the table narrows as you add them" />
-      <Tabs value={view} onValueChange={setView}><TabList label="Saved views"><Tab value="all">All people</Tab><Tab value="eng">Engineering</Tab></TabList></Tabs>
-      <Stack direction="row" gap={2} wrap align="center">
-        {['Active', 'Away', 'Invited'].map((f) => <Token key={f} pressed={filters.includes(f)} onPressedChange={() => toggle(f)}>{f}</Token>)}
-        <Selector size="sm" label="Team" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
-      </Stack>
-      <div className="tpl-split">
-        <Table data={rows} columns={cols.slice(0, 4)} caption="Team" hoverable onRowClick={(r) => setSelected(r.id)} />
-        <Panel title={person ? person.name : 'Details'}>
-          {person ? (
-            <Stack gap={2}><span className="tpl-text">{person.email}</span><span className="tpl-meta">{`${person.role} · ${person.city}`}</span><Badge variant={STATUS_TONE[person.status]} label={person.status} /></Stack>
-          ) : <span className="tpl-meta">Select a row to see the person</span>}
-        </Panel>
-      </div>
+      <Tabs label="Saved views" value={view} onValueChange={setView} items={[{ value: 'all', label: 'All people' }, { value: 'eng', label: 'Engineering' }]}>
+        <Stack gap={8}>
+        <Stack direction="row" gap={2} wrap align="center">
+          {['Active', 'Away', 'Invited'].map((f) => <Token key={f} pressed={filters.includes(f)} onPressedChange={() => toggle(f)}>{f}</Token>)}
+          <Selector size="sm" label="Team" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
+        </Stack>
+        <div className="tpl-split">
+          <Table data={rows} columns={cols.slice(0, 4)} caption="Team" hoverable onRowClick={(r) => setSelected(r.id)} />
+          <Panel title={person ? person.name : 'Details'}>
+            {person ? (
+              <Stack gap={2}><span className="tpl-text">{person.email}</span><span className="tpl-meta">{`${person.role} · ${person.city}`}</span><Badge variant={STATUS_TONE[person.status]} label={person.status} /></Stack>
+            ) : <span className="tpl-meta">Select a row to see the person</span>}
+          </Panel>
+        </div>
+        </Stack>
+      </Tabs>
     </Page>
   );
 }

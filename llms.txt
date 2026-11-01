@@ -131,7 +131,7 @@
 - [Spinner](docs/components/spinner.md): A loading indicator
 - [Status](docs/components/status.md): Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and cent
 - [Table](docs/components/table.md): Tabular data with sorting, selection and several looks
-- [Tabs](docs/components/tabs.md): Switches between related views
+- [Tabs](docs/components/tabs.md): Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from 
 - [Toast](docs/components/toast.md): Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one
 - [Token](docs/components/token.md): A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain
 - [Token Group](docs/components/token-group.md): A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `ch

@@ -2631,35 +2631,6 @@ export interface SwitchProps {
 /** An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group */
 export function Switch(props: SwitchProps): ReactElement | null;
 
-export interface TabProps {
-  /**
-   * Identifier matching a `TabPanel`
-   */
-  value?: string;
-  /**
-   * Icon before the label
-   */
-  icon?: ReactNode;
-  /**
-   * Counter after the label
-   */
-  counter?: number | string;
-  /**
-   * A Badge after the counter (red by default; sm for sm and md tabs, md otherwise)
-   */
-  badge?: ReactNode | string;
-  /**
-   * Disable the tab
-   * @default false
-   */
-  disabled?: boolean;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A tab button */
-export function Tab(props: TabProps): ReactElement | null;
-
 export interface TableProps {
   /**
    * Row data; without it the table renders its children
@@ -2778,7 +2749,28 @@ export const TableCell: ComponentType<any>;
 export const TableHeader: ComponentType<any>;
 export const TableHeaderCell: ComponentType<any>;
 export const TableRow: ComponentType<any>;
-export interface TabListProps {
+export interface TabsProps {
+  /**
+   * The tabs. `content` is the panel of the tab; a badge is red by default (sm for sm and md tabs, md otherwise)
+   */
+  items?: Array<{ value: string; label: ReactNode; icon?: ReactNode; counter?: number | string; badge?: ReactNode | string; disabled?: boolean; content?: ReactNode }>;
+  /**
+   * Selected tab (controlled)
+   */
+  value?: string;
+  /**
+   * Initially selected tab
+   * @default the first enabled tab
+   */
+  defaultValue?: string;
+  /**
+   * Called when the selected tab changes
+   */
+  onValueChange?: (value: string) => void;
+  /**
+   * The panel under the row for tabs that have no `content`: a node, or a function of the selected value. Everything a tab switches goes here
+   */
+  children?: ReactNode | ((value: string) => ReactNode);
   /**
    * Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)
    * @default 'md'
@@ -2800,51 +2792,22 @@ export interface TabListProps {
    */
   showBadge?: boolean;
   /**
-   * Animations of this row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme
+   * Animations of the row: off, basic, or enhanced (the underline slides to the selected tab and nudges toward the hovered one); by default the Animations setting of the theme
    * @default theme
    */
   motion?: 'off' | 'basic' | 'enhanced';
   /**
-   * Accessible name
+   * Accessible name of the row
    */
   label?: string;
-  children?: ReactNode;
+  /**
+   * Class of the panel under the row
+   */
+  panelClassName?: string;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The row of tabs. Its settings work like the Segmented Control ones; a row wider than its container scrolls with slide buttons and a fade at the edges; below the lg breakpoint (1024px) both are hidden and the row is scrolled by touch or the wheel */
-export function TabList(props: TabListProps): ReactElement | null;
-
-export interface TabPanelProps {
-  /**
-   * Identifier of its `Tab`
-   */
-  value?: string;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** The content of a tab */
-export function TabPanel(props: TabPanelProps): ReactElement | null;
-
-export interface TabsProps {
-  /**
-   * Selected tab
-   */
-  value?: string;
-  /**
-   * Initially selected tab
-   */
-  defaultValue?: string;
-  /**
-   * Called when the selected tab changes
-   */
-  onValueChange?: (value: string) => void;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** Switches between related views */
+/** Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from the lg breakpoint (1024px); below it the row is scrolled by touch or the wheel */
 export function Tabs(props: TabsProps): ReactElement | null;
 
 export interface TextInputProps {
