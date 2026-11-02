@@ -1,5 +1,11 @@
 # Changelog
 
+## Form: no gap setting, combinations with choices and buttons
+
+- **`Form` has no `gap` prop any more**: the gap is 16px, always (the setting only made it possible to vary the one thing that must not vary).
+- **A Form gives its controls the tier of its fields (56px)**, so a button beside a field (Apply next to a promo code) or the button that closes the form is as high as the inputs, as the D15 rule asks; before, a default button was 48px next to a 56px field.
+- **`FormRow` has `align`**: `center` puts a switch or a checkbox beside a field on its middle line; the default is the top. `FormSection` may have no title (a plain group): in a form with sections everything is in a section, so the distances are one set. The Form page has a "Combinations" example: inputs, a selector, a checkbox, switches, a checkbox group, radios, a field with a button and a field with a switch, a text area and a submit button.
+
 ## FormRow outside a Form had no gap
 
 - A `FormRow` (and `FormSection` fields) that stood without a `Form` around it read an undefined `--bui-form-gap` and had a gap of 0, as on the Form Row page of the documentation. The gap now falls back to 16px (`gap` 4, the default of `Form`), so a row looks the same alone and inside a form.

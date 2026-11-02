@@ -1198,11 +1198,6 @@ export function Dropdown(props: DropdownProps): ReactElement | null;
 
 export interface FormProps {
   /**
-   * The one gap of the form, between rows and between columns, in steps of 4px (4 is 16px). Sections of a form stand at the group distance
-   * @default 4
-   */
-  gap?: number;
-  /**
    * The element: a form, or a div when the form is only a part of a bigger one
    * @default 'form'
    */
@@ -1224,6 +1219,11 @@ export interface FormRowProps {
    */
   columns?: number | number[];
   /**
+   * Across the row: fields start at the top; `center` centers a choice control (a switch, a checkbox) beside a field
+   * @default 'start'
+   */
+  align?: 'start' | 'center';
+  /**
    * Below 360px of form width the fields stack; `never` keeps them side by side (a card expiry and its code)
    * @default 'narrow'
    */
@@ -1240,7 +1240,7 @@ export function FormRow(props: FormRowProps): ReactElement | null;
 
 export interface FormSectionProps {
   /**
-   * The heading of the group
+   * The heading of the group; without it the section is only a group of fields
    */
   title?: ReactNode;
   /**
@@ -1260,7 +1260,7 @@ export interface FormSectionProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A group of fields with a heading, inside a Form. The fields keep the gap of the form */
+/** A group of fields, with a heading or without one, inside a Form. The fields keep the gap of the form; when a form has sections, everything in it is in a section, so the distances stay one set */
 export function FormSection(props: FormSectionProps): ReactElement | null;
 
 export interface GridProps {

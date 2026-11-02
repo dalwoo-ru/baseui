@@ -23,7 +23,8 @@ export const USAGE = {
     do: [
       'Lay a form out with Form: one gap between rows and between columns, so the distance is the same in both directions',
       'Put fields that belong together in a FormRow (city and country, expiry and CVC); use a ratio such as [2, 1] for a long field and a short one',
-      'Group a long form in FormSections with a heading; the sections stand at the group distance',
+      'Group a long form in FormSections with a heading; the sections stand at the group distance, and when a form has sections everything in it is in a section (a section without a title is fine)',
+      'Put a switch or a checkbox beside a field in a FormRow with `align="center"`; a button beside a field takes the height of the fields by itself',
     ],
     dont: [
       'Space the fields of one form with different gaps, or give a field a margin (D18)',

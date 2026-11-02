@@ -339,9 +339,8 @@ describe('ButtonGroup', () => {
 
 describe('Form', () => {
   test('is a form with one gap variable, and a row takes its columns from the fields or a ratio', () => {
-    render(<Form gap={5} data-testid="f"><FormRow data-testid="r"><input aria-label="a" /><input aria-label="b" /></FormRow><FormRow columns={[2, 1]} data-testid="q"><input aria-label="c" /><input aria-label="d" /></FormRow></Form>);
+    render(<Form data-testid="f"><FormRow data-testid="r"><input aria-label="a" /><input aria-label="b" /></FormRow><FormRow columns={[2, 1]} data-testid="q"><input aria-label="c" /><input aria-label="d" /></FormRow></Form>);
     expect(screen.getByTestId('f').tagName).toBe('FORM');
-    expect(screen.getByTestId('f').style.getPropertyValue('--bui-form-gap')).toBe('var(--baseui-spacing-5)');
     expect(screen.getByTestId('r').style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
     expect(screen.getByTestId('q').style.gridTemplateColumns).toBe('minmax(0, 2fr) minmax(0, 1fr)');
   });
