@@ -1,5 +1,9 @@
 # Changelog
 
+## FormRow outside a Form had no gap
+
+- A `FormRow` (and `FormSection` fields) that stood without a `Form` around it read an undefined `--bui-form-gap` and had a gap of 0, as on the Form Row page of the documentation. The gap now falls back to 16px (`gap` 4, the default of `Form`), so a row looks the same alone and inside a form.
+
 ## Form, FormRow, FormSection and rule D18: one gap between fields
 
 - **`Form`** owns the space of a form: one gap (`--bui-form-gap`, 16px by default, the `gap` prop) between rows **and** between columns, so the vertical and the horizontal distance between inputs cannot differ. **`FormRow`** puts fields side by side (equal columns by the number of fields, up to four, or a ratio such as `[2, 1]`) and becomes one column when the form is narrower than 360px (`stack="never"` keeps a card expiry and its code side by side). **`FormSection`** is a titled group; sections of a form stand at the group distance (24px), a heading 8px above its fields. The form is a container, so rows react to the width of the form, not of the screen.
