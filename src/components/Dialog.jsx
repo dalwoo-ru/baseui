@@ -146,6 +146,11 @@ export function Dialog({
             aria-label={ariaLabel}
             initialFocus={initialFocus}
             finalFocus={finalFocus}
+            // a control with `data-dialog-close` closes its own dialog (not the one around it: a dialog in a portal bubbles its events through the React tree)
+            onClick={(e) => {
+              const target = /** @type {Element} */ (e.target).closest?.('[data-dialog-close]');
+              if (target && target.closest('[data-slot="dialog"]') === e.currentTarget) change(false, { reason: 'close-press', event: e.nativeEvent });
+            }}
           >
             {hasHeader && (
               <header
@@ -225,7 +230,7 @@ export function Dialog({
 }
 describe(
   Dialog,
-  'The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close',
+  'The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close. A control inside it with `data-dialog-close` (a Close or Done button) closes the dialog without wiring an onClick',
   {
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open (uncontrolled)'],

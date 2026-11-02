@@ -1,6 +1,6 @@
 # Dialog
 
-The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close
+The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close. A control inside it with `data-dialog-close` (a Close or Done button) closes the dialog without wiring an onClick
 
 A modal window for focused content. On small screens it becomes a bottom sheet
 
@@ -8,6 +8,7 @@ A modal window for focused content. On small screens it becomes a bottom sheet
 
 **Do**
 
+- Close it from a button with `data-dialog-close` (Done, Close, Cancel): the dialog closes by itself, a dialog in a dialog closes only its own
 - Give it a clear title, so that a person knows at once what it asks
 - Keep it to a single task, with a primary and a secondary action
 - Use it for content that needs focus: a form, a choice, a detail

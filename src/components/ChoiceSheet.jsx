@@ -46,12 +46,17 @@ export function ChoiceSheet({
   const choose = (v) => {
     const next = multiple ? (isOn(v) ? picked.filter((x) => x !== v) : [...picked, v]) : v;
     setPicked(next);
-    if (commitOnSelect) onCommit(next);
+    // a single choice is made and the sheet closes by itself; a multiple one waits for Apply
+    if (commitOnSelect) {
+      onCommit(next);
+      onOpenChange?.(false, { reason: 'item-press' });
+    }
   };
   const button = (
     <Button
       width="100%"
       data-testid="choice-field-mobile-action"
+      data-dialog-close
       variant={action === 'close' ? 'secondary' : 'primary'}
       size="md"
       onClick={action === 'apply' ? () => onCommit(picked) : undefined}

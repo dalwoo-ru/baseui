@@ -263,7 +263,8 @@ export function Typeahead({
             emptyText={emptyText}
             searchPlaceholder={mobileSearchPlaceholder}
             searchLabel={mobileSearchLabel ?? (plainLabel ? `Search: ${plainLabel}` : 'Search')}
-            action="apply"
+            action={multiple ? 'apply' : 'close'}
+            commitOnSelect={!multiple}
             dialogProps={mobileDialogProps}
             dialogRef={dialogRef}
             onCommit={change}

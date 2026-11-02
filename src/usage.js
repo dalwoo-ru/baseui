@@ -193,6 +193,7 @@ export const USAGE = {
   // ------------------------------------------------------------------ overlays
   Dialog: {
     do: [
+      'Close it from a button with `data-dialog-close` (Done, Close, Cancel): the dialog closes by itself, a dialog in a dialog closes only its own',
       'Give it a clear title, so that a person knows at once what it asks',
       'Keep it to a single task, with a primary and a secondary action',
       'Use it for content that needs focus: a form, a choice, a detail',

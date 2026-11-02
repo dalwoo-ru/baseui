@@ -1,5 +1,11 @@
 # Changelog
 
+## Dialog: close buttons that work, a sheet that closes on a single choice
+
+- **`data-dialog-close`**: a control inside a `Dialog` with this attribute (a Close, Done or Cancel button) closes its own dialog with no `onClick` to wire; a dialog in a dialog closes only itself (the click bubbles through the React tree of portals, so the handler checks which dialog the control belongs to). The reason is `close-press`. The mobile sheet of Selector and Typeahead had a "Close" and an "Apply" button with nothing behind them: they close now.
+- **A single choice closes the sheet by itself** (Selector and Typeahead on a phone, alone or inside a dialog): the value is committed and only the sheet closes, the dialog around it stays. A multiple choice waits for Apply. The sheet of a single Typeahead now has a Close button and commits on selection like the Selector's (it had Apply only).
+- Tests for both; the usage guidance of Dialog says it.
+
 ## Form: no gap setting, combinations with choices and buttons
 
 - **`Form` has no `gap` prop any more**: the gap is 16px, always (the setting only made it possible to vary the one thing that must not vary).

@@ -1091,7 +1091,7 @@ export interface DialogProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close */
+/** The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to close. A control inside it with `data-dialog-close` (a Close or Done button) closes the dialog without wiring an onClick */
 export function Dialog(props: DialogProps): ReactElement | null;
 
 export interface DividerProps {

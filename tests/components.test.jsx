@@ -350,3 +350,36 @@ describe('Form', () => {
     expect(screen.getByTestId('n')).toHaveAttribute('data-stack', 'never');
   });
 });
+
+describe('Dialog: data-dialog-close', () => {
+  test('a control marked data-dialog-close closes its own dialog and not the one around it', async () => {
+    const outer = vi.fn(); const inner = vi.fn();
+    render(
+      <Dialog open title="Outer" onOpenChange={outer}>
+        <Dialog open title="Inner" onOpenChange={inner} primaryAction={<Button label="Done" data-dialog-close />} />
+      </Dialog>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(inner).toHaveBeenCalledWith(false, expect.objectContaining({ reason: 'close-press' }));
+    expect(outer).not.toHaveBeenCalled();
+  });
+});
+describe('Selector on a phone', () => {
+  test('a single choice closes the sheet by itself; a multiple one waits for Apply', async () => {
+    const original = window.matchMedia;
+    window.matchMedia = (q) => ({ matches: q.includes('767'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+    const opts = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
+    const { unmount } = render(<Selector label="Pick" options={opts} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
+    await waitFor(() => expect(screen.queryByRole('option', { name: 'Beta' })).toBeNull());
+    unmount();
+    render(<Selector label="Pick" multiple options={opts} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Alpha' }));
+    expect(screen.getByRole('option', { name: 'Alpha' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    await waitFor(() => expect(screen.queryByRole('option', { name: 'Alpha' })).toBeNull());
+    window.matchMedia = original;
+  });
+});
