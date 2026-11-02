@@ -77,7 +77,7 @@ export function Theme() {
       <section className="ov-section">
         <div className="ov-section__head">
           <h3 className="ov-h2">Elements with settings of their own</h3>
-          <p className="ov-note">These elements keep their own floating and glass whatever the theme says. Switch one off and it follows the theme settings above</p>
+          <p className="ov-note">These elements keep their own floating, glass and blur whatever the theme says. Switch one off and it follows the theme settings above</p>
         </div>
         <div className="ov-settings">
           <Row title="Bottom bar" hint="Floating, with glass: separate rounded pieces over a blurred gradient">
@@ -85,6 +85,9 @@ export function Theme() {
           </Row>
           <Row title="Dropdowns" hint="Glass: the menus of dropdowns are translucent and blurred">
             <Switch label="Own settings" checked={local.dropdowns} onCheckedChange={(dropdowns) => setLocal({ dropdowns })} />
+          </Row>
+          <Row title="Header" hint="Blur: the page fades out and blurs under the header as it scrolls, on a desktop and on a phone. Off, the header is solid unless the theme glass is on">
+            <Switch label="Own settings" checked={local.header} onCheckedChange={(header) => setLocal({ header })} />
           </Row>
         </div>
       </section>

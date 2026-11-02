@@ -6,6 +6,13 @@ a { color: inherit; }
 :root { --og-bottom: 84px; }
 .og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--baseui-spacing-6); }
 .og-header { position: sticky; top: 0; z-index: var(--baseui-z-index-30); background: var(--baseui-background-primary); }
+/* the header blur: the header is transparent and a layer under it blurs what scrolls beneath and fades out downwards, like the bottom bar (the setting `Header` of the Theme page; the theme glass gives it too) */
+:is([data-og-header="own"], [data-glass="on"]) .og-header { background: transparent; }
+:is([data-og-header="own"], [data-glass="on"]) .og-header::before {
+  content: ""; position: absolute; inset: 0 0 -24px; z-index: -1; pointer-events: none;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent); mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
 .og-top { display: flex; align-items: center; gap: var(--baseui-spacing-1); padding-block: var(--baseui-spacing-3); }
 .og-brand { display: inline-flex; align-items: center; gap: var(--baseui-spacing-2); text-decoration: none; font: var(--baseui-typography-header-24); font-family: var(--baseui-typography-headline-font-family); flex: none; }
 .og-brand__mark { width: 48px; height: 48px; border-radius: var(--baseui-radius-2xl); display: grid; place-items: center; background: var(--baseui-background-secondary); color: var(--baseui-text-and-icon-primary); }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: a blurred header, with a setting of its own
+
+- **The header of the example** (desktop and phone) is transparent with a layer under it that blurs what scrolls beneath and fades out downwards, the same effect as under the bottom bar: the page no longer stops hard at a solid header.
+- **A setting on the Theme page** of the showcase, "Header", in "Elements with settings of their own" (on by default, stored with the theme). Off, the header is solid again unless the theme glass is on, which gives the same blur to every header. The setting is written as `data-og-header="own|theme"` on `<html>`, next to `data-og-bottombar`.
+
 ## Tabs: the panel is a slot of the component (breaking)
 
 - **`Tabs` is data-driven and owns its panel**, like `Dialog` owns its body: `<Tabs items={[{ value, label, icon, counter, badge, disabled, content }]} …>` renders the row and, under it, the panel of the selected tab. The content of a tab is the `content` of its item, or `children` (a node, or a function of the selected value) for tabs that have none. `Tab`, `TabList` and `TabPanel` are no longer exported, so the row and its panel cannot be pulled apart and a tab has one natural place for what it switches. The size, `showIcon`/`showCounter`/`showBadge`, `motion` and `label` are props of `Tabs`; `panelClassName` styles the panel; the first enabled tab is selected by default. With no content the component is only a row (navigation, a view switcher), and renders no `tabpanel`.
