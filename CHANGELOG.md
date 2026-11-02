@@ -1,5 +1,9 @@
 # Changelog
 
+## Dark theme: the neutral grays are darker
+
+- **The neutral dark tokens of baseui are about 20% darker**: `background-primary` #171717 → #121212, `background-secondary` #2e2e2e → #252525, `background-tertiary` #373737 → #2c2c2c, `background-disabled` #454545 → #373737, `extensions-background-surface` #222222 → #1b1b1b, `border-primary` #383838 → #2d2d2d, `border-accent` #5a5a5a → #484848, `border-disabled` #404040 → #333333, the `overlay-light` fill, and every `-hover` of these (kept one step lighter than its base). Text, the accent and the colored fills (error, success, warning, light-accent…) and `always-dark` are unchanged. The Overgear dark theme sets its own navy palette and is not affected.
+
 ## Overgear: a blurred header, with a setting of its own
 
 - **The header of the example** (desktop and phone) is transparent with a layer under it that blurs what scrolls beneath and fades out downwards, the same effect as under the bottom bar: the page no longer stops hard at a solid header.
