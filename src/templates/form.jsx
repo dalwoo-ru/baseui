@@ -1,8 +1,10 @@
 // Form templates: single-column, two-column, sectioned with a summary, and the wizard variants.
 import { useState } from '../react.js';
 import { Card } from '../components/Card.jsx';
-import { Stack, Grid } from '../components/Layout.jsx';
+import { Stack } from '../components/Layout.jsx';
+import { Form, FormRow, FormSection } from '../components/Form.jsx';
 import { Button } from '../components/Button.jsx';
+import { ButtonGroup } from '../components/ButtonGroup.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { TextInput } from '../components/TextInput.jsx';
 import { Selector } from '../components/Selector.jsx';
@@ -25,8 +27,7 @@ export function ContactForm() {
       <PageHeader title="Contact us" subtitle="We reply within one working day" />
       {sent && <Banner status="success" title="Message sent">Thank you, we will be in touch</Banner>}
       <Card variant="surface" padding={6}>
-        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-          <Stack gap={4}>
+        <Form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
             <TextInput label="Name" />
             <TextInput label="Email" type="email" />
             <Selector label="Topic" options={opts('Sales', 'Support', 'Press', 'Something else')} />
@@ -34,8 +35,7 @@ export function ContactForm() {
             <TextInput label="Message" multiline minRows={4} />
             <Checkbox label="Send me product news" />
             <Button variant="primary" label="Send message" width="100%" />
-          </Stack>
-        </form>
+        </Form>
       </Card>
     </Page>
   );
@@ -46,21 +46,20 @@ export function TwoColumnForm() {
     <Page width={800}>
       <PageHeader title="New customer" subtitle="Fields that belong together sit side by side" />
       <Card variant="surface" padding={6}>
-        <Stack gap={6}>
-          <Stack gap={4}>
-            <h2 className="tpl-h2">Contact</h2>
-            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={3}><TextInput label="First name" /><TextInput label="Last name" /><TextInput label="Email" type="email" /><TextInput label="Phone" type="tel" /></Grid>
-          </Stack>
+        <Form as="div">
+          <FormSection title="Contact">
+            <FormRow><TextInput label="First name" /><TextInput label="Last name" /></FormRow>
+            <FormRow><TextInput label="Email" type="email" /><TextInput label="Phone" type="tel" /></FormRow>
+          </FormSection>
           <Divider />
-          <Stack gap={4}>
-            <h2 className="tpl-h2">Address</h2>
+          <FormSection title="Address">
             <TextInput label="Street" />
-            <Grid columns="repeat(auto-fit, minmax(min(240px, 100%), 1fr))" gap={3}><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></Grid>
-          </Stack>
+            <FormRow><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></FormRow>
+          </FormSection>
           <Divider />
           <Switch label="Send an invoice by email" defaultChecked />
-          <Stack direction="row" gap={2} justify="flex-end"><Button label="Cancel" variant="secondary" /><Button variant="primary" label="Create customer" /></Stack>
-        </Stack>
+          <ButtonGroup justify="end"><Button label="Cancel" variant="secondary" /><Button variant="primary" label="Create customer" /></ButtonGroup>
+        </Form>
       </Card>
     </Page>
   );
@@ -83,16 +82,16 @@ function Summary({ shipping }) {
 
 function ShippingFields({ onChange }) {
   return (
-    <Stack gap={5}>
+    <Form as="div">
       <TextInput label="Full name" />
       <TextInput label="Address" />
-      <Grid columns="repeat(auto-fit, minmax(min(200px, 100%), 1fr))" gap={3}><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></Grid>
+      <FormRow><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></FormRow>
       <RadioGroup title="Delivery" defaultValue="free" onValueChange={(v) => onChange && onChange(v === 'fast' ? 25 : 0)} options={[{ value: 'free', label: 'Standard, 5 days, free' }, { value: 'fast', label: 'Express, 2 days, $25' }]} />
-    </Stack>
+    </Form>
   );
 }
 const PaymentFields = () => (
-  <Stack gap={4}><TextInput label="Card number" /><Grid columns={2} gap={3}><TextInput label="Expiry" /><TextInput label="CVC" /></Grid></Stack>
+  <Form as="div"><TextInput label="Card number" /><FormRow stack="never"><TextInput label="Expiry" /><TextInput label="CVC" /></FormRow></Form>
 );
 
 export function CheckoutForm() {

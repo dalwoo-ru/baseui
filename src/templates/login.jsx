@@ -1,6 +1,7 @@
 // Login templates: a card, a split screen and single sign-on first.
 import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
+import { Form } from '../components/Form.jsx';
 import { Button } from '../components/Button.jsx';
 import { TextInput } from '../components/TextInput.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
@@ -10,12 +11,12 @@ import { Collapsible } from '../components/Collapsible.jsx';
 import { Icon } from '../components/Icon.jsx';
 
 const Credentials = ({ remember = true }) => (
-  <Stack gap={4}>
+  <Form as="div">
     <TextInput label="Email" type="email" />
     <TextInput label="Password" type="password" />
     {remember && <Stack direction="row" justify="space-between" align="center"><Checkbox label="Remember this device" defaultChecked /><Link href="#">Forgot password?</Link></Stack>}
     <Button label="Sign in" width="100%" variant="primary" />
-  </Stack>
+  </Form>
 );
 const Heading = ({ title = 'Welcome back', text = 'Sign in to continue to Acme' }) => (
   <Stack gap={1}><h1 className="tpl-title">{title}</h1><p className="tpl-subtitle">{text}</p></Stack>

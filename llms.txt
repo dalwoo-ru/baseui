@@ -98,6 +98,9 @@
 - [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel
 - [Divider](docs/components/divider.md): A line that separates content
 - [Dropdown](docs/components/dropdown.md): A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets cl
+- [Form](docs/components/form.md): The layout of a form: fields in rows with one gap in both directions, rows of one to four columns, and sections with a heading
+- [Form Row](docs/components/form-row.md): Fields side by side with the gap of the form. Equal columns, or a ratio such as [2, 1]; one column when the form is narrower than 360px
+- [Form Section](docs/components/form-section.md): A group of fields with a heading, inside a Form. The fields keep the gap of the form
 - [Calendar](docs/components/calendar.md): A month grid for picking a date or a date range
 - [Date Picker](docs/components/date-picker.md): A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come
 - [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline

@@ -6,7 +6,7 @@
 .tpl-header__actions { display: flex; flex-wrap: wrap; gap: var(--baseui-spacing-2); align-items: center; }
 .tpl-title { margin: 0; font: var(--baseui-typography-header-28); color: var(--baseui-text-and-icon-primary); }
 .tpl-h2 { margin: 0; font: var(--baseui-typography-text-16-bold); color: var(--baseui-text-and-icon-primary); }
-.tpl-subtitle { margin: var(--baseui-spacing-1) 0 0; color: var(--baseui-text-and-icon-secondary); font: var(--baseui-typography-text-14-regular); }
+.tpl-subtitle { margin: 0; color: var(--baseui-text-and-icon-primary); font: var(--baseui-typography-text-16-regular); line-height: 20px; }
 .tpl-meta { color: var(--baseui-text-and-icon-secondary); font: var(--baseui-typography-text-14-regular); margin: 0; }
 .tpl-text { color: var(--baseui-text-and-icon-primary); font: var(--baseui-typography-text-16-regular); margin: 0; }
 .tpl-figure { color: var(--baseui-text-and-icon-primary); font: var(--baseui-typography-header-28); }

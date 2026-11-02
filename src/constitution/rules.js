@@ -425,6 +425,15 @@ export const RULES = [
     signals: ['the title changes with the tab', 'a different heading for each tab', 'tabs under the page title that switch it', 'a lead that depends on the tab'],
   },
 
+  {
+    id: 'D18', category: 'D', level: 'must', title: 'One gap between the fields of a form',
+    do: 'Lay the fields of a form out with `Form`, `FormRow` and `FormSection`: the fields stand at one gap, down and across, a field alone takes a row, fields that belong together share a `FormRow`, and a titled group is a `FormSection`',
+    dont: 'Do not space the fields of one form with different gaps (a 12 here, a 20 there), do not make the distance between columns differ from the distance between rows, and do not put margins on fields',
+    why: 'Uneven distances between inputs read as a mistake and make a form harder to scan; one gap in both directions makes the rows and the columns look like one grid',
+    source: 'baseui Form', check: 'auto',
+    signals: ['a form', 'checkout form', 'sign up form', 'address fields', 'inputs side by side', 'two columns of fields', 'card number and CVC'],
+  },
+
   // ---------------------------------------------------------------- Copy
   {
     id: 'C1', category: 'C', level: 'must', title: 'Buttons say the action',
@@ -591,6 +600,13 @@ export const AGENT_DEFAULTS = [
     title: 'Button groups',
     text: [
       'Put the buttons of one decision in a `ButtonGroup` and let it lay them out: horizontal is a row, vertical is a column in which every button is full width. Do not set a width on each button of a stack, and give the group one primary button',
+    ],
+  },
+  {
+    id: 'forms',
+    title: 'Forms',
+    text: [
+      'Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own',
     ],
   },
 ];

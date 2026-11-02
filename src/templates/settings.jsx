@@ -2,6 +2,7 @@
 import { useState } from '../react.js';
 import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
+import { Form } from '../components/Form.jsx';
 import { Button } from '../components/Button.jsx';
 import { TextInput } from '../components/TextInput.jsx';
 import { Selector } from '../components/Selector.jsx';
@@ -18,12 +19,12 @@ import { Page, PageHeader, Panel } from './_kit.jsx';
 const opts = (...v) => v.map((x) => ({ value: x, label: x }));
 
 const Profile = () => (
-  <Stack gap={4}>
+  <Form as="div">
     <Stack direction="row" gap={4} align="center"><Avatar alt="Amelia Brooks" size="lg" /><Button label="Change photo" variant="secondary" size="sm" /></Stack>
     <TextInput label="Name" defaultValue="Amelia Brooks" />
     <TextInput label="Email" defaultValue="amelia@acme.com" type="email" />
     <Selector label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
-  </Stack>
+  </Form>
 );
 const Notifications = () => (
   <Stack gap={4}>

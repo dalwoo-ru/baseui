@@ -2,7 +2,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, ButtonGroup, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Breadcrumbs, Button, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -334,5 +334,20 @@ describe('ButtonGroup', () => {
     expect(screen.getByRole('button', { name: 'One' })).toHaveAttribute('data-size', 'sm');
     render(<ButtonGroup orientation="vertical" justify="end" data-testid="v2"><Button label="Two" /></ButtonGroup>);
     expect(screen.getByTestId('v2').style.justifyContent).toBe('');
+  });
+});
+
+describe('Form', () => {
+  test('is a form with one gap variable, and a row takes its columns from the fields or a ratio', () => {
+    render(<Form gap={5} data-testid="f"><FormRow data-testid="r"><input aria-label="a" /><input aria-label="b" /></FormRow><FormRow columns={[2, 1]} data-testid="q"><input aria-label="c" /><input aria-label="d" /></FormRow></Form>);
+    expect(screen.getByTestId('f').tagName).toBe('FORM');
+    expect(screen.getByTestId('f').style.getPropertyValue('--bui-form-gap')).toBe('var(--baseui-spacing-5)');
+    expect(screen.getByTestId('r').style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
+    expect(screen.getByTestId('q').style.gridTemplateColumns).toBe('minmax(0, 2fr) minmax(0, 1fr)');
+  });
+  test('a section has a heading and holds the fields; stack never is a data attribute', () => {
+    render(<Form as="div"><FormSection title="Payment"><FormRow stack="never" data-testid="n"><input aria-label="x" /></FormRow></FormSection></Form>);
+    expect(screen.getByRole('heading', { name: 'Payment' })).toBeInTheDocument();
+    expect(screen.getByTestId('n')).toHaveAttribute('data-stack', 'never');
   });
 });

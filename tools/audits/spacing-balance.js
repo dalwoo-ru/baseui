@@ -42,6 +42,8 @@ const label = (el) => {
 
 /** Does the box paint something itself (a surface, a border, a line, an image)? */
 function paints(el, cs) {
+  // a sticky bar is a surface of its own even when it is transparent and only blurs what scrolls beneath it
+  if (cs.position === 'sticky') return true;
   if (el.matches('img, svg, canvas, video, input, textarea, hr')) return true;
   if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none') return true;
   if (cs.boxShadow !== 'none') return true;
@@ -82,6 +84,8 @@ function spreads(parent, kids, axis) {
 
 /** The stack formed by the children of `parent`: { axis, kids, boxes, gaps }, or null. */
 function stackOf(parent) {
+  // a form is spaced by one gap in both directions by design (Form, FormRow): rows and columns are not different relations
+  if (parent.matches('.bui-form, .bui-form__fields, .bui-form__row')) return null;
   const kids = [...parent.children].filter((k) => visible(k) && inFlow(k) && !k.matches('script, style, [hidden]'));
   if (kids.length < 2) return null;
   const boxes = kids.map(ink);

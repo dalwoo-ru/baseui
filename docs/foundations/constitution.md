@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.1. 58 rules in 6 groups (35 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.1. 59 rules in 6 groups (36 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -47,6 +47,10 @@ A **must** protects people and is always reported. A **should** is a strong defa
 ### Button groups
 
 - Put the buttons of one decision in a `ButtonGroup` and let it lay them out: horizontal is a row, vertical is a column in which every button is full width. Do not set a width on each button of a stack, and give the group one primary button
+
+### Forms
+
+- Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own
 
 ## For agents: the banner
 
@@ -473,6 +477,14 @@ The interface is made of the system, not next to it
 - **Why:** Tabs read as a control for the area under them; when the heading above them changes too, the page jumps and the person cannot tell what the tabs own
 - **Source:** baseui Tabs; found by a script (`tools/check/constitution.mjs`)
 - **Requests that lead here:** the title changes with the tab; a different heading for each tab; tabs under the page title that switch it; a lead that depends on the tab
+
+### D18 One gap between the fields of a form (must)
+
+- **Do:** Lay the fields of a form out with `Form`, `FormRow` and `FormSection`: the fields stand at one gap, down and across, a field alone takes a row, fields that belong together share a `FormRow`, and a titled group is a `FormSection`
+- **Don't:** space the fields of one form with different gaps (a 12 here, a 20 there), do not make the distance between columns differ from the distance between rows, and do not put margins on fields
+- **Why:** Uneven distances between inputs read as a mistake and make a form harder to scan; one gap in both directions makes the rows and the columns look like one grid
+- **Source:** baseui Form; found by `auditConstitution()`
+- **Requests that lead here:** a form; checkout form; sign up form; address fields; inputs side by side; two columns of fields; card number and CVC
 
 ## Copy
 

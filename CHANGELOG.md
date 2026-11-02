@@ -1,5 +1,13 @@
 # Changelog
 
+## Form, FormRow, FormSection and rule D18: one gap between fields
+
+- **`Form`** owns the space of a form: one gap (`--bui-form-gap`, 16px by default, the `gap` prop) between rows **and** between columns, so the vertical and the horizontal distance between inputs cannot differ. **`FormRow`** puts fields side by side (equal columns by the number of fields, up to four, or a ratio such as `[2, 1]`) and becomes one column when the form is narrower than 360px (`stack="never"` keeps a card expiry and its code side by side). **`FormSection`** is a titled group; sections of a form stand at the group distance (24px), a heading 8px above its fields. The form is a container, so rows react to the width of the form, not of the screen.
+- **Rule D18** (shared, must, auto): the fields of one form or section stand at one gap, down and across. The audit measures the real gaps between the `.bui-field`s of a form and reports `12, 24px` style differences; it runs in the browser checks, now also on the form templates.
+- **The form templates use it** (contact, two-column, checkout and its wizard, sign in, settings): the checkout had gaps of 20, 16 and 12px in one form; every gap is 16px now. The templates' subtitle under a page title is 16px in the primary color (H2), the audit no longer reads the hidden inputs of switches and checkboxes as unlabeled fields (A6), and `FormSection` headings are h2 by default (A9).
+- Agent default "Forms" and the usage guidance of Form say it.
+- The spacing audit leaves the rows of a form alone (the gap is the same on purpose) and counts a sticky bar as a surface even when it is a transparent blur (the blurred header of the Overgear example had tripped it).
+
 ## Dark theme: the neutral grays are darker
 
 - **The neutral dark tokens of baseui are about 20% darker**: `background-primary` #171717 → #121212, `background-secondary` #2e2e2e → #252525, `background-tertiary` #373737 → #2c2c2c, `background-disabled` #454545 → #373737, `extensions-background-surface` #222222 → #1b1b1b, `border-primary` #383838 → #2d2d2d, `border-accent` #5a5a5a → #484848, `border-disabled` #404040 → #333333, the `overlay-light` fill, and every `-hover` of these (kept one step lighter than its base). Text, the accent and the colored fills (error, success, warning, light-accent…) and `always-dark` are unchanged. The Overgear dark theme sets its own navy palette and is not affected.

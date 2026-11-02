@@ -1196,6 +1196,73 @@ export interface DropdownProps {
 /** A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
+export interface FormProps {
+  /**
+   * The one gap of the form, between rows and between columns, in steps of 4px (4 is 16px). Sections of a form stand at the group distance
+   * @default 4
+   */
+  gap?: number;
+  /**
+   * The element: a form, or a div when the form is only a part of a bigger one
+   * @default 'form'
+   */
+  as?: ElementType;
+  /**
+   * Fields (a field alone takes a whole row), `FormRow` for fields side by side, `FormSection` for a titled group
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** The layout of a form: fields in rows with one gap in both directions, rows of one to four columns, and sections with a heading */
+export function Form(props: FormProps): ReactElement | null;
+
+export interface FormRowProps {
+  /**
+   * How many equal columns (1 to 4), or the shares of each column: `[2, 1]` is two thirds and one third
+   * @default the number of fields
+   */
+  columns?: number | number[];
+  /**
+   * Below 360px of form width the fields stack; `never` keeps them side by side (a card expiry and its code)
+   * @default 'narrow'
+   */
+  stack?: 'narrow' | 'never';
+  /**
+   * The fields of the row
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** Fields side by side with the gap of the form. Equal columns, or a ratio such as [2, 1]; one column when the form is narrower than 360px */
+export function FormRow(props: FormRowProps): ReactElement | null;
+
+export interface FormSectionProps {
+  /**
+   * The heading of the group
+   */
+  title?: ReactNode;
+  /**
+   * The heading element: h2 under the h1 of the page, h3 inside a section that has an h2
+   * @default 'h2'
+   */
+  titleAs?: ElementType;
+  /**
+   * The element of the group
+   * @default 'fieldset'
+   */
+  as?: ElementType;
+  /**
+   * Fields and rows
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A group of fields with a heading, inside a Form. The fields keep the gap of the form */
+export function FormSection(props: FormSectionProps): ReactElement | null;
+
 export interface GridProps {
   /**
    * Number of columns or a template string

@@ -172,10 +172,41 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (el.tagName === 'IMG' && !el.hasAttribute('alt')) add('A7', el, `${describeEl(el)} has no alt`);
 
     // A6 names
-    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|submit|button|reset|image)$/.test(el.type || '') && !nameOf(el)) {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(hidden|submit|button|reset|image)$/.test(el.type || '') && el.getAttribute('aria-hidden') !== 'true' && !nameOf(el)) {
       add('A6', el, `${describeEl(el)} has no label${el.getAttribute('placeholder') ? ' (the placeholder is not one)' : ''}`);
     }
     if ((el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') && !el.textContent.trim() && !nameOf(el)) add('A6', el, `${describeEl(el)} has no name`);
+  }
+
+  // D18: the fields of one form (or of one section of it) stand at one gap, down and across
+  const scopes = new Map();
+  for (const f of /** @type {any[]} */ ([...root.querySelectorAll('.bui-field')])) {
+    if (!visible(f, win) || f.closest('[data-constitution-example]')) continue;
+    const scope = f.closest('.bui-form__section, form, [data-slot="form"]');
+    if (scope) scopes.set(scope, [...(scopes.get(scope) || []), f]);
+  }
+  for (const [scope, list] of scopes) {
+    if (list.length < 2) continue;
+    const rects = list.map((f) => f.getBoundingClientRect());
+    const gaps = [];
+    const near = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > Math.min(a.width, b.width) / 2;
+    const level = (a, b) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > Math.min(a.height, b.height) / 2;
+    const order = rects.map((r, i) => i).sort((x, y) => rects[x].top - rects[y].top || rects[x].left - rects[y].left);
+    for (const i of order) {
+      let down = null; let across = null;
+      for (const j of order) {
+        if (i === j) continue;
+        const a = rects[i]; const b = rects[j];
+        if (near(a, b) && b.top >= a.bottom - 1 && (!down || b.top < down.top)) down = b;
+        if (level(a, b) && b.left >= a.right - 1 && (!across || b.left < across.left)) across = b;
+      }
+      if (down) gaps.push(Math.round(down.top - rects[i].bottom));
+      if (across) gaps.push(Math.round(across.left - rects[i].right));
+    }
+    const real = gaps.filter((g) => g >= 0 && g <= 64);
+    if (real.length > 1 && Math.max(...real) - Math.min(...real) > 1) {
+      add('D18', scope, `${describeEl(scope)}: the gaps between its fields are ${[...new Set(real)].sort((x, y) => x - y).join(', ')}px; use Form and FormRow, which give one gap in both directions`);
+    }
   }
 
   // D15: a button in one row with an input has the height, the text size and the icon size of the input

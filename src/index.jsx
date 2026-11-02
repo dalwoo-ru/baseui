@@ -17,6 +17,7 @@ export { ConstitutionBanner } from './components/ConstitutionBanner.jsx';
 export { Dialog } from './components/Dialog.jsx';
 export { Divider } from './components/Divider.jsx';
 export { Dropdown } from './components/Dropdown.jsx';
+export { Form, FormRow, FormSection } from './components/Form.jsx';
 export { Icon } from './components/Icon.jsx';
 export { Stack, HStack, VStack, Center, Grid, Section, Group, Bleed, ControlRow } from './components/Layout.jsx';
 export { Link } from './components/Link.jsx';
