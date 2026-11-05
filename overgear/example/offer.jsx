@@ -15,11 +15,11 @@ import { Badge } from '../../src/components/Badge.jsx';
 import { Hint } from '../../src/components/Hint.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go, useMedia } from './util.js';
-import { openKind } from './catalog.jsx';
-import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, catalogOf, sold, saleOf, wasPrice } from './data.js';
+import { GameCategories } from './catalog.jsx';
+import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold, saleOf, wasPrice } from './data.js';
 import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
-import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CategoryBar, CashbackTag, CASHBACK, cashbackOf, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
+import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CashbackTag, CASHBACK, cashbackOf, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -156,10 +156,6 @@ export function Offer({ id }) {
   </div>
   );
   // on a desktop the head stands in the left column, so the right one starts level with the breadcrumbs; on a phone it is the first block of the page
-  // the categories of the game as a row of toggles: the quick ones, then each group (a group with kinds opens a menu)
-  const catalog = catalogOf(game);
-  const categories = [...catalog.quick.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i).map((q) => ({ id: q.id, label: q.label })), ...catalog.groups.map((g) => ({ id: g.id, label: g.label, children: g.items }))];
-  const catbar = <CategoryBar items={categories} value={offer.service} onSelect={(id) => openKind(game, id)} scroll={mobile} size="sm" />;
   const head = (
     <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
         <div className="og-row og-offer-meta">
@@ -171,8 +167,8 @@ export function Offer({ id }) {
   );
   return (
     <Page crumbs tight>
-      <div className="og-stack">
-      {catbar}
+      <div className="og-stack og-stack--lg">
+      <GameCategories game={game} value={offer.service} mobile={mobile} />
       {mobile && head}
         <div className="og-split og-split--right">
           <div className="og-stack og-stack--xl">

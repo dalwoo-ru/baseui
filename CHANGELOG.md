@@ -1,5 +1,10 @@
 # Changelog
 
+## The categories row on the listing of a game
+
+- The page of a game (`/games/wow`) has the row of categories over the page, as the offer has (`GameCategories`, one place for both); the row of type chips that was under the title is gone (the sort stays, at the end of its line).
+- The row is 8px under the header and 24px over the crumbs (was 16 and 16).
+
 ## The menu of a category is smaller
 
 - The menu of a category in the row is `sm` (40px items) with 14px text. `Dropdown` takes `panelClassName`, a class for the list that opens (it is outside the root, so `className` does not reach it).
