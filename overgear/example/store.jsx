@@ -3,7 +3,7 @@ import { useStored } from './util.js';
 import { seedOrders } from './order-seed.js';
 import { offerOf, saleOf, wasPrice } from './data.js';
 import { normalizeOrder } from './order-core.js';
-import { WALLET_START, withTopUp, withCoins, withSubscription, NO_SUBS } from './wallet-core.js';
+import { WALLET_START, coinsLimit, withTopUp, withCoins, withSubscription, NO_SUBS } from './wallet-core.js';
 import { seedLog, refillEntry, bonusEntry, giftEntry } from './transactions-core.js';
 
 const Ctx = createContext(null);
@@ -32,6 +32,8 @@ export function StoreProvider({ children }) {
       // what the sales took off the lines of the cart (the prices are the ones with them)
       saved: +state.cart.reduce((n, i) => { const sale = saleOf(offerOf(i.id)); return sale ? n + (wasPrice(i.price, sale.percent) - i.price) * i.qty : n; }, 0).toFixed(2),
       discount,
+      // the coins this cart can pay (the rules of the top-up dialog): none for a line with a sale, none with a promo code
+      coinsMax: coinsLimit(state.cart.map((i) => ({ amount: i.price * i.qty, sale: !!saleOf(offerOf(i.id)) })), { coins: (state.wallet || WALLET_START).coins, promo: !!state.promo }),
       total: +(total - discount).toFixed(2),
       add: (item) => patch((s) => {
         const same = s.cart.find((i) => i.key === item.key);
@@ -45,7 +47,7 @@ export function StoreProvider({ children }) {
       logout: () => patch(() => ({ user: null })),
       // a payment makes the orders (see ordersFromCart); a buyer who is not signed in becomes a temporary (guest) account: it has the page of each of its orders but no history
       placeOrders: (orders, info) => {
-        patch((s) => ({ orders: [...orders, ...(s.orders || [])], cart: [], promo: '', temp: s.user ? s.temp : { email: info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, info?.cashback ?? 0) }));
+        patch((s) => ({ orders: [...orders, ...(s.orders || [])], cart: [], promo: '', temp: s.user ? s.temp : { email: info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (info?.cashback ?? 0) - (info?.coinsSpent ?? 0)) }));
         return orders;
       },
       updateOrder: (link, change) => patch((s) => ({ orders: s.orders.map((o) => (o.link === link ? (typeof change === 'function' ? change(o) : { ...o, ...change }) : o)) })),
@@ -55,7 +57,7 @@ export function StoreProvider({ children }) {
       joinDiscord: () => patch((s) => { const { subs, reward } = withSubscription(s.subs, 'discord', true); return { subs, discord: true, wallet: reward ? withCoins(s.wallet || WALLET_START, reward) : s.wallet, ...(reward ? { txlog: [...(s.txlog || seedLog(Date.now())), giftEntry(reward, Date.now(), 'Reward for the Discord notifications')] } : {}) }; }),
       // a payment that waits for its provider: the orders it will make once it settles
       setPending: (pending) => patch(() => ({ pending })),
-      settlePending: () => patch((s) => (s.pending ? { orders: [...s.pending.orders, ...(s.orders || [])], cart: [], promo: '', pending: null, temp: s.user ? s.temp : { email: s.pending.info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, s.pending.info?.cashback ?? 0) } : {})),
+      settlePending: () => patch((s) => (s.pending ? { orders: [...s.pending.orders, ...(s.orders || [])], cart: [], promo: '', pending: null, temp: s.user ? s.temp : { email: s.pending.info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (s.pending.info?.cashback ?? 0) - (s.pending.info?.coinsSpent ?? 0)) } : {})),
       reset: () => setState(initial()),
     };
   }, [state, patch, setState]);

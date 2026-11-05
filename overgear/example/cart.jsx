@@ -133,12 +133,14 @@ export function Checkout() {
   const store = useStore();
   const [method, setMethod] = useState('card');
   const [more, setMore] = useState(false)
+  const [useCoins, setUseCoins] = useState(false);   // pay with the OG Coins of the wallet
   const scrolled = useTitleUnderBar('.og-order__title');   // the bar shows the title only once the heading of the page has scrolled under it
 
   const [email, setEmail] = useState(store.user?.email || '');
   const mobile = useMedia('(max-width: 767px)');
   const fee = [...METHODS, ...MORE_METHODS].find((m) => m.id === method)?.fee ?? 0;
-  const amount = +(store.total + fee).toFixed(2);
+  const coins = useCoins ? store.coinsMax : 0;   // the coins are off when the cart changes to one that cannot pay them
+  const amount = +(store.total - coins + fee).toFixed(2);
   const badEmail = !store.user && !email.includes('@');
   const form = useFieldErrors({ email: badEmail ? 'Enter an email we can send the receipt to' : '' });   // the error shows on Pay and goes when the field is focused again or edited
   const pay = () => {
@@ -146,9 +148,9 @@ export function Checkout() {
     if (badEmail) return;
     // the payment method decides what the provider answers (outcomeOf): paid, to be verified, or declined
     const outcome = outcomeOf(method);
-    const info = { email: store.user?.email || email, cashback: +cashbackOf(amount) };
+    const info = { email: store.user?.email || email, cashback: +cashbackOf(amount), coinsSpent: coins };
     if (outcome === 'error') { go('/checkout/result/error'); return; }
-    const orders = ordersFromCart(store.cart, { now: Date.now(), seed: Math.floor(Math.random() * 1e6), method, fee, discountRate: store.subtotal ? store.discount / store.subtotal : 0, email: info.email, delivery: (line) => deliveryFor(/gold/i.test(line.title) ? 'currency' : 'service') });
+    const orders = ordersFromCart(store.cart, { now: Date.now(), seed: Math.floor(Math.random() * 1e6), method, fee, discountRate: store.subtotal ? (store.discount + coins) / store.subtotal : 0, email: info.email, delivery: (line) => deliveryFor(/gold/i.test(line.title) ? 'currency' : 'service') });
     const next = (orders.length === 1 ? `?orderLink=${orders[0].link}` : '');
     if (outcome === 'check') {
       const id = `tx${Date.now()}`;
@@ -190,7 +192,7 @@ export function Checkout() {
               </div>
             </div>
             <div className="og-stack og-sticky">
-              <OrderSummary fee={fee} amount={amount} action="Pay" onAction={pay} pinned={mobile} terms />
+              <OrderSummary fee={fee} amount={amount} action="Pay" onAction={pay} pinned={mobile} terms coins={coins} onCoins={setUseCoins} />
             </div>
           </div>
         )}

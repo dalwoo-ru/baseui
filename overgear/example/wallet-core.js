@@ -33,6 +33,12 @@ export const coinsText = (n) => n.toFixed(2);
 // One coin is one dollar, and coins pay up to PURCHASE_LIMIT percent of a shop product (never a discounted one, or one with a promo code).
 export const BONUS_RULES = [{ refillAmount: 100, percentage: 5 }, { refillAmount: 500, percentage: 10 }];
 export const PURCHASE_LIMIT = 15;
+/** The most coins an order can pay: PURCHASE_LIMIT percent of its lines that have no sale, none with a promo code, never more than the coins in the wallet. `lines` are { amount, sale } (the price of the line with its quantity and whether a sale is on it). */
+export const coinsLimit = (lines, { coins, promo = false }) => {
+  if (promo) return 0;
+  const eligible = lines.reduce((n, l) => (l.sale ? n : n + l.amount), 0);
+  return Math.max(0, Math.min(Math.round(coins * 100), Math.floor(eligible * PURCHASE_LIMIT))) / 100;
+};
 /** The bracket of the highest percentage that `amount` reaches, or undefined. */
 const bracketOf = (amount, rules) => {
   const n = Number(amount);

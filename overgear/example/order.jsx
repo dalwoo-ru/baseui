@@ -8,6 +8,7 @@ import { TextInput } from '../../src/components/TextInput.jsx';
 import { Dialog } from '../../src/components/Dialog.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Hint } from '../../src/components/Hint.jsx';
+import { Switch } from '../../src/components/Switch.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Link } from '../../src/components/Link.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
@@ -113,7 +114,7 @@ export function ItemLines({ className = '' }) {
 }
 
 /** The summary: the items, the promo discount, the fee (when the method is known), the amount, the cashback and the button (with the terms in the checkout), then the promo code row on a card under it. */
-export function OrderSummary({ fee, label = 'Amount to pay', amount, action, onAction, pinned = false, terms = false }) {
+export function OrderSummary({ fee, label = 'Amount to pay', amount, action, onAction, pinned = false, terms = false, coins = 0, onCoins }) {
   const store = useStore();
   return (
     <>
@@ -123,6 +124,7 @@ export function OrderSummary({ fee, label = 'Amount to pay', amount, action, onA
             <div className="og-sum__row"><span className="og-sum__label">Item(s)</span><span className="og-sum__value">{money(store.subtotal + store.saved)}</span></div>
             {store.saved > 0 && <div className="og-sum__row og-sum__row--discount" data-test-id="sale-discount"><span className="og-sum__label">Sale discount</span><span className="og-sum__value">{`−${money(store.saved)}`}</span></div>}
             {store.discount > 0 && <div className="og-sum__row og-sum__row--discount"><span className="og-sum__label">Promo WELCOME10</span><span className="og-sum__value">{`−${money(store.discount)}`}</span></div>}
+            {coins > 0 && <div className="og-sum__row og-sum__row--discount" data-test-id="coins-row"><span className="og-sum__label">OG Coins</span><span className="og-sum__value">{`−${money(coins)}`}</span></div>}
             {fee !== undefined && <div className="og-sum__row"><span className="og-sum__label">Payment fee</span><span className="og-sum__value">{money(fee)}</span></div>}
           </div>
           <Divider />
@@ -138,8 +140,24 @@ export function OrderSummary({ fee, label = 'Amount to pay', amount, action, onA
           )}
         </div>
       </Card>
+      {onCoins && <CoinsCard on={coins > 0} onChange={onCoins} />}
       <PromoCard />
     </>
+  );
+}
+
+/** Pay with the OG Coins of the wallet: the most the rules allow (store.coinsMax), one switch. It is not here when the cart can pay none (a sale on every line, a promo code, an empty wallet). */
+export function CoinsCard({ on, onChange }) {
+  const store = useStore();
+  if (!(store.coinsMax > 0)) return null;
+  return (
+    <Card variant="surface" padding={0} className="og-coins" data-test-id="coins-card">
+      <div className="og-coins__row">
+      <span className="og-coins__label">{`Use ${store.coinsMax.toFixed(2)} OG Coins`}<CashbackMark size={24} /></span>
+      <span className="og-coins__value">{money(store.coinsMax)}</span>
+      <Switch aria-label="Pay with OG Coins" checked={on} onCheckedChange={onChange} />
+      </div>
+    </Card>
   );
 }
 

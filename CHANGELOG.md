@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear checkout: pay with OG Coins
+
+- The checkout has a card "Use X OG Coins" with a switch before the promo code (`CoinsCard`). X is `coinsLimit`: 15% of the lines without a sale, none with a promo code, never more than the wallet; the card is not there when it is 0. On: a row "OG Coins" in the summary, the amount to pay falls, and the payment takes the coins from the wallet (the cashback is paid on what was paid).
+- Test: `coinsLimit` in `overgear/tests/sale.test.mjs`.
+
 ## Overgear: the sale line order, the cashback tag
 
 - The sale line of the offer: the tag, the crossed price, then "You save" after a dot, the last two in the secondary color.
