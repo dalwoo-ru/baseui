@@ -1,5 +1,10 @@
 # Changelog
 
+## ProductCard: the points are lines again
+
+- The selling points of a snippet are lines with a check again (not badges): 12px text, a 16px check, one line each with an ellipsis; `points` is `string[]` again. The colored tag over the picture keeps its icon and its medium size.
+
+
 ## Overgear: the line under the title of an offer is one line on a phone
 
 - "Excellent 4.9 out of 5 [Trustpilot] · 2.1K completed" is one line on a phone, as on a desktop (it had wrapped into five lines); a line that does not fit scrolls sideways to the edge of the screen and never wraps. The Trustpilot widget stays on one line (`nowrap`).
