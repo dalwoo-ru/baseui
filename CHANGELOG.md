@@ -1,5 +1,9 @@
 # Changelog
 
+## A surface token for dropdowns
+
+- `extensions-background-surface-raised`: the surface of a dropdown, a menu, a select list and a popover, a little lighter than `extensions-background-surface` in the dark theme (`#232323`; Overgear `#12153a`), the same in the light one. `--bui-popover` points to it. Cards and the rest keep the surface.
+
 ## The showcase starts with its own settings; Tabs do not scroll the page
 
 - With no cookie the showcase (and the example) start with the font TT Interphases Pro, the rounded shape, radius 12, enhanced animation, the blue cast 3 and the blue brand (`START` in `overgear/theme.js`, `setThemeStart` in `site/theme.js`); Reset returns to it. The one-time lift of the animation to enhanced is gone, it is the start now.

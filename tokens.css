@@ -46,6 +46,7 @@
 
   /* Extensions / Background */
   --bui-extensions-background-surface: #ffffff;
+  --bui-extensions-background-surface-raised: #ffffff;   /* the surface of a dropdown, a menu and a popover, over the page */
   --bui-extensions-background-inverse-primary: #171717;
   --bui-extensions-background-overlay-dark: rgba(0, 0, 0, 0.5);
   --bui-extensions-background-overlay-light: rgba(255, 255, 255, 0.7);
@@ -148,6 +149,7 @@
 
   /* Extensions / Background */
   --bui-extensions-background-surface: #1b1b1b;
+  --bui-extensions-background-surface-raised: #232323;   /* the surface of a dropdown, a menu and a popover: a little lighter than the surface */
   --bui-extensions-background-inverse-primary: #ffffff;
   --bui-extensions-background-overlay-dark: rgba(0, 0, 0, 0.7);
   --bui-extensions-background-overlay-light: rgba(18, 18, 18, 0.7);
@@ -226,7 +228,7 @@
   --bui-on-surface-muted: var(--bui-text-and-icon-secondary);
   --bui-muted: var(--bui-background-secondary);
   --bui-on-muted: var(--bui-text-and-icon-primary);
-  --bui-popover: var(--bui-extensions-background-surface);
+  --bui-popover: var(--bui-extensions-background-surface-raised);
   --bui-on-popover: var(--bui-text-and-icon-primary);
   --bui-accent: var(--bui-background-accent);
   --bui-on-accent: var(--bui-extensions-text-and-icon-on-color);

@@ -1009,7 +1009,7 @@
 .bui-dropdown {
   box-sizing: border-box;
   padding: var(--bui-spacing-1);
-  background-color: var(--bui-extensions-background-surface);
+  background-color: var(--bui-extensions-background-surface-raised);
   color: var(--bui-text-and-icon-primary);
   border-radius: var(--bui-radius-custom-20);
   box-shadow: 0 4px 28px color-mix(in srgb, var(--bui-extensions-text-and-icon-always-dark) 12%, transparent);
@@ -1571,7 +1571,7 @@
 .bui-popover__trigger { display: inline-flex; }
 .bui-popover__panel {
   position: fixed; z-index: var(--bui-z-index-40); box-sizing: border-box; min-width: 240px; max-width: min(360px, calc(100vw - 16px)); padding: var(--bui-spacing-4); overflow-y: auto;
-  border-radius: var(--bui-radius-2xl); background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-md);
+  border-radius: var(--bui-radius-2xl); background: var(--bui-extensions-background-surface-raised); box-shadow: var(--bui-shadow-md);
   font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-primary); animation: bui-fade var(--bui-duration-150) var(--bui-ease-out);
 }
 
@@ -2218,7 +2218,7 @@
 .bui-choice-popup__popup {
   box-sizing: border-box;
   width: var(--anchor-width);
-  background-color: var(--bui-extensions-background-surface);
+  background-color: var(--bui-extensions-background-surface-raised);
   max-width: calc(100vw - 16px);
   color: var(--bui-text-and-icon-primary);
   box-shadow: 0 4px 28px color-mix(in srgb, var(--bui-extensions-text-and-icon-always-dark) 12%, transparent);
