@@ -1,5 +1,9 @@
 # Changelog
 
+## The categories row: close to the header and to the crumbs
+
+- The row is 16px under the header (was 32; `Page tight`) and 16px over the breadcrumbs (it was a section, 40px, apart): the row, the crumbs and the title are one group.
+
 ## Overgear: the categories of a game as a row on the offer page
 
 - `CategoryBar` (overgear/components): the horizontal form of the vertical list of categories: a toggle for a category without kinds, a toggle with a menu (a chevron at its end, a `Dropdown`) for a category with kinds; the current category is pressed. On a phone the row scrolls sideways in a `Bleed`.

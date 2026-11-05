@@ -170,7 +170,8 @@ export function Offer({ id }) {
     </PageHead>
   );
   return (
-    <Page crumbs>
+    <Page crumbs tight>
+      <div className="og-stack">
       {catbar}
       {mobile && head}
         <div className="og-split og-split--right">
@@ -278,6 +279,7 @@ export function Offer({ id }) {
           </div>
           {!mobile && aside}
         </div>
+      </div>
       {related.length > 0 && (
         <Section title="You may also like">
           <div data-test-id="offer-more">
