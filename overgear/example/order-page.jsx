@@ -417,9 +417,9 @@ export function OrderPage({ link, onLogin }) {
       <StatusPanel order={order} now={now} actions={actions} extra={extra} track={<Tracker order={order} now={now} />} />
       {kyc && order.status === S.KYC_LOCK && <p className="og-text" data-test-id="order-kyc">The seller waits for your identity verification. The real service opens the verification page here</p>}
       {order.delivery && <DeliveryDetails key={order.delivery.filled ? 'filled' : 'form'} order={order} onSave={(values) => { update(fillDelivery(order, values)); toast({ message: 'Delivery details saved', status: 'success' }); }} />}
-      {showJoinPanel(store.discord, order) && <JoinPanel onJoin={() => { store.joinDiscord(); toast({ message: 'You joined the Discord server (a demo: nothing was opened)', status: 'success' }); }} />}
     </>
   );
+  const join = showJoinPanel(store.discord, order) && <JoinPanel onJoin={() => { store.joinDiscord(); toast({ message: 'You joined the Discord server (a demo: nothing was opened)', status: 'success' }); }} />;
   const chat = <Conversation order={order} onSend={(text) => update({ messages: [...order.messages, { from: 'me', text, at: Date.now() }] })} />;
 
   return (
@@ -429,12 +429,12 @@ export function OrderPage({ link, onLogin }) {
         {mobile ? (
           <div className="og-stack">
             <SegmentedControl label="Order sections" fullWidth value={tab} onValueChange={setTab} items={[{ value: 'status', label: 'Status' }, { value: 'chat', label: 'Chat' }]} />
-            {tab === 'status' ? <>{left}<InfoPanel order={order} /></> : chat}
+            {tab === 'status' ? <>{left}{join}<InfoPanel order={order} /></> : chat}
           </div>
         ) : (
           <div className="og-order">
-            <div className="og-stack">{left}{chat}</div>
-            <div className="og-stack"><InfoPanel order={order} /></div>
+            <div className="og-stack">{left}<InfoPanel order={order} /></div>
+            <div className="og-stack">{join}{chat}</div>
           </div>
         )}
         <Next order={order} now={now} onEvent={(id) => update((o) => applyEvent(o, id, Date.now()))} />

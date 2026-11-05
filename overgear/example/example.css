@@ -506,8 +506,6 @@ a { color: inherit; }
 .og-result__spin .bui-spinner { position: absolute; inset: -14px; margin: auto; }
 /* the page of an order */
 .og-order { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--bui-spacing-6); align-items: start; }
-.og-order > :last-child { position: sticky; top: calc(var(--og-header-h) + var(--bui-spacing-6)); }   /* the order info stays in view while the chat and the forms scroll */
-.og--mobile .og-order > :last-child { position: static; }
 .og-ostatus { overflow: hidden; }
 .og-ostatus__head { padding: var(--bui-spacing-4) var(--bui-spacing-8) var(--bui-spacing-6); align-items: center; text-align: center; }   /* no tint: the tracker, then the status and its words, centered */
 .og-ostatus__head .og-stack { align-items: center; }
@@ -754,3 +752,8 @@ a { color: inherit; }
 .og-ostatus__review { align-items: center; }
 
 .og-bullets--body { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-primary); gap: var(--bui-spacing-2); }   /* a list of the points of a block of the order page: 16, the color of the text */
+
+/* the page of an order on a desktop: the status, the delivery details and the info of the order on the left, the Discord panel and the chat on the right */
+/* the buttons of a block of the status: the main one on a whole row, the others two to a row (a lone one on a row takes the whole row) */
+.og-ostatus__foot .bui-button-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.og-ostatus__foot .bui-button-group > :first-child, .og-ostatus__foot .bui-button-group > :last-child:nth-child(even) { grid-column: 1 / -1; }

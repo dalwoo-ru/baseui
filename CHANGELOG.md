@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the order page columns, the buttons of the status block
+
+- **The page of an order on a desktop:** the status, the delivery details and the info of the order are in the left column, the Discord panel and the chat with the seller in the right one (they were the other way round). The right column is no longer sticky (it holds the chat, which can be taller than the screen). On a phone nothing changes: the tabs Status (with the info) and Chat.
+- **The buttons of the block of the status** (rate, tips, repeat, confirm…): the first one, the main, takes a whole row, the others stand two to a row at half the width; a lone button of the last row takes the whole row. Checked on a done order, on a desktop and on a phone (the main button 358px wide, the other two 153px each).
+
 ## Overgear: more room round the status block of an order
 
 - The block with the tracker and the status of an order has more room: 32px at the sides on a desktop and 24 on a phone (it was 12 and 20 at the sides of the tracker and the words), 24 above the tracker and under the words. The other points of the review (the active step is not larger, the status of a placed order that is looking for a booster has its own title and words, "Fill in delivery details" has the standard title and its text as three points) were already in the version brought in from `vslivko-overgear/baseui`. Checked in the browser: the order that waits for details says "Add delivery details", and once they are saved "Searching for a booster"; the five steps of the tracker are 36px each.
