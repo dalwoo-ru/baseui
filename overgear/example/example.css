@@ -347,7 +347,7 @@ a { color: inherit; }
 .og-head-row { display: flex; align-items: center; gap: var(--bui-rel-related); }
 .og-head-row--top { align-items: flex-start; font: var(--bui-typography-header-40); font-family: var(--bui-typography-headline-font-family); }   /* the font of the title, so 1lh and 1cap below are the title's */
 .og--mobile .og-head-row--top { font: var(--bui-typography-header-28); font-family: var(--bui-typography-headline-font-family); }
-.og-head-row--top > .og-stack { padding-top: 8px; }   /* the title is 8px lower than the top of the picture on a desktop, 2px on a phone */
+.og-head-row--top > .og-stack { padding-top: 4px; }   /* the title is 4px lower than the top of the picture on a desktop, 2px on a phone */
 .og--mobile .og-head-row--top > .og-stack { padding-top: 2px; }
 .og-slottitle { display: inline-flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--bui-spacing-2); }
 .og-slottitle__note { font-weight: 400; color: var(--bui-text-and-icon-secondary); }   /* the spots left: the size of the title, secondary and regular */

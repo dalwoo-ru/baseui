@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the title is 4px under the picture's top
+
+- On a desktop the title of the offer is 4px lower than the top of the picture (was 8px).
+
 ## Offer: the picture is level with the payment card
 
 - On a desktop the picture of the offer starts at the top of its block, level with the top of the payment card at the right (it was 8px lower); the title stays 8px under the picture's top.
