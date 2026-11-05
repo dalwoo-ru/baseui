@@ -9,7 +9,8 @@ import { go, useMedia, useWidth } from './util.js';
 import { loadTheme } from '../../site/theme.js';
 import { COOKIE } from '../theme.js';
 import { audienceOf, tileLayout, splitOffers, gameTabs, TILE_GAP, fitTiles } from '../audience.js';
-import { GAMES, OFFERS, REVIEWS, TILE_ROWS, gameOf, kindsOf } from './data.js';
+import { GAMES, OFFERS, REVIEWS, TILE_ROWS, TRUSTPILOT, gameOf, kindsOf } from './data.js';
+import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { Page, Section, GameTile, GameChip, OfferListing, CARD_X } from './ui.jsx';
 
@@ -163,10 +164,7 @@ export function Home() {
             </h1>
           </div>
           <div className="og-stack og-stack--tight og-hero__stats">
-            <p className="og-hero__rating">
-              <Icon name="Star01" size={20} filled />
-              <span className="og-text">4.9 out of 5 from our clients</span>
-            </p>
+            <TrustpilotMicro {...TRUSTPILOT} />
             <p className="og-text"><Orders start={2318976} /> orders completed</p>
           </div>
         </div>

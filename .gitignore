@@ -4,6 +4,7 @@ node_modules
 overgear/ConstitutionBanner.js
 overgear/components/cashback.js
 overgear/components/paybar.js
+overgear/components/trustpilot.js
 overgear/example/account.js
 overgear/example/app.js
 overgear/example/bonuses.js

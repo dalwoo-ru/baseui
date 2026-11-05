@@ -13,9 +13,10 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { Hint } from '../../src/components/Hint.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go, useMedia } from './util.js';
-import { OFFERS, REVIEWS, SERVICES, money, offerOf, gameOf, sold } from './data.js';
+import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold } from './data.js';
+import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
-import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, Stars, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
+import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -137,7 +138,7 @@ export function Offer({ id }) {
   const head = (
     <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
         <div className="og-row og-offer-meta">
-          <Stars value={offer.rating} reviews={offer.reviews} size="md" />
+          <TrustpilotMicro {...TRUSTPILOT} />
           <span className="og-dot" aria-hidden="true">·</span>
           <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} sold`}</span></span>
           <span className="og-dot" aria-hidden="true">·</span>

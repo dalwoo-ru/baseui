@@ -1,5 +1,12 @@
 # Changelog
 
+## Overgear: the Trustpilot micro widget, no scores on the cards of products
+
+- **The micro widget of Trustpilot** (`overgear/components/trustpilot.jsx`, `TrustpilotMicro`): "Excellent  4.9 out of 5  [Trustpilot]", one line, a link to the page of the shop on Trustpilot. The word follows the score as Trustpilot says it (Excellent from 4.5, Great from 4, Average from 3, Poor from 2). The logo is the white one from the brand assets of Trustpilot (`overgear/example/assets/trust/trustpilot-white.svg`, from cdn.trustpilot.net/brand-assets/4.1.0). It is not their live widget (that needs a business unit of the shop and their script): the score is the constant `TRUSTPILOT` of the example.
+- **The home page:** the widget stands in the hero, on the left of "orders completed", instead of "4.9 out of 5 from our clients". **The offer page:** it stands in the place of "★ 4.9 (214)" under the title.
+- **The cards of products have no score:** the star and the number are gone from every card of a listing; the line under the price is the count of the sold ones. (The sort by rating is still in the sort menu of the games.)
+- The delivery statuses are back to the two steps (the revert of the parallel details and booster).
+
 ## Overgear: a wider chat column
 
 - The right column of the order page on a desktop (the Discord panel and the chat) is 480px wide (it was 360).

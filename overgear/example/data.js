@@ -280,3 +280,6 @@ export const SEED_ORDERS = [
   { id: 'OG-482913', date: Date.now() - 86400000 * 9, status: 'Completed', items: [{ title: 'Venomous Abyss Heroic', qty: 1, price: 89 }], total: 89 },
   { id: 'OG-479221', date: Date.now() - 86400000 * 31, status: 'Completed', items: [{ title: 'WoW Gold, 500K', qty: 1, price: 24.5 }], total: 24.5 },
 ];
+
+/** The score of the shop on Trustpilot (the micro widget of the home page and of the offer page): one score for the shop, not one for each product. */
+export const TRUSTPILOT = { score: 4.9, href: 'https://www.trustpilot.com/review/overgear.com', logo: './assets/trust/trustpilot-white.svg' };
