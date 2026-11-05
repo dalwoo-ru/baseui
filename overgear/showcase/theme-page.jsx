@@ -16,7 +16,7 @@ import { AUDIENCES, AUDIENCE_DEFAULT, audienceOf } from '../audience.js';
 import { COOKIE, START, TINT_DEFAULT, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
 
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
-const RESET = { ...START, audience: AUDIENCE_DEFAULT };
+const RESET = { ...START };
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
 function Row({ title, hint, children }) {

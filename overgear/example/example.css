@@ -629,7 +629,7 @@ a { color: inherit; }
 .og-review { display: block; }
 .og-review__head { display: flex; align-items: center; gap: var(--bui-spacing-3); }   /* the avatar is inside the card, before the name and the stars */
 .og-review__head > [data-slot="avatar"], .og-review__head > .bui-avatar { flex: none; }
-.og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-background-secondary); }
+.og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-extensions-background-surface); }   /* the card of a review is the surface, the avatar in it the usual secondary */
 .og-review__name { font: var(--bui-typography-text-14-semi-bold); color: var(--bui-text-and-icon-primary); }
 .og-stars { display: inline-flex; gap: 2px; color: var(--bui-extensions-text-and-icon-info, var(--bui-text-and-icon-primary)); }
 .og-custom { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bui-spacing-4); }   /* the words, then the button: both start at the left edge */
@@ -766,5 +766,3 @@ a { color: inherit; }
 .og-sale s, .og-sale span { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-typography-text-14-regular); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }
-.og-review__body .bui-skeleton { background: var(--bui-background-tertiary); }   /* a placeholder on the card of a review is a step lighter than the card */
-.og-review__head .bui-avatar { background: var(--bui-background-tertiary); }   /* the avatar is a step lighter than the card of the review, so it does not melt into it */

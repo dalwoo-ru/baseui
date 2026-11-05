@@ -1,5 +1,10 @@
 # Changelog
 
+## Reviews on the surface; the showcase audience is World of Warcraft
+
+- The cards of the reviews on the offer page are the surface; their avatars and skeletons have the usual secondary background.
+- The audience the showcase starts with (and Reset returns to) is World of Warcraft.
+
 ## A surface token for dropdowns
 
 - `extensions-background-surface-raised`: the surface of a dropdown, a menu, a select list and a popover, a little lighter than `extensions-background-surface` in the dark theme (`#232323`; Overgear `#12153a`), the same in the light one. `--bui-popover` points to it. Cards and the rest keep the surface.

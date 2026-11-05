@@ -25,8 +25,8 @@ export const UNCUT_FONTS = [
 const byName = ([, a], [, b]) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 export const FONTS = [['site', 'TT Interphases Pro'], ...[['apfel', 'Apfel Grotezk'], ...UNCUT_FONTS.map(([key, name]) => [key, name]), ...CATALOGUE_FONTS].sort(byName)];
 export const FONTS_DEFAULT = 'apfel';
-/** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue cast 3 of 5 and the blue brand. */
-export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', tint: 2, fonts: 'site' };
+/** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue cast 3 of 5, the blue brand and World of Warcraft as the audience. */
+export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', tint: 2, fonts: 'site', audience: 'wow' };
 setThemeStart(COOKIE, START);
 const fontOf = (t) => (FONTS.some(([key]) => key === t.fonts) ? t.fonts : FONTS_DEFAULT);
 const stylesheet = (id, href) => {
