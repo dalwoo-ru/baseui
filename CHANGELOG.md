@@ -1,5 +1,9 @@
 # Changelog
 
+## The title next to a picture
+
+- The title of a page with a picture is 8px lower than the top of the picture on a desktop and 2px on a phone (it was 2px on both).
+
 ## Reviews on the surface; the showcase audience is World of Warcraft
 
 - The cards of the reviews on the offer page are the surface; their avatars and skeletons have the usual secondary background.
