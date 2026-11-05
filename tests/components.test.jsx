@@ -457,7 +457,7 @@ describe('ProductCard points', () => {
     const { container } = render(<ProductCard title="Gift" price="$5" points={['Fast', { label: 'Safe', icon: <svg data-testid="mine" /> }]} />);
     const points = [...container.querySelectorAll('.bui-product-card__points [data-slot="badge"]')];
     expect(points.map((p) => p.textContent)).toEqual(['Fast', 'Safe']);
-    expect(points.every((p) => p.getAttribute('data-size') === 'lg')).toBe(true);
+    expect(points.every((p) => p.getAttribute('data-size') === 'md')).toBe(true);
     expect(points[0].querySelector('svg')).not.toBeNull();
     expect(points[1].querySelector('[data-testid="mine"]')).not.toBeNull();
     const body = container.querySelector('.bui-product-card__body').children;

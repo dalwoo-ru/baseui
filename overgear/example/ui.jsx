@@ -18,7 +18,11 @@ const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 
 /** The side padding of a card of the pages (the page sets `--og-card-x`: 24 on a desktop, 20 on a phone); the top and the bottom stay 20. */
 export const CARD_X = { paddingInline: 'var(--og-card-x)' };
 /** The icon of a colored tag of an offer (the tag bar of its page and its snippet). */
-export const BADGE_ICON = { 'Hot Offer': 'TrendUp01', Sale: 'Percent01', 'Save More': 'Tag01', Bundle: 'Package', Seasonal: 'Calendar' };
+export const BADGE_ICON = { 'Hot Offer': 'Fire', Sale: 'Percent01', 'Save More': 'Tag01', Bundle: 'Package', Seasonal: 'Calendar' };
+/** The flame of a hot offer (the catalog of icons has none): a solid silhouette like the filled icons beside it. */
+const Fire = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>;
+/** The icon of a colored tag of an offer, `size` px. */
+export const badgeIcon = (name, size) => (BADGE_ICON[name] === 'Fire' ? <Fire size={size} /> : <Icon name={BADGE_ICON[name] || 'Tag01'} size={size} filled />);
 export const BADGE_VARIANT = { 'Hot Offer': 'critical', Sale: 'success', 'Save More': 'accent', Bundle: 'accent', Seasonal: 'warning' };
 
 /** The head of a page: breadcrumbs, then the title with its line under it as one group. `media` stands at the start of the head (an avatar; with `mediaTop` it is level with the top of the title, not centered), `action` at its end, on the right edge of the block (an edit button). */
@@ -130,7 +134,7 @@ export function offerProps(o, store, key = o.id, showGame = false) {
     imageAlt: `${game.name}: ${o.title}`,
     badge: o.badge,
     badgeVariant: BADGE_VARIANT[o.badge] || 'secondary',
-    badgeIcon: o.badge ? <Icon name={BADGE_ICON[o.badge] || 'Tag01'} size={14} filled /> : undefined,
+    badgeIcon: o.badge ? badgeIcon(o.badge, 12) : undefined,
     meta: `${sold(o.sold)} completed`,
     onClick: () => go(`/offer/${o.id}`),
     favorite: { active: store.wishlist.includes(o.id), onToggle: () => store.toggleWish(o.id) },

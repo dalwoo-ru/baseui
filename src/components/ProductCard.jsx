@@ -46,7 +46,7 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
             {image ? <img src={image} alt={imageAlt} loading="lazy" /> : <Icon name={fallbackIcon} size={32} />}
             {badge && (
               <span className="bui-product-card__badge">
-                <Badge variant={badgeVariant} size="lg" label={badge} icon={badgeIcon} />
+                <Badge variant={badgeVariant} size="md" label={badge} icon={badgeIcon} />
               </span>
             )}
           </span>
@@ -58,7 +58,7 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
               <span className="bui-product-card__points">
                 {points.map((point) => {
                   const { label: text, icon } = typeof point === 'string' ? { label: point } : point;
-                  return <Badge key={text} size="lg" variant="secondary" label={text} icon={icon ?? <BuiltinIcon name="check" size={14} strokeWidth={2.5} />} />;
+                  return <Badge key={text} size="md" variant="secondary" label={text} icon={icon ?? <BuiltinIcon name="check" size={12} strokeWidth={2.5} />} />;
                 })}
               </span>
             )}
@@ -91,7 +91,7 @@ describe(ProductCard, 'The card of a product in a listing: a picture with a badg
   badgeIcon: ['ReactNode', null, 'An icon before the text of the badge (14px)'],
   badgeVariant: ["'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical'", "'secondary'", 'Color of the badge'],
   eyebrow: ['ReactNode', null, 'A line above the price in 12px Secondary: the game or the category the product belongs to'],
-  points: ["Array<string | { label: string; icon?: ReactNode }>", null, 'The selling points under the title, up to three, each a badge (the badge of the page, size lg) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it'],
+  points: ["Array<string | { label: string; icon?: ReactNode }>", null, 'The selling points under the title, up to three, each a badge (size md) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it'],
   rating: ['number', null, 'Rating, shown with a star'],
   meta: ['ReactNode', null, 'The line on the right of the rating: sold, delivery time'],
   favorite: ['{ active?: boolean, onToggle?: (active: boolean) => void, label?: string }', null, 'The heart over the top right corner of the picture: filled when active; tapping it plays a short move'],

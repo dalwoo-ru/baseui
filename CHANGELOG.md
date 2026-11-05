@@ -1,5 +1,12 @@
 # Changelog
 
+## Badge: xl is back; the snippets have medium badges
+
+- **Badge `xl` is back** (36px, a 20px icon, the corner 12px) and the **large badge is rounder less: 10px** (it was 12). The tag bar of the offer page is `xl` on a desktop and `lg` on a phone (with the icon of 20 and 14px).
+- **The badges of the snippets are medium** (`md`, 22px, a 12px icon): the points (a check each) and the colored tag over the picture (8px from the top and the left, as before the last change).
+- **Hot Offer has a flame** (the catalog of icons has none: a solid flame drawn for the example, in `badgeIcon` of `ui.jsx`).
+
+
 ## Badge: no xl, rounder corners; icons on the colored tags
 
 - **Badge has no `xl`** (it was added a commit ago): the tags of the tag bar of an offer are the standard Badge, size `lg`, with their filled icons; the points of the snippets are checks again (`lg`, a check each).

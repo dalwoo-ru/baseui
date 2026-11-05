@@ -176,10 +176,10 @@ export interface BadgeProps {
    */
   variant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical' | 'accent-light' | 'success-light' | 'warning-light' | 'critical-light';
   /**
-   * Badge height: 18, 22 or 28px (the corner grows with it: 8, 10 and 12px when rounded); the dot is 6, 8 or 10px
+   * Badge height: 18, 22, 28 or 36px (the corner grows with it: 8, 10, 10 and 12px when rounded; the icon is 10, 12, 14 and 20px); the dot is 6, 8, 10 or 12px
    * @default 'md'
    */
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   /**
    * The corners of a text badge: rounded (soft corners that follow the size) or pill (fully round). A counter and a dot are always round
    * @default 'rounded'
@@ -1985,7 +1985,7 @@ export interface ProductCardProps {
    */
   eyebrow?: ReactNode;
   /**
-   * The selling points under the title, up to three, each a badge (the badge of the page, size lg) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it
+   * The selling points under the title, up to three, each a badge (size md) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it
    */
   points?: Array<string | { label: string; icon?: ReactNode }>;
   /**
