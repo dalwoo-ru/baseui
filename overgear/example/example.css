@@ -764,6 +764,6 @@ a { color: inherit; }
 /* the sale: the price before it is crossed out and quiet (the card is a baseui part), the line of the offer page has the percent, the old price and the saving, the lines of the cart and the summary have the old price and the discount */
 .og-sale { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: wrap; font: var(--bui-typography-text-16-regular); }
 .og-sale s, .og-line__was { color: var(--bui-text-and-icon-secondary); }
-.og-sale s, .og-sale span { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
+.og-sale > s, .og-sale__save { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-typography-text-14-regular); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }

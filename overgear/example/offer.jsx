@@ -127,7 +127,7 @@ export function Offer({ id }) {
                 <Badge size="md" variant="success-light" label={`−${sale.percent}%`} />
                 <s className="bui-strike">{money(wasPrice(unit, sale.percent))}</s>
                 <span aria-hidden="true">·</span>
-                <span>{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
+                <span className="og-sale__save">{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
               </p>
             )}
           </div>

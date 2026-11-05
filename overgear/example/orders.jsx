@@ -12,7 +12,7 @@ import { Status } from '../../src/components/Status.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { go, href, useMedia, useTitleUnderBar, OPEN_ORDER_FILTERS, openOrderFilters } from './util.js';
-import { money, gameOf, saleOf, offerOf, wasPrice } from './data.js';
+import { money, gameOf } from './data.js';
 import { Page, PageHead } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
@@ -38,7 +38,6 @@ function SellerInfo({ seller }) {
 /** A card of the list. The whole card is the link to the order; Reorder stays a button of its own. */
 export function OrderCard({ order }) {
   const game = gameOf(order.game)?.name || '';
-  const sale = saleOf(offerOf(order.offerId));
   return (
     <ClickableCard href={href(`/order/${order.link}`)} label={order.title} variant="surface" padding={4} className="og-ocard" data-test-id="order-card">
       <div className="og-ocard__row">
@@ -54,7 +53,7 @@ export function OrderCard({ order }) {
         </div>
         <span className="og-ocard__chip" data-test-id="order-card-game"><span>{game}</span><span className="og-meta">game</span></span>
         <SellerInfo seller={order.seller} />
-        <span className="og-ocard__price" data-test-id="order-card-price"><strong>{money(order.price)}</strong>{sale && <s className="bui-strike og-meta">{money(wasPrice(order.price, sale.percent))}</s>}<span className="og-meta">price</span></span>
+        <span className="og-ocard__price" data-test-id="order-card-price"><strong>{money(order.price)}</strong><span className="og-meta">price</span></span>
         <Button variant="secondary" size="sm" label="Reorder" onClick={() => go(reorderPath(order))} data-test-id="order-card-reorder" />
       </div>
     </ClickableCard>

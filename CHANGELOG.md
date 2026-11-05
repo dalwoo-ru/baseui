@@ -1,5 +1,10 @@
 # Changelog
 
+## My orders have the final price; the sale tag keeps its color
+
+- The order cards show the price that was paid, with no crossed price (the sale is in the cart, the checkout and the offer only).
+- The "−N%" tag in the sale line of the offer is in the color of its badge (the secondary color of the line was set on the label inside it too).
+
 ## The title next to a picture
 
 - The title of a page with a picture is 8px lower than the top of the picture on a desktop and 2px on a phone (it was 2px on both).
