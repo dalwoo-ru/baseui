@@ -23,7 +23,7 @@
 - [Searchable Table](docs/templates/searchable-table.md): A flat collection with one search field above it: results narrow as you type, with an empty state when nothing matches
 - [Filterable Table](docs/templates/filterable-table.md): Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row
 - [Grouped Table](docs/templates/grouped-table.md): Rows bundled into collapsible sections with a count per group, so a long list reads as a few blocks
-- [Collapsible Table](docs/templates/collapsible-table.md): Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema
+- [Accordion Table](docs/templates/accordion-table.md): Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema
 - [Inbox Table](docs/templates/inbox-table.md): A two-pane message queue: the list indexes a reading pane, and replying opens a composer that leaves the list live
 - [Comparison Table](docs/templates/comparison-table.md): Candidates in the columns and criteria in grouped rows, with a pinned label column and the best value in each row marked
 - [Contact Form](docs/templates/contact-form.md): A flat single-column form that mixes control types and ends on one full-width submit: no steps, no branching
@@ -81,6 +81,7 @@
 
 ## Components
 
+- [Accordion](docs/components/accordion.md): Sections that expand and collapse, one open at a time or several: each is an island on the secondary background with its content inside it (a set of them is isl
 - [Avatar](docs/components/avatar.md): A person or entity shown as an image, initials or a placeholder
 - [Avatar Group](docs/components/avatar-group.md): A row of overlapping avatars
 - [Badge](docs/components/badge.md): A compact label for a status, category or count
@@ -93,7 +94,6 @@
 - [Card](docs/components/card.md): A container that groups related content
 - [Clickable Card](docs/components/clickable-card.md): A card that acts as one link or button
 - [Selectable Card](docs/components/selectable-card.md): A card that can be selected, like a checkbox
-- [Collapsible](docs/components/collapsible.md): A section that expands and collapses: an island on the secondary background with its content inside it (a group of them is islands 8px apart, no dividers)
 - [Dialog](docs/components/dialog.md): The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to clo
 - [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel
 - [Divider](docs/components/divider.md): A line that separates content

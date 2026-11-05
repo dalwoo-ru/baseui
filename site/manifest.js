@@ -46,6 +46,7 @@ export default [
   {
     section: 'Components',
     items: [
+      { title: 'Accordion', file: N('Accordion') },
       { title: 'Avatar', file: N('Avatar'), examples: [{ title: 'Avatar Status Dot', file: N('AvatarStatusDot') }], children: [{ title: 'Avatar Group', file: N('AvatarGroup'), examples: [{ title: 'Avatar Group Overflow', file: N('AvatarGroupOverflow') }] }] },
       { title: 'Badge', file: N('Badge') },
       { title: 'Banner', file: N('Banner') },
@@ -53,7 +54,6 @@ export default [
       { title: 'Breadcrumbs', file: N('Breadcrumbs') },
       { title: 'Button', file: N('Button'), children: [{ title: 'Icon Button', file: N('IconButton') }, { title: 'Button Group', file: N('ButtonGroup'), lead: 'The layout of the buttons of one decision: a row, or a column in which every button fills the width' }] },
       { title: 'Card', file: N('Card'), children: [{ title: 'Clickable Card', file: N('ClickableCard') }, { title: 'Selectable Card', file: N('SelectableCard') }] },
-      { title: 'Collapsible', file: N('Collapsible'), examples: [{ title: 'Collapsible Group', file: N('CollapsibleGroup') }] },
       { title: 'Dialog', file: N('Dialog'), lead: 'A modal window for focused content. On small screens it becomes a bottom sheet', children: [{ title: 'Alert Dialog', file: N('AlertDialog') }] },
       { title: 'Divider', file: N('Divider') },
       { title: 'Dropdown', file: N('Dropdown'), lead: 'The list that opens under a Selector or a Typeahead' },

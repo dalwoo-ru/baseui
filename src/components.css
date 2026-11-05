@@ -15,7 +15,7 @@
 :root { -webkit-tap-highlight-color: transparent; }
 :where(a, button, input, select, textarea, label, summary, [role=button], [role=radio], [role=option], [role=tab], [role=combobox], [role=switch], [role=checkbox]) { touch-action: manipulation; }
 /* the boxes of the components include their padding */
-.bui-divider, .bui-spinner, .bui-skeleton, .bui-progress, .bui-banner, .bui-card, .bui-tablist, .bui-collapsible,
+.bui-divider, .bui-spinner, .bui-skeleton, .bui-progress, .bui-banner, .bui-card, .bui-tablist, .bui-accordion__item,
 .bui-tooltip, .bui-toast, .bui-breadcrumbs, .bui-status, .bui-table, .bui-pagination, .bui-popover__panel,
 .bui-avatar-group { box-sizing: border-box; }
 /* shared animations: a fade in (tooltips, panels) and a sweep of light (loading fields) */
@@ -29,7 +29,7 @@
    around  outside the control, at the theme offset: standalone controls, links and cards
    inside  drawn inward, so the filled container around the item does not cut it: segments, calendar days, table rows, bottom bar items
    flush   on the edge of a field (offset 0), like the Text Input: the OTP cells */
-:is(.bui-tab, .bui-tabpanel, .bui-collapsible__trigger, .bui-banner__close, .bui-toast__close, .bui-breadcrumbs__link, .bui-page, .bui-link, .bui-avatar--interactive, .bui-table__sortbtn, .bui-slider input[type="range"]):focus-visible,
+:is(.bui-tab, .bui-tabpanel, .bui-accordion__trigger, .bui-banner__close, .bui-toast__close, .bui-breadcrumbs__link, .bui-page, .bui-link, .bui-avatar--interactive, .bui-table__sortbtn, .bui-slider input[type="range"]):focus-visible,
 :is(.bui-card--clickable, .bui-card--selectable):has(.bui-card__hit:focus-visible) { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: var(--bui-focus-outline-offset); }
 :is(.bui-segmented__item, .bui-calendar__nav, .bui-calendar__day, .bui-table tbody tr.is-clickable, .bui-bottombar__item):focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: calc(var(--bui-focus-outline-width) * -1); }
 .bui-otp__cell:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: 0; }
@@ -597,23 +597,22 @@
 }
 
 
-/* ---------- Collapsible ---------- */
-/* An island: a section on the secondary background with its content inside, not a row between dividers. A group is islands 8px apart. */
-.bui-collapsible { background: var(--bui-background-secondary); border-radius: var(--bui-radius-2xl); padding-inline: var(--bui-spacing-4); }
-.bui-collapsible-group { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
-.bui-collapsible__heading { margin: 0; font: inherit; }
-.bui-collapsible__trigger {
+/* ---------- Accordion ---------- */
+/* An island: a section on the secondary background with its content inside, not a row between dividers. A set is islands 8px apart. */
+.bui-accordion { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
+.bui-accordion__item { background: var(--bui-background-secondary); border-radius: var(--bui-radius-2xl); padding-inline: var(--bui-spacing-4); }
+.bui-accordion__header { margin: 0; font: inherit; }
+.bui-accordion__trigger {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-3);
   padding: var(--bui-spacing-4) 0; min-height: 56px; font: var(--bui-typography-text-16-semi-bold); color: var(--bui-text-and-icon-primary); border-radius: var(--bui-radius-lg);
 }
-.bui-collapsible__trigger:disabled { cursor: not-allowed; color: var(--bui-text-and-icon-disabled); }
-.bui-collapsible__chevron { flex: none; color: var(--bui-text-and-icon-secondary); transition: transform var(--bui-duration-300) var(--bui-ease-out); }
-.bui-collapsible[data-open] .bui-collapsible__chevron { transform: rotate(180deg); }
-.bui-collapsible__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--bui-duration-300) var(--bui-ease-out); }
-.bui-collapsible__panel[data-open] { grid-template-rows: 1fr; }
-.bui-collapsible__content { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility var(--bui-duration-300); }
-.bui-collapsible__panel[data-open] .bui-collapsible__content { visibility: visible; }
-.bui-collapsible__inner { padding-bottom: var(--bui-spacing-4); font: var(--bui-typography-text-16-regular); }
+.bui-accordion__trigger[data-disabled] { cursor: not-allowed; color: var(--bui-text-and-icon-disabled); }
+.bui-accordion__chevron { flex: none; color: var(--bui-text-and-icon-secondary); transition: transform var(--bui-duration-300) var(--bui-ease-out); }
+.bui-accordion__trigger[data-panel-open] .bui-accordion__chevron { transform: rotate(180deg); }
+/* the panel grows to its height (a variable of Base UI) and shrinks back to 0 */
+.bui-accordion__panel { height: var(--accordion-panel-height); overflow: hidden; transition: height var(--bui-duration-300) var(--bui-ease-out); }
+.bui-accordion__panel[data-starting-style], .bui-accordion__panel[data-ending-style] { height: 0; }
+.bui-accordion__inner { padding-bottom: var(--bui-spacing-4); font: var(--bui-typography-text-16-regular); }
 
 /* ---------- Dialog ---------- */
 .bui-dialog__backdrop {
@@ -1408,7 +1407,7 @@
 /* A box that scrolls round a List (rule D19): it leaves the room the highlight of a row reaches into, so the text of the rows stays on the edge of the content and the highlight is not cut by the box */
 .bui-list-scroll { overflow-y: auto; scrollbar-width: thin; margin-inline: calc(var(--bui-list-bleed, var(--bui-spacing-3)) * -1); padding-inline: var(--bui-list-bleed, var(--bui-spacing-3)); }
 /* The highlight of a row bleeds 12px past the text so that the text lines up with the page; inside a container it stays within it */
-.bui-card, .bui-dialog__popup, .bui-popover, .bui-dropdown__popup, .bui-collapsible { --bui-list-bleed: 0px; }
+.bui-card, .bui-dialog__popup, .bui-popover, .bui-dropdown__popup, .bui-accordion__item { --bui-list-bleed: 0px; }
 .bui-list__row {
   padding-inline: var(--bui-spacing-3);
 }

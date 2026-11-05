@@ -1,5 +1,5 @@
 import { Fragment } from '../react.js';
-import { Collapsible } from '../components/Collapsible.jsx';
+import { Accordion } from '../components/Accordion.jsx';
 import { useTokens, section, Loading } from './_kit.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { AGENT_DEFAULTS } from '../constitution/rules.js';
@@ -40,7 +40,7 @@ function Scale() {
                 name = t.name.replace(/^typography-/, ''),
                 paragraph = t.name.replace(/^typography-(text-)?/, '').split('-').slice(0, t.name.startsWith('typography-header-') ? 2 : 1).join('-');
               return (
-                <Collapsible
+                <Accordion
                   key={t.name}
                   className="type-row"
                   title={
@@ -64,7 +64,7 @@ function Scale() {
                     <code>{t.value}</code>
                     {paragraph && <code>{`paragraph spacing var(--bui-typography-paragraph-${paragraph}): ${paragraphs[paragraph]}`}</code>}
                   </p>
-                </Collapsible>
+                </Accordion>
               );
             })}
           </div>

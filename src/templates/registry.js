@@ -19,7 +19,7 @@ export const TEMPLATES = [
   t('searchable-table', 'Searchable Table', 'Table', 'A flat collection with one search field above it: results narrow as you type, with an empty state when nothing matches', ['Table', 'TextField', 'Status', 'Pagination']),
   t('filterable-table', 'Filterable Table', 'Table', 'Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row', ['Table', 'Chip', 'Select', 'Tabs']),
   t('grouped-table', 'Grouped Table', 'Table', 'Rows bundled into collapsible sections with a count per group, so a long list reads as a few blocks', ['Table', 'Collapsible', 'Badge']),
-  t('collapsible-table', 'Collapsible Table', 'Table', 'Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema', ['CollapsibleGroup', 'Table', 'Badge']),
+  t('accordion-table', 'Accordion Table', 'Table', 'Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema', ['Accordion', 'Table', 'Badge']),
   t('inbox-table', 'Inbox Table', 'Table', 'A two-pane message queue: the list indexes a reading pane, and replying opens a composer that leaves the list live', ['List', 'Avatar', 'Badge', 'TextField', 'Button']),
   t('comparison-table', 'Comparison Table', 'Table', 'Candidates in the columns and criteria in grouped rows, with a pinned label column and the best value in each row marked', ['Table', 'Switch', 'Badge']),
   // ------------------------------------------------------------------ Form

@@ -11,7 +11,7 @@ import { Table, proportional } from '../components/Table.jsx';
 import { Tabs } from '../components/Tabs.jsx';
 import { Status } from '../components/Status.jsx';
 import { Pagination } from '../components/Pagination.jsx';
-import { Collapsible, CollapsibleGroup } from '../components/Collapsible.jsx';
+import { Accordion } from '../components/Accordion.jsx';
 import { List, ListItem } from '../components/List.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Switch } from '../components/Switch.jsx';
@@ -74,19 +74,19 @@ export function GroupedTable() {
   return (
     <Page>
       <PageHeader title="People by team" />
-      <CollapsibleGroup multiple defaultValue={[groups[0]]} items={groups.map((g) => ({ value: g, title: `${g} · ${PEOPLE.filter((p) => p.role === g).length}`, content: <Table data={PEOPLE.filter((p) => p.role === g)} columns={cols.filter((c) => c.key !== 'role')} caption={g} /> }))} />
+      <Accordion multiple defaultValue={[groups[0]]} items={groups.map((g) => ({ value: g, title: `${g} · ${PEOPLE.filter((p) => p.role === g).length}`, content: <Table data={PEOPLE.filter((p) => p.role === g)} columns={cols.filter((c) => c.key !== 'role')} caption={g} /> }))} />
     </Page>
   );
 }
 
-export function CollapsibleTable() {
+export function AccordionTable() {
   const orders = [{ id: 1, item: 'Standing desk', qty: 2, total: 1180 }, { id: 2, item: 'Monitor arm', qty: 4, total: 520 }];
   const invoices = [{ id: 1, no: 'INV-1042', due: 'Nov 3', total: 2400 }, { id: 2, no: 'INV-1043', due: 'Nov 17', total: 980 }];
   const tickets = [{ id: 1, topic: 'Login loop', owner: 'Oliver Grant', state: 'Open' }];
   return (
     <Page>
       <PageHeader title="Account" subtitle="Tables that do not share a schema" />
-      <CollapsibleGroup
+      <Accordion
         multiple
         defaultValue={['orders']}
         items={[

@@ -7,7 +7,7 @@ import { TextInput } from '../components/TextInput.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
 import { Link } from '../components/Link.jsx';
 import { Divider } from '../components/Divider.jsx';
-import { Collapsible } from '../components/Collapsible.jsx';
+import { Accordion } from '../components/Accordion.jsx';
 import { Icon } from '../components/Icon.jsx';
 
 const Credentials = ({ remember = true }) => (
@@ -53,7 +53,7 @@ export function LoginSso() {
             </Stack>
           </Stack>
           <Divider label="or" />
-          <Collapsible title="Use email and password"><Credentials remember={false} /></Collapsible>
+          <Accordion title="Use email and password"><Credentials remember={false} /></Accordion>
           <Footer />
         </Stack>
       </Card>

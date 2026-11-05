@@ -14,7 +14,7 @@ export const AppContext = createContext({ theme: 'light', viewport: 'desktop', s
 const frameSrc = (id, theme) => `templates/frame/?t=${id}&theme=${theme}`;
 
 // names of the components in the registry -> the titles of their pages
-const PAGE_TITLE = { Dialog: 'Dialog', Selector: 'Selector', Typeahead: 'Typeahead', TextInput: 'Text Input', Token: 'Token', TokenGroup: 'Token Group', RadioGroup: 'Radio', CheckboxGroup: 'Checkbox', CollapsibleGroup: 'Collapsible', Status: 'Status', ClickableCard: 'Clickable Card', Dropdown: 'Dropdown' };
+const PAGE_TITLE = { Dialog: 'Dialog', Selector: 'Selector', Typeahead: 'Typeahead', TextInput: 'Text Input', Token: 'Token', TokenGroup: 'Token Group', RadioGroup: 'Radio', CheckboxGroup: 'Checkbox', Accordion: 'Accordion', Status: 'Status', ClickableCard: 'Clickable Card', Dropdown: 'Dropdown' };
 const kebab = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A live frame whose height follows its content. */

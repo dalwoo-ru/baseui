@@ -1,5 +1,11 @@
 # Changelog
 
+## Accordion replaces Collapsible
+
+- `Collapsible` and `CollapsibleGroup` are one component now, `Accordion`, built on the Base UI Accordion: arrows, Home and End move between the headers, a closed section is hidden and found by the search of the page, one section open at a time or several (`multiple`). Same look (islands on the secondary background, 8px apart).
+- `<Accordion items={[{ value, title, content, disabled }]} multiple value defaultValue onValueChange />` is a set (was `CollapsibleGroup`); `<Accordion title="…">…</Accordion>` with `open`, `defaultOpen` and `onOpenChange` is one section (was `Collapsible`).
+- Classes: `bui-accordion`, `bui-accordion__item`, `__header`, `__trigger`, `__chevron`, `__panel`, `__inner` (were `bui-collapsible*`). The template `collapsible-table` is `accordion-table`. Tests for the sections, the heading levels and the single section.
+
 ## My orders have the final price; the sale tag keeps its color
 
 - The order cards show the price that was paid, with no crossed price (the sale is in the cart, the checkout and the offer only).

@@ -5,6 +5,27 @@
   "items": [
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Sections that expand and collapse, one open at a time or several: each is an island on the secondary background with its content inside it (a set of them is islands 8px apart, no dividers)",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Accordion.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Accordion.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "AlertDialog",
@@ -473,25 +494,6 @@
           "path": "src/components/ChoiceSheet.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/ChoiceSheet.jsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "collapsible",
-      "type": "registry:ui",
-      "title": "Collapsible",
-      "description": "A section that expands and collapses: an island on the secondary background with its content inside it (a group of them is islands 8px apart, no dividers)",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/Collapsible.jsx",
-          "type": "registry:ui",
-          "target": "~/baseui/src/components/Collapsible.jsx"
         }
       ]
     },
@@ -1159,6 +1161,52 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-accordion-table",
+      "type": "registry:block",
+      "title": "Accordion Table",
+      "description": "Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
+        "https://baseuikit.vercel.app/r/avatar.json",
+        "https://baseuikit.vercel.app/r/badge.json",
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/breadcrumbs.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/card.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/status.json",
+        "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/table.json",
+        "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/token.json"
+      ],
+      "files": [
+        {
+          "path": "src/templates/table.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/table.jsx"
+        },
+        {
+          "path": "src/templates/_kit.jsx",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/_kit.jsx"
+        },
+        {
+          "path": "src/templates/templates.css",
+          "type": "registry:block",
+          "target": "~/baseui/src/templates/templates.css"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "template-ai-chat-conversation",
       "type": "registry:block",
       "title": "AI Chat Conversation",
@@ -1172,7 +1220,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/text-input.json",
@@ -1509,58 +1556,13 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "template-collapsible-table",
-      "type": "registry:block",
-      "title": "Collapsible Table",
-      "description": "Several tables on one page, each in a collapsible card with its own columns, for groups that do not share a schema",
-      "dependencies": [],
-      "registryDependencies": [
-        "https://baseuikit.vercel.app/r/avatar.json",
-        "https://baseuikit.vercel.app/r/badge.json",
-        "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/breadcrumbs.json",
-        "https://baseuikit.vercel.app/r/button.json",
-        "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
-        "https://baseuikit.vercel.app/r/icon.json",
-        "https://baseuikit.vercel.app/r/layout.json",
-        "https://baseuikit.vercel.app/r/list.json",
-        "https://baseuikit.vercel.app/r/pagination.json",
-        "https://baseuikit.vercel.app/r/selector.json",
-        "https://baseuikit.vercel.app/r/status.json",
-        "https://baseuikit.vercel.app/r/switch.json",
-        "https://baseuikit.vercel.app/r/table.json",
-        "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/token.json"
-      ],
-      "files": [
-        {
-          "path": "src/templates/table.jsx",
-          "type": "registry:block",
-          "target": "~/baseui/src/templates/table.jsx"
-        },
-        {
-          "path": "src/templates/_kit.jsx",
-          "type": "registry:block",
-          "target": "~/baseui/src/templates/_kit.jsx"
-        },
-        {
-          "path": "src/templates/templates.css",
-          "type": "registry:block",
-          "target": "~/baseui/src/templates/templates.css"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "template-comparison-table",
       "type": "registry:block",
       "title": "Comparison Table",
       "description": "Candidates in the columns and criteria in grouped rows, with a pinned label column and the best value in each row marked",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1568,7 +1570,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
@@ -1966,6 +1967,7 @@
       "description": "Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1973,7 +1975,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
@@ -2149,6 +2150,7 @@
       "description": "Rows bundled into collapsible sections with a count per group, so a long list reads as a few blocks",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2156,7 +2158,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
@@ -2195,6 +2196,7 @@
       "description": "A two-pane message queue: the list indexes a reading pane, and replying opens a composer that leaves the list live",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2202,7 +2204,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
@@ -2328,6 +2329,7 @@
       "description": "A centered card with email and password, a remembered-device switch and one primary action",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2336,7 +2338,6 @@
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
         "https://baseuikit.vercel.app/r/checkbox.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/divider.json",
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
@@ -2370,6 +2371,7 @@
       "description": "A sign-in form on one half and a picture with a short promise on the other",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2378,7 +2380,6 @@
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
         "https://baseuikit.vercel.app/r/checkbox.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/divider.json",
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
@@ -2412,6 +2413,7 @@
       "description": "Sign-in through identity providers first, with the password form folded under a divider",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2420,7 +2422,6 @@
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
         "https://baseuikit.vercel.app/r/checkbox.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/divider.json",
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
@@ -2721,6 +2722,7 @@
       "description": "A flat collection with one search field above it: results narrow as you type, with an empty state when nothing matches",
       "dependencies": [],
       "registryDependencies": [
+        "https://baseuikit.vercel.app/r/accordion.json",
         "https://baseuikit.vercel.app/r/avatar.json",
         "https://baseuikit.vercel.app/r/badge.json",
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -2728,7 +2730,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
@@ -3039,7 +3040,6 @@
         "https://baseuikit.vercel.app/r/breadcrumbs.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/card.json",
-        "https://baseuikit.vercel.app/r/collapsible.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",

@@ -3,6 +3,66 @@ import type { ReactNode, ReactElement, Ref, RefObject, ElementType, ComponentTyp
 
 export type ISODateString = string;
 
+export interface AccordionProps {
+  /**
+   * The sections of a set; without it the component is one section made of `title` and `children`
+   */
+  items?: Array<{ value: string; title: ReactNode; content: ReactNode; disabled?: boolean }>;
+  /**
+   * The header of a single section
+   */
+  title?: ReactNode;
+  /**
+   * The content of a single section
+   */
+  children?: ReactNode;
+  /**
+   * The level of the heading of every section: one below the heading of the page or of the section it belongs to (rule A9: no level is skipped)
+   * @default 3
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /**
+   * Allow several open sections
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * The open sections of a set (controlled)
+   */
+  value?: string[];
+  /**
+   * The sections of a set that are open at first
+   * @default []
+   */
+  defaultValue?: string[];
+  /**
+   * Called when the open sections of a set change
+   */
+  onValueChange?: (value: string[]) => void;
+  /**
+   * Open state of a single section (controlled)
+   */
+  open?: boolean;
+  /**
+   * A single section that is open at first
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when a single section opens or closes
+   */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Prevent a single section from toggling
+   * @default false
+   */
+  disabled?: boolean;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** Sections that expand and collapse, one open at a time or several: each is an island on the secondary background with its content inside it (a set of them is islands 8px apart, no dividers) */
+export function Accordion(props: AccordionProps): ReactElement | null;
+
 export interface AlertDialogProps {
   /**
    * Open state
@@ -825,79 +885,6 @@ export interface ClickableCardProps {
 }
 /** A card that acts as one link or button */
 export function ClickableCard(props: ClickableCardProps): ReactElement | null;
-
-export interface CollapsibleProps {
-  /**
-   * Heading that toggles the content
-   */
-  title?: ReactNode;
-  /**
-   * The level of the heading: one below the heading of the page or of the section it belongs to (rule A9: no level is skipped)
-   * @default 3
-   */
-  headingLevel?: 2 | 3 | 4 | 5 | 6;
-  /**
-   * Open state
-   */
-  open?: boolean;
-  /**
-   * Initial state
-   * @default false
-   */
-  defaultOpen?: boolean;
-  /**
-   * Called when toggled
-   */
-  onOpenChange?: (open: boolean) => void;
-  /**
-   * Prevent toggling
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Collapsible content
-   */
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A section that expands and collapses: an island on the secondary background with its content inside it (a group of them is islands 8px apart, no dividers) */
-export function Collapsible(props: CollapsibleProps): ReactElement | null;
-
-export interface CollapsibleGroupProps {
-  /**
-   * Sections
-   */
-  items?: Array<{ value: string; title: ReactNode; content: ReactNode; disabled?: boolean }>;
-  /**
-   * The level of the heading of every section (one below the heading of the page or of the section the group belongs to)
-   * @default 3
-   */
-  headingLevel?: 2 | 3 | 4 | 5 | 6;
-  /**
-   * Allow several open sections
-   * @default false
-   */
-  multiple?: boolean;
-  /**
-   * Open sections
-   */
-  value?: string[];
-  /**
-   * Initially open sections
-   * @default []
-   */
-  defaultValue?: string[];
-  /**
-   * Called when the open sections change
-   */
-  onValueChange?: (value: string[]) => void;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A set of collapsibles */
-export function CollapsibleGroup(props: CollapsibleGroupProps): ReactElement | null;
 
 export interface ConstitutionBannerProps {
   /**

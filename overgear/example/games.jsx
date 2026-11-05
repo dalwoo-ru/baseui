@@ -7,7 +7,7 @@ import { Tabs } from '../../src/components/Tabs.jsx';
 import { Selector } from '../../src/components/Selector.jsx';
 import { Switch } from '../../src/components/Switch.jsx';
 import { Table, proportional } from '../../src/components/Table.jsx';
-import { Collapsible, CollapsibleGroup } from '../../src/components/Collapsible.jsx';
+import { Accordion } from '../../src/components/Accordion.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -100,7 +100,7 @@ export function Game({ slug, service = 'hot' }) {
 }
 
 export function Faq() {
-  return <CollapsibleGroup items={FAQ.map(([q, a], i) => ({ value: String(i), title: q, content: <p className="og-text">{a}</p> }))} />;
+  return <Accordion items={FAQ.map(([q, a], i) => ({ value: String(i), title: q, content: <p className="og-text">{a}</p> }))} />;
 }
 
 /** The gold page: region, realm and faction, then the sellers, and a purchase panel for the chosen one. */

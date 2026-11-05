@@ -220,13 +220,9 @@ export const USAGE = {
     do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a Selector does'],
     dont: ['Use a menu for navigation', 'Put more than 10–12 items in one menu without sections'],
   },
-  Collapsible: {
-    do: ['Give the trigger a name that says what it opens', 'Start it open when the content is needed on the first view'],
-    dont: ['Hide required or critical content in it', 'Nest collapsibles more than two levels', 'Use one for a single short paragraph: show the text'],
-  },
-  CollapsibleGroup: {
-    do: ['Use single mode for settings and FAQ, where one section is open at a time', 'Use multiple mode when people compare sections'],
-    dont: ['Wrap each item in a Card and also add dividers: pick one'],
+  Accordion: {
+    do: ['Give the header a name that says what it opens', 'Start it open when the content is needed on the first view', 'Use single mode for settings and FAQ, where one section is open at a time, and multiple mode when people compare sections'],
+    dont: ['Hide required or critical content in it', 'Nest accordions more than two levels', 'Use one for a single short paragraph: show the text', 'Wrap each section in a Card and also add dividers: pick one'],
   },
 
   // ------------------------------------------------------------------ inputs

@@ -21,7 +21,7 @@ export const TEMPLATE_COMPONENTS = {
   'searchable-table': table.SearchableTable,
   'filterable-table': table.FilterableTable,
   'grouped-table': table.GroupedTable,
-  'collapsible-table': table.CollapsibleTable,
+  'accordion-table': table.AccordionTable,
   'inbox-table': table.InboxTable,
   'comparison-table': table.ComparisonTable,
   'contact-form': form.ContactForm,

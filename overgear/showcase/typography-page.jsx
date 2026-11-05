@@ -1,5 +1,5 @@
 // The Typography page of the Overgear showcase: the font, its weights, and the scale of the system set in it (without the colors of text).
-import { Collapsible } from '../../src/components/Collapsible.jsx';
+import { Accordion } from '../../src/components/Accordion.jsx';
 
 // the three weights of the family: Regular 400, Mittel 500 (Semi-Bold), Fett 700 (Bold)
 const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [700, 'Fett']];
@@ -16,7 +16,7 @@ function Style({ item, setting, header }) {
   const spec = (valueOf(item.token).match(/^\d+ \d+px \/ \d+px/) || [''])[0];
   const para = valueOf(item.para);
   return (
-    <Collapsible
+    <Accordion
       className="ov-type-row"
       title={
         <span className="ov-type-head">
@@ -30,7 +30,7 @@ function Style({ item, setting, header }) {
         {para && <p>{header ? 'Pack my box with five dozen liquor jugs' : 'A second paragraph follows after the paragraph spacing of this size, so the two read as separate thoughts of one text'}</p>}
       </div>
       <p className="ov-note">{`var(--bui-${item.token})${para ? `, paragraph spacing ${para}` : ''}`}</p>
-    </Collapsible>
+    </Accordion>
   );
 }
 

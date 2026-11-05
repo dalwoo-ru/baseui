@@ -12,7 +12,7 @@ export { Card, ClickableCard, SelectableCard } from './components/Card.jsx';
 export { Checkbox } from './components/Checkbox.jsx';
 export { CheckboxGroup } from './components/CheckboxGroup.jsx';
 export { ChoiceSheet } from './components/ChoiceSheet.jsx';
-export { Collapsible, CollapsibleGroup } from './components/Collapsible.jsx';
+export { Accordion } from './components/Accordion.jsx';
 export { ConstitutionBanner } from './components/ConstitutionBanner.jsx';
 export { Dialog } from './components/Dialog.jsx';
 export { Divider } from './components/Divider.jsx';

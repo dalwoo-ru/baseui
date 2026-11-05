@@ -38,6 +38,7 @@ site/app.js
 site/story.js
 site/templates-ui.js
 src/builtin-icons.js
+src/components/Accordion.js
 src/components/AlertDialog.js
 src/components/Avatar.js
 src/components/Badge.js
@@ -50,7 +51,6 @@ src/components/Card.js
 src/components/Checkbox.js
 src/components/CheckboxGroup.js
 src/components/ChoiceSheet.js
-src/components/Collapsible.js
 src/components/ConstitutionBanner.js
 src/components/Dialog.js
 src/components/Divider.js
@@ -102,6 +102,7 @@ src/foundations/Spacing.stories.js
 src/foundations/Typography.stories.js
 src/foundations/_kit.js
 src/index.js
+src/stories/Accordion.stories.js
 src/stories/AlertDialog.stories.js
 src/stories/Avatar.stories.js
 src/stories/AvatarGroup.stories.js
@@ -119,8 +120,6 @@ src/stories/Center.stories.js
 src/stories/Checkbox.stories.js
 src/stories/CheckboxGroup.stories.js
 src/stories/ClickableCard.stories.js
-src/stories/Collapsible.stories.js
-src/stories/CollapsibleGroup.stories.js
 src/stories/ConstitutionBanner.stories.js
 src/stories/DatePicker.stories.js
 src/stories/Dialog.stories.js

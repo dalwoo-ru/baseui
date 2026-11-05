@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -697,5 +697,40 @@ describe('Tooltip leaves as it comes', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('Accordion', () => {
+  const items = [
+    { value: 'a', title: 'First', content: 'Alpha text' },
+    { value: 'b', title: 'Second', content: 'Beta text' },
+    { value: 'c', title: 'Third', content: 'Gamma text', disabled: true },
+  ];
+  test('opens one section and closes the other when it is not multiple', async () => {
+    render(<Accordion items={items} defaultValue={['a']} />);
+    const first = screen.getByRole('button', { name: 'First' });
+    const second = screen.getByRole('button', { name: 'Second' });
+    expect(first).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(second);
+    expect(second).toHaveAttribute('aria-expanded', 'true');
+    await waitFor(() => expect(first).toHaveAttribute('aria-expanded', 'false'));
+  });
+  test('keeps several open when multiple, and a disabled section does not open', async () => {
+    render(<Accordion multiple items={items} defaultValue={['a']} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Second' }));
+    expect(screen.getByRole('button', { name: 'First' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Second' })).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Third' }));
+    expect(screen.getByRole('button', { name: 'Third' })).toHaveAttribute('aria-expanded', 'false');
+  });
+  test('the headers are headings of the level asked', () => {
+    render(<Accordion items={items} headingLevel={4} />);
+    expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(3);
+  });
+  test('a single section reports its state as a boolean', async () => {
+    const onOpenChange = vi.fn();
+    render(<Accordion title="Details" onOpenChange={onOpenChange}>Content</Accordion>);
+    await userEvent.click(screen.getByRole('button', { name: 'Details' }));
+    expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 });
