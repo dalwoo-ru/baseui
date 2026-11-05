@@ -18,14 +18,14 @@
   --bui-text-and-icon-primary: #171717;
   --bui-text-and-icon-secondary: #5f6877;
   --bui-text-and-icon-disabled: #babfca;
-  --bui-text-and-icon-accent: #575df6;
+  --bui-text-and-icon-accent: #534ff6;
 
   /* Background */
   --bui-background-primary: #ffffff;
   --bui-background-secondary: #eff2f6;
   --bui-background-tertiary: #d4dae2;
   --bui-background-disabled: #f0f0f0;
-  --bui-background-accent: #575df6;
+  --bui-background-accent: #534ff6;
   --bui-background-brand: #171717;
 
   /* Border */
@@ -63,7 +63,7 @@
   --bui-extensions-border-selected: #171717;
   --bui-extensions-border-selected-always-dark: #171717;
   --bui-extensions-border-selected-always-light: #ffffff;
-  --bui-extensions-border-accent: #575df6;
+  --bui-extensions-border-accent: #534ff6;
   --bui-extensions-border-critical: #e8634c;
   --bui-extensions-border-warning: #f5ba44;
   --bui-extensions-border-success: #44cf5e;
@@ -72,7 +72,7 @@
   --bui-background-primary-hover: #f5f7fa;
   --bui-background-secondary-hover: #e5e9ef;
   --bui-background-tertiary-hover: #c8cfd9;
-  --bui-background-accent-hover: #4b51ec;
+  --bui-background-accent-hover: #4743ec;
   --bui-background-brand-hover: #3b3b3b;
   --bui-background-transparent-hover: rgba(88, 122, 172, 0.06);
   --bui-extensions-background-surface-hover: #f5f7fa;
@@ -85,7 +85,7 @@
   --bui-extensions-text-and-icon-on-color-hover: #e1e1e1;
   --bui-extensions-text-and-icon-on-brand-hover: #e1e1e1;
   --bui-text-and-icon-disabled-hover: #9ea3ad;
-  --bui-text-and-icon-accent-hover: #423ed6;
+  --bui-text-and-icon-accent-hover: #3e3ad6;
   --bui-background-disabled-hover: #e3e3e3;
   --bui-border-primary-hover: #c9cbcf;
   --bui-border-accent-hover: #b6bdca;
@@ -120,14 +120,14 @@
   --bui-text-and-icon-primary: #ffffff;
   --bui-text-and-icon-secondary: #999999;
   --bui-text-and-icon-disabled: #7a7a7a;
-  --bui-text-and-icon-accent: #575df6;
+  --bui-text-and-icon-accent: #534ff6;
 
   /* Background */
   --bui-background-primary: #121212;
   --bui-background-secondary: #252525;
   --bui-background-tertiary: #2c2c2c;
   --bui-background-disabled: #373737;
-  --bui-background-accent: #575df6;
+  --bui-background-accent: #534ff6;
   --bui-background-brand: #ffffff;
 
   /* Border */
@@ -165,7 +165,7 @@
   --bui-extensions-border-selected: #ffffff;
   --bui-extensions-border-selected-always-dark: #171717;
   --bui-extensions-border-selected-always-light: #ffffff;
-  --bui-extensions-border-accent: #575df6;
+  --bui-extensions-border-accent: #534ff6;
   --bui-extensions-border-critical: #e8634c;
   --bui-extensions-border-warning: #f5ba44;
   --bui-extensions-border-success: #44cf5e;
@@ -174,7 +174,7 @@
   --bui-background-primary-hover: #1c1c1c;
   --bui-background-secondary-hover: #2e2e2e;
   --bui-background-tertiary-hover: #363636;
-  --bui-background-accent-hover: #6a6ff8;
+  --bui-background-accent-hover: #6661f8;
   --bui-background-brand-hover: #e0e0e0;
   --bui-background-transparent-hover: rgba(255, 255, 255, 0.05);
   --bui-extensions-background-surface-hover: #222222;
@@ -187,7 +187,7 @@
   --bui-extensions-text-and-icon-on-color-hover: #2c2c2c;
   --bui-extensions-text-and-icon-on-brand-hover: #2c2c2c;
   --bui-text-and-icon-disabled-hover: #959595;
-  --bui-text-and-icon-accent-hover: #7383fc;
+  --bui-text-and-icon-accent-hover: #6f6bfc;
   --bui-background-disabled-hover: #444444;
   --bui-border-primary-hover: #3b3b3b;
   --bui-border-accent-hover: #555555;

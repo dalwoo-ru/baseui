@@ -1,5 +1,9 @@
 # Changelog
 
+## The blue of the system is #534ff6
+
+- The accent blue (`background-accent`, `text-and-icon-accent`, `extensions-border-accent`) and the default brand color of the theme settings (`brandColor`) are `#534ff6` (were `#575df6`); the hover shades are recalculated from it (`#4743ec`, `#3e3ad6`; dark: `#6661f8`, `#6f6bfc`). Overgear's dark theme has the same accent (`#534ff6`) and a light blue for its text (`#8b87ff`).
+
 ## Checkout and the payment results: the support button
 
 - The top of the checkout and of the result pages has the support button at its end: an icon with the label "Support" on a secondary background (a phone has the icon alone as the action of the bar). It is `SupportButton` / `useSupportAction` in `order.jsx`.

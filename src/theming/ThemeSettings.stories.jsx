@@ -79,7 +79,7 @@ describe(ThemePreview, 'The theme of this site and of your own app: the settings
     "'default'",
     'Brand color: primary buttons, the slider, the current step and page. default is black in the light theme and white in the dark one',
   ],
-  brandColor: ['string', "'#575df6'", 'Your own brand color, any CSS color (with brand: custom)'],
+  brandColor: ['string', "'#534ff6'", 'Your own brand color, any CSS color (with brand: custom)'],
   shape: [
     "'rounded' | 'circle'",
     "'rounded'",
@@ -136,7 +136,7 @@ export const Playground = {
     docs: {
       source: {
         originalSource: `// Set the tokens on <html>, or pick the settings on this page
-document.documentElement.style.setProperty('--bui-background-brand', '#575df6');
+document.documentElement.style.setProperty('--bui-background-brand', '#534ff6');
 document.documentElement.dataset.shape = 'circle';`,
       },
     },

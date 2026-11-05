@@ -163,7 +163,7 @@ function Control({ name, spec, value, onChange, args }) {
           type="color"
           className="swatch"
           aria-label={name}
-          value={/^#[0-9a-f]{6}$/i.test(value || '') ? value : '#575df6'}
+          value={/^#[0-9a-f]{6}$/i.test(value || '') ? value : '#534ff6'}
           onChange={(e) => onChange(e.target.value)}
         />
       </div>
