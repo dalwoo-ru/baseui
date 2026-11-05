@@ -1,5 +1,10 @@
 # Changelog
 
+## Offer: the reviews
+
+- The avatar of a review is inside its card (before the name and the stars).
+- "Show more reviews" shows four skeletons for a moment before the next reviews; when there are no more, the button reads "Read more reviews on Trustpilot" and opens the Trustpilot page of Overgear.
+
 ## The blue of the system is #534ff6
 
 - The accent blue (`background-accent`, `text-and-icon-accent`, `extensions-border-accent`) and the default brand color of the theme settings (`brandColor`) are `#534ff6` (were `#575df6`); the hover shades are recalculated from it (`#4743ec`, `#3e3ad6`; dark: `#6661f8`, `#6f6bfc`). Overgear's dark theme has the same accent (`#534ff6`) and a light blue for its text (`#8b87ff`).

@@ -623,8 +623,9 @@ a { color: inherit; }
 .og-wins svg { flex: none; margin-top: 2px; }
 /* the reviews: the avatar at the left, and the background only under the text (the nick, the rating, the text) */
 .og-reviewlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
-.og-review { display: flex; align-items: flex-start; gap: var(--bui-spacing-3); }
-.og-review > [data-slot="avatar"], .og-review > .bui-avatar { flex: none; }
+.og-review { display: block; }
+.og-review__head { display: flex; align-items: center; gap: var(--bui-spacing-3); }   /* the avatar is inside the card, before the name and the stars */
+.og-review__head > [data-slot="avatar"], .og-review__head > .bui-avatar { flex: none; }
 .og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-background-secondary); }
 .og-review__name { font: var(--bui-typography-text-14-semi-bold); color: var(--bui-text-and-icon-primary); }
 .og-stars { display: inline-flex; gap: 2px; color: var(--bui-extensions-text-and-icon-info, var(--bui-text-and-icon-primary)); }
@@ -761,3 +762,4 @@ a { color: inherit; }
 .og-sale s, .og-sale span { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-typography-text-14-regular); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }
+.og-review__body .bui-skeleton { background: var(--bui-background-tertiary); }   /* a placeholder on the card of a review is a step lighter than the card */

@@ -1,4 +1,5 @@
-import { useState } from '../../src/react.js';
+import { useState, useEffect } from '../../src/react.js';
+import { Skeleton } from '../../src/components/Skeleton.jsx';
 import { Button } from '../../src/components/Button.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { TokenGroup } from '../../src/components/TokenGroup.jsx';
@@ -71,6 +72,12 @@ export function Offer({ id }) {
   const [extras, setExtras] = useState([]);
   const mobile = useMedia('(max-width: 767px)');
   const [reviewsShown, setReviewsShown] = useState(4);
+  const [reviewsLoading, setReviewsLoading] = useState(false);   // the next reviews come after a short wait: skeletons stand in their place
+  useEffect(() => {
+    if (!reviewsLoading) return undefined;
+    const id = setTimeout(() => { setReviewsShown((n) => n + 4); setReviewsLoading(false); }, 900);
+    return () => clearTimeout(id);
+  }, [reviewsLoading]);
   if (!offer) return <Page><Status status="neutral" title="Offer not found" actionLabel="All games" onAction={() => go('/catalog')} /></Page>;
   const game = gameOf(offer.game);
   const bossK = BOSSES.find((d) => d.value === bosses).k;
@@ -209,16 +216,33 @@ export function Offer({ id }) {
               <ul className="og-reviewlist" data-test-id="offer-reviews">
                 {REVIEWS.slice(0, reviewsShown).map(([n, t]) => (
                   <li key={n} className="og-review">
-                    <Avatar alt={n} shape="rounded" />
                     <div className="og-review__body">
-                      <strong className="og-review__name">{n}</strong>
-                      <span className="og-stars" aria-label="5 stars">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="Star01" size={16} filled />)}</span>
+                      <div className="og-review__head">
+                        <Avatar alt={n} shape="rounded" />
+                        <div className="og-stack og-stack--tight">
+                          <strong className="og-review__name">{n}</strong>
+                          <span className="og-stars" aria-label="5 stars">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="Star01" size={16} filled />)}</span>
+                        </div>
+                      </div>
                       <p className="og-text">{t}</p>
                     </div>
                   </li>
                 ))}
+                {reviewsLoading && [0, 1, 2, 3].map((i) => (
+                  <li key={`sk${i}`} className="og-review" data-test-id="offer-review-skeleton" aria-hidden="true">
+                    <div className="og-review__body">
+                      <div className="og-review__head">
+                        <Skeleton variant="rect" width={40} height={40} />
+                        <div className="og-stack og-stack--tight"><Skeleton width={120} /><Skeleton width={88} /></div>
+                      </div>
+                      <Skeleton lines={2} />
+                    </div>
+                  </li>
+                ))}
               </ul>
-              {reviewsShown < REVIEWS.length && <Button variant="secondary" size="lg" width="100%" label="Show more reviews" onClick={() => setReviewsShown((n) => n + 4)} data-test-id="offer-reviews-more" />}
+              {reviewsShown < REVIEWS.length
+                ? <Button variant="secondary" size="lg" width="100%" label="Show more reviews" disabled={reviewsLoading} onClick={() => setReviewsLoading(true)} data-test-id="offer-reviews-more" />
+                : <Button variant="secondary" size="lg" width="100%" label="Read more reviews on Trustpilot" icon={<Icon name="LinkExternal01" size={20} />} href={TRUSTPILOT.href} target="_blank" rel="noopener noreferrer" data-test-id="offer-reviews-trustpilot" />}
             </Section>
             <Card variant="surface" padding={5} style={CARD_X}>
               <div className="og-custom" data-test-id="offer-custom">
