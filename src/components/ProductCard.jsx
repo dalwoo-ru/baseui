@@ -37,7 +37,7 @@ function FavoriteButton({ favorite }) {
  * The card of a product in a listing: a picture with a badge and a heart over it, an optional line above the price (the game), the price, the title in two lines, the rating and one line of meta.
  * It is the one card of a listing: use it inside ProductListing, which lays the cards in whole rows.
  */
-export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon = 'Image01', badge, badgeVariant = 'secondary', eyebrow, points, rating, meta, favorite, onClick, href, label, className, ...rest }) {
+export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon = 'Image01', badge, badgeVariant = 'secondary', badgeIcon, eyebrow, points, rating, meta, favorite, onClick, href, label, className, ...rest }) {
   return (
     <div data-slot="product-card" className={cx('bui-product-card', className)} {...rest}>
       <ClickableCard label={label ?? title} variant="surface" padding={2} onClick={onClick} href={href}>
@@ -46,7 +46,7 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
             {image ? <img src={image} alt={imageAlt} loading="lazy" /> : <Icon name={fallbackIcon} size={32} />}
             {badge && (
               <span className="bui-product-card__badge">
-                <Badge variant={badgeVariant} size="sm" label={badge} />
+                <Badge variant={badgeVariant} size="lg" label={badge} icon={badgeIcon} />
               </span>
             )}
           </span>
@@ -88,6 +88,7 @@ describe(ProductCard, 'The card of a product in a listing: a picture with a badg
   imageAlt: ['string', "''", 'Alternative text of the picture (empty when the title says the same)'],
   fallbackIcon: ['string', "'Image01'", 'Icon of the catalog shown when there is no picture'],
   badge: ['string', null, 'A mark over the top left corner of the picture: Sale, Hot offer'],
+  badgeIcon: ['ReactNode', null, 'An icon before the text of the badge (14px)'],
   badgeVariant: ["'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical'", "'secondary'", 'Color of the badge'],
   eyebrow: ['ReactNode', null, 'A line above the price in 12px Secondary: the game or the category the product belongs to'],
   points: ["Array<string | { label: string; icon?: ReactNode }>", null, 'The selling points under the title, up to three, each a badge (the badge of the page, size lg) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it'],

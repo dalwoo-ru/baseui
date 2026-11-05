@@ -176,10 +176,10 @@ export interface BadgeProps {
    */
   variant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical' | 'accent-light' | 'success-light' | 'warning-light' | 'critical-light';
   /**
-   * Badge height: 18, 22, 28 or 36px (the corner grows with it); the dot is 6, 8, 10 or 12px
+   * Badge height: 18, 22 or 28px (the corner grows with it: 8, 10 and 12px when rounded); the dot is 6, 8 or 10px
    * @default 'md'
    */
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'sm' | 'md' | 'lg';
   /**
    * The corners of a text badge: rounded (soft corners that follow the size) or pill (fully round). A counter and a dot are always round
    * @default 'rounded'
@@ -1971,6 +1971,10 @@ export interface ProductCardProps {
    * A mark over the top left corner of the picture: Sale, Hot offer
    */
   badge?: string;
+  /**
+   * An icon before the text of the badge (14px)
+   */
+  badgeIcon?: ReactNode;
   /**
    * Color of the badge
    * @default 'secondary'

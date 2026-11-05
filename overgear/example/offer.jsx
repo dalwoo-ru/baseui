@@ -17,7 +17,7 @@ import { go, useMedia } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold } from './data.js';
 import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
-import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, USP_ICONS, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
+import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, BADGE_ICON, USP_ICONS, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -89,11 +89,11 @@ export function Offer({ id }) {
   // the selling points: separate tags on a surface, each as wide as its text (on a phone the row scrolls sideways)
   const usp = (
     <ul className="og-usp" data-test-id="offer-usp">
-      {offer.badge && <li><Badge size="xl" variant={BADGE_VARIANT[offer.badge] || 'secondary'} label={offer.badge} data-test-id="offer-badge" /></li>}
+      {offer.badge && <li><Badge size="lg" variant={BADGE_VARIANT[offer.badge] || 'secondary'} icon={<Icon name={BADGE_ICON[offer.badge] || 'Tag01'} size={14} filled />} label={offer.badge} data-test-id="offer-badge" /></li>}
       {offer.bullets.slice(0, 3).map((b, i) => (
         <li key={b}>
           <Hint label={`More about: ${b}`} content={USP_MORE[i](b)}>
-            <Badge size="xl" variant="secondary" icon={<Icon name={USP_ICONS[i]} size={20} filled />} label={b} />
+            <Badge size="lg" variant="secondary" icon={<Icon name={USP_ICONS[i]} size={14} filled />} label={b} />
           </Hint>
         </li>
       ))}

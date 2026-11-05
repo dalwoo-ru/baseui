@@ -17,6 +17,8 @@ import { money, gameOf, GAME_TILES, EMOJI, sold } from './data.js';
 const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 /** The side padding of a card of the pages (the page sets `--og-card-x`: 24 on a desktop, 20 on a phone); the top and the bottom stay 20. */
 export const CARD_X = { paddingInline: 'var(--og-card-x)' };
+/** The icon of a colored tag of an offer (the tag bar of its page and its snippet). */
+export const BADGE_ICON = { 'Hot Offer': 'TrendUp01', Sale: 'Percent01', 'Save More': 'Tag01', Bundle: 'Package', Seasonal: 'Calendar' };
 export const BADGE_VARIANT = { 'Hot Offer': 'critical', Sale: 'success', 'Save More': 'accent', Bundle: 'accent', Seasonal: 'warning' };
 
 /** The head of a page: breadcrumbs, then the title with its line under it as one group. `media` stands at the start of the head (an avatar; with `mediaTop` it is level with the top of the title, not centered), `action` at its end, on the right edge of the block (an edit button). */
@@ -123,11 +125,12 @@ export function offerProps(o, store, key = o.id, showGame = false) {
     title: o.title,
     price: money(o.price),
     eyebrow: showGame ? game.name : undefined,
-    points: o.bullets.slice(0, 3).map((b, i) => ({ label: b, icon: <Icon name={USP_ICONS[i]} size={14} filled /> })),
+    points: o.bullets.slice(0, 3),
     image: o.image,
     imageAlt: `${game.name}: ${o.title}`,
     badge: o.badge,
     badgeVariant: BADGE_VARIANT[o.badge] || 'secondary',
+    badgeIcon: o.badge ? <Icon name={BADGE_ICON[o.badge] || 'Tag01'} size={14} filled /> : undefined,
     meta: `${sold(o.sold)} completed`,
     onClick: () => go(`/offer/${o.id}`),
     favorite: { active: store.wishlist.includes(o.id), onToggle: () => store.toggleWish(o.id) },

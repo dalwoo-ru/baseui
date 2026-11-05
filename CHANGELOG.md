@@ -1,5 +1,12 @@
 # Changelog
 
+## Badge: no xl, rounder corners; icons on the colored tags
+
+- **Badge has no `xl`** (it was added a commit ago): the tags of the tag bar of an offer are the standard Badge, size `lg`, with their filled icons; the points of the snippets are checks again (`lg`, a check each).
+- **The corners of a rounded badge are 2px stronger:** 8px for `sm`, 10 for `md`, 12 for `lg` (they were 6, 8, 8).
+- **The colored tags have icons** (Hot Offer: a rising line, Sale: a percent, Save More: a tag, Bundle: a package, Seasonal: a calendar), in the tag bar of the offer page and in the snippets. The tag over the picture of a snippet (`ProductCard` `badge`, with the new `badgeIcon`) is `lg` instead of `sm`, 6px from the top and 8 from the left, so its middle is the middle of the heart at the right.
+
+
 ## Badge: rounded corners and size xl; the selling points are badges
 
 - **Badge `shape`** (`'rounded'` by default, or `'pill'`): the corners of a text badge follow its size (6px for `sm`, 8 for `md` and `lg`, 12 for the new `xl`) instead of the full round of before; `pill` is the full round, and a counter and a dot are always round, as is the theme shape `circle`. **Breaking for the look of every text badge** (the ones that must stay pills need `shape="pill"`). **Size `xl`**: 36px high, a 20px icon, 14px text.

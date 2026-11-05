@@ -25,6 +25,7 @@ The card of a product in a listing: a picture with a badge and a heart over it, 
 | `imageAlt` | `string` | `''` | Alternative text of the picture (empty when the title says the same) |
 | `fallbackIcon` | `string` | `'Image01'` | Icon of the catalog shown when there is no picture |
 | `badge` | `string` | — | A mark over the top left corner of the picture: Sale, Hot offer |
+| `badgeIcon` | `ReactNode` | — | An icon before the text of the badge (14px) |
 | `badgeVariant` | `'primary' \| 'secondary' \| 'accent' \| 'success' \| 'warning' \| 'critical'` | `'secondary'` | Color of the badge |
 | `eyebrow` | `ReactNode` | — | A line above the price in 12px Secondary: the game or the category the product belongs to |
 | `points` | `Array<string \| { label: string; icon?: ReactNode }>` | — | The selling points under the title, up to three, each a badge (the badge of the page, size lg) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it |
