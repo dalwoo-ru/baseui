@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the cashback tag is the one of the pay bar
+
+- The tag in the price row of the offer is `lg` with the amount (`+1.89`), as in the pinned pay bar, not "Cashback 1%".
+
 ## Status: the icon has the color of its status; the payment result page
 
 - `Status`: the icon of `accent`, `success`, `warning` and `error` is in the color of the status (it was white on a colored circle), for every use of the component.

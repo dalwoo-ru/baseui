@@ -17,7 +17,7 @@ import { go, useMedia } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold, saleOf, wasPrice } from './data.js';
 import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
-import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
+import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CashbackTag, CASHBACK, cashbackOf, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -112,7 +112,7 @@ export function Offer({ id }) {
           <div className="og-stack og-stack--tight">
             <div className="og-pricerow">
               <p className="og-price og-price--lg">{money(unit)}</p>
-              <CashbackTag size="md" label={`Cashback ${CASHBACK}%`} />
+              <CashbackTag size="lg" label={`+${cashbackOf(unit)}`} />
               <span className="og-pricerow__wish"><WishButton id={offer.id} variant="secondary" /></span>
             </div>
             {sale && (
