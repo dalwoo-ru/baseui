@@ -1,5 +1,9 @@
 # Changelog
 
+## Overgear: more room round the status block of an order
+
+- The block with the tracker and the status of an order has more room: 32px at the sides on a desktop and 24 on a phone (it was 12 and 20 at the sides of the tracker and the words), 24 above the tracker and under the words. The other points of the review (the active step is not larger, the status of a placed order that is looking for a booster has its own title and words, "Fill in delivery details" has the standard title and its text as three points) were already in the version brought in from `vslivko-overgear/baseui`. Checked in the browser: the order that waits for details says "Add delivery details", and once they are saved "Searching for a booster"; the five steps of the tracker are 36px each.
+
 ## Overgear: the account with a menu on a desktop, the ranks, the checkout, payment methods as outlined tiles, the items apart
 
 - Overgear, the page of an order: the title of the status is a pair with its words (no gap between them); the block of the delivery details has the standard heading of the blocks (20, "Fill in delivery details") and its text is three points with checks instead of a paragraph: the order starts once the details are submitted, the information is safe and private, the changes after the submission go through the manager. Not run: the browser checks beyond the plan

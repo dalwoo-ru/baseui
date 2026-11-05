@@ -509,7 +509,7 @@ a { color: inherit; }
 .og-order > :last-child { position: sticky; top: calc(var(--og-header-h) + var(--bui-spacing-6)); }   /* the order info stays in view while the chat and the forms scroll */
 .og--mobile .og-order > :last-child { position: static; }
 .og-ostatus { overflow: hidden; }
-.og-ostatus__head { padding: var(--bui-spacing-4) var(--bui-spacing-5) var(--bui-spacing-5); align-items: center; text-align: center; }   /* no tint: the tracker, then the status and its words, centered */
+.og-ostatus__head { padding: var(--bui-spacing-4) var(--bui-spacing-8) var(--bui-spacing-6); align-items: center; text-align: center; }   /* no tint: the tracker, then the status and its words, centered */
 .og-ostatus__head .og-stack { align-items: center; }
 .og-ostatus__time { justify-content: center; }
 .og-ostatus__foot { align-items: stretch; text-align: center; }
@@ -724,7 +724,8 @@ a { color: inherit; }
 .og.og--mobile { --og-card-x: var(--bui-spacing-5); }
 
 /* the tracker of an order, as a parcel has it: circles on one unbroken line, the passed ones in the light success, the one the order is at solid, the ones to come empty */
-.og-ostatus__track { padding: var(--bui-spacing-5) var(--bui-spacing-3) 0; }
+.og-ostatus__track { padding: var(--bui-spacing-6) var(--bui-spacing-8) 0; }
+.og--mobile :is(.og-ostatus__track, .og-ostatus__head) { padding-inline: var(--bui-spacing-6); }   /* the room round the block: 32 at the sides on a desktop, 24 on a phone */
 .og-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; }
 .og-track__step { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
 .og-track__step::before, .og-track__step::after { content: ""; position: absolute; top: 17px; height: 2px; width: 50%; background: var(--bui-background-tertiary); }
