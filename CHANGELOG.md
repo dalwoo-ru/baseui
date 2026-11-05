@@ -1,5 +1,9 @@
 # Changelog
 
+## The rank page is the Profile
+
+- The page is called "Profile" (the trail and the bar of a phone). Its rank card has the small line "Your rank" over the name of the rank; the line with the spending of 365 days is gone.
+
 ## Offer and snippet: small spaces
 
 - The raid slot: "8 spots left in this run" is at the right of the title, the same size, secondary and regular.

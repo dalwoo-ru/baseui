@@ -74,14 +74,14 @@ export function RankPage({ onLogin }) {
   return (
     <Page bar>
       <div className="og-stack og-stack--xl" data-test-id="rank-page" data-rank={grade.code}>
-        <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account', href: '#/account' }, { label: 'Your Rank' }]} media={<Avatar name={store.user.name} src={store.user.avatar} size={64} shape="rounded" />} title={store.user.name} titleTestId="rank-user" titleGap={0} action={<IconButton variant="secondary" size="sm" label="Settings" icon={<Icon name="Settings01" size={24} />} onClick={() => go('/account?tab=settings')} data-test-id="rank-edit" />}><p className="og-text" data-test-id="rank-email">{store.user.email}</p></PageHead>
+        <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account', href: '#/account' }, { label: 'Profile' }]} media={<Avatar name={store.user.name} src={store.user.avatar} size={64} shape="rounded" />} title={store.user.name} titleTestId="rank-user" titleGap={0} action={<IconButton variant="secondary" size="sm" label="Settings" icon={<Icon name="Settings01" size={24} />} onClick={() => go('/account?tab=settings')} data-test-id="rank-edit" />}><p className="og-text" data-test-id="rank-email">{store.user.email}</p></PageHead>
         <Card variant="surface" padding={5} style={CARD_X}>
           <div className="og-stack og-stack--lg">
             <div className="og-rank__now">
               <RankBadge grade={grade} size={64} />
               <div className="og-stack og-stack--hair">
+                <p className="og-meta">Your rank</p>
                 <h2 className="og-h2" data-test-id="rank-name">{grade.name}</h2>
-                <p className="og-meta">{`${money(paid)} spent in the last 365 days`}</p>
               </div>
             </div>
             {progress.isMax ? (

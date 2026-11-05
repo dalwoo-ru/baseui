@@ -150,5 +150,5 @@ export function OrdersBar({ route }) {
   const history = first === 'wallet' && route.parts[1] === 'history';   // the payment history is behind the wallet
   // the filters of the list: the button of the page goes under the bar when the title does, and the bar takes it at its right
   const filters = first === 'orders' && under ? [{ label: 'Filters', icon: <Icon name="FilterLines" size={24} />, onClick: openOrderFilters }] : [];
-  return <Navbar actions={filters} title={history ? 'Payment History' : first === 'account' ? 'Settings' : first === 'rank' ? 'Your Rank' : first === 'wallet' ? 'Wallet' : list ? 'My orders' : 'Order'} titleVisible={under} onBack={() => go(history ? '/wallet' : list ? '/account' : '/orders')} />;
+  return <Navbar actions={filters} title={history ? 'Payment History' : first === 'account' ? 'Settings' : first === 'rank' ? 'Profile' : first === 'wallet' ? 'Wallet' : list ? 'My orders' : 'Order'} titleVisible={under} onBack={() => go(history ? '/wallet' : list ? '/account' : '/orders')} />;
 }
