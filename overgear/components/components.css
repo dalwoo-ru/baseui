@@ -6,6 +6,7 @@
 .og-paybar[data-above] { padding-bottom: var(--bui-spacing-1); }   /* over the bottom bar of the tabs: 4px under the button, then the bar, flush with it */
 .og-paybar__in { display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
 .og-paybar__sum { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); min-width: 0; }
+.og-paybar__was { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the price before the sales, crossed out */
 .og-paybar__amount { font: var(--bui-typography-header-28); font-family: var(--bui-typography-headline-font-family); }
 .og-paybar__in .bui-button { flex: 1; min-width: 0; }
 .og-paybar.og-paybar--inline { position: static; background: transparent; padding: var(--bui-spacing-4) var(--bui-spacing-5) max(var(--bui-spacing-5), env(safe-area-inset-bottom)); }

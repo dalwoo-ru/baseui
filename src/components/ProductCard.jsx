@@ -54,7 +54,7 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
             {eyebrow && <span className="bui-product-card__eyebrow">{eyebrow}</span>}
             <span className="bui-product-card__price">
               {price}
-              {oldPrice && <s className="bui-product-card__was">{oldPrice}</s>}
+              {oldPrice && <s className="bui-strike bui-product-card__was">{oldPrice}</s>}
             </span>
             <span className="bui-product-card__title">{title}</span>
             {points?.length > 0 && (

@@ -59,7 +59,7 @@ export function CartDrawer({ open, onClose }) {
         {store.cart.length ? (
           <>
             <div className="og-drawer__body og-stack"><ItemLines /><PromoCard /></div>
-            <div className="og-drawer__foot"><PayBar inline amount={store.total} action="Secure checkout" onClick={checkout} /></div>
+            <div className="og-drawer__foot"><PayBar inline amount={store.total} was={store.saved > 0 ? store.total + store.saved : undefined} action="Secure checkout" onClick={checkout} /></div>
           </>
         ) : (
           <div className="og-drawer__body">{body}</div>
@@ -83,7 +83,7 @@ export function Cart() {
           <div className="og-stack og-sticky"><OrderSummary label="Subtotal" amount={store.total} action="Secure checkout" onAction={() => go('/checkout')} pinned={mobile} /></div>
         </div>
       </div>
-      {mobile && <PayBar above amount={store.total} action="Secure checkout" onClick={() => go('/checkout')} />}
+      {mobile && <PayBar above amount={store.total} was={store.saved > 0 ? store.total + store.saved : undefined} action="Secure checkout" onClick={() => go('/checkout')} />}
     </Page>
   );
 }
@@ -194,7 +194,7 @@ export function Checkout() {
             </div>
           </div>
         )}
-        {mobile && !!store.cart.length && <PayBar amount={amount} action="Pay" onClick={pay} />}
+        {mobile && !!store.cart.length && <PayBar amount={amount} was={store.saved > 0 ? amount + store.saved : undefined} action="Pay" onClick={pay} />}
       </div>
       <div className="og-checkout__foot">
         <div className="og-wrap og-row og-row--between">

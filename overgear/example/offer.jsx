@@ -109,7 +109,7 @@ export function Offer({ id }) {
     <Card variant="surface" padding={5} style={CARD_X}>
       <div className="og-stack">
         {(
-          <div className="og-stack">
+          <div className="og-stack og-stack--tight">
             <div className="og-pricerow">
               <p className="og-price og-price--lg">{money(unit)}</p>
               <CashbackTag size="md" label={`Cashback ${CASHBACK}%`} />
@@ -117,8 +117,8 @@ export function Offer({ id }) {
             </div>
             {sale && (
               <p className="og-sale" data-test-id="offer-sale">
+                <s className="bui-strike">{money(wasPrice(unit, sale.percent))}</s>
                 <Badge size="md" variant="success-light" label={`−${sale.percent}%`} />
-                <s>{money(wasPrice(unit, sale.percent))}</s>
                 <span>{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
               </p>
             )}
@@ -254,7 +254,7 @@ export function Offer({ id }) {
           </div>
         </Section>
       )}
-      {mobile && <PayBar above amount={unit} action="Add to cart" onClick={add} />}
+      {mobile && <PayBar above amount={unit} was={sale ? wasPrice(unit, sale.percent) : undefined} action="Add to cart" onClick={add} />}
     </Page>
   );
 }

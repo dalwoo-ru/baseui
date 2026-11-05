@@ -1,5 +1,11 @@
 # Changelog
 
+## The old price: the line is in the middle; the sale line and the pay bar
+
+- `.bui-strike`: a price crossed out by a line through the middle of the text (the line of `text-decoration` sits low); used by the snippet, the offer, the cart lines and the pay bar.
+- The offer: the sale line is in the order crossed price, tag, "You save", all at 16px, and sits close under the price.
+- `PayBar` takes `was` and shows the crossed price after the amount (offer, cart, checkout, mini-cart).
+
 ## Overgear: the sale, through the flow; the cashback tag of the purchase block is medium
 
 - **The sale (a simulation):** an offer with the tag "Sale" has a discount of 10, 15, 20 or 25% (by its id, `saleOf`; the price of the offer is the price with it, the one before it is `wasPrice`). It is shown everywhere the offer is: the **snippet** (the old price crossed out beside the price, a new `oldPrice` of `ProductCard`), the **offer page** (under the price: "−20%", the old price, "You save $3.75"; it follows the options that change the price), the **lines of the cart, the checkout and the mini-cart** (the old price under the price of the line), the **summary** (Item(s) is the price before the sales, then "Sale discount", then the promo code) and the **order info** ("Sale: 20% off"). `store.saved` is what the sales took off the cart.

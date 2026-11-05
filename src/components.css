@@ -2944,6 +2944,9 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-product-card__eyebrow { font: var(--bui-typography-text-12-regular); color: var(--bui-text-and-icon-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bui-product-card__price { display: flex; align-items: baseline; gap: var(--bui-spacing-2); font: var(--bui-typography-text-20-semi-bold); font-weight: 700; font-family: var(--bui-typography-headline-font-family); }
 .bui-product-card__was { font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-secondary); }
+/* a text crossed out by a line through its middle (the price before a sale): the line of text-decoration sits low in some fonts, this one is at the middle of the line box */
+.bui-strike { position: relative; text-decoration: none; }
+.bui-strike::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; }
 .bui-product-card__title { font: var(--bui-typography-text-14-regular); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; text-align: start; }
 .bui-product-card__points { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; padding-block: var(--bui-spacing-1); font: var(--bui-typography-text-12-regular); }
 .bui-product-card__point { display: flex; align-items: center; gap: var(--bui-spacing-1); min-width: 0; }

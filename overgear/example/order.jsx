@@ -35,7 +35,7 @@ function CartLine({ item, onRemove, onQty }) {
       <div className="og-line__side">
         <span className="og-line__pricebox">
           <span className="og-line__price">{money(item.price * item.qty)}</span>
-          {sale && <s className="og-line__was">{money(wasPrice(item.price, sale.percent) * item.qty)}</s>}
+          {sale && <s className="bui-strike og-line__was">{money(wasPrice(item.price, sale.percent) * item.qty)}</s>}
         </span>
         {onRemove && <IconButton variant="ghost" size="xsm" label={`Remove ${item.title}`} icon={<Icon name="Trash01" size={20} />} onClick={onRemove} />}
       </div>
