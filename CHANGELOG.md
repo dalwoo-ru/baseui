@@ -4,10 +4,10 @@
 
 - The back button of the row is a `Token` of the same size as the categories (it was an icon button of another shape and fill). The row is closer to the bar over it (4px) and to the title under it (12px, was 24).
 
-## Dropdown: a menu of actions opens with nothing lit
+## The row of categories on the offer has no active toggle
 
+- The white pressed toggle of the current category is gone from the row on the offer page (`CategoryBar` still takes `value`). The change of `Dropdown` that opened a menu of actions with nothing lit is taken back: it was a misreading of the request.
 - The breadcrumbs check no longer opens the offer (it has no trail on a phone: a back button instead).
-- A `Dropdown` with `selectable={false}` (a menu of actions, the menu of a category) opens with no item highlighted; the pointer or the arrow keys light one. A list of choices still starts on the chosen item, or the first.
 
 ## Offer: the tags of the tag bar are pills
 

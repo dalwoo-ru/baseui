@@ -172,7 +172,7 @@ export function Offer({ id }) {
       <div className="og-stack og-stack--lg og-offer-top">
       <div className="og-stack og-stack--related og-catgap">
       {!mobile && <Breadcrumbs items={crumbs} />}
-      <GameCategories game={game} value={offer.service} mobile={mobile} start={mobile ? <Token size="sm" aria-label="Back" icon={<Icon name="ArrowLeft" size={16} />} onClick={() => window.history.back()} /> : undefined} />
+      <GameCategories game={game} mobile={mobile} start={mobile ? <Token size="sm" aria-label="Back" icon={<Icon name="ArrowLeft" size={16} />} onClick={() => window.history.back()} /> : undefined} />
       </div>
       {mobile && head}
         <div className="og-split og-split--right">
