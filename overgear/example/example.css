@@ -99,7 +99,8 @@ a { color: inherit; }
 .og--mobile .og-wrap { padding-inline: var(--bui-spacing-4); }
 .og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
 .og--mobile .og-page--tight { padding-top: var(--bui-spacing-2); }
-.og--mobile .og-catgap { gap: var(--bui-spacing-2); }   /* on a phone the row is 8px from the bar and 8px from the crumbs */   /* a page that starts with a row of toggles is 16px under the header */
+.og-catgap { gap: calc(var(--bui-rel-related) + 4px); }   /* the crumbs and the row of categories: 20px apart */
+.og--mobile .og-catgap { gap: calc(var(--bui-spacing-2) + 4px); }   /* on a phone the row is 8px from the bar and 8px from the crumbs */   /* a page that starts with a row of toggles is 16px under the header */
 .og--mobile .og-page { padding-bottom: var(--bui-rel-section); padding-top: var(--bui-spacing-4); gap: var(--bui-rel-section); }
 .og--mobile.og--tab .og-wrap { padding-bottom: var(--og-bottom); }
 

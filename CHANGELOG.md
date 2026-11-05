@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: 4px more between the crumbs and the categories
+
+- The crumbs and the row of categories are 20px apart on a desktop (16) and 12px on a phone (8).
+
 ## Offer: the title is 4px under the picture's top
 
 - On a desktop the title of the offer is 4px lower than the top of the picture (was 8px).
