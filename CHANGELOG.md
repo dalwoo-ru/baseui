@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the tags of the tag bar are pills
+
+- The tags in the tag bar of the offer (Sale, the three selling points) are pills (`shape="pill"`), so they differ from the controls (toggles, buttons). Other tags are as they were.
+
 ## Offer on a phone: a back button instead of the crumbs
 
 - On a phone the breadcrumbs of the offer are hidden; the row of categories starts with a back button (an icon on a secondary background). `CategoryBar` takes `start`, something before the first toggle.
