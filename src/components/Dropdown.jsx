@@ -54,7 +54,8 @@ export function Dropdown({
       return undefined;
     }
     const first = enabled.findIndex(isOn);
-    setActive(first >= 0 ? first : 0);
+    // a list of choices starts on the chosen one or the first; a menu of actions (`selectable={false}`) starts with nothing lit until the pointer or an arrow key moves in
+    setActive(first >= 0 ? first : selectable ? 0 : -1);
     panel.current?.focus();
     return undefined;
   }, [isOpen]);

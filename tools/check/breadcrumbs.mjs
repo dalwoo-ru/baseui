@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // A trail of breadcrumbs stays on one line (rule U15): on a phone, a long trail does not wrap, it scrolls sideways and starts at its end, and no part of it is cut off for good.
-// It opens the pages of the example that have a trail on a phone (390px) and on a narrow one (320px).
+// It opens the pages of the example that have a trail on a phone (390px) and on a narrow one (320px). The offer has no trail on a phone: its row of categories starts with a back button (a decision of the person).
 //
 //   node tools/check/breadcrumbs.mjs http://localhost:8000
 import { launch, arg, ready } from '../lib/sweep.mjs';
 
 const base = arg(2, 'http://localhost:8000');
-const PAGES = ['overgear/example/index.html#/offer/venomous-abyss-heroic', 'overgear/example/index.html#/games/wow'];
+const PAGES = ['overgear/example/index.html#/games/wow'];
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const problems = [];
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Dropdown: a menu of actions opens with nothing lit
+
+- The breadcrumbs check no longer opens the offer (it has no trail on a phone: a back button instead).
+- A `Dropdown` with `selectable={false}` (a menu of actions, the menu of a category) opens with no item highlighted; the pointer or the arrow keys light one. A list of choices still starts on the chosen item, or the first.
+
 ## Offer: the tags of the tag bar are pills
 
 - The tags in the tag bar of the offer (Sale, the three selling points) are pills (`shape="pill"`), so they differ from the controls (toggles, buttons). Other tags are as they were.
