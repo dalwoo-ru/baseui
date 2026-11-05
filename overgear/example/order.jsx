@@ -161,10 +161,10 @@ export function CoinsCard({ on, onChange }) {
   );
 }
 
-/** The support button of the top of the checkout and of the payment results: an icon on a secondary background (a phone has it in the bar); it opens the chat of the support. */
+/** The support button of the top of the checkout and of the payment results: an icon and the word on a secondary background (a phone has the icon alone in the bar); it opens the chat of the support. */
 export function SupportButton() {
   const { toast } = useToast();
-  return <span className="og-checkout__support"><IconButton variant="secondary" size="sm" label="Contact Support" icon={<Icon name="MessageChatCircle" size={20} />} onClick={() => toast({ message: 'The support chat opens here' })} /></span>;
+  return <span className="og-checkout__support"><Button variant="secondary" size="sm" label="Support" icon={<Icon name="MessageChatCircle" size={20} />} onClick={() => toast({ message: 'The support chat opens here' })} /></span>;
 }
 export function useSupportAction() {
   const { toast } = useToast();

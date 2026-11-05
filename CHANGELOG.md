@@ -2,7 +2,7 @@
 
 ## Checkout and the payment results: the support button
 
-- The top of the checkout and of the result pages has the support button at its end: an icon on a secondary background (a phone has it as the action of the bar). It is `SupportButton` / `useSupportAction` in `order.jsx`.
+- The top of the checkout and of the result pages has the support button at its end: an icon with the label "Support" on a secondary background (a phone has the icon alone as the action of the bar). It is `SupportButton` / `useSupportAction` in `order.jsx`.
 
 ## Checkout: rounder cards
 
