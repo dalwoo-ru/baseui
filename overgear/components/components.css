@@ -25,3 +25,4 @@ body { padding-bottom: var(--og-paybar-room, 0px); }
 .og-catbar::-webkit-scrollbar { display: none; }
 .bui-bleed[data-scroll] > .og-catbar { flex-wrap: nowrap; width: max-content; }
 .og-catbar > li { flex: none; }
+.og-catmenu .bui-dropdown__item { font: var(--bui-typography-text-14-regular); }   /* the menu of a category: 40px items, 14px text */

@@ -29,6 +29,7 @@ export function Dropdown({
   label,
   sheet: sheetAllowed = true,
   className,
+  panelClassName,
   ...rest
 }) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
@@ -132,7 +133,7 @@ export function Dropdown({
             tabIndex={-1}
             aria-label={label}
             aria-multiselectable={multiple || undefined}
-            className="bui-dropdown bui-dropdown--standalone"
+            className={cx('bui-dropdown bui-dropdown--standalone', panelClassName)}
             {...themeAttrs({ motion, glass })}
             data-placement={pos?.placement ?? placement}
             data-closing={closing || undefined}
@@ -197,6 +198,7 @@ describe(
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean) => void', null, 'Called when it opens or closes'],
     placement: ["'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'", "'bottom-start'", 'Where the menu appears'],
+    panelClassName: ['string', null, 'A class for the list that opens (it is not inside the root, so the class of the root does not reach it)'],
     size: [
       "'sm' | 'md'",
       "'md'",

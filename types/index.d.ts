@@ -1219,6 +1219,10 @@ export interface DropdownProps {
    */
   placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
   /**
+   * A class for the list that opens (it is not inside the root, so the class of the root does not reach it)
+   */
+  panelClassName?: string;
+  /**
    * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Selector and Typeahead do it by themselves
    * @default 'md'
    */

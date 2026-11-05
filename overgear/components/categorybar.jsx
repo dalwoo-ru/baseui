@@ -18,6 +18,8 @@ export function CategoryBar({ items, value, onSelect, scroll = false, size = 'md
             <Dropdown
               label={it.label}
               selectable={false}
+              size="sm"
+              panelClassName="og-catmenu"
               options={it.children.map((c) => ({ value: c, label: c }))}
               onValueChange={() => onSelect(it.id)}
               trigger={<Token size={size} pressed={it.id === value} endIcon={<Icon name="ChevronDown" size={16} />}>{it.label}</Token>}

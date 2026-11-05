@@ -33,6 +33,7 @@ The list that opens under a Selector or a Typeahead
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean) => void` | — | Called when it opens or closes |
 | `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Where the menu appears |
+| `panelClassName` | `string` | — | A class for the list that opens (it is not inside the root, so the class of the root does not reach it) |
 | `size` | `'sm' \| 'md'` | `'md'` | Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Selector and Typeahead do it by themselves |
 | `label` | `string` | — | Accessible name of the menu |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animation of opening and closing: off, basic (a quick fade), or enhanced (the menu grows from its trigger, and it plays out when it closes); by default the Animations setting of the theme |
