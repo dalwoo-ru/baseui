@@ -344,7 +344,9 @@ a { color: inherit; }
 .og--mobile .og-art--square { width: 60px; height: 60px; border-radius: var(--bui-radius-lg); }
 
 /* the cashback tag sits at the right of the price */
-.og-pricerow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-rel-related); }
+.og-pricerow { display: flex; align-items: center; gap: var(--bui-spacing-3); }
+.og-pricerow__wish { margin-inline-start: auto; flex: none; }
+.og--mobile .og-pricerow { gap: var(--bui-spacing-2); flex-wrap: wrap; }   /* the price, the cashback and the heart in one row of a phone */   /* the heart of the favorites stands in the top right corner of the block of the purchase */
 
 /* the catalog of a game: quick links, then the groups of offers as blocks in columns (a heading, the kinds under it) */
 .og-quick { display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); }
@@ -630,15 +632,9 @@ a { color: inherit; }
 .og-custom__reply b { color: var(--bui-text-and-icon-primary); font: var(--bui-typography-text-14-semi-bold); }
 /* the selling points of the offer, between the head and the form: separate tags on a surface, each as wide as its text; on a phone the row (inside a Bleed) scrolls sideways */
 .og-usp { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-primary); }
-.og-usp__tag { display: flex; align-items: center; gap: var(--bui-spacing-2); padding: var(--bui-spacing-2) var(--bui-spacing-3); border-radius: var(--bui-radius-xl); background: var(--bui-background-secondary); white-space: nowrap; }
-.og-usp__tag svg { flex: none; }
-.og-usp__tag--accent { background: var(--bui-background-accent); color: var(--bui-extensions-text-and-icon-always-light); }   /* the colored tag of the offer leads the row, in the shape of the others and in the color it has in the listing */
-.og-usp__tag--success { background: var(--bui-extensions-background-success); color: var(--bui-extensions-text-and-icon-always-dark); }
-.og-usp__tag--warning { background: var(--bui-extensions-background-warning); color: var(--bui-extensions-text-and-icon-always-dark); }
-.og-usp__tag--critical { background: var(--bui-extensions-background-critical); color: var(--bui-extensions-text-and-icon-always-dark); }
 .og-wishlink { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); padding: 0; border: 0; background: none; cursor: pointer; font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-primary); }   /* the heart and the words: a link of the row of information, in its type */
 .og-wishlink:hover span { text-decoration: underline; }
-.og-offer-meta { gap: var(--bui-spacing-2); }   /* the dots between the facts sit 8 from each of them */
+.og-offer-meta { gap: var(--bui-spacing-2); padding-top: 2px; }   /* 2px lower than the title block would put it */   /* the dots between the facts sit 8 from each of them */
 .og-dot { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }
 .og-wishlink:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: 2px; border-radius: var(--bui-radius-sm); }
 .og--mobile .og-usp { flex-wrap: nowrap; width: max-content; }

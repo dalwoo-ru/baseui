@@ -10,13 +10,14 @@ import { Status } from '../../src/components/Status.jsx';
 import { Avatar } from '../../src/components/Avatar.jsx';
 import { List, ListItem } from '../../src/components/List.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
+import { Badge } from '../../src/components/Badge.jsx';
 import { Hint } from '../../src/components/Hint.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go, useMedia } from './util.js';
 import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold } from './data.js';
 import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
-import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
+import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, USP_ICONS, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 
@@ -52,7 +53,6 @@ const USP_MORE = [
   (b) => `${b}. The clock starts when the booster begins, and you follow the progress in the order chat until the job is done`,
   (b) => `${b}. Your loot, gold and progress stay with you, and the money is released only when you confirm the result`,
 ];
-const USP_ICONS = ['Zap', 'Star01', 'ShieldTick'];
 // how much of the raid is played: a share of the price
 const BOSSES = [{ value: 'all', label: '8/8 bosses', k: 1 }, { value: 'last', label: '2/2 last bosses', k: 0.58 }];
 
@@ -89,11 +89,11 @@ export function Offer({ id }) {
   // the selling points: separate tags on a surface, each as wide as its text (on a phone the row scrolls sideways)
   const usp = (
     <ul className="og-usp" data-test-id="offer-usp">
-      {offer.badge && <li><span className={`og-usp__tag og-usp__tag--${BADGE_VARIANT[offer.badge] || 'secondary'}`} data-test-id="offer-badge">{offer.badge}</span></li>}
+      {offer.badge && <li><Badge size="xl" variant={BADGE_VARIANT[offer.badge] || 'secondary'} label={offer.badge} data-test-id="offer-badge" /></li>}
       {offer.bullets.slice(0, 3).map((b, i) => (
         <li key={b}>
           <Hint label={`More about: ${b}`} content={USP_MORE[i](b)}>
-            <span className="og-usp__tag"><Icon name={USP_ICONS[i]} size={20} filled /><span>{b}</span></span>
+            <Badge size="xl" variant="secondary" icon={<Icon name={USP_ICONS[i]} size={20} filled />} label={b} />
           </Hint>
         </li>
       ))}
@@ -109,6 +109,7 @@ export function Offer({ id }) {
             <div className="og-pricerow">
               <p className="og-price og-price--lg">{money(unit)}</p>
               <CashbackTag size="lg" label={`Cashback ${CASHBACK}%`} />
+              <span className="og-pricerow__wish"><WishButton id={offer.id} /></span>
             </div>
           </div>
         )}
@@ -141,8 +142,6 @@ export function Offer({ id }) {
           <TrustpilotMicro {...TRUSTPILOT} />
           <span className="og-dot" aria-hidden="true">·</span>
           <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} completed`}</span></span>
-          <span className="og-dot" aria-hidden="true">·</span>
-          <WishButton id={offer.id} text />
         </div>
     </PageHead>
   );

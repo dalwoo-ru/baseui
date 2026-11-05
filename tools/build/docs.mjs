@@ -13,10 +13,9 @@ const base = (process.argv[2] || 'http://localhost:8000').replace(/\/$/, '');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // the site is read from `base`, but the links in the files point to the published site
 const publicBase = (process.env.PUBLIC_URL || 'https://baseuikit.vercel.app').replace(/\/$/, '');
-let chromium;
-try { ({ chromium } = await import('playwright')); } catch { console.error('Playwright is not installed: npm i -D playwright'); process.exit(2); }
+import { launch } from '../lib/sweep.mjs';
 
-const browser = await chromium.launch();
+const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const page = await browser.newPage();
 await page.goto(`${base}/`);
 await page.waitForTimeout(1000);

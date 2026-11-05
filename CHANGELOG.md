@@ -1,5 +1,14 @@
 # Changelog
 
+## Badge: rounded corners and size xl; the selling points are badges
+
+- **Badge `shape`** (`'rounded'` by default, or `'pill'`): the corners of a text badge follow its size (6px for `sm`, 8 for `md` and `lg`, 12 for the new `xl`) instead of the full round of before; `pill` is the full round, and a counter and a dot are always round, as is the theme shape `circle`. **Breaking for the look of every text badge** (the ones that must stay pills need `shape="pill"`). **Size `xl`**: 36px high, a 20px icon, 14px text.
+- **The selling points of an offer are Badges** on the offer page (size `xl`, with their filled icons; the colored tag of the offer leads the row) and in the snippets of products: `ProductCard` `points` are badges (size `lg`) and each point may be `{ label, icon }` (a check when there is no icon); the Overgear snippets get the same three icons as the page. The own style of the tag (`og-usp__tag`) is gone, and the decision test now says that the colors of an offer tag are Badge variants.
+- **The offer page:** the line under the title (Trustpilot, completed) is 2px lower; "In favorites" is the heart of the block of the purchase, in the corner of the price row (it stays on the row of the price on a phone).
+- `tools/build/docs.mjs` finds the browser through the harness like the checks do.
+
+Tier T3 (baseui, Badge and ProductCard): `npm run verify`.
+
 ## Overgear: the Trustpilot line aligned, "completed" instead of "sold", the card count at the right
 
 - The wordmark of Trustpilot is lifted by 2.3px, so its baseline (86% of the logo) is the baseline of the text beside it; the text of the widget and the text next to it (the orders, the count, the favorites) share a baseline (measured in the browser, hero and offer page).

@@ -89,11 +89,13 @@ describe('decisions of the product', () => {
     for (const [f, text] of sources) expect(text, `${f}: a gap of its own in the style of a stack`).not.toMatch(/className="og-stack[^"]*"[^>]*style=\{\{[^}]*gap/);
   });
 
-  test('every color of an offer tag has its class in the style of the tag (a color without one falls back to the secondary)', () => {
+  test('every color of an offer tag is a variant of the Badge it is drawn with (the tag is a Badge, no style of its own)', () => {
     const ui = sources.find(([n]) => n === 'ui.jsx')[1];
     const colors = [...ui.match(/BADGE_VARIANT = \{([^}]*)\}/)[1].matchAll(/:\s*'([a-z-]+)'/g)].map((m) => m[1]);
     expect(colors.length).toBeGreaterThan(2);
-    for (const c of colors) expect(css, c).toMatch(new RegExp(`\\.og-usp__tag--${c}\\b`));
+    const badge = readFileSync(join(DIR, '../../src/components.css'), 'utf8');
+    for (const c of colors) expect(badge, c).toMatch(new RegExp(`\\.bui-badge--${c.replace(/-light$/, '')}\\b`));
+    expect(css).not.toMatch(/\.og-usp__tag/);
   });
 
   test('the count after a title is regular and secondary, never bold (the counters of the titles of the pages, of the cart panel and of the lists)', () => {

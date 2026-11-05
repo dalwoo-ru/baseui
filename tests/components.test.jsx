@@ -453,11 +453,13 @@ describe('Card padding and Stack relation', () => {
 });
 
 describe('ProductCard points', () => {
-  test('the points are lines under the title, each with a check', () => {
-    const { container } = render(<ProductCard title="Gift" price="$5" points={['Fast', 'Safe']} />);
-    const points = [...container.querySelectorAll('.bui-product-card__point')];
+  test('the points are badges under the title, each with its icon (a check when it has none)', () => {
+    const { container } = render(<ProductCard title="Gift" price="$5" points={['Fast', { label: 'Safe', icon: <svg data-testid="mine" /> }]} />);
+    const points = [...container.querySelectorAll('.bui-product-card__points [data-slot="badge"]')];
     expect(points.map((p) => p.textContent)).toEqual(['Fast', 'Safe']);
-    for (const point of points) expect(point.querySelector('svg')).not.toBeNull();
+    expect(points.every((p) => p.getAttribute('data-size') === 'lg')).toBe(true);
+    expect(points[0].querySelector('svg')).not.toBeNull();
+    expect(points[1].querySelector('[data-testid="mine"]')).not.toBeNull();
     const body = container.querySelector('.bui-product-card__body').children;
     expect([...body].findIndex((c) => c.className.includes('__points'))).toBe([...body].findIndex((c) => c.className.includes('__title')) + 1);
   });

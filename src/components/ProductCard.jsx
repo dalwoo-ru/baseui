@@ -56,12 +56,10 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
             <span className="bui-product-card__title">{title}</span>
             {points?.length > 0 && (
               <span className="bui-product-card__points">
-                {points.map((point) => (
-                  <span key={point} className="bui-product-card__point" title={point}>
-                    <BuiltinIcon name="check" size={16} strokeWidth={2.5} />
-                    <span>{point}</span>
-                  </span>
-                ))}
+                {points.map((point) => {
+                  const { label: text, icon } = typeof point === 'string' ? { label: point } : point;
+                  return <Badge key={text} size="lg" variant="secondary" label={text} icon={icon ?? <BuiltinIcon name="check" size={14} strokeWidth={2.5} />} />;
+                })}
               </span>
             )}
             {(rating != null || meta) && (
@@ -92,7 +90,7 @@ describe(ProductCard, 'The card of a product in a listing: a picture with a badg
   badge: ['string', null, 'A mark over the top left corner of the picture: Sale, Hot offer'],
   badgeVariant: ["'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical'", "'secondary'", 'Color of the badge'],
   eyebrow: ['ReactNode', null, 'A line above the price in 12px Secondary: the game or the category the product belongs to'],
-  points: ['string[]', null, 'The selling points under the title, up to three, each a line with a check (a point that does not fit ends with an ellipsis). With points the title takes one line, so the points stand close under it'],
+  points: ["Array<string | { label: string; icon?: ReactNode }>", null, 'The selling points under the title, up to three, each a badge (the badge of the page, size lg) with its icon, or a check when it has none (a point that does not fit ends with an ellipsis). With points the title takes one line, so the badges stand close under it'],
   rating: ['number', null, 'Rating, shown with a star'],
   meta: ['ReactNode', null, 'The line on the right of the rating: sold, delivery time'],
   favorite: ['{ active?: boolean, onToggle?: (active: boolean) => void, label?: string }', null, 'The heart over the top right corner of the picture: filled when active; tapping it plays a short move'],

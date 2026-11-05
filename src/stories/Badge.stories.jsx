@@ -14,7 +14,8 @@ export default meta({
     // A counter takes a number instead of the label; the field is a story setting for the `label` prop.
     count: { control: 'number', docs: false, if: { arg: 'type', eq: 'counter' } },
     variant: { control: 'select', options: VARIANTS },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
+    shape: { control: 'inline-radio', options: ['rounded', 'pill'] },
     disabled: { control: 'boolean' },
   },
 });
@@ -50,12 +51,28 @@ export const Sizes = example({
   name: 'Sizes',
   render: () => (
     <Row>
-      {['sm', 'md', 'lg'].map((z) => (
+      {['sm', 'md', 'lg', 'xl'].map((z) => (
         <Badge key={z} size={z} variant="primary" label={z} />
       ))}
     </Row>
   ),
   source: `<Badge size="lg" variant="primary" label="lg" />`,
+});
+export const Shapes = example({
+  name: 'Shapes',
+  description: 'The corners of a text badge follow its size (rounded, the default); `pill` makes them fully round. A counter and a dot are always round',
+  render: () => (
+    <Row>
+      {['sm', 'md', 'lg', 'xl'].map((z) => (
+        <Badge key={z} size={z} variant="accent-light" label={`rounded ${z}`} />
+      ))}
+      <Badge size="lg" shape="pill" variant="accent-light" label="pill lg" />
+      <Badge type="counter" size="lg" label={7} variant="accent" />
+      <Badge type="dot" size="lg" label="New" variant="critical" />
+    </Row>
+  ),
+  source: `<Badge size="xl" label="Rounded" />
+<Badge shape="pill" label="Pill" />`,
 });
 export const Disabled = example({
   name: 'Disabled',

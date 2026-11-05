@@ -1,7 +1,7 @@
 import { cx } from '../react.js';
 import { describe } from '../doc.js';
 
-export function Badge({ variant = 'secondary', size = 'md', type = 'label', max = 99, disabled = false, label, icon, className, ...rest }) {
+export function Badge({ variant = 'secondary', size = 'md', shape = 'rounded', type = 'label', max = 99, disabled = false, label, icon, className, ...rest }) {
   // `accent-light` is the tint of `accent` (the light color of the Extensions backgrounds): the class says so, the color is the variant without the suffix
   const light = /-light$/.test(variant);
   const color = variant.replace(/-light$/, '');
@@ -33,9 +33,11 @@ export function Badge({ variant = 'secondary', size = 'md', type = 'label', max 
       data-type={type}
       data-variant={variant}
       data-size={size}
+      data-shape={type === 'label' ? shape : undefined}
       className={cx(
         'bui-badge',
         type === 'counter' && 'bui-badge--counter',
+        shape === 'pill' && 'bui-badge--pill',
         `bui-badge--${color}`,
         size !== 'md' && `bui-badge--${size}`,
         light && 'bui-badge--light',
@@ -62,7 +64,8 @@ describe(Badge, 'A compact label for a status, category or count', {
     "'secondary'",
     'primary is the inverse of the page, secondary a soft gray; accent, success, warning and critical are solid colors, and each has a light version (`accent-light`, …), the tint of it in the Extensions backgrounds with the main text color, for a list, a table or many tags in a row',
   ],
-  size: ["'sm' | 'md' | 'lg'", "'md'", 'Badge height: 18, 22 or 28px; the dot is 6, 8 or 10px'],
+  size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Badge height: 18, 22, 28 or 36px (the corner grows with it); the dot is 6, 8, 10 or 12px'],
+  shape: ["'rounded' | 'pill'", "'rounded'", 'The corners of a text badge: rounded (soft corners that follow the size) or pill (fully round). A counter and a dot are always round'],
   type: ["'label' | 'counter' | 'dot'", "'label'", 'label is a text pill; counter is a round number; dot is a small mark with no text'],
   max: ['number', '99', 'Counter only: numbers above it show as `99+`'],
   disabled: ['boolean', 'false', 'Muted look that replaces the variant color'],
