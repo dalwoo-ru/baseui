@@ -7,9 +7,9 @@ import { Bleed } from '../../src/components/Layout.jsx';
 
 /**
  * `items`: [{ id, label, children?: string[] }]; `value`: the id of the current category; `onSelect(id)`: a category (or one of its kinds) is chosen.
- * `scroll`: on a phone the row scrolls sideways as a whole, to the edges of the screen.
+ * `size`: the size of the toggles (`sm` to fit more of them in one line). `scroll`: on a phone the row scrolls sideways as a whole, to the edges of the screen.
  */
-export function CategoryBar({ items, value, onSelect, scroll = false, label = 'Categories' }) {
+export function CategoryBar({ items, value, onSelect, scroll = false, size = 'md', label = 'Categories' }) {
   const row = (
     <ul className="og-catbar" aria-label={label}>
       {items.map((it) => (
@@ -20,10 +20,10 @@ export function CategoryBar({ items, value, onSelect, scroll = false, label = 'C
               selectable={false}
               options={it.children.map((c) => ({ value: c, label: c }))}
               onValueChange={() => onSelect(it.id)}
-              trigger={<Token pressed={it.id === value} endIcon={<Icon name="ChevronDown" size={16} />}>{it.label}</Token>}
+              trigger={<Token size={size} pressed={it.id === value} endIcon={<Icon name="ChevronDown" size={16} />}>{it.label}</Token>}
             />
           ) : (
-            <Token pressed={it.id === value} onClick={() => onSelect(it.id)}>{it.label}</Token>
+            <Token size={size} pressed={it.id === value} onClick={() => onSelect(it.id)}>{it.label}</Token>
           )}
         </li>
       ))}

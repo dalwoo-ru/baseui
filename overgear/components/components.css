@@ -20,7 +20,8 @@ body { padding-bottom: var(--og-paybar-room, 0px); }
 .og-tpilot__score { font: var(--bui-typography-text-16-regular); }
 .og-tpilot__logo { display: block; height: 20px; width: auto; flex: none; translate: 0 -2.3px; }   /* the baseline of the wordmark (86% of the logo) is the baseline of the text beside it */
 
-/* the row of categories: toggles that wrap on a desktop, one scrolling line on a phone */
-.og-catbar { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); }
+/* the row of categories: one line (on a phone it scrolls sideways in a Bleed) */
+.og-catbar { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: var(--bui-spacing-2); overflow-x: auto; scrollbar-width: none; }   /* one line; where it does not fit (a narrow window) it scrolls */
+.og-catbar::-webkit-scrollbar { display: none; }
 .bui-bleed[data-scroll] > .og-catbar { flex-wrap: nowrap; width: max-content; }
 .og-catbar > li { flex: none; }

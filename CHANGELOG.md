@@ -3,7 +3,7 @@
 ## Overgear: the categories of a game as a row on the offer page
 
 - `CategoryBar` (overgear/components): the horizontal form of the vertical list of categories: a toggle for a category without kinds, a toggle with a menu (a chevron at its end, a `Dropdown`) for a category with kinds; the current category is pressed. On a phone the row scrolls sideways in a `Bleed`.
-- The offer page has it between the breadcrumbs and the title (`PageHead` takes `between`); a choice opens the listing of that category.
+- The offer page has it at the very top, over the breadcrumbs, across the whole width, in one line (`sm` toggles; where it still does not fit it scrolls); a choice opens the listing of that category. `PageHead` also takes `between` (a block between the crumbs and the title).
 
 ## Accordion replaces Collapsible
 

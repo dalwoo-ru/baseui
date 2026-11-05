@@ -159,8 +159,9 @@ export function Offer({ id }) {
   // the categories of the game as a row of toggles: the quick ones, then each group (a group with kinds opens a menu)
   const catalog = catalogOf(game);
   const categories = [...catalog.quick.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i).map((q) => ({ id: q.id, label: q.label })), ...catalog.groups.map((g) => ({ id: g.id, label: g.label, children: g.items }))];
+  const catbar = <CategoryBar items={categories} value={offer.service} onSelect={(id) => openKind(game, id)} scroll={mobile} size="sm" />;
   const head = (
-    <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} between={<CategoryBar items={categories} value={offer.service} onSelect={(id) => openKind(game, id)} scroll={mobile} />} title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
+    <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
         <div className="og-row og-offer-meta">
           <TrustpilotMicro {...TRUSTPILOT} />
           <span className="og-dot" aria-hidden="true">·</span>
@@ -170,6 +171,7 @@ export function Offer({ id }) {
   );
   return (
     <Page crumbs>
+      {catbar}
       {mobile && head}
         <div className="og-split og-split--right">
           <div className="og-stack og-stack--xl">
