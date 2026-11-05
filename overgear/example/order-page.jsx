@@ -26,7 +26,7 @@ import { useStore } from './store.jsx';
 import { reorderPath } from './orders.jsx';
 import {
   ORDER_STATUS as S, statusLabel, statusBadge, statusText, panelTone, stepLooks, progressTone, buyerActions, isPaused, isClosed, isKYC, timeLeft, leftText, isDelayed, autoCompleteAt, tipsOpen, showReview,
-  showJoinPanel, hasUnfilledDelivery, detailsWait, deliveryErrors, fillDelivery, MIN_REVIEW, MAX_REVIEW, reviewError, reviewReady, askTrustpilot, addReview, addTip, confirmDelivery, cancelOrder, openDispute, confirmLockLeft,
+  showJoinPanel, hasUnfilledDelivery, deliveryErrors, fillDelivery, MIN_REVIEW, MAX_REVIEW, reviewError, reviewReady, askTrustpilot, addReview, addTip, confirmDelivery, cancelOrder, openDispute, confirmLockLeft,
   nextEvents, applyEvent, cardDate,
 } from './order-core.js';
 import { Badge } from '../../src/components/Badge.jsx';
@@ -56,7 +56,7 @@ const OrderHead = memo(function OrderHead({ title, image, link, createdAt }) {
 // ---- the steps ----
 
 /** The icon of each step: it stands in its circle, alone for the steps that are passed and the steps to come. */
-const STEP_ICON = { placed: 'ReceiptCheck', addDeliveryDetails: 'Edit03', preparation: 'SearchMd', inProgress: 'Play', confirmation: 'PackageCheck', completed: 'Flag01' };
+const STEP_ICON = { placed: 'ReceiptCheck', addDeliveryDetails: 'Edit03', searchingForBooster: 'SearchMd', inProgress: 'Play', confirmation: 'PackageCheck', completed: 'Flag01' };
 
 /**
  * The tracker of the order, as the delivery of a parcel has it: a circle for each step on a line. The steps that are passed are filled with the light success, the step the order is at is the large one with its
@@ -94,7 +94,6 @@ function StatusPanel({ order, now, actions, track, extra = [] }) {
   const late = isDelayed(order, now);
   const showTime = [S.IN_PROGRESS, S.KYC_WATCH, S.ORDER_PAUSED_IN_PROGRESS].includes(order.status) && left != null;
   const waiting = order.status === S.CONFIRM_DELIVERY;
-  const wait = detailsWait(order, now);
   return (
     <Card variant="surface" padding={0} className="og-ostatus" data-tone={tone} data-test-id="order-status" data-status={order.status}>
       {track && stepLooks(order, now) ? <div className="og-ostatus__track">{track}</div> : isClosed(order.status) && <div className="og-ostatus__done" aria-hidden="true"><span className="og-ostatus__done-dot"><Icon name="CheckCircle" size={32} /></span></div>}
@@ -114,12 +113,6 @@ function StatusPanel({ order, now, actions, track, extra = [] }) {
             <Icon name="Clock" size={20} />
             <span>{paused ? 'The time of the order is paused' : late ? 'The time is over' : `${leftText(left)} left`}</span>
             {paused && <Hint label="About the pause" content={order.status === S.KYC_WATCH ? 'The completion time (ETA) of your order is on hold while we investigate some suspicious activity. We appreciate your patience: we will deliver your order promptly once the checks are done' : 'The completion time (ETA) has been paused until the verification is complete'} />}
-          </p>
-        )}
-        {wait && (
-          <p className="og-ostatus__time" data-test-id="order-booster-wait">
-            <Icon name="Clock" size={20} />
-            <span>{wait.over ? 'The booster is still waiting for the details' : `The booster waits for the details: ${leftText(wait.left)} left`}</span>
           </p>
         )}
         {waiting && (

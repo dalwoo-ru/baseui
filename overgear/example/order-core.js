@@ -168,17 +168,9 @@ export const statusText = (order, now, completedForBuyer = order.status === S.WA
     : status;
   // an order of the shop that has not started says what the step it is at is: the details to add, the booster to find (not the words of a placed order, which is true of the payment only)
   if (key === S.NEW && order.og) {
-    const wait = detailsWait(order, now);
-    if (wait) return wait.over
-      ? { title: 'The booster is waiting for you', description: noFinalPeriod('We found a booster and he has been waiting for your details for a while. Fill them in below so the order starts before he is taken by another one.') }
-      : { title: 'Booster found, add delivery details', description: noFinalPeriod('A booster is ready to start. Fill in the delivery details below and the order begins right away.') };
     const step = orderSteps(order, now).current;
     if (step === 'addDeliveryDetails') return { title: 'Add delivery details', description: noFinalPeriod('Your payment has been accepted. The seller needs a few details to start your order: fill them in below.') };
-    if (step === 'preparation') {
-      return hasUnfilledDelivery(order)
-        ? { title: 'Add delivery details', description: noFinalPeriod('Your payment has been accepted. We are looking for a booster while you fill in the details below: the order starts when both are there.') }
-        : { title: 'Searching for a booster', description: noFinalPeriod('We are looking for the best available booster for your order. It usually takes a few minutes, and the booster will write to you in the chat as soon as the order is accepted.') };
-    }
+    if (step === 'searchingForBooster') return { title: 'Searching for a booster', description: noFinalPeriod('We are looking for the best available booster for your order. It usually takes a few minutes, and the booster will write to you in the chat as soon as the order is accepted.') };
   }
   const [title, description] = BUYER[key] || ['', ''];
   return { title, description: noFinalPeriod(description) };
@@ -187,7 +179,6 @@ export const statusText = (order, now, completedForBuyer = order.status === S.WA
 /** The tint of the status panel: green for a good moment, orange for a wait or a pause, red for an order that did not happen, none for an order in progress. */
 export const panelTone = (order, now) => {
   const { status } = order;
-  if (detailsWait(order, now)?.over) return 'warning';
   switch (status) {
     case S.NEW: case S.COMPLETED: case S.RESOLVED: case S.CONFIRM_DELIVERY: case S.SELLER_RECEIVED: return 'success';
     case S.UNDER_REVIEW: case S.AWAITING_AUTHORIZATION: case S.ORDER_PAUSED_NEW: case S.KYC_LOCK: case S.KYC_WATCH: case S.ORDER_PAUSED_IN_PROGRESS: return 'warning';
@@ -213,6 +204,7 @@ export const orderSteps = (order, now) => {
   const filledProgress = !fields.length ? 1 : fields.filter((f) => order.delivery.values?.[f.key]).length / fields.length;
   const { status, state } = order;
   const confirmation = state === T.IN_PROGRESS && (status === S.WAIT_SCREENSHOTS || status === S.CONFIRM_DELIVERY);
+  const searching = !order.boosterAssigned && !unfilled;
   const inProgress = og ? !unfilled && ((service && !!order.boosterAssigned) || (currency && !unfilled)) : state === T.IN_PROGRESS && (status === S.IN_PROGRESS || isKYC(status));
   const delayed = isDelayed(order, now);
   const part = durationPart({ startedAt: order.acceptedAt, duration: order.duration, frozenAt: order.frozenAt, resumedAt: order.resumedAt }, now);
@@ -221,9 +213,8 @@ export const orderSteps = (order, now) => {
   if (isPaused(status, state) || confirmation || delayed) inProgressValue = 1;
   const all = [
     { name: 'placed', title: 'Placed', value: 1, active: true, visible: !og },
-    // the details and the booster are got in parallel: one step for a service (the booster is a part of it), the details alone for a currency
-    { name: 'addDeliveryDetails', title: 'Add delivery details', value: filledProgress, active: true, visible: og && !service },
-    { name: 'preparation', title: 'Details and booster', value: (filledProgress + (order.boosterAssigned ? 1 : 0)) / 2, active: true, visible: og && service },
+    { name: 'addDeliveryDetails', title: 'Add delivery details', value: filledProgress, active: true, visible: og },
+    { name: 'searchingForBooster', title: 'Searching for booster', value: searching ? 1 : 0, active: searching, visible: service && og },
     { name: 'inProgress', title: 'In progress', value: inProgress && ready && ARBITRATABLE.includes(status) ? inProgressValue : 0, active: inProgress, visible: true },
     { name: 'confirmation', title: 'Confirmation', value: confirmation ? 1 : 0, active: confirmation, visible: true },
   ];
@@ -260,11 +251,10 @@ export const orderTimeline = (order, now) => {
 export const stepLooks = (order, now) => {
   const line = orderTimeline(order, now);
   if (!line || line.kind !== 'steps') return line;
-  const wait = detailsWait(order, now);
   const problem = progressTone(order, now) === 'warning';
   const steps = line.steps.map((s) => {
     let look = 'todo';
-    if (s.name === line.current) look = problem || (s.name === 'preparation' && wait?.over) ? 'problem' : ['preparation', 'inProgress'].includes(s.name) ? 'run' : 'current';
+    if (s.name === line.current) look = problem ? 'problem' : ['searchingForBooster', 'inProgress'].includes(s.name) ? 'run' : 'current';
     else if (s.active) look = 'done';
     return { ...s, look };
   });
@@ -312,18 +302,6 @@ export const reviewFirst = (order) => showReview(order);
 // ---- the delivery details ----
 
 export const hasUnfilledDelivery = (order) => !!order.delivery && order.delivery.fields.some((f) => f.required && !order.delivery.values?.[f.key]);
-
-/** How long a booster that is found waits for the delivery details before the order is in danger: the details and the booster are got in parallel, the order starts when both are there. */
-export const DETAILS_WAIT = 30 * MINUTE;
-/**
- * The state of the two things a service of Overgear waits for before it starts: `details` (the buyer's) and `booster` (the shop's). When the booster is found and the details are not, he waits:
- * { left (ms, 0 when over), over }. Null when nobody waits.
- */
-export const detailsWait = (order, now) => {
-  if (!order.og || order.productType !== 'service' || !order.boosterAssigned || !hasUnfilledDelivery(order) || ![S.NEW, S.SELLER_RECEIVED].includes(order.status)) return null;
-  const left = Math.max((order.boosterFoundAt ?? now) + DETAILS_WAIT - now, 0);
-  return { left, over: left === 0 };
-};
 export const deliveryErrors = (fields, values) => Object.fromEntries(fields.filter((f) => f.required && !String(values[f.key] ?? '').trim()).map((f) => [f.key, 'Fill in the field']));
 
 // ---- the review ----
@@ -497,10 +475,6 @@ export const nextEvents = (order, now) => {
 const eventsOf = (order, now) => {
   const { status } = order;
   const e = (id, label, who) => ({ id, label, who });
-  // a service of Overgear is not taken by a seller who opens and accepts: a booster is found while the buyer fills in the details, and the order starts when both are there
-  if (order.og && order.productType === 'service' && [S.NEW, S.SELLER_RECEIVED].includes(status)) {
-    return [...(order.boosterAssigned ? [] : [e('booster', 'A booster is found', 'system')]), e('reject', 'The seller rejects the order', 'seller'), e('error', 'The order fails', 'system')];
-  }
   switch (status) {
     case S.NEW: return [e('view', 'The seller opens the order', 'seller'), e('reject', 'The seller rejects the order', 'seller'), e('error', 'The order fails', 'system')];
     case S.SELLER_RECEIVED: return [e('accept', 'The seller accepts the order', 'seller'), e('reject', 'The seller rejects the order', 'seller')];
@@ -516,12 +490,10 @@ const move = (order, status, now, extra = {}) => ({ ...order, status, state: sta
 export const applyEvent = (order, id, now) => {
   switch (id) {
     case 'view': return move(order, S.SELLER_RECEIVED, now);
-    // a booster is found: with the details in the order starts, without them he waits for them (detailsWait)
-    case 'booster': return hasUnfilledDelivery(order) ? { ...order, boosterAssigned: true, boosterFoundAt: now } : startOrder(order, now);
     case 'reject': return move(order, S.REJECTED, now);
     case 'error': return move(order, S.ERROR, now);
     // the demo shortens the time of the work (at most 2 minutes), so the bar of "In progress" moves while you watch
-    case 'accept': return startOrder(order, now);
+    case 'accept': return move(order, S.IN_PROGRESS, now, { acceptedAt: now, boosterAssigned: true, duration: Math.min(order.duration, 120) });
     case 'deliver': return move(order, S.CONFIRM_DELIVERY, now, { deliveredAt: now, files: order.files.length ? order.files : ['proof-1', 'proof-2'] });
     case 'late': return { ...order, acceptedAt: now - order.duration * 1000 - 1000, frozenAt: null, resumedAt: null };
     case 'pause': return move(order, S.KYC_WATCH, now, { frozenAt: now, resumedAt: null });
@@ -536,13 +508,7 @@ export const applyEvent = (order, id, now) => {
 export const confirmDelivery = (order, now) => move(order, S.COMPLETED, now, { completedAt: now });
 export const cancelOrder = (order, now) => move(order, S.CANCELLED, now);
 export const openDispute = (order, now, text) => move(order, S.UNDER_REVIEW, now, { ticket: { text: String(text || '').trim(), at: now } });
-/** The order starts: the booster works, the demo shortens the time of the work (at most 2 minutes). */
-const startOrder = (order, now) => move(order, S.IN_PROGRESS, now, { acceptedAt: now, boosterAssigned: true, duration: Math.min(order.duration, 120) });
-/** The buyer gives the details; if the booster is already found and waits for them, the order starts. */
-export const fillDelivery = (order, values, now = Date.now()) => {
-  const filled = { ...order, delivery: { ...order.delivery, values, filled: true } };
-  return filled.og && filled.productType === 'service' && filled.boosterAssigned && [S.NEW, S.SELLER_RECEIVED].includes(filled.status) ? startOrder(filled, now) : filled;
-};
+export const fillDelivery = (order, values) => ({ ...order, delivery: { ...order.delivery, values, filled: true }, boosterAssigned: order.boosterAssigned });
 export const addReview = (order, rate, text, now) => ({ ...order, review: { rate, text: text.trim(), at: now } });
 export const addTip = (order, amount) => ({ ...order, tip: amount });
 

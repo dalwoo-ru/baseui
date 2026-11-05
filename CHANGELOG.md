@@ -1,13 +1,5 @@
 # Changelog
 
-## Overgear: the details and the booster are got in parallel
-
-- **One step instead of two.** A service of Overgear has the step "Details and booster" (`preparation`) where there were "Add delivery details" and "Searching for booster"; the tracker has four circles (it had five). A currency has no booster and keeps "Add delivery details".
-- **The order starts when both are there.** The booster is searched for while the buyer fills in the details. Either the details come first (the status says "Searching for a booster") and the order starts the moment a booster is found, or the booster is found first: then he waits for the details `DETAILS_WAIT` (30 minutes; `detailsWait()`): "Booster found, add delivery details" with the time left, and the order starts the moment the details are saved (`fillDelivery`). A booster that waits longer than that is a problem: the panel is orange, the step is yellow, "The booster is waiting for you".
-- **The demo:** the event "A booster is found" (`booster`) replaces the seller who opens and accepts for these orders; the seed has an order with a booster that was found 7 minutes ago. Tests for all the cases (`overgear/tests/orders.test.mjs`).
-
-Tier T2 (the cores of the orders): the plan passed in 71s (the unit tests, the types, the checks of the orders, the checkout, the constitution and the spacing); looked at the page of the waiting order and at the moment the details are saved.
-
 ## Overgear: a wider chat column
 
 - The right column of the order page on a desktop (the Discord panel and the chat) is 480px wide (it was 360).
