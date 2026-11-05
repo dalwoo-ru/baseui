@@ -1,5 +1,9 @@
 # Changelog
 
+## The surface token of the dark theme is lighter
+
+- `extensions-background-surface` (dark): `#232323` (was `#1b1b1b`), hover `#2b2b2b`; in the dark theme of Overgear `#171a3d` (was `#0b0d2b`), hover `#1e2247`. It is global: every card, popover and sheet that stands on the surface takes it.
+
 ## Offer: the custom offer block
 
 - The button is `md` (was `lg`) and starts at the left edge of the words; on a desktop the note about the reply time is at the right of it, on a phone under it.
