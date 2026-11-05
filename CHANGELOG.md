@@ -1,5 +1,9 @@
 # Changelog
 
+## Checkout: rounder cards
+
+- The item cards, the coins card and the promo code row are `3xl` (24px, were 16px); the picture inside an item is `md` (24 − 16 padding = 8, rule D4).
+
 ## Checkout: the coins card
 
 - The words and the amount of the coins card are regular, the coins mark is 20px.
