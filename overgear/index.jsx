@@ -5,4 +5,5 @@ export { RULES, APPLICABLE_RULES, RULES_BY_ID, CONSTITUTION_VERSION, rule } from
 // The components of the sublibrary, on top of baseui: what every product of Overgear draws the same way
 export { CashbackMark, CashbackTag, CASHBACK, CASHBACK_HINT, cashbackOf } from './components/cashback.jsx';
 export { PayBar, PayBarContent } from './components/paybar.jsx';
+export { CategoryBar } from './components/categorybar.jsx';
 export { money } from './components/money.js';

@@ -36,7 +36,7 @@ export function CatalogBar({ slug, group }) {
 }
 
 /** Opens the listing of a group of offers of a game (the gold of WoW has its own page). */
-const openKind = (game, id) => go(id === 'gold' && game.category === 'World of Warcraft' ? '/games/wow/gold' : id === 'hot' ? `/games/${game.slug}` : `/games/${game.slug}?s=${id}`);
+export const openKind = (game, id) => go(id === 'gold' && game.category === 'World of Warcraft' ? '/games/wow/gold' : id === 'hot' ? `/games/${game.slug}` : `/games/${game.slug}?s=${id}`);
 
 /** The quick links of a game: a row of chips with a picture. */
 function QuickLinks({ game, onChoose }) {

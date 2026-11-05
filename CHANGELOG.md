@@ -1,5 +1,10 @@
 # Changelog
 
+## Overgear: the categories of a game as a row on the offer page
+
+- `CategoryBar` (overgear/components): the horizontal form of the vertical list of categories: a toggle for a category without kinds, a toggle with a menu (a chevron at its end, a `Dropdown`) for a category with kinds; the current category is pressed. On a phone the row scrolls sideways in a `Bleed`.
+- The offer page has it between the breadcrumbs and the title (`PageHead` takes `between`); a choice opens the listing of that category.
+
 ## Accordion replaces Collapsible
 
 - `Collapsible` and `CollapsibleGroup` are one component now, `Accordion`, built on the Base UI Accordion: arrows, Home and End move between the headers, a closed section is hidden and found by the search of the page, one section open at a time or several (`multiple`). Same look (islands on the secondary background, 8px apart).

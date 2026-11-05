@@ -26,10 +26,11 @@ export const badgeIcon = (name, size) => (BADGE_ICON[name] === 'Fire' ? <Fire si
 export const BADGE_VARIANT = { 'Hot Offer': 'critical', Sale: 'success', 'Save More': 'accent', Bundle: 'accent', Seasonal: 'warning' };
 
 /** The head of a page: breadcrumbs, then the title with its line under it as one group. `media` stands at the start of the head (an avatar; with `mediaTop` it is level with the top of the title, not centered), `action` at its end, on the right edge of the block (an edit button). */
-export function PageHead({ crumbs, title, meta, action, media, mediaTop = false, titleTestId, titleGap, children }) {
+export function PageHead({ crumbs, between, title, meta, action, media, mediaTop = false, titleTestId, titleGap, children }) {
   return (
     <div className={`og-stack ${crumbs ? 'og-stack--crumbs' : 'og-stack--close'}`}>
       {crumbs && <Breadcrumbs items={crumbs} />}
+      {between}
       <div className={media || action ? `og-head-row${mediaTop ? ' og-head-row--top' : ''}` : undefined}>
         {media}
         <div className="og-stack og-stack--hair" style={titleGap === undefined ? undefined : { gap: titleGap }}>
@@ -184,6 +185,7 @@ export function PaymentLogos({ items = PAY_ALL, label = 'Payment methods' }) {
 
 
 // the cashback tag and its mark are components of the sublibrary (overgear/components): every page draws the same one
+export { CategoryBar } from '../components/categorybar.jsx';
 export { CashbackMark, CashbackTag, CASHBACK_HINT, CASHBACK, cashbackOf } from '../components/cashback.jsx';
 
 /** What follows "Add to cart": the mini-cart opens, on a desktop and on a phone. */
