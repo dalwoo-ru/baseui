@@ -1,8 +1,9 @@
 // Behaviour of the main components: what a user does and what the component reports.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
-import { Breadcrumbs, Button, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { useState } from 'react';
+import { Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -381,5 +382,316 @@ describe('Selector on a phone', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
     await waitFor(() => expect(screen.queryByRole('option', { name: 'Alpha' })).toBeNull());
     window.matchMedia = original;
+  });
+});
+
+describe('Dropdown (rule M4: a list of options is a sheet on a phone)', () => {
+  const opts = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
+  const phone = () => {
+    const original = window.matchMedia;
+    window.matchMedia = (q) => ({ matches: q.includes('767'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+    return () => { window.matchMedia = original; };
+  };
+
+  test('on a desktop it is a menu over the page, not a dialog', async () => {
+    render(<Dropdown label="Sort" options={opts} trigger={<Button label="Open" />} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('listbox', { name: 'Sort' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  test('on a phone it is a bottom sheet (a dialog) with the same options, and a single choice closes it', async () => {
+    const restore = phone();
+    const onValueChange = vi.fn();
+    render(<Dropdown label="Sort" options={opts} onValueChange={onValueChange} trigger={<Button label="Open" />} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(document.querySelector('.bui-dropdown')).toBeNull();
+    await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
+    expect(onValueChange).toHaveBeenCalledWith('b');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    restore();
+  });
+
+  test('a multiple choice waits for Apply on a phone', async () => {
+    const restore = phone();
+    const onValueChange = vi.fn();
+    render(<Dropdown label="Sort" multiple options={opts} onValueChange={onValueChange} trigger={<Button label="Open" />} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Alpha' }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(onValueChange).toHaveBeenCalledWith(['a']);
+    restore();
+  });
+
+  test('sheet={false} keeps the menu on a phone', async () => {
+    const restore = phone();
+    render(<Dropdown label="Sort" sheet={false} options={opts} trigger={<Button label="Open" />} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    expect(await screen.findByRole('listbox', { name: 'Sort' })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    restore();
+  });
+});
+
+describe('Card padding and Stack relation', () => {
+  test('padding="list" gives the vertical 16 and the side 4 of a list card, and sets the nested padding', () => {
+    const { container } = render(<Card padding="list">x</Card>);
+    const card = container.querySelector('[data-slot="card"]');
+    expect(card.style.padding).toBe('var(--bui-spacing-4) var(--bui-spacing-1)');
+    expect(card.style.getPropertyValue('--bui-card-pad')).toBe('var(--bui-spacing-1)');
+  });
+  test('a numeric padding is the nested padding too', () => {
+    const { container } = render(<Card padding={3}>x</Card>);
+    expect(container.querySelector('[data-slot="card"]').style.getPropertyValue('--bui-card-pad')).toBe('var(--bui-spacing-3)');
+  });
+  test('Stack relation="pair" has no gap', () => {
+    const { container } = render(<Stack relation="pair"><span>a</span><span>b</span></Stack>);
+    expect(container.firstChild.style.gap).toBe('var(--bui-rel-pair)');
+  });
+});
+
+describe('ProductCard points', () => {
+  test('the points are lines under the title, each with a check', () => {
+    const { container } = render(<ProductCard title="Gift" price="$5" points={['Fast', 'Safe']} />);
+    const points = [...container.querySelectorAll('.bui-product-card__point')];
+    expect(points.map((p) => p.textContent)).toEqual(['Fast', 'Safe']);
+    for (const point of points) expect(point.querySelector('svg')).not.toBeNull();
+    const body = container.querySelector('.bui-product-card__body').children;
+    expect([...body].findIndex((c) => c.className.includes('__points'))).toBe([...body].findIndex((c) => c.className.includes('__title')) + 1);
+  });
+  test('without points there is no list', () => {
+    const { container } = render(<ProductCard title="Gift" price="$5" />);
+    expect(container.querySelector('.bui-product-card__points')).toBeNull();
+  });
+});
+
+describe('ChoiceSheet option pictures', () => {
+  test('an option shows its icon or its avatar before the label', () => {
+    render(<ChoiceSheet open title="Language" onOpenChange={() => {}} options={[{ value: 'a', label: 'Alpha', icon: <svg data-testid="i" /> }, { value: 'b', label: 'Beta', avatar: 'flag.svg' }, { value: 'c', label: 'Gamma' }]} />);
+    const options = screen.getAllByRole('option');
+    expect(options[0].querySelector('[data-slot="choice-icon"] [data-testid="i"]')).not.toBeNull();
+    expect(options[1].querySelector('img[data-slot="choice-avatar"]')?.getAttribute('src')).toBe('flag.svg');
+    expect(options[2].querySelector('[data-slot="choice-icon"], [data-slot="choice-avatar"]')).toBeNull();
+  });
+});
+
+describe('Dialog actions', () => {
+  test('the buttons of the actions are large unless one says otherwise', () => {
+    render(<Dialog open title="T" onOpenChange={() => {}} primaryAction={<Button variant="primary">Yes</Button>} secondaryAction={<Button size="sm">No</Button>} />);
+    expect(screen.getByRole('button', { name: 'Yes' }).getAttribute('data-size')).toBe('lg');
+    expect(screen.getByRole('button', { name: 'No' }).getAttribute('data-size')).toBe('sm');
+  });
+});
+
+describe('TextInput clear button by default', () => {
+  const has = (ui) => render(ui).container.querySelector('.bui-input__clear-btn') !== null;
+  test('a text field has it', () => { expect(has(<TextInput label="Name" defaultValue="a" />)).toBe(true); });
+  test('not with another action at the end, with several lines, read-only or with clearable off', () => {
+    expect(has(<TextInput label="Name" defaultValue="a" action={<button type="button">x</button>} />)).toBe(false);
+    expect(has(<TextInput label="Name" type="password" defaultValue="a" />)).toBe(false);
+    expect(has(<TextInput label="Name" multiline defaultValue="a" />)).toBe(false);
+    expect(has(<TextInput label="Name" readOnly defaultValue="a" />)).toBe(false);
+    expect(has(<TextInput label="Name" defaultValue="a" clearable={false} />)).toBe(false);
+  });
+  test('it is named for a screen reader', () => {
+    render(<TextInput label="Name" defaultValue="a" />);
+    expect(screen.getByRole('button', { name: 'Clear' })).toBeInTheDocument();
+  });
+});
+
+// What tools/check/dialog-focus.mjs, hint.mjs and sheets.mjs used to check in a browser: the components decide it themselves, so it is tested here.
+const media = (match) => {
+  const original = window.matchMedia;
+  window.matchMedia = (q) => ({ matches: match(q), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  return () => { window.matchMedia = original; };
+};
+
+describe('Dialog focus (rule A5): the ring is for the keyboard', () => {
+  function Opener() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button type="button" onClick={() => setOpen(true)}>Open</button>
+        <Dialog open={open} onOpenChange={setOpen} title="Cart" primaryAction={<Button variant="primary">Pay</Button>}><p>Lines</p></Dialog>
+      </>
+    );
+  }
+  const onControlInside = () => { const d = document.querySelector('[role="dialog"]'); const a = document.activeElement; return !!d && d.contains(a) && a !== d && a.matches('button, input, a, [tabindex]:not([tabindex="-1"])'); };
+
+  test('opened with a finger or a mouse, the focus is not put on a control of the dialog', async () => {
+    render(<Opener />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await screen.findByRole('dialog');
+    await waitFor(() => expect(onControlInside()).toBe(false));
+  });
+  test('opened with the keyboard, the focus goes into the dialog', async () => {
+    render(<Opener />);
+    screen.getByRole('button', { name: 'Open' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await screen.findByRole('dialog');
+    await waitFor(() => expect(onControlInside()).toBe(true));
+  });
+});
+
+describe('Hint (rule U10): a dialog where there is no hover, a tooltip with a mouse', () => {
+  test('on a phone a tap opens a dialog with the text, no header and a Close button that closes it', async () => {
+    const restore = media((q) => q.includes('767'));
+    render(<Hint content="Cashback is credited later" label="About the bonus" />);
+    await userEvent.click(screen.getByRole('button', { name: 'About the bonus' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent('Cashback is credited later');
+    expect(dialog.querySelector('.bui-dialog__header')).toBeNull();
+    await userEvent.click(screen.getAllByRole('button', { name: 'Close' }).at(-1));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    restore();
+  });
+  test('with a mouse it opens no dialog: it is a tooltip', async () => {
+    const restore = media(() => false);
+    render(<Hint content="Cashback is credited later" label="About the bonus" />);
+    const trigger = screen.getByRole('button', { name: 'About the bonus' });
+    expect(trigger.getAttribute('aria-haspopup')).toBeNull();
+    await userEvent.click(trigger);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    restore();
+  });
+});
+
+describe('Typeahead (rule M4): a sheet on a phone', () => {
+  test('on a phone the list opens in a dialog', async () => {
+    const restore = media((q) => q.includes('767'));
+    render(<Typeahead label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.querySelector('[role="listbox"], [role="option"]')).not.toBeNull();
+    restore();
+  });
+});
+
+describe('useFieldErrors', () => {
+  function Form({ valid = false }) {
+    const [v, setV] = useState({ a: '', b: '' });
+    const errors = { a: v.a ? '' : 'Fill A', b: v.b.length >= 3 ? '' : 'B is short' };
+    const form = useFieldErrors(errors);
+    return (
+      <form onSubmit={(e) => { e.preventDefault(); form.reveal(); }}>
+        <TextInput label="A" value={v.a} {...form.field('a', { caption: 'hint A', onChange: (e) => setV({ ...v, a: e.target.value }) })} />
+        <TextInput label="B" value={v.b} {...form.field('b', { onChange: (e) => setV({ ...v, b: e.target.value }) })} />
+        <button type="submit">Send</button>
+        <button type="button" onClick={form.reset}>Reset</button>
+      </form>
+    );
+  }
+  const errorsOnScreen = () => [...document.querySelectorAll('.bui-field')].filter((f) => f.getAttribute('data-status') === 'error').length;
+
+  test('nothing is red before Submit; Submit shows the errors of the wrong fields', async () => {
+    render(<Form />);
+    expect(errorsOnScreen()).toBe(0);
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(errorsOnScreen()).toBe(2);
+    expect(screen.getByText('Fill A')).toBeInTheDocument();
+  });
+  test('focusing a field does not clear its error: only a changed or typed character does', async () => {
+    render(<Form />);
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await userEvent.click(screen.getByLabelText('B'));
+    await userEvent.click(screen.getByLabelText('A'));
+    expect(errorsOnScreen()).toBe(2);
+    await userEvent.keyboard('x');
+    expect(errorsOnScreen()).toBe(1);
+    expect(screen.queryByText('Fill A')).toBeNull();
+    expect(screen.getByText('hint A')).toBeInTheDocument();
+    expect(screen.getByText('B is short')).toBeInTheDocument();
+  });
+  test('an error goes at the first typed character, and comes back with the next Submit if the field is still wrong', async () => {
+    render(<Form />);
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await userEvent.type(screen.getByLabelText('B'), 'x');
+    expect(screen.queryByText('B is short')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(screen.getByText('B is short')).toBeInTheDocument();
+  });
+  test('Submit puts the focus on the first wrong field and keeps its error until the first typed character', async () => {
+    render(<Form />);
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(screen.getByLabelText('A')).toHaveFocus();
+    expect(screen.getByText('Fill A')).toBeInTheDocument();
+    await userEvent.keyboard('x');
+    expect(screen.queryByText('Fill A')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(screen.getByLabelText('B')).toHaveFocus();
+  });
+  test('reset hides every error', async () => {
+    render(<Form />);
+    await userEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(errorsOnScreen()).toBe(0);
+  });
+});
+
+describe('an error goes at the first change of the value, in any field (no help from the form)', () => {
+  const state = (label) => screen.getByLabelText(label).closest('.bui-field');
+  test('a text field with an error keeps it until the first typed character, and the error comes back with the next submit', async () => {
+    render(<form onSubmit={(e) => e.preventDefault()}><TextInput label="Code" status="error" caption="This code does not work" /><button type="submit">Go</button></form>);
+    expect(state('Code').getAttribute('data-status')).toBe('error');
+    await userEvent.click(screen.getByLabelText('Code'));
+    expect(state('Code').getAttribute('data-status')).toBe('error');
+    await userEvent.keyboard('a');
+    expect(state('Code').getAttribute('data-status')).toBeNull();
+    expect(screen.queryByText('This code does not work')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Go' }));
+    expect(state('Code').getAttribute('data-status')).toBe('error');
+    expect(screen.getByText('This code does not work')).toBeInTheDocument();
+  });
+  test('a new error text brings the error back at once', async () => {
+    const { rerender } = render(<TextInput label="Code" status="error" caption="one" />);
+    await userEvent.type(screen.getByLabelText('Code'), 'a');
+    expect(screen.queryByText('one')).toBeNull();
+    rerender(<TextInput label="Code" status="error" caption="two" />);
+    expect(screen.getByText('two')).toBeInTheDocument();
+  });
+  test('a selector drops its error when another option is chosen', async () => {
+    render(<Selector label="Letter" status="error" caption="Pick one" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
+    expect(screen.getByText('Pick one')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
+    expect(screen.queryByText('Pick one')).toBeNull();
+  });
+});
+
+describe('Badge light', () => {
+  test('a -light variant adds the light class to a label and to a dot, and keeps the color of the variant', () => {
+    const { container } = render(<><Badge variant="success-light" label="Done" /><Badge variant="critical-light" type="dot" label="Failed" /><Badge variant="success" label="Plain" /></>);
+    const [a, b, c] = [...container.querySelectorAll('[data-slot="badge"]')];
+    expect(a.className).toContain('bui-badge--success');
+    expect(a.className).toContain('bui-badge--light');
+    expect(b.className).toContain('bui-badge--light');
+    expect(c.className).not.toContain('bui-badge--light');
+  });
+  test('every color (accent, success, warning, critical) has a light version in the styles', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync('src/components.css', 'utf8');
+    for (const v of ['accent', 'success', 'warning', 'critical']) expect(css, v).toMatch(new RegExp(`\\.bui-badge--light\\.bui-badge--${v}[ ,{]`));
+  });
+});
+
+describe('Tooltip leaves as it comes', () => {
+  test('the bubble stays drawn with data-closing while it plays out, then goes', async () => {
+    vi.useFakeTimers();
+    try {
+      const { Tooltip } = await import('../src/components/Tooltip.jsx');
+      render(<Tooltip content="Tip" delay={0}><button type="button">Trigger</button></Tooltip>);
+      fireEvent.mouseEnter(screen.getByRole('button'));
+      await act(async () => { vi.advanceTimersByTime(10); });
+      const bubble = screen.getByRole('tooltip');
+      expect(bubble).not.toHaveAttribute('data-closing');
+      fireEvent.mouseLeave(screen.getByRole('button'));
+      expect(screen.getByRole('tooltip')).toHaveAttribute('data-closing');
+      await act(async () => { vi.advanceTimersByTime(250); });
+      expect(screen.queryByRole('tooltip')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

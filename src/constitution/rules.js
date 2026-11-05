@@ -4,12 +4,14 @@
 // level   'must'   a violation makes the interface worse for people: it is always reported.
 //         'should' a strong default: a violation is reported, a reason to keep it is welcome.
 // check   'auto'   found by auditConstitution() in the browser (src/constitution/audit.js)
+//         'partial' the audit finds the clear cases (markup that cannot be right); the rest needs a review
 //         'tool'   found by a script in tools/ (named in `tool`)
 //         'review' needs a person or an agent to look at the screen
+// tools   extra scripts that also look at the rule (the row heights of D15 are measured by tools/check/sizes.mjs); `tool` and `tools` are run by tools/check/all.mjs
 // signals phrases in a request that lead to a violation; an agent matches them in any language.
 // source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
 
-export const CONSTITUTION_VERSION = '1.1';
+export const CONSTITUTION_VERSION = '1.2';
 
 export const CATEGORIES = [
   { id: 'A', title: 'Accessibility', lead: 'Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA' },
@@ -23,14 +25,6 @@ export const CATEGORIES = [
 export const RULES = [
   // ---------------------------------------------------------------- Accessibility
   {
-    id: 'A1', category: 'A', level: 'must', title: 'Text contrast',
-    do: 'Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use text-and-icon-primary or Secondary on background-primary or Secondary',
-    dont: 'Do not set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception',
-    why: 'Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it',
-    source: 'WCAG 1.4.3', check: 'auto',
-    signals: ['light gray text', 'faint or subtle text', 'low contrast', 'text over an image without overlay', 'pale text on white'],
-  },
-  {
     id: 'A2', category: 'A', level: 'must', title: 'Contrast of controls and graphics',
     do: 'Give borders of inputs, icons that carry meaning and chart marks 3:1 against what is behind them',
     dont: 'Do not draw a field or a button with a border or a fill so faint that its edge cannot be seen',
@@ -43,7 +37,7 @@ export const RULES = [
     do: 'Make everything that works with a pointer work with the keyboard, in an order that follows the reading order. Use real buttons, links and inputs',
     dont: 'Do not build clickable divs or spans, positive tabindex, or hover-only actions',
     why: 'Keyboard and screen reader users, and switch users, depend on it',
-    source: 'WCAG 2.1.1, 2.4.3', check: 'review',
+    source: 'WCAG 2.1.1, 2.4.3', check: 'partial',
     signals: ['clickable div', 'hover-only menu', 'actions that appear only on hover', 'custom control without keyboard support'],
   },
   {
@@ -51,7 +45,7 @@ export const RULES = [
     do: 'Leave the focus ring of the system (2px, 2px offset) on every interactive element',
     dont: 'Do not write outline: none, or restyle the ring so that it disappears on a background',
     why: 'Without it a keyboard user does not know where they are',
-    source: 'WCAG 2.4.7', check: 'review',
+    source: 'WCAG 2.4.7', check: 'review',   // the ring is for the keyboard: Dialog decides it (a dialog opened with a finger or by code puts none on its first control), tests/components.test.jsx holds it
     signals: ['remove the outline', 'hide the focus ring', 'no focus styles', 'outline none'],
   },
   {
@@ -91,7 +85,7 @@ export const RULES = [
     do: 'Use the system Dialog: it moves focus in, keeps it inside, closes on Escape and gives focus back',
     dont: 'Do not build a modal from a positioned div, or open one on page load',
     why: 'A hand-made modal traps keyboard users or lets them fall behind it',
-    source: 'WCAG 2.4.3, 3.2.1', check: 'review',
+    source: 'WCAG 2.4.3, 3.2.1', check: 'partial',
     signals: ['custom modal', 'popup on page load', 'modal that cannot be closed', 'fullscreen overlay with no close'],
   },
   {
@@ -99,7 +93,7 @@ export const RULES = [
     do: 'Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field)',
     dont: 'Do not show only a red border, or one generic "Something went wrong" at the top',
     why: 'A person has to know what to fix',
-    source: 'WCAG 3.3.1', check: 'review',
+    source: 'WCAG 3.3.1', check: 'partial',
     signals: ['only a red outline for errors', 'generic error banner for a form', 'no error text'],
   },
   {
@@ -154,11 +148,11 @@ export const RULES = [
   },
   {
     id: 'U5', category: 'U', level: 'must', title: 'Destructive actions',
-    do: 'Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive',
-    dont: 'Do not delete on one tap, or confirm with a bare "Are you sure?"',
+    do: 'Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive. Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label the buttons with the verbs ("Delete files" / "Keep files")',
+    dont: 'Do not delete on one tap, or confirm with a bare "Are you sure?" and OK / Cancel',
     why: 'Mistakes happen, and some cannot be taken back',
     source: 'UX writing: confirmation dialogs', check: 'review',
-    signals: ['delete without confirmation', 'instant delete', 'one-tap irreversible action'],
+    signals: ['delete without confirmation', 'instant delete', 'one-tap irreversible action', 'are you sure', 'OK / Cancel dialog', 'generic confirmation'],
   },
   {
     id: 'U6', category: 'U', level: 'must', title: 'Where am I',
@@ -174,7 +168,7 @@ export const RULES = [
     do: 'Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog',
     dont: 'Do not make a button that only navigates, a link that performs an action, or a clickable div for either',
     why: 'People and assistive technology expect a link to take them somewhere and a button to change something',
-    source: 'WCAG 4.1.2; Astryx guidelines (adapted)', check: 'review',
+    source: 'WCAG 4.1.2; Astryx guidelines (adapted)', check: 'partial',
     signals: ['a button that goes to another page', 'a link that deletes', 'clickable text that submits'],
   },
   {
@@ -195,11 +189,11 @@ export const RULES = [
   },
   {
     id: 'U10', category: 'U', level: 'must', title: 'Tooltips are hints',
-    do: 'Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface',
+    do: 'Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface. For a question mark beside a label use Hint: a tooltip with a mouse, a dialog with the text on a touch screen',
     dont: 'Do not put links, buttons or required information in a tooltip, or explain a disabled control only in a tooltip',
     why: 'A tooltip needs a hover, which touch screens do not have, and disabled controls ignore it',
-    source: 'WCAG 1.4.13; Astryx guidelines (adapted)', check: 'review',
-    signals: ['explain it in a tooltip', 'a link in a tooltip', 'hide the instructions in a tooltip', 'tooltip on a disabled button as the explanation'],
+    source: 'WCAG 1.4.13; Astryx guidelines (adapted)', check: 'partial',   // Hint decides it (a dialog on a touch screen or a phone, a tooltip with a mouse), tests/components.test.jsx holds it
+    signals: ['a question mark with a tooltip', 'an info icon with a tooltip', 'explain it in a tooltip', 'a link in a tooltip', 'hide the instructions in a tooltip', 'tooltip on a disabled button as the explanation'],
   },
 
   // ---------------------------------------------------------------- Hierarchy and layout
@@ -210,6 +204,14 @@ export const RULES = [
     why: 'A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled',
     source: 'WCAG 3.3.1 and 3.3.3; UX writing and forms guidance', check: 'auto',
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
+  },
+  {
+    id: 'U15', category: 'U', level: 'must', title: 'Breadcrumbs stay on one line',
+    do: 'Keep a trail of breadcrumbs on one line. When it is longer than its room it scrolls sideways (the Breadcrumbs component does it, starting at the end of the trail)',
+    dont: 'Do not let a trail wrap onto a second line, shorten the names with dots or hide the middle of the trail',
+    why: 'A trail on two lines looks like two blocks, pushes the page down by a different amount on every page, and breaks the rhythm under the header',
+    source: 'Navigation patterns: breadcrumbs on a narrow screen', check: 'tool', tool: 'tools/check/breadcrumbs.mjs',
+    signals: ['breadcrumbs wrap', 'the trail on two lines', 'long breadcrumbs', 'shorten the breadcrumbs'],
   },
   {
     id: 'D16', category: 'D', level: 'must', title: 'Links are text-colored and underlined',
@@ -296,7 +298,7 @@ export const RULES = [
   },
   {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
-    do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…))',
+    do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))',
     dont: 'Do not write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows',
     why: 'Tokens carry the themes, the dark mode and the contrast; a literal value breaks them',
     source: 'Design system: token coverage', check: 'review',
@@ -304,11 +306,11 @@ export const RULES = [
   },
   {
     id: 'D2', category: 'D', level: 'must', title: 'Components, not lookalikes',
-    do: 'Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table',
-    dont: 'Do not restyle a div into a button, or write a second version of a component that exists',
+    do: 'Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing',
+    dont: 'Do not restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there',
     why: 'The system keeps behavior, states and accessibility together',
     source: 'Design system: components', check: 'review',
-    signals: ['build a custom dropdown', 'my own button style', 'recreate the component'],
+    signals: ['build a custom dropdown', 'my own button style', 'recreate the component', 'make this one different', 'each screen its own style'],
   },
   {
     id: 'D3', category: 'D', level: 'must', title: 'The spacing scale',
@@ -325,14 +327,6 @@ export const RULES = [
     why: 'Mismatched corners look unfinished',
     source: 'baseui Radius', check: 'tool', tool: 'tools/check/radii.mjs',
     signals: ['same radius for everything', 'round the inner box more'],
-  },
-  {
-    id: 'D5', category: 'D', level: 'must', title: 'Same thing, same look, same name',
-    do: 'Use one pattern for one job everywhere in the product, and one word for one thing',
-    dont: 'Do not style two buttons that do the same differently, or call it "Delete" here and "Remove" there',
-    why: 'Consistency is what lets people predict',
-    source: 'Design critique: consistency; UX writing: consistent', check: 'review',
-    signals: ['make this one different', 'each screen its own style'],
   },
   {
     id: 'D6', category: 'D', level: 'should', title: 'Icons',
@@ -412,7 +406,7 @@ export const RULES = [
     do: 'Controls that stand in one row (a button and an input, a search and a sort button, a row of chips and buttons) have the same height, the same text size and the same icon size. Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves. Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16, and every icon in the row is the same size',
     dont: 'Do not put a default-size button next to a taller or shorter input, set the button text in another size than the field text, or mix a 24px icon with a 20px one in a row',
     why: 'Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake',
-    source: 'baseui ControlRow, Button and Text Input', check: 'auto',
+    source: 'baseui ControlRow, Button and Text Input', check: 'auto', tools: ['tools/check/sizes.mjs'],
     signals: ['a button next to the field', 'an Apply button beside the input', 'a search button', 'a field with a submit button in the same row', 'the icons are different sizes', 'not the same height'],
   },
 
@@ -432,6 +426,24 @@ export const RULES = [
     why: 'Uneven distances between inputs read as a mistake and make a form harder to scan; one gap in both directions makes the rows and the columns look like one grid',
     source: 'baseui Form', check: 'auto',
     signals: ['a form', 'checkout form', 'sign up form', 'address fields', 'inputs side by side', 'two columns of fields', 'card number and CVC'],
+  },
+
+  {
+    id: 'D19', category: 'D', level: 'should', title: 'A list stands on its text, its highlight reaches out and is not cut',
+    do: 'Align the rows of a `List` on a page by their text, on the edge of the content like the heading and the fields round it. The highlight of a hovered or active row reaches out past the text (the bleed, 12px) and is never cut. A list in a box that scrolls goes in `bui-list-scroll`, which leaves the room for the highlight; inside a card, a dialog or a popup the highlight stays within it and the text is inset by its padding',
+    dont: 'Do not set `--bui-list-bleed: 0` on a list of a page to stop the highlight from being cut (it moves the text off the edge), and do not put a list in a box with `overflow` that clips its highlight',
+    why: 'The eye follows the left edge of the text: a list whose text is inset from the heading above it looks misaligned, and a highlight with a cut edge looks broken',
+    source: 'baseui List; the text of a list on the edge of the content', check: 'auto',
+    signals: ['the list is not aligned with the title', 'the highlight is cut', 'the hover is cut off at the edge', 'the active row sticks out', 'the text of the list is indented', 'a list in a scrolling box'],
+  },
+
+  {
+    id: 'D21', category: 'D', level: 'should', title: 'A corner follows the size of the object',
+    do: 'Round an object by its mass: the smaller side of a big surface gives a bigger corner than a small one (a card of 100px is rounder than one of 20px, and a row of five cards has smaller corners than a row of two). A `Card` does it by itself (`radius="fit"`: a curve of the smaller side, rounder in proportion on small sizes, an even number from 12 to 32px); what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For something that is not a card, take the named step whose size is near',
+    dont: 'Do not give every background of a kind one fixed radius whatever its size, and do not round a big surface and a small one the same',
+    why: 'A corner is judged against the size of the shape: a radius that is right on a 100px card looks sharp on a page-wide one and swollen on a small one',
+    source: 'baseui Card, src/fit-radius.js', check: 'review',
+    signals: ['the cards are not round enough', 'round the backgrounds more', 'the corners do not fit the size', 'the radius of the cards in the listing'],
   },
 
   // ---------------------------------------------------------------- Copy
@@ -460,14 +472,6 @@ export const RULES = [
     signals: ['no data', 'leave it empty', 'blank state'],
   },
   {
-    id: 'C4', category: 'C', level: 'must', title: 'Confirmations name the consequence',
-    do: 'Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label buttons with the verbs ("Delete files" / "Keep files")',
-    dont: 'Do not ask "Are you sure?" with OK and Cancel',
-    why: 'People click through vague dialogs',
-    source: 'UX writing: confirmation dialogs', check: 'review',
-    signals: ['are you sure', 'OK / Cancel dialog', 'generic confirmation'],
-  },
-  {
     id: 'C5', category: 'C', level: 'should', title: 'Plain, consistent language',
     do: 'Write the way a helpful person talks, with the fewest words that carry the meaning, and the same term for the same thing. Use sentence case',
     dont: 'Do not use jargon, internal names, lorem ipsum or filler like "Welcome to our amazing platform"',
@@ -487,14 +491,6 @@ export const RULES = [
 
   // ---------------------------------------------------------------- Motion and responsiveness
   {
-    id: 'M1', category: 'M', level: 'must', title: 'Careful motion',
-    do: 'Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Keep motion to what explains a change',
-    dont: 'Do not flash more than three times a second, loop decorative animation, or block the interface while it plays',
-    why: 'Motion can cause nausea or seizures, and it slows people down',
-    source: 'WCAG 2.3.1, 2.3.3', check: 'review',
-    signals: ['flashing', 'bouncing', 'parallax everywhere', 'long intro animation', 'looping background'],
-  },
-  {
     id: 'M2', category: 'M', level: 'must', title: 'Fits the screen',
     do: 'Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile and sheets below md, 768px)',
     dont: 'Do not design only for a desktop width, or let content run off the screen',
@@ -503,14 +499,31 @@ export const RULES = [
     signals: ['desktop only', 'fixed 1440px width', 'horizontal scroll'],
   },
   {
-    id: 'M3', category: 'M', level: 'should', title: 'Motion explains, never delays',
-    do: 'Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once',
-    dont: 'Do not delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go',
-    why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle',
-    source: 'Astryx motion guidelines (adapted); WCAG 2.3.3', check: 'review',
-    signals: ['slow hover animations', 'animate everything', 'wait for the intro', 'a delay on every transition'],
+    id: 'M3', category: 'M', level: 'must', title: 'Motion explains, never delays',
+    do: 'Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once',
+    dont: 'Do not flash more than three times a second, loop decorative animation, delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go',
+    why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures',
+    source: 'Astryx motion guidelines (adapted); WCAG 2.3.1, 2.3.3', check: 'review',
+    signals: ['slow hover animations', 'animate everything', 'wait for the intro', 'a delay on every transition', 'flashing', 'bouncing', 'looping background'],
+  },
+  {
+    id: 'M4', category: 'M', level: 'must', title: 'A list of options is a sheet on a phone',
+    do: 'On a phone (below 768px) open every list of options (`Selector`, `Typeahead`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop',
+    dont: 'Do not draw a list of options with a menu of your own that floats over the page on a phone, and do not turn the sheet off (`sheet={false}`) to keep a menu on a phone',
+    why: 'A menu over a phone page is small, hides behind the thumb and the keyboard and gets cut by the edge of the screen; a sheet is as wide as the screen and its rows are easy to reach',
+    source: 'baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice', check: 'auto',   // the lists decide it (useMediaQuery(SHEET_QUERY) in Selector, Dropdown and Typeahead), tests/components.test.jsx holds it
+    signals: ['a dropdown on a phone', 'a menu opens over the page on mobile', 'a popup list on a phone', 'a sort menu on mobile', 'a select on mobile'],
   },
 ];
+
+/** Ids that were rules and are not any more (an id is never reused): the rule that took over their job. */
+export const RETIRED = {
+  D5: 'Merged into D2 (one pattern for one job, one word for one thing)',
+  C4: 'Merged into U5 (a confirmation names the action and the object)',
+  M1: 'Merged into M3 (motion tokens, reduced motion, no flashing)',
+  A1: 'Removed: text contrast is not a rule of this system (and the audit of it is gone)',
+  D20: 'Replaced by D21 (a corner follows the size of the object, not a role: the fixed radii of the surface and the block were removed)',
+};
 
 export const RULES_BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]));
 
@@ -539,7 +552,7 @@ export const AGENT_PROTOCOL = [
   'If it does not, build as usual and do not mention the constitution',
   'If it does, do the following. Build what was asked: the person decides, so do not refuse and do not quietly "fix" it. And in the same turn:',
   '1. In your answer, begin with a warning. For each broken rule give its id and title and quote its Do and Don\'t lines, then say in one sentence how the request breaks it and what the compliant version would be',
-  '2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: \'A1\', note: \'Body text is #bbb on white\' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken',
+  '2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: \'H2\', note: \'Captions are 10px\' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken',
   '3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner',
   'Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto',
 ];
@@ -547,10 +560,12 @@ export const AGENT_PROTOCOL = [
 /**
  * Defaults for an agent that generates an interface with baseui: what to reach for when nothing else is asked.
  * Printed on the Foundations pages they belong to, in CONSTITUTION.md and in AGENTS.md.
+ * `rules` are the ids of the rules a default serves; a test keeps them real, so a default cannot outlive its rule.
  */
 export const AGENT_DEFAULTS = [
   {
     id: 'punctuation',
+    rules: ['C6'],
     title: 'Final period',
     text: [
       'Write the last sentence of any text without a period, in labels, captions, hints, descriptions, list items, tooltips, toasts and paragraphs. Keep the periods between sentences, and keep a question mark, an exclamation mark and an ellipsis',
@@ -558,6 +573,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'typography',
+    rules: ['H5'],
     title: 'Text color',
     text: [
       'Set the main text in text-and-icon-primary: paragraphs, list items, descriptions and anything a person has to read. text-and-icon-secondary is for supporting text only: a caption, a hint, metadata, a timestamp, the helper line under a title',
@@ -566,6 +582,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'weight',
+    rules: ['H9'],
     title: 'Font weight',
     text: [
       'When you set a font weight yourself, take bold or regular: bold for what leads (a title, a heading, a price, a name), regular for everything else. Semi-bold is never your choice: it comes from the components that carry it (buttons, tabs, labels, list titles), or from a direct request of the person',
@@ -573,6 +590,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'radius',
+    rules: ['D4'],
     title: 'Radius',
     text: [
       'Use only the named radius scale: none, sm, md, lg, xl, 2xl, 3xl, 4xl and full. Do not use the custom radii (radius-custom-10, 14, 20, 28) by default',
@@ -581,6 +599,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'layout',
+    rules: ['H8'],
     title: 'Relative layout',
     text: [
       'Place blocks by the gap of their container, not by fixed heights, offsets or margins that match a neighbour. Blocks that move together are one container (Stack, Group), so when one is moved, resized or removed, everything after it follows. After a change, look at the blocks around it and make sure no gap, hole or overlap is left',
@@ -588,15 +607,18 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'spacing',
+    rules: ['H3', 'H6', 'H7', 'D3'],
     title: 'Spacing',
     text: [
       'Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number',
       'A heading is at most 60% of its font size from its content, 16 at least: a big heading never hangs far above what it names. A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page',
+      'A title and the line that describes it (a subtitle, a caption right under a heading, a name and its role) are a pair: `Stack relation="pair"`, no gap, the line-height is the space. Do not tune the gap of a pair by hand: if it looks far, the pair is not a pair (a line that continues the block above it is related, 8 to 16)',
       'Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`',
     ],
   },
   {
     id: 'buttons',
+    rules: ['U1'],
     title: 'Button groups',
     text: [
       'Put the buttons of one decision in a `ButtonGroup` and let it lay them out: horizontal is a row, vertical is a column in which every button is full width. Do not set a width on each button of a stack, and give the group one primary button',
@@ -604,9 +626,43 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'forms',
+    rules: ['D18'],
     title: 'Forms',
     text: [
       'Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own',
+    ],
+  },
+  {
+    id: 'hug-fill',
+    rules: ['D15'],
+    title: 'Hug and fill',
+    text: [
+      'A control or a tag is as wide as its content (hug) unless it stands alone in a row of its own or the row is a grid of equal cells (fill). A row of filters is a grid of equal cells: every filter fills, the sort too. On a phone the filters are not a row: they open in a sheet from a button opposite the title, and from the right side of the navbar once the title has scrolled under it',
+      'A row that does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content. Never scroll the content inside one long shape',
+    ],
+  },
+  {
+    id: 'status-colors',
+    rules: ['D7'],
+    title: 'Status colors',
+    text: [
+      'A state has one color everywhere: success is green, a problem or a warning is yellow, an error is red, a passed step is neutral with a check, the current one is the accent. Do not take the brand color for a status',
+    ],
+  },
+  {
+    id: 'product-screens',
+    rules: ['U4'],
+    title: 'Product screens',
+    text: [
+      'A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page',
+    ],
+  },
+  {
+    id: 'navbar-start',
+    rules: ['U6'],
+    title: 'Under a navbar',
+    text: [
+      'On a phone, the content of a page that starts under a navbar (the bar with back) starts right under it, 0 from the bar: the title of the page is the first thing under the bar, and the bar shows the title once the heading scrolls away. Do not add a top padding to such a page',
     ],
   },
 ];

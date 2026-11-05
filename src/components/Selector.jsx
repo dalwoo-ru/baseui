@@ -1,14 +1,13 @@
 import { cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { FieldShell } from './FieldShell.jsx';
-import { ChoiceSheet } from './ChoiceSheet.jsx';
+import { ChoiceSheet, SHEET_QUERY } from './ChoiceSheet.jsx';
 import { DropdownList, isOption } from './dropdown-parts.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
 
-/** Up to this width a Selector and a Typeahead open a bottom sheet instead of a dropdown. */
-export const SHEET_QUERY = '(max-width: 767px)';
+export { SHEET_QUERY };
 
 /** Focus leaving the field for its own list (the popup or the sheet) is not a blur: the host gets `onBlur` only when the focus really goes elsewhere. */
 export function useChoiceBlur(onBlur) {
@@ -103,6 +102,7 @@ export function Selector({
   label,
   placeholder,
   floatingLabel = true,
+  labelPlacement,
   caption,
   status,
   value,
@@ -249,6 +249,7 @@ export function Selector({
       size={size}
       label={label}
       floatingLabel={floatingLabel}
+      labelPlacement={labelPlacement}
       caption={caption}
       captionId={captionId}
       status={status}
@@ -258,6 +259,7 @@ export function Selector({
       multiple={multiple}
       onBlur={handleBlur}
       cellRef={cell}
+      valueKey={JSON.stringify(current ?? null)}
       className={cx(suffix && 'bui-selector__has-suffix', className)}
     >
       {body}
@@ -283,6 +285,7 @@ describe(
     ],
     label: ['ReactNode', null, 'Field label'],
     placeholder: ['string', null, 'Shown when nothing is selected; by default the label'],
+  labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
     floatingLabel: [
       'boolean',
       'true',

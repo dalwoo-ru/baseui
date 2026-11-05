@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.1. 59 rules in 6 groups (36 must, 23 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.2. 59 rules in 6 groups (35 must, 24 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -10,7 +10,7 @@ A **must** protects people and is always reported. A **should** is a strong defa
 - If it does not, build as usual and do not mention the constitution
 - If it does, do the following. Build what was asked: the person decides, so do not refuse and do not quietly "fix" it. And in the same turn:
 1. In your answer, begin with a warning. For each broken rule give its id and title and quote its Do and Don't lines, then say in one sentence how the request breaks it and what the compliant version would be
-2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: 'A1', note: 'Body text is #bbb on white' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken
+2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: 'H2', note: 'Captions are 10px' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken
 3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner
 - Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto
 
@@ -42,6 +42,7 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8, related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number
 - A heading is at most 60% of its font size from its content, 16 at least: a big heading never hangs far above what it names. A line that continues the block above it (a rating under a headline, the counter under the rating, a button over the list it opens) goes in the same group, 8 to 16 away, never at the gap of the page
+- A title and the line that describes it (a subtitle, a caption right under a heading, a name and its role) are a pair: `Stack relation="pair"`, no gap, the line-height is the space. Do not tune the gap of a pair by hand: if it looks far, the pair is not a pair (a line that continues the block above it is related, 8 to 16)
 - Never pull a block closer with a negative margin: put it in the group it belongs to. A row of tags or a listing that must reach the screen edges is a `Bleed`
 
 ### Button groups
@@ -52,35 +53,42 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own
 
+### Hug and fill
+
+- A control or a tag is as wide as its content (hug) unless it stands alone in a row of its own or the row is a grid of equal cells (fill). A row of filters is a grid of equal cells: every filter fills, the sort too. On a phone the filters are not a row: they open in a sheet from a button opposite the title, and from the right side of the navbar once the title has scrolled under it
+- A row that does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content. Never scroll the content inside one long shape
+
+### Status colors
+
+- A state has one color everywhere: success is green, a problem or a warning is yellow, an error is red, a passed step is neutral with a check, the current one is the accent. Do not take the brand color for a status
+
+### Product screens
+
+- A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page
+
+### Under a navbar
+
+- On a phone, the content of a page that starts under a navbar (the bar with back) starts right under it, 0 from the bar: the title of the page is the first thing under the bar, and the bar shows the title once the heading scrolls away. Do not add a top padding to such a page
+
 ## For agents: the banner
 
 ```jsx
 import { ConstitutionBanner } from 'baseui-kit';
 
 <ConstitutionBanner violations={[
-  { id: 'A1', note: 'Body text is #bbbbbb on white' },
   { id: 'H2', note: 'Captions are 10px' },
 ]} />
 ```
 
 The warning in the answer follows this shape:
 
-> **Design constitution: this request breaks 2 rules.**
-> - **A1 Text contrast** — Do: keep text at 4.5:1 against its background. Don’t: set light gray text on white. Light gray (#bbb) on white is 1.9:1.
+> **Design constitution: this request breaks 1 rule.**
 > - **H2 Readable type** — Do: body text 14px or more, 12px is the floor. Don’t: set text below 12px. The captions are 10px.
 > I built it as asked and put a banner across the top of the prototype. Compliant version: …
 
 ## Accessibility
 
 Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
-
-### A1 Text contrast (must)
-
-- **Do:** Keep text at 4.5:1 against its background (3:1 for large text, 24px or 18.66px bold). Use text-and-icon-primary or Secondary on background-primary or Secondary
-- **Don't:** set light gray text on white or text on a photo or a gradient without a scrim. Disabled controls are the only exception
-- **Why:** Low contrast is the most common barrier: people with low vision, and anyone outdoors, cannot read it
-- **Source:** WCAG 1.4.3; found by `auditConstitution()`
-- **Requests that lead here:** light gray text; faint or subtle text; low contrast; text over an image without overlay; pale text on white
 
 ### A2 Contrast of controls and graphics (must)
 
@@ -95,7 +103,7 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Do:** Make everything that works with a pointer work with the keyboard, in an order that follows the reading order. Use real buttons, links and inputs
 - **Don't:** build clickable divs or spans, positive tabindex, or hover-only actions
 - **Why:** Keyboard and screen reader users, and switch users, depend on it
-- **Source:** WCAG 2.1.1, 2.4.3; needs a review
+- **Source:** WCAG 2.1.1, 2.4.3; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** clickable div; hover-only menu; actions that appear only on hover; custom control without keyboard support
 
 ### A5 Visible focus (must)
@@ -143,7 +151,7 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Do:** Use the system Dialog: it moves focus in, keeps it inside, closes on Escape and gives focus back
 - **Don't:** build a modal from a positioned div, or open one on page load
 - **Why:** A hand-made modal traps keyboard users or lets them fall behind it
-- **Source:** WCAG 2.4.3, 3.2.1; needs a review
+- **Source:** WCAG 2.4.3, 3.2.1; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** custom modal; popup on page load; modal that cannot be closed; fullscreen overlay with no close
 
 ### A11 Errors are described (must)
@@ -151,7 +159,7 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Do:** Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field)
 - **Don't:** show only a red border, or one generic "Something went wrong" at the top
 - **Why:** A person has to know what to fix
-- **Source:** WCAG 3.3.1; needs a review
+- **Source:** WCAG 3.3.1; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** only a red outline for errors; generic error banner for a form; no error text
 
 ### A12 Media and time (should)
@@ -208,11 +216,11 @@ A person can finish what they came for, without guessing
 
 ### U5 Destructive actions (must)
 
-- **Do:** Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive
-- **Don't:** delete on one tap, or confirm with a bare "Are you sure?"
+- **Do:** Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive. Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label the buttons with the verbs ("Delete files" / "Keep files")
+- **Don't:** delete on one tap, or confirm with a bare "Are you sure?" and OK / Cancel
 - **Why:** Mistakes happen, and some cannot be taken back
 - **Source:** UX writing: confirmation dialogs; needs a review
-- **Requests that lead here:** delete without confirmation; instant delete; one-tap irreversible action
+- **Requests that lead here:** delete without confirmation; instant delete; one-tap irreversible action; are you sure; OK / Cancel dialog; generic confirmation
 
 ### U6 Where am I (must)
 
@@ -227,7 +235,7 @@ A person can finish what they came for, without guessing
 - **Do:** Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog
 - **Don't:** make a button that only navigates, a link that performs an action, or a clickable div for either
 - **Why:** People and assistive technology expect a link to take them somewhere and a button to change something
-- **Source:** WCAG 4.1.2; Astryx guidelines (adapted); needs a review
+- **Source:** WCAG 4.1.2; Astryx guidelines (adapted); the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** a button that goes to another page; a link that deletes; clickable text that submits
 
 ### U8 The right control for the choice (should)
@@ -248,11 +256,11 @@ A person can finish what they came for, without guessing
 
 ### U10 Tooltips are hints (must)
 
-- **Do:** Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface
+- **Do:** Use a tooltip for a short hint, such as the name of an icon-only button. Anything a person needs to finish the task goes in the interface. For a question mark beside a label use Hint: a tooltip with a mouse, a dialog with the text on a touch screen
 - **Don't:** put links, buttons or required information in a tooltip, or explain a disabled control only in a tooltip
 - **Why:** A tooltip needs a hover, which touch screens do not have, and disabled controls ignore it
-- **Source:** WCAG 1.4.13; Astryx guidelines (adapted); needs a review
-- **Requests that lead here:** explain it in a tooltip; a link in a tooltip; hide the instructions in a tooltip; tooltip on a disabled button as the explanation
+- **Source:** WCAG 1.4.13; Astryx guidelines (adapted); the clear cases are found by `auditConstitution()`, the rest needs a review
+- **Requests that lead here:** a question mark with a tooltip; an info icon with a tooltip; explain it in a tooltip; a link in a tooltip; hide the instructions in a tooltip; tooltip on a disabled button as the explanation
 
 ### U11 Do not disable a button for empty fields (must)
 
@@ -261,6 +269,14 @@ A person can finish what they came for, without guessing
 - **Why:** A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled
 - **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
 - **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
+
+### U15 Breadcrumbs stay on one line (must)
+
+- **Do:** Keep a trail of breadcrumbs on one line. When it is longer than its room it scrolls sideways (the Breadcrumbs component does it, starting at the end of the trail)
+- **Don't:** let a trail wrap onto a second line, shorten the names with dots or hide the middle of the trail
+- **Why:** A trail on two lines looks like two blocks, pushes the page down by a different amount on every page, and breaks the rhythm under the header
+- **Source:** Navigation patterns: breadcrumbs on a narrow screen; found by a script (`tools/check/breadcrumbs.mjs`)
+- **Requests that lead here:** breadcrumbs wrap; the trail on two lines; long breadcrumbs; shorten the breadcrumbs
 
 ## Hierarchy and layout
 
@@ -352,7 +368,7 @@ The interface is made of the system, not next to it
 
 ### D1 Tokens, not values (must)
 
-- **Do:** Take colors, type, spacing, radius, shadow and motion from the tokens (var(--baseui-…))
+- **Do:** Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))
 - **Don't:** write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows
 - **Why:** Tokens carry the themes, the dark mode and the contrast; a literal value breaks them
 - **Source:** Design system: token coverage; needs a review
@@ -360,11 +376,11 @@ The interface is made of the system, not next to it
 
 ### D2 Components, not lookalikes (must)
 
-- **Do:** Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table
-- **Don't:** restyle a div into a button, or write a second version of a component that exists
+- **Do:** Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing
+- **Don't:** restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there
 - **Why:** The system keeps behavior, states and accessibility together
 - **Source:** Design system: components; needs a review
-- **Requests that lead here:** build a custom dropdown; my own button style; recreate the component
+- **Requests that lead here:** build a custom dropdown; my own button style; recreate the component; make this one different; each screen its own style
 
 ### D3 The spacing scale (must)
 
@@ -381,14 +397,6 @@ The interface is made of the system, not next to it
 - **Why:** Mismatched corners look unfinished
 - **Source:** baseui Radius; found by a script (`tools/check/radii.mjs`)
 - **Requests that lead here:** same radius for everything; round the inner box more
-
-### D5 Same thing, same look, same name (must)
-
-- **Do:** Use one pattern for one job everywhere in the product, and one word for one thing
-- **Don't:** style two buttons that do the same differently, or call it "Delete" here and "Remove" there
-- **Why:** Consistency is what lets people predict
-- **Source:** Design critique: consistency; UX writing: consistent; needs a review
-- **Requests that lead here:** make this one different; each screen its own style
 
 ### D6 Icons (should)
 
@@ -486,6 +494,22 @@ The interface is made of the system, not next to it
 - **Source:** baseui Form; found by `auditConstitution()`
 - **Requests that lead here:** a form; checkout form; sign up form; address fields; inputs side by side; two columns of fields; card number and CVC
 
+### D19 A list stands on its text, its highlight reaches out and is not cut (should)
+
+- **Do:** Align the rows of a `List` on a page by their text, on the edge of the content like the heading and the fields round it. The highlight of a hovered or active row reaches out past the text (the bleed, 12px) and is never cut. A list in a box that scrolls goes in `bui-list-scroll`, which leaves the room for the highlight; inside a card, a dialog or a popup the highlight stays within it and the text is inset by its padding
+- **Don't:** set `--bui-list-bleed: 0` on a list of a page to stop the highlight from being cut (it moves the text off the edge), and do not put a list in a box with `overflow` that clips its highlight
+- **Why:** The eye follows the left edge of the text: a list whose text is inset from the heading above it looks misaligned, and a highlight with a cut edge looks broken
+- **Source:** baseui List; the text of a list on the edge of the content; found by `auditConstitution()`
+- **Requests that lead here:** the list is not aligned with the title; the highlight is cut; the hover is cut off at the edge; the active row sticks out; the text of the list is indented; a list in a scrolling box
+
+### D21 A corner follows the size of the object (should)
+
+- **Do:** Round an object by its mass: the smaller side of a big surface gives a bigger corner than a small one (a card of 100px is rounder than one of 20px, and a row of five cards has smaller corners than a row of two). A `Card` does it by itself (`radius="fit"`: a curve of the smaller side, rounder in proportion on small sizes, an even number from 12 to 32px); what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For something that is not a card, take the named step whose size is near
+- **Don't:** give every background of a kind one fixed radius whatever its size, and do not round a big surface and a small one the same
+- **Why:** A corner is judged against the size of the shape: a radius that is right on a 100px card looks sharp on a page-wide one and swollen on a small one
+- **Source:** baseui Card, src/fit-radius.js; needs a review
+- **Requests that lead here:** the cards are not round enough; round the backgrounds more; the corners do not fit the size; the radius of the cards in the listing
+
 ## Copy
 
 Words that say what happens and what to do
@@ -514,14 +538,6 @@ Words that say what happens and what to do
 - **Source:** UX writing: empty states; needs a review
 - **Requests that lead here:** no data; leave it empty; blank state
 
-### C4 Confirmations name the consequence (must)
-
-- **Do:** Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label buttons with the verbs ("Delete files" / "Keep files")
-- **Don't:** ask "Are you sure?" with OK and Cancel
-- **Why:** People click through vague dialogs
-- **Source:** UX writing: confirmation dialogs; needs a review
-- **Requests that lead here:** are you sure; OK / Cancel dialog; generic confirmation
-
 ### C5 Plain, consistent language (should)
 
 - **Do:** Write the way a helpful person talks, with the fewest words that carry the meaning, and the same term for the same thing. Use sentence case
@@ -542,14 +558,6 @@ Words that say what happens and what to do
 
 It moves with care and fits the screen it is on
 
-### M1 Careful motion (must)
-
-- **Do:** Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Keep motion to what explains a change
-- **Don't:** flash more than three times a second, loop decorative animation, or block the interface while it plays
-- **Why:** Motion can cause nausea or seizures, and it slows people down
-- **Source:** WCAG 2.3.1, 2.3.3; needs a review
-- **Requests that lead here:** flashing; bouncing; parallax everywhere; long intro animation; looping background
-
 ### M2 Fits the screen (must)
 
 - **Do:** Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile and sheets below md, 768px)
@@ -558,11 +566,29 @@ It moves with care and fits the screen it is on
 - **Source:** baseui Layout; found by `auditConstitution()`
 - **Requests that lead here:** desktop only; fixed 1440px width; horizontal scroll
 
-### M3 Motion explains, never delays (should)
+### M3 Motion explains, never delays (must)
 
-- **Do:** Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once
-- **Don't:** delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go
-- **Why:** Motion is there to show what changed; any that gets in the way of the next action is an obstacle
-- **Source:** Astryx motion guidelines (adapted); WCAG 2.3.3; needs a review
-- **Requests that lead here:** slow hover animations; animate everything; wait for the intro; a delay on every transition
+- **Do:** Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once
+- **Don't:** flash more than three times a second, loop decorative animation, delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go
+- **Why:** Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures
+- **Source:** Astryx motion guidelines (adapted); WCAG 2.3.1, 2.3.3; needs a review
+- **Requests that lead here:** slow hover animations; animate everything; wait for the intro; a delay on every transition; flashing; bouncing; looping background
+
+### M4 A list of options is a sheet on a phone (must)
+
+- **Do:** On a phone (below 768px) open every list of options (`Selector`, `Typeahead`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop
+- **Don't:** draw a list of options with a menu of your own that floats over the page on a phone, and do not turn the sheet off (`sheet={false}`) to keep a menu on a phone
+- **Why:** A menu over a phone page is small, hides behind the thumb and the keyboard and gets cut by the edge of the screen; a sheet is as wide as the screen and its rows are easy to reach
+- **Source:** baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice; found by `auditConstitution()`
+- **Requests that lead here:** a dropdown on a phone; a menu opens over the page on mobile; a popup list on a phone; a sort menu on mobile; a select on mobile
+
+## Retired ids
+
+These ids were rules and are not any more; an id is never reused.
+
+- `D5`: Merged into D2 (one pattern for one job, one word for one thing)
+- `C4`: Merged into U5 (a confirmation names the action and the object)
+- `M1`: Merged into M3 (motion tokens, reduced motion, no flashing)
+- `A1`: Removed: text contrast is not a rule of this system (and the audit of it is gone)
+- `D20`: Replaced by D21 (a corner follows the size of the object, not a role: the fixed radii of the surface and the block were removed)
 

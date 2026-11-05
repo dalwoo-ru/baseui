@@ -88,10 +88,11 @@ export const GAME_TILES = {
 };
 // the widths differ from row to row, so the edges of the tiles do not line up: the rows stagger
 // a tag at the bottom left of a game tile
+// not shown for now (the tiles of the home page have no tags); a tile takes one through its `tag` prop
 export const GAME_TAGS = { wow: 'Popular' };
 export const TILE_ROWS = [
   [['wow', 200], ['diablo-4', 140], ['poe-2', 190], ['ffxiv', 160], ['lost-ark', 130], ['last-epoch', 180], ['genshin-impact', 160]],
-  [['call-of-duty', 150], ['d2', 190], ['valorant', 140], ['cs2', 170], ['fortnite', 210], ['apex', 140], ['eft', 160]],
+  [['call-of-duty', 150], ['d2', 190], ['valorant', 140], ['cs2', 170], ['fortnite', 170], ['apex', 180], ['eft', 160]],
 ];
 export const EMOJI = (name) => `https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/${name.replace(/ /g, '%20')}/3D/${name.toLowerCase().replace(/ /g, '_')}_3d.png`;
 
@@ -103,6 +104,20 @@ export const SERVICES = [
   { id: 'leveling', label: 'Leveling' }, { id: 'boost', label: 'Character Boost' }, { id: 'pvp', label: 'PvP' }, { id: 'delves', label: 'Delves' },
   { id: 'achievements', label: 'Achievements' }, { id: 'collectibles', label: 'Collectibles' },
 ];
+
+// the labels of the kinds of offers that are not a service of World of Warcraft (SERVICES): what the offers of the other games are filed under
+const KIND_LABELS = {
+  boss: 'Boss kills', gear: 'Gear', currency: 'Currency', atlas: 'Atlas', raid: 'Raids', crafting: 'Crafting', monolith: 'Monoliths', camo: 'Camos', rank: 'Rank boost',
+  exotic: 'Exotics', coaching: 'Coaching', abyss: 'Abyss', topup: 'Top-ups', placement: 'Placement', coins: 'Coins',
+};
+export const kindLabel = (id) => SERVICES.find((s) => s.id === id)?.label || KIND_LABELS[id];
+
+/** The kinds of offers in a list of offers, as [{ id, label }]: the services of World of Warcraft in their order, then the others as they come. */
+export function kindsOf(offers) {
+  const ids = [...new Set(offers.map((o) => o.service))];
+  const known = SERVICES.map((s) => s.id).filter((id) => ids.includes(id));
+  return [...known, ...ids.filter((id) => !known.includes(id))].map((id) => ({ id, label: kindLabel(id) }));
+}
 
 /** The catalog of a game: quick links (a row of chips) and the groups of offers, each a heading with the kinds under it. Every link opens the listing of its group. */
 const WOW_CATALOG = {
@@ -260,7 +275,7 @@ export const FAQ = [
 ];
 
 export const PAYMENTS = ['Mastercard', 'Visa', 'PayPal', 'Apple Pay', 'Google Pay', 'Stripe', 'SEPA'];
-export const money = (n) => `$${(+n).toFixed(2)}`;
+export { money } from '../components/money.js';
 export const SEED_ORDERS = [
   { id: 'OG-482913', date: Date.now() - 86400000 * 9, status: 'Completed', items: [{ title: 'Venomous Abyss Heroic', qty: 1, price: 89 }], total: 89 },
   { id: 'OG-479221', date: Date.now() - 86400000 * 31, status: 'Completed', items: [{ title: 'WoW Gold, 500K', qty: 1, price: 24.5 }], total: 24.5 },

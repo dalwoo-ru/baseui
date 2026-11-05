@@ -1,6 +1,6 @@
 {
   "name": "baseui-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A design system on Base UI: tokens, components and a documentation site built from them.",
   "type": "module",
   "license": "UNLICENSED",
@@ -86,21 +86,24 @@
     "vendor": "node tools/build/vendor.mjs",
     "registry": "node tools/build/registry.mjs",
     "types": "node tools/build/types.mjs",
-    "build": "npm run build:js && npm run constitution && npm run registry && npm run types && npm run tailwind",
+    "build": "npm run build:js && npm run constitution && npm run tailwind && npm run registry && npm run types",
     "pretest": "node tools/build/js.mjs && npm run constitution && npm run registry && npm run types",
-    "test": "vitest run && npm run test:overgear",
+    "test": "vitest run",
     "build:js": "node tools/build/js.mjs",
     "dev": "node tools/build/js.mjs --watch",
     "prepack": "npm run build",
     "typecheck": "node tools/check/typecheck.mjs",
     "tailwind": "node tools/build/tailwind.mjs",
     "constitution": "node tools/build/constitution.mjs && node overgear/tools/build/constitution.mjs",
+    "check:fixtures": "node tools/check/fixtures.mjs",
     "check:constitution": "node tools/check/constitution.mjs",
     "check:spacing": "node tools/check/spacing.mjs",
-    "test:overgear": "node --test overgear/tests/*.test.mjs",
     "check:overgear:spacing": "node overgear/tools/check/spacing.mjs",
     "check": "node tools/check/all.mjs",
-    "verify": "npm run typecheck && npm test && npm run check",
-    "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md overgear/CONSTITUTION.md overgear/AGENTS.md overgear/CLAUDE.md"
+    "verify": "node tools/check/plan.mjs --run",
+    "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md overgear/CONSTITUTION.md overgear/AGENTS.md overgear/CLAUDE.md",
+    "plan": "node tools/check/plan.mjs",
+    "verify:changed": "node tools/check/plan.mjs --run",
+    "verify:full": "node tools/check/plan.mjs --full --run"
   }
 }

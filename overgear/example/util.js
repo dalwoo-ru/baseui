@@ -11,6 +11,19 @@ export const useMedia = (query) => {
   return on;
 };
 
+/** The width of an element, kept up to date: [ref, width] (0 until it is measured). */
+export const useWidth = () => {
+  const [width, setWidth] = useState(0);
+  const [node, setNode] = useState(null);
+  useEffect(() => {
+    if (!node) return undefined;
+    const ro = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, [node]);
+  return [setNode, width];
+};
+
 /** A small hash router: #/study/s1/results → { parts: ['study', 's1', 'results'], query }. */
 const read = () => {
   const [path, qs = ''] = (location.hash.replace(/^#/, '') || '/').split('?');
@@ -26,6 +39,8 @@ export function useRoute() {
   return route;
 }
 export const go = (path) => { location.hash = path; };
+/** Goes to a page and leaves no step in the history for the one it replaces (the real service's `router.replace`): the back button does not return to a page that sends you on. */
+export const goReplace = (path) => location.replace(`${location.pathname}${location.search}#${path}`);
 export const href = (path) => `#${path}`;
 
 /** A seeded random generator: the same study always gets the same responses. */
@@ -67,4 +82,22 @@ export function useStored(key, initial) {
     return v;
   }), [key]);
   return [value, set];
+}
+
+/** The mini-cart of the header (a desktop) opens on this event, so any page can open it without owning its state. */
+export const OPEN_ORDER_FILTERS = 'og:open-order-filters';   // the filters of the orders on a phone open in a sheet, from the button of the page or the one of the navbar
+export const openOrderFilters = () => window.dispatchEvent(new Event(OPEN_ORDER_FILTERS));
+export const OPEN_CART = 'og:open-cart';
+export const openMiniCart = () => window.dispatchEvent(new Event(OPEN_CART));
+
+/** True once the heading of the page (the first element that matches `selector`) has scrolled under the bar of a phone: the bar then shows the title, which it does not at the start. `key` runs it again when the page changes. */
+export function useTitleUnderBar(selector, key) {
+  const [under, setUnder] = useState(false);
+  useEffect(() => {
+    const on = () => { const t = document.querySelector(selector); setUnder(!!t && t.getBoundingClientRect().bottom < 56); };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [selector, key]);
+  return under;
 }

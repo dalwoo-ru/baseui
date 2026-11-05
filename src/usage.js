@@ -91,7 +91,7 @@ export const USAGE = {
     dont: ['Use a Card when you mean a page region'],
   },
   ProductCard: {
-    do: ['Use it for a compact product summary: a picture, the price, a title of two lines, the rating and one line of meta', 'Give the heart through `favorite` when the product can be kept', 'Put it inside a ProductListing, which lays the cards in rows'],
+    do: ['Use it for a compact product summary: a picture, the price, a title of two lines, the rating and one line of meta; when a listing mixes games, put the name of the game above the price with `eyebrow`', 'Give the heart through `favorite` when the product can be kept', 'Put it inside a ProductListing, which lays the cards in rows'],
     dont: ['Use it when the content needs a different structure than this compact card supports', 'Add more lines to it (a description, three badges): a listing is scanned, not read'],
   },
   ProductListing: {
@@ -168,6 +168,10 @@ export const USAGE = {
     do: ['Keep it short, under about 140 characters of plain text', 'Use it to name icon-only controls'],
     dont: ['Put links or buttons in a tooltip: use Popover', 'Put in it what a person needs to finish the task'],
   },
+  Hint: {
+    do: ['Use it for a short explanation next to a label or a value (what a fee or a cashback is)', 'Write the text so that it makes sense on its own: on a phone it opens in a dialog'],
+    dont: ['Use a bare Tooltip around an info icon: it never shows on a touch screen', 'Put links, buttons or what a person needs to finish the task in it'],
+  },
   Popover: {
     do: ['Keep it to one task or one piece of information', 'Give it a clear way to close'],
     dont: ['Open a popover from inside a popover'],
@@ -213,7 +217,7 @@ export const USAGE = {
     dont: ['Use it for an action that is not destructive: use Dialog', 'Signal danger by color alone: the label has to say it'],
   },
   Dropdown: {
-    do: ['Keep items short and about an action', 'Group related items in sections when there are many'],
+    do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a Selector does'],
     dont: ['Use a menu for navigation', 'Put more than 10–12 items in one menu without sections'],
   },
   Collapsible: {
@@ -346,8 +350,8 @@ export const USAGE = {
 
   // ------------------------------------------------------------------ data
   List: {
-    do: ['Give the list a header or a name that says what it holds', 'Use the start and end slots for icons, avatars and badges'],
-    dont: ['Put interactive elements inside an interactive row', 'Use a list for a single item', 'Mix clickable and plain rows without telling them apart'],
+    do: ['Give the list a header or a name that says what it holds', 'Use the start and end slots for icons, avatars and badges', 'Put a list in a box that scrolls into `bui-list-scroll`: it leaves the room for the highlight of a row, so the text stays on the edge of the content and the highlight is not cut'],
+    dont: ['Put interactive elements inside an interactive row', 'Use a list for a single item', 'Mix clickable and plain rows without telling them apart', 'Take the bleed away (`--bui-list-bleed: 0`) from a list of a page: the text moves off the edge of the content'],
   },
   ListItem: {
     do: ['Make the whole row the target when it is clickable'],
@@ -380,3 +384,6 @@ export const USAGE = {
   },
   Rating: { do: ['Give it a label'], dont: ['Use stars for something that is not a rating'] },
 };
+
+/** The usage guidance of a component, by its name. Kept out of describe(): it is read by the documentation, the docs build and the agents, never by an app, so it must not ship with the components. */
+export const usageOf = (component) => USAGE[component?.displayName || component?.name] || null;

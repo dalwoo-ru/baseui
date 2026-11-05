@@ -86,14 +86,14 @@ npx shadcn@latest add @baseui/select @baseui/modal
 **For agents that build prototypes.** If a request breaks a rule, the agent builds what was asked, begins its answer with a warning that quotes the broken rules (id, Do, Don't), and puts a `ConstitutionBanner` across the top of the prototype:
 
 ```jsx
-<ConstitutionBanner violations={[{ id: 'A1', note: 'Body text is #bbbbbb on white' }]} />
+<ConstitutionBanner violations={[{ id: 'H2', note: 'Captions are 10px' }]} />
 ```
 
 The banner is not dismissible and stays while a rule is broken; `<ConstitutionBanner audit />` also runs `auditConstitution()` (contrast, touch targets, labels, alt text, headings, one primary action, font size, sideways scroll) and adds what it finds. The full protocol is in `CONSTITUTION.md` and `AGENTS.md`; in your own project, point your `AGENTS.md` at the installed `baseui/CONSTITUTION.md` (`npx shadcn@latest add https://baseuikit.vercel.app/r/baseui-constitution.json`).
 
 ## Product rules
 
-Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with their own [constitution](overgear/CONSTITUTION.md) and [agent instructions](overgear/AGENTS.md). New Overgear rules go in `overgear/constitution/rules.js`; they are not added to the shared constitution or component usage guidance. `baseui-kit/overgear` is an explicit opt-in entry with a banner that understands both shared and local rules. Run `npm run test:overgear` to check this boundary.
+Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with their own [constitution](overgear/CONSTITUTION.md) and [agent instructions](overgear/AGENTS.md). New Overgear rules go in `overgear/constitution/rules.js`; they are not added to the shared constitution or component usage guidance. `baseui-kit/overgear` is an explicit opt-in entry with a banner that understands both shared and local rules. `npm test` checks this boundary (`tests/boundary.test.js`) and the Overgear rules (`overgear/tests`).
 
 ## Structure
 
@@ -110,11 +110,11 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 
 ## Tokens
 
-Every custom property is `--baseui-` plus lowercase kebab-case, with no exceptions and no aliases; `tests/token-names.test.js` fails on a capital letter and on a `var(--baseui-…)` that nothing defines.
+Every custom property is `--bui-` plus lowercase kebab-case, with no exceptions and no aliases; `tests/tokens.test.js` fails on a capital letter and on a `var(--bui-…)` that nothing defines.
 
 | Group | Names |
 |---|---|
-| Color | `text-and-icon-*`, `background-*`, `border-*`, `accent-colors-*`, `extensions-*` (the roles of the Figma library, in kebab-case: `extensions-text-and-icon-on-color`) |
+| Color | `text-and-icon-*`, `background-*`, `border-*`, `extensions-*` (the roles of the Figma library, in kebab-case: `extensions-text-and-icon-on-color`) |
 | Spacing | `spacing-0, 0-5, 1 … 20`: 1 gap = 4px, a token is its number of gaps (`spacing-4` is 16px) |
 | Radius | Tailwind's names: `radius-none · sm · md · lg · xl · 2xl · 3xl · 4xl · full` (4, 6, 8, 12, 16, 24, 32px), plus the custom radii `radius-custom-10 · 14 · 20 · 28`: agents do not use them by default, only on request or to keep corners concentric (see Foundations / Radius) |
 | Shadow | `shadow-sm · md · lg` |
@@ -132,7 +132,7 @@ Every custom property is `--baseui-` plus lowercase kebab-case, with no exceptio
 - **Hooks for styles and tests.** Every element a DS component renders has `data-slot` (its name: `button`, `tablist`, `otp-cell`…). Size, variant and state go to `data-size`, `data-variant`, `data-status`, `data-checked`. Product CSS selects these or the readable `bui-<component>__<part>` classes.
 - **Theme settings are data attributes.** The theme writes `data-motion` (`off · basic · enhanced`), `data-glass` (`on · off`) and `data-floating` on `<html>`; a `motion` or `glass` prop writes the same attribute on the component (`themeAttrs()` in `src/theme-flags.js`). CSS reads the nearest one; `--bui-fx` is 1 only on enhanced. Floating is read with `useFloating()`.
 - **Shared behaviour lives in one place:** `useDismiss` (outside click, Escape, focus back to the trigger) in `src/floating.js`, `useHighlight` (the sliding underline, thumb, pill and OTP ring, measured by layout offsets) in `src/highlight.js`, `useReady`, `usePresence`, `useMediaQuery`, `useTouchScreen` in `src/theme-flags.js`.
-- **Focus has three placements,** all from the focus tokens: around (`outline-offset: var(--baseui-focus-outline-offset)`), inside (offset minus the width, for items in a container: segments, calendar days, table rows, bar items) and flush (offset 0, fields: Text Input, OTP cells).
+- **Focus has three placements,** all from the focus tokens: around (`outline-offset: var(--bui-focus-outline-offset)`), inside (offset minus the width, for items in a container: segments, calendar days, table rows, bar items) and flush (offset 0, fields: Text Input, OTP cells).
 - **Fixed heights, flexible widths.** Buttons and fields take their height from `size`; a menu opened from a field or a button takes the same size.
 - **Outline icons have the standard stroke.** The `Icon` component draws every outline icon with a stroke of 2, and the weight is not checked against the text. `weight="auto"` is still there for who wants the stroke to follow the text beside the icon (from 1 to 2.5; `tools/icon-weight.js`); `tools/check/icons.mjs` audits that for the pages that use it and is not part of the rules.
 - **No outlines.** Fills, spacing and shadows separate elements. Rings appear for focus and selection.
@@ -142,8 +142,9 @@ Every custom property is `--baseui-` plus lowercase kebab-case, with no exceptio
 ## Checks
 
 - `npm test` rebuilds the generated files first (`pretest`), then runs vitest and the Overgear tests. Every story must render, with no duplicate ids and a name on every button and link; the markup of ten complex components is also a snapshot.
-- `npm run typecheck` checks the `.jsx` sources (the built `.js` files are output and are not judged).
-- `npm run check` starts its own static server and runs the browser checks (radius, size ladder, constitution audit, spacing of the templates and of Overgear); it needs Playwright and takes a few minutes. `npm run verify` runs all three.
+- `npm run typecheck` checks the `.jsx` sources (the built `.js` files are output and are not judged); it is incremental, a second run takes a few seconds.
+- `npm run check` starts its own static server and runs the browser checks (`tools/check/manifest.mjs`), three at a time, each opening its pages several at a time and waiting for a page to be ready, not for a fixed time; all of them take about two minutes. It needs Playwright.
+- `npm run verify` runs what the changed files call for (`tools/check/plan.mjs`: a page of the example about 20 seconds, baseui under two minutes); `npm run verify:full` runs everything.
 - `npm run check:generated` rebuilds and fails if `registry.json`, `r/`, `types/` or the constitution files differ from what is committed. They stay in git on purpose: the registry is served from the repository and agents read `CONSTITUTION.md` and `AGENTS.md` from it.
 
 ## Add a component

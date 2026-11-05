@@ -123,6 +123,11 @@
           "target": "~/baseui/src/doc.js"
         },
         {
+          "path": "src/fit-radius.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/fit-radius.js"
+        },
+        {
           "path": "src/floating.js",
           "type": "registry:lib",
           "target": "~/baseui/src/floating.js"
@@ -151,6 +156,11 @@
           "path": "src/usage.js",
           "type": "registry:lib",
           "target": "~/baseui/src/usage.js"
+        },
+        {
+          "path": "src/use-field-errors.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/use-field-errors.js"
         },
         {
           "path": "src/constitution/audit-tabs.js",
@@ -301,7 +311,7 @@
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
-      "description": "Links that show where the user is in a hierarchy",
+      "description": "Links that show where the user is in a hierarchy. A trail longer than its room stays on one line and scrolls sideways, starting at its end",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -370,7 +380,8 @@
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/dialog.json",
         "https://baseuikit.vercel.app/r/popover.json",
-        "https://baseuikit.vercel.app/r/text-input.json"
+        "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
         {
@@ -470,7 +481,7 @@
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "A section that expands and collapses",
+      "description": "A section that expands and collapses: an island on the secondary background with its content inside it (a group of them is islands 8px apart, no dividers)",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -549,12 +560,13 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers",
+      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Selector is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
         "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/choice-sheet.json",
         "https://baseuikit.vercel.app/r/dropdown-parts.json"
       ],
       "files": [
@@ -621,6 +633,29 @@
           "path": "src/components/Form.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/Form.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hint",
+      "type": "registry:ui",
+      "title": "Hint",
+      "description": "A question mark (or any small element you give it, such as a badge) that explains something: a tooltip with a mouse, a dialog with the text and a Close button on a touch screen or a phone (a tooltip has no hover there)",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/dialog.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Hint.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Hint.jsx"
         }
       ]
     },
@@ -729,7 +764,7 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "NumberInput",
-      "description": "A text input for numbers with a minus and a plus button. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel)",
+      "description": "A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel)",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",

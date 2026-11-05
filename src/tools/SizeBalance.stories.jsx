@@ -18,8 +18,8 @@ export default {
 };
 
 const card = {
-  background: 'var(--baseui-extensions-background-surface)',
-  borderRadius: 16,
+  background: 'var(--bui-extensions-background-surface)',
+  borderRadius: 'var(--bui-radius-2xl)',
   padding: 16,
   display: 'flex',
   gap: 8,

@@ -117,7 +117,7 @@ export function FunnelCohortDashboard() {
           {['Week 0', 'Week 1', 'Week 2', 'Week 3'].map((w) => <span key={w} className="tpl-meta">{w}</span>)}
           {cohorts.map(([name, ...vals]) => [
             <span key={name} className="tpl-text">{name}</span>,
-            ...vals.map((v, i) => <span key={`${name}${i}`} className="tpl-heat__cell" style={{ background: v ? `color-mix(in srgb, var(--baseui-background-brand) ${Number(v) >= 60 ? Math.max(75, Number(v)) : Math.min(35, Number(v) * 0.7)}%, var(--baseui-background-primary))` : 'transparent', color: Number(v) >= 60 ? 'var(--baseui-extensions-text-and-icon-on-brand)' : undefined }}>{v ? `${v}%` : ''}</span>),
+            ...vals.map((v, i) => <span key={`${name}${i}`} className="tpl-heat__cell" style={{ background: v ? `color-mix(in srgb, var(--bui-background-brand) ${Number(v) >= 60 ? Math.max(75, Number(v)) : Math.min(35, Number(v) * 0.7)}%, var(--bui-background-primary))` : 'transparent', color: Number(v) >= 60 ? 'var(--bui-extensions-text-and-icon-on-brand)' : undefined }}>{v ? `${v}%` : ''}</span>),
           ])}
         </div>
       </Panel>
@@ -148,7 +148,7 @@ export function PortfolioDashboard() {
           columns={[
             { key: 'name', header: 'Holding', width: proportional(2, { minWidth: 160 }), sortable: { sortKey: 'name' } },
             { key: 'value', header: 'Value', width: proportional(1, { minWidth: 100 }), sortable: { sortKey: 'value' }, renderCell: (r) => money(r.value) },
-            { key: 'change', header: 'Change', width: proportional(1, { minWidth: 100 }), renderCell: (r) => <Badge variant={r.change > 0 ? 'success' : r.change < 0 ? 'error' : 'secondary'} label={`${r.change > 0 ? '+' : ''}${r.change}%`} /> },
+            { key: 'change', header: 'Change', width: proportional(1, { minWidth: 100 }), renderCell: (r) => <Badge variant={r.change > 0 ? 'success' : r.change < 0 ? 'critical' : 'secondary'} label={`${r.change > 0 ? '+' : ''}${r.change}%`} /> },
           ]}
         />
       </Panel>

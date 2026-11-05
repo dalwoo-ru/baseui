@@ -1,4 +1,5 @@
 import { documentControls } from './controls-docs.js';
+import { usageOf } from '../src/usage.js';
 import { createRoot } from 'react-dom/client';
 import { React } from '../src/react.js';
 import manifest from './manifest.js';
@@ -365,7 +366,7 @@ const brief = (text = '', max = 110) =>
     .slice(0, max);
 /** What to do and what not to do with a component (src/usage.js), the guidance an agent reads before it builds with it. */
 function UsageBlock({ component }) {
-  const usage = component && component.__docgenInfo && component.__docgenInfo.usage;
+  const usage = component && usageOf(component);
   if (!usage) return null;
   return (
     <section className="section" id="usage" data-anchor="Usage">
@@ -459,13 +460,13 @@ function PageSkeleton({ entry }) {
       <Skeleton variant="text" lines={2} width="70%" className="skel-lead" />
       <div className="skel-chips">
         {[88, 64, 96, 80].map((w, i) => (
-          <Skeleton key={i} variant="rect" width={w} height={32} style={{ borderRadius: 'var(--baseui-radius-full)' }} />
+          <Skeleton key={i} variant="rect" width={w} height={32} style={{ borderRadius: 'var(--bui-radius-full)' }} />
         ))}
       </div>
       <Skeleton variant="text" width={160} height={28} className="skel-title" />
-      <Skeleton variant="rect" height={96} style={{ borderRadius: 'var(--baseui-radius-2xl)' }} />
+      <Skeleton variant="rect" height={96} style={{ borderRadius: 'var(--bui-radius-2xl)' }} />
       <Skeleton variant="text" width={120} height={28} className="skel-title" />
-      <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--baseui-radius-2xl)' }} />
+      <Skeleton variant="rect" height={220} style={{ borderRadius: 'var(--bui-radius-2xl)' }} />
     </article>
   );
 }

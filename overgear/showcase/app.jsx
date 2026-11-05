@@ -41,7 +41,7 @@ function useValues(theme) {
     ref.current.append(probe);
     const out = {};
     for (const [, names] of GROUPS) for (const n of names) {
-      probe.style.color = `var(--baseui-${n})`;
+      probe.style.color = `var(--bui-${n})`;
       out[n] = hex(getComputedStyle(probe).color);
     }
     probe.remove();
@@ -62,7 +62,7 @@ function Mode({ theme, title }) {
           <div className="ov-swatches">
             {names.map((n) => (
               <div key={n} className="ov-swatch">
-                <div className="ov-swatch__chip" style={{ background: `var(--baseui-${n})`, color: n.startsWith('Text') ? undefined : 'var(--baseui-text-and-icon-primary)' }}>{n.startsWith('Text') ? 'Aa' : ''}</div>
+                <div className="ov-swatch__chip" style={{ background: `var(--bui-${n})`, color: n.startsWith('Text') ? undefined : 'var(--bui-text-and-icon-primary)' }}>{n.startsWith('Text') ? 'Aa' : ''}</div>
                 <span className="ov-swatch__name">{n}</span>
                 <span className="ov-swatch__value">{values[n] || ''}</span>
               </div>
@@ -74,7 +74,7 @@ function Mode({ theme, title }) {
         <p className="ov-note">In use</p>
         <Card variant="surface" padding={4}>
           <div className="ov-preview">
-            <div className="ov-row"><Button variant="primary" label="Buy now" /><Button variant="secondary" label="Add to cart" /><Badge variant="info" label="Hot Offer" /></div>
+            <div className="ov-row"><Button variant="primary" label="Buy now" /><Button variant="secondary" label="Add to cart" /><Badge variant="accent" label="Hot Offer" /></div>
             <TextInput label="Email" defaultValue="name@example.com" />
             <Switch label="Seller online" defaultChecked />
           </div>
@@ -91,7 +91,7 @@ function useDefaults() {
     fetch('../tokens.css').then((r) => r.text()).then((css) => {
       const block = (css.match(/\[data-theme="dark"\]\s*\{([^}]*)\}/) || [])[1] || '';
       const out = {};
-      for (const m of block.matchAll(/--baseui-([A-Za-z0-9-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim();
+      for (const m of block.matchAll(/--bui-([A-Za-z0-9-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim();
       setMap(out);
     }).catch(() => {});
   }, []);
@@ -104,7 +104,7 @@ function Changes() {
   const rows = CHANGED.map((n) => ({ id: n, name: n, was: (defaults[n] || '').toLowerCase(), now: now[n] || '' }));
   const swatch = (v) => <span className="ov-dot" style={{ background: v }} aria-hidden="true" />;
   return (
-    <div className="ov-table" data-theme="dark" ref={ref} style={{ borderRadius: 'var(--baseui-radius-2xl)', background: 'var(--baseui-background-primary)' }}>
+    <div className="ov-table" data-theme="dark" ref={ref} style={{ borderRadius: 'var(--bui-radius-2xl)', background: 'var(--bui-background-primary)' }}>
       <Table
         data={rows}
         rowKey="id"
@@ -121,7 +121,7 @@ function Changes() {
 
 /** The pages of the showcase, by the hash of the address: #/theme, #/typography and #/colors. Each has its heading and its lead, which are shown inside its panel, under the tabs. */
 const PAGES = [
-  ['theme', 'Theme', 'The local theme of Overgear: the shape, the radius, the animation, floating, glass, the blue cast of the dark theme and the brand. The bottom bar and the dropdowns have settings of their own, which can be switched off. It applies to this showcase and to the example only'],
+  ['theme', 'Theme', 'The local theme of Overgear: the shape, the radius, the animation, the blue cast of the dark theme and the brand. It applies to this showcase and to the example only'],
   ['typography', 'Typography', 'The type of the Overgear example: Apfel Grotezk by Collletttivo (SIL Open Font License), the heading font and the text font of these pages only. The scale below is the scale of the system, set in it'],
   ['colors', 'Colors', 'The palette of the Overgear example. The dark theme leans to the deep navy of overgear.com, with a blue cast that is set on the Theme page, from none to full: a deep ground, bluish layers and a soft cool-white text. The light theme is off for now. It applies only to the pages of this showcase and of the example'],
 ];

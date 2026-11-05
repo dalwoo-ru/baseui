@@ -1,15 +1,18 @@
 import { cx, useControllable } from '../react.js';
+import { useFitRadius } from '../fit-radius.js';
 import { describe } from '../doc.js';
 
 const px = (v) => (typeof v === 'number' ? `${v}px` : v);
-const SHADOW = { none: 'none', low: 'var(--baseui-shadow-sm)', med: 'var(--baseui-shadow-md)', high: 'var(--baseui-shadow-lg)' };
+const SHADOW = { none: 'none', low: 'var(--bui-shadow-sm)', med: 'var(--bui-shadow-md)', high: 'var(--bui-shadow-lg)' };
 const CARD_DOC = {
   variant: ["'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red'", "'default'", 'Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track'],
-  padding: ['number', '4', 'Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
+  padding: ["number | 'list'", '4', 'Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it'],
   elevation: ["'none' | 'low' | 'med' | 'high'", "'none'", 'Shadow depth'],
   width: ['number | string', null, 'Number is px'],
   height: ['number | string', null, 'Number is px'],
   maxWidth: ['number | string', null, 'Number is px'],
+  minHeight: ['number | string', null, 'Number is px'],
+  radius: ["'fit' | number | string", "'fit'", 'The corner: `fit` follows the size of the card (the smaller side: a big card is rounder than a small one, an even number from 12 to 32px), a number is px, a string is any CSS length. What stands inside takes `var(--bui-card-radius)` minus the padding'],
   children: ['ReactNode', null, 'Card content'],
 };
 
@@ -19,7 +22,8 @@ function cardProps({ variant = 'default', padding = 4, elevation, width, height,
     'data-variant': variant,
     className: cx('bui-card', `bui-card--${variant}`, className, extra),
     style: {
-      padding: `var(--baseui-spacing-${padding})`,
+      // `list`: the rows of a List reach 12px out of their box (the highlight of a row), so 4px at the sides put the icons 16px from the edge and the rows 4px from it
+      ...(String(padding) === 'list' ? { padding: 'var(--bui-spacing-4) var(--bui-spacing-1)', '--bui-card-pad': 'var(--bui-spacing-1)' } : { padding: `var(--bui-spacing-${padding})`, '--bui-card-pad': `var(--bui-spacing-${padding})` }),
       boxShadow: elevation ? SHADOW[elevation] : undefined,
       width: px(width),
       height: px(height),
@@ -30,9 +34,10 @@ function cardProps({ variant = 'default', padding = 4, elevation, width, height,
   };
 }
 
-export function Card({ variant, padding, elevation, width, height, maxWidth, minHeight, className, style, children, ...rest }) {
+export function Card({ variant, padding, elevation, width, height, maxWidth, minHeight, radius, className, style, children, ref, ...rest }) {
+  const fit = useFitRadius(radius, ref);
   return (
-    <div {...cardProps({ variant, padding, elevation, width, height, maxWidth, minHeight, className, style })} {...rest}>
+    <div {...cardProps({ variant, padding, elevation, width, height, maxWidth, minHeight, className, style })} {...rest} ref={fit}>
       {children}
     </div>
   );
@@ -52,11 +57,14 @@ export function ClickableCard({
   height,
   maxWidth,
   minHeight,
+  radius,
   className,
   style,
   children,
+  ref,
   ...rest
 }) {
+  const fit = useFitRadius(radius, ref);
   const Hit = href ? 'a' : 'button';
   const hit = (
     <Hit
@@ -82,6 +90,7 @@ export function ClickableCard({
         cx('bui-card--clickable', disabled && 'bui-card--disabled'),
       )}
       {...rest}
+      ref={fit}
     >
       {hit}
       <div data-slot="card-content" className="bui-card__content">
@@ -111,11 +120,14 @@ export function SelectableCard({
   height,
   maxWidth,
   minHeight,
+  radius,
   className,
   style,
   children,
+  ref,
   ...rest
 }) {
+  const fit = useFitRadius(radius, ref);
   const [selected, setSelected] = useControllable(checked, defaultChecked, onCheckedChange);
   return (
     <div
@@ -125,6 +137,7 @@ export function SelectableCard({
       )}
       data-checked={selected || undefined}
       {...rest}
+      ref={fit}
     >
       <input
         type="checkbox"

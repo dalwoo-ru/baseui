@@ -3,6 +3,8 @@
 import { RULES as BASE_RULES } from '../../src/constitution/rules.js';
 
 export const CONSTITUTION_VERSION = '1.0';
+/** Ids that were rules and are not any more, with the reason: an id is never reused, so a new rule cannot take the place of an old decision. */
+export const RETIRED = { OG5: 'Breadcrumbs end at the parent: reversed, the trail shows the current page again (the shared rule U6 holds)' };
 export const RULES = [
   {
     id: 'OG1', legacyId: 'U12', category: 'U', level: 'should', title: 'Screens of a bottom bar, empty states',
@@ -27,6 +29,22 @@ export const RULES = [
     why: 'A person who browses and a person who buys need different pages, and a catalog that is a listing hides the structure of the shop',
     source: 'E-commerce navigation: category pages and product listing pages', check: 'review',
     signals: ['catalog page', 'classifier of the pages', 'category page', 'open the catalog'],
+  },
+  {
+    id: 'OG4', category: 'A', level: 'should', title: 'The search screen of a phone has no focus ring',
+    do: 'Leave the field of the search screen of a phone (the screen that the search field of the header opens) without the focus ring: the keyboard is open, the field is the only one on the screen and the caret shows where the focus is. This is an exception to A5 (visible focus), for that field only. Focus changes nothing else in it: not its background, not its size, not the size of its text, which is the size of the field of the header (14px)',
+    dont: 'Do not take the exception to any other field, button or link of a phone, to the search of a desktop or to a screen with more than one field, and do not mark the focus of that field another way (a lighter background, a bigger text)',
+    why: 'A ring round a field that is already in focus, with the keyboard open, adds nothing and moves the eye; every other control keeps its ring, so a person who works with a keyboard or a switch can see where they are',
+    source: 'Mobile search screens (the search bars of iOS and Android); an exception to A5 that the product chose', check: 'tool', tool: 'overgear/tools/check/search.mjs',
+    signals: ['remove the focus ring', 'no outline on the search field', 'the search on a phone', 'the field of the search screen', 'the text of the search jumps'],
+  },
+  {
+    id: 'OG6', category: 'U', level: 'should', title: 'The orders follow the real service',
+    do: 'Build what comes after a purchase on the rules of the real service, kept in one pure module (`overgear/example/order-core.js`): the statuses and the states, the words and the tint of each status for the buyer, the steps, the buttons of the buyer by the status (and the 30-minute lock of the confirmation), the result page of a payment (one order opens its page, several open the result page, a payment that is verified waits), the list (20 to a page, a filter by the state, a sort, its states) and the guest account that has no history',
+    dont: 'Do not invent a status, a text, a button or a lock for the example, show the history to a guest account, or draw the same rule on two pages by hand: the pages draw what the module says',
+    why: 'The pages are the picture of a service that works by these rules; a status that reads differently here than there, or a button that is on when the service has it off, makes the example useless as a base for the real pages',
+    source: 'og-frontend-4: orders-listing-widget, order-page-widget, checkout-result-widget; the module has tests for every rule', check: 'tool', tool: 'overgear/tools/check/orders.mjs',
+    signals: ['order page', 'my orders', 'order status', 'after the purchase', 'payment result', 'confirm delivery', 'cancel the order', 'repeat order'],
   },
 ];
 

@@ -44,11 +44,13 @@ export { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell, pi
 export { Tabs } from './components/Tabs.jsx';
 export { TextInput } from './components/TextInput.jsx';
 export { ToastProvider, useToast } from './components/Toast.jsx';
+export { useFieldErrors } from './use-field-errors.js';
 export { Token } from './components/Token.jsx';
 export { TokenGroup } from './components/TokenGroup.jsx';
 export { Tooltip } from './components/Tooltip.jsx';
+export { Hint } from './components/Hint.jsx';
 export { Typeahead } from './components/Typeahead.jsx';
 
 export { RULES, CATEGORIES, AGENT_PROTOCOL, AGENT_DEFAULTS, CONSTITUTION_VERSION, rule, ruleText, dontBody } from './constitution/rules.js';
-export { auditConstitution, contrastRatio } from './constitution/audit.js';
+export { auditConstitution } from './constitution/audit.js';
 export { auditTabs } from './constitution/audit-tabs.js';

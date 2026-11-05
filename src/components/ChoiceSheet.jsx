@@ -5,11 +5,14 @@ import { Button } from './Button.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
 
+/** Up to this width a list of options (Selector, Typeahead, Dropdown) opens as a bottom sheet, not as a menu over the page (rule M4). */
+export const SHEET_QUERY = '(max-width: 767px)';
+
 const matches = (option, query) => optionLabel(option, option.value).toLocaleLowerCase().includes(query);
 
 /**
  * The mobile list of a Selector or a Typeahead: a bottom sheet with the options (and a search for a Typeahead), which picks the value
- * at once (`commitOnSelect`) or on Apply. It is a Dialog; the options are plain buttons, so the page keeps its own scroll and keyboard.
+ * at once (`commitOnSelect`) or on Apply. It is a Dialog; the options are plain buttons, so the page keeps its own scroll and keyboard. An option may have an `icon` or an `avatar` (a picture) before its label, as in the Dropdown.
  */
 export function ChoiceSheet({
   open,
@@ -58,7 +61,7 @@ export function ChoiceSheet({
       data-testid="choice-field-mobile-action"
       data-dialog-close
       variant={action === 'close' ? 'secondary' : 'primary'}
-      size="md"
+      size="lg"
       onClick={action === 'apply' ? () => onCommit(picked) : undefined}
     >
       {action === 'close' ? 'Close' : 'Apply'}
@@ -121,6 +124,15 @@ export function ChoiceSheet({
                   data-selected={on || undefined}
                   onClick={() => choose(o.value)}
                 >
+                  {o.avatar ? (
+                    <img data-slot="choice-avatar" className="bui-dropdown__avatar" src={o.avatar} alt="" aria-hidden="true" />
+                  ) : (
+                    o.icon && (
+                      <span data-slot="choice-icon" className="bui-dropdown__icon" aria-hidden="true">
+                        {o.icon}
+                      </span>
+                    )
+                  )}
                   <span id={labelId} className="bui-choice-popup__item-text">
                     {o.label}
                   </span>

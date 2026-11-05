@@ -3,12 +3,12 @@ import { describe } from '../doc.js';
 import { ControlSizeContext } from '../control-size.js';
 
 // a step of the spacing scale in gaps (1 gap = 4px): 4 is 16px
-const sp = (n) => (n === undefined ? undefined : `var(--baseui-spacing-${n})`);
+const sp = (n) => (n === undefined ? undefined : `var(--bui-spacing-${n})`);
 const ALIGN = { start: 'flex-start', end: 'flex-end', center: 'center', stretch: 'stretch', baseline: 'baseline' };
 const JUSTIFY = { start: 'flex-start', end: 'flex-end', center: 'center', between: 'space-between', around: 'space-around' };
 
 /** The levels of relation between blocks (rule H3): a gap is chosen by how closely the blocks belong together, not by a number. */
-const RELATION = { tight: 'var(--bui-rel-tight)', related: 'var(--bui-rel-related)', group: 'var(--bui-rel-group)', section: 'var(--bui-rel-section)' };
+const RELATION = { pair: 'var(--bui-rel-pair)', tight: 'var(--bui-rel-tight)', related: 'var(--bui-rel-related)', group: 'var(--bui-rel-group)', section: 'var(--bui-rel-section)' };
 
 export function Stack({ direction = 'column', gap = 4, relation, align, justify, wrap = false, as = 'div', className, style, children, ...rest }) {
   const Tag = as;
@@ -91,6 +91,7 @@ describe(ControlRow, 'A row of controls with one height, one text size and one i
   size: ["'xsm' | 'sm' | 'md' | 'lg'", "'md'", 'The tier of the row: 32 / 40 / 48 / 56 px. A field has 48 and 56 only, so with a field use md or lg'],
   gap: ['number', '2', 'Gap between the controls in steps of 4px'],
   align: ["'start' | 'center' | 'end' | 'stretch'", "'center'", 'Alignment across the row'],
+  as: ['ElementType', "'div'", 'The HTML tag to render'],
   children: ['ReactNode', null, 'Buttons, icon buttons, fields, chips'],
 });
 
@@ -113,7 +114,7 @@ export function Bleed({ scroll = false, outset, as = 'div', className, style, ch
 describe(Stack, 'A flex container with a consistent gap', {
   direction: ["'row' | 'column'", "'column'", 'Main axis'],
   gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
-  relation: ["'tight' | 'related' | 'group' | 'section'", null, 'The gap by how closely the blocks belong together (8 / 16 / 24 / 40px); it replaces `gap`'],
+  relation: ["'pair' | 'tight' | 'related' | 'group' | 'section'", null, 'The gap by how closely the blocks belong together (0 / 8 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space'],
   align: ["'start' | 'center' | 'end' | 'stretch' | 'baseline'", null, 'Cross-axis alignment'],
   justify: ["'start' | 'center' | 'end' | 'between' | 'around'", null, 'Main-axis distribution'],
   wrap: ['boolean', 'false', 'Allow items to wrap'],
@@ -123,10 +124,12 @@ describe(HStack, 'A horizontal Stack', { gap: ['number', '4', 'Gap in gaps (1 ga
 describe(VStack, 'A vertical Stack', { gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale'] });
 describe(Center, 'Centers its content', { as: ['ElementType', "'div'", 'HTML tag'] });
 describe(Grid, 'A CSS grid with equal columns', {
+  as: ['ElementType', "'div'", 'The HTML tag to render'],
   columns: ['number | string', '2', 'Number of columns or a template string'],
   gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
 });
 describe(Section, 'A padded block with an optional maximum width', {
+  as: ['ElementType', "'section'", 'The HTML tag to render'],
   padding: ['number', '6', 'Padding in gaps (1 gap = 4px), a step of the spacing scale: 6 is 24px'],
   maxWidth: ['number | string', null, 'Maximum width'],
 });

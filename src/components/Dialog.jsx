@@ -3,6 +3,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useFloating } from '../theme-flags.js';
 import { describe } from '../doc.js';
+import { ControlSizeContext } from '../control-size.js';
 
 export const DIALOG_HEADER = { close: 'close', closeAndBack: 'close-and-back', titleOnly: 'title-only' };
 const WITH_CLOSE = [DIALOG_HEADER.close, DIALOG_HEADER.closeAndBack];
@@ -42,6 +43,15 @@ const keyboardStyle = (box) =>
     ? { '--dialog-visual-viewport-height': `${box.height}px`, '--dialog-visual-viewport-offset-top': `${box.offsetTop}px` }
     : undefined;
 
+// Opened with a finger or a mouse, a dialog does not move the focus onto its first control (a ring on the close button that nobody asked for); opened with the keyboard it does, as a keyboard user needs.
+// the last thing the person used, the keyboard or a pointer (a dialog opened by code has no trigger to ask)
+let lastWasKeyboard = false;
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', () => { lastWasKeyboard = true; }, true);
+  document.addEventListener('pointerdown', () => { lastWasKeyboard = false; }, true);
+}
+const focusOnKeyboard = () => lastWasKeyboard;
+
 /**
  * The dialog of the design system, on the Base UI Dialog: a centered window on a wide screen and a bottom sheet below 768px, which can be
  * dragged down by its header to close. A header (a title, a subtitle, the close and back buttons), a scrolling content and a footer of actions.
@@ -64,7 +74,7 @@ export function Dialog({
   contentClassName,
   portalContainer,
   keepMounted,
-  initialFocus,
+  initialFocus = focusOnKeyboard,
   finalFocus,
   ref,
   open,
@@ -210,16 +220,19 @@ export function Dialog({
             </div>
             {hasActions && (
               <footer data-slot="dialog-footer" className="bui-dialog__actions">
-                {primaryAction !== undefined && (
-                  <div data-slot="dialog-action" className="bui-dialog__action">
-                    {primaryAction}
-                  </div>
-                )}
-                {secondaryAction !== undefined && (
-                  <div data-slot="dialog-action" className="bui-dialog__action">
-                    {secondaryAction}
-                  </div>
-                )}
+                {/* the buttons of a sheet are large (56px, text 16) unless one says otherwise */}
+                <ControlSizeContext.Provider value="lg">
+                  {primaryAction !== undefined && (
+                    <div data-slot="dialog-action" className="bui-dialog__action">
+                      {primaryAction}
+                    </div>
+                  )}
+                  {secondaryAction !== undefined && (
+                    <div data-slot="dialog-action" className="bui-dialog__action">
+                      {secondaryAction}
+                    </div>
+                  )}
+                </ControlSizeContext.Provider>
               </footer>
             )}
           </BaseDialog.Popup>
@@ -245,7 +258,7 @@ describe(
       'A floating sheet on small screens: margins at the bottom and the sides, rounded on every side; by default it follows the Floating setting of the theme. On a wide screen the dialog already floats in the middle',
     ],
     children: ['ReactNode', null, 'Main content of the window'],
-    primaryAction: ['ReactNode', null, 'The primary action, usually a Button with variant="primary"'],
+    primaryAction: ['ReactNode', null, 'The primary action, usually a Button with variant="primary"; the buttons of the actions are large (56px, text 16) by default. The footer stays above the keyboard of a phone while the content scrolls, so the submit button of a form with fields belongs here (`type="submit" form="the-id-of-the-form"`), not at the end of the content, where the keyboard covers it'],
     secondaryAction: ['ReactNode', null, 'The secondary action, usually a Button with variant="secondary"'],
     onBack: ['() => void', null, 'Handler of the back button for header="close-and-back"'],
     swipeToClose: ['boolean', 'true', 'Swipe down on the header to close the bottom sheet (touch and mouse drag, narrow screens only)'],
@@ -256,7 +269,7 @@ describe(
     contentClassName: ['string', null, 'Extra class of the content part'],
     portalContainer: ['HTMLElement', null, 'Container of the portal; the body by default'],
     keepMounted: ['boolean', null, 'Keep the portal mounted after closing'],
-    initialFocus: ['RefObject | boolean | function', null, 'Initial focus after opening'],
+    initialFocus: ['RefObject | boolean | function', 'keyboard only', 'Initial focus after opening: by default the focus goes into the dialog only when the last thing the person used was the keyboard; after a finger or a mouse, or when it is opened by code, nothing is focused, so no ring shows on its first control'],
     finalFocus: ['RefObject | boolean | function', null, 'Focus after closing'],
     modal: ['boolean', 'true', 'Block the page behind the dialog'],
     ref: ['Ref<HTMLDivElement>', null, 'Ref to the popup'],

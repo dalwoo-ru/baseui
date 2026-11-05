@@ -71,6 +71,10 @@ export interface AvatarProps {
    */
   alt?: string;
   /**
+   * The rel of the link when `href` is set
+   */
+  rel?: string;
+  /**
    * Size: 20 / 24 / 36 / 48 / 128 px, or a number in px
    * @default 'md'
    */
@@ -167,10 +171,10 @@ export function AvatarStatusDot(props: AvatarStatusDotProps): ReactElement | nul
 
 export interface BadgeProps {
   /**
-   * primary is the inverse of the page, secondary a soft gray; the rest are semantic and accent colors, all solid
+   * primary is the inverse of the page, secondary a soft gray; accent, success, warning and critical are solid colors, and each has a light version (`accent-light`, …), the tint of it in the Extensions backgrounds with the main text color, for a list, a table or many tags in a row
    * @default 'secondary'
    */
-  variant?: 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error' | 'blue' | 'blue-light' | 'green' | 'green-light' | 'orange' | 'pink' | 'red';
+  variant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical' | 'accent-light' | 'success-light' | 'warning-light' | 'critical-light';
   /**
    * Badge height: 18, 22 or 28px; the dot is 6, 8 or 10px
    * @default 'md'
@@ -325,7 +329,7 @@ export interface BreadcrumbsProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** Links that show where the user is in a hierarchy */
+/** Links that show where the user is in a hierarchy. A trail longer than its room stays on one line and scrolls sideways, starting at its end */
 export function Breadcrumbs(props: BreadcrumbsProps): ReactElement | null;
 
 export interface ButtonProps {
@@ -362,6 +366,15 @@ export interface ButtonProps {
    * @default false
    */
   loading?: boolean;
+  /**
+   * A square button with only the icon; `label` becomes its accessible name (IconButton sets it)
+   * @default false
+   */
+  iconOnly?: boolean;
+  /**
+   * The rel of the link when `href` is set
+   */
+  rel?: string;
   /**
    * Icon before the label
    */
@@ -543,10 +556,10 @@ export interface CardProps {
    */
   variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
    */
-  padding?: number;
+  padding?: number | 'list';
   /**
    * Shadow depth
    * @default 'none'
@@ -564,6 +577,15 @@ export interface CardProps {
    * Number is px
    */
   maxWidth?: number | string;
+  /**
+   * Number is px
+   */
+  minHeight?: number | string;
+  /**
+   * The corner: `fit` follows the size of the card (the smaller side: a big card is rounder than a small one, an even number from 12 to 32px), a number is px, a string is any CSS length. What stands inside takes `var(--bui-card-radius)` minus the padding
+   * @default 'fit'
+   */
+  radius?: 'fit' | number | string;
   /**
    * Card content
    */
@@ -759,10 +781,10 @@ export interface ClickableCardProps {
    */
   variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
    */
-  padding?: number;
+  padding?: number | 'list';
   /**
    * Shadow depth
    * @default 'none'
@@ -781,6 +803,15 @@ export interface ClickableCardProps {
    */
   maxWidth?: number | string;
   /**
+   * Number is px
+   */
+  minHeight?: number | string;
+  /**
+   * The corner: `fit` follows the size of the card (the smaller side: a big card is rounder than a small one, an even number from 12 to 32px), a number is px, a string is any CSS length. What stands inside takes `var(--bui-card-radius)` minus the padding
+   * @default 'fit'
+   */
+  radius?: 'fit' | number | string;
+  /**
    * Card content
    */
   children?: ReactNode;
@@ -795,6 +826,11 @@ export interface CollapsibleProps {
    * Heading that toggles the content
    */
   title?: ReactNode;
+  /**
+   * The level of the heading: one below the heading of the page or of the section it belongs to (rule A9: no level is skipped)
+   * @default 3
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   /**
    * Open state
    */
@@ -820,7 +856,7 @@ export interface CollapsibleProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A section that expands and collapses */
+/** A section that expands and collapses: an island on the secondary background with its content inside it (a group of them is islands 8px apart, no dividers) */
 export function Collapsible(props: CollapsibleProps): ReactElement | null;
 
 export interface CollapsibleGroupProps {
@@ -828,6 +864,11 @@ export interface CollapsibleGroupProps {
    * Sections
    */
   items?: Array<{ value: string; title: ReactNode; content: ReactNode; disabled?: boolean }>;
+  /**
+   * The level of the heading of every section (one below the heading of the page or of the section the group belongs to)
+   * @default 3
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   /**
    * Allow several open sections
    * @default false
@@ -855,7 +896,7 @@ export function CollapsibleGroup(props: CollapsibleGroupProps): ReactElement | n
 
 export interface ConstitutionBannerProps {
   /**
-   * The broken rules by id (`A1`), each with an optional note on where it is broken. With none (and no audit) nothing renders
+   * The broken rules by id (`H2`), each with an optional note on where it is broken. With none (and no audit) nothing renders
    * @default []
    */
   violations?: Array<string | { id: string; note?: string }>;
@@ -895,7 +936,6 @@ export interface ConstitutionBannerProps {
 /** A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible */
 export function ConstitutionBanner(props: ConstitutionBannerProps): ReactElement | null;
 
-export function contrastRatio(...args: any[]): any;
 export interface ControlRowProps {
   /**
    * The tier of the row: 32 / 40 / 48 / 56 px. A field has 48 and 56 only, so with a field use md or lg
@@ -912,6 +952,11 @@ export interface ControlRowProps {
    * @default 'center'
    */
   align?: 'start' | 'center' | 'end' | 'stretch';
+  /**
+   * The HTML tag to render
+   * @default 'div'
+   */
+  as?: ElementType;
   /**
    * Buttons, icon buttons, fields, chips
    */
@@ -940,6 +985,16 @@ export interface DatePickerProps {
    * @default 'single'
    */
   mode?: 'single' | 'range';
+  /**
+   * Accessible name and label of the field; with `appearance="token"` the text of the chip while nothing is chosen
+   * @default 'Date'
+   */
+  label?: string;
+  /**
+   * The trigger: a field with the calendar icon and a chevron, or a chip with the date (or the label) and a chevron, selected once a date is chosen, for a row of chips
+   * @default 'field'
+   */
+  appearance?: 'field' | 'token';
   /**
    * Where the calendar opens: auto uses the dialog below 768px
    * @default 'auto'
@@ -1025,7 +1080,7 @@ export interface DialogProps {
    */
   children?: ReactNode;
   /**
-   * The primary action, usually a Button with variant="primary"
+   * The primary action, usually a Button with variant="primary"; the buttons of the actions are large (56px, text 16) by default. The footer stays above the keyboard of a phone while the content scrolls, so the submit button of a form with fields belongs here (`type="submit" form="the-id-of-the-form"`), not at the end of the content, where the keyboard covers it
    */
   primaryAction?: ReactNode;
   /**
@@ -1072,7 +1127,8 @@ export interface DialogProps {
    */
   keepMounted?: boolean;
   /**
-   * Initial focus after opening
+   * Initial focus after opening: by default the focus goes into the dialog only when the last thing the person used was the keyboard; after a finger or a mouse, or when it is opened by code, nothing is focused, so no ring shows on its first control
+   * @default keyboard only
    */
   initialFocus?: RefObject<any> | boolean | ((...args: any[]) => any);
   /**
@@ -1189,11 +1245,16 @@ export interface DropdownProps {
    * @default theme
    */
   glass?: boolean;
+  /**
+   * Below 768px the options open as a bottom sheet (the same as the list of a Selector), not as a menu over the page; false keeps the menu on a phone too
+   * @default true
+   */
+  sheet?: boolean;
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A menu of options that opens from any trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers */
+/** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Selector is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
 export interface FormProps {
@@ -1265,6 +1326,11 @@ export function FormSection(props: FormSectionProps): ReactElement | null;
 
 export interface GridProps {
   /**
+   * The HTML tag to render
+   * @default 'div'
+   */
+  as?: ElementType;
+  /**
    * Number of columns or a template string
    * @default 2
    */
@@ -1307,6 +1373,41 @@ export interface GroupProps {
 }
 /** A block with its heading: the heading sits close to the content, the group takes its distance from the Stack around it */
 export function Group(props: GroupProps): ReactElement | null;
+
+export interface HintProps {
+  /**
+   * The text of the hint
+   */
+  content?: ReactNode;
+  /**
+   * Accessible name of the question mark
+   * @default 'More information'
+   */
+  label?: string;
+  /**
+   * Label of the button that closes the dialog on a touch screen
+   * @default 'Close'
+   */
+  closeLabel?: string;
+  /**
+   * Size of the icon, px
+   * @default 16
+   */
+  size?: number;
+  /**
+   * Side of the tooltip with a mouse
+   * @default 'top'
+   */
+  placement?: 'top' | 'bottom' | 'left' | 'right';
+  /**
+   * What to press instead of the question mark, for example a Badge: the whole thing then explains itself (a tooltip with a mouse, the dialog on a touch screen). Give it a `label` that says what it explains
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A question mark (or any small element you give it, such as a badge) that explains something: a tooltip with a mouse, a dialog with the text and a Close button on a touch screen or a phone (a tooltip has no hover there) */
+export function Hint(props: HintProps): ReactElement | null;
 
 export interface HStackProps {
   /**
@@ -1545,6 +1646,11 @@ export interface NavbarProps {
    */
   showBack?: boolean;
   /**
+   * false hides the title (it fades) until the screen has its own heading scrolled out of view; the bar keeps its place
+   * @default true
+   */
+  titleVisible?: boolean;
+  /**
    * Called when the back button is pressed
    */
   onBack?: () => void;
@@ -1602,7 +1708,7 @@ export interface NumberInputProps {
    */
   step?: number;
   /**
-   * Floating label
+   * Text above the field, outside of it, semi-bold (the field hugs its content). Without it pass `aria-label`
    */
   label?: string;
   /**
@@ -1628,7 +1734,7 @@ export interface NumberInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers with a minus and a plus button. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel) */
+/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {
@@ -1787,6 +1893,15 @@ export interface PopoverProps {
    */
   children?: ReactNode;
   /**
+   * Class of the floating panel (it is drawn in the body, so a class on the trigger does not reach it)
+   */
+  panelClassName?: string;
+  /**
+   * Give the panel the width of its trigger; `{ min, max }` keeps that width between two limits in px
+   * @default false
+   */
+  matchWidth?: boolean | { min?: number; max?: number };
+  /**
    * Open state
    */
   open?: boolean;
@@ -1834,7 +1949,7 @@ export interface ProductCardProps {
    */
   price?: ReactNode;
   /**
-   * Picture url; it fills the 4:5 area. Without it the fallback icon is shown
+   * Picture url; it fills the square (1:1) area. Without it the fallback icon is shown
    */
   image?: string;
   /**
@@ -1855,7 +1970,15 @@ export interface ProductCardProps {
    * Color of the badge
    * @default 'secondary'
    */
-  badgeVariant?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'info';
+  badgeVariant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical';
+  /**
+   * A line above the price in 12px Secondary: the game or the category the product belongs to
+   */
+  eyebrow?: ReactNode;
+  /**
+   * The selling points under the title, up to three, each a line with a check (a point that does not fit ends with an ellipsis). With points the title takes one line, so the points stand close under it
+   */
+  points?: string[];
   /**
    * Rating, shown with a star
    */
@@ -2169,6 +2292,11 @@ export function rule(...args: any[]): any;
 export function ruleText(...args: any[]): any;
 export interface SectionProps {
   /**
+   * The HTML tag to render
+   * @default 'section'
+   */
+  as?: ElementType;
+  /**
    * Padding in gaps (1 gap = 4px), a step of the spacing scale: 6 is 24px
    * @default 6
    */
@@ -2242,9 +2370,14 @@ export interface SegmentedControlProps {
    */
   shape?: 'rounded' | 'circle';
   /**
-   * Accessible name
+   * Accessible name; with `labelPlacement="outside"` also the visible title
    */
   label?: string;
+  /**
+   * With `outside` the label is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inside` keeps it as the accessible name only
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside';
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
@@ -2281,10 +2414,10 @@ export interface SelectableCardProps {
    */
   variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
   /**
-   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px
+   * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
    */
-  padding?: number;
+  padding?: number | 'list';
   /**
    * Shadow depth
    * @default 'none'
@@ -2302,6 +2435,15 @@ export interface SelectableCardProps {
    * Number is px
    */
   maxWidth?: number | string;
+  /**
+   * Number is px
+   */
+  minHeight?: number | string;
+  /**
+   * The corner: `fit` follows the size of the card (the smaller side: a big card is rounder than a small one, an even number from 12 to 32px), a number is px, a string is any CSS length. What stands inside takes `var(--bui-card-radius)` minus the padding
+   * @default 'fit'
+   */
+  radius?: 'fit' | number | string;
   /**
    * Card content
    */
@@ -2341,6 +2483,11 @@ export interface SelectorProps {
    * Shown when nothing is selected; by default the label
    */
   placeholder?: string;
+  /**
+   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside';
   /**
    * Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered
    * @default true
@@ -2558,9 +2705,9 @@ export interface StackProps {
    */
   gap?: number;
   /**
-   * The gap by how closely the blocks belong together (8 / 16 / 24 / 40px); it replaces `gap`
+   * The gap by how closely the blocks belong together (0 / 8 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space
    */
-  relation?: 'tight' | 'related' | 'group' | 'section';
+  relation?: 'pair' | 'tight' | 'related' | 'group' | 'section';
   /**
    * Cross-axis alignment
    */
@@ -2893,6 +3040,11 @@ export interface TextInputProps {
    */
   label?: ReactNode;
   /**
+   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside';
+  /**
    * Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered
    * @default true (false for type="search")
    */
@@ -2911,8 +3063,8 @@ export interface TextInputProps {
    */
   loading?: boolean;
   /**
-   * Clear button (×) once there is a value
-   * @default false
+   * Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines
+   * @default true unless the field has an `action`, a password toggle, several lines or is read-only
    */
   clearable?: boolean;
   /**
@@ -3231,6 +3383,11 @@ export interface TypeaheadProps {
    */
   placeholder?: string;
   /**
+   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside';
+  /**
    * Label behavior on focus/value: true floats it up in small text, false works like a placeholder
    * @default true
    */
@@ -3348,6 +3505,7 @@ export interface TypeaheadProps {
 export function Typeahead(props: TypeaheadProps): ReactElement | null;
 
 export function useColumns(...args: any[]): any;
+export function useFieldErrors(...args: any[]): any;
 export function useToast(...args: any[]): any;
 export interface VStackProps {
   /**

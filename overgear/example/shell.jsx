@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from '../../src/react.js';
 import { TextInput } from '../../src/components/TextInput.jsx';
 import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Badge } from '../../src/components/Badge.jsx';
-import { Dropdown } from '../../src/components/Dropdown.jsx';
+import { Popover } from '../../src/components/Popover.jsx';
 import { Divider } from '../../src/components/Divider.jsx';
 import { Dialog } from '../../src/components/Dialog.jsx';
 import { Link } from '../../src/components/Link.jsx';
@@ -13,8 +13,10 @@ import { Icon } from '../../src/components/Icon.jsx';
 import { useStore } from './store.jsx';
 import { usePrefs } from './prefs.jsx';
 import { CatalogColumns } from './catalog.jsx';
-import { CartDrawer } from './cart.jsx';
-import { go, href } from './util.js';
+import { Search } from './search.jsx';
+import { WalletButton } from './wallet.jsx';
+import { AccountMenu } from './account.jsx';
+import { go, href, openMiniCart } from './util.js';
 import { GAMES } from './data.js';
 import { PaymentLogos, PAY_MAIN, PAY_BADGES } from './ui.jsx';
 import { ControlRow } from '../../src/components/Layout.jsx';
@@ -26,7 +28,7 @@ const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 const BRANDS = {
   Google: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2Z" /><path fill="currentColor" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" /><path fill="currentColor" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9l3.3-2.6Z" /><path fill="currentColor" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9Z" /></svg>,
   Discord: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.2.4a15 15 0 0 1 3.7 1.9 13.8 13.8 0 0 0-12.1 0A15 15 0 0 1 10.6 4.4L10.5 4a16.600 16.600 0 0 0-4.100 1.300C3.800 9.200 3.100 13 3.400 16.700a16.700 16.700 0 0 0 5 2.500l1.100-1.800a11 11 0 0 1-1.700-.8l.4-.3a11.900 11.900 0 0 0 10.200 0l.4.300c-.5.300-1.100.6-1.700.8l1.100 1.800a16.700 16.700 0 0 0 5-2.500c.4-4.300-.7-8.100-3-11.400ZM9.500 14.500c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Zm5 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2Z" /></svg>,
-  Facebook: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path fill="var(--baseui-background-secondary)" d="M13.300 20v-6.500h2.200l.3-2.600h-2.500V9.300c0-.7.200-1.200 1.300-1.200h1.300V5.800c-.2 0-1-.1-1.900-.1-1.900 0-3.200 1.200-3.200 3.300v1.900H8.600v2.600h2.200V20h2.500Z" /></svg>,
+  Facebook: <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path fill="var(--bui-background-secondary)" d="M13.300 20v-6.500h2.200l.3-2.600h-2.500V9.300c0-.7.200-1.200 1.300-1.200h1.300V5.800c-.2 0-1-.1-1.900-.1-1.900 0-3.200 1.200-3.200 3.300v1.900H8.600v2.600h2.200V20h2.500Z" /></svg>,
 };
 
 /** The sign-in sheet: an email, then the code that was sent to it, or one of three services. */
@@ -80,41 +82,22 @@ export function LoginDialog({ open, onClose }) {
 
 function Account({ onLogin }) {
   const store = useStore();
-  const { currency, language, open, sheets } = usePrefs();
+  const prefs = usePrefs();
   const [menu, setMenu] = useState(false);
   const timer = useRef(null);
   if (!store.user) return <Button variant="secondary" size="md" textSize={14} label="Log in" onClick={onLogin} />;
-  // the profile menu opens on hover (and on a click) with the rows of the account list of the phone
+  // the profile popup opens on hover (and on a click); it is the same menu as the account screen of a phone and the left column of the account page
   const hover = (on) => { clearTimeout(timer.current); timer.current = setTimeout(() => setMenu(on), on ? 0 : 160); };
-  const choose = (v) => {
-    if (v === 'logout') { store.logout(); go('/'); } else if (v === 'currency' || v === 'language') open(v); else if (v === 'support') go('/info/contact'); else go(`/account?tab=${v}`);
-  };
   return (
     <>
-      <Dropdown
-        label="Profile"
-        placement="bottom-end"
-        selectable={false}
-        open={menu}
-        onOpenChange={setMenu}
-        onMouseEnter={() => hover(true)}
-        onMouseLeave={() => hover(false)}
-        trigger={<IconButton variant="ghost" label="Profile" tooltip={false} icon={<Icon name="User01" size={24} />} />}
-        value={null}
-        options={[
-          { value: 'orders', label: 'My orders', icon: <Icon name="ShoppingBag01" size={20} /> },
-          { value: 'wishlist', label: 'Favorites', icon: <Icon name="Heart" size={20} /> },
-          { value: 'settings', label: 'Settings', icon: <Icon name="Settings01" size={20} /> },
-          { type: 'divider' },
-          { value: 'currency', label: 'Currency', details: currency, icon: <Icon name="CoinsHand" size={20} /> },
-          { value: 'language', label: 'Language', details: language, icon: <Icon name="Globe01" size={20} /> },
-          { value: 'support', label: 'Support', icon: <Icon name="MessageChatCircle" size={20} /> },
-          { type: 'divider' },
-          { value: 'logout', label: 'Log out', icon: <Icon name="LogOut01" size={20} /> },
-        ]}
-        onValueChange={choose}
-      />
-      {sheets}
+      <Popover open={menu} onOpenChange={(o) => { clearTimeout(timer.current); setMenu(o); }} placement="bottom-end" label="Profile" panelClassName="og-acc__pop" trigger={(props) => (
+        <IconButton {...props} variant="ghost" label="Profile" tooltip={false} icon={<Icon name="User01" size={24} />} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)} />
+      )}>
+        <div onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)} data-test-id="profile-popup">
+          <AccountMenu prefs={prefs} hide={['wallet']} onPick={() => setMenu(false)} />
+        </div>
+      </Popover>
+      {prefs.sheets}
     </>
   );
 }
@@ -135,19 +118,9 @@ function CatalogButton({ open, onToggle }) {
   return <Button variant="secondary" size="md" textSize={14} icon={<MenuMorph open={open} />} label="Catalog" aria-expanded={open} aria-controls="og-catalog-modal" onClick={onToggle} />;
 }
 
-export function Search({ query }) {
-  const [q, setQ] = useState(query || '');
-  return (
-    <form className="og-search" role="search" onSubmit={(e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(q)}`); }}>
-      <TextInput type="search" size="sm" label="Search" value={q} onChange={(e) => setQ(e.target.value)} />
-    </form>
-  );
-}
-
 export function Header({ route, onLogin }) {
   const store = useStore();
   const [catalog, setCatalog] = useState(false);
-  const [cart, setCart] = useState(false);
   // the panel closes when the page changes and on Escape
   useEffect(() => { setCatalog(false); }, [route.path, route.query.s, route.query.c]);
   useEffect(() => {
@@ -169,19 +142,22 @@ export function Header({ route, onLogin }) {
           <ControlRow className="og-find">
             <CatalogButton open={catalog} onToggle={() => setCatalog((o) => !o)} />
             <Search query={route.query.q} />
-          </ControlRow>
-          <ControlRow className="og-actions" gap={1}>
-            {store.user && <IconButton variant="ghost" label="My orders" icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/account?tab=orders')} />}
-            <span title="Favorites"><IconButton variant="ghost" label="Favorites" icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} /></span>
+            {store.user && <WalletButton />}
+            <ControlRow className="og-actions" gap={1}>
+            {store.user && <IconButton variant="ghost" label="My orders" icon={<Icon name="ShoppingBag01" size={24} />} onClick={() => go('/orders')} />}
+            <span title="Favorites" style={{ position: 'relative', display: 'inline-flex' }}>
+              <IconButton variant="ghost" label={store.wishlist.length ? `Favorites, ${store.wishlist.length} items` : 'Favorites'} icon={<Icon name="Heart" size={24} />} onClick={() => go('/account?tab=wishlist')} />
+              {store.wishlist.length > 0 && <span style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}><Badge type="counter" variant="primary" size="sm" label={store.wishlist.length} /></span>}
+            </span>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
-              <IconButton variant="ghost" label={`Cart, ${store.count} items`} icon={<Icon name="ShoppingCart01" size={24} />} onClick={() => setCart(true)} />
-              {store.count > 0 && <span style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}><Badge type="counter" variant="info" size="sm" label={store.count} /></span>}
+              <IconButton variant="ghost" label={`Cart, ${store.count} items`} icon={<Icon name="ShoppingCart01" size={24} />} onClick={openMiniCart} />
+              {store.count > 0 && <span style={{ position: 'absolute', top: 2, right: 2, pointerEvents: 'none' }}><Badge type="counter" variant="critical" size="sm" label={store.count} /></span>}
             </span>
             <Account onLogin={onLogin} />
+            </ControlRow>
           </ControlRow>
         </div>
       </div>
-      <CartDrawer open={cart} onClose={() => setCart(false)} />
       {catalog && (
         <>
           <div id="og-catalog-modal" className="og-catalog-modal" role="dialog" aria-label="Catalog">
@@ -212,24 +188,22 @@ export function MobileHeader({ route, onLogin }) {
 
 export function MobileBar({ route }) {
   const store = useStore();
-  // the bottom bar keeps its own floating and glass unless the Theme page hands it back to the theme
-  const own = document.documentElement.dataset.ogBottombar !== 'theme';
+  // the badge of the favorites is white (primary), not red: it is drawn here, in the icon, in the place of the badge of the bar
+  const wishBadge = store.wishlist.length > 0 && <Badge type="counter" variant="primary" size="sm" label={store.wishlist.length} className="bui-bottombar__badge" />;
   const first = route.parts[0] || 'home';
-  const value = first === 'account' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['catalog', 'games', 'offer'].includes(first) ? 'catalog' : 'home';
+  const value = first === 'account' || first === 'orders' || first === 'order' ? (route.query.tab === 'wishlist' ? 'favorites' : 'account') : ['home', 'cart'].includes(first) ? first : ['catalog', 'games', 'offer'].includes(first) ? 'catalog' : 'home';
   const path = { home: '/', catalog: '/catalog', favorites: '/account?tab=wishlist', cart: '/cart', account: '/account' };
   return (
     <div className="og-bottom">
       <BottomBar
         label="Main"
         showLabels={false}
-        floating={own || undefined}
-        glass={own || undefined}
         value={value}
         onValueChange={(v) => go(path[v])}
         items={[
           { value: 'home', label: 'Home', icon: <Icon name="Home01" size={24} />, activeIcon: <Icon name="Home01" size={24} filled /> },
           { value: 'catalog', label: 'Catalog', icon: <Icon name="Menu02" size={24} />, activeIcon: <Icon name="Menu02" size={24} filled /> },
-          { value: 'favorites', label: 'Favorites', icon: <Icon name="Heart" size={24} />, activeIcon: <Icon name="Heart" size={24} filled />, badge: store.wishlist.length || undefined },
+          { value: 'favorites', label: 'Favorites', icon: <>{<Icon name="Heart" size={24} />}{wishBadge}</>, activeIcon: <>{<Icon name="Heart" size={24} filled />}{wishBadge}</> },
           { value: 'cart', label: 'Cart', icon: <Icon name="ShoppingCart01" size={24} />, activeIcon: <Icon name="ShoppingCart01" size={24} filled />, badge: store.count || undefined },
           { value: 'account', label: 'Account', icon: <Icon name="User01" size={24} />, activeIcon: <Icon name="User01" size={24} filled /> },
         ]}
@@ -261,13 +235,13 @@ export function Footer() {
       <div className="og-wrap og-stack og-stack--lg">
         <PaymentLogos items={PAY_MAIN} />
         <Divider />
-        <div className="og-row og-row--between">
+        <div className="og-row og-row--between og-footer__brand">
           <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
-            <filter id="og-tint" colorInterpolationFilters="sRGB"><feFlood style={{ floodColor: 'var(--baseui-text-and-icon-secondary)' }} /><feComposite in2="SourceAlpha" operator="in" /></filter>
+            <filter id="og-tint" colorInterpolationFilters="sRGB"><feFlood style={{ floodColor: 'var(--bui-text-and-icon-secondary)' }} /><feComposite in2="SourceAlpha" operator="in" /></filter>
           </svg>
           <img className="og-footer__logo" src={LOGO_FULL} alt="Overgear" />
           <ul className="og-social" aria-label="Social networks">
-            {SOCIAL.map(([n, label, url, icon]) => <li key={n}><IconButton variant="secondary" size="sm" label={label} icon={icon} href={url} target="_blank" rel="noreferrer" /></li>)}
+            {SOCIAL.map(([n, label, url, icon]) => <li key={n}><IconButton variant="secondary" size="sm" tooltip={false} label={label} icon={icon} href={url} target="_blank" rel="noreferrer" /></li>)}
           </ul>
         </div>
         <div className="og-footer__cols">

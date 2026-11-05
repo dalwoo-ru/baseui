@@ -8,13 +8,15 @@ import { Card } from '../../src/components/Card.jsx';
 import { TextInput } from '../../src/components/TextInput.jsx';
 import { Slider } from '../../src/components/Slider.jsx';
 import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
+import { TokenGroup } from '../../src/components/TokenGroup.jsx';
 import { Tabs } from '../../src/components/Tabs.jsx';
-import { Switch } from '../../src/components/Switch.jsx';
+import { Selector } from '../../src/components/Selector.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../../site/theme.js';
-import { COOKIE, LOCAL_DEFAULT, TINT_DEFAULT, FONT_SETS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
+import { AUDIENCES, AUDIENCE_DEFAULT, audienceOf } from '../audience.js';
+import { COOKIE, TINT_DEFAULT, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
 
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
-const START = { ...DEFAULT, motion: 'enhanced', tint: TINT_DEFAULT, fonts: FONTS_DEFAULT, local: { ...LOCAL_DEFAULT } };
+const START = { ...DEFAULT, motion: 'enhanced', tint: TINT_DEFAULT, fonts: FONTS_DEFAULT, audience: AUDIENCE_DEFAULT };
 const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
 
 function Row({ title, hint, children }) {
@@ -32,8 +34,6 @@ function Row({ title, hint, children }) {
 export function Theme() {
   const [theme, setTheme] = useState(() => loadTheme(COOKIE));
   const set = (patch) => setTheme((t) => ({ ...t, ...patch }));
-  const local = { ...LOCAL_DEFAULT, ...theme.local };
-  const setLocal = (patch) => set({ local: { ...local, ...patch } });
   const onOff = (v) => (v ? 'on' : 'off');
   useEffect(() => {
     applyOvergearTheme(theme);
@@ -47,8 +47,8 @@ export function Theme() {
           <p className="ov-note">They apply at once to this showcase and to the example, and are kept on this device. The documentation site has its own theme</p>
         </div>
         <div className="ov-settings">
-          <Row title="Fonts" hint="A font set is the heading font, the text font and their tracking together. Apfel Grotezk is the font of this showcase; Overgear.com is the set of the live site: TT Interphases Pro, linked from the overgear repository">
-            <SegmentedControl label="Fonts" items={FONT_SETS.map(([value, label]) => ({ value, label }))} value={theme.fonts === 'site' ? 'site' : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
+          <Row title="Font" hint="The heading font and the text font together. TT Interphases Pro is the font of the live site (linked from the overgear repository) and comes first; the rest are in alphabetical order: Apfel Grotezk, the font of this showcase, and the sans-serif fonts of the catalogue uncut.wtf that are under the SIL OFL (some are in this repository, some are loaded from Fontsource when chosen)">
+            <Selector label="Font" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or pills">
             <SegmentedControl label="Shape" items={seg(['rounded', 'circle'])} value={theme.shape} onValueChange={(shape) => set({ shape })} />
@@ -59,35 +59,28 @@ export function Theme() {
           <Row title="Animation" hint="Off: nothing moves. Basic: simple transitions. Enhanced: highlights slide, menus grow from their trigger">
             <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
           </Row>
-          <Row title="Floating" hint="Bars and dialogs float as separate rounded pieces over a gradient. It is the theme setting: it reaches every element that has no setting of its own">
-            <SegmentedControl label="Floating" items={seg(['off', 'on'])} value={onOff(theme.floating === true)} onValueChange={(v) => set({ floating: v === 'on' })} />
-          </Row>
-          <Row title="Glass" hint="Translucent surfaces that blur what is behind them. It is the theme setting: menus, popovers, dialogs, toasts and bars follow it">
-            <SegmentedControl label="Glass" items={seg(['off', 'on'])} value={onOff(theme.glass === true)} onValueChange={(v) => set({ glass: v === 'on' })} />
-          </Row>
           <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
             <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
           </Row>
-          <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme">
-            <SegmentedControl label="Brand" items={seg(['default', 'blue', 'green', 'orange'])} value={['default', 'blue', 'green', 'orange'].includes(theme.brand) ? theme.brand : 'default'} onValueChange={(brand) => set({ brand })} />
+          <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme. Custom takes any color">
+            <TokenGroup aria-label="Brand" options={seg(BRAND_OPTIONS)} value={[BRAND_OPTIONS.includes(theme.brand) ? theme.brand : 'default']} onValueChange={(v) => v[0] && set({ brand: v[0] })} />
           </Row>
+          {theme.brand === 'custom' && (
+            <Row title="Brand color" hint="Your own color for the brand: primary buttons and the current step">
+              <TextInput type="color" label="Brand color" value={theme.brandColor || DEFAULT.brandColor} onChange={(e) => set({ brandColor: e.target.value })} />
+            </Row>
+          )}
         </div>
         <ButtonGroup><Button variant="secondary" label="Reset" onClick={() => setTheme({ ...START })} /></ButtonGroup>
       </section>
       <section className="ov-section">
         <div className="ov-section__head">
-          <h3 className="ov-h2">Elements with settings of their own</h3>
-          <p className="ov-note">These elements keep their own floating, glass and blur whatever the theme says. Switch one off and it follows the theme settings above</p>
+          <h3 className="ov-h2">Audience</h3>
+          <p className="ov-note">Who the home page of the example is made for. The game of the audience leads: its tile is the first and its products come first in the listing; the other games follow as usual. The example reads it when it opens</p>
         </div>
         <div className="ov-settings">
-          <Row title="Bottom bar" hint="Floating, with glass: separate rounded pieces over a blurred gradient">
-            <Switch label="Own settings" checked={local.bottombar} onCheckedChange={(bottombar) => setLocal({ bottombar })} />
-          </Row>
-          <Row title="Dropdowns" hint="Glass: the menus of dropdowns are translucent and blurred">
-            <Switch label="Own settings" checked={local.dropdowns} onCheckedChange={(dropdowns) => setLocal({ dropdowns })} />
-          </Row>
-          <Row title="Header" hint="Blur: the page fades out and blurs under the header as it scrolls, on a desktop and on a phone. Off, the header is solid unless the theme glass is on">
-            <Switch label="Own settings" checked={local.header} onCheckedChange={(header) => setLocal({ header })} />
+          <Row title="Audience" hint="All players is the example as it is. World of Warcraft and the three games with the most content now are audiences of their own: a player of Diablo 4 has Diablo 4 first, a player of World of Warcraft has World of Warcraft first">
+            <Selector label="Audience" options={AUDIENCES.map(([value, label]) => ({ value, label }))} value={audienceOf(theme)} onValueChange={(audience) => set({ audience })} />
           </Row>
         </div>
       </section>
