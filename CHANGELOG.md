@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer on a phone: a back button instead of the crumbs
+
+- On a phone the breadcrumbs of the offer are hidden; the row of categories starts with a back button (an icon on a secondary background). `CategoryBar` takes `start`, something before the first toggle.
+
 ## Offer: 4px more between the crumbs and the categories
 
 - The crumbs and the row of categories are 20px apart on a desktop (16) and 12px on a phone (8).

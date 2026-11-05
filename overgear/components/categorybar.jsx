@@ -7,11 +7,12 @@ import { Bleed } from '../../src/components/Layout.jsx';
 
 /**
  * `items`: [{ id, label, children?: string[] }]; `value`: the id of the current category; `onSelect(id)`: a category (or one of its kinds) is chosen.
- * `size`: the size of the toggles (`sm` to fit more of them in one line). `scroll`: on a phone the row scrolls sideways as a whole, to the edges of the screen.
+ * `start`: something before the first toggle (a back button on a phone). `size`: the size of the toggles (`sm` to fit more of them in one line). `scroll`: on a phone the row scrolls sideways as a whole, to the edges of the screen.
  */
-export function CategoryBar({ items, value, onSelect, scroll = false, size = 'md', label = 'Categories' }) {
+export function CategoryBar({ items, value, onSelect, scroll = false, size = 'md', start, label = 'Categories' }) {
   const row = (
     <ul className="og-catbar" aria-label={label}>
+      {start && <li>{start}</li>}
       {items.map((it) => (
         <li key={it.id}>
           {it.children?.length ? (

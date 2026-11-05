@@ -1,6 +1,6 @@
 import { useState, useEffect } from '../../src/react.js';
 import { Skeleton } from '../../src/components/Skeleton.jsx';
-import { Button } from '../../src/components/Button.jsx';
+import { Button, IconButton } from '../../src/components/Button.jsx';
 import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { TokenGroup } from '../../src/components/TokenGroup.jsx';
@@ -171,8 +171,8 @@ export function Offer({ id }) {
     <Page crumbs>
       <div className="og-stack og-stack--lg">
       <div className="og-stack og-stack--related og-catgap">
-      <Breadcrumbs items={crumbs} />
-      <GameCategories game={game} value={offer.service} mobile={mobile} />
+      {!mobile && <Breadcrumbs items={crumbs} />}
+      <GameCategories game={game} value={offer.service} mobile={mobile} start={mobile ? <IconButton variant="secondary" size="xsm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} /> : undefined} />
       </div>
       {mobile && head}
         <div className="og-split og-split--right">

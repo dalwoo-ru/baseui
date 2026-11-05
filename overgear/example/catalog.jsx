@@ -19,10 +19,10 @@ import { GAMES, EMOJI, catalogOf, gameOf } from './data.js';
 import { Page, CategoryBar } from './ui.jsx';
 
 /** The categories of a game as the row over the page (the offer, the listing of the game): the quick ones, then each group; a group with kinds opens a menu. `value`: the id of the current one. */
-export function GameCategories({ game, value, mobile }) {
+export function GameCategories({ game, value, mobile, start }) {
   const catalog = catalogOf(game);
   const items = [...catalog.quick.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i).map((q) => ({ id: q.id, label: q.label })), ...catalog.groups.map((g) => ({ id: g.id, label: g.label, children: g.items }))];
-  return <CategoryBar items={items} value={value} onSelect={(id) => openKind(game, id)} scroll={mobile} size="sm" />;
+  return <CategoryBar items={items} value={value} onSelect={(id) => openKind(game, id)} scroll={mobile} size="sm" start={start} />;
 }
 
 /** The games of the shop on a phone: the left column of the catalog of a desktop, as a page. A game opens its kinds of offers (CatalogGame). */
