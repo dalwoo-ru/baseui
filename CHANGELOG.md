@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the custom offer block
+
+- The button is `md` (was `lg`) and starts at the left edge of the words; on a desktop the note about the reply time is at the right of it, on a phone under it.
+
 ## Offer: the reviews
 
 - The avatar of a review is inside its card (before the name and the stars).

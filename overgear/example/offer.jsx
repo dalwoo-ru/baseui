@@ -251,7 +251,7 @@ export function Offer({ id }) {
                   <p className="og-text">If you can't find what you need, let's customize! Click to create your perfect offer now</p>
                 </div>
                 <div className="og-stack og-stack--close og-custom__act">
-                  <Button variant="primary" size="lg" label="Request custom offer" onClick={() => go('/info/contact')} />
+                  <Button variant="primary" size="md" label="Request custom offer" onClick={() => go('/info/contact')} />
                   <span className="og-meta og-custom__reply"><Icon name="Clock" size={16} /><b>2 minutes</b> is our usual reply time</span>
                 </div>
               </div>
