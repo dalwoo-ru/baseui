@@ -500,14 +500,10 @@ a { color: inherit; }
 
 /* the result of a payment: a standalone page with a slim top bar and one block in the middle */
 .og-result { min-height: 100vh; display: flex; flex-direction: column; }
-.og-result__top { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-4); border-bottom: 1px solid var(--bui-border-primary); width: 100%; box-sizing: border-box; }
+.og-result > .og-wrap { width: 100%; box-sizing: border-box; }   /* the top is as wide as the checkout one */
 .og-result__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--bui-spacing-6); padding: var(--bui-spacing-8) var(--bui-spacing-4); }
 .og-result__block { display: flex; flex-direction: column; align-items: center; gap: var(--bui-spacing-4); width: min(540px, 100%); }
 .og-result__block .bui-status { width: 100%; }
-.og-result__overline { display: block; margin-bottom: var(--bui-spacing-3); font: var(--bui-typography-text-12-bold, var(--bui-typography-text-12-semi-bold)); letter-spacing: 0.08em; text-transform: uppercase; }
-.og-result__overline--success { color: var(--bui-extensions-text-and-icon-success, var(--bui-text-and-icon-primary)); }
-.og-result__overline--error { color: var(--bui-extensions-text-and-icon-critical, var(--bui-text-and-icon-primary)); }
-.og-result__overline--warning { color: var(--bui-extensions-text-and-icon-warning, var(--bui-text-and-icon-primary)); }
 .og-result__spin { position: relative; display: inline-grid; place-items: center; }
 .og-result__spin .bui-spinner { position: absolute; inset: -14px; margin: auto; }
 /* the page of an order */

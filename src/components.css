@@ -1845,10 +1845,10 @@
   display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: var(--bui-spacing-4);
   border-radius: var(--bui-radius-full); background: var(--bui-background-secondary); color: var(--bui-text-and-icon-primary);
 }
-.bui-status__icon--accent { background: var(--bui-extensions-background-light-accent); }
-.bui-status__icon--success { background: var(--bui-extensions-background-light-success); }
-.bui-status__icon--warning { background: var(--bui-extensions-background-light-warning); }
-.bui-status__icon--error { background: var(--bui-extensions-background-light-critical); }
+.bui-status__icon--accent { background: var(--bui-extensions-background-light-accent); color: var(--bui-text-and-icon-accent); }   /* the icon has the color of its status */
+.bui-status__icon--success { background: var(--bui-extensions-background-light-success); color: var(--bui-extensions-text-and-icon-success); }
+.bui-status__icon--warning { background: var(--bui-extensions-background-light-warning); color: var(--bui-extensions-text-and-icon-warning); }
+.bui-status__icon--error { background: var(--bui-extensions-background-light-critical); color: var(--bui-extensions-text-and-icon-critical); }
 .bui-status__title { font: var(--bui-typography-header-20); color: var(--bui-text-and-icon-primary); }
 .bui-status__text { margin: 0; max-width: 420px; font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-primary); }
 .bui-status__action { margin-top: var(--bui-spacing-3); }

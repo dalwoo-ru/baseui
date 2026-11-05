@@ -321,13 +321,13 @@ export const askTrustpilot = (rate) => rate === PERFECT_RATE;
 export const resultView = (result, { single = false, joinedDiscord = true } = {}) => {
   const discord = result === 'success' && !joinedDiscord;
   const R = {
-    success: { overline: 'payment completed', title: single ? 'Order is placed' : 'Orders are Placed', text: 'You have successfully placed your order.' },
-    error: { overline: 'payment failed', title: 'Something went wrong', text: 'Please try a different payment method.' },
-    warning: { overline: 'payment failed', title: 'Something went wrong', text: 'Please try a different payment method.' },
-    check: { overline: 'HOLD ON FOR A FEW MOMENTS', title: single ? 'We\'re verifying your payment' : 'Verifying your payment...', text: 'Please allow the payment provider some time to confirm your payment. It usually takes no more than 3 minutes.\n\nIn rare cases, it may take up to 15 min for them to confirm. If you experience a longer delay, please contact Overgear Support.' },
+    success: { title: single ? 'Order is placed' : 'Orders are Placed', text: 'You have successfully placed your order.' },
+    error: { title: 'Something went wrong', text: 'Please try a different payment method.' },
+    warning: { title: 'Something went wrong', text: 'Please try a different payment method.' },
+    check: { title: single ? 'We\'re verifying your payment' : 'Verifying your payment...', text: 'Please allow the payment provider some time to confirm your payment. It usually takes no more than 3 minutes.\n\nIn rare cases, it may take up to 15 min for them to confirm. If you experience a longer delay, please contact Overgear Support.' },
   }[result] || null;
   if (!R) return null;
-  const view = { status: result, overline: R.overline, title: R.title, text: noFinalPeriod(R.text), note: '', buttons: [] };
+  const view = { status: result, title: R.title, text: noFinalPeriod(R.text), note: '', buttons: [] };
   if (discord) {
     view.title = 'Thank you for your order!';
     view.text = 'Please join our Discord server for faster communication with our team and get access to secret deals available to our Discord members only!';

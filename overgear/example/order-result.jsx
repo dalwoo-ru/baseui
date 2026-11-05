@@ -4,14 +4,16 @@
 //   error / warning   the payment did not go through: try again, or back to the shop
 // The words and the rules are in order-core.js (resultView); this file draws them.
 import { useEffect, useRef } from '../../src/react.js';
-import { Button } from '../../src/components/Button.jsx';
+import { Button, IconButton } from '../../src/components/Button.jsx';
 import { ButtonGroup } from '../../src/components/ButtonGroup.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { Spinner } from '../../src/components/Spinner.jsx';
 import { Status } from '../../src/components/Status.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
-import { go, goReplace, href } from './util.js';
+import { Divider } from '../../src/components/Divider.jsx';
+import { Navbar } from '../../src/components/MobileNavigation.jsx';
+import { go, goReplace, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { resultView, POLL_MS } from './order-core.js';
 
@@ -72,7 +74,7 @@ export function CheckoutResult({ result, orderLink, transaction }) {
         <Status
           status={TONE[result]}
           icon={result === 'check' ? <span className="og-result__spin"><Icon name="Clock" size={28} /><Spinner size={56} aria-label="Verifying the payment" /></span> : <Icon name={ICONS[result]} size={28} />}
-          title={<><span className={`og-result__overline og-result__overline--${TONE[result]}`}>{view.overline}</span>{view.title}</>}
+          title={view.title}
           description={view.text}
           action={buttons}
         />
@@ -82,15 +84,22 @@ export function CheckoutResult({ result, orderLink, transaction }) {
   );
 }
 
-/** The standalone chrome of the result pages: the logo and "Contact Support", and the block in the middle. */
+/** The standalone chrome of the result pages, the top as the checkout has it (the back button and the logo over a line; a phone has the bar with back), and the block in the middle. */
 function ResultShell({ children }) {
-  const { toast } = useToast();
+  const mobile = useMedia('(max-width: 767px)');
   return (
     <div className="og-result" data-test-id="checkout-result-page">
-      <div className="og-result__top og-wrap">
-        <a href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
-        <Button variant="ghost" label="Contact Support" icon={<Icon name="MessageChatCircle" size={20} />} onClick={() => toast({ message: 'The support chat opens here' })} />
-      </div>
+      {mobile ? (
+        <Navbar title="Secure Checkout" onBack={() => window.history.back()} />
+      ) : (
+        <>
+          <div className="og-wrap og-checkout__top">
+            <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} />
+            <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
+          </div>
+          <Divider />
+        </>
+      )}
       <div className="og-result__main">{children}</div>
     </div>
   );

@@ -1,5 +1,10 @@
 # Changelog
 
+## Status: the icon has the color of its status; the payment result page
+
+- `Status`: the icon of `accent`, `success`, `warning` and `error` is in the color of the status (it was white on a colored circle), for every use of the component.
+- The result page of a payment: the top is the checkout one (the back button and the logo over a line; a phone has the bar with back, as in the checkout); no small caption in capitals over the title in any state (`resultView` has no `overline`): the icon, the title and the text.
+
 ## Overgear checkout: pay with OG Coins
 
 - The checkout has a card "Use X OG Coins" with a switch before the promo code (`CoinsCard`). X is `coinsLimit`: 15% of the lines without a sale, none with a promo code, never more than the wallet; the card is not there when it is 0. On: a row "OG Coins" in the summary, the amount to pay falls, and the payment takes the coins from the wallet (the cashback is paid on what was paid).
