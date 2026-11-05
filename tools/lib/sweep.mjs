@@ -4,7 +4,13 @@
 export async function launch() {
   let chromium;
   try { ({ chromium } = await import('playwright')); } catch { throw new Error('Playwright is not installed: npm i -D playwright'); }
-  return chromium.launch();
+  try { return await chromium.launch(); } catch (error) {
+    // a Playwright newer than the browsers installed on the machine does not find its own: use the system Chromium when there is one
+    const system = process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium';
+    const { existsSync } = await import('node:fs');
+    if (existsSync(system)) return chromium.launch({ executablePath: system, args: ['--no-sandbox'] });
+    throw error;
+  }
 }
 
 /** How many pages a check opens at a time: CHECK_CONCURRENCY, or 4 (the container has 4 cores; more makes each page slower, not the whole faster). */

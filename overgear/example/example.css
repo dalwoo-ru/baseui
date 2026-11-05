@@ -505,7 +505,7 @@ a { color: inherit; }
 .og-result__spin { position: relative; display: inline-grid; place-items: center; }
 .og-result__spin .bui-spinner { position: absolute; inset: -14px; margin: auto; }
 /* the page of an order */
-.og-order { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--bui-spacing-6); align-items: start; }
+.og-order { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: var(--bui-spacing-6); align-items: start; }
 .og-ostatus { overflow: hidden; }
 .og-ostatus__head { padding: var(--bui-spacing-4) var(--bui-spacing-8) var(--bui-spacing-6); align-items: center; text-align: center; }   /* no tint: the tracker, then the status and its words, centered */
 .og-ostatus__head .og-stack { align-items: center; }

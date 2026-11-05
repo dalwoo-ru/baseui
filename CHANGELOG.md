@@ -1,5 +1,12 @@
 # Changelog
 
+## Overgear: a wider chat column
+
+- The right column of the order page on a desktop (the Discord panel and the chat) is 480px wide (it was 360).
+- The harness of the browser checks (`tools/lib/sweep.mjs`) uses the Chromium of the machine (`/opt/pw-browsers/chromium`, or `CHROMIUM_PATH`) when the browser of its own Playwright is not installed, so `npm run verify` runs here.
+
+Tier T1 (one page of the example): the plan passed in 15s (the unit tests of Overgear, the types, the spacing check); looked at the page of a done order at 1440px.
+
 ## Overgear: the order page columns, the buttons of the status block
 
 - **The page of an order on a desktop:** the status, the delivery details and the info of the order are in the left column, the Discord panel and the chat with the seller in the right one (they were the other way round). The right column is no longer sticky (it holds the chat, which can be taller than the screen). On a phone nothing changes: the tabs Status (with the info) and Chat.
