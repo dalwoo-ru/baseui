@@ -1,5 +1,10 @@
 # Changelog
 
+## Offer and snippet: small spaces
+
+- The raid slot: "8 spots left in this run" is at the right of the title, the same size, secondary and regular.
+- The title of a page with a picture is 2px lower than the top of the picture; the snippet has 2px more between the points and the line under them.
+
 ## The surface token of the dark theme is lighter
 
 - `extensions-background-surface` (dark): `#232323` (was `#1b1b1b`), hover `#2b2b2b`; in the dark theme of Overgear `#171a3d` (was `#0b0d2b`), hover `#1e2247`. It is global: every card, popover and sheet that stands on the surface takes it.

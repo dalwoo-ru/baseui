@@ -180,7 +180,7 @@ export function Offer({ id }) {
                 <TokenGroup title="Boost method" options={MODES.map((m) => ({ value: m.value, label: <>{m.label}{m.note && <> <span className="og-pill__price">{m.note}</span></>}</> }))} value={[mode]} onValueChange={(v) => v[0] && setMode(v[0])} />
                 <CheckboxGroup title="Additional options" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: <span className="og-extra"><span>{e.label}</span>{e.was ? <span className="og-extra__price"><s>{money(e.was)}</s> <b>{money(e.price)}</b></span> : <span className="og-extra__price">{`+${money(e.price)}`}</span>}</span> }))} />
                 <div className="og-stack og-stack--tight" data-test-id="offer-slot">
-                  <TokenGroup title="Select raid slot" caption="8 spots left in this run">
+                  <TokenGroup title={<span className="og-slottitle">Select raid slot<span className="og-slottitle__note">8 spots left in this run</span></span>}>
                     {DAYS.map((d) => <Token key={d.value} pressed={!date && day === d.value} onPressedChange={() => { setDay(d.value); setDate(null); }}>{d.label}</Token>)}
                     <DatePicker appearance="token" label="Choose date" value={date} onValueChange={setDate} />
                   </TokenGroup>
