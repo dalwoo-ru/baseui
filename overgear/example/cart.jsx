@@ -11,7 +11,7 @@ import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { go, href, useMedia, useTitleUnderBar } from './util.js';
 import { useFieldErrors } from '../../src/use-field-errors.js';
-import { OrderHead, ItemLines, OrderSummary, PayBar, PayBarContent, PromoCard } from './order.jsx';
+import { OrderHead, ItemLines, OrderSummary, PayBar, PayBarContent, PromoCard, SupportButton, useSupportAction } from './order.jsx';
 import { Dialog } from '../../src/components/Dialog.jsx';
 import { money } from './data.js';
 import { ordersFromCart, outcomeOf } from './order-core.js';
@@ -133,6 +133,7 @@ export function Checkout() {
   const store = useStore();
   const [method, setMethod] = useState('card');
   const [more, setMore] = useState(false)
+  const support = useSupportAction();
   const [useCoins, setUseCoins] = useState(false);   // pay with the OG Coins of the wallet
   const scrolled = useTitleUnderBar('.og-order__title');   // the bar shows the title only once the heading of the page has scrolled under it
 
@@ -164,12 +165,13 @@ export function Checkout() {
   return (
     <div className="og-checkout">
       {mobile ? (
-        <Navbar title="Secure Checkout" titleVisible={scrolled} onBack={() => window.history.back()} />
+        <Navbar title="Secure Checkout" titleVisible={scrolled} onBack={() => window.history.back()} actions={[support]} />
       ) : (
         <>
           <div className="og-wrap og-checkout__top">
             <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} />
             <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
+            <SupportButton />
           </div>
           <Divider />
         </>

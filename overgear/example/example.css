@@ -396,6 +396,7 @@ a { color: inherit; }
 /* the checkout: a slim top bar, the order and the payment on the left, the summary on the right */
 .og-checkout { min-height: 100vh; display: flex; flex-direction: column; }
 .og-checkout__logo { display: inline-flex; }
+.og-checkout__support { margin-inline-start: auto; }   /* the support button is at the end of the top */
 /* the top of the checkout of a desktop: the button back and the logo in a row, a divider under it; the title is plain under the divider */
 .og-checkout__top { display: flex; align-items: center; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-4); }
 .og-checkout__head { padding-top: var(--bui-spacing-12); }

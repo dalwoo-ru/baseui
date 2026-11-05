@@ -15,6 +15,7 @@ import { Divider } from '../../src/components/Divider.jsx';
 import { Navbar } from '../../src/components/MobileNavigation.jsx';
 import { go, goReplace, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
+import { SupportButton, useSupportAction } from './order.jsx';
 import { resultView, POLL_MS } from './order-core.js';
 
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
@@ -87,15 +88,17 @@ export function CheckoutResult({ result, orderLink, transaction }) {
 /** The standalone chrome of the result pages, the top as the checkout has it (the back button and the logo over a line; a phone has the bar with back), and the block in the middle. */
 function ResultShell({ children }) {
   const mobile = useMedia('(max-width: 767px)');
+  const support = useSupportAction();
   return (
     <div className="og-result" data-test-id="checkout-result-page">
       {mobile ? (
-        <Navbar title="Secure Checkout" onBack={() => window.history.back()} />
+        <Navbar title="Secure Checkout" onBack={() => window.history.back()} actions={[support]} />
       ) : (
         <>
           <div className="og-wrap og-checkout__top">
             <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} />
             <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
+            <SupportButton />
           </div>
           <Divider />
         </>
