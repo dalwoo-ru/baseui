@@ -87,9 +87,9 @@ export function Offer({ id }) {
   const related = [...others].sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? b.sold - a.sold : 0));
   const [first, ...rest] = offer.bullets;
   // the selling points: separate tags on a surface, each as wide as its text (on a phone the row scrolls sideways)
-  // the tags of the tag bar: extra large (36px, a 20px icon) on a desktop, large on a phone
+  // the tags of the tag bar: extra large (36px, a 16px icon) on a desktop, large on a phone
   const tagSize = mobile ? 'lg' : 'xl';
-  const tagIcon = mobile ? 14 : 20;
+  const tagIcon = mobile ? 14 : 16;
   const usp = (
     <ul className="og-usp" data-test-id="offer-usp">
       {offer.badge && <li><Badge size={tagSize} variant={BADGE_VARIANT[offer.badge] || 'secondary'} icon={badgeIcon(offer.badge, tagIcon)} label={offer.badge} data-test-id="offer-badge" /></li>}

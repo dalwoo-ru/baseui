@@ -1,9 +1,15 @@
 # Changelog
 
+## Overgear: the line under the title of an offer is one line on a phone
+
+- "Excellent 4.9 out of 5 [Trustpilot] · 2.1K completed" is one line on a phone, as on a desktop (it had wrapped into five lines); a line that does not fit scrolls sideways to the edge of the screen and never wraps. The Trustpilot widget stays on one line (`nowrap`).
+
+
 ## Badge: xl is back; the snippets have medium badges
 
-- **Badge `xl` is back** (36px, a 20px icon, the corner 12px) and the **large badge is rounder less: 10px** (it was 12). The tag bar of the offer page is `xl` on a desktop and `lg` on a phone (with the icon of 20 and 14px).
+- **Badge `xl` is back** (36px, a 16px icon 6px from the text, the corner 12px) and the **large badge is rounder less: 10px** (it was 12). The tag bar of the offer page is `xl` on a desktop and `lg` on a phone (with the icon of 16 and 14px).
 - **The badges of the snippets are medium** (`md`, 22px, a 12px icon): the points (a check each) and the colored tag over the picture (8px from the top and the left, as before the last change).
+- **The tag over the picture of a snippet** has the corner of 12px (concentric with the 20px corner of the picture, 8px in; the radius check caught 10).
 - **Hot Offer has a flame** (the catalog of icons has none: a solid flame drawn for the example, in `badgeIcon` of `ui.jsx`).
 
 

@@ -176,7 +176,7 @@ export interface BadgeProps {
    */
   variant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical' | 'accent-light' | 'success-light' | 'warning-light' | 'critical-light';
   /**
-   * Badge height: 18, 22, 28 or 36px (the corner grows with it: 8, 10, 10 and 12px when rounded; the icon is 10, 12, 14 and 20px); the dot is 6, 8, 10 or 12px
+   * Badge height: 18, 22, 28 or 36px (the corner grows with it: 8, 10, 10 and 12px when rounded; the icon is 10, 12, 14 and 16px); the dot is 6, 8, 10 or 12px
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg' | 'xl';

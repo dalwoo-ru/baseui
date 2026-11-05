@@ -694,10 +694,10 @@ a { color: inherit; }
 /* the sign of a currency in the list of currencies: a round chip like the flag of a language */
 .og-cursign { display: inline-grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: var(--bui-radius-full); background: var(--bui-background-tertiary); color: var(--bui-text-and-icon-primary); font: var(--bui-typography-text-16-regular); font-weight: 700; line-height: 1; }
 
-/* the line under the title of an offer: on a phone the Trustpilot widget is the first line, the completed count and the favorites are the second (the line wraps, it does not scroll) */
-.og--mobile .og-offer-meta { flex-wrap: wrap; row-gap: var(--bui-spacing-2); }
-.og--mobile .og-offer-meta > .og-tpilot { flex-basis: 100%; }
-.og--mobile .og-offer-meta > .og-tpilot + .og-dot { display: none; }
+/* the line under the title of an offer (the Trustpilot widget, the completed count) is one line, as on a desktop: on a phone it scrolls sideways, out to the edge of the screen, and never wraps */
+.og--mobile .og-offer-meta { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline-end: calc(var(--bui-page-pad) * -1); padding-inline-end: var(--bui-page-pad); }
+.og--mobile .og-offer-meta::-webkit-scrollbar { display: none; }
+.og--mobile .og-offer-meta > * { flex: none; }
 
 /* the footer of a phone ends above the bottom bar of the tabs; a page without the tabs (an offer, the pages behind the account) has the usual padding (the pay bar keeps its own room) */
 .og--mobile:not(:has(.og-bottom)) .og-footer { padding-bottom: var(--bui-spacing-8); }

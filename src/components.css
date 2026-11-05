@@ -78,10 +78,10 @@
 }
 .bui-badge--sm { height: 18px; padding: 0 7px; gap: 3px; font: var(--bui-typography-text-12-regular); border-radius: var(--bui-radius-lg); }
 .bui-badge--lg { height: 28px; padding: 0 var(--bui-spacing-3); gap: var(--bui-spacing-1-5); font: var(--bui-typography-text-14-regular); border-radius: var(--bui-radius-custom-10); }
-.bui-badge--xl { height: 36px; padding: 0 var(--bui-spacing-3); gap: var(--bui-spacing-2); font: var(--bui-typography-text-14-regular); border-radius: var(--bui-radius-xl); }
+.bui-badge--xl { height: 36px; padding: 0 var(--bui-spacing-3); gap: var(--bui-spacing-1-5); font: var(--bui-typography-text-14-regular); border-radius: var(--bui-radius-xl); }
 .bui-badge--sm .bui-badge__icon { width: 10px; height: 10px; }
 .bui-badge--lg .bui-badge__icon { width: 14px; height: 14px; }
-.bui-badge--xl .bui-badge__icon { width: 20px; height: 20px; }
+.bui-badge--xl .bui-badge__icon { width: 16px; height: 16px; }
 /* the corners of a text badge follow its size (rounded); `pill` makes them fully round, and so do a counter and a dot, and the theme shape circle */
 .bui-badge--pill, .bui-badge--counter, .bui-badge--dot, [data-shape="circle"] .bui-badge { border-radius: var(--bui-radius-full); }
 .bui-badge__icon { display: inline-flex; flex: none; width: 12px; height: 12px; }
@@ -2938,6 +2938,7 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 /* the picture grows a little when the pointer is over the card (only where hover exists, and not with reduced motion) */
 .bui-product-card__art img { transition: transform var(--bui-duration-300) var(--bui-ease-out); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .bui-product-card:hover .bui-product-card__art img { transform: scale(1.06); } }
+.bui-product-card__badge .bui-badge { border-radius: var(--bui-radius-xl); }   /* concentric: the picture has a 20px corner and the badge stands 8px inside it (20 - 8) */
 .bui-product-card__badge { position: absolute; top: var(--bui-spacing-2); left: var(--bui-spacing-2); display: flex; }   /* 8px from the top and from the left; the heart at the right is 4px from the top and its middle is 20px down, the middle of the 22px badge is 19px */
 .bui-product-card__body { display: flex; flex-direction: column; gap: var(--bui-spacing-1); padding: var(--bui-spacing-1) var(--bui-spacing-1) var(--bui-spacing-2); min-width: 0; }
 .bui-product-card__eyebrow { font: var(--bui-typography-text-12-regular); color: var(--bui-text-and-icon-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
