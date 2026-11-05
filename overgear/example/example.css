@@ -764,3 +764,4 @@ a { color: inherit; }
 .og-line__was { font: var(--bui-typography-text-14-regular); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }
 .og-review__body .bui-skeleton { background: var(--bui-background-tertiary); }   /* a placeholder on the card of a review is a step lighter than the card */
+.og-review__head .bui-avatar { background: var(--bui-background-tertiary); }   /* the avatar is a step lighter than the card of the review, so it does not melt into it */

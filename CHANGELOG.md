@@ -6,7 +6,7 @@
 
 ## Offer: the reviews
 
-- The avatar of a review is inside its card (before the name and the stars).
+- The avatar of a review is inside its card (before the name and the stars), on a background a step lighter than the card.
 - "Show more reviews" shows four skeletons for a moment before the next reviews; when there are no more, the button reads "Read more reviews on Trustpilot" and opens the Trustpilot page of Overgear.
 
 ## The blue of the system is #534ff6
