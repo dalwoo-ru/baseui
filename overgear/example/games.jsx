@@ -30,7 +30,7 @@ import { useStore } from './store.jsx';
 export function Offers({ category = 'All games' }) {
   const [sort, setSort] = useState('popular');
   let list = OFFERS.filter((o) => category === 'All games' || gameOf(o.game)?.category === category);
-  list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
+  list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : b.reviews - a.reviews));
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games' }]} title="Offers of all the games" />
@@ -39,7 +39,7 @@ export function Offers({ category = 'All games' }) {
           <Bleed scroll className="og-chips">
             <TokenGroup size="sm" aria-label="Games" value={[category]} onValueChange={(v) => v.length && go(v[v.length - 1] === 'All games' ? '/games' : `/games?c=${encodeURIComponent(v[v.length - 1])}`)} options={CATEGORIES.map((c) => ({ value: c, label: c === 'All games' ? 'All offers' : c }))} />
           </Bleed>
-            <SortChip value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
+            <SortChip value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another group of games" />}
       </div>
@@ -79,7 +79,7 @@ export function Game({ slug, service = 'hot' }) {
     );
   }
   let list = OFFERS.filter((o) => service === 'hot' ? !!o.badge : o.service === service);
-  list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : sort === 'rating' ? b.rating - a.rating : b.reviews - a.reviews));
+  list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : b.reviews - a.reviews));
   return (
     <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
@@ -89,7 +89,7 @@ export function Game({ slug, service = 'hot' }) {
           <Bleed scroll className="og-chips">
             <TokenGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
           </Bleed>
-            <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }, { value: 'rating', label: 'Rating' }]} />
+            <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another type" />}
         </div>

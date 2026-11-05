@@ -281,7 +281,8 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-trust--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bui-rel-related) var(--bui-rel-group); }   /* the promises of the offer: two columns on a desktop, one on a phone */
 .og-trust li { display: flex; gap: var(--bui-spacing-3); align-items: flex-start; }
 .og-trust svg, .og-trust img { flex: none; }   /* the icons of the trust block are white (the primary color) */
-.og-trust__title { margin: 0; font: var(--bui-typography-text-14-semi-bold); color: var(--bui-text-and-icon-primary); }
+.og-trust .og-meta { font: var(--bui-typography-text-16-regular); }   /* the line under a promise is as large as the title of it */
+.og-trust__title { margin: 0; font: var(--bui-typography-text-16-semi-bold); color: var(--bui-text-and-icon-primary); }
 .og-art__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* the rating: one star the size of the text, 4px before the number; the count of ratings is beside the number */
@@ -634,7 +635,7 @@ a { color: inherit; }
 .og-usp { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-primary); }
 .og-wishlink { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); padding: 0; border: 0; background: none; cursor: pointer; font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-primary); }   /* the heart and the words: a link of the row of information, in its type */
 .og-wishlink:hover span { text-decoration: underline; }
-.og-offer-meta { gap: var(--bui-spacing-2); padding-top: 2px; }   /* 2px lower than the title block would put it */   /* the dots between the facts sit 8 from each of them */
+.og-offer-meta { gap: var(--bui-spacing-2); padding-top: 4px; }   /* 4px lower than the title block would put it */   /* the dots between the facts sit 8 from each of them */
 .og-dot { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }
 .og-wishlink:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: 2px; border-radius: var(--bui-radius-sm); }
 .og--mobile .og-usp { flex-wrap: nowrap; width: max-content; }
@@ -756,6 +757,6 @@ a { color: inherit; }
 /* the sale: the price before it is crossed out and quiet (the card is a baseui part), the line of the offer page has the percent, the old price and the saving, the lines of the cart and the summary have the old price and the discount */
 .og-sale { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: wrap; font: var(--bui-typography-text-16-regular); }
 .og-sale s, .og-line__was { color: var(--bui-text-and-icon-secondary); }
-.og-sale s, .og-sale span { font: var(--bui-typography-text-16-regular); }   /* the old price and the saving are one size */
+.og-sale s, .og-sale span { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-typography-text-14-regular); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }

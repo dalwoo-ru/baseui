@@ -113,12 +113,13 @@ export function Offer({ id }) {
             <div className="og-pricerow">
               <p className="og-price og-price--lg">{money(unit)}</p>
               <CashbackTag size="md" label={`Cashback ${CASHBACK}%`} />
-              <span className="og-pricerow__wish"><WishButton id={offer.id} /></span>
+              <span className="og-pricerow__wish"><WishButton id={offer.id} variant="secondary" /></span>
             </div>
             {sale && (
               <p className="og-sale" data-test-id="offer-sale">
-                <s className="bui-strike">{money(wasPrice(unit, sale.percent))}</s>
                 <Badge size="md" variant="success-light" label={`−${sale.percent}%`} />
+                <s className="bui-strike">{money(wasPrice(unit, sale.percent))}</s>
+                <span aria-hidden="true">·</span>
                 <span>{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
               </p>
             )}

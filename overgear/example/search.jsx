@@ -7,7 +7,7 @@ import { IconButton } from '../../src/components/Button.jsx';
 import { ControlRow } from '../../src/components/Layout.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { go, useMedia } from './util.js';
-import { gameOf, money } from './data.js';
+import { gameOf, money, saleOf, wasPrice } from './data.js';
 import { suggest, withRecent, readRecent, keepRecent } from './suggest.js';
 
 /** The rows of the suggestions, in the order they are shown, one list with no groups: [{ id, kind, text, sub, image, run }]. `search(text)` runs a search, `open(path)` goes to a page. */
@@ -15,7 +15,7 @@ function rowsFor(query, recent, search, open) {
   const s = suggest(query, recent);
   const rows = [];
   const gameRow = (g, sub) => ({ id: `game-${g.slug}`, kind: 'game', text: g.name, sub, image: g.cover, run: () => open(`/games/${g.slug}`) });
-  const offerRow = (o) => ({ id: `offer-${o.id}`, kind: 'offer', text: o.title, sub: `${gameOf(o.game)?.name || ''} · ${money(o.price)}`, image: o.image, run: () => open(`/offer/${o.id}`) });
+  const offerRow = (o) => ({ id: `offer-${o.id}`, kind: 'offer', text: o.title, sub: `${gameOf(o.game)?.name || ''} · ${money(o.price)}`, was: saleOf(o) ? money(wasPrice(o.price, saleOf(o).percent)) : undefined, image: o.image, run: () => open(`/offer/${o.id}`) });
   if (s.empty) {
     for (const text of s.recent) rows.push({ id: `recent-${text}`, kind: 'recent', text, run: () => search(text) });
     for (const g of s.popular) rows.push(gameRow(g, 'Game'));
@@ -35,7 +35,7 @@ function Suggestions({ rows, active, listId, onPick, onHover }) {
         <li key={row.id} role="presentation">
           <div id={`${listId}-${row.id}`} role="option" aria-selected={i === active} className="og-sg__row" data-active={i === active || undefined} data-kind={row.kind} onMouseDown={(e) => e.preventDefault()} onMouseEnter={() => onHover(i)} onClick={() => onPick(row)}>
             {row.image ? <img className="og-sg__pic" src={row.image} alt="" width="40" height="40" draggable="false" /> : <span className="og-sg__pic og-sg__pic--icon" aria-hidden="true"><Icon name={row.kind === 'recent' ? 'Clock' : 'SearchSm'} size={20} /></span>}
-            <span className="og-sg__text"><span className="og-sg__name">{row.text}</span>{row.sub && <span className="og-sg__sub">{row.sub}</span>}</span>
+            <span className="og-sg__text"><span className="og-sg__name">{row.text}</span>{row.sub && <span className="og-sg__sub">{row.sub}{row.was && <> <s className="bui-strike">{row.was}</s></>}</span>}</span>
             {row.kind === 'recent' && <Icon name="ArrowUpLeft" size={20} aria-hidden="true" />}
           </div>
         </li>

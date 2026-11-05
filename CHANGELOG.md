@@ -1,5 +1,12 @@
 # Changelog
 
+## Overgear: the sale line order, the cashback tag
+
+- The sale line of the offer: the tag, the crossed price, then "You save" after a dot, the last two in the secondary color.
+- The sort of the games has no "Rating" (the ratings are gone from the snippets). The suggestions of the search and the cards of the order list show the crossed price of a sale offer.
+- The promises of the trust blocks: the title and the line under it are 16px; the Trustpilot line of the offer is 4px under the title.
+- `CashbackTag` is `rounded` (not a pill), its coins mark is 16px in `sm` and `md`; the favorite button of the purchase block is `secondary`.
+
 ## The old price: the line is in the middle; the sale line and the pay bar
 
 - `.bui-strike`: a price crossed out by a line through the middle of the text (the line of `text-decoration` sits low); used by the snippet, the offer, the cart lines and the pay bar.
