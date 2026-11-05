@@ -1,5 +1,10 @@
 # Changelog
 
+## The showcase starts with its own settings; Tabs do not scroll the page
+
+- With no cookie the showcase (and the example) start with the font TT Interphases Pro, the rounded shape, radius 12, enhanced animation, the blue cast 3 and the blue brand (`START` in `overgear/theme.js`, `setThemeStart` in `site/theme.js`); Reset returns to it. The one-time lift of the animation to enhanced is gone, it is the start now.
+- `Tabs`: the selected tab comes into view inside its own row, sideways only; `scrollIntoView` scrolled the page as well (the showcase opened scrolled down by ~800px and a click on a tab jumped).
+
 ## The rank page is the Profile
 
 - The page is called "Profile" (the trail and the bar of a phone). Its rank card has the small line "Rank · $X spent in the last 365 days" under the name of the rank.
@@ -9,9 +14,9 @@
 - The raid slot: "8 spots left in this run" is at the right of the title, the same size, secondary and regular.
 - The title of a page with a picture is 2px lower than the top of the picture; the snippet has 2px more between the points and the line under them.
 
-## The surface token of the dark theme is lighter
+## The surface token of the dark theme is lighter (reverted)
 
-- `extensions-background-surface` (dark): `#232323` (was `#1b1b1b`), hover `#2b2b2b`; in the dark theme of Overgear `#171a3d` (was `#0b0d2b`), hover `#1e2247`. It is global: every card, popover and sheet that stands on the surface takes it.
+- It was `#232323` / `#171a3d` for a while and was too bright: the surface is back to `#1b1b1b` (Overgear `#0b0d2b`).
 
 ## Offer: the custom offer block
 

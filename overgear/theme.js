@@ -1,6 +1,6 @@
 // The theme of Overgear (the showcase and the example share it, in one cookie): the global settings of the system (...)
 // Overgear has no glass, no floating bars and no blur in the header.
-import { applyTheme, loadTheme, saveTheme } from '../site/theme.js';
+import { DEFAULT, applyTheme, loadTheme, setThemeStart } from '../site/theme.js';
 import { CATALOGUE_FONTS } from './fonts/catalogue/catalogue.js';
 
 export const COOKIE = 'baseui-overgear-theme';
@@ -25,6 +25,9 @@ export const UNCUT_FONTS = [
 const byName = ([, a], [, b]) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 export const FONTS = [['site', 'TT Interphases Pro'], ...[['apfel', 'Apfel Grotezk'], ...UNCUT_FONTS.map(([key, name]) => [key, name]), ...CATALOGUE_FONTS].sort(byName)];
 export const FONTS_DEFAULT = 'apfel';
+/** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue cast 3 of 5 and the blue brand. */
+export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', tint: 2, fonts: 'site' };
+setThemeStart(COOKIE, START);
 const fontOf = (t) => (FONTS.some(([key]) => key === t.fonts) ? t.fonts : FONTS_DEFAULT);
 const stylesheet = (id, href) => {
   if (document.querySelector(`link[data-font="${id}"]`)) return;
@@ -55,13 +58,6 @@ export function applyOvergearTheme(t) {
 
 /** Applies the stored theme now and again when the light/dark theme changes (the brand text color depends on it). */
 export function startOvergearTheme() {
-  // Enhanced animations are the default of Overgear: set once for a browser (so a stored basic setting is lifted), then the Theme page is free to change it
-  try {
-    if (!localStorage.getItem('baseui-overgear-motion-default')) {
-      saveTheme({ ...loadTheme(COOKIE), motion: 'enhanced' }, COOKIE);
-      localStorage.setItem('baseui-overgear-motion-default', '1');
-    }
-  } catch { /* a browser without storage keeps what it has */ }
   const run = () => applyOvergearTheme(loadTheme(COOKIE));
   run();
   new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

@@ -147,7 +147,7 @@
   --bui-extensions-text-and-icon-on-brand: #171717;
 
   /* Extensions / Background */
-  --bui-extensions-background-surface: #232323;
+  --bui-extensions-background-surface: #1b1b1b;
   --bui-extensions-background-inverse-primary: #ffffff;
   --bui-extensions-background-overlay-dark: rgba(0, 0, 0, 0.7);
   --bui-extensions-background-overlay-light: rgba(18, 18, 18, 0.7);
@@ -177,7 +177,7 @@
   --bui-background-accent-hover: #6661f8;
   --bui-background-brand-hover: #e0e0e0;
   --bui-background-transparent-hover: rgba(255, 255, 255, 0.05);
-  --bui-extensions-background-surface-hover: #2b2b2b;
+  --bui-extensions-background-surface-hover: #222222;
   --bui-extensions-background-critical-hover: #ee7561;
   --bui-extensions-background-warning-hover: #f8c866;
   --bui-extensions-background-success-hover: #5bda73;

@@ -29,12 +29,15 @@ export const MOTION_OPTIONS = ['off', 'basic', 'enhanced'];
 export const PRESET_OPTIONS = [...Object.keys(PRESETS), 'custom'];
 
 const COOKIE = 'baseui-theme';
+const START_OF = {};
+/** The settings a theme kept in the cookie `name` starts from when nothing is stored (a showcase has its own start; the documentation site has `DEFAULT`). */
+export const setThemeStart = (name, start) => { START_OF[name] = start; };
 /** The theme kept in the cookie `name`: the site has its own, a showcase can keep a local one next to it. */
 export function loadTheme(name = COOKIE) {
   try {
     const m = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
-    return { ...DEFAULT, ...(m ? JSON.parse(decodeURIComponent(m.slice(name.length + 1))) : {}) };
-  } catch { return { ...DEFAULT }; }
+    return { ...DEFAULT, ...(START_OF[name] || {}), ...(m ? JSON.parse(decodeURIComponent(m.slice(name.length + 1))) : {}) };
+  } catch { return { ...DEFAULT, ...(START_OF[name] || {}) }; }
 }
 export function saveTheme(theme, name = COOKIE) {
   try { document.cookie = `${name}=${encodeURIComponent(JSON.stringify(theme))}; max-age=31536000; path=/; SameSite=Lax`; } catch { /* cookies unavailable */ }

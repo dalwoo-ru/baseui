@@ -108,7 +108,14 @@ function TabList({
     };
   }, [children, size, showIcon, showCounter, showBadge]);
   useEffect(() => {
-    ref.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // the selected tab comes into view inside its own row, sideways only: scrollIntoView would scroll the page as well
+    const row = ref.current;
+    const tab = row?.querySelector('[aria-selected="true"]');
+    if (!row || !tab) return;
+    const r = row.getBoundingClientRect();
+    const t = tab.getBoundingClientRect();
+    if (t.left < r.left) row.scrollLeft += t.left - r.left;
+    else if (t.right > r.right) row.scrollLeft += t.right - r.right;
   }, [current]);
   // The underline is one element that slides to the selected tab.
   const [bar] = useHighlight(ref, (row) => row.querySelector('[aria-selected="true"]'), [current, children, size, showIcon, showCounter, showBadge]);
