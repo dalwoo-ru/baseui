@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the picture is level with the payment card
+
+- On a desktop the picture of the offer starts at the top of its block, level with the top of the payment card at the right (it was 8px lower); the title stays 8px under the picture's top.
+
 ## Offer: the crumbs, then the categories row across the page
 
 - The breadcrumbs of the offer are over the whole page, then the row of categories (full width), then the title with the right column starting level with it (it started level with the crumbs).
