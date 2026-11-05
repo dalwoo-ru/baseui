@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer on a phone: a tighter row, a back toggle like the others
+
+- The back button of the row is a `Token` of the same size as the categories (it was an icon button of another shape and fill). The row is closer to the bar over it (4px) and to the title under it (12px, was 24).
+
 ## Dropdown: a menu of actions opens with nothing lit
 
 - The breadcrumbs check no longer opens the offer (it has no trail on a phone: a back button instead).

@@ -98,7 +98,8 @@ a { color: inherit; }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--bui-z-index-30); }
 .og--mobile .og-wrap { padding-inline: var(--bui-spacing-4); }
 .og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
-.og--mobile .og-page--tight { padding-top: var(--bui-spacing-2); }
+.og--mobile .og-page--tight { padding-top: var(--bui-spacing-1); }
+.og--mobile .og-offer-top { gap: var(--bui-spacing-3); }   /* on a phone the row is close to the bar over it and to the title under it */
 .og-catgap { gap: calc(var(--bui-rel-related) + 4px); }   /* the crumbs and the row of categories: 20px apart */
 .og--mobile .og-catgap { gap: calc(var(--bui-spacing-2) + 4px); }   /* on a phone the row is 8px from the bar and 8px from the crumbs */   /* a page that starts with a row of toggles is 16px under the header */
 .og--mobile .og-page { padding-bottom: var(--bui-rel-section); padding-top: var(--bui-spacing-4); gap: var(--bui-rel-section); }
