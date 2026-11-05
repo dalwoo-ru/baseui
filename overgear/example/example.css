@@ -97,7 +97,9 @@ a { color: inherit; }
 .og-qty { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--bui-z-index-30); }
 .og--mobile .og-wrap { padding-inline: var(--bui-spacing-4); }
-.og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }   /* a page that starts with a row of toggles is 16px under the header */
+.og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
+.og--mobile .og-page--tight { padding-top: var(--bui-spacing-2); }
+.og--mobile .og-catgap { gap: var(--bui-spacing-2); }   /* on a phone the row is 8px from the bar and 8px from the crumbs */   /* a page that starts with a row of toggles is 16px under the header */
 .og--mobile .og-page { padding-bottom: var(--bui-rel-section); padding-top: var(--bui-spacing-4); gap: var(--bui-rel-section); }
 .og--mobile.og--tab .og-wrap { padding-bottom: var(--og-bottom); }
 
@@ -333,7 +335,6 @@ a { color: inherit; }
 .og-chiprow { display: flex; align-items: center; gap: var(--bui-rel-related); }
 .og-chiprow > .bui-bleed { flex: 1; min-width: 0; }
 .og-chiprow > :last-child { flex: none; }
-.og:not(.og--mobile) .og-chiprow--end { justify-content: flex-end; }   /* a row of the sort alone is at the end */
 .og--mobile .og-chiprow { flex-direction: column; align-items: stretch; gap: var(--bui-rel-related); }
 .og--mobile .og-chiprow > :last-child { align-self: flex-start; }
 .og-count { margin-inline-start: var(--bui-spacing-1); font-weight: 400; color: var(--bui-text-and-icon-secondary); }

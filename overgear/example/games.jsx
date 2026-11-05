@@ -20,8 +20,7 @@ import { TextInput } from '../../src/components/TextInput.jsx';
 import { Banner } from '../../src/components/Banner.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
-import { go, useMedia } from './util.js';
-import { GameCategories } from './catalog.jsx';
+import { go } from './util.js';
 import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS, FAQ, WOW_VERSIONS, money, gameOf } from './data.js';
 import { matchGames, matchOffers } from './suggest.js';
 import { useAddedToCart, Page, PageHead, Section, GameTile, OfferListing, Stars, SortChip, CARD_X } from './ui.jsx';
@@ -64,7 +63,6 @@ export function SearchResults({ q = '' }) {
 
 /** The game page: version tabs, the services menu, the offers and the questions. Only World of Warcraft has offers here. */
 export function Game({ slug, service = 'hot' }) {
-  const mobile = useMedia('(max-width: 767px)');
   const game = gameOf(slug);
   const [version, setVersion] = useState('Midnight');
   const [sort, setSort] = useState('popular');
@@ -83,21 +81,19 @@ export function Game({ slug, service = 'hot' }) {
   let list = OFFERS.filter((o) => service === 'hot' ? !!o.badge : o.service === service);
   list = [...list].sort((a, b) => (sort === 'price' ? a.price - b.price : b.reviews - a.reviews));
   return (
-    <Page tight>
-      <div className="og-stack og-stack--lg">
-      <GameCategories game={game} value={service} mobile={mobile} />
-      <div className="og-stack">
+    <Page>
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Games', href: '#/games' }, { label: 'World of Warcraft' }]} title="WoW boost, professional World of Warcraft boosting service" />
       <Tabs label="Game version" size="md" value={version} onValueChange={setVersion} items={WOW_VERSIONS.map((v) => ({ value: v, label: v }))}>
         <div className="og-stack og-stack--related">
-        <div className="og-chiprow og-chiprow--end">
+        <div className="og-chiprow">
+          <Bleed scroll className="og-chips">
+            <TokenGroup size="sm" aria-label="Type of offers" value={[service]} onValueChange={(v) => v.length && go(`/games/wow?s=${v[v.length - 1]}`)} options={SERVICES.filter((s) => s.id !== 'gold').map((s) => ({ value: s.id, label: s.id === 'hot' ? 'All offers' : s.label }))} />
+          </Bleed>
             <SortChip value={sort} onValueChange={(v) => { setSort(v); setPage(1); }} options={[{ value: 'popular', label: 'Popular' }, { value: 'price', label: 'Price, low to high' }]} />
         </div>
         {list.length ? <OfferListing offers={list} /> : <Status status="neutral" title="No offers here yet" description="Try another type" />}
         </div>
       </Tabs>
-      </div>
-      </div>
       <Section title="Questions about boosting"><Faq /></Section>
     </Page>
   );

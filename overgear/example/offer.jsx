@@ -167,7 +167,7 @@ export function Offer({ id }) {
   );
   return (
     <Page crumbs tight>
-      <div className="og-stack og-stack--lg">
+      <div className="og-stack og-stack--lg og-catgap">
       <GameCategories game={game} value={offer.service} mobile={mobile} />
       {mobile && head}
         <div className="og-split og-split--right">

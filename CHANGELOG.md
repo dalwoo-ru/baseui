@@ -1,5 +1,9 @@
 # Changelog
 
+## The listing of a game is as it was; the row is closer on a phone
+
+- The page of a game has its type chips again and no row of categories (the row stays on the offer page). On a phone the row of the offer is 8px from the bar and 8px from the crumbs.
+
 ## The categories row on the listing of a game
 
 - The page of a game (`/games/wow`) has the row of categories over the page, as the offer has (`GameCategories`, one place for both); the row of type chips that was under the title is gone (the sort stays, at the end of its line).
