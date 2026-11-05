@@ -71,9 +71,7 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
                     <Icon name="Star01" size={16} filled />
                     {Number(rating).toFixed(1)}
                   </span>
-                ) : (
-                  <span />
-                )}
+                ) : null}
                 {meta && <span className="bui-product-card__sub">{meta}</span>}
               </span>
             )}

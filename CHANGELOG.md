@@ -1,5 +1,11 @@
 # Changelog
 
+## Overgear: the Trustpilot line aligned, "completed" instead of "sold", the card count at the right
+
+- The wordmark of Trustpilot is lifted by 2.3px, so its baseline (86% of the logo) is the baseline of the text beside it; the text of the widget and the text next to it (the orders, the count, the favorites) share a baseline (measured in the browser, hero and offer page).
+- "sold" is "completed" on the cards and on the offer page ("2.1K completed"). On the card of a product (`ProductCard`, baseui) the line under the title has the rating on the left and the count on the right; a count without a rating stands at the left (no empty placeholder is drawn for the missing rating).
+- On a phone the line under the title of an offer wraps instead of scrolling: the Trustpilot widget is the first line, "completed" and "In favorites" are the second (the pull with a negative margin that let it scroll is gone).
+
 ## Overgear: the Trustpilot micro widget, no scores on the cards of products
 
 - **The micro widget of Trustpilot** (`overgear/components/trustpilot.jsx`, `TrustpilotMicro`): "Excellent  4.9 out of 5  [Trustpilot]", one line, a link to the page of the shop on Trustpilot. The word follows the score as Trustpilot says it (Excellent from 4.5, Great from 4, Average from 3, Poor from 2). The logo is the white one from the brand assets of Trustpilot (`overgear/example/assets/trust/trustpilot-white.svg`, from cdn.trustpilot.net/brand-assets/4.1.0). It is not their live widget (that needs a business unit of the shop and their script): the score is the constant `TRUSTPILOT` of the example.

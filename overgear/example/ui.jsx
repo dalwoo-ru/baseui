@@ -125,7 +125,7 @@ export function offerProps(o, store, key = o.id, showGame = false) {
     imageAlt: `${game.name}: ${o.title}`,
     badge: o.badge,
     badgeVariant: BADGE_VARIANT[o.badge] || 'secondary',
-    meta: `${sold(o.sold)} sold`,
+    meta: `${sold(o.sold)} completed`,
     onClick: () => go(`/offer/${o.id}`),
     favorite: { active: store.wishlist.includes(o.id), onToggle: () => store.toggleWish(o.id) },
   };

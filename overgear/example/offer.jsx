@@ -140,7 +140,7 @@ export function Offer({ id }) {
         <div className="og-row og-offer-meta">
           <TrustpilotMicro {...TRUSTPILOT} />
           <span className="og-dot" aria-hidden="true">·</span>
-          <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} sold`}</span></span>
+          <span className="og-rate__text og-rate__text--md"><span className="og-rate__count">{`${sold(offer.sold)} completed`}</span></span>
           <span className="og-dot" aria-hidden="true">·</span>
           <WishButton id={offer.id} text />
         </div>

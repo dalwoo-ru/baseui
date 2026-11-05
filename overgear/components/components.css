@@ -17,4 +17,6 @@ body { padding-bottom: var(--og-paybar-room, 0px); }
 .og-tpilot { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: nowrap; white-space: nowrap; width: max-content; max-width: 100%; color: var(--bui-text-and-icon-primary); text-decoration: none; }
 .og-tpilot__word { font: var(--bui-typography-text-16-bold); }
 .og-tpilot__score { font: var(--bui-typography-text-16-regular); }
-.og-tpilot__logo { display: block; height: 20px; width: auto; flex: none; }
+.og-tpilot__logo { display: block; height: 20px; width: auto; flex: none; translate: 0 -2.3px; }   /* the baseline of the wordmark (86% of the logo) is the baseline of the text beside it */
+/* on a narrow phone (320px) the widget may not fit beside the picture of an offer: its parts wrap rather than push the page sideways */
+@media (max-width: 767px) { .og-tpilot { flex-wrap: wrap; white-space: normal; row-gap: 0; } }
