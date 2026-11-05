@@ -19,7 +19,7 @@ import { Status } from '../../src/components/Status.jsx';
 import { TextInput } from '../../src/components/TextInput.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
-import { money, gameOf } from './data.js';
+import { money, gameOf, offerOf, saleOf } from './data.js';
 import { Page, PageHead, CARD_X } from './ui.jsx';
 import { useFieldErrors } from '../../src/use-field-errors.js';
 import { useStore } from './store.jsx';
@@ -268,6 +268,7 @@ function InfoPanel({ order }) {
     ['Created', dateTime(order.createdAt)],
     ['Game', game],
     ['Price', money(order.price)],
+    ['Sale', saleOf(offerOf(order.offerId)) ? `${saleOf(offerOf(order.offerId)).percent}% off` : ''],
     ['Quantity', String(order.qty)],
     ['Region', order.region],
     ['Delivery method', order.og ? 'Overgear booster' : order.seller?.name],

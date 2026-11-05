@@ -461,6 +461,10 @@ describe('ProductCard points', () => {
     const body = container.querySelector('.bui-product-card__body').children;
     expect([...body].findIndex((c) => c.className.includes('__points'))).toBe([...body].findIndex((c) => c.className.includes('__title')) + 1);
   });
+  test('the price before a sale is crossed out beside the price', () => {
+    const { container } = render(<ProductCard title="Gift" price="$5" oldPrice="$7" />);
+    expect(container.querySelector('.bui-product-card__price s').textContent).toBe('$7');
+  });
   test('without points there is no list', () => {
     const { container } = render(<ProductCard title="Gift" price="$5" />);
     expect(container.querySelector('.bui-product-card__points')).toBeNull();

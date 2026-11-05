@@ -283,3 +283,10 @@ export const SEED_ORDERS = [
 
 /** The score of the shop on Trustpilot (the micro widget of the home page and of the offer page): one score for the shop, not one for each product. */
 export const TRUSTPILOT = { score: 4.9, href: 'https://www.trustpilot.com/review/overgear.com', logo: './assets/trust/trustpilot-white.svg' };
+
+// ---- the sale: an offer with the tag "Sale" has a discount (the simulation: the percent is one of four by the id, the price of the offer is the price with it) ----
+const SALE_PERCENTS = [10, 15, 20, 25];
+/** The sale of an offer: { percent }, or null when it has no tag "Sale". */
+export const saleOf = (offer) => (offer && offer.badge === 'Sale' ? { percent: SALE_PERCENTS[[...offer.id].reduce((n, c) => n + c.charCodeAt(0), 0) % SALE_PERCENTS.length] } : null);
+/** The price before the sale of a price with it. */
+export const wasPrice = (price, percent) => +((price * 100) / (100 - percent)).toFixed(2);

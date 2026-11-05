@@ -13,13 +13,14 @@ import { Link } from '../../src/components/Link.jsx';
 import { Icon } from '../../src/components/Icon.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { href } from './util.js';
-import { money } from './data.js';
+import { money, offerOf, saleOf, wasPrice } from './data.js';
 import { CashbackMark, CashbackTag, CASHBACK_HINT, cashbackOf, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 
 
 /** A line of the order: the picture, the name and the price, what it is, who sells it and when it comes. */
 function CartLine({ item, onRemove, onQty }) {
+  const sale = saleOf(offerOf(item.id));
   const [multi] = useState(item.qty > 1);   // a line of several units keeps its stepper while it is on the screen, also at 1
   return (
     <li className="og-line">
@@ -32,7 +33,10 @@ function CartLine({ item, onRemove, onQty }) {
         {multi && onQty && <span className="og-line__qty"><NumberInput size="sm" aria-label={`Quantity of ${item.title}`} min={1} value={item.qty} onValueChange={(v) => onQty(Math.max(1, Number(v) || 1))} /></span>}
       </div>
       <div className="og-line__side">
-        <span className="og-line__price">{money(item.price * item.qty)}</span>
+        <span className="og-line__pricebox">
+          <span className="og-line__price">{money(item.price * item.qty)}</span>
+          {sale && <s className="og-line__was">{money(wasPrice(item.price, sale.percent) * item.qty)}</s>}
+        </span>
         {onRemove && <IconButton variant="ghost" size="xsm" label={`Remove ${item.title}`} icon={<Icon name="Trash01" size={20} />} onClick={onRemove} />}
       </div>
     </li>
@@ -116,7 +120,8 @@ export function OrderSummary({ fee, label = 'Amount to pay', amount, action, onA
       <Card variant="surface" padding={5} style={CARD_X} radius="var(--bui-radius-custom-28)">
         <div className="og-stack og-stack--lg">
           <div className="og-stack">
-            <div className="og-sum__row"><span className="og-sum__label">Item(s)</span><span className="og-sum__value">{money(store.subtotal)}</span></div>
+            <div className="og-sum__row"><span className="og-sum__label">Item(s)</span><span className="og-sum__value">{money(store.subtotal + store.saved)}</span></div>
+            {store.saved > 0 && <div className="og-sum__row og-sum__row--discount" data-test-id="sale-discount"><span className="og-sum__label">Sale discount</span><span className="og-sum__value">{`−${money(store.saved)}`}</span></div>}
             {store.discount > 0 && <div className="og-sum__row og-sum__row--discount"><span className="og-sum__label">Promo WELCOME10</span><span className="og-sum__value">{`−${money(store.discount)}`}</span></div>}
             {fee !== undefined && <div className="og-sum__row"><span className="og-sum__label">Payment fee</span><span className="og-sum__value">{money(fee)}</span></div>}
           </div>

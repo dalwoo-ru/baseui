@@ -14,7 +14,7 @@ import { Badge } from '../../src/components/Badge.jsx';
 import { Hint } from '../../src/components/Hint.jsx';
 import { Bleed } from '../../src/components/Layout.jsx';
 import { go, useMedia } from './util.js';
-import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold } from './data.js';
+import { OFFERS, REVIEWS, SERVICES, TRUSTPILOT, money, offerOf, gameOf, sold, saleOf, wasPrice } from './data.js';
 import { TrustpilotMicro } from '../components/trustpilot.jsx';
 import { PayBar } from './order.jsx';
 import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CashbackTag, CASHBACK, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
@@ -75,6 +75,7 @@ export function Offer({ id }) {
   const game = gameOf(offer.game);
   const bossK = BOSSES.find((d) => d.value === bosses).k;
   const extra = extras.reduce((n, e) => n + EXTRAS.find((x) => x.value === e).price, 0);
+  const sale = saleOf(offer);
   const unit = +(offer.price * bossK * MODES.find((m) => m.value === mode).k + extra).toFixed(2);
   const service = SERVICES.find((s) => s.id === offer.service) || { id: offer.service, label: 'Services' };
   const add = () => {
@@ -111,9 +112,16 @@ export function Offer({ id }) {
           <div className="og-stack">
             <div className="og-pricerow">
               <p className="og-price og-price--lg">{money(unit)}</p>
-              <CashbackTag size="lg" label={`Cashback ${CASHBACK}%`} />
+              <CashbackTag size="md" label={`Cashback ${CASHBACK}%`} />
               <span className="og-pricerow__wish"><WishButton id={offer.id} /></span>
             </div>
+            {sale && (
+              <p className="og-sale" data-test-id="offer-sale">
+                <Badge size="md" variant="success-light" label={`−${sale.percent}%`} />
+                <s>{money(wasPrice(unit, sale.percent))}</s>
+                <span>{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
+              </p>
+            )}
           </div>
         )}
         <ul className="og-facts" data-test-id="offer-facts">

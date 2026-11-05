@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useCallback } from '../../src/react.js';
 import { useStored } from './util.js';
 import { seedOrders } from './order-seed.js';
+import { offerOf, saleOf, wasPrice } from './data.js';
 import { normalizeOrder } from './order-core.js';
 import { WALLET_START, withTopUp, withCoins, withSubscription, NO_SUBS } from './wallet-core.js';
 import { seedLog, refillEntry, bonusEntry, giftEntry } from './transactions-core.js';
@@ -28,6 +29,8 @@ export function StoreProvider({ children }) {
       topUp: (amount, coins = 0) => patch((s) => { const now = Date.now(); return { wallet: withCoins(withTopUp(s.wallet || WALLET_START, amount), coins), txlog: [...(s.txlog || seedLog(now)), refillEntry(amount, now), ...(coins > 0 ? [bonusEntry(coins, now)] : [])] }; }),
       count: state.cart.reduce((n, i) => n + i.qty, 0),
       subtotal: total,
+      // what the sales took off the lines of the cart (the prices are the ones with them)
+      saved: +state.cart.reduce((n, i) => { const sale = saleOf(offerOf(i.id)); return sale ? n + (wasPrice(i.price, sale.percent) - i.price) * i.qty : n; }, 0).toFixed(2),
       discount,
       total: +(total - discount).toFixed(2),
       add: (item) => patch((s) => {

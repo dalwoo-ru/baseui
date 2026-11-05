@@ -1981,6 +1981,10 @@ export interface ProductCardProps {
    */
   badgeVariant?: 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical';
   /**
+   * The price before a sale, crossed out beside the price (the price is the one with the sale)
+   */
+  oldPrice?: string;
+  /**
    * A line above the price in 12px Secondary: the game or the category the product belongs to
    */
   eyebrow?: ReactNode;

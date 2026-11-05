@@ -12,7 +12,7 @@ import { Dropdown } from '../../src/components/Dropdown.jsx';
 import { useStore } from './store.jsx';
 import { useToast } from '../../src/components/Toast.jsx';
 import { go, href, useMedia, openMiniCart } from './util.js';
-import { money, gameOf, GAME_TILES, EMOJI, sold } from './data.js';
+import { money, gameOf, GAME_TILES, EMOJI, sold, saleOf, wasPrice } from './data.js';
 
 const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 /** The side padding of a card of the pages (the page sets `--og-card-x`: 24 on a desktop, 20 on a phone); the top and the bottom stay 20. */
@@ -128,6 +128,7 @@ export function offerProps(o, store, key = o.id, showGame = false) {
     id: key,
     title: o.title,
     price: money(o.price),
+    oldPrice: saleOf(o) ? money(wasPrice(o.price, saleOf(o).percent)) : undefined,
     eyebrow: showGame ? game.name : undefined,
     points: o.bullets.slice(0, 3),
     image: o.image,

@@ -37,7 +37,7 @@ function FavoriteButton({ favorite }) {
  * The card of a product in a listing: a picture with a badge and a heart over it, an optional line above the price (the game), the price, the title in two lines, the rating and one line of meta.
  * It is the one card of a listing: use it inside ProductListing, which lays the cards in whole rows.
  */
-export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon = 'Image01', badge, badgeVariant = 'secondary', badgeIcon, eyebrow, points, rating, meta, favorite, onClick, href, label, className, ...rest }) {
+export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon = 'Image01', badge, badgeVariant = 'secondary', badgeIcon, eyebrow, oldPrice, points, rating, meta, favorite, onClick, href, label, className, ...rest }) {
   return (
     <div data-slot="product-card" className={cx('bui-product-card', className)} {...rest}>
       <ClickableCard label={label ?? title} variant="surface" padding={2} onClick={onClick} href={href}>
@@ -52,7 +52,10 @@ export function ProductCard({ title, price, image, imageAlt = '', fallbackIcon =
           </span>
           <span className="bui-product-card__body" data-spacing-ignore="">
             {eyebrow && <span className="bui-product-card__eyebrow">{eyebrow}</span>}
-            <span className="bui-product-card__price">{price}</span>
+            <span className="bui-product-card__price">
+              {price}
+              {oldPrice && <s className="bui-product-card__was">{oldPrice}</s>}
+            </span>
             <span className="bui-product-card__title">{title}</span>
             {points?.length > 0 && (
               <span className="bui-product-card__points">
@@ -92,6 +95,7 @@ describe(ProductCard, 'The card of a product in a listing: a picture with a badg
   badge: ['string', null, 'A mark over the top left corner of the picture: Sale, Hot offer'],
   badgeIcon: ['ReactNode', null, 'An icon before the text of the badge (14px)'],
   badgeVariant: ["'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'critical'", "'secondary'", 'Color of the badge'],
+  oldPrice: ['string', null, 'The price before a sale, crossed out beside the price (the price is the one with the sale)'],
   eyebrow: ['ReactNode', null, 'A line above the price in 12px Secondary: the game or the category the product belongs to'],
   points: ['string[]', null, 'The selling points under the title, up to three, each a line with a check (a point that does not fit ends with an ellipsis). With points the title takes one line, so the points stand close under it'],
   rating: ['number', null, 'Rating, shown with a star'],

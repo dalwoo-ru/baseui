@@ -27,6 +27,7 @@ The card of a product in a listing: a picture with a badge and a heart over it, 
 | `badge` | `string` | — | A mark over the top left corner of the picture: Sale, Hot offer |
 | `badgeIcon` | `ReactNode` | — | An icon before the text of the badge (14px) |
 | `badgeVariant` | `'primary' \| 'secondary' \| 'accent' \| 'success' \| 'warning' \| 'critical'` | `'secondary'` | Color of the badge |
+| `oldPrice` | `string` | — | The price before a sale, crossed out beside the price (the price is the one with the sale) |
 | `eyebrow` | `ReactNode` | — | A line above the price in 12px Secondary: the game or the category the product belongs to |
 | `points` | `string[]` | — | The selling points under the title, up to three, each a line with a check (a point that does not fit ends with an ellipsis). With points the title takes one line, so the points stand close under it |
 | `rating` | `number` | — | Rating, shown with a star |

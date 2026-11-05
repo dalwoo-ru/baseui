@@ -1,5 +1,12 @@
 # Changelog
 
+## Overgear: the sale, through the flow; the cashback tag of the purchase block is medium
+
+- **The sale (a simulation):** an offer with the tag "Sale" has a discount of 10, 15, 20 or 25% (by its id, `saleOf`; the price of the offer is the price with it, the one before it is `wasPrice`). It is shown everywhere the offer is: the **snippet** (the old price crossed out beside the price, a new `oldPrice` of `ProductCard`), the **offer page** (under the price: "−20%", the old price, "You save $3.75"; it follows the options that change the price), the **lines of the cart, the checkout and the mini-cart** (the old price under the price of the line), the **summary** (Item(s) is the price before the sales, then "Sale discount", then the promo code) and the **order info** ("Sale: 20% off"). `store.saved` is what the sales took off the cart.
+- The cashback tag in the block of the purchase is `md` (it was `lg`).
+- Tests: `overgear/tests/sale.test.mjs`, and the old price in the `ProductCard` tests.
+
+
 ## ProductCard: the points are lines again
 
 - The selling points of a snippet are lines with a check again (not badges): 12px text, a 16px check, one line each with an ellipsis; `points` is `string[]` again. The colored tag over the picture keeps its icon and its medium size.
