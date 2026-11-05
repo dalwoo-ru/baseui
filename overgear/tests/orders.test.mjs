@@ -1,5 +1,6 @@
 import { describe, expect, test, it } from 'vitest';
 import { AUTO_COMPLETE, CONFIRM_LOCK, ORDER_STATE, ORDER_STATUS as S, PAGE_SIZE, applyEvent, askTrustpilot, autoCompleteAt, buyerActions, cancelOrder, confirmDelivery, confirmLockLeft, durationPart, filterOrders, gameFilters, STATUS_FILTERS, isDelayed, isPaused, listState, nextEvents, normalizeOrder, openDispute, orderSteps, ordersFromCart, outcomeOf, pageOf, panelTone, progressTone, resultView, reviewError, reviewReady, showJoinPanel, sortOrders, stateOfStatus, statusBadge, statusText, tipsOpen, orderTimeline, stepLooks } from '../example/order-core.js';
+import { DETAILS_WAIT, detailsWait, fillDelivery, nextEvents, panelTone, statusText, stepLooks as looksOf, hasUnfilledDelivery } from '../example/order-core.js';
 import { seedOrders } from '../example/order-seed.js';
 
 describe('order-core', () => {
@@ -82,11 +83,11 @@ describe('order-core', () => {
       expect(current).toBe('inProgress');
       expect(steps[1].value).toBeCloseTo(0.5);
     });
-    test('of a shop of Overgear start with the delivery details and a service searches for a booster', () => {
+    test('of a shop of Overgear start with the delivery details; a service gets them and a booster in one step', () => {
       const order = base({ og: true, delivery: { fields: [{ key: 'a', required: true }, { key: 'b', required: true }], values: { a: 'x' }, filled: false } });
       const { steps } = orderSteps(order, NOW);
-      expect(steps.map((s) => s.name)).toEqual(['addDeliveryDetails', 'inProgress', 'confirmation'].slice(0, 0).concat(['addDeliveryDetails', 'searchingForBooster', 'inProgress', 'confirmation']));
-      expect(steps[0].value).toBe(0.5);
+      expect(steps.map((s) => s.name)).toEqual(['preparation', 'inProgress', 'confirmation']);
+      expect(steps[0].value).toBe(0.25);   // half of the details, no booster: a quarter
       const currency = orderSteps({ ...order, productType: 'currency' }, NOW).steps.map((s) => s.name);
       expect(currency).toEqual(['addDeliveryDetails', 'inProgress', 'confirmation']);
     });
@@ -288,8 +289,8 @@ describe('order-timeline', () => {
   const names = (line) => line.steps.filter((s) => s.active).map((s) => s.name);
 
   describe('orderTimeline', () => {
-    it('waits at "searching for booster" until the seller accepts', () => {
-      expect(names(orderTimeline(applyEvent(fresh(), 'view', now), now)).at(-1)).toBe('searchingForBooster');
+    it('waits at "details and booster" until the order starts', () => {
+      expect(names(orderTimeline(applyEvent(fresh(), 'view', now), now)).at(-1)).toBe('preparation');
     });
     it('moves the bar of "in progress" while the work goes (the demo shortens it to 2 minutes)', () => {
       const o = applyEvent(applyEvent(fresh(), 'view', now), 'accept', now);
@@ -308,13 +309,59 @@ describe('order-timeline', () => {
     it('colors the steps by their state: passed green, current white, working white and moving, a problem yellow on its stage only', () => {
       const looks = (line) => Object.fromEntries(line.steps.map((s) => [s.name, s.look]));
       const searching = applyEvent(fresh(), 'view', now);
-      expect(looks(stepLooks(searching, now))).toMatchObject({ addDeliveryDetails: 'done', searchingForBooster: 'run', inProgress: 'todo', completed: 'todo' });
+      expect(looks(stepLooks(searching, now))).toMatchObject({ preparation: 'run', inProgress: 'todo', completed: 'todo' });
       const working = applyEvent(applyEvent(fresh(), 'view', now), 'accept', now);
-      expect(looks(stepLooks(working, now + 1000))).toMatchObject({ searchingForBooster: 'done', inProgress: 'run', confirmation: 'todo' });
+      expect(looks(stepLooks(working, now + 1000))).toMatchObject({ preparation: 'done', inProgress: 'run', confirmation: 'todo' });
       const paused = applyEvent(working, 'pause', now + 2000);
-      expect(looks(stepLooks(paused, now + 3000))).toMatchObject({ searchingForBooster: 'done', inProgress: 'problem', confirmation: 'todo' });
+      expect(looks(stepLooks(paused, now + 3000))).toMatchObject({ preparation: 'done', inProgress: 'problem', confirmation: 'todo' });
       const delivered = applyEvent(working, 'deliver', now + 4000);
       expect(looks(stepLooks(delivered, now + 5000))).toMatchObject({ inProgress: 'done', confirmation: 'current', completed: 'todo' });
+    });
+  });
+
+  describe('the details and the booster, in parallel (a service of Overgear)', () => {
+    const now = 1_800_000_000_000;
+    const fresh = () => seedOrders(now).find((x) => x.og && x.productType === 'service' && x.status === S.NEW && !x.boosterAssigned);
+    const fill = (o) => Object.fromEntries(o.delivery.fields.map((f) => [f.key, 'x']));
+    it('looks for a booster while the buyer fills in the details: nothing starts the order but the booster', () => {
+      const o = fresh();
+      expect(hasUnfilledDelivery(o)).toBe(true);
+      expect(nextEvents(o, now).map((e) => e.id)).toEqual(['booster', 'reject', 'error']);
+      expect(statusText(o, now).title).toBe('Add delivery details');
+    });
+    it('a booster found before the details waits for them, DETAILS_WAIT long', () => {
+      const o = applyEvent(fresh(), 'booster', now);
+      expect(o).toMatchObject({ status: S.NEW, boosterAssigned: true, boosterFoundAt: now });
+      expect(detailsWait(o, now + 5 * 60_000)).toEqual({ left: DETAILS_WAIT - 5 * 60_000, over: false });
+      expect(statusText(o, now + 60_000).title).toBe('Booster found, add delivery details');
+      expect(statusText(o, now + 60_000).description).toMatch(/begins right away/);
+      expect(nextEvents(o, now).map((e) => e.id)).toEqual(['reject', 'error']);
+    });
+    it('and the order starts the moment the details come', () => {
+      const waiting = applyEvent(fresh(), 'booster', now);
+      const started = fillDelivery(waiting, fill(waiting), now + 60_000);
+      expect(started).toMatchObject({ status: S.IN_PROGRESS, acceptedAt: now + 60_000, boosterAssigned: true });
+    });
+    it('or the details come first and the order starts the moment a booster is found', () => {
+      const o = fresh();
+      const filled = fillDelivery(o, fill(o), now);
+      expect(filled.status).toBe(S.NEW);
+      expect(statusText(filled, now).title).toBe('Searching for a booster');
+      expect(applyEvent(filled, 'booster', now + 1000)).toMatchObject({ status: S.IN_PROGRESS, boosterAssigned: true });
+    });
+    it('a booster that waits too long is a problem: a warning panel, the step in yellow, and the words say so', () => {
+      const o = applyEvent(fresh(), 'booster', now);
+      const late = now + DETAILS_WAIT + 1000;
+      expect(detailsWait(o, late)).toEqual({ left: 0, over: true });
+      expect(panelTone(o, late)).toBe('warning');
+      expect(statusText(o, late).title).toBe('The booster is waiting for you');
+      expect(Object.fromEntries(looksOf(o, late).steps.map((x) => [x.name, x.look])).preparation).toBe('problem');
+      expect(Object.fromEntries(looksOf(o, now + 1000).steps.map((x) => [x.name, x.look])).preparation).toBe('run');
+    });
+    it('is one step for a service, and a currency has no booster to wait for', () => {
+      expect(orderSteps(fresh(), now).steps.map((x) => x.name)).toEqual(['preparation', 'inProgress', 'confirmation']);
+      expect(orderSteps({ ...fresh(), productType: 'currency' }, now).steps.map((x) => x.name)).toEqual(['addDeliveryDetails', 'inProgress', 'confirmation']);
+      expect(detailsWait({ ...fresh(), productType: 'currency', boosterAssigned: true }, now)).toBeNull();
     });
   });
 });

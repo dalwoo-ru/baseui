@@ -23,12 +23,13 @@ const AION_KINAH = other('aion-kinah', 'aion-2', 'AION 2: Kinah, 10M', 19, '15 m
 
 /**
  * @typedef {{ id: string, game?: string, title: string, price: number, eta: string, productType?: string, image?: string }} SeedOffer
- * @typedef {{ og?: boolean, started?: number, delivered?: number, completed?: number, frozen?: number, filled?: boolean, late?: boolean, ticket?: string, review?: { rate: number, text: string } }} SeedExtras
+ * @typedef {{ og?: boolean, started?: number, delivered?: number, completed?: number, frozen?: number, filled?: boolean, found?: number, late?: boolean, ticket?: string, review?: { rate: number, text: string } }} SeedExtras
  */
 // [offer, status, hours ago it was placed, extras]: the order of the list is the newest first
 /** @type {Array<[string | SeedOffer, string, number, SeedExtras]>} */
 const PLAN = [
   ['venomous-abyss-heroic', S.NEW, 0.2, { og: true }],
+  ['power-leveling', S.NEW, 0.3, { og: true, found: 0.12 }],
   ['tidebound-grotto', S.NEW, 0.4, {}],
   ['mythic-plus-bundle', S.SELLER_RECEIVED, 2, {}],
   ['power-leveling', S.IN_PROGRESS, 5, { og: true, started: 1, filled: true }],
@@ -99,7 +100,8 @@ export const seedOrders = (now) => PLAN.map(([ref, status, ago, x], i) => {
     frozenAt: at(x.frozen),
     resumedAt: null,
     duration,
-    boosterAssigned: !!started,
+    boosterAssigned: !!started || x.found != null,
+    boosterFoundAt: at(x.found),
     method: ['card', 'apple', 'paypal', 'google'][i % 4],
     email: '',
     userId: 'me',
