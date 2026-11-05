@@ -153,7 +153,7 @@ export function CoinsCard({ on, onChange }) {
   return (
     <Card variant="surface" padding={0} className="og-coins" data-test-id="coins-card">
       <div className="og-coins__row">
-      <span className="og-coins__label">{`Use ${store.coinsMax.toFixed(2)} OG Coins`}<CashbackMark size={24} /></span>
+      <span className="og-coins__label">{`Use ${store.coinsMax.toFixed(2)} OG Coins`}<CashbackMark size={20} /></span>
       <span className="og-coins__value">{money(store.coinsMax)}</span>
       <Switch aria-label="Pay with OG Coins" checked={on} onCheckedChange={onChange} />
       </div>

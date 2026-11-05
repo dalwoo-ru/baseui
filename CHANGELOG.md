@@ -1,5 +1,9 @@
 # Changelog
 
+## Checkout: the coins card
+
+- The words and the amount of the coins card are regular, the coins mark is 20px.
+
 ## Offer: the cashback tag is the one of the pay bar
 
 - The tag in the price row of the offer is `lg` with the amount (`+1.89`), as in the pinned pay bar, not "Cashback 1%".
