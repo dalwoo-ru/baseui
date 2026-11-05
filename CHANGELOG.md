@@ -1,5 +1,9 @@
 # Changelog
 
+## Offer: the crumbs, then the categories row across the page
+
+- The breadcrumbs of the offer are over the whole page, then the row of categories (full width), then the title with the right column starting level with it (it started level with the crumbs).
+
 ## The listing of a game is as it was; the row is closer on a phone
 
 - The page of a game has its type chips again and no row of categories (the row stays on the offer page). On a phone the row of the offer is 8px from the bar and 8px from the crumbs.

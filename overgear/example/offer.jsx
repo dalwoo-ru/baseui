@@ -1,6 +1,7 @@
 import { useState, useEffect } from '../../src/react.js';
 import { Skeleton } from '../../src/components/Skeleton.jsx';
 import { Button } from '../../src/components/Button.jsx';
+import { Breadcrumbs } from '../../src/components/Breadcrumbs.jsx';
 import { Card } from '../../src/components/Card.jsx';
 import { TokenGroup } from '../../src/components/TokenGroup.jsx';
 import { Token } from '../../src/components/Token.jsx';
@@ -156,8 +157,9 @@ export function Offer({ id }) {
   </div>
   );
   // on a desktop the head stands in the left column, so the right one starts level with the breadcrumbs; on a phone it is the first block of the page
+  const crumbs = [{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }];
   const head = (
-    <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: game.name, href: `#/games/${game.slug}` }, { label: service.label, href: `#/games/wow?s=${service.id}` }, { label: offer.title }]} title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
+    <PageHead title={offer.title} mediaTop media={<div className="og-art og-art--square" role="img" aria-label={offer.title}>{offer.image ? <img className="og-art__img" src={offer.image} alt="" /> : <Icon name="Image01" size={32} />}</div>}>
         <div className="og-row og-offer-meta">
           <TrustpilotMicro {...TRUSTPILOT} />
           <span className="og-dot" aria-hidden="true">·</span>
@@ -166,9 +168,12 @@ export function Offer({ id }) {
     </PageHead>
   );
   return (
-    <Page crumbs tight>
-      <div className="og-stack og-stack--lg og-catgap">
+    <Page crumbs>
+      <div className="og-stack og-stack--lg">
+      <div className="og-stack og-stack--related og-catgap">
+      <Breadcrumbs items={crumbs} />
       <GameCategories game={game} value={offer.service} mobile={mobile} />
+      </div>
       {mobile && head}
         <div className="og-split og-split--right">
           <div className="og-stack og-stack--xl">
