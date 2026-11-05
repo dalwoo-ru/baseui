@@ -2,7 +2,7 @@
 
 ## The rank page is the Profile
 
-- The page is called "Profile" (the trail and the bar of a phone). Its rank card has the small line "Your rank" over the name of the rank; the line with the spending of 365 days is gone.
+- The page is called "Profile" (the trail and the bar of a phone). Its rank card has the small line "Rank · $X spent in the last 365 days" over the name of the rank.
 
 ## Offer and snippet: small spaces
 

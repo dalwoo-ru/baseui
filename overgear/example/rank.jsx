@@ -80,7 +80,7 @@ export function RankPage({ onLogin }) {
             <div className="og-rank__now">
               <RankBadge grade={grade} size={64} />
               <div className="og-stack og-stack--hair">
-                <p className="og-meta">Your rank</p>
+                <p className="og-meta">{`Rank · ${money(paid)} spent in the last 365 days`}</p>
                 <h2 className="og-h2" data-test-id="rank-name">{grade.name}</h2>
               </div>
             </div>
