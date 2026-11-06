@@ -50,8 +50,8 @@ export function Theme() {
           <Row title="Font" hint="The heading font and the text font together. TT Interphases Pro is the font of the live site (linked from the overgear repository) and comes first; the rest are in alphabetical order: Apfel Grotezk, the font of this showcase, and the sans-serif fonts of the catalogue uncut.wtf that are under the SIL OFL (some are in this repository, some are loaded from Fontsource when chosen)">
             <Selector label="Font" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
-          <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or pills">
-            <SegmentedControl label="Shape" items={seg(['rounded', 'circle'])} value={theme.shape} onValueChange={(shape) => set({ shape })} />
+          <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or full rounded">
+            <SegmentedControl label="Shape" items={[{ value: 'rounded', label: 'Rounded' }, { value: 'full', label: 'Full rounded' }]} value={theme.shape} onValueChange={(shape) => set({ shape })} />
           </Row>
           <Row title="Radius" hint="The base radius in px; every radius token scales from it, 0 is square">
             <Slider label="Radius" showValue min={0} max={24} step={2} value={theme.radius} onValueChange={(radius) => set({ radius })} />

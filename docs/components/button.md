@@ -34,7 +34,7 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 | `rel` | `string` | — | The rel of the link when `href` is set |
 | `icon` | `ReactNode` | — | Icon before the label |
 | `endContent` | `ReactNode` | — | Content after the label, e.g. a chevron |
-| `shape` | `'rounded' \| 'circle'` | `'rounded'` | circle makes a pill (a circle for an icon button); rounded follows the theme radius. `data-shape="circle"` on a parent does it for all buttons inside |
+| `shape` | `'rounded' \| 'full'` | `'rounded'` | full makes it full rounded (a pill, a circle for an icon button); rounded follows the theme radius. `data-shape="full"` on a parent does it for all buttons inside |
 | `width` | `number \| string` | — | Number is px; `"100%"` fills the container |
 | `tooltip` | `string \| false` | — | Hover text; false turns the tooltip off (an icon-only button shows its label by default) |
 | `href` | `string` | — | Renders a link |

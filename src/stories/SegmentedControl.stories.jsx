@@ -33,7 +33,7 @@ export default meta({
     motion: { control: 'inline-radio', options: ['theme', 'off', 'basic', 'enhanced'], mapping: { theme: undefined } },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     fullWidth: { control: 'boolean' },
-    shape: { control: 'inline-radio', options: ['rounded', 'circle'] },
+    shape: { control: 'inline-radio', options: ['rounded', 'full'] },
     showIcon: { control: 'boolean' },
     showLabel: { control: 'boolean' },
     showCounter: { control: 'boolean' },

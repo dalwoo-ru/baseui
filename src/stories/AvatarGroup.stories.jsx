@@ -5,10 +5,10 @@ const people = ['Anna Petrova', 'Mark Lee', 'Sofia Rossi', 'John Smith', 'Eva No
 export default meta({
   title: 'Components/Avatar Group',
   component: AvatarGroup,
-  args: { size: 'md', shape: 'circle' },
+  args: { size: 'md', shape: 'full' },
   argTypes: {
     size: { control: 'inline-radio', options: ['xsm', 'sm', 'md', 'lg', 'xl'] },
-    shape: { control: 'inline-radio', options: ['circle', 'rounded', 'square'] },
+    shape: { control: 'inline-radio', options: ['full', 'rounded', 'square'] },
   },
 });
 export const Playground = {

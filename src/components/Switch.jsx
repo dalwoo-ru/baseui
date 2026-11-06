@@ -31,9 +31,9 @@ describe(
     label: ['ReactNode', null, 'Text label to the right of the switch. Without it pass `aria-label` or `aria-labelledby`'],
     size: ["'sm' | 'md' | 'lg'", "'md'", 'Size: the track is 32×20, 40×24 or 48×28, the thumb a circle 4px from the edge'],
     shape: [
-      "'rounded' | 'circle'",
-      "'circle'",
-      'circle (default) is the classic switch: a pill track and a round thumb; rounded gives a rounded rectangle and an oval thumb',
+      "'rounded' | 'full'",
+      "'full'",
+      'full (default) is the classic switch: a full rounded track and a round thumb; rounded gives a rounded rectangle and an oval thumb',
     ],
     error: ['ReactNode', null, 'Error text under the switch; marks it invalid for screen readers. There is no outline: only the text'],
     checked: ['boolean', null, 'Checked state (controlled)'],

@@ -25,7 +25,7 @@ A person or entity shown as an image, initials or a placeholder
 | `alt` | `string` | — | Accessible name; defaults to `name` |
 | `rel` | `string` | — | The rel of the link when `href` is set |
 | `size` | `'xsm' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number` | `'md'` | Size: 20 / 24 / 36 / 48 / 128 px, or a number in px |
-| `shape` | `'circle' \| 'rounded' \| 'square'` | `'circle'` | Corner shape |
+| `shape` | `'full' \| 'rounded' \| 'square'` | `'full'` | Corner shape: full rounded (a circle), rounded or square |
 | `status` | `ReactNode` | — | Corner content, usually an `AvatarStatusDot` |
 | `tooltip` | `string \| boolean` | `true` | Hover text; `true` uses the name, `false` hides it |
 | `href` | `string` | — | Renders a link |

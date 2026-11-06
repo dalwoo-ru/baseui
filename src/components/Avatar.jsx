@@ -6,7 +6,7 @@ const PX = { xsm: 20, sm: 24, md: 36, lg: 48, xl: 128 };
 export const resolveSize = (size = 'md') => (typeof size === 'number' ? size : PX[size]);
 // Rounded corners follow the size, like the other controls: about 30% of the side.
 const rounded = (px) => `var(--bui-radius-${px <= 20 ? 'md' : px <= 24 ? 'lg' : px <= 32 ? 'custom-10' : px <= 40 ? 'xl' : px <= 56 ? '2xl' : px <= 72 ? 'custom-20' : 'custom-28'})`;
-const radiusOf = (shape, px) => (shape === 'circle' ? '9999px' : shape === 'rounded' ? rounded(px) : '0');
+const radiusOf = (shape, px) => (shape === 'full' ? '9999px' : shape === 'rounded' ? rounded(px) : '0');
 
 export const AvatarGroupContext = createContext(null);
 const AvatarSizeContext = createContext(null);
@@ -35,7 +35,7 @@ export function Avatar({
   fallbackSrc,
   alt,
   size = 'md',
-  shape = 'circle',
+  shape = 'full',
   status,
   tooltip = true,
   href,
@@ -101,14 +101,14 @@ describe(Avatar, 'A person or entity shown as an image, initials or a placeholde
   alt: ['string', null, 'Accessible name; defaults to `name`'],
   rel: ['string', null, 'The rel of the link when `href` is set'],
   size: ["'xsm' | 'sm' | 'md' | 'lg' | 'xl' | number", "'md'", 'Size: 20 / 24 / 36 / 48 / 128 px, or a number in px'],
-  shape: ["'circle' | 'rounded' | 'square'", "'circle'", 'Corner shape'],
+  shape: ["'full' | 'rounded' | 'square'", "'full'", 'Corner shape: full rounded (a circle), rounded or square'],
   status: ['ReactNode', null, 'Corner content, usually an `AvatarStatusDot`'],
   tooltip: ['string | boolean', 'true', 'Hover text; `true` uses the name, `false` hides it'],
   href: ['string', null, 'Renders a link'],
   onClick: ['(event) => void', null, 'Renders a button when there is no `href`'],
 });
 
-export function AvatarGroup({ children, size = 'md', shape = 'circle', className, ...rest }) {
+export function AvatarGroup({ children, size = 'md', shape = 'full', className, ...rest }) {
   const px = resolveSize(size);
   const overlap = Math.round(px * 0.25);
   return (
@@ -122,11 +122,11 @@ export function AvatarGroup({ children, size = 'md', shape = 'circle', className
 describe(AvatarGroup, 'A row of overlapping avatars', {
   children: ['ReactNode', null, 'Avatars, optionally followed by one `AvatarGroupOverflow`'],
   size: ["'xsm' | 'sm' | 'md' | 'lg' | 'xl' | number", "'md'", 'Applied to every avatar'],
-  shape: ["'circle' | 'rounded' | 'square'", "'circle'", 'Applied to every avatar'],
+  shape: ["'full' | 'rounded' | 'square'", "'full'", 'Applied to every avatar'],
 });
 
 export function AvatarGroupOverflow({ count, onClick, children, className, style, ...rest }) {
-  const group = useContext(AvatarGroupContext) || { size: 'md', shape: 'circle', overlap: 0, px: 36 };
+  const group = useContext(AvatarGroupContext) || { size: 'md', shape: 'full', overlap: 0, px: 36 };
   const n = Math.max(0, count);
   const Tag = onClick ? 'button' : 'span';
   return (

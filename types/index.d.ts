@@ -140,10 +140,10 @@ export interface AvatarProps {
    */
   size?: 'xsm' | 'sm' | 'md' | 'lg' | 'xl' | number;
   /**
-   * Corner shape
-   * @default 'circle'
+   * Corner shape: full rounded (a circle), rounded or square
+   * @default 'full'
    */
-  shape?: 'circle' | 'rounded' | 'square';
+  shape?: 'full' | 'rounded' | 'square';
   /**
    * Corner content, usually an `AvatarStatusDot`
    */
@@ -180,9 +180,9 @@ export interface AvatarGroupProps {
   size?: 'xsm' | 'sm' | 'md' | 'lg' | 'xl' | number;
   /**
    * Applied to every avatar
-   * @default 'circle'
+   * @default 'full'
    */
-  shape?: 'circle' | 'rounded' | 'square';
+  shape?: 'full' | 'rounded' | 'square';
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
@@ -241,12 +241,12 @@ export interface BadgeProps {
    */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /**
-   * The corners of a text badge: rounded (soft corners that follow the size) or pill (fully round). A counter and a dot are always round
+   * The corners of a text badge: rounded (soft corners that follow the size) or full (full rounded). A counter and a dot are always round
    * @default 'rounded'
    */
-  shape?: 'rounded' | 'pill';
+  shape?: 'rounded' | 'full';
   /**
-   * label is a text pill; counter is a round number; dot is a small mark with no text
+   * label is a text tag; counter is a round number; dot is a small mark with no text
    * @default 'label'
    */
   type?: 'label' | 'counter' | 'dot';
@@ -449,10 +449,10 @@ export interface ButtonProps {
    */
   endContent?: ReactNode;
   /**
-   * circle makes a pill (a circle for an icon button); rounded follows the theme radius. `data-shape="circle"` on a parent does it for all buttons inside
+   * full makes it full rounded (a pill, a circle for an icon button); rounded follows the theme radius. `data-shape="full"` on a parent does it for all buttons inside
    * @default 'rounded'
    */
-  shape?: 'rounded' | 'circle';
+  shape?: 'rounded' | 'full';
   /**
    * Number is px; `"100%"` fills the container
    */
@@ -2369,10 +2369,10 @@ export interface SegmentedControlProps {
    */
   motion?: 'off' | 'basic' | 'enhanced';
   /**
-   * circle makes the control and its items pills; rounded follows the theme radius
+   * full makes the control and its items full rounded; rounded follows the theme radius
    * @default 'rounded'
    */
-  shape?: 'rounded' | 'circle';
+  shape?: 'rounded' | 'full';
   /**
    * Accessible name; with `labelPlacement="outside"` also the visible title
    */
@@ -2790,10 +2790,10 @@ export interface SwitchProps {
    */
   size?: 'sm' | 'md' | 'lg';
   /**
-   * circle (default) is the classic switch: a pill track and a round thumb; rounded gives a rounded rectangle and an oval thumb
-   * @default 'circle'
+   * full (default) is the classic switch: a full rounded track and a round thumb; rounded gives a rounded rectangle and an oval thumb
+   * @default 'full'
    */
-  shape?: 'rounded' | 'circle';
+  shape?: 'rounded' | 'full';
   /**
    * Error text under the switch; marks it invalid for screen readers. There is no outline: only the text
    */

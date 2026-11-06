@@ -4,11 +4,11 @@ import { meta, playground, example, Row, demoImage } from './_helpers.jsx';
 export default meta({
   title: 'Components/Avatar',
   component: Avatar,
-  args: { name: 'Anna Petrova', size: 'md', shape: 'circle' },
+  args: { name: 'Anna Petrova', size: 'md', shape: 'full' },
   argTypes: {
     name: { control: 'text' },
     size: { control: 'inline-radio', options: ['xsm', 'sm', 'md', 'lg', 'xl'] },
-    shape: { control: 'inline-radio', options: ['circle', 'rounded', 'square'] },
+    shape: { control: 'inline-radio', options: ['full', 'rounded', 'square'] },
   },
 });
 export const Playground = playground({ source: '{}' });
@@ -39,7 +39,7 @@ export const Shapes = example({
   name: 'Shapes',
   render: () => (
     <Row>
-      {['circle', 'rounded', 'square'].map((s) => (
+      {['full', 'rounded', 'square'].map((s) => (
         <Avatar key={s} name="Anna Petrova" size="lg" shape={s} />
       ))}
     </Row>

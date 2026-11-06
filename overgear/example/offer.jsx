@@ -102,11 +102,11 @@ export function Offer({ id }) {
   const tagIcon = mobile ? 14 : 16;
   const usp = (
     <ul className="og-usp" data-test-id="offer-usp">
-      {offer.badge && <li><Badge shape="pill" size={tagSize} variant={BADGE_VARIANT[offer.badge] || 'secondary'} icon={badgeIcon(offer.badge, tagIcon)} label={offer.badge} data-test-id="offer-badge" /></li>}
+      {offer.badge && <li><Badge shape="full" size={tagSize} variant={BADGE_VARIANT[offer.badge] || 'secondary'} icon={badgeIcon(offer.badge, tagIcon)} label={offer.badge} data-test-id="offer-badge" /></li>}
       {offer.bullets.slice(0, 3).map((b, i) => (
         <li key={b}>
           <Hint label={`More about: ${b}`} content={USP_MORE[i](b)}>
-            <Badge shape="pill" size={tagSize} variant="secondary" icon={<Icon name={USP_ICONS[i]} size={tagIcon} filled />} label={b} />
+            <Badge shape="full" size={tagSize} variant="secondary" icon={<Icon name={USP_ICONS[i]} size={tagIcon} filled />} label={b} />
           </Hint>
         </li>
       ))}

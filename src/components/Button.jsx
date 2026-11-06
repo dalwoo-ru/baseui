@@ -64,7 +64,7 @@ export function Button({
       data-size={size}
       data-text={textOf(size, textSize)}
       data-hug-icon={width == null && !iconOnly && icon != null ? '' : undefined}
-      className={cx('bui-button', shape === 'circle' && 'bui-shape-circle', className)}
+      className={cx('bui-button', shape === 'full' && 'bui-shape-full', className)}
       style={{ width, ...style }}
       disabled={disabled || busy}
       focusableWhenDisabled={busy}
@@ -126,9 +126,9 @@ describe(Button, 'Triggers an action or navigates. A label that does not fit in 
   icon: ['ReactNode', null, 'Icon before the label'],
   endContent: ['ReactNode', null, 'Content after the label, e.g. a chevron'],
   shape: [
-    "'rounded' | 'circle'",
+    "'rounded' | 'full'",
     "'rounded'",
-    'circle makes a pill (a circle for an icon button); rounded follows the theme radius. `data-shape="circle"` on a parent does it for all buttons inside',
+    'full makes it full rounded (a pill, a circle for an icon button); rounded follows the theme radius. `data-shape="full"` on a parent does it for all buttons inside',
   ],
   width: ['number | string', null, 'Number is px; `"100%"` fills the container'],
   tooltip: ['string | false', null, 'Hover text; false turns the tooltip off (an icon-only button shows its label by default)'],

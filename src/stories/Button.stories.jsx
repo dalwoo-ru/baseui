@@ -11,7 +11,7 @@ export default meta({
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'destructive'] },
     size: { control: 'inline-radio', options: ['xsm', 'sm', 'md', 'lg'] },
     textSize: { control: 'inline-radio', options: [12, 14, 16, 20] },
-    shape: { control: 'inline-radio', options: ['rounded', 'circle'] },
+    shape: { control: 'inline-radio', options: ['rounded', 'full'] },
     disabled: { control: 'boolean' },
     loading: { control: 'boolean' },
   },

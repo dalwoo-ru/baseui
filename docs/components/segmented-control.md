@@ -29,7 +29,7 @@ A control for switching between a few exclusive options
 | `showCounter` | `boolean` | `true` | Show the item counters |
 | `showBadge` | `boolean` | `true` | Show the item badges |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animations of this control: off, basic, or enhanced (the highlight slides); by default the Animations setting of the theme |
-| `shape` | `'rounded' \| 'circle'` | `'rounded'` | circle makes the control and its items pills; rounded follows the theme radius |
+| `shape` | `'rounded' \| 'full'` | `'rounded'` | full makes the control and its items full rounded; rounded follows the theme radius |
 | `label` | `string` | — | Accessible name; with `labelPlacement="outside"` also the visible title |
 | `labelPlacement` | `'inside' \| 'outside'` | `'inside'` | With `outside` the label is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inside` keeps it as the accessible name only |
 

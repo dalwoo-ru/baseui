@@ -28,7 +28,7 @@ describe('Switch', () => {
     expect(screen.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
   });
   test('size and shape are data attributes', () => {
-    render(<Switch aria-label="x" size="lg" shape="circle" />);
+    render(<Switch aria-label="x" size="lg" shape="full" />);
     const sw = screen.getByRole('switch');
     expect(sw.closest('[data-size]')).toHaveAttribute('data-size', 'lg');
   });

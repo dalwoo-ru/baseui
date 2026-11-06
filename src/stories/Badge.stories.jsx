@@ -66,13 +66,13 @@ export const Shapes = example({
       {['sm', 'md', 'lg', 'xl'].map((z) => (
         <Badge key={z} size={z} variant="accent-light" label={`rounded ${z}`} />
       ))}
-      <Badge size="lg" shape="pill" variant="accent-light" label="pill lg" />
+      <Badge size="lg" shape="full" variant="accent-light" label="full lg" />
       <Badge type="counter" size="lg" label={7} variant="accent" />
       <Badge type="dot" size="lg" label="New" variant="critical" />
     </Row>
   ),
   source: `<Badge size="lg" label="Rounded" />
-<Badge shape="pill" label="Pill" />`,
+<Badge shape="full" label="Full rounded" />`,
 });
 export const Disabled = example({
   name: 'Disabled',

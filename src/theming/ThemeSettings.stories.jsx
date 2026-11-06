@@ -81,9 +81,9 @@ describe(ThemePreview, 'The theme of this site and of your own app: the settings
   ],
   brandColor: ['string', "'#534ff6'", 'Your own brand color, any CSS color (with brand: custom)'],
   shape: [
-    "'rounded' | 'circle'",
+    "'rounded' | 'full'",
     "'rounded'",
-    'rounded follows the base radius; circle makes buttons, fields, tokens and segmented controls pills (`data-shape` on `<html>`)',
+    'rounded follows the base radius; full makes buttons, fields, tokens and segmented controls full rounded (`data-shape` on `<html>`)',
   ],
   radius: ['number', '12', 'Base radius in px: every radius token (4 to 32) scales from it; 0 makes square corners'],
   headingFont: [
@@ -114,7 +114,7 @@ const meta = {
     preset: { control: 'select', options: PRESET_OPTIONS, derive: (v) => (PRESETS[v] ? { ...PRESETS[v] } : null) },
     brand: { control: 'select', options: BRAND_OPTIONS, derive: () => custom },
     brandColor: { control: 'color', if: { arg: 'brand', eq: 'custom' }, derive: () => custom },
-    shape: { control: 'inline-radio', options: ['rounded', 'circle'], derive: () => custom },
+    shape: { control: 'inline-radio', options: ['rounded', 'full'], derive: () => custom },
     radius: { control: { type: 'range', min: 0, max: 24, step: 2 }, derive: () => custom },
     headingFont: { control: 'select', options: Object.keys(HEADLINE_FONTS), derive: () => custom },
     textFont: { control: 'select', options: Object.keys(TEXT_FONTS), derive: () => custom },
@@ -137,7 +137,7 @@ export const Playground = {
       source: {
         originalSource: `// Set the tokens on <html>, or pick the settings on this page
 document.documentElement.style.setProperty('--bui-background-brand', '#534ff6');
-document.documentElement.dataset.shape = 'circle';`,
+document.documentElement.dataset.shape = 'full';`,
       },
     },
   },

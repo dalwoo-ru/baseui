@@ -1,5 +1,10 @@
 # Changelog
 
+## One name for the full rounded corner: `shape="full"` (breaking)
+
+- `shape` is `rounded | full` in `Badge` (was `rounded | pill`), `Button`, `SegmentedControl`, `Switch` (was `rounded | circle`) and `Avatar` (`full | rounded | square`, was `circle | rounded | square`; the default is still a circle), and on the Theme page and in `data-shape` on `<html>` (was `circle`). `full` is the token `radius-full`. No aliases: the old values `pill` and `circle` do nothing now, and a theme saved with `circle` falls back to rounded. Classes: `bui-badge--full`, `bui-shape-full`. `Skeleton variant="circle"` is a geometry and stays.
+- The words in the docs and in the vocabulary: rounded and full rounded.
+
 ## Vocabulary and the ladder of a product request
 
 - `src/constitution/vocabulary.js` is the source of the words of the system: pressed, selected, current, highlighted, tag and badge, toggle and token, rounded, full rounded, square, block, column. `active` is not used. It is written into `CONSTITUTION.md` and `AGENTS.md`.

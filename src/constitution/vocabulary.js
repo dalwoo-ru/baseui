@@ -11,7 +11,7 @@ export const VOCABULARY = [
   ['tag, badge', '`Badge`: a label that is not interactive; the tag bar is a row of badges', 'a toggle'],
   ['toggle, token', '`Token`: an interactive pill-like button that can be pressed; "chip" is its old name', 'a badge'],
   ['rounded', 'soft corners: the radius of the scale (`sm` to `4xl`), it follows the theme radius', 'full rounded'],
-  ['full rounded', 'the corners are `radius-full`: a long element ends in half a circle, a square one is a circle; say "full rounded", not "pill" or "circle"', 'rounded'],
+  ['full rounded', 'the corners are `radius-full`: a long element ends in half a circle, a square one is a circle; the value of the `shape` prop is `full`; say "full rounded", not "pill" or "circle"', 'rounded'],
   ['square', 'no corners (`radius-none`)', ''],
   ['block', 'a card or a section of a page: what a gap of the page is between', ''],
   ['column', 'one of the two columns of a page (`Split`): the main one and the one beside it', ''],
