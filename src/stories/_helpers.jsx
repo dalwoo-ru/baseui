@@ -35,7 +35,7 @@ export const Box = ({ children, style }) => (
       padding: 'var(--bui-spacing-3) var(--bui-spacing-4)',
       borderRadius: 'var(--bui-radius-xl)',
       background: 'var(--bui-background-secondary)',
-      font: 'var(--bui-typography-text-14-regular)',
+      font: 'var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family)',
       ...style,
     }}
   >
@@ -69,7 +69,7 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
     padding: 'var(--bui-spacing-4)',
     borderRadius: 'var(--bui-radius-2xl, 16px)',
     background: 'var(--bui-background-secondary)',
-    font: 'var(--bui-typography-text-14-regular)',
+    font: 'var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family)',
   };
   if (!overlay)
     return (
@@ -90,7 +90,7 @@ export const Phone = ({ top, bottom, children, height = 320, overlay = false }) 
           flex: 1,
           padding: 'var(--bui-spacing-4)',
           paddingTop: 72,
-          font: 'var(--bui-typography-text-14-regular)',
+          font: 'var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family)',
           color: 'var(--bui-text-and-icon-primary)',
         }}
       >

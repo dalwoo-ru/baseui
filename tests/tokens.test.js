@@ -52,11 +52,12 @@ describe('tokens-and-registry', () => {
       expect(used.length).toBeGreaterThan(100);
       expect(used.filter((n) => !defined.has(n))).toEqual([]);
     });
-    test('has color, radius and shadow keys and the type utilities', () => {
+    test('has color, radius, shadow and type size keys', () => {
       expect(tw).toContain('--color-bg-accent:');
       expect(tw).toContain('--radius-xl:');
       expect(tw).toContain('--shadow-md:');
-      expect(tw).toContain('@utility type-text-14-regular');
+      expect(tw).toContain('--text-sm:');
+      expect(tw).toContain('--text-header-lg:');
     });
   });
 

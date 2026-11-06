@@ -1,5 +1,3 @@
-import { Fragment } from '../react.js';
-import { Accordion } from '../components/Accordion.jsx';
 import { useTokens, section, Loading } from './_kit.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { AGENT_DEFAULTS } from '../constitution/rules.js';
@@ -7,94 +5,61 @@ import { AGENT_DEFAULTS } from '../constitution/rules.js';
 export default {
   title: 'Foundations/Typography',
   tags: ['!autodocs'],
-  parameters: { controls: { disable: true }, docs: { description: { component: 'Type styles for headings and text' } } },
+  parameters: { controls: { disable: true }, docs: { description: { component: 'The sizes of headers and text and the weights' } } },
 };
 
-const shortValue = (v) => {
-  const m = v.match(/^(\d+)\s+(\d+)px\s*\/\s*(\d+)px/);
-  return m ? `${m[1]} · ${m[2]}/${m[3]}` : v;
-};
-const HEADER_SETTING = 'The quick brown fox jumps over the lazy dog';
-const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
+const sizesOf = (all, prefix) => all.filter((t) => t.name.startsWith(prefix) && !t.name.includes('--'));
 
-// the sizes and weights of the Tailwind scale (`text-sm`, `font-semibold`): the numbers every style below is made of
-const SIZES = /^text-(xs|sm|base|xl|2xl)$/;
-const WEIGHTS = /^font-weight-/;
+/** A row of the scale: a sample set in the token, its name and its value. */
+function Row({ label, style, name, value, use }) {
+  return (
+    <div className="type-row">
+      <span className="type-head">
+        <span className="type-sample" style={style}>{label}</span>
+        <span className="type-meta">
+          <span className="type-name">{name}</span>
+          <span className="type-value">{value}</span>
+          {use && <span className="type-value">{use}</span>}
+        </span>
+      </span>
+    </div>
+  );
+}
 
 function Scale() {
   const tokens = section('Typography', useTokens());
   if (!tokens) return <Loading />;
   const all = tokens.groups[0].tokens;
-  const styles = all.filter((t) => /^typography-(header|text)-/.test(t.name));
   const lineOf = (name) => all.find((t) => t.name === `${name}--line-height`)?.value;
-  const groups = [
-    ['Headers', styles.filter((t) => t.name.startsWith('typography-header-')), HEADER_SETTING],
-    ['Text', styles.filter((t) => t.name.startsWith('typography-text-')), TEXT_SETTING],
-  ];
+  const text = sizesOf(all, 'text-');
+  const headers = sizesOf(all, 'header-');
+  const weights = all.filter((t) => t.name.startsWith('font-weight-'));
   return (
     <div className="type-page">
-      {groups.map(([title, list, setting]) => (
-        <section key={title} className="type-section">
-          <h3 className="type-section-title">{title}</h3>
-          <div className="type-list">
-            {list.map((t) => {
-              const varName = `bui-${t.name}`,
-                name = t.name.replace(/^typography-/, '');
-              return (
-                <Accordion
-                  key={t.name}
-                  className="type-row"
-                  title={
-                    <span className="type-head">
-                      <span className="type-sample" style={{ font: `var(--${varName})` }}>
-                        {name.replace(/-/g, ' ')}
-                      </span>
-                      <span className="type-meta">
-                        <span className="type-name">{name}</span>
-                        <span className="type-value">{shortValue(t.value)}</span>
-                      </span>
-                    </span>
-                  }
-                >
-                  <div className="type-setting" style={{ font: `var(--${varName})` }}>
-                    <p>{setting}</p>
-                  </div>
-                  <p className="type-token">
-                    <code>{`var(--${varName})`}</code>
-                    <code>{t.value}</code>
-                    <code>{`type-${name}`}</code>
-                  </p>
-                </Accordion>
-              );
-            })}
-          </div>
-        </section>
-      ))}
       <section className="type-section">
-        <h3 className="type-section-title">Sizes and weights</h3>
-        <p className="doc-p">The numbers of the styles above, named as Tailwind names them: text-sm is 14px on a 20px line, font-semibold is 600. They are the theme of the Tailwind preset</p>
+        <h3 className="type-section-title">Headers</h3>
+        <p className="doc-p">Sizes only, named as the text sizes are: header-xs is 20px on a 24px line. A header is always bold and in the headline font: text-header-xs font-bold font-heading in Tailwind</p>
         <div className="type-list">
-          {all.filter((t) => SIZES.test(t.name)).map((t) => (
-            <div key={t.name} className="type-row type-row--plain">
-              <span className="type-head">
-                <span className="type-sample" style={{ fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }}>{t.name.replace('text-', '')}</span>
-                <span className="type-meta">
-                  <span className="type-name">{t.name}</span>
-                  <span className="type-value">{`${t.value} / ${lineOf(t.name)}`}</span>
-                </span>
-              </span>
-            </div>
+          {headers.map((t) => (
+            <Row
+              key={t.name}
+              label={t.name.replace('header-', '')}
+              style={{ fontWeight: 'var(--bui-font-weight-bold)', fontFamily: 'var(--bui-typography-headline-font-family, var(--bui-typography-font-family))', fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }}
+              name={t.name}
+              value={`${t.value} / ${lineOf(t.name)}`}
+            />
           ))}
-          {all.filter((t) => WEIGHTS.test(t.name)).map((t) => (
-            <div key={t.name} className="type-row type-row--plain">
-              <span className="type-head">
-                <span className="type-sample" style={{ fontWeight: `var(--bui-${t.name})` }}>{t.name.replace('font-weight-', '')}</span>
-                <span className="type-meta">
-                  <span className="type-name">{t.name}</span>
-                  <span className="type-value">{t.value}</span>
-                </span>
-              </span>
-            </div>
+        </div>
+      </section>
+      <section className="type-section">
+        <h3 className="type-section-title">Text</h3>
+        <p className="doc-p">Tailwind&apos;s names: text-sm is 14px on a 20px line, font-semibold is 600. A style is a weight and a size: font-semibold text-sm</p>
+        <div className="type-list">
+          {text.map((t) => (
+            <Row key={t.name} label={t.name.replace('text-', '')} style={{ fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }} name={t.name} value={`${t.value} / ${lineOf(t.name)}`} />
+          ))}
+          {weights.map((t) => (
+            <Row key={t.name} label={t.name.replace('font-weight-', '')} style={{ fontWeight: `var(--bui-${t.name})` }} name={t.name} value={t.value} />
           ))}
         </div>
       </section>
@@ -106,7 +71,7 @@ export const Scale_ = {
   render: () => <Scale />,
   parameters: {
     docs: {
-      description: { story: 'Type styles `--bui-typography-*` from tokens.css, grouped into headers and text, and the Tailwind sizes and weights they are made of. Open a row to see a text set in that style' },
+      description: { story: 'The sizes of headers and text and the weights, from tokens.css: a style is a weight and a size' },
       source: { originalSource: '<Typography />' },
     },
   },
@@ -114,7 +79,7 @@ export const Scale_ = {
 export { Scale_ as Scale };
 function Periods() {
   const defaults = AGENT_DEFAULTS.find((d) => d.id === 'punctuation');
-  const text = { margin: 0, font: 'var(--bui-typography-text-16-regular)' };
+  const text = { margin: 0, font: 'var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)' };
   return (
     <div className="type-page">
       <p className="doc-p">
@@ -167,8 +132,8 @@ export const __namedExportsOrder = ['Scale', 'TextColor', 'Periods'];
 
 function TextColor() {
   const defaults = AGENT_DEFAULTS.find((d) => d.id === 'typography');
-  const sample = { margin: 0, font: 'var(--bui-typography-text-16-regular)' };
-  const note = { margin: 'var(--bui-spacing-1) 0 0', font: 'var(--bui-typography-text-12-regular)', color: 'var(--bui-text-and-icon-secondary)' };
+  const sample = { margin: 0, font: 'var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)' };
+  const note = { margin: 'var(--bui-spacing-1) 0 0', font: 'var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family)', color: 'var(--bui-text-and-icon-secondary)' };
   return (
     <div className="type-page">
       <p className="doc-p">
@@ -179,7 +144,7 @@ function TextColor() {
           <h3>
             <BuiltinIcon name="success" size={20} aria-hidden="true" /> Do
           </h3>
-          <p style={{ ...sample, font: 'var(--bui-typography-text-16-semi-bold)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, font: 'var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)' }}>Your plan renews on 1 March</p>
           <p style={{ ...sample, color: 'var(--bui-text-and-icon-primary)' }}>You can change or cancel it at any time before then. We will send a receipt to your email after each payment</p>
           <p style={note}>Billed monthly · Visa ending in 4242</p>
         </div>
@@ -187,7 +152,7 @@ function TextColor() {
           <h3>
             <BuiltinIcon name="error" size={20} aria-hidden="true" /> Don&apos;t
           </h3>
-          <p style={{ ...sample, font: 'var(--bui-typography-text-16-semi-bold)', color: 'var(--bui-text-and-icon-secondary)' }}>Your plan renews on 1 March</p>
+          <p style={{ ...sample, font: 'var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)', color: 'var(--bui-text-and-icon-secondary)' }}>Your plan renews on 1 March</p>
           <p style={{ ...sample, color: 'var(--bui-text-and-icon-secondary)' }} data-constitution-example="">
                       You can change or cancel it at any time before then. We will send a receipt to your email after each payment
                     </p>

@@ -20,7 +20,7 @@ const inner = {
   height: 48,
   display: 'grid',
   placeItems: 'center',
-  font: 'var(--bui-typography-text-14-regular)',
+  font: 'var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family)',
 };
 
 /** Two nested surfaces: the outer radius 24 and the inset 8, so the inner radius must be 16. */

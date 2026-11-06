@@ -125,69 +125,32 @@
   --text-xl--line-height: var(--bui-text-xl--line-height);
   --text-2xl: var(--bui-text-2xl);
   --text-2xl--line-height: var(--bui-text-2xl--line-height);
+  --text-header-xs: var(--bui-header-xs);
+  --text-header-xs--line-height: var(--bui-header-xs--line-height);
+  --text-header-sm: var(--bui-header-sm);
+  --text-header-sm--line-height: var(--bui-header-sm--line-height);
+  --text-header-base: var(--bui-header-base);
+  --text-header-base--line-height: var(--bui-header-base--line-height);
+  --text-header-lg: var(--bui-header-lg);
+  --text-header-lg--line-height: var(--bui-header-lg--line-height);
+  --text-header-xl: var(--bui-header-xl);
+  --text-header-xl--line-height: var(--bui-header-xl--line-height);
+  --text-header-2xl: var(--bui-header-2xl);
+  --text-header-2xl--line-height: var(--bui-header-2xl--line-height);
+  --text-header-3xl: var(--bui-header-3xl);
+  --text-header-3xl--line-height: var(--bui-header-3xl--line-height);
   --font-weight-normal: var(--bui-font-weight-normal);
   --font-weight-medium: var(--bui-font-weight-medium);
   --font-weight-semibold: var(--bui-font-weight-semibold);
   --font-weight-bold: var(--bui-font-weight-bold);
 
   --font-sans: var(--bui-typography-font-family);
+  --font-heading: var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
   --font-mono: var(--bui-typography-font-family-mono);
 
 }
 
-/* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */
-@utility type-header-56 {
-  font: var(--bui-typography-header-56);
-}
-@utility type-header-48 {
-  font: var(--bui-typography-header-48);
-}
-@utility type-header-40 {
-  font: var(--bui-typography-header-40);
-}
-@utility type-header-32 {
-  font: var(--bui-typography-header-32);
-}
-@utility type-header-28 {
-  font: var(--bui-typography-header-28);
-}
-@utility type-header-24 {
-  font: var(--bui-typography-header-24);
-}
-@utility type-header-20 {
-  font: var(--bui-typography-header-20);
-}
-@utility type-text-20-semi-bold {
-  font: var(--bui-typography-text-20-semi-bold);
-}
-@utility type-text-20-regular {
-  font: var(--bui-typography-text-20-regular);
-}
-@utility type-text-16-bold {
-  font: var(--bui-typography-text-16-bold);
-}
-@utility type-text-16-semi-bold {
-  font: var(--bui-typography-text-16-semi-bold);
-}
-@utility type-text-16-regular {
-  font: var(--bui-typography-text-16-regular);
-}
-@utility type-text-14-bold {
-  font: var(--bui-typography-text-14-bold);
-}
-@utility type-text-14-semi-bold {
-  font: var(--bui-typography-text-14-semi-bold);
-}
-@utility type-text-14-regular {
-  font: var(--bui-typography-text-14-regular);
-}
-@utility type-text-12-regular {
-  font: var(--bui-typography-text-12-regular);
-}
-@utility type-text-12-semi-bold {
-  font: var(--bui-typography-text-12-semi-bold);
-}
-
+/* Text: text-sm font-semibold. A header: text-header-lg font-bold font-heading (the sizes are --text-header-*, the family is --font-heading) */
 
 /* Tailwind's duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */
 @utility duration-150 {

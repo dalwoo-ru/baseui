@@ -376,7 +376,8 @@
 
 /* Typography */
 :root {
-  /* Tailwind's text sizes and weights (text-sm, font-semibold ...); the composite styles below are built from these numbers */
+  /* Text: Tailwind's sizes with their line heights (text-sm) and weights (font-semibold). A style is a weight, a size and the family:
+     font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family) */
   --bui-text-xs: 12px;
   --bui-text-xs--line-height: 16px;
   --bui-text-sm: 14px;
@@ -391,24 +392,23 @@
   --bui-font-weight-medium: 500;
   --bui-font-weight-semibold: 600;
   --bui-font-weight-bold: 700;
+  /* Headers: the sizes only, named as the text sizes are (header-xs is 20px); a header is always bold, in the headline family:
+     font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)) */
+  --bui-header-xs: 20px;
+  --bui-header-xs--line-height: 24px;
+  --bui-header-sm: 24px;
+  --bui-header-sm--line-height: 28px;
+  --bui-header-base: 28px;
+  --bui-header-base--line-height: 32px;
+  --bui-header-lg: 32px;
+  --bui-header-lg--line-height: 36px;
+  --bui-header-xl: 40px;
+  --bui-header-xl--line-height: 44px;
+  --bui-header-2xl: 48px;
+  --bui-header-2xl--line-height: 52px;
+  --bui-header-3xl: 56px;
+  --bui-header-3xl--line-height: 60px;
 
   --bui-typography-font-family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
   --bui-typography-font-family-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --bui-typography-header-56:700 56px / 60px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-48:700 48px / 52px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-40:700 40px / 44px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-32:700 32px / 36px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-28:700 28px / 32px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-24:700 24px / 28px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-header-20:700 20px / 24px var(--bui-typography-headline-font-family, var(--bui-typography-font-family));
-  --bui-typography-text-20-semi-bold:600 20px / 28px var(--bui-typography-font-family);
-  --bui-typography-text-20-regular:400 20px / 28px var(--bui-typography-font-family);
-  --bui-typography-text-16-bold:700 16px / 24px var(--bui-typography-font-family);
-  --bui-typography-text-16-semi-bold:600 16px / 24px var(--bui-typography-font-family);
-  --bui-typography-text-16-regular:400 16px / 24px var(--bui-typography-font-family);
-  --bui-typography-text-14-bold:700 14px / 20px var(--bui-typography-font-family);
-  --bui-typography-text-14-semi-bold:600 14px / 20px var(--bui-typography-font-family);
-  --bui-typography-text-14-regular:400 14px / 20px var(--bui-typography-font-family);
-  --bui-typography-text-12-regular:400 12px / 16px var(--bui-typography-font-family);
-  --bui-typography-text-12-semi-bold:600 12px / 16px var(--bui-typography-font-family);
 }

@@ -122,7 +122,7 @@ Every custom property is `--bui-` plus lowercase kebab-case, with no exceptions 
 | Motion | `duration-150 · 300 · 500` (0 when motion is off), `ease-in · out · in-out` (Tailwind's curves) |
 | Z-index | `z-index-10 … 50` |
 | Breakpoints | `breakpoint-sm · md · lg · xl · 2xl` (640, 768, 1024, 1280, 1536px): mobile below md, sheets below xl |
-| Typography | `typography-text-*`, `typography-header-*` (a `font` shorthand each), `typography-paragraph-*` |
+| Typography | `text-*` (xs, sm, base, xl, 2xl, each with `--line-height`), `header-*` (xs to 3xl, each with `--line-height`), `font-weight-*`, `typography-font-family`, `typography-font-family-mono`: a style is a weight, a size and the family |
 
 ## Conventions
 

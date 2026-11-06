@@ -11,7 +11,7 @@ export default {
 };
 
 const card = { background: 'var(--bui-background-secondary)', borderRadius: 'var(--bui-radius-2xl)', padding: 16, width: 220 };
-const line = { margin: 0, font: 'var(--bui-typography-text-16-regular)', lineHeight: '16px' }; // no leading, so the box gaps are the drawn gaps
+const line = { margin: 0, font: 'var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)', lineHeight: '16px' }; // no leading, so the box gaps are the drawn gaps
 
 /** Two groups of lines: `inner` is the gap inside a group, `outer` the gap between the groups. */
 const Groups = ({ inner, outer, label }) => (

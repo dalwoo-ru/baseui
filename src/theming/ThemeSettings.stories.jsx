@@ -40,8 +40,8 @@ export function ThemePreview(theme) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-6)', width: '100%' }}>
       <div>
-        <div style={{ font: 'var(--bui-typography-header-32)' }}>Headline font</div>
-        <p style={{ margin: '8px 0 0', font: 'var(--bui-typography-text-16-regular)' }}>
+        <div style={{ font: 'var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family))' }}>Headline font</div>
+        <p style={{ margin: '8px 0 0', font: 'var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family)' }}>
                   The quick brown fox jumps over the lazy dog. Съешь же ещё этих мягких французских булок
                 </p>
       </div>

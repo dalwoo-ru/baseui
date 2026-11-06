@@ -1,49 +1,48 @@
 /* The Overgear showcase: a page about the Overgear colors, made of tokens and the component classes. */
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font: var(--bui-typography-text-16-regular); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); -webkit-font-smoothing: antialiased; }
+body { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); -webkit-font-smoothing: antialiased; }
 .ov { max-width: 1120px; margin: 0 auto; padding: var(--bui-spacing-8) var(--bui-spacing-6) var(--bui-spacing-16); display: flex; flex-direction: column; gap: var(--bui-spacing-10); }
 .ov-head { display: flex; flex-direction: column; gap: var(--bui-spacing-6); }
 .ov-head__text { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .ov-head__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
-.ov-eyebrow { margin: 0; font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
-.ov-title { margin: 0; font: var(--bui-typography-header-40); font-family: var(--bui-typography-headline-font-family); }
-.ov-lead { margin: 0; max-width: 64ch; font: var(--bui-typography-text-16-regular); }
+.ov-eyebrow { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.ov-title { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-xl) / var(--bui-header-xl--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
+.ov-lead { margin: 0; max-width: 64ch; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .ov-panel { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-top: var(--bui-spacing-6); }
 .ov-panel__head { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
-.ov-panel__title { margin: 0; font: var(--bui-typography-header-32); font-family: var(--bui-typography-headline-font-family); }
+.ov-panel__title { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .ov-section { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .ov-section:has(> .ov-section__head) { gap: var(--bui-rel-group); }
 .ov-section__head { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 /* the text under a heading of a section is main text: 16px in the primary color; the quiet 14px note is for the hints inside a row */
-.ov-section__head > .ov-note, .ov-section > .ov-note { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-primary); max-width: 72ch; }
-.ov-h2 { margin: 0; font: var(--bui-typography-header-24); font-family: var(--bui-typography-headline-font-family); }
-.ov-note { margin: 0; font: var(--bui-typography-text-14-regular); color: var(--bui-text-and-icon-secondary); }
+.ov-section__head > .ov-note, .ov-section > .ov-note { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); max-width: 72ch; }
+.ov-h2 { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
+.ov-note { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 .ov-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--bui-spacing-4); }
 .ov-mode { display: flex; flex-direction: column; gap: var(--bui-spacing-4); padding: var(--bui-spacing-5); border-radius: var(--bui-radius-3xl); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); box-shadow: inset 0 0 0 1px var(--bui-border-primary); }
-.ov-mode h3 { margin: 0; font: var(--bui-typography-text-20-semi-bold); }
+.ov-mode h3 { margin: 0; font: var(--bui-font-weight-semibold) var(--bui-text-xl) / var(--bui-text-xl--line-height) var(--bui-typography-font-family); }
 .ov-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--bui-spacing-2); }
 .ov-swatch { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
-.ov-swatch__chip { height: 56px; border-radius: var(--bui-radius-xl); box-shadow: inset 0 0 0 1px var(--bui-border-primary); display: grid; place-items: center; font: var(--bui-typography-text-16-semi-bold); }
-.ov-swatch__name { font: var(--bui-typography-text-12-regular); color: var(--bui-text-and-icon-secondary); overflow-wrap: anywhere; }
-.ov-swatch__value { font: var(--bui-typography-text-14-semi-bold); font-variant-numeric: tabular-nums; }
+.ov-swatch__chip { height: 56px; border-radius: var(--bui-radius-xl); box-shadow: inset 0 0 0 1px var(--bui-border-primary); display: grid; place-items: center; font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.ov-swatch__name { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); overflow-wrap: anywhere; }
+.ov-swatch__value { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); font-variant-numeric: tabular-nums; }
 .ov-preview { display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
 .ov-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2); }
 .ov-dot { display: inline-block; width: 20px; height: 20px; border-radius: var(--bui-radius-md); vertical-align: middle; box-shadow: inset 0 0 0 1px var(--bui-border-primary); margin-inline-end: var(--bui-spacing-2); }
 .ov-table { overflow-x: auto; }
-@media (max-width: 767px) { .ov { padding-inline: var(--bui-spacing-4); } .ov-title { font: var(--bui-typography-header-32); } .ov-panel__title { font: var(--bui-typography-header-28); } }
+@media (max-width: 767px) { .ov { padding-inline: var(--bui-spacing-4); } .ov-title { font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); } .ov-panel__title { font: var(--bui-font-weight-bold) var(--bui-header-base) / var(--bui-header-base--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); } }
 
 /* Typography page */
 .ov-type-big { margin: 0; font-size: 120px; line-height: 1; font-weight: 700; }
-.ov-type-alphabet { margin: 0; font: var(--bui-typography-text-20-regular); overflow-wrap: anywhere; }
+.ov-type-alphabet { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-xl) / var(--bui-text-xl--line-height) var(--bui-typography-font-family); overflow-wrap: anywhere; }
 .ov-type-weights { display: grid; gap: var(--bui-spacing-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .ov-type-weight { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
 .ov-type-list { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
-.ov-type-row .bui-accordion__item { background: transparent; border: 1px solid var(--bui-border-primary); border-radius: var(--bui-radius-xl); padding-inline: var(--bui-spacing-4); }   /* the item is the bordered box, the set around it has none */
-.ov-type-row .bui-accordion__trigger > span:first-child { display: block; flex: 1; min-width: 0; }
+.ov-type-row { border: 1px solid var(--bui-border-primary); border-radius: var(--bui-radius-xl); padding: var(--bui-spacing-3) var(--bui-spacing-4); }
 .ov-type-head { display: flex; align-items: center; gap: var(--bui-spacing-6); width: 100%; }
 .ov-type-sample { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-type-meta { display: flex; flex-direction: column; gap: var(--bui-spacing-1); flex: 0 0 220px; text-align: right; }
-.ov-type-name { font: var(--bui-typography-text-14-semi-bold); }
+.ov-type-name { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .ov-type-setting { margin-bottom: var(--bui-spacing-3); max-width: 70ch; }
 .ov-type-setting p { margin: 0; }
 @media (max-width: 767px) { .ov-type-meta { display: none; } .ov-type-big { font-size: 88px; } }
@@ -52,5 +51,5 @@ body { margin: 0; font: var(--bui-typography-text-16-regular); background: var(-
 .ov-settings { display: flex; flex-direction: column; gap: var(--bui-spacing-4); }
 .ov-setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--bui-spacing-6); }
 .ov-setting__text { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
-.ov-setting__title { font: var(--bui-typography-text-16-semi-bold); }
+.ov-setting__title { font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 @media (max-width: 767px) { .ov-setting { grid-template-columns: minmax(0, 1fr); gap: var(--bui-spacing-3); } }

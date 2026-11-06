@@ -6,8 +6,8 @@
 .og-paybar[data-above] { padding-bottom: var(--bui-spacing-1); }   /* over the bottom bar of the tabs: 4px under the button, then the bar, flush with it */
 .og-paybar__in { display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
 .og-paybar__sum { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); min-width: 0; }
-.og-paybar__was { font: var(--bui-typography-text-16-regular); color: var(--bui-text-and-icon-secondary); }   /* the price before the sales, crossed out */
-.og-paybar__amount { font: var(--bui-typography-header-28); font-family: var(--bui-typography-headline-font-family); }
+.og-paybar__was { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }   /* the price before the sales, crossed out */
+.og-paybar__amount { font: var(--bui-font-weight-bold) var(--bui-header-base) / var(--bui-header-base--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og-paybar__in .bui-button { flex: 1; min-width: 0; }
 .og-paybar.og-paybar--inline { position: static; background: transparent; padding: var(--bui-spacing-4) var(--bui-spacing-5) max(var(--bui-spacing-5), env(safe-area-inset-bottom)); }
 .og-paybar--inline::before { content: none; }
@@ -16,8 +16,8 @@ body { padding-bottom: var(--og-paybar-room, 0px); }
 
 /* the Trustpilot micro widget: "Excellent 4.9 out of 5" and the logo, one line, a link; the text is the main text color (the logo is white for the dark pages) */
 .og-tpilot { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: nowrap; white-space: nowrap; width: max-content; max-width: 100%; color: var(--bui-text-and-icon-primary); text-decoration: none; }
-.og-tpilot__word { font: var(--bui-typography-text-16-bold); }
-.og-tpilot__score { font: var(--bui-typography-text-16-regular); }
+.og-tpilot__word { font: var(--bui-font-weight-bold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.og-tpilot__score { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-tpilot__logo { display: block; height: 20px; width: auto; flex: none; translate: 0 -2.3px; }   /* the baseline of the wordmark (86% of the logo) is the baseline of the text beside it */
 
 /* the row of categories: one line (on a phone it scrolls sideways in a Bleed) */
@@ -25,4 +25,4 @@ body { padding-bottom: var(--og-paybar-room, 0px); }
 .og-catbar::-webkit-scrollbar { display: none; }
 .bui-bleed[data-scroll] > .og-catbar { flex-wrap: nowrap; width: max-content; }
 .og-catbar > li { flex: none; }
-.og-catmenu .bui-dropdown__item { font: var(--bui-typography-text-14-regular); }   /* the menu of a category: 40px items, 14px text */
+.og-catmenu .bui-dropdown__item { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }   /* the menu of a category: 40px items, 14px text */

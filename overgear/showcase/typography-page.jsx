@@ -1,40 +1,30 @@
 // The Typography page of the Overgear showcase: the font, its weights, and the scale of the system set in it (without the colors of text).
-import { Accordion } from '../../src/components/Accordion.jsx';
 import { useTokens, section, Loading } from '../../src/foundations/_kit.jsx';
 
 // the three weights of the family: Regular 400, Mittel 500 (Semi-Bold), Fett 700 (Bold)
 const WEIGHTS = [[400, 'Regular'], [500, 'Mittel'], [700, 'Fett']];
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &?!@#%€$ ()[]{}';
 const HEADER_SETTING = 'Save your time getting items, currency and skills';
-const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
+const TEXT_SENTENCE = 'Save your time getting items, currency and skills';
 
-const valueOf = (name) => getComputedStyle(document.documentElement).getPropertyValue(`--bui-${name}`).trim().replace(/\s+/g, ' ');
-// the styles are read from tokens.css, not listed here: a style that is added or removed is on the page at once
-const labelOf = (name) => { const t = name.replace(/^typography-/, '').replace(/-/g, ' '); return t[0].toUpperCase() + t.slice(1); };
+const sizesOf = (all, prefix) => all.filter((t) => t.name.startsWith(prefix) && !t.name.includes('--'));
 
-function Style({ token, setting }) {
-  const spec = (valueOf(token).match(/^\d+ \d+px \/ \d+px/) || [''])[0];
+/** A row of the scale: a sample in the token, its name and its value. The sizes are read from tokens.css, not listed here. */
+function Row({ label, style, name, value }) {
   return (
-    <Accordion
-      className="ov-type-row"
-      title={
-        <span className="ov-type-head">
-          <span className="ov-type-sample" style={{ font: `var(--bui-${token})` }}>{labelOf(token)}</span>
-          <span className="ov-type-meta"><span className="ov-type-name">{token.replace(/^typography-/, '')}</span><span className="ov-note">{spec}</span></span>
-        </span>
-      }
-    >
-      <div className="ov-type-setting" style={{ font: `var(--bui-${token})` }}>
-        <p>{setting}</p>
-      </div>
-      <p className="ov-note">{`var(--bui-${token})`}</p>
-    </Accordion>
+    <div className="ov-type-row">
+      <span className="ov-type-head">
+        <span className="ov-type-sample" style={style}>{label}</span>
+        <span className="ov-type-meta"><span className="ov-type-name">{name}</span><span className="ov-note">{value}</span></span>
+      </span>
+    </div>
   );
 }
 
 export function Typography() {
   const tokens = section('Typography', useTokens());
-  const styles = tokens ? tokens.groups[0].tokens.filter((t) => /^typography-(header|text)-/.test(t.name)).map((t) => t.name) : [];
+  const all = tokens ? tokens.groups[0].tokens : null;
+  const lineOf = (name) => all.find((t) => t.name === `${name}--line-height`)?.value;
   return (
     <>
       <section className="ov-section">
@@ -54,11 +44,23 @@ export function Typography() {
       </section>
       <section className="ov-section">
         <h3 className="ov-h2">Headers</h3>
-        <div className="ov-type-list">{tokens ? styles.filter((n) => n.startsWith('typography-header-')).map((n) => <Style key={n} token={n} setting={HEADER_SETTING} />) : <Loading />}</div>
+        <div className="ov-type-list">
+          {all ? sizesOf(all, 'header-').map((t) => (
+            <Row key={t.name} label={HEADER_SETTING} name={t.name} value={`${t.value} / ${lineOf(t.name)}`}
+              style={{ fontWeight: 'var(--bui-font-weight-bold)', fontFamily: 'var(--bui-typography-headline-font-family, var(--bui-typography-font-family))', fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }} />
+          )) : <Loading />}
+        </div>
       </section>
       <section className="ov-section">
         <h3 className="ov-h2">Text</h3>
-        <div className="ov-type-list">{tokens ? styles.filter((n) => n.startsWith('typography-text-')).map((n) => <Style key={n} token={n} setting={TEXT_SETTING} />) : <Loading />}</div>
+        <div className="ov-type-list">
+          {all ? sizesOf(all, 'text-').map((t) => (
+            <Row key={t.name} label={TEXT_SENTENCE} name={t.name} value={`${t.value} / ${lineOf(t.name)}`} style={{ fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }} />
+          )) : null}
+          {all ? all.filter((t) => t.name.startsWith('font-weight-')).map((t) => (
+            <Row key={t.name} label={TEXT_SENTENCE} name={t.name} value={t.value} style={{ fontWeight: `var(--bui-${t.name})` }} />
+          )) : null}
+        </div>
       </section>
     </>
   );

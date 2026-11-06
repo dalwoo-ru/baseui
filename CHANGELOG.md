@@ -1,5 +1,13 @@
 # Changelog
 
+## Type tokens: sizes and weights, no composite styles (breaking)
+
+- **A style is a weight, a size and the family, built where it is used:** `font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family)`. The 19 composite tokens `--bui-typography-text-*` and `--bui-typography-header-*` are gone.
+- **Text:** `text-xs` (12/16), `sm` (14/20), `base` (16/24), `xl` (20/28), `2xl` (24/32) and the weights `normal`, `medium`, `semibold`, `bold`: Tailwind's names (`text-sm font-semibold`).
+- **Headers, the same way:** `--bui-header-xs` (20/24), `sm` (24/28), `base` (28/32), `lg` (32/36), `xl` (40/44), `2xl` (48/52), `3xl` (56/60); a header is always bold, in the headline family. The old names map as: header-20 to xs, 24 sm, 28 base, 32 lg, 40 xl, 48 2xl, 56 3xl; text-12 to xs, 14 sm, 16 base, 20 xl.
+- **Tailwind preset:** `text-header-*` sizes and `font-heading` are in the theme; the utilities `type-*` and `paragraphs-*` are removed (use `text-sm font-semibold`, `text-header-lg font-bold font-heading`).
+- **Where it is used:** every `font:` of the components, the templates, the docs, Overgear and the showcase was rewritten to the new form; the computed font (weight, size, line height, family) of every text on 50 pages of the docs, the example and the showcase was the same before and after. The Typography pages of the docs and of the showcase show the sizes and the weights; `tests/type-tokens.test.js` keeps the old names from coming back.
+
 ## Text tokens: no paragraph spacing; the Typography pages follow tokens.css
 
 - **Removed `--bui-typography-paragraph-*` (11 tokens) and the Tailwind utilities `paragraphs-*`.** Nothing but the Typography page used them. What stays of the type tokens: the Tailwind sizes with their line heights (`text-xs`, `sm`, `base`, `xl`, `2xl`) and weights (`normal`, `medium`, `semibold`, `bold`), the two font families, the 7 header styles and the 10 text styles.
