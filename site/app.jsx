@@ -1,4 +1,4 @@
-import { documentControls } from './controls-docs.js';
+import { documentControls, syncControls } from './controls-docs.js';
 import { usageOf } from '../src/usage.js';
 import { createRoot } from 'react-dom/client';
 import { React } from '../src/react.js';
@@ -111,6 +111,7 @@ const loadModule = (file) => {
     modules.set(
       file,
       import(file).then((m) => {
+        syncControls(m.default);
         documentControls(m.default);
         return m;
       }),

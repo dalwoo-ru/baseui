@@ -7,7 +7,7 @@ export default meta({
   component: ClickableCard,
   args: { label: 'Open project', disabled: false, variant: 'default', padding: 4, elevation: 'none' },
   argTypes: {
-    variant: { control: 'select', options: ['default', 'transparent', 'muted', 'blue', 'green', 'orange', 'pink', 'red'] },
+    variant: { control: 'select' },
     padding: { control: 'inline-radio', options: [2, 3, 4, 6, 8] },
     elevation: { control: 'inline-radio', options: ['none', 'low', 'med', 'high'] },
     disabled: { control: 'boolean' },

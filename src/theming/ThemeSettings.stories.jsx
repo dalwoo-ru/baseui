@@ -17,6 +17,8 @@ import {
   DEFAULT,
   PRESETS,
   PRESET_OPTIONS,
+  SHAPE_OPTIONS,
+  unionOf,
   MOTION_OPTIONS,
   BRAND_OPTIONS,
   HEADLINE_FONTS,
@@ -70,18 +72,18 @@ export function ThemePreview(theme) {
 }
 describe(ThemePreview, 'The theme of this site and of your own app: the settings are applied at once and stored in a cookie on this device', {
   preset: [
-    "'default' | 'ocean' | 'forest' | 'sunset' | 'berry' | 'graphite' | 'custom'",
+    unionOf(PRESET_OPTIONS),
     "'default'",
     'A ready set of the settings below; changing any of them switches it to custom',
   ],
   brand: [
-    "'default' | 'blue' | 'green' | 'orange' | 'red' | 'custom'",
+    unionOf(BRAND_OPTIONS),
     "'default'",
     'Brand color: primary buttons, the slider, the current step and page. default is black in the light theme and white in the dark one',
   ],
   brandColor: ['string', "'#534ff6'", 'Your own brand color, any CSS color (with brand: custom)'],
   shape: [
-    "'rounded' | 'full'",
+    unionOf(SHAPE_OPTIONS),
     "'rounded'",
     'rounded follows the base radius; full makes buttons, fields, tokens and segmented controls full rounded (`data-shape` on `<html>`)',
   ],
@@ -93,7 +95,7 @@ describe(ThemePreview, 'The theme of this site and of your own app: the settings
   ],
   textFont: ["'Geist' | 'Inter' | 'Manrope' | …", "'Geist'", 'Font of all other text (`--bui-typography-font-family`); Google Fonts with Cyrillic'],
   motion: [
-    "'off' | 'basic' | 'enhanced'",
+    unionOf(MOTION_OPTIONS),
     "'basic'",
     'off: nothing moves (loading indicators still run); basic (the default): simple transitions, the highlight of a tab, segment or bar item appears in its new place with a fade; enhanced: the highlight slides there, and the underline of the tabs also nudges toward the hovered tab; menus and panels (Dropdown, Popover, the lists of Selector and Typeahead) grow from their trigger and play out when they close (`data-motion` on `<html>`)',
   ],
@@ -114,7 +116,7 @@ const meta = {
     preset: { control: 'select', options: PRESET_OPTIONS, derive: (v) => (PRESETS[v] ? { ...PRESETS[v] } : null) },
     brand: { control: 'select', options: BRAND_OPTIONS, derive: () => custom },
     brandColor: { control: 'color', if: { arg: 'brand', eq: 'custom' }, derive: () => custom },
-    shape: { control: 'inline-radio', options: ['rounded', 'full'], derive: () => custom },
+    shape: { control: 'inline-radio', options: SHAPE_OPTIONS, derive: () => custom },
     radius: { control: { type: 'range', min: 0, max: 24, step: 2 }, derive: () => custom },
     headingFont: { control: 'select', options: Object.keys(HEADLINE_FONTS), derive: () => custom },
     textFont: { control: 'select', options: Object.keys(TEXT_FONTS), derive: () => custom },

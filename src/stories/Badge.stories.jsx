@@ -15,7 +15,7 @@ export default meta({
     count: { control: 'number', docs: false, if: { arg: 'type', eq: 'counter' } },
     variant: { control: 'select', options: VARIANTS },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] },
-    shape: { control: 'inline-radio', options: ['rounded', 'pill'] },
+    shape: { control: 'inline-radio' },
     disabled: { control: 'boolean' },
   },
 });

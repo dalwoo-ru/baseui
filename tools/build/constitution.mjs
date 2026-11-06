@@ -87,6 +87,7 @@ const agents = [
   '- A unit test (jsdom, milliseconds) for logic and for what a component decides: a pure core, a state, a role, the focus, a sheet on a phone. A source guard (a test that reads the files) for a decision of the product: what may not come back',
   '- A browser check only for what jsdom cannot see: layout across real pages, scrolling, :focus-visible, a flow across pages. One check per contract, never one per page, and it waits for the page to be ready, never for a fixed time',
   '- When a browser check keeps catching the same drift, move the rule into the component and delete the check',
+  '- A setting that a page shows (a control of a story, a row of the Theme page) is read from the component (`describe()`) or from the list of the theme (`site/theme.js`), never typed again: `tests/controls.test.js` and `tests/theme-settings.test.js` hold it, so a renamed value cannot stay in a panel',
   '',
   '## When a decision changes',
   '',

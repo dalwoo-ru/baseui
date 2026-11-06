@@ -28,6 +28,13 @@ export const FONTS_DEFAULT = 'apfel';
 /** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue cast 3 of 5, the blue brand and World of Warcraft as the audience. */
 export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', tint: 2, fonts: 'site', audience: 'wow' };
 setThemeStart(COOKIE, START);
+/**
+ * Every setting of START has a place: a row on the Theme page (SHOWN), a value the product fixes (FIXED: `resolveTheme`), or it is left to the documentation site (UNUSED).
+ * overgear/tests/theme-settings.test.js holds the page and the lists to START, so a new setting cannot be forgotten and a stale row cannot stay.
+ */
+export const SHOWN = ['fonts', 'shape', 'radius', 'motion', 'tint', 'brand', 'brandColor', 'audience'];
+export const FIXED = { floating: false, glass: false };
+export const UNUSED = ['preset', 'headingFont', 'textFont'];
 const fontOf = (t) => (FONTS.some(([key]) => key === t.fonts) ? t.fonts : FONTS_DEFAULT);
 const stylesheet = (id, href) => {
   if (document.querySelector(`link[data-font="${id}"]`)) return;
@@ -38,7 +45,7 @@ const stylesheet = (id, href) => {
 
 /** The theme as the page applies it: no floating and no glass. */
 export function resolveTheme(t) {
-  return { ...t, floating: false, glass: false };
+  return { ...t, ...FIXED };
 }
 
 /** Writes the settings on <html>. */

@@ -9,8 +9,8 @@ export default meta({
   argTypes: {
     direction: { control: 'inline-radio', options: ['row', 'column'] },
     gap: { control: 'inline-radio', options: [0, 1, 2, 3, 4, 6, 8] },
-    align: { control: 'inline-radio', options: [undefined, 'start', 'center', 'end', 'stretch'] },
-    justify: { control: 'inline-radio', options: [undefined, 'start', 'center', 'end', 'between'] },
+    align: { control: 'inline-radio', options: [undefined] },
+    justify: { control: 'inline-radio', options: [undefined] },
     wrap: { control: 'boolean' },
   },
 });

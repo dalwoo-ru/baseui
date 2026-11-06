@@ -1,5 +1,12 @@
 # Changelog
 
+## Settings that follow the code
+
+- **The controls of a page say what the component says.** `syncControls` (`site/controls-docs.js`) takes the options of a control from the type of its prop in `describe()` (so a renamed value cannot stay in a panel: `pill` was still in the options of the Badge) and adds a control for every choice (a literal type) and every switch (`boolean`) of the component that had none, except states (`open`, `checked`, `pressed`…); `argTypes[name] = false` leaves a prop out, `own: true` keeps a story's own options. The pages of Selector, Typeahead, Accordion, Dialog and others have the controls they lacked.
+- **Stories that disagreed** are fixed: Badge (`pill`), Card, ClickableCard, SelectableCard (`surface` was missing), OtpInput (`none`), Stack (`baseline`, `around`), Toast (its own `none` and `custom`).
+- **The theme has one list of values**: `SHAPE_OPTIONS`, `optionLabel` and `unionOf` in `site/theme.js` are used by the docs page, the Theme page of the showcase and the presets; Overgear's `START` is split into `SHOWN`, `FIXED` and `UNUSED`.
+- **Tests that hold it:** `tests/controls.test.js` (options of a control = literals of the prop), `tests/theme-settings.test.js` (the shapes of the theme = the `shape` of Button, Badge, SegmentedControl, Switch and Avatar; every setting of the theme is documented; the presets use values that exist), `overgear/tests/theme-settings.test.mjs` (every setting of START has a row, a fixed value or is left out; the page does not type its own lists).
+
 ## Badge: smaller corners for sm and md
 
 - The rounded corners of `Badge` are 2px smaller: `md` 8px (was 10), `sm` 6px (was 8). `lg`, `xl`, full rounded, counters and dots are as they were; the badge over a product picture keeps its concentric corner.

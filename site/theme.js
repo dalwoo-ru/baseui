@@ -26,6 +26,12 @@ export const PRESETS = {
 };
 delete PRESETS.default.preset;
 export const MOTION_OPTIONS = ['off', 'basic', 'enhanced'];
+/** The values of the `shape` of a component and of the theme: tests/theme-settings.test.js holds them to the components. */
+export const SHAPE_OPTIONS = ['rounded', 'full'];
+/** The words a setting shows for a value (the value of the code is `full`, the word is "full rounded"). */
+export const optionLabel = (v) => ({ full: 'Full rounded' })[v] || String(v)[0].toUpperCase() + String(v).slice(1);
+/** A type for describe(): `'a' | 'b'`. */
+export const unionOf = (values) => values.map((v) => `'${v}'`).join(' | ');
 export const PRESET_OPTIONS = [...Object.keys(PRESETS), 'custom'];
 
 const COOKIE = 'baseui-theme';

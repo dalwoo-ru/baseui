@@ -21,7 +21,7 @@ export default meta({
   argTypes: {
     length: { control: 'inline-radio', options: [4, 5, 6] },
     grouped: { control: 'boolean', description: 'Split the cells into groups with a separator' },
-    validationType: { control: 'inline-radio', options: ['numeric', 'alphanumeric', 'alpha'] },
+    validationType: { control: 'inline-radio' },
     mask: { control: 'boolean' },
     captureTyping: { control: 'boolean' },
     autoReset: { control: 'boolean' },

@@ -51,7 +51,7 @@ export default meta({
     glass: { control: 'inline-radio', options: ['theme', 'on', 'off'], mapping: { theme: undefined, on: true, off: false } },
     message: { control: 'text' },
     variant: { control: 'inline-radio', options: ['base', 'inverse'] },
-    status: { control: 'inline-radio', options: ['none', 'success', 'error', 'info', 'custom'], description: 'Icon: none, a status or a custom one' },
+    status: { control: 'inline-radio', own: true, options: ['none', 'success', 'error', 'info', 'custom'], description: 'Icon: none, a status or a custom one' },
     action: { control: 'boolean', description: 'Optional action button' },
     actionLabel: { control: 'text', if: { arg: 'action', eq: true } },
     autoClose: { control: 'boolean', description: 'Closes itself after 5 seconds' },

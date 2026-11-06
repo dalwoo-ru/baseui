@@ -11,13 +11,13 @@ import { SegmentedControl } from '../../src/components/SegmentedControl.jsx';
 import { TokenGroup } from '../../src/components/TokenGroup.jsx';
 import { Tabs } from '../../src/components/Tabs.jsx';
 import { Selector } from '../../src/components/Selector.jsx';
-import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS } from '../../site/theme.js';
+import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS, SHAPE_OPTIONS, optionLabel } from '../../site/theme.js';
 import { AUDIENCES, AUDIENCE_DEFAULT, audienceOf } from '../audience.js';
 import { COOKIE, START, TINT_DEFAULT, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
 
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
 const RESET = { ...START };
-const seg = (values) => values.map((v) => ({ value: v, label: v[0].toUpperCase() + v.slice(1) }));
+const seg = (values) => values.map((v) => ({ value: v, label: optionLabel(v) }));
 
 function Row({ title, hint, children }) {
   return (
@@ -51,7 +51,7 @@ export function Theme() {
             <Selector label="Font" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or full rounded">
-            <SegmentedControl label="Shape" items={[{ value: 'rounded', label: 'Rounded' }, { value: 'full', label: 'Full rounded' }]} value={theme.shape} onValueChange={(shape) => set({ shape })} />
+            <SegmentedControl label="Shape" items={seg(SHAPE_OPTIONS)} value={theme.shape} onValueChange={(shape) => set({ shape })} />
           </Row>
           <Row title="Radius" hint="The base radius in px; every radius token scales from it, 0 is square">
             <Slider label="Radius" showValue min={0} max={24} step={2} value={theme.radius} onValueChange={(radius) => set({ radius })} />

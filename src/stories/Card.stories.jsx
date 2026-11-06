@@ -7,7 +7,7 @@ export default meta({
   component: Card,
   args: { variant: 'default', padding: 4, elevation: 'none', children: 'Card content' },
   argTypes: {
-    variant: { control: 'select', options: VARIANTS },
+    variant: { control: 'select' },
     padding: { control: 'inline-radio', options: [2, 3, 4, 6, 8] },
     elevation: { control: 'inline-radio', options: ['none', 'low', 'med', 'high'] },
     children: { control: 'text' },
