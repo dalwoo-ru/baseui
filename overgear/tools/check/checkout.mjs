@@ -119,7 +119,7 @@ for (const [width, phone] of [[1440, false], [390, true]]) {
   });
   expectThat(pr.color === pr.sec && pr.carded, `${where}: the promo row is not secondary, on a card that is one button (${JSON.stringify(pr)})`);
   expectThat(pr.under && pr.right, `${where}: the promo row is not under the summary, in its column (${JSON.stringify(pr)})`);
-  expectThat((await page.locator('.bui-collapsible').count()) === 0, `${where}: the promo code is a collapsible section`);
+  expectThat((await page.locator('.bui-accordion__item').count()) === 0, `${where}: the promo code is a collapsible section`);
   const promo = row.getByRole('button');
   await promo.click();
   await page.waitForTimeout(400);

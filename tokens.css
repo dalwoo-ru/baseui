@@ -411,16 +411,4 @@
   --bui-typography-text-14-regular:400 14px / 20px var(--bui-typography-font-family);
   --bui-typography-text-12-regular:400 12px / 16px var(--bui-typography-font-family);
   --bui-typography-text-12-semi-bold:600 12px / 16px var(--bui-typography-font-family);
-  /* Space between two paragraphs set in a style of that size (the weights share it): about half to 0.6 of the line height for text, half of it for headers, on the 4px grid. Header lines are the size plus 4px */
-  --bui-typography-paragraph-header-56:24px;
-  --bui-typography-paragraph-header-48:20px;
-  --bui-typography-paragraph-header-40:16px;
-  --bui-typography-paragraph-header-32:16px;
-  --bui-typography-paragraph-header-28:12px;
-  --bui-typography-paragraph-header-24:12px;
-  --bui-typography-paragraph-header-20:8px;
-  --bui-typography-paragraph-20:16px;
-  --bui-typography-paragraph-16:12px;
-  --bui-typography-paragraph-14:12px;
-  --bui-typography-paragraph-12:8px;
 }

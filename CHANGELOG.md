@@ -1,5 +1,12 @@
 # Changelog
 
+## Text tokens: no paragraph spacing; the Typography pages follow tokens.css
+
+- **Removed `--bui-typography-paragraph-*` (11 tokens) and the Tailwind utilities `paragraphs-*`.** Nothing but the Typography page used them. What stays of the type tokens: the Tailwind sizes with their line heights (`text-xs`, `sm`, `base`, `xl`, `2xl`) and weights (`normal`, `medium`, `semibold`, `bold`), the two font families, the 7 header styles and the 10 text styles.
+- **The Typography page of the docs** lost the paragraph spacing and has a new block, Sizes and weights, with the Tailwind names; its samples were drawn from a variable name that had not existed since the rename to `--bui-` (they showed the default font); they are set in the styles now.
+- **The Typography page of the Overgear showcase** reads the styles from `tokens.css` (it had its own list: Header 56 was missing, and the names of the text styles had capital letters that no variable has, so the samples were not set); the paragraph spacing is gone from it too.
+- **The Accordion in a bordered row:** the border and the padding were on the root, and the item inside has its own island (a box in a box, and rules for `bui-collapsible` that no longer existed); the border is on the item now (`type-row`, `ov-type-row`). The checkout check looks for `bui-accordion__item`.
+
 ## Settings that follow the code
 
 - **The controls of a page say what the component says.** `syncControls` (`site/controls-docs.js`) takes the options of a control from the type of its prop in `describe()` (so a renamed value cannot stay in a panel: `pill` was still in the options of the Badge) and adds a control for every choice (a literal type) and every switch (`boolean`) of the component that had none, except states (`open`, `checked`, `pressed`…); `argTypes[name] = false` leaves a prop out, `own: true` keeps a story's own options. The pages of Selector, Typeahead, Accordion, Dialog and others have the controls they lacked.

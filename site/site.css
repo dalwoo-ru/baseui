@@ -325,11 +325,13 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
   flex-direction: column;
   display: flex;
 }
-.type-row {
+.type-row .bui-accordion__item, .type-row--plain {
+  background: transparent;
   border: 1px solid var(--bui-border-primary);
   border-radius: var(--bui-radius-xl);
   padding-inline: var(--bui-spacing-4);
 }
+.type-row--plain { padding-block: var(--bui-spacing-3); }
 .type-head {
   align-items: center;
   gap: var(--bui-spacing-6);
@@ -337,7 +339,6 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
   display: flex;
 }
 .type-setting p { margin: 0; }
-.type-setting p + p { margin-top: var(--para, 0); }
 .type-setting {
   margin: 0 0 var(--bui-spacing-3);
   max-width: 70ch;
@@ -435,4 +436,4 @@ html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: va
 .tpl-use { padding: var(--bui-spacing-1) var(--bui-spacing-3); border-radius: var(--bui-radius-full); background: var(--bui-background-secondary); color: inherit; font: var(--bui-typography-text-14-regular); text-decoration: none; }
 a.tpl-use:hover { text-decoration: underline; }
 @media (max-width: 767px) { .tpl-frame { max-width: 100%; } }
-.type-row .bui-collapsible__trigger > span:first-child { display: block; flex: 1; min-width: 0; }
+.type-row .bui-accordion__trigger > span:first-child { display: block; flex: 1; min-width: 0; }

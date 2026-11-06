@@ -66,8 +66,6 @@ const lines = [
   '/* Type styles are `font` shorthands, so they are utilities rather than theme keys: type-text-14-regular, type-header-32 ... */',
   ...pick(/^typography-(text|header)-/).flatMap((n) => [`@utility type-${n.slice(11).toLowerCase()} {`, `  font: var(--bui-${n});`, '}']),
   '',
-  '/* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */',
-  ...pick(/^typography-paragraph-/).flatMap((n) => [`@utility paragraphs-${n.slice(21).toLowerCase()} {`, `  & p + p {`, `    margin-top: var(--bui-${n});`, `  }`, '}']),
   '',
   '/* Tailwind\'s duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */',
   ...pick(/^duration-/).flatMap((n) => [`@utility ${n} {`, `  transition-duration: var(--bui-${n});`, '}']),

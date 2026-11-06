@@ -17,14 +17,16 @@ const shortValue = (v) => {
 const HEADER_SETTING = 'The quick brown fox jumps over the lazy dog';
 const TEXT_SETTING = 'Good typography makes a page easy to read. Lines are short enough to follow, the leading gives each line room, and the size says what matters. Numbers such as 0123456789 line up, and a long word like internationalization still fits.';
 
-const SECOND_HEADER = 'Pack my box with five dozen liquor jugs';
-const SECOND = 'A second paragraph follows after the paragraph spacing of this size, so the two read as separate thoughts of one text';
+// the sizes and weights of the Tailwind scale (`text-sm`, `font-semibold`): the numbers every style below is made of
+const SIZES = /^text-(xs|sm|base|xl|2xl)$/;
+const WEIGHTS = /^font-weight-/;
 
 function Scale() {
   const tokens = section('Typography', useTokens());
   if (!tokens) return <Loading />;
-  const paragraphs = Object.fromEntries(tokens.groups[0].tokens.filter((t) => t.name.startsWith('typography-paragraph-')).map((t) => [t.name.replace(/^typography-paragraph-/, ''), t.value]));
-  const styles = tokens.groups[0].tokens.filter((t) => /^typography-(header|text)-/.test(t.name));
+  const all = tokens.groups[0].tokens;
+  const styles = all.filter((t) => /^typography-(header|text)-/.test(t.name));
+  const lineOf = (name) => all.find((t) => t.name === `${name}--line-height`)?.value;
   const groups = [
     ['Headers', styles.filter((t) => t.name.startsWith('typography-header-')), HEADER_SETTING],
     ['Text', styles.filter((t) => t.name.startsWith('typography-text-')), TEXT_SETTING],
@@ -36,9 +38,8 @@ function Scale() {
           <h3 className="type-section-title">{title}</h3>
           <div className="type-list">
             {list.map((t) => {
-              const varName = `baseui-${t.name}`,
-                name = t.name.replace(/^typography-/, ''),
-                paragraph = t.name.replace(/^typography-(text-)?/, '').split('-').slice(0, t.name.startsWith('typography-header-') ? 2 : 1).join('-');
+              const varName = `bui-${t.name}`,
+                name = t.name.replace(/^typography-/, '');
               return (
                 <Accordion
                   key={t.name}
@@ -55,14 +56,13 @@ function Scale() {
                     </span>
                   }
                 >
-                  <div className="type-setting" style={{ font: `var(--${varName})`, '--para': paragraph ? `var(--bui-typography-paragraph-${paragraph})` : undefined }}>
+                  <div className="type-setting" style={{ font: `var(--${varName})` }}>
                     <p>{setting}</p>
-                    {paragraph && <p>{title === 'Headers' ? SECOND_HEADER : SECOND}</p>}
                   </div>
                   <p className="type-token">
                     <code>{`var(--${varName})`}</code>
                     <code>{t.value}</code>
-                    {paragraph && <code>{`paragraph spacing var(--bui-typography-paragraph-${paragraph}): ${paragraphs[paragraph]}`}</code>}
+                    <code>{`type-${name}`}</code>
                   </p>
                 </Accordion>
               );
@@ -70,6 +70,34 @@ function Scale() {
           </div>
         </section>
       ))}
+      <section className="type-section">
+        <h3 className="type-section-title">Sizes and weights</h3>
+        <p className="doc-p">The numbers of the styles above, named as Tailwind names them: text-sm is 14px on a 20px line, font-semibold is 600. They are the theme of the Tailwind preset</p>
+        <div className="type-list">
+          {all.filter((t) => SIZES.test(t.name)).map((t) => (
+            <div key={t.name} className="type-row type-row--plain">
+              <span className="type-head">
+                <span className="type-sample" style={{ fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }}>{t.name.replace('text-', '')}</span>
+                <span className="type-meta">
+                  <span className="type-name">{t.name}</span>
+                  <span className="type-value">{`${t.value} / ${lineOf(t.name)}`}</span>
+                </span>
+              </span>
+            </div>
+          ))}
+          {all.filter((t) => WEIGHTS.test(t.name)).map((t) => (
+            <div key={t.name} className="type-row type-row--plain">
+              <span className="type-head">
+                <span className="type-sample" style={{ fontWeight: `var(--bui-${t.name})` }}>{t.name.replace('font-weight-', '')}</span>
+                <span className="type-meta">
+                  <span className="type-name">{t.name}</span>
+                  <span className="type-value">{t.value}</span>
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
@@ -78,7 +106,7 @@ export const Scale_ = {
   render: () => <Scale />,
   parameters: {
     docs: {
-      description: { story: 'Type styles `--bui-typography-*` from tokens.css, grouped into headers and text. Open a row to see a text set in that style' },
+      description: { story: 'Type styles `--bui-typography-*` from tokens.css, grouped into headers and text, and the Tailwind sizes and weights they are made of. Open a row to see a text set in that style' },
       source: { originalSource: '<Typography />' },
     },
   },

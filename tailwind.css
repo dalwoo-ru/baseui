@@ -188,62 +188,6 @@
   font: var(--bui-typography-text-12-semi-bold);
 }
 
-/* The space between paragraphs of a text size: paragraphs-16 puts the Paragraph-16 gap between the p elements inside it */
-@utility paragraphs-header-56 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-56);
-  }
-}
-@utility paragraphs-header-48 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-48);
-  }
-}
-@utility paragraphs-header-40 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-40);
-  }
-}
-@utility paragraphs-header-32 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-32);
-  }
-}
-@utility paragraphs-header-28 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-28);
-  }
-}
-@utility paragraphs-header-24 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-24);
-  }
-}
-@utility paragraphs-header-20 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-header-20);
-  }
-}
-@utility paragraphs-20 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-20);
-  }
-}
-@utility paragraphs-16 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-16);
-  }
-}
-@utility paragraphs-14 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-14);
-  }
-}
-@utility paragraphs-12 {
-  & p + p {
-    margin-top: var(--bui-typography-paragraph-12);
-  }
-}
 
 /* Tailwind's duration-150, 300 and 500 over the tokens, which are 0 under data-motion="off" and prefers-reduced-motion */
 @utility duration-150 {
