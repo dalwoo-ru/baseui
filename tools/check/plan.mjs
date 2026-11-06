@@ -28,7 +28,7 @@ const files = named.length ? named : [...new Set([...sh('git diff --name-only HE
 
 // what a file is: the first pattern that fits decides
 const KINDS = [
-  ['text', ['*.md', '**/*.md', 'docs/**', 'llms.txt', 'registry.json', 'r/**', 'types/**', 'tailwind.css', 'CHANGELOG.md']],
+  ['text', ['*.md', '**/*.md', 'docs/**', 'llms.txt', 'project/index.json', '.gitignore', '**/.gitignore', 'registry.json', 'r/**', 'types/**', 'tailwind.css', 'CHANGELOG.md']],
   ['test', ['tests/**']],
   ['check', ['tools/check/*.mjs']],
   // what a project says about its own files (project/<id>/project.json, "tiers"): text, test, check, then shared and page below

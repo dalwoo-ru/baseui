@@ -1,5 +1,10 @@
 # Changelog
 
+## A second project, and what it showed about the project pipeline
+
+- A second project was built in `project/<id>` from a saved copy of a public site (components, theme, a showcase, an example site, tests, two browser checks) with nothing changed in the tools: `npm run build` found it (the import maps of its pages, `project/index.json`, its own `.gitignore`), `npm run verify` took its tiers and checks from its `project.json`, the Projects page of the docs lists it.
+- **Fixed on the way:** the plan treated `project/index.json` and the per-project `.gitignore` as baseui code (T3); they are text now (T0). A project check of the constitution audit passes when the scrolling row of a page sits in a box that scrolls (rule D12) and when no secondary background sits on a secondary one (D11): the project's own pages were fixed to it.
+
 ## Projects: products live in project/<id>, and baseui does not name one (breaking for paths)
 
 - **The product folder that lived at the root is `project/<id>/`**: pages at `/project/<id>/` (the showcase) and `/project/<id>/example/`; the list of projects is `/project/`. A project describes itself in `project/<id>/project.json` (pages, checks, the kinds of file for the plan, fixtures); `project/README.md` says how a project is made and added.

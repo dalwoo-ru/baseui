@@ -1,5 +1,14 @@
 [
   {
+    "id": "dodo",
+    "name": "Dodo",
+    "description": "A pizza delivery site on top of baseui: the menu, a product, the cart and the checkout. Built from a saved copy of a public site, with sample data and the pictures linked from its CDN",
+    "entries": {
+      "showcase": "index.html",
+      "example": "example/index.html"
+    }
+  },
+  {
     "id": "overgear",
     "name": "Overgear",
     "description": "A store of game services on top of baseui: its own components, rules, theme, a showcase and an example store",

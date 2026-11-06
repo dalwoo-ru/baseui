@@ -1,0 +1,16 @@
+/* The theme of the project: the orange of the chain over the light theme of baseui, large soft corners, full rounded controls. It answers only to the pages that load this file. */
+@import url("components/components.css");
+:root, [data-theme="light"] {
+  --bui-background-accent: #ff6900;
+  --bui-background-accent-hover: #f05f00;
+  --bui-text-and-icon-accent: #f05f00;
+  --bui-extensions-border-accent: #ff6900;
+  --bui-background-brand: #ff6900;
+  --bui-background-brand-hover: #f05f00;
+  --bui-extensions-text-and-icon-on-brand: #ffffff;
+  --bui-background-primary: #ffffff;
+  --bui-background-secondary: #f4f5f9;
+  --bui-background-tertiary: #e8eaf1;
+  --bui-typography-headline-font-family: "Rooftop", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bui-typography-font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

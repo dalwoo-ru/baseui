@@ -1,0 +1,16 @@
+/* The components of the project (project/dodo/components/*.jsx). They depend on baseui only: its tokens and its components. */
+.dd-tile { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--bui-spacing-3); padding: var(--bui-spacing-2) var(--bui-spacing-2) var(--bui-spacing-4); border-radius: var(--bui-radius-3xl); cursor: pointer; text-align: center; min-width: 0; color: var(--bui-text-and-icon-primary); }
+.dd-tile:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: 2px; }
+.dd-tile__pic { display: block; width: 100%; aspect-ratio: 1; }
+.dd-tile__pic img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform var(--bui-duration-300) var(--bui-ease-out); }
+.dd-tile:hover .dd-tile__pic img { transform: scale(1.04); }
+.dd-tile__none { display: grid; place-items: center; width: 100%; height: 100%; font-size: 64px; border-radius: var(--bui-radius-full); background: var(--bui-background-secondary); }
+.dd-tile__name { display: block; min-height: 2.4em; font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.dd-tile__price { display: inline-flex; align-items: center; height: 40px; padding-inline: var(--bui-spacing-4); border-radius: var(--bui-radius-full); background: var(--bui-background-secondary); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); transition: background var(--bui-duration-150); }
+.dd-tile:hover .dd-tile__price { background: var(--bui-background-tertiary); }
+.dd-tile__badge { position: absolute; top: var(--bui-spacing-3); left: var(--bui-spacing-3); z-index: 1; transform: rotate(-6deg); }
+/* a colored card: the card is the color from the hero down from 40% of its height, the picture stands over the edge, the text and the price are on the color */
+.dd-tile--hero { background: linear-gradient(180deg, transparent 38%, var(--dd-hero) 38%); color: #fff; }
+.dd-tile--hero .dd-tile__name { color: #fff; }
+.dd-tile--hero .dd-tile__price { background: #fff; color: #111; }
+.dd-picker { display: block; }

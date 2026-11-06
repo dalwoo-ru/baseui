@@ -1,0 +1,75 @@
+{
+  "id": "dodo",
+  "name": "Dodo",
+  "description": "A pizza delivery site on top of baseui: the menu, a product, the cart and the checkout. Built from a saved copy of a public site, with sample data and the pictures linked from its CDN",
+  "entries": {
+    "showcase": "index.html",
+    "example": "example/index.html"
+  },
+  "importmapPages": [
+    "index.html",
+    "example/index.html"
+  ],
+  "fixtures": {
+    "sizes": [
+      "example/"
+    ]
+  },
+  "tiers": {
+    "text": [
+      "*.md",
+      "**/*.md"
+    ],
+    "test": [
+      "tests/**"
+    ],
+    "check": [
+      "tools/check/*.mjs"
+    ],
+    "shared": [
+      "components/**",
+      "*.js",
+      "*.jsx",
+      "*.css",
+      "example/shell.jsx",
+      "example/store.jsx",
+      "example/util.js",
+      "example/cart-core.js",
+      "example/menu-data.js",
+      "example/app.jsx"
+    ],
+    "page": [
+      "example/**",
+      "showcase/**"
+    ]
+  },
+  "checks": [
+    {
+      "name": "constitution",
+      "script": "tools/check/constitution.mjs",
+      "cost": 14,
+      "touches": [
+        "components/**",
+        "example/**",
+        "showcase/**",
+        "dodo.css",
+        "~/src/constitution/**",
+        "~/tokens.css",
+        "~/src/components.css",
+        "~/src/components/**"
+      ]
+    },
+    {
+      "name": "menu",
+      "script": "tools/check/menu.mjs",
+      "cost": 9,
+      "touches": [
+        "components/**",
+        "example/**",
+        "dodo.css",
+        "~/src/components/Dialog.jsx",
+        "~/src/components.css"
+      ]
+    }
+  ]
+}
