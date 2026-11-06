@@ -1,5 +1,9 @@
 # Changelog
 
+## Badge: smaller corners for sm and md
+
+- The rounded corners of `Badge` are 2px smaller: `md` 8px (was 10), `sm` 6px (was 8). `lg`, `xl`, full rounded, counters and dots are as they were; the badge over a product picture keeps its concentric corner.
+
 ## One name for the full rounded corner: `shape="full"` (breaking)
 
 - `shape` is `rounded | full` in `Badge` (was `rounded | pill`), `Button`, `SegmentedControl`, `Switch` (was `rounded | circle`) and `Avatar` (`full | rounded | square`, was `circle | rounded | square`; the default is still a circle), and on the Theme page and in `data-shape` on `<html>` (was `circle`). `full` is the token `radius-full`. No aliases: the old values `pill` and `circle` do nothing now, and a theme saved with `circle` falls back to rounded. Classes: `bui-badge--full`, `bui-shape-full`. `Skeleton variant="circle"` is a geometry and stays.

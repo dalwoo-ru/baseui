@@ -73,10 +73,10 @@
 
 /* ---------- Badge ---------- */
 .bui-badge {
-  display: inline-flex; align-items: center; gap: var(--bui-spacing-1); box-sizing: border-box; height: 22px; width: fit-content; max-width: 100%; flex: none; padding: 0 9px; border-radius: var(--bui-radius-custom-10); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: var(--bui-spacing-1); box-sizing: border-box; height: 22px; width: fit-content; max-width: 100%; flex: none; padding: 0 9px; border-radius: var(--bui-radius-lg); white-space: nowrap;
   font: var(--bui-typography-text-12-regular); color: var(--bui-text-and-icon-primary); background: var(--bui-background-secondary);
 }
-.bui-badge--sm { height: 18px; padding: 0 7px; gap: 3px; font: var(--bui-typography-text-12-regular); border-radius: var(--bui-radius-lg); }
+.bui-badge--sm { height: 18px; padding: 0 7px; gap: 3px; font: var(--bui-typography-text-12-regular); border-radius: var(--bui-radius-md); }
 .bui-badge--lg { height: 28px; padding: 0 var(--bui-spacing-3); gap: var(--bui-spacing-1-5); font: var(--bui-typography-text-14-regular); border-radius: var(--bui-radius-custom-10); }
 .bui-badge--xl { height: 36px; padding: 0 var(--bui-spacing-3); gap: var(--bui-spacing-1-5); font: var(--bui-typography-text-14-regular); border-radius: var(--bui-radius-xl); }
 .bui-badge--sm .bui-badge__icon { width: 10px; height: 10px; }
