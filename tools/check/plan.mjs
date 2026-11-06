@@ -6,17 +6,18 @@
 //   node tools/check/plan.mjs                      # the plan for the files changed since HEAD
 //   node tools/check/plan.mjs --run                # and run it (npm run verify:changed)
 //   node tools/check/plan.mjs --full               # every check, whatever the tier (npm run verify:full)
-//   node tools/check/plan.mjs overgear/example/wallet-page.jsx src/components.css     # the plan for these files
+//   node tools/check/plan.mjs project/<id>/example/page.jsx src/components.css     # the plan for these files
 //
 // T0  text only (documents, copy, pictures)                                     nothing to run
-// T1  a page of the example: one place, a local look                           the unit tests of Overgear, the types, the quick checks that name the file (15 s or less); then a look
-// T2  a shared part of Overgear: its components, ui, order, shell, store,      the unit tests of Overgear, the types, every check that names the file
-//     the cores, the audience, the theme, its rules
+// T1  a page of a project: one place, a local look                             the unit tests of the project, the types, the quick checks that name the file (15 s or less); then a look
+// T2  a shared part of a project: what many of its pages use (project.json,    the unit tests of the project, the types, every check that names the file
+//     "tiers": shared)
 // T3  baseui itself: tokens, styles, components, the rules, the harness of the  all the unit tests, the build, the types, every check that names the file
 //     checks
 // A test or a check that changes alone runs itself (and the unit tests if it is one): a new assertion does not need the whole suite.
 import { execSync, spawnSync } from 'node:child_process';
 import { CHECKS, touchesFile, globToRegExp } from './manifest.mjs';
+import { projects, projectKinds } from '../lib/projects.mjs';
 
 const args = process.argv.slice(2);
 const run = args.includes('--run');
@@ -27,12 +28,13 @@ const files = named.length ? named : [...new Set([...sh('git diff --name-only HE
 
 // what a file is: the first pattern that fits decides
 const KINDS = [
-  ['text', ['*.md', '**/*.md', 'docs/**', 'overgear/example/assets/**', 'overgear/fonts/**', 'llms.txt', 'registry.json', 'r/**', 'types/**', 'tailwind.css', 'CHANGELOG.md']],
-  ['test', ['tests/**', 'overgear/tests/**']],
-  ['check', ['tools/check/*.mjs', 'overgear/tools/check/*.mjs']],
+  ['text', ['*.md', '**/*.md', 'docs/**', 'llms.txt', 'registry.json', 'r/**', 'types/**', 'tailwind.css', 'CHANGELOG.md']],
+  ['test', ['tests/**']],
+  ['check', ['tools/check/*.mjs']],
+  // what a project says about its own files (project/<id>/project.json, "tiers"): text, test, check, then shared and page below
+  ...projectKinds().filter(([kind]) => ['text', 'test', 'check'].includes(kind)),
   ['baseui', ['tokens.css', 'src/**', 'tools/**', 'package.json', 'vitest.config.js', 'site/**', 'templates/**']],
-  ['shared', ['overgear/components/**', 'overgear/constitution/**', 'overgear/tools/**', 'overgear/*.js', 'overgear/*.jsx', 'overgear/*.css', 'overgear/example/ui.jsx', 'overgear/example/order.jsx', 'overgear/example/shell.jsx', 'overgear/example/util.js', 'overgear/example/store.jsx', 'overgear/example/data.js', 'overgear/example/*-core.js', 'overgear/example/order-seed.js', 'overgear/example/app.jsx']],
-  ['page', ['overgear/example/**', 'overgear/showcase/**']],
+  ...projectKinds().filter(([kind]) => ['shared', 'page'].includes(kind)),
 ];
 const kindOf = (file) => (KINDS.find(([, globs]) => globs.some((g) => globToRegExp(g).test(file))) || ['baseui'])[0];
 const kinds = new Set(files.map(kindOf));
@@ -49,7 +51,7 @@ const skipped = picked.filter((c) => !chosen.includes(c));
 const code = tier >= 1 || changedTests.length || changedChecks.length;
 const commands = [];
 if (full || tier >= 3) commands.push('npx vitest run');
-else if (tier >= 1) commands.push('npx vitest run overgear');
+else if (tier >= 1) commands.push(`npx vitest run ${[...new Set(files.map((f) => (projects().find((p) => f.startsWith(`${p.dir}/`)) || {}).dir).filter(Boolean))].join(' ') || 'project'}`);
 else if (changedTests.length) commands.push(`npx vitest run ${changedTests.join(' ')}`);
 if (full || tier >= 3) commands.push('npm run build');
 if (code || full) commands.push('npm run typecheck');
@@ -58,7 +60,7 @@ if (chosen.length) commands.push(`node tools/check/all.mjs ${chosen.length === 1
 // about how long: the unit tests, the build and the types, then the checks, three at a time (the longest one is the floor)
 const browser = chosen.length ? Math.max(Math.max(...chosen.map((c) => c.cost)), chosen.reduce((n, c) => n + c.cost, 0) / 2.2) : 0;
 const seconds = (full || tier >= 3 ? 20 + 6 : tier >= 1 ? 7 : changedTests.length ? 5 : 0) + (code || full ? 4 : 0) + browser;
-const label = full ? 'everything' : tier === 0 ? (code ? 'a test or a check' : 'text only') : tier === 1 ? 'a page of the example' : tier === 2 ? 'a shared part of Overgear' : 'baseui itself';
+const label = full ? 'everything' : tier === 0 ? (code ? 'a test or a check' : 'text only') : tier === 1 ? 'a page of a project' : tier === 2 ? 'a shared part of a project' : 'baseui itself';
 console.log(`Changed files: ${files.length}. Tier T${tier} (${label}).`);
 if (!commands.length) console.log('Nothing to run.');
 else { console.log(`Run (about ${Math.round(seconds)}s):`); for (const c of commands) console.log(`  ${c}`); }

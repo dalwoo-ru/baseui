@@ -1,0 +1,11 @@
+[
+  {
+    "id": "overgear",
+    "name": "Overgear",
+    "description": "A store of game services on top of baseui: its own components, rules, theme, a showcase and an example store",
+    "entries": {
+      "showcase": "index.html",
+      "example": "example/index.html"
+    }
+  }
+]

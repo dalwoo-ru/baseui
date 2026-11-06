@@ -75,8 +75,8 @@ const agents = [
   '',
   '- Run `npm run verify` (`node tools/check/plan.mjs --run`) once, after the change: it reads the changed files, says the tier and runs what the tier calls for. Do not add checks of your own on top, and do not run it twice for one change. The checks, what each costs and which files it watches are in `tools/check/manifest.mjs`',
   '- **T0**, text, a test or a check alone: nothing, or only the test or the check that changed',
-  '- **T1**, one page of the example (a local look): the unit tests of Overgear, the types and the quick checks of that page, about 20 seconds; then look at the page at 1440 and 390 px. A look is judged by eye',
-  '- **T2**, a shared part of Overgear (its components, ui, order, shell, store, the cores, its rules): the unit tests of Overgear, the types and every check that names the file, under a minute',
+  '- **T1**, one page of a project (a local look): the unit tests of the project, the types and the quick checks of that page, about 20 seconds; then look at the page at 1440 and 390 px. A look is judged by eye',
+  '- **T2**, a shared part of a project (what many of its pages use: its components, ui, shell, store, cores, rules; `tiers` in its `project.json`): the unit tests of the project, the types and every check that names the file, under a minute',
   '- **T3**, baseui (tokens, styles, components, the rules, the harness of the checks): all the unit tests, the build, the types and every check that names the file; `npm run verify:full` runs every check, about two minutes, for a release or when the person asks',
   '- Act on judgment, with no check beyond the plan, for: a value of a gap, a padding, a radius or a color within the tokens, a copy, an icon, the order of blocks on one page, a layout the person dictates. Hold to the plan for: baseui components and tokens, money, orders and the funnel (the cores), accessibility, anything a decision test holds',
   '- Say the tier and why in your answer, and what you looked at by eye',
@@ -101,9 +101,9 @@ const agents = [
   '## Scope of rules',
   '',
   ...PRODUCT_LADDER.map((l) => `- ${l}`),
-  '- Shared rules in `src/constitution/rules.js` must apply across products. Store-specific navigation, commerce and brand decisions belong to the product sublibrary, not to the shared constitution, defaults, component usage guidance or audit tools',
-  '- For any request about Overgear, including one made from the repository root, read `overgear/AGENTS.md` and `overgear/CONSTITUTION.md`. Add new store rules to `overgear/constitution/rules.js` and their checks and tests under `overgear/`',
-  '- Keep dependencies one-way: a product may import baseui; shared runtime and rule modules must not import a product',
+  '- Shared rules in `src/constitution/rules.js` must apply across projects. The decisions of one product (its navigation, commerce, brand) belong to its project, not to the shared constitution, defaults, component usage guidance or audit tools',
+  '- A project lives in `project/<id>/` and describes itself in `project/<id>/project.json` (see `project/README.md`). For any request about a project, including one made from the repository root, read `project/<id>/AGENTS.md` and `project/<id>/CONSTITUTION.md`. Its rules, checks and tests are in its own folder',
+  '- Keep dependencies one-way: a project may import baseui; baseui does not import a project and does not name one outside `project/`: the shared runtime, rules, tools and documents work for any project (`tests/boundary.test.js` holds it)',
   '',
 ];
 await writeFile(join(root, 'AGENTS.md'), `${agents.join('\n')}\n`);

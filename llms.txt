@@ -74,6 +74,7 @@
 - [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline
 - [Layout](docs/foundations/layout.md)
 - [Motion](docs/foundations/motion.md)
+- [Projects](docs/foundations/projects.md): Products built on baseui: where they live and the rules between a project and the system
 - [Radius](docs/foundations/radius.md): Corner radii: the named scale, and the custom radii that make nested corners concentric
 - [Shadow](docs/foundations/shadow.md)
 - [Spacing](docs/foundations/spacing.md)

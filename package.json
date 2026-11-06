@@ -44,11 +44,11 @@
     "./package.json": "./package.json",
     "./tailwind.css": "./tailwind.css",
     "./constitution.md": "./CONSTITUTION.md",
-    "./overgear": {
-      "types": "./overgear/index.d.ts",
-      "default": "./overgear/index.js"
+    "./project/*": {
+      "types": "./project/*/index.d.ts",
+      "default": "./project/*/index.js"
     },
-    "./overgear/constitution.md": "./overgear/CONSTITUTION.md"
+    "./project/*/constitution.md": "./project/*/CONSTITUTION.md"
   },
   "files": [
     "src",
@@ -66,14 +66,15 @@
     "CHANGELOG.md",
     "tailwind.css",
     "CONSTITUTION.md",
-    "overgear/index.js",
-    "overgear/index.d.ts",
-    "overgear/ConstitutionBanner.js",
-    "overgear/constitution/rules.js",
-    "overgear/CONSTITUTION.md",
-    "overgear/AGENTS.md",
-    "overgear/CLAUDE.md",
-    "overgear/README.md"
+    "project/README.md",
+    "project/*/index.js",
+    "project/*/index.d.ts",
+    "project/*/ConstitutionBanner.js",
+    "project/*/constitution/rules.js",
+    "project/*/CONSTITUTION.md",
+    "project/*/AGENTS.md",
+    "project/*/CLAUDE.md",
+    "project/*/README.md"
   ],
   "peerDependencies": {
     "react": ">=18",
@@ -94,14 +95,13 @@
     "prepack": "npm run build",
     "typecheck": "node tools/check/typecheck.mjs",
     "tailwind": "node tools/build/tailwind.mjs",
-    "constitution": "node tools/build/constitution.mjs && node overgear/tools/build/constitution.mjs",
+    "constitution": "node tools/build/constitution.mjs && node tools/build/projects.mjs",
     "check:fixtures": "node tools/check/fixtures.mjs",
     "check:constitution": "node tools/check/constitution.mjs",
     "check:spacing": "node tools/check/spacing.mjs",
-    "check:overgear:spacing": "node overgear/tools/check/spacing.mjs",
     "check": "node tools/check/all.mjs",
     "verify": "node tools/check/plan.mjs --run",
-    "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md overgear/CONSTITUTION.md overgear/AGENTS.md overgear/CLAUDE.md",
+    "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md project",
     "plan": "node tools/check/plan.mjs",
     "verify:changed": "node tools/check/plan.mjs --run",
     "verify:full": "node tools/check/plan.mjs --full --run"

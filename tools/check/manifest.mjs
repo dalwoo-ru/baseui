@@ -5,21 +5,17 @@
 //   script   the file
 //   cost     about how long it takes alone, in seconds (measured; several run at the same time, so a run of all of them is about two minutes)
 //   touches  the files whose change can break it: globs, `*` is one level, `**` any depth
+import { projectChecks } from '../lib/projects.mjs';
+
 export const CHECKS = [
   { name: 'radii', script: 'tools/check/radii.mjs', cost: 13, touches: ['tokens.css', 'src/components.css', 'src/components/**', 'site/**'] },
   { name: 'sizes', script: 'tools/check/sizes.mjs', cost: 3, touches: ['tokens.css', 'src/components.css', 'src/components/**'] },
   { name: 'fixtures', script: 'tools/check/fixtures.mjs', cost: 2, touches: ['src/constitution/**', 'tools/check/fixtures.*'] },
-  { name: 'constitution', script: 'tools/check/constitution.mjs', cost: 20, touches: ['overgear/components/**', 'src/constitution/**', 'tokens.css', 'src/components.css', 'src/components/**', 'overgear/example/**'] },
+  { name: 'constitution', script: 'tools/check/constitution.mjs', cost: 20, touches: ['src/constitution/**', 'tokens.css', 'src/components.css', 'src/components/**'] },
   { name: 'spacing', script: 'tools/check/spacing.mjs', cost: 24, touches: ['tools/audits/spacing-balance.js', 'src/components.css', 'src/templates/**', 'src/components/Stack*', 'src/components/Layout.jsx'] },
   { name: 'breadcrumbs', script: 'tools/check/breadcrumbs.mjs', cost: 7, touches: ['src/components/Breadcrumbs.jsx', 'src/components.css'] },
-  { name: 'overgear-spacing', script: 'overgear/tools/check/spacing.mjs', cost: 9, touches: ['overgear/components/**', 'overgear/tools/audits/**', 'overgear/example/**', 'src/components/ProductListing.jsx'] },
-  { name: 'overgear-tiles', script: 'overgear/tools/check/tiles.mjs', cost: 12, touches: ['overgear/audience.js', 'overgear/example/home.jsx', 'overgear/example/data.js', 'overgear/example/ui.jsx'] },
-  { name: 'overgear-catalog', script: 'overgear/tools/check/catalog.mjs', cost: 19, touches: ['overgear/example/catalog*.jsx', 'overgear/example/shell.jsx', 'overgear/example/data.js'] },
-  { name: 'overgear-search', script: 'overgear/tools/check/search.mjs', cost: 9, touches: ['overgear/example/search.jsx', 'overgear/example/suggest.js', 'overgear/example/shell.jsx'] },
-  { name: 'overgear-wallet', script: 'overgear/tools/check/wallet.mjs', cost: 12, touches: ['overgear/components/**', 'overgear/example/wallet*.jsx', 'overgear/example/wallet-core.js', 'overgear/example/shell.jsx', 'overgear/example/store.jsx', 'overgear/example/account.jsx'] },
-  { name: 'overgear-checkout', script: 'overgear/tools/check/checkout.mjs', cost: 12, touches: ['overgear/components/**', 'overgear/example/cart.jsx', 'overgear/example/order.jsx', 'overgear/example/order-core.js'] },
-  { name: 'overgear-order', script: 'overgear/tools/check/order.mjs', cost: 10, touches: ['overgear/components/**', 'overgear/example/cart.jsx', 'overgear/example/order.jsx'] },
-  { name: 'overgear-orders', script: 'overgear/tools/check/orders.mjs', cost: 48, touches: ['overgear/components/**', 'overgear/example/orders.jsx', 'overgear/example/order-page.jsx', 'overgear/example/order-result.jsx', 'overgear/example/order-core.js', 'overgear/example/order-seed.js'] },
+  // the checks of the projects (project/<id>/project.json), named <id>-<name>
+  ...projectChecks(),
 ];
 
 /** A glob of the list above as a regular expression: `**` goes through folders, `*` stays in one level. */

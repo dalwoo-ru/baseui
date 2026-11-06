@@ -37,6 +37,7 @@ export default [
       { title: 'Icons', file: F('Icons'), icon: 'Star01', lead: 'The icon catalog. Choose outline or filled, and the stroke width for outline' },
       { title: 'Layout', file: F('Layout'), icon: 'LayoutGrid01' },
       { title: 'Motion', file: F('Motion'), icon: 'PlayCircle' },
+      { title: 'Projects', file: F('Projects'), icon: 'FolderCode', lead: 'Products built on baseui: where they live and the rules between a project and the system' },
       { title: 'Radius', file: F('Radius'), icon: 'IntersectSquare', lead: 'Corner radii: the named scale, and the custom radii that make nested corners concentric' },
       { title: 'Shadow', file: F('Shadow'), icon: 'LayersTwo01' },
       { title: 'Spacing', file: F('Spacing'), icon: 'Ruler' },

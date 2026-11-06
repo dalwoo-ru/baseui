@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>baseui · projects</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../src/components.css">
+<script>document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';</script>
+<style>
+  body { margin: 0; background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+  main { max-width: 720px; margin: 0 auto; padding: var(--bui-spacing-10) var(--bui-spacing-4); display: grid; gap: var(--bui-spacing-6); }
+  h1 { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-font-family); }
+  p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--bui-spacing-3); }
+  li { display: grid; gap: var(--bui-spacing-1); padding: var(--bui-spacing-5); border-radius: var(--bui-radius-3xl); background: var(--bui-extensions-background-surface); }
+  li strong { font: var(--bui-font-weight-bold) var(--bui-header-xs) / var(--bui-header-xs--line-height) var(--bui-typography-font-family); }
+  .links { display: flex; gap: var(--bui-spacing-4); }
+  a { color: var(--bui-text-and-icon-primary); }
+  .note { color: var(--bui-text-and-icon-secondary); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Projects</h1>
+  <p class="note">Products built on baseui. Each lives in its own folder, project/&lt;id&gt;, and describes itself in project.json.</p>
+  <ul id="list"><li>Loading</li></ul>
+  <p><a href="../">Back to the documentation</a></p>
+</main>
+<script>
+  fetch('index.json').then((r) => r.json()).then((list) => {
+    const ul = document.getElementById('list');
+    ul.textContent = '';
+    if (!list.length) { ul.innerHTML = '<li>There are no projects yet</li>'; return; }
+    for (const p of list) {
+      const li = document.createElement('li');
+      const name = document.createElement('strong'); name.textContent = p.name;
+      const text = document.createElement('span'); text.textContent = p.description || '';
+      const links = document.createElement('span'); links.className = 'links';
+      for (const [label, path] of [['Showcase', p.entries && p.entries.showcase], ['Example', p.entries && p.entries.example]]) {
+        if (!path) continue;
+        const a = document.createElement('a'); a.href = `${p.id}/${path}`; a.textContent = label; links.append(a);
+      }
+      li.append(name, text, links);
+      ul.append(li);
+    }
+  }).catch(() => { document.getElementById('list').innerHTML = '<li>The list could not be loaded</li>'; });
+</script>
+</body>
+</html>

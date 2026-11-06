@@ -91,9 +91,9 @@ npx shadcn@latest add @baseui/select @baseui/modal
 
 The banner is not dismissible and stays while a rule is broken; `<ConstitutionBanner audit />` also runs `auditConstitution()` (contrast, touch targets, labels, alt text, headings, one primary action, font size, sideways scroll) and adds what it finds. The full protocol is in `CONSTITUTION.md` and `AGENTS.md`; in your own project, point your `AGENTS.md` at the installed `baseui/CONSTITUTION.md` (`npx shadcn@latest add https://baseuikit.vercel.app/r/baseui-constitution.json`).
 
-## Product rules
+## Project rules
 
-Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with their own [constitution](overgear/CONSTITUTION.md) and [agent instructions](overgear/AGENTS.md). New Overgear rules go in `overgear/constitution/rules.js`; they are not added to the shared constitution or component usage guidance. `baseui-kit/overgear` is an explicit opt-in entry with a banner that understands both shared and local rules. `npm test` checks this boundary (`tests/boundary.test.js`) and the Overgear rules (`overgear/tests`).
+The rules of one product live in its project, `project/<id>/`, with their own [constitution](project/README.md) and agent instructions (`project/<id>/CONSTITUTION.md`, `project/<id>/AGENTS.md`). A new rule of a product goes in `project/<id>/constitution/rules.js`; it is not added to the shared constitution or to component usage guidance. `baseui-kit/project/<id>` is an explicit opt-in entry with a banner that understands both shared and local rules. `npm test` checks this boundary (`tests/boundary.test.js`, which also checks that nothing outside `project/` names a project) and the rules and tests of every project (`project/*/tests`). How a project is made and added: [project/README.md](project/README.md).
 
 ## Structure
 
@@ -103,7 +103,7 @@ Store-specific rules live in the [Overgear sublibrary](overgear/README.md), with
 | `lib/` | Icon bundles (line, solid) and the React shim for the import map |
 | `src/` | Components as plain ES modules, their docs pages and styles |
 | `site/` | Documentation site and its page tree (`manifest.js`) |
-| `overgear/` | The Overgear sublibrary, its showcase and its example store (see `overgear/README.md`) |
+| `project/` | The products built on baseui, one folder each (`project/<id>/`): its components, rules, theme, pages and tests; see `project/README.md` |
 | `src/templates/` | 47 page templates by category (dashboards, tables, forms, settings, login, tools, content, AI chat, galleries, shells) built from the components with mock data; `registry.js` lists them. Each installs with `npx shadcn@latest add <url>/r/template-<id>.json` and is shown in the Templates section of the site |
 | `registry.json`, `llms.txt`, `docs/` | The component registry (files and dependencies of every component) and the markdown version of the documentation for people and AI assistants, both generated: `node tools/build/registry.mjs`, `node tools/build/docs.mjs <url>` |
 | `tools/` | `build/` (generators: js, registry, types, tailwind, vendor, docs, constitution), `check/` (scripts that sweep the pages in a browser, sharing one harness in `tools/lib/sweep.mjs`, and the type check) and `audits/` (the modules that run inside the page): the radius check (`radius-check.js`, `check/radii.mjs` over every page), the size balance (`size-balance.js`, `check/sizes.mjs`), the spacing balance (`spacing-balance.js`, `check-spacing.mjs`: groups, headings, negative margins, the rhythm on a phone); described in the Tools section of the docs |
@@ -141,7 +141,7 @@ Every custom property is `--bui-` plus lowercase kebab-case, with no exceptions 
 
 ## Checks
 
-- `npm test` rebuilds the generated files first (`pretest`), then runs vitest and the Overgear tests. Every story must render, with no duplicate ids and a name on every button and link; the markup of ten complex components is also a snapshot.
+- `npm test` rebuilds the generated files first (`pretest`), then runs vitest and the tests of every project. Every story must render, with no duplicate ids and a name on every button and link; the markup of ten complex components is also a snapshot.
 - `npm run typecheck` checks the `.jsx` sources (the built `.js` files are output and are not judged); it is incremental, a second run takes a few seconds.
 - `npm run check` starts its own static server and runs the browser checks (`tools/check/manifest.mjs`), three at a time, each opening its pages several at a time and waiting for a page to be ready, not for a fixed time; all of them take about two minutes. It needs Playwright.
 - `npm run verify` runs what the changed files call for (`tools/check/plan.mjs`: a page of the example about 20 seconds, baseui under two minutes); `npm run verify:full` runs everything.

@@ -18,12 +18,12 @@ export const VOCABULARY = [
 ];
 
 /**
- * What a request about a product (Overgear) may change, from the lowest level up. Take the lowest level that does the request.
+ * What a request about a project may change, from the lowest level up. Take the lowest level that does the request.
  * Each step is a line of AGENTS.md.
  */
 export const PRODUCT_LADDER = [
-  'A request about a product (Overgear) is met at the lowest level that does it: 1. the product itself, its markup and CSS; 2. a new optional prop or class hook of baseui whose default is the old behavior (`panelClassName`, `size`); 3. a changed default or behavior of a shared component, only when the person asks for it or it is a bug',
-  'When a request about a product needs level 3, say it in the first line of the answer ("this changes baseui: …") and mark the entry of the changelog as shared',
+  'A request about a project (a product built on baseui, in `project/<id>/`) is met at the lowest level that does it: 1. the project itself, its markup and CSS; 2. a new optional prop or class hook of baseui whose default is the old behavior (`panelClassName`, `size`); 3. a changed default or behavior of a shared component, only when the person asks for it or it is a bug',
+  'When a request about a project needs level 3, say it in the first line of the answer ("this changes baseui: …") and mark the entry of the changelog as shared',
   'A word of the vocabulary means what the vocabulary says; when a request uses a word that could mean two things, or one that the vocabulary does not use (active), say in the first line what you took it to mean',
 ];
 

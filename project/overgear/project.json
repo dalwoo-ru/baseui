@@ -1,0 +1,162 @@
+{
+  "id": "overgear",
+  "name": "Overgear",
+  "description": "A store of game services on top of baseui: its own components, rules, theme, a showcase and an example store",
+  "entries": {
+    "showcase": "index.html",
+    "example": "example/index.html"
+  },
+  "importmapPages": [
+    "index.html",
+    "example/index.html"
+  ],
+  "constitution": "tools/build/constitution.mjs",
+  "fixtures": {
+    "sizes": [
+      "example/"
+    ],
+    "breadcrumbs": [
+      "example/index.html#/games/wow"
+    ]
+  },
+  "tiers": {
+    "text": [
+      "example/assets/**",
+      "fonts/**",
+      "*.md",
+      "**/*.md"
+    ],
+    "test": [
+      "tests/**"
+    ],
+    "check": [
+      "tools/check/*.mjs"
+    ],
+    "shared": [
+      "components/**",
+      "constitution/**",
+      "tools/**",
+      "*.js",
+      "*.jsx",
+      "*.css",
+      "example/ui.jsx",
+      "example/order.jsx",
+      "example/shell.jsx",
+      "example/util.js",
+      "example/store.jsx",
+      "example/data.js",
+      "example/*-core.js",
+      "example/order-seed.js",
+      "example/app.jsx"
+    ],
+    "page": [
+      "example/**",
+      "showcase/**"
+    ]
+  },
+  "checks": [
+    {
+      "name": "constitution",
+      "script": "tools/check/constitution.mjs",
+      "cost": 20,
+      "touches": [
+        "components/**",
+        "example/**",
+        "showcase/**",
+        "~/src/constitution/**",
+        "~/tokens.css",
+        "~/src/components.css",
+        "~/src/components/**"
+      ]
+    },
+    {
+      "name": "spacing",
+      "script": "tools/check/spacing.mjs",
+      "cost": 9,
+      "touches": [
+        "components/**",
+        "tools/audits/**",
+        "example/**",
+        "~/src/components/ProductListing.jsx"
+      ]
+    },
+    {
+      "name": "tiles",
+      "script": "tools/check/tiles.mjs",
+      "cost": 12,
+      "touches": [
+        "audience.js",
+        "example/home.jsx",
+        "example/data.js",
+        "example/ui.jsx"
+      ]
+    },
+    {
+      "name": "catalog",
+      "script": "tools/check/catalog.mjs",
+      "cost": 19,
+      "touches": [
+        "example/catalog*.jsx",
+        "example/shell.jsx",
+        "example/data.js"
+      ]
+    },
+    {
+      "name": "search",
+      "script": "tools/check/search.mjs",
+      "cost": 9,
+      "touches": [
+        "example/search.jsx",
+        "example/suggest.js",
+        "example/shell.jsx"
+      ]
+    },
+    {
+      "name": "wallet",
+      "script": "tools/check/wallet.mjs",
+      "cost": 12,
+      "touches": [
+        "components/**",
+        "example/wallet*.jsx",
+        "example/wallet-core.js",
+        "example/shell.jsx",
+        "example/store.jsx",
+        "example/account.jsx"
+      ]
+    },
+    {
+      "name": "checkout",
+      "script": "tools/check/checkout.mjs",
+      "cost": 12,
+      "touches": [
+        "components/**",
+        "example/cart.jsx",
+        "example/order.jsx",
+        "example/order-core.js"
+      ]
+    },
+    {
+      "name": "order",
+      "script": "tools/check/order.mjs",
+      "cost": 10,
+      "touches": [
+        "components/**",
+        "example/cart.jsx",
+        "example/order.jsx"
+      ]
+    },
+    {
+      "name": "orders",
+      "script": "tools/check/orders.mjs",
+      "cost": 48,
+      "touches": [
+        "components/**",
+        "example/orders.jsx",
+        "example/order-page.jsx",
+        "example/order-result.jsx",
+        "example/order-core.js",
+        "example/order-seed.js"
+      ]
+    }
+  ]
+}

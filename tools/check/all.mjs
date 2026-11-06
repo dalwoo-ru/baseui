@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs every browser check (fixtures: the audit finds what it should; the others look for violations on real pages) against a static server it starts itself (so nothing has to be running), and exits 1 if any of them finds something.
 //
-//   node tools/check/all.mjs            # radii, sizes, fixtures, constitution, spacing (the templates), Overgear spacing
+//   node tools/check/all.mjs            # radii, sizes, fixtures, constitution, spacing (the templates), and the checks of every project
 //   node tools/check/all.mjs radii      # only the ones whose name contains the word (several: radii,sizes)
 //   node tools/check/plan.mjs --run     # only the ones the changed files call for
 import { createServer } from 'node:http';
