@@ -197,6 +197,11 @@
           "path": "src/constitution/rules.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/rules.js"
+        },
+        {
+          "path": "src/constitution/vocabulary.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/vocabulary.js"
         }
       ]
     },

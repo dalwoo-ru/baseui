@@ -57,8 +57,26 @@ This repository is the baseui design system. When you build an interface or a pr
 - When a person reverses a decision that a rule or a check holds, change the rule and the check in the same commit: retire the id (an id is never reused) and write the new decision, instead of leaving a check that fails or a rule that says the opposite
 - When the same property of the same kind of thing is changed a third time (a gap, a padding, a radius, a color), stop and say that it should be a rule, a default or a token; add it to the constitution, to `AGENT_DEFAULTS` or to the sublibrary, with a check where one can be written
 
+## Vocabulary
+
+- **pressed**: the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill; not selected
+- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a Selector; not a highlight
+- **current**: the page or the step where the person is now (breadcrumbs, a step of a flow, the tab of a page)
+- **highlighted**: a row of a list that the pointer or the arrow keys are on now (`data-highlighted`): short-lived, it is not data; not pressed or selected
+- **active**: not used: it has meant pressed, selected, current and highlighted, so say which
+- **tag, badge**: `Badge`: a label that is not interactive; the tag bar is a row of badges; not a toggle
+- **toggle, token**: `Token`: an interactive pill-like button that can be pressed; "chip" is its old name; not a badge
+- **rounded**: soft corners: the radius of the scale (`sm` to `4xl`), it follows the theme radius; not full rounded
+- **full rounded**: the corners are `radius-full`: a long element ends in half a circle, a square one is a circle; say "full rounded", not "pill" or "circle"; not rounded
+- **square**: no corners (`radius-none`)
+- **block**: a card or a section of a page: what a gap of the page is between
+- **column**: one of the two columns of a page (`Split`): the main one and the one beside it
+
 ## Scope of rules
 
+- A request about a product (Overgear) is met at the lowest level that does it: 1. the product itself, its markup and CSS; 2. a new optional prop or class hook of baseui whose default is the old behavior (`panelClassName`, `size`); 3. a changed default or behavior of a shared component, only when the person asks for it or it is a bug
+- When a request about a product needs level 3, say it in the first line of the answer ("this changes baseui: …") and mark the entry of the changelog as shared
+- A word of the vocabulary means what the vocabulary says; when a request uses a word that could mean two things, or one that the vocabulary does not use (active), say in the first line what you took it to mean
 - Shared rules in `src/constitution/rules.js` must apply across products. Store-specific navigation, commerce and brand decisions belong to the product sublibrary, not to the shared constitution, defaults, component usage guidance or audit tools
 - For any request about Overgear, including one made from the repository root, read `overgear/AGENTS.md` and `overgear/CONSTITUTION.md`. Add new store rules to `overgear/constitution/rules.js` and their checks and tests under `overgear/`
 - Keep dependencies one-way: a product may import baseui; shared runtime and rule modules must not import a product

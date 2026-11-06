@@ -582,6 +582,23 @@ It moves with care and fits the screen it is on
 - **Source:** baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice; found by `auditConstitution()`
 - **Requests that lead here:** a dropdown on a phone; a menu opens over the page on mobile; a popup list on a phone; a sort menu on mobile; a select on mobile
 
+## Vocabulary
+
+The words of the system. A word means this and nothing else, in a request, in a prop and in a changelog.
+
+- **pressed**: the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill; not selected
+- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a Selector; not a highlight
+- **current**: the page or the step where the person is now (breadcrumbs, a step of a flow, the tab of a page)
+- **highlighted**: a row of a list that the pointer or the arrow keys are on now (`data-highlighted`): short-lived, it is not data; not pressed or selected
+- **active**: not used: it has meant pressed, selected, current and highlighted, so say which
+- **tag, badge**: `Badge`: a label that is not interactive; the tag bar is a row of badges; not a toggle
+- **toggle, token**: `Token`: an interactive pill-like button that can be pressed; "chip" is its old name; not a badge
+- **rounded**: soft corners: the radius of the scale (`sm` to `4xl`), it follows the theme radius; not full rounded
+- **full rounded**: the corners are `radius-full`: a long element ends in half a circle, a square one is a circle; say "full rounded", not "pill" or "circle"; not rounded
+- **square**: no corners (`radius-none`)
+- **block**: a card or a section of a page: what a gap of the page is between
+- **column**: one of the two columns of a page (`Split`): the main one and the one beside it
+
 ## Retired ids
 
 These ids were rules and are not any more; an id is never reused.

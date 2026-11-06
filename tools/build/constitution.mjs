@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RETIRED, RULES } from '../../src/constitution/rules.js';
 import { ruleMarkdown } from './constitution-markdown.mjs';
+import { PRODUCT_LADDER, VOCABULARY_LINES } from '../../src/constitution/vocabulary.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const musts = RULES.filter((r) => r.level === 'must').length;
@@ -50,6 +51,7 @@ for (const c of CATEGORIES) {
     md.push(...ruleMarkdown(r));
   }
 }
+md.push('## Vocabulary', '', 'The words of the system. A word means this and nothing else, in a request, in a prop and in a changelog.', '', ...VOCABULARY_LINES.map((l) => `- ${l}`), '');
 md.push('## Retired ids', '', 'These ids were rules and are not any more; an id is never reused.', '', ...Object.entries(RETIRED).map(([id, why]) => `- \`${id}\`: ${why}`), '');
 await writeFile(join(root, 'CONSTITUTION.md'), `${md.join('\n')}\n`);
 if (existsSync(join(root, 'docs', 'foundations'))) await writeFile(join(root, 'docs', 'foundations', 'constitution.md'), `${md.join('\n')}\n\nLive page: https://baseuikit.vercel.app/#/foundations/constitution\n`);
@@ -91,8 +93,13 @@ const agents = [
   '- When a person reverses a decision that a rule or a check holds, change the rule and the check in the same commit: retire the id (an id is never reused) and write the new decision, instead of leaving a check that fails or a rule that says the opposite',
   '- When the same property of the same kind of thing is changed a third time (a gap, a padding, a radius, a color), stop and say that it should be a rule, a default or a token; add it to the constitution, to `AGENT_DEFAULTS` or to the sublibrary, with a check where one can be written',
   '',
+  '## Vocabulary',
+  '',
+  ...VOCABULARY_LINES.map((l) => `- ${l}`),
+  '',
   '## Scope of rules',
   '',
+  ...PRODUCT_LADDER.map((l) => `- ${l}`),
   '- Shared rules in `src/constitution/rules.js` must apply across products. Store-specific navigation, commerce and brand decisions belong to the product sublibrary, not to the shared constitution, defaults, component usage guidance or audit tools',
   '- For any request about Overgear, including one made from the repository root, read `overgear/AGENTS.md` and `overgear/CONSTITUTION.md`. Add new store rules to `overgear/constitution/rules.js` and their checks and tests under `overgear/`',
   '- Keep dependencies one-way: a product may import baseui; shared runtime and rule modules must not import a product',

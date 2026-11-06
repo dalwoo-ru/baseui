@@ -1,5 +1,11 @@
 # Changelog
 
+## Vocabulary and the ladder of a product request
+
+- `src/constitution/vocabulary.js` is the source of the words of the system: pressed, selected, current, highlighted, tag and badge, toggle and token, rounded, full rounded, square, block, column. `active` is not used. It is written into `CONSTITUTION.md` and `AGENTS.md`.
+- Corner shapes have two words: **rounded** (soft, the radius scale) and **full rounded** (`radius-full`: a pill for a long element, a circle for a square one). The props still differ (`pill` of Badge, `circle` of Avatar, Button, Segmented Control and the Theme page): they all mean full rounded, and one name is to come.
+- `AGENTS.md`, scope of rules: a request about a product is met at the lowest level (the product; a new optional prop of baseui with the old default; a changed default only on request or for a bug); a change at the third level is said in the first line of the answer and marked shared in the changelog.
+
 ## Offer on a phone: a tighter row, a back toggle like the others
 
 - The back button of the row is a `Token` of the same size as the categories (it was an icon button of another shape and fill). The row is closer to the bar over it (4px) and to the title under it (12px, was 24).
