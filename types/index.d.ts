@@ -1255,7 +1255,7 @@ export function Dropdown(props: DropdownProps): ReactElement | null;
 
 export interface FormProps {
   /**
-   * The element: a form, or a div when the form is only a part of a bigger one
+   * The element: a form, or a div when the form is only a part of a bigger one. A form is always novalidate: show errors with the status and the caption of the fields (`useFieldErrors`), not with the bubble of the browser
    * @default 'form'
    */
   as?: ElementType;

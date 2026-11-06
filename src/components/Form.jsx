@@ -6,19 +6,20 @@ import { ControlSizeContext } from '../control-size.js';
  * A form: its fields, in rows, at one distance from each other. The form owns the space (one gap, `--bui-form-gap`), the fields own nothing:
  * the distance between two rows is the distance between two columns, because both are the same gap, so a form cannot have a 12px here and a 20px there.
  * The form gives its controls the tier of its fields (56px), so a button beside a field, or a button that closes the form, is as high as the fields (rule D15).
+ * A form is `novalidate`, always: the errors are the ones of the fields (their status and caption, `useFieldErrors`), never the bubble of the browser (rule U16).
  */
 export function Form({ as = 'form', className, style, children, ...rest }) {
   const Tag = as;
   return (
     <ControlSizeContext.Provider value="lg">
-      <Tag data-slot="form" className={cx('bui-form', className)} style={style} {...rest}>
+      <Tag data-slot="form" className={cx('bui-form', className)} style={style} noValidate={as === 'form' ? true : undefined} {...rest}>
         {children}
       </Tag>
     </ControlSizeContext.Provider>
   );
 }
 describe(Form, 'The layout of a form: fields in rows with one gap in both directions, rows of one to four columns, and sections with a heading', {
-  as: ['ElementType', "'form'", 'The element: a form, or a div when the form is only a part of a bigger one'],
+  as: ['ElementType', "'form'", 'The element: a form, or a div when the form is only a part of a bigger one. A form is always novalidate: show errors with the status and the caption of the fields (`useFieldErrors`), not with the bubble of the browser'],
   children: ['ReactNode', null, 'Fields (a field alone takes a whole row), `FormRow` for fields side by side, `FormSection` for a titled group'],
 });
 

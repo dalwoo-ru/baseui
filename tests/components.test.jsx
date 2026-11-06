@@ -734,3 +734,15 @@ describe('Accordion', () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
   });
 });
+
+describe('Form', () => {
+  test('is novalidate, so the browser draws no error bubble of its own (rule U16)', () => {
+    const { container } = render(<Form><input aria-label="Phone" required /></Form>);
+    expect(container.querySelector('form')).toHaveProperty('noValidate', true);
+  });
+  test('a form that is only a part of a bigger one is a div, with no novalidate to set', () => {
+    const { container } = render(<Form as="div"><input aria-label="Phone" /></Form>);
+    expect(container.querySelector('form')).toBeNull();
+    expect(container.firstChild.tagName).toBe('DIV');
+  });
+});

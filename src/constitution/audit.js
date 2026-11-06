@@ -260,6 +260,12 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (empty.length) add('U11', btn, `${describeEl(btn)} is disabled while ${empty.length} field${empty.length === 1 ? ' is' : 's are'} empty`);
   }
 
+  // U16: a form with fields that does not say novalidate: the browser would draw its own bubble over the error of the component
+  for (const form of /** @type {any[]} */ ([...root.querySelectorAll('form')])) {
+    if (!visible(form, win) || form.noValidate) continue;
+    if (form.querySelector('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select')) add('U16', form, `${describeEl(form)} has fields and no novalidate: the browser draws its own error bubble`);
+  }
+
   // D16: a link inside text has the color of the text and an underline (a link that is a whole list item is navigation); a link inside a card is checked like any other, only the hit area of a clickable card is not a link in text
   for (const a of /** @type {any[]} */ ([...root.querySelectorAll('a[href]')])) {
     if (!visible(a, win) || !a.parentElement || a.closest('nav, [role="navigation"], [role="tab"], [role="menu"], button, [data-slot="breadcrumbs"], .bui-breadcrumbs, [data-slot="card-hit"], .bui-card__hit, [data-constitution-example]')) continue;

@@ -7,6 +7,7 @@ import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Selector } from '../../../src/components/Selector.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Status } from '../../../src/components/Status.jsx';
+import { useFieldErrors } from '../../../src/use-field-errors.js';
 import { Form, FormRow } from '../../../src/components/Form.jsx';
 import { money } from '../components/money.js';
 import { imageOf } from './menu-data.js';
@@ -47,6 +48,15 @@ export function Checkout() {
   const [done, setDone] = useState(false);
   const [pay, setPay] = useState('card');
   const [when, setWhen] = useState('asap');
+  const [v, setV] = useState({ name: '', phone: '', address: '' });
+  // the errors are the ones of the fields (status and caption), shown on Pay; the form is novalidate, so the browser draws no bubble of its own
+  const form = useFieldErrors({
+    name: v.name.trim() ? '' : 'Введите имя',
+    phone: v.phone.replace(/\D/g, '').length >= 10 ? '' : 'Введите номер телефона',
+    address: v.address.trim() ? '' : 'Введите адрес доставки',
+  });
+  const set = (key) => (e) => setV((s) => ({ ...s, [key]: e.target.value }));
+  const send = (e) => { e.preventDefault(); form.reveal(); if (!v.name.trim() || v.phone.replace(/\D/g, '').length < 10 || !v.address.trim()) return; setDone(true); };
   if (done) return <main className="dd-wrap dd-page"><Status status="success" title="Заказ оформлен" description="Это пример: ничего не отправлено" actionLabel="В меню" onAction={() => { store.clear(); go('/'); }} /></main>;
   if (!store.count) return <main className="dd-wrap dd-page"><Status status="neutral" title="В корзине пусто" description="Выберите что-нибудь из меню" actionLabel="В меню" onAction={() => go('/')} /></main>;
   return (
@@ -54,9 +64,12 @@ export function Checkout() {
       <a className="dd-back" href={href('/')}>← В меню</a>
       <h1>Оформление заказа</h1>
       <div className="dd-checkout">
-        <Form onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
-          <FormRow><TextInput label="Имя" autoComplete="name" required /><TextInput label="Телефон" type="tel" autoComplete="tel" required /></FormRow>
-          <TextInput label="Адрес доставки" autoComplete="street-address" required />
+        <Form onSubmit={send}>
+          <FormRow>
+            <TextInput label="Имя" autoComplete="name" value={v.name} {...form.field('name', { onChange: set('name') })} />
+            <TextInput label="Телефон" type="tel" autoComplete="tel" value={v.phone} {...form.field('phone', { onChange: set('phone') })} />
+          </FormRow>
+          <TextInput label="Адрес доставки" autoComplete="street-address" value={v.address} {...form.field('address', { onChange: set('address') })} />
           <Selector label="Когда доставить" options={WHEN} value={when} onValueChange={setWhen} />
           <SegmentedControl label="Оплата" fullWidth shape="full" items={[{ value: 'card', label: 'Картой онлайн' }, { value: 'cash', label: 'Наличными' }]} value={pay} onValueChange={setPay} />
           <Button type="submit" variant="primary" size="lg" shape="full" width="100%" label={`Оплатить ${money(store.total)}`} />

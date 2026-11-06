@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.2. 59 rules in 6 groups (35 must, 24 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.2. 60 rules in 6 groups (36 must, 24 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -52,6 +52,7 @@ A **must** protects people and is always reported. A **should** is a strong defa
 ### Forms
 
 - Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own
+- Show the errors of a form with the fields themselves (`useFieldErrors`: the status and the caption of a field), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page
 
 ### Hug and fill
 
@@ -269,6 +270,14 @@ A person can finish what they came for, without guessing
 - **Why:** A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled
 - **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
 - **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
+
+### U16 Errors are shown by the component, not by the browser (must)
+
+- **Do:** Show the errors of a form in the fields themselves (the status and the caption of the field, `useFieldErrors`) and keep the form `novalidate` (the `Form` component does it)
+- **Don't:** leave the validation of the browser on (required, pattern, type=email checked when the form is sent): it draws its own bubble over the page
+- **Why:** The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field
+- **Source:** WCAG 3.3.1 and 3.3.3; the forms of the system; found by `auditConstitution()`
+- **Requests that lead here:** required fields; validate the form; the browser shows Fill out this field; native validation; pattern on the input
 
 ### U15 Breadcrumbs stay on one line (must)
 

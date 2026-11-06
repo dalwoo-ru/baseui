@@ -35,6 +35,11 @@ for (const [width, phone] of [[1440, false], [390, true]]) {
   await page.waitForFunction(() => location.hash === '#/checkout');
   expectThat((await page.locator('.dd-summary .dd-line').count()) === 1, `${where}: the checkout does not list the line of the cart`);
   expectThat(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${where}: the checkout scrolls sideways`);
+  // Pay with empty fields: the errors are the ones of the fields (captions), the form is novalidate, and the focus goes to the first wrong field; the browser draws no bubble
+  expectThat(await page.evaluate(() => document.querySelector('.dd-checkout form').noValidate), `${where}: the form of the checkout is not novalidate`);
+  await page.getByRole('button', { name: /Оплатить/ }).click();
+  expectThat((await page.getByText('Введите имя').count()) === 1 && (await page.getByText('Введите адрес доставки').count()) === 1, `${where}: Pay with empty fields does not show the errors of the fields`);
+  expectThat(await page.evaluate(() => document.activeElement?.closest('.bui-field')?.textContent.includes('Имя')), `${where}: the focus is not on the first wrong field`);
   expectThat(!errors.length, `${where}: errors on the page: ${errors.slice(0, 2).join(' | ')}`);
   await page.close();
 }

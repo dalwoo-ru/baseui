@@ -1,5 +1,11 @@
 # Changelog
 
+## Rule U16: the errors of a form are the component's, never the browser's
+
+- **`Form` is `novalidate`, always.** The bubble of the browser ("Fill out this field", drawn by the operating system in its own font and place) never appears; a form shows its errors with its fields (`useFieldErrors`: the status and the caption). A form that is not a `Form` must say `novalidate` itself.
+- **New rule U16 (must, auto):** the audit reports a visible `form` that has fields and no `novalidate`; a fixture holds it (a form with the validation of the browser, and one with `novalidate`); the agent default `Forms`, the usage of Form and the docs of its props say it. The forms of the templates and of the projects that lacked it have it now.
+- The checkout of a project used `required` fields and showed the bubble; it shows the errors of the fields now, and its browser check presses Pay with empty fields and asks for them.
+
 ## A second project, and what it showed about the project pipeline
 
 - A second project was built in `project/<id>` from a saved copy of a public site (components, theme, a showcase, an example site, tests, two browser checks) with nothing changed in the tools: `npm run build` found it (the import maps of its pages, `project/index.json`, its own `.gitignore`), `npm run verify` took its tiers and checks from its `project.json`, the Projects page of the docs lists it.

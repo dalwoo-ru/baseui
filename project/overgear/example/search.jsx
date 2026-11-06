@@ -84,7 +84,7 @@ function SearchDropdown({ query }) {
   }, [open]);
   const activeId = open && s.active >= 0 && s.rows[s.active] ? `${listId}-${s.rows[s.active].id}` : undefined;
   return (
-    <form className="og-search" data-open={open || undefined} role="search" ref={box} onSubmit={(e) => { e.preventDefault(); }}>
+    <form noValidate className="og-search" data-open={open || undefined} role="search" ref={box} onSubmit={(e) => { e.preventDefault(); }}>
       {/* the page behind is dimmed while the dropdown is open; a click on it closes the dropdown (the pointer handler of the document) */}
       {open && <div className="og-scrim og-scrim--search" aria-hidden="true" onPointerDown={() => setOpen(false)} />}
       <TextInput

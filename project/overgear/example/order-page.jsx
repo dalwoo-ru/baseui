@@ -300,7 +300,7 @@ function Conversation({ order, onSend }) {
         <ul className="og-chat" aria-label="Messages">
           {messages.map((m, i) => <li key={i} className={`og-chat__msg og-chat__msg--${m.from}`}><span>{m.text}</span><span className="og-meta">{cardDate(m.at)}</span></li>)}
         </ul>
-        <form className="og-chat__form" onSubmit={send}>
+        <form noValidate className="og-chat__form" onSubmit={send}>
           <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
           <IconButton type="submit" variant="primary" size="lg" label="Send" icon={<Icon name="Send01" size={24} />} />
         </form>

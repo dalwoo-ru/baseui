@@ -47,18 +47,26 @@
 
 <!-- D18: one gap between the fields of a form -->
 <section data-case="D18 gaps of 12 and 24" data-expect="D18">
-  <form>
+  <form novalidate>
     <div class="bui-field" style="height:56px"><input aria-label="Name"></div>
     <div class="bui-field" style="height:56px;margin-top:12px"><input aria-label="Email"></div>
     <div class="bui-field" style="height:56px;margin-top:24px"><input aria-label="Phone"></div>
   </form>
 </section>
 <section data-case="D18 one gap" data-expect="">
-  <form>
+  <form novalidate>
     <div class="bui-field" style="height:56px"><input aria-label="Name"></div>
     <div class="bui-field" style="height:56px;margin-top:16px"><input aria-label="Email"></div>
     <div class="bui-field" style="height:56px;margin-top:16px"><input aria-label="Phone"></div>
   </form>
+</section>
+
+<!-- U16: a form with fields has novalidate, so the browser draws no bubble -->
+<section data-case="U16 form with the validation of the browser" data-expect="U16">
+  <form><div class="bui-field" style="height:56px"><input aria-label="Phone" required></div></form>
+</section>
+<section data-case="U16 form with novalidate" data-expect="">
+  <form novalidate><div class="bui-field" style="height:56px"><input aria-label="Phone" required></div></form>
 </section>
 
 <!-- D12: a filled element stays inside the box that holds it -->

@@ -206,6 +206,14 @@ export const RULES = [
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
   },
   {
+    id: 'U16', category: 'U', level: 'must', title: 'Errors are shown by the component, not by the browser',
+    do: 'Show the errors of a form in the fields themselves (the status and the caption of the field, `useFieldErrors`) and keep the form `novalidate` (the `Form` component does it)',
+    dont: 'Do not leave the validation of the browser on (required, pattern, type=email checked when the form is sent): it draws its own bubble over the page',
+    why: 'The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field',
+    source: 'WCAG 3.3.1 and 3.3.3; the forms of the system', check: 'auto',
+    signals: ['required fields', 'validate the form', 'the browser shows Fill out this field', 'native validation', 'pattern on the input'],
+  },
+  {
     id: 'U15', category: 'U', level: 'must', title: 'Breadcrumbs stay on one line',
     do: 'Keep a trail of breadcrumbs on one line. When it is longer than its room it scrolls sideways (the Breadcrumbs component does it, starting at the end of the trail)',
     dont: 'Do not let a trail wrap onto a second line, shorten the names with dots or hide the middle of the trail',
@@ -626,10 +634,11 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'forms',
-    rules: ['D18'],
+    rules: ['D18', 'U16'],
     title: 'Forms',
     text: [
       'Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own',
+      'Show the errors of a form with the fields themselves (`useFieldErrors`: the status and the caption of a field), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page',
     ],
   },
   {

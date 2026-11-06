@@ -21,6 +21,7 @@ export const USAGE = {
   },
   Form: {
     do: [
+      'Show errors with the fields themselves (`useFieldErrors`: status and caption); a Form is novalidate, so the bubble of the browser never appears (rule U16)',
       'Lay a form out with Form: one gap between rows and between columns, so the distance is the same in both directions',
       'Put fields that belong together in a FormRow (city and country, expiry and CVC); use a ratio such as [2, 1] for a long field and a short one',
       'Group a long form in FormSections with a heading; the sections stand at the group distance, and when a form has sections everything in it is in a section (a section without a title is fine)',
@@ -30,6 +31,7 @@ export const USAGE = {
       'Space the fields of one form with different gaps, or give a field a margin (D18)',
       'Put more than four fields in a row, or fields of very different heights side by side',
       'Build the rows with a Stack and a Grid of your own: the gaps drift apart',
+      'Leave the validation of the browser on (required, pattern): its bubble is drawn by the operating system over your page (U16)',
     ],
   },
   Button: {
