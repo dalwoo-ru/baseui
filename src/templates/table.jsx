@@ -7,6 +7,7 @@ import { Button } from '../components/Button.jsx';
 import { Token } from '../components/Token.jsx';
 import { Selector } from '../components/Selector.jsx';
 import { TextInput } from '../components/TextInput.jsx';
+import { Textarea } from '../components/Textarea.jsx';
 import { Table, proportional } from '../components/Table.jsx';
 import { Tabs } from '../components/Tabs.jsx';
 import { Status } from '../components/Status.jsx';
@@ -53,7 +54,7 @@ export function FilterableTable() {
         <Stack gap={8}>
         <Stack direction="row" gap={2} wrap align="center">
           {['Active', 'Away', 'Invited'].map((f) => <Token key={f} pressed={filters.includes(f)} onPressedChange={() => toggle(f)}>{f}</Token>)}
-          <Selector size="sm" label="Team" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
+          <Selector size="sm" label="Team" placeholder="Choose" options={['Any team', 'Design', 'Engineering'].map((v) => ({ value: v, label: v }))} defaultValue="Any team" />
         </Stack>
         <div className="tpl-split">
           <Table data={rows} columns={cols.slice(0, 4)} caption="Team" hoverable onRowClick={(r) => setSelected(r.id)} />
@@ -122,7 +123,7 @@ export function InboxTable() {
         <Panel title={mail.subject} subtitle={`From ${mail.from}`} actions={<Button label={reply ? 'Cancel' : 'Reply'} variant="secondary" size="sm" onClick={() => setReply(!reply)} />}>
           <p className="tpl-text">{`${mail.preview}. Let me know what works for you and I will update the invite`}</p>
           {reply && (
-            <Stack gap={3}><TextInput label="Your reply" multiline minRows={3} /><Stack direction="row" justify="flex-end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
+            <Stack gap={3}><Textarea label="Your reply" placeholder="Write a reply" minRows={3} /><Stack direction="row" justify="flex-end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
           )}
         </Panel>
       </div>

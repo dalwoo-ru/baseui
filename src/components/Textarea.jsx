@@ -1,0 +1,89 @@
+import { cx, useState, useRef, useCallback } from '../react.js';
+import { Input } from '@base-ui/react/input';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
+import { describe } from '../doc.js';
+
+/**
+ * A text field of several lines (the name is shadcn's): the Base UI Input rendered as a `textarea` in the shared field shell, so it has the same box, label, placeholder, caption and states as the
+ * Text Input. By default it grows with its text, from `minRows` to `maxRows`, then it scrolls. Without a visible `label` give it a name with `aria-label`
+ * (or a string `label` with `labelPlacement="none"`).
+ */
+export function Textarea({
+  variant = 'filled',
+  size,
+  textSize,
+  label,
+  labelPlacement,
+  placeholder,
+  caption,
+  status,
+  loading = false,
+  minRows = 3,
+  maxRows,
+  resize = 'auto',
+  className,
+  ref,
+  value,
+  defaultValue,
+  onChange,
+  disabled = false,
+  ...rest
+}) {
+  const [inner, setInner] = useState(defaultValue ?? '');
+  const current = value !== undefined ? value : inner;
+  const change = (e) => {
+    if (value === undefined) setInner(e.target.value);
+    onChange?.(e);
+  };
+  const control = useRef(null);
+  const setRef = useCallback(
+    (el) => {
+      control.current = el;
+      if (typeof ref === 'function') ref(el);
+      else if (ref) ref.current = el;
+    },
+    [ref],
+  );
+  const ariaLabel = rest['aria-label'] ?? (labelPlacement === 'none' && typeof label === 'string' ? label : undefined);
+  const props = { ...rest, ...(ariaLabel ? { 'aria-label': ariaLabel } : {}), ...(placeholder ? { placeholder } : {}), value: current, onChange: change, ref: setRef, className: 'bui-input', disabled: disabled || loading };
+  return (
+    <FieldShell
+      variant={variant}
+      size={size}
+      textSize={textSize}
+      control="text"
+      label={label}
+      labelPlacement={labelPlacement}
+      caption={caption}
+      status={status}
+      disabled={disabled}
+      loading={loading}
+      multiline
+      focusRef={control}
+      valueKey={String(current ?? '')}
+      className={cx(className)}
+    >
+      <Input {...props} render={<textarea rows={minRows} data-resize={resize} style={{ '--tf-min-rows': minRows, ...(maxRows && { '--tf-max-rows': maxRows }) }} />} />
+    </FieldShell>
+  );
+}
+describe(Textarea, 'A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`', {
+  variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background, `standard` has none'],
+  size: FIELD_SIZE_DOC,
+  textSize: FIELD_TEXT_DOC,
+  label: ['ReactNode', null, 'The name of the field; see `labelPlacement`'],
+  labelPlacement: FIELD_LABEL_DOC,
+  placeholder: FIELD_PLACEHOLDER_DOC,
+  caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message'],
+  status: ["'error' | 'warning' | 'success'", null, 'Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green'],
+  loading: ['boolean', 'false', 'Loading state: a skeleton instead of the content, input is blocked'],
+  minRows: ['number', '3', 'The number of rows the field has when it is empty (and the least it has)'],
+  maxRows: ['number', null, 'The most rows the field grows to; then it scrolls. Without it the field grows with its text'],
+  resize: ["'auto' | 'vertical' | 'none'", "'auto'", 'How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls)'],
+  value: ['string', null, 'Value (controlled)'],
+  defaultValue: ['string', null, 'Initial value (uncontrolled)'],
+  onChange: ['(event) => void', null, 'Called on every change'],
+  disabled: ['boolean', 'false', 'Disabled state'],
+  className: ['string', null, 'Extra class on the outer wrapper (merged)'],
+  ref: ['Ref<HTMLTextAreaElement>', null, 'Ref to the textarea itself'],
+});

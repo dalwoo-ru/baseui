@@ -122,21 +122,21 @@ export function Orders({ onLogin, demo = '' }) {
 
   const showControls = phase === 'list' || phase === 'loading' || (phase === 'empty' && filtering);
   // the four filters, all the same: on a desktop in a row, on a phone in the sheet
-  const selectors = (size, floatingLabel) => (
+  const selectors = (size, labelPlacement) => (
     <>
-      <Selector size={size} label="Game" floatingLabel={floatingLabel} value={game} onValueChange={setGame} options={gameFilters(store.orders, (g) => gameOf(g)?.name)} />
-      <Selector size={size} label="State" floatingLabel={floatingLabel} value={state} onValueChange={setState} options={STATE_FILTERS} />
-      <Selector size={size} label="Status" floatingLabel={floatingLabel} value={status} onValueChange={setStatus} options={STATUS_FILTERS} />
-      <Selector size={size} label="Sort by" floatingLabel={floatingLabel} value={sort} onValueChange={setSort} options={SORTS} data-test-id="orders-sort" />
+      <Selector size={size} label="Game" labelPlacement={labelPlacement} value={game} onValueChange={setGame} options={gameFilters(store.orders, (g) => gameOf(g)?.name)} />
+      <Selector size={size} label="State" labelPlacement={labelPlacement} value={state} onValueChange={setState} options={STATE_FILTERS} />
+      <Selector size={size} label="Status" labelPlacement={labelPlacement} value={status} onValueChange={setStatus} options={STATUS_FILTERS} />
+      <Selector size={size} label="Sort by" labelPlacement={labelPlacement} value={sort} onValueChange={setSort} options={SORTS} data-test-id="orders-sort" />
     </>
   );
   return (
     <Page bar density="dense">
       <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account', href: '#/account' }, { label: 'My orders' }]} action={mobile && showControls ? <IconButton variant="secondary" size="sm" label="Filters" icon={<Icon name="FilterLines" size={24} />} onClick={openOrderFilters} data-test-id="orders-filters-open" /> : undefined} title={<>My orders{(phase === 'list' || phase === 'empty') && <span className="og-title__count" data-test-id="orders-count">{filtered.length}</span>}</>} />
-      {showControls && !mobile && <div className="og-ofilters" data-test-id="orders-filters">{selectors('sm', false)}</div>}
+      {showControls && !mobile && <div className="og-ofilters" data-test-id="orders-filters">{selectors('sm', 'none')}</div>}
       {body}
       <Dialog open={sheet} onOpenChange={setSheet} title="Filters" primaryAction={<Button variant="primary" label={`Show ${filtered.length} ${filtered.length === 1 ? 'order' : 'orders'}`} onClick={() => setSheet(false)} data-test-id="orders-filters-show" />} secondaryAction={filtering ? <Button variant="secondary" label="Reset filters" onClick={reset} data-test-id="orders-filters-reset" /> : undefined}>
-        <div className="og-stack" data-test-id="orders-filters-sheet">{selectors('md', true)}</div>
+        <div className="og-stack" data-test-id="orders-filters-sheet">{selectors('md', 'inside')}</div>
       </Dialog>
     </Page>
   );

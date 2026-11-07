@@ -12,8 +12,8 @@ import { Icon } from '../components/Icon.jsx';
 
 const Credentials = ({ remember = true }) => (
   <Form as="div">
-    <TextInput label="Email" type="email" />
-    <TextInput label="Password" type="password" />
+    <TextInput label="Email" placeholder="name@example.com" type="email" />
+    <TextInput label="Password" placeholder="At least 8 characters" type="password" />
     {remember && <Stack direction="row" justify="space-between" align="center"><Checkbox label="Remember this device" defaultChecked /><Link href="#">Forgot password?</Link></Stack>}
     <Button label="Sign in" width="100%" variant="primary" />
   </Form>

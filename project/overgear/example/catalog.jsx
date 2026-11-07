@@ -14,7 +14,7 @@ import { IconButton } from '../../../src/components/Button.jsx';
 import { Token } from '../../../src/components/Token.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Navbar } from '../../../src/components/MobileNavigation.jsx';
-import { go, href, useTitleUnderBar, useMedia } from './util.js';
+import { go, href, useTitleUnderBar } from './util.js';
 import { GAMES, EMOJI, catalogOf, gameOf } from './data.js';
 import { Page, CategoryBar } from './ui.jsx';
 
@@ -81,14 +81,13 @@ function GamePic({ game }) {
 /** The left column of the catalog: a search, a sort and a row for each game. `active` marks the game that is open on its right (a desktop); `onSelect(slug)` says which one was chosen. */
 function GamesColumn({ active, onSelect }) {
   const [q, setQ] = useState('');
-  const mobile = useMedia('(max-width: 767px)');
   const [sort, setSort] = useState('popular');
   const list = GAMES.filter((g) => g.name.toLowerCase().includes(q.toLowerCase()));
   if (sort !== 'popular') list.sort((a, b) => (sort === 'az' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)));
   return (
     <div className="og-stack og-catalog__left">
       <ControlRow size="md">
-        <TextInput type="search" className="og-catalog__search" textSize={mobile ? 14 : 16} label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+        <TextInput type="search" className="og-catalog__search" label="Find a game" placeholder="Search games" value={q} onChange={(e) => setQ(e.target.value)} />
         <Dropdown
           placement="bottom-end"
           label="Sort games"

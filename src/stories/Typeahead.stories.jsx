@@ -22,11 +22,11 @@ export default meta({
   component: Typeahead,
   description:
     'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. It filters the options by label and supports single and multiple selection',
-  args: { label: 'Team', options: OPTIONS, floatingLabel: true, emptyText: 'Nothing found', disabled: false },
+  args: { label: 'Team', labelPlacement: 'inside', placeholder: 'Type a team', options: OPTIONS, emptyText: 'Nothing found', disabled: false },
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },
-    floatingLabel: { control: 'boolean' },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
     caption: { control: 'text' },
     status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
     emptyText: { control: 'text' },

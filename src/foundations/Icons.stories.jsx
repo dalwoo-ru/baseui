@@ -93,7 +93,8 @@ function Gallery({ set = BASE_SET, variant: asked, strokeWidth, size }) {
         <div style={{ flex: '1 1 auto' }}>
           <TextInput
             label="Search"
-            floatingLabel={false}
+            labelPlacement="none"
+            placeholder="Search icons"
             size="sm"
             value={query}
             clearable

@@ -29,12 +29,11 @@ A field, or any element, that opens a list of options
 | `onValueChange` | `(value) => void` | — | Called when the selection changes |
 | `trigger` | `ReactNode` | — | Any element that opens the list: a button, an icon button or text. Without it the field itself is the trigger. A string becomes a plain button; an element gets the trigger props and a ref |
 | `label` | `ReactNode` | — | Field label |
-| `placeholder` | `string` | — | Shown when nothing is selected; by default the label |
-| `labelPlacement` | `'inside' \| 'outside'` | `'inside'` | Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`) |
-| `floatingLabel` | `boolean` | `true` | Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered |
+| `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
+| `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
 | `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none |
 | `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it |
-| `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state |
+| `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
 | `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message |
 | `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
 | `prefix` | `ReactNode` | — | Prefix before the value |
@@ -55,10 +54,10 @@ A field, or any element, that opens a list of options
 ## Examples
 
 - Icon And Loading
+- Label And Placeholder
 - Mobile Sheet
 - Multiple
 - Opened
 - States
-- Without Floating Label
 
 Live page: https://baseuikit.vercel.app/#/components/selector

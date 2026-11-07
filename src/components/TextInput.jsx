@@ -1,22 +1,23 @@
 import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { Icon as CatalogIcon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
 /**
  * A text field: the Base UI Input in the shared field shell. The shell gives the box, the floating label, the caption and the wiring of
- * the label, the control and the caption; the field adds the actions (clear, reveal a password, a custom one), a prefix and a suffix,
- * and an auto-sizing multiline mode. Without `label` give the field a name with `aria-label` or `aria-labelledby`.
+ * the label, the control and the caption; the field adds the actions (clear, reveal a password, a custom one), a prefix and a suffix.
+ * Several lines are the `Textarea`. The label and the placeholder are two things: the label names the field (inside, outside or none), the placeholder is a hint of what to type.
+ * Without a visible `label` give the field a name with `aria-label` (or a string `label` with `labelPlacement="none"`).
  */
 export function TextInput({
   variant = 'filled',
   size,
   textSize,
   label,
-  floatingLabel,
   labelPlacement,
+  placeholder,
   caption,
   status,
   loading = false,
@@ -27,9 +28,6 @@ export function TextInput({
   actionLabel,
   prefix,
   suffix,
-  multiline = false,
-  minRows = 1,
-  maxRows,
   className,
   ref,
   type = 'text',
@@ -45,17 +43,21 @@ export function TextInput({
     if (value === undefined) setInner(e.target.value);
     onChange?.(e);
   };
-  // a search field is always the same: the label works as a placeholder (it never floats), the icon of the library, a clear button
+  // a search field is always the same: no visible label (its name is the accessible name), a placeholder, the icon of the library, a clear button
   const search = type === 'search';
   const named = label != null || rest['aria-label'] != null || rest['aria-labelledby'] != null;
   if (search) {
     label = named ? label : 'Search';
+    labelPlacement = labelPlacement ?? 'none';
+    placeholder = placeholder ?? (typeof label === 'string' ? label : undefined);
     startIcon = startIcon ?? <CatalogIcon name="SearchSm" size={24} />;
     clearable = true;
     actionLabel = actionLabel ?? 'Clear search';
   }
+  // no visible label: a string label is the name of the field for a screen reader
+  const ariaLabel = rest['aria-label'] ?? (labelPlacement === 'none' && typeof label === 'string' ? label : undefined);
   // the clear button is the default of a text field: it shows while the field is in focus and has a character, unless another action stands at its end (a password, an `action`), the field is a textarea or it is read-only; `clearable` says it either way
-  const canClear = clearable ?? (!action && !multiline && !rest.readOnly);
+  const canClear = clearable ?? (!action && !rest.readOnly);
   const isPassword = type === 'password';
   const [shown, setShown] = useState(false);
   const inputType = isPassword && shown && !disabled ? 'text' : type;
@@ -80,8 +82,7 @@ export function TextInput({
   const clear = () => {
     const el = control.current;
     if (el) {
-      const proto = multiline ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, 'value')?.set?.call(el, '');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(el, '');
       el.dispatchEvent(new Event('input', { bubbles: true }));
       el.focus();
     }
@@ -96,7 +97,7 @@ export function TextInput({
   if (isPassword) trailing = !disabled && iconButton('bui-input__revealable', reveal, <BuiltinIcon name={shown ? 'eyeOff' : 'eye'} size={24} />);
   else if (canClear) trailing = !disabled && iconButton('bui-input__clear-btn', clear, <BuiltinIcon name="close" size={24} />);
   else if (action) trailing = action;
-  const props = { ...rest, value: current, onChange: change, ref: setRef, className: 'bui-input', disabled: disabled || loading };
+  const props = { ...rest, ...(ariaLabel ? { 'aria-label': ariaLabel } : {}), ...(placeholder ? { placeholder } : {}), value: current, onChange: change, ref: setRef, className: 'bui-input', disabled: disabled || loading };
   return (
     <FieldShell
       variant={variant}
@@ -104,13 +105,11 @@ export function TextInput({
       textSize={textSize}
       control="text"
       label={label}
-      floatingLabel={search ? false : (floatingLabel ?? true)}
       labelPlacement={labelPlacement}
       caption={caption}
       status={status}
       disabled={disabled}
       loading={loading}
-      multiline={multiline}
       startIcon={startIcon}
       trailing={trailing}
       focusRef={control}
@@ -118,16 +117,12 @@ export function TextInput({
       className={cx(suffix && 'bui-input__has-suffix', className)}
     >
       {prefix && <span className="bui-input__affix">{prefix}</span>}
-      {multiline ? (
-        <Input {...props} render={<textarea rows={minRows} style={{ '--tf-min-rows': minRows, ...(maxRows && { '--tf-max-rows': maxRows }) }} />} />
-      ) : (
-        <Input {...props} type={inputType} />
-      )}
+      <Input {...props} type={inputType} />
       {suffix && <span className="bui-input__affix">{suffix}</span>}
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of the same shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them', {
+describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",
@@ -135,13 +130,9 @@ describe(TextInput, 'A single-line or multi-line text field with a floating labe
   ],
   size: FIELD_SIZE_DOC,
   textSize: FIELD_TEXT_DOC,
-  label: ['ReactNode', null, 'Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)'],
-  labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
-  floatingLabel: [
-    'boolean',
-    'true (false for type="search")',
-    'Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered',
-  ],
+  label: ['ReactNode', null, 'The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`'],
+  labelPlacement: FIELD_LABEL_DOC,
+  placeholder: FIELD_PLACEHOLDER_DOC,
   caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller'],
   status: [
     "'error' | 'warning' | 'success'",
@@ -149,7 +140,7 @@ describe(TextInput, 'A single-line or multi-line text field with a floating labe
     'Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green',
   ],
   loading: ['boolean', 'false', 'Loading state: a skeleton instead of the content, input is blocked'],
-  clearable: ['boolean', 'true unless the field has an `action`, a password toggle, several lines or is read-only', 'Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines'],
+  clearable: ['boolean', 'true unless the field has an `action`, a password toggle or is read-only', 'Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines'],
   onClear: [
     '() => void',
     null,
@@ -164,14 +155,11 @@ describe(TextInput, 'A single-line or multi-line text field with a floating labe
   actionLabel: ['string', null, 'aria-label of the built-in action button (clear or password toggle); set it, or the button has no accessible name'],
   prefix: ['ReactNode', null, 'Prefix before the value (for example a currency); visible on focus or value'],
   suffix: ['ReactNode', null, 'Suffix after the value; visible on focus or value'],
-  multiline: ['boolean', 'false', 'Multiline mode: a textarea that auto-sizes to its content'],
-  minRows: ['number', '1', 'Minimum number of textarea rows (multiline)'],
-  maxRows: ['number', null, 'Maximum number of textarea rows, then it scrolls (multiline)'],
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],
   onChange: ['(event) => void', null, 'Called on every change'],
-  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle; `search` makes a search field: the label works as a placeholder and never floats, the icon is SearchSm at 24px, the clear button is on and the label defaults to Search'],
+  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle; `search` makes a search field: no visible label (the label, "Search" by default, is its accessible name and the default placeholder), the icon is SearchSm at 24px and the clear button is on'],
   disabled: ['boolean', 'false', 'Disabled state'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)'],
-  ref: ['Ref<HTMLInputElement | HTMLTextAreaElement>', null, 'Ref to the input element itself (input, or textarea with multiline)'],
+  ref: ['Ref<HTMLInputElement>', null, 'Ref to the input element itself'],
 });

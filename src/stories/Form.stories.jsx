@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Form, FormRow } from '../components/Form.jsx';
 import { TextInput } from '../components/TextInput.jsx';
+import { Textarea } from '../components/Textarea.jsx';
 import { Selector } from '../components/Selector.jsx';
 import { Button } from '../components/Button.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
@@ -90,7 +91,7 @@ export const Combinations = example({
         <FormSection>
           <FormRow><TextInput label="Promo code" /><Button variant="secondary" label="Apply" /></FormRow>
           <FormRow columns={[2, 1]} align="center"><TextInput label="Nickname" /><Switch label="Public" defaultChecked /></FormRow>
-          <TextInput label="Message" multiline minRows={3} />
+          <Textarea label="Message" placeholder="How can we help?" minRows={3} />
           <Button variant="primary" label="Save" width="100%" />
         </FormSection>
       </Form>

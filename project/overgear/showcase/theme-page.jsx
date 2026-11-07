@@ -49,7 +49,7 @@ export function Theme() {
         </div>
         <div className="ov-settings">
           <Row title="Font" hint="The heading font and the text font together. TT Interphases Pro is the font of the live site (linked from the overgear repository) and comes first; the rest are in alphabetical order: Apfel Grotezk, the font of this showcase, and the sans-serif fonts of the catalogue uncut.wtf that are under the SIL OFL (some are in this repository, some are loaded from Fontsource when chosen)">
-            <Selector label="Font" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
+            <Selector label="Font" placeholder="Choose" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or full rounded">
             <SegmentedControl label="Shape" items={seg(SHAPE_OPTIONS)} value={theme.shape} onValueChange={(shape) => set({ shape })} />
@@ -61,7 +61,7 @@ export function Theme() {
             <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
           </Row>
           <Row title="Icons" hint="The icon set of the icons of the example: Base is the catalog of the components; the others are open-source libraries. A name is looked for in the set, else the nearest name by its words is taken, else the icon of Base">
-            <Selector label="Icons" options={ICON_SETS.map(({ id, label }) => ({ value: id, label }))} value={theme.iconSet || 'base'} onValueChange={(iconSet) => set({ iconSet })} />
+            <Selector label="Icons" placeholder="Choose" options={ICON_SETS.map(({ id, label }) => ({ value: id, label }))} value={theme.iconSet || 'base'} onValueChange={(iconSet) => set({ iconSet })} />
           </Row>
           <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
             <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
@@ -84,7 +84,7 @@ export function Theme() {
         </div>
         <div className="ov-settings">
           <Row title="Audience" hint="All players is the example as it is. World of Warcraft and the three games with the most content now are audiences of their own: a player of Diablo 4 has Diablo 4 first, a player of World of Warcraft has World of Warcraft first">
-            <Selector label="Audience" options={AUDIENCES.map(([value, label]) => ({ value, label }))} value={audienceOf(theme)} onValueChange={(audience) => set({ audience })} />
+            <Selector label="Audience" placeholder="Choose" options={AUDIENCES.map(([value, label]) => ({ value, label }))} value={audienceOf(theme)} onValueChange={(audience) => set({ audience })} />
           </Row>
         </div>
       </section>

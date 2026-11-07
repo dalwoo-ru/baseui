@@ -4,7 +4,7 @@ import { meta, playground, example } from './_helpers.jsx';
 
 // The field is a Text Input: its settings and their docs come from Text Input.
 const T = TextFieldStory.argTypes;
-const shared = ['variant', 'size', 'floatingLabel', 'caption', 'status', 'disabled', 'loading'];
+const shared = ['variant', 'size', 'caption', 'status', 'disabled', 'loading'];
 const inDays = (n) => {
   const d = new Date();
   d.setDate(d.getDate() + n);
@@ -25,7 +25,6 @@ export default meta({
     locale: 'en-US',
     variant: 'filled',
     size: 'md',
-    floatingLabel: true,
     loading: false,
     disabled: false,
   },

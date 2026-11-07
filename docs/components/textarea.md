@@ -1,0 +1,50 @@
+# Textarea
+
+A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`
+
+A text field of several lines, in the shell of the Text Input
+
+## Usage
+
+**Do**
+
+- Use it for text of several lines: a message, a review, a note
+- Give it a label and a placeholder like the Text Input, and `minRows` for the height people expect
+- Let it grow with its text (`resize="auto"`) and cap it with `maxRows`
+
+**Don't**
+
+- Use it for one line of text: use the Text Input
+- Make the height a fixed number of pixels: use `minRows`
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background, `standard` has none |
+| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
+| `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
+| `label` | `ReactNode` | — | The name of the field; see `labelPlacement` |
+| `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
+| `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
+| `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message |
+| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
+| `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
+| `minRows` | `number` | `3` | The number of rows the field has when it is empty (and the least it has) |
+| `maxRows` | `number` | — | The most rows the field grows to; then it scrolls. Without it the field grows with its text |
+| `resize` | `'auto' \| 'vertical' \| 'none'` | `'auto'` | How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls) |
+| `value` | `string` | — | Value (controlled) |
+| `defaultValue` | `string` | — | Initial value (uncontrolled) |
+| `onChange` | `(event) => void` | — | Called on every change |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `className` | `string` | — | Extra class on the outer wrapper (merged) |
+| `ref` | `Ref<HTMLTextAreaElement>` | — | Ref to the textarea itself |
+
+## Examples
+
+- Labels
+- Resize
+- Rows
+- States
+
+Live page: https://baseuikit.vercel.app/#/components/textarea

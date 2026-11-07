@@ -60,7 +60,7 @@ export function NumberInput({ value, defaultValue, onValueChange, min = -Infinit
     </span>
   );
 }
-describe(NumberInput, 'A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, textSize)', {
+describe(NumberInput, 'A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, labelPlacement, placeholder, size, textSize)', {
   value: ['number | string', null, 'Value'],
   defaultValue: ['number', null, 'Initial value'],
   onValueChange: ['(value: number | string) => void', null, 'Called when the value changes'],

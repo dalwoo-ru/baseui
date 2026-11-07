@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, Textarea, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -262,14 +262,47 @@ describe('ProgressBar', () => {
 });
 
 describe('TextInput type="search"', () => {
-  test('is a placeholder-style field with the search icon and a clear button', async () => {
+  test('has no visible label (its name is the accessible name and the placeholder), the search icon and a clear button', async () => {
     const { TextInput: TextInput } = await import('../src/components/TextInput.jsx');
     const { container } = render(<TextInput type="search" defaultValue="abc" />);
     const field = container.querySelector('[data-slot="textinput"]');
     expect(field.getAttribute('data-float')).not.toBe('floating');
-    expect(container.querySelector('[data-slot="textinput-label"]').textContent).toBe('Search');
+    expect(container.querySelector('[data-slot="textinput-label"]')).toBeNull();
+    const input = container.querySelector('input');
+    expect(input.getAttribute('aria-label')).toBe('Search');
+    expect(input.getAttribute('placeholder')).toBe('Search');
     expect(container.querySelector('[aria-label="Clear search"]')).toBeTruthy();
     expect(container.querySelector('svg')).toBeTruthy();
+    expect(render(<TextInput type="search" label="Find a game" placeholder="Search games, offers and sellers" />).container.querySelector('input').getAttribute('placeholder')).toBe('Search games, offers and sellers');
+  });
+});
+
+describe('the label and the placeholder are two things', () => {
+  test('a label is inside, outside or none; none is the accessible name, never a visible text', () => {
+    const inside = render(<TextInput label="Email" placeholder="name@example.com" />).container;
+    expect(inside.querySelector('[data-float="floating"] .bui-field__label')?.textContent).toBe('Email');
+    expect(inside.querySelector('input').getAttribute('placeholder')).toBe('name@example.com');
+    const outside = render(<TextInput label="Email" labelPlacement="outside" />).container;
+    expect(outside.querySelector('.bui-field__title')?.textContent).toBe('Email');
+    expect(outside.querySelector('[data-float="floating"]')).toBeNull();
+    const none = render(<TextInput label="Email" labelPlacement="none" placeholder="Email" />).container;
+    expect(none.querySelector('.bui-field__label, .bui-field__title')).toBeNull();
+    expect(none.querySelector('input').getAttribute('aria-label')).toBe('Email');
+  });
+  test('Textarea is a field of its own: rows, resize and the same label and placeholder', () => {
+    const { container } = render(<Textarea label="Message" placeholder="How can we help?" minRows={4} resize="vertical" />);
+    const area = container.querySelector('textarea');
+    expect(area.getAttribute('rows')).toBe('4');
+    expect(area.getAttribute('data-resize')).toBe('vertical');
+    expect(area.getAttribute('placeholder')).toBe('How can we help?');
+    expect(container.querySelector('.bui-field__multiline')).not.toBeNull();
+    expect(container.querySelector('.bui-input__clear-btn')).toBeNull();
+  });
+  test('the CSS: the label has the size of the text at rest, and one step smaller floated (--fl), in one place', () => {
+    const css = readFileSync('src/components.css', 'utf8');
+    expect(css).toMatch(/\.bui-field__label \{[^}]*font: var\(--bui-font-weight-normal\) var\(--ft,/);
+    expect(css).toMatch(/\[data-float="floating"\]\[data-filled\] \.bui-field__label,[^{]*\{[^}]*font: [^;]*var\(--fl,/);
+    expect(css).not.toMatch(/data-float="placeholder"/);
   });
 });
 
@@ -538,7 +571,6 @@ describe('TextInput clear button by default', () => {
   test('not with another action at the end, with several lines, read-only or with clearable off', () => {
     expect(has(<TextInput label="Name" defaultValue="a" action={<button type="button">x</button>} />)).toBe(false);
     expect(has(<TextInput label="Name" type="password" defaultValue="a" />)).toBe(false);
-    expect(has(<TextInput label="Name" multiline defaultValue="a" />)).toBe(false);
     expect(has(<TextInput label="Name" readOnly defaultValue="a" />)).toBe(false);
     expect(has(<TextInput label="Name" defaultValue="a" clearable={false} />)).toBe(false);
   });

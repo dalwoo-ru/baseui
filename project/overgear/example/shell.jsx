@@ -51,7 +51,7 @@ export function LoginDialog({ open, onClose }) {
         {step === 'email' ? (
           <>
             <form className="og-stack og-stack--lg" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-              <TextInput id="og-login-email" type="email" label="Email" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
+              <TextInput id="og-login-email" type="email" label="Email" placeholder="name@example.com" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
               <Button variant="primary" size="lg" textSize={16} width="100%" label="Continue" type="submit" />
             </form>
             <Divider label="Or" />
@@ -80,12 +80,12 @@ export function LoginDialog({ open, onClose }) {
   );
 }
 
-function Account({ onLogin, textSize = 16 }) {
+function Account({ onLogin }) {
   const store = useStore();
   const prefs = usePrefs();
   const [menu, setMenu] = useState(false);
   const timer = useRef(null);
-  if (!store.user) return <Button variant="secondary" size="md" textSize={textSize} label="Log in" onClick={onLogin} />;
+  if (!store.user) return <Button variant="secondary" size="md" textSize={16} label="Log in" onClick={onLogin} />;
   // the profile popup opens on hover (and on a click); it is the same menu as the account screen of a phone and the left column of the account page
   const hover = (on) => { clearTimeout(timer.current); timer.current = setTimeout(() => setMenu(on), on ? 0 : 160); };
   return (
@@ -179,7 +179,7 @@ export function MobileHeader({ route, onLogin }) {
             <span className="og-brand__mark" aria-hidden="true"><span className="og-brand__crop"><img src={LOGO_FULL} alt="" width="145" height="32" /></span></span>
           </a>
           <Search query={route.query.q} />
-          {!store.user && <div className="og-actions"><Account onLogin={onLogin} textSize={14} /></div>}
+          {!store.user && <div className="og-actions"><Account onLogin={onLogin} /></div>}
         </div>
       </div>
     </header>

@@ -1725,7 +1725,7 @@ export interface NumberInputProps {
    */
   size?: 'sm' | 'md';
   /**
-   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
   /**
@@ -1747,7 +1747,7 @@ export interface NumberInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, textSize) */
+/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, labelPlacement, placeholder, size, textSize) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {
@@ -2502,19 +2502,14 @@ export interface SelectorProps {
    */
   label?: ReactNode;
   /**
-   * Shown when nothing is selected; by default the label
+   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
    */
   placeholder?: string;
   /**
-   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside';
-  /**
-   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered
-   * @default true
-   */
-  floatingLabel?: boolean;
+  labelPlacement?: 'inside' | 'outside' | 'none';
   /**
    * Visual variant: `filled` has a background (the main one), `standard` has none
    * @default 'filled'
@@ -2526,7 +2521,7 @@ export interface SelectorProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
   /**
@@ -3050,6 +3045,93 @@ export interface TabsProps {
 /** Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from the lg breakpoint (1024px); below it the row is scrolled by touch or the wheel */
 export function Tabs(props: TabsProps): ReactElement | null;
 
+export interface TextareaProps {
+  /**
+   * Visual variant: `filled` has a background, `standard` has none
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
+   */
+  textSize?: 14 | 16;
+  /**
+   * The name of the field; see `labelPlacement`
+   */
+  label?: ReactNode;
+  /**
+   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside' | 'none';
+  /**
+   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
+   */
+  placeholder?: string;
+  /**
+   * The only text under the field: a gray hint, and with `status` a colored message
+   */
+  caption?: ReactNode;
+  /**
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
+   */
+  status?: 'error' | 'warning' | 'success';
+  /**
+   * Loading state: a skeleton instead of the content, input is blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * The number of rows the field has when it is empty (and the least it has)
+   * @default 3
+   */
+  minRows?: number;
+  /**
+   * The most rows the field grows to; then it scrolls. Without it the field grows with its text
+   */
+  maxRows?: number;
+  /**
+   * How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls)
+   * @default 'auto'
+   */
+  resize?: 'auto' | 'vertical' | 'none';
+  /**
+   * Value (controlled)
+   */
+  value?: string;
+  /**
+   * Initial value (uncontrolled)
+   */
+  defaultValue?: string;
+  /**
+   * Called on every change
+   */
+  onChange?: (event: any) => void;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the textarea itself
+   */
+  ref?: Ref<HTMLTextAreaElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows` */
+export function Textarea(props: TextareaProps): ReactElement | null;
+
 export interface TextInputProps {
   /**
    * Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat)
@@ -3062,23 +3144,22 @@ export interface TextInputProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
   /**
-   * Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)
+   * The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`
    */
   label?: ReactNode;
   /**
-   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside';
+  labelPlacement?: 'inside' | 'outside' | 'none';
   /**
-   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered
-   * @default true (false for type="search")
+   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
    */
-  floatingLabel?: boolean;
+  placeholder?: string;
   /**
    * The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller
    */
@@ -3094,7 +3175,7 @@ export interface TextInputProps {
   loading?: boolean;
   /**
    * Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines
-   * @default true unless the field has an `action`, a password toggle, several lines or is read-only
+   * @default true unless the field has an `action`, a password toggle or is read-only
    */
   clearable?: boolean;
   /**
@@ -3122,20 +3203,6 @@ export interface TextInputProps {
    */
   suffix?: ReactNode;
   /**
-   * Multiline mode: a textarea that auto-sizes to its content
-   * @default false
-   */
-  multiline?: boolean;
-  /**
-   * Minimum number of textarea rows (multiline)
-   * @default 1
-   */
-  minRows?: number;
-  /**
-   * Maximum number of textarea rows, then it scrolls (multiline)
-   */
-  maxRows?: number;
-  /**
    * Value (controlled)
    */
   value?: string;
@@ -3148,7 +3215,7 @@ export interface TextInputProps {
    */
   onChange?: (event: any) => void;
   /**
-   * Input type; `password` adds the visibility toggle; `search` makes a search field: the label works as a placeholder and never floats, the icon is SearchSm at 24px, the clear button is on and the label defaults to Search
+   * Input type; `password` adds the visibility toggle; `search` makes a search field: no visible label (the label, "Search" by default, is its accessible name and the default placeholder), the icon is SearchSm at 24px and the clear button is on
    * @default 'text'
    */
   type?: string;
@@ -3162,14 +3229,14 @@ export interface TextInputProps {
    */
   className?: string;
   /**
-   * Ref to the input element itself (input, or textarea with multiline)
+   * Ref to the input element itself
    */
-  ref?: Ref<HTMLInputElement | HTMLTextAreaElement>;
+  ref?: Ref<HTMLInputElement>;
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of the same shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
+/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea */
 export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {
@@ -3409,19 +3476,14 @@ export interface TypeaheadProps {
    */
   label?: ReactNode;
   /**
-   * Placeholder of the search input
+   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
    */
   placeholder?: string;
   /**
-   * Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)
+   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside';
-  /**
-   * Label behavior on focus/value: true floats it up in small text, false works like a placeholder
-   * @default true
-   */
-  floatingLabel?: boolean;
+  labelPlacement?: 'inside' | 'outside' | 'none';
   /**
    * Visual variant: `filled` has a background (the main one), `standard` has none
    * @default 'filled'
@@ -3433,7 +3495,7 @@ export interface TypeaheadProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
   /**

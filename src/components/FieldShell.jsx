@@ -13,7 +13,10 @@ import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
  */
 /** The docs of the two props every field has (TextInput, NumberInput, Selector, Typeahead): one text, so a change reaches all of them. The CSS is one place too (`--ft`, `--fl` in components.css). */
 export const FIELD_SIZE_DOC = ["'md' | 'sm'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'];
-export const FIELD_TEXT_DOC = ['14 | 16', null, 'The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state'];
+export const FIELD_TEXT_DOC = ['14 | 16', null, 'The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller'];
+/** The label and the placeholder are two things (docs shared by every field). The label names the field: inside (it floats), outside (a title) or off. The placeholder is a hint of what to type. */
+export const FIELD_LABEL_DOC = ["'inside' | 'outside' | 'none'", "'inside'", 'Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder'];
+export const FIELD_PLACEHOLDER_DOC = ['string', null, 'A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character'];
 
 export function FieldShell({
   variant = 'filled',
@@ -22,7 +25,6 @@ export function FieldShell({
   control = 'text',
   label,
   labelId,
-  floatingLabel = true,
   labelPlacement = 'inside',
   caption,
   captionId,
@@ -60,6 +62,7 @@ export function FieldShell({
   }, []);
   const shownStatus = dismissed ? undefined : status;
   const outside = labelPlacement === 'outside' && !!label;
+  const inside = labelPlacement === 'inside' && !!label;
   const hasCaption = !loading && !!caption && !(dismissed && status === 'error');
   return (
     <Field.Root
@@ -77,8 +80,8 @@ export function FieldShell({
         className,
       )}
       data-control={control}
-      data-float={label && !outside ? (floatingLabel ? 'floating' : 'placeholder') : 'none'}
-      data-label={outside ? 'outside' : undefined}
+      data-float={inside ? 'floating' : 'none'}
+      data-label={outside ? 'outside' : labelPlacement === 'none' ? 'none' : undefined}
       data-multiple={multiple || undefined}
       ref={root}
       data-status={shownStatus}
@@ -120,7 +123,7 @@ export function FieldShell({
           </span>
         )}
         <span data-slot="textinput-inner" className="bui-field__inner">
-          {label && !outside && (
+          {inside && (
             <Field.Label id={labelId} data-slot="textinput-label" className="bui-field__label">
               {label}
             </Field.Label>

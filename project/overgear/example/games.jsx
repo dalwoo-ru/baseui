@@ -165,7 +165,7 @@ export function Gold() {
             <h2 className="og-h3">{seller.name}</h2>
             <Slider label="Gold, thousands" min={50} max={Math.max(100, seller.stock)} step={50} value={Math.min(amount, seller.stock)} onValueChange={(v) => setAmount(v)} showValue />
             <RadioGroup title="Delivery" value={method} onValueChange={setMethod} options={[{ value: 'mail', label: 'Mail' }, { value: 'trade', label: 'Trade' }, { value: 'express', label: 'Express, +10%' }]} />
-            <TextInput id="og-character" label="Character name" value={character} onChange={(e) => { setCharacter(e.target.value); setTried(false); }} status={tried && noName ? 'error' : undefined} caption={tried && noName ? 'Enter the name of the character that gets the gold' : 'Check the spelling: gold goes to this character'} />
+            <TextInput id="og-character" label="Character name" placeholder="As in the game" value={character} onChange={(e) => { setCharacter(e.target.value); setTried(false); }} status={tried && noName ? 'error' : undefined} caption={tried && noName ? 'Enter the name of the character that gets the gold' : 'Check the spelling: gold goes to this character'} />
             <div className="og-stack">
               <p className="og-price">{money(price)}</p>
               <Button variant="primary" size="lg" width="100%" label="Add to cart" onClick={add} />

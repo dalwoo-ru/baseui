@@ -113,7 +113,8 @@
 - [Selector](docs/components/selector.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bo
 - [Slider](docs/components/slider.md): Selects a number in a range, or with `range` two numbers: a lower and an upper bound
 - [Switch](docs/components/switch.md): An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Che
-- [Text Input](docs/components/text-input.md): A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of
+- [Text Input](docs/components/text-input.md): A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the
+- [Textarea](docs/components/textarea.md): A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with i
 - [Typeahead](docs/components/typeahead.md): A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below
 - [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right
 - [Bottom Bar](docs/components/bottom-bar.md): The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, li

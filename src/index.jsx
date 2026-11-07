@@ -44,6 +44,7 @@ export { Switch } from './components/Switch.jsx';
 export { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell, pixel, proportional } from './components/Table.jsx';
 export { Tabs } from './components/Tabs.jsx';
 export { TextInput } from './components/TextInput.jsx';
+export { Textarea } from './components/Textarea.jsx';
 export { ToastProvider, useToast } from './components/Toast.jsx';
 export { useFieldErrors } from './use-field-errors.js';
 export { Token } from './components/Token.jsx';

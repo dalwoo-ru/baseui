@@ -786,7 +786,7 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "NumberInput",
-      "description": "A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, textSize)",
+      "description": "A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, labelPlacement, placeholder, size, textSize)",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1206,6 +1206,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1463,6 +1464,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1511,6 +1513,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1601,6 +1604,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1649,6 +1653,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1741,6 +1746,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -2006,6 +2012,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2054,6 +2061,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -2189,6 +2197,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2235,6 +2244,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2283,6 +2293,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -2761,6 +2772,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -3152,6 +3164,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -3201,6 +3214,7 @@
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -3271,7 +3285,7 @@
       "name": "text-input",
       "type": "registry:ui",
       "title": "TextInput",
-      "description": "A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of the same shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3286,6 +3300,28 @@
           "path": "src/components/TextInput.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/TextInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Textarea.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Textarea.jsx"
         }
       ]
     },

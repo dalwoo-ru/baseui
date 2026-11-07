@@ -22,11 +22,11 @@ export default meta({
   component: Selector,
   description:
     'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection, validation, keyboard navigation',
-  args: { label: 'Team', options: OPTIONS, floatingLabel: true, disabled: false },
+  args: { label: 'Team', labelPlacement: 'inside', placeholder: 'Choose a team', options: OPTIONS, disabled: false },
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },
-    floatingLabel: { control: 'boolean' },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
     loading: { control: 'boolean' },
     caption: { control: 'text' },
     status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
@@ -80,11 +80,19 @@ export const Multiple = story(
   () => <Selector multiple selectAll label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />,
   `<Selector multiple selectAll label="Teams" options={options} />`,
 );
-export const WithoutFloatingLabel = story(
-  'Without Floating Label',
-  'The label does not float: the selected value stays centered',
-  () => <Selector label="Team" floatingLabel={false} options={OPTIONS} defaultValue="design" />,
-  `<Selector label="Team" floatingLabel={false} options={options} />`,
+export const LabelAndPlaceholder = story(
+  'Label and Placeholder',
+  'The label is inside (it floats), outside (a title) or none; the placeholder says what to choose, apart from the label',
+  () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-4)' }}>
+      <Selector label="Team" placeholder="Choose a team" options={OPTIONS} />
+      <Selector label="Team" labelPlacement="outside" placeholder="Choose a team" options={OPTIONS} />
+      <Selector label="Team" labelPlacement="none" placeholder="Choose a team" options={OPTIONS} />
+    </div>
+  ),
+  `<Selector label="Team" placeholder="Choose a team" options={options} />
+<Selector label="Team" labelPlacement="outside" placeholder="Choose a team" options={options} />
+<Selector label="Team" labelPlacement="none" placeholder="Choose a team" options={options} />`,
 );
 export const Opened = story(
   'Opened',
@@ -103,4 +111,4 @@ export const MobileSheet = story(
   ),
   `<Selector label="Team" options={options} />`,
 );
-export const __namedExportsOrder = ['Playground', 'States', 'IconAndLoading', 'Multiple', 'WithoutFloatingLabel', 'Opened', 'MobileSheet'];
+export const __namedExportsOrder = ['Playground', 'States', 'IconAndLoading', 'Multiple', 'LabelAndPlaceholder', 'Opened', 'MobileSheet'];

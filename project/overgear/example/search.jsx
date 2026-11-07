@@ -28,6 +28,9 @@ function rowsFor(query, recent, search, open) {
 }
 
 /** The list of suggestions: one list of rows with a picture, a text and a line under it. The row marked `active` is the one the arrows are on. */
+/** The hint of every search field of the shop (the header, the screen of a phone, the opener): what can be found. */
+const SEARCH_HINT = 'Search games, offers and sellers';
+
 function Suggestions({ rows, active, listId, onPick, onHover }) {
   return (
     <ul className="og-sg" role="listbox" id={listId} aria-label="Suggestions">
@@ -88,7 +91,7 @@ function SearchDropdown({ query }) {
       {/* the page behind is dimmed while the dropdown is open; a click on it closes the dropdown (the pointer handler of the document) */}
       {open && <div className="og-scrim og-scrim--search" aria-hidden="true" onPointerDown={() => setOpen(false)} />}
       <TextInput
-        type="search" size="sm" textSize={16} label="Search" value={s.q} autoComplete="off"
+        type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={s.q} autoComplete="off"
         role="combobox" aria-expanded={open} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
         onChange={(e) => { s.setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
@@ -117,7 +120,7 @@ function SearchScreen({ query, onClose }) {
         {/* the back button stands where the logo stood, in the same rectangle */}
         <IconButton variant="secondary" size="md" className="og-searchscreen__back" label="Close the search" icon={<Icon name="ArrowLeft" size={24} />} onClick={onClose} />
         <TextInput
-          type="search" size="sm" textSize={14} label="Search" value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
+          type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
           role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
           onChange={(e) => s.setQ(e.target.value)} onKeyDown={s.onKeyDown}
         />
@@ -135,7 +138,7 @@ export function Search({ query }) {
   const close = () => { setScreen(false); opener.current?.querySelector('input')?.blur(); };
   return (
     <div className="og-search" ref={opener}>
-      <TextInput type="search" size="sm" label="Search" value={query || ''} readOnly aria-haspopup="dialog" onFocus={() => setScreen(true)} onClick={() => setScreen(true)} onChange={() => {}} />
+      <TextInput type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={query || ''} readOnly aria-haspopup="dialog" onFocus={() => setScreen(true)} onClick={() => setScreen(true)} onChange={() => {}} />
       {/* in the body, not in the header: the screen covers the bottom bar too, which the stacking of the header would not let it */}
       {screen && createPortal(<SearchScreen query={query} onClose={close} />, document.body)}
     </div>

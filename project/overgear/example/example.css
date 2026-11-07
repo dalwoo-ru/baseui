@@ -4,6 +4,8 @@
 body { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :root { --og-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }   /* the plain bottom bar of the tabs: 56 and the safe area under it */
+/* the text of every field is 16, whatever the height (the label is a step smaller when it floats): the variables of the fields, set once */
+.og .bui-field { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }
 .og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--bui-layout-margin); }
 .og { --og-header-h: 72px; }
 .og-header { position: sticky; top: 0; z-index: var(--bui-z-index-30); background: var(--bui-background-primary); }

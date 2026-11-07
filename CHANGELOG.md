@@ -1,5 +1,13 @@
 # Changelog
 
+## The label and the placeholder are two things; `Textarea` is a component of its own (breaking: `floatingLabel`, `multiline`, `minRows`, `maxRows` of the Text Input are gone, no alias; shared)
+
+- **The label** is `labelPlacement="inside" | "outside" | "none"` in TextInput, Selector, Typeahead and Textarea (`floatingLabel` is gone). **Inside:** it has the size of the text until the field is in focus or has a value, then it floats up and is one step smaller (text 16, label 14; text 14, label 12). **Outside:** a title above the box. **None:** no visible label; a string `label` is the accessible name (`aria-label`).
+- **The placeholder** is a separate prop of every field, a hint of what to type. With an inside label it shows in gray under the floated label, in focus, until the first character; with an outside label or none it shows before the focus too. A Selector and a Typeahead no longer use their label as a placeholder (`placeholder ?? label` is gone); a `multiple` Typeahead has no inside label (its tokens stand there): use `labelPlacement="outside"` or a placeholder. `type="search"` has no visible label: its label (`Search` by default) is the accessible name and the default placeholder.
+- **A Selector's label** is the same as the others': at rest it has the size of the text and the value line is empty, in focus or open it floats and the placeholder shows.
+- **`Textarea`** (the name is shadcn's) is the field of several lines, out of the Text Input: `minRows` (3), `maxRows`, `resize` (`auto` grows with the text, `vertical` has a handle, `none` is fixed), and the props of the other fields (`variant`, `size`, `textSize`, `label`, `labelPlacement`, `placeholder`, `caption`, `status`, `loading`, `disabled`). A docs page, stories and a usage entry; the templates use it.
+- **Placeholders are filled** in the templates, the docs site, the search fields and the other fields of the projects.
+
 ## A tool for the dead rules of the CSS of a project
 
 - **`tools/improve/dead-css.mjs <project>`** opens the pages of a project (`crawl` in its `project.json`: the page, the routes, a `seed` for the state) at a desktop and at a phone, takes each rule of its stylesheets away for a moment and compares the computed values of the properties it sets: a rule that changes nothing anywhere is dead here (the value is already what it sets, or another rule wins). It lists those, with the file and the line, and apart the rules that never match (a state it does not reach, or a leftover). Rules with `:hover`, `:focus` or a pseudo-element, and rules that only set a transition or an animation, are left out. The `improve` skill uses it.

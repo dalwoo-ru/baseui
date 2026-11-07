@@ -1,6 +1,6 @@
 import { cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
 import { ChoiceSheet, SHEET_QUERY } from './ChoiceSheet.jsx';
 import { DropdownList, isOption } from './dropdown-parts.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
@@ -101,7 +101,6 @@ export function Selector({
   options,
   label,
   placeholder,
-  floatingLabel = true,
   labelPlacement,
   caption,
   status,
@@ -178,7 +177,7 @@ export function Selector({
   const triggerProps = {
     ref,
     ...(sheet ? { 'aria-expanded': isOpen, ...press } : {}),
-    ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
+    ...(ariaLabel || (labelPlacement === 'none' && typeof label === 'string') ? { 'aria-label': ariaLabel ?? label } : {}),
     ...(ariaLabelledBy ? { 'aria-labelledby': ariaLabelledBy } : {}),
   };
   const body = (
@@ -204,7 +203,7 @@ export function Selector({
           aria-describedby={describedBy}
         >
           {prefix && <span className="bui-selector__affix">{prefix}</span>}
-          <BaseSelect.Value className="bui-selector__value" placeholder={placeholder ?? label} />
+          <BaseSelect.Value className="bui-selector__value" placeholder={placeholder} />
           {suffix && <span className="bui-selector__affix">{suffix}</span>}
           <BaseSelect.Icon className="bui-selector__chevron">
             <BuiltinIcon name="chevronDown" size={24} aria-hidden="true" />
@@ -250,7 +249,6 @@ export function Selector({
       size={size}
       textSize={textSize}
       label={label}
-      floatingLabel={floatingLabel}
       labelPlacement={labelPlacement}
       caption={caption}
       captionId={captionId}
@@ -286,13 +284,8 @@ describe(
       'Any element that opens the list: a button, an icon button or text. Without it the field itself is the trigger. A string becomes a plain button; an element gets the trigger props and a ref',
     ],
     label: ['ReactNode', null, 'Field label'],
-    placeholder: ['string', null, 'Shown when nothing is selected; by default the label'],
-  labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
-    floatingLabel: [
-      'boolean',
-      'true',
-      'Label behavior on focus/value: true floats it up in small text, false works like a placeholder and hides when a value is entered',
-    ],
+    placeholder: FIELD_PLACEHOLDER_DOC,
+    labelPlacement: FIELD_LABEL_DOC,
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
     size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
     textSize: FIELD_TEXT_DOC,

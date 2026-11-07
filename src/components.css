@@ -2158,8 +2158,11 @@
 .bui-selector__value[data-placeholder] {
   color: var(--bui-text-and-icon-secondary);
 }
-[data-float="floating"][data-filled] .bui-selector__value:not([data-placeholder]) {
+[data-float="floating"]:is([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value {
   transform: translateY(10px);
+}
+[data-float="floating"]:not([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value[data-placeholder] {
+  visibility: hidden;
 }
 .bui-selector__affix {
   white-space: nowrap;
@@ -2174,10 +2177,11 @@
 .bui-selector__value + .bui-selector__affix {
   margin-left: var(--bui-spacing-1);
 }
-[data-filled] .bui-selector__affix {
+[data-filled] .bui-selector__affix,
+[data-focused] .bui-selector__affix {
   visibility: visible;
 }
-[data-float="floating"][data-filled] .bui-selector__affix {
+[data-float="floating"]:is([data-filled], [data-focused]) .bui-selector__affix {
   transform: translateY(10px);
 }
 [data-disabled] .bui-selector__affix {
@@ -2474,7 +2478,7 @@
 .bui-field__label {
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: var(--bui-font-weight-normal) var(--fl, var(--bui-text-sm)) / var(--fll, var(--bui-text-sm--line-height)) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   color: var(--bui-text-and-icon-secondary);
   pointer-events: none;
   transition:
@@ -2499,24 +2503,13 @@
   top: calc(var(--fs-float-top) + 12px);
   translate: 0;
 }
+/* An inside label has the size of the text; in focus, with a value, or with its list open it floats up and is one step smaller (--fl). The placeholder is another thing: it shows when the label is up. */
 [data-float="floating"][data-filled] .bui-field__label,
-[data-float="floating"]:not([data-control="select"]) .bui-field__cell:focus-within .bui-field__label {
+[data-float="floating"][data-focused] .bui-field__label,
+[data-float="floating"] .bui-field__cell:is(:focus-within, :has([data-popup-open])) .bui-field__label {
   top: var(--fs-float-top);
   translate: 0;
-}
-[data-float="placeholder"] .bui-field__label {
-  transition: none;
-}
-[data-float="placeholder"][data-filled] .bui-field__label {
-  opacity: 0;
-}
-[data-control="select"] .bui-field__label {
-  top: var(--fs-float-top);
-  translate: 0;
-}
-[data-control="select"]:not([data-filled]) .bui-field__label,
-[data-control="select"][data-float="placeholder"] .bui-field__label {
-  visibility: hidden;
+  font: var(--bui-font-weight-normal) var(--fl, var(--bui-text-sm)) / var(--fll, var(--bui-text-sm--line-height)) var(--bui-typography-font-family);
 }
 .bui-field__action {
   margin-left: var(--bui-spacing-3);
@@ -2586,6 +2579,8 @@
   -webkit-text-fill-color: var(--bui-text-and-icon-disabled);
   cursor: not-allowed;
 }
+textarea.bui-input[data-resize="vertical"] { resize: vertical; field-sizing: fixed; height: calc(var(--tf-min-rows, 3) * 22px); }
+textarea.bui-input[data-resize="none"] { resize: none; field-sizing: fixed; height: calc(var(--tf-min-rows, 3) * 22px); }
 textarea.bui-input {
   resize: none;
   field-sizing: content;
@@ -2620,9 +2615,6 @@ textarea.bui-input {
 [data-focused] .bui-input__affix,
 [data-filled] .bui-input__affix {
   visibility: visible;
-}
-[data-float="placeholder"]:not([data-filled]) .bui-input__affix {
-  visibility: hidden;
 }
 [data-disabled] .bui-input__affix {
   color: var(--bui-text-and-icon-disabled);
@@ -2669,11 +2661,6 @@ textarea.bui-input {
 }
 .bui-field__small .bui-field__icon {
   margin-right: var(--bui-spacing-2);
-}
-.bui-field__small[data-float="floating"][data-filled] .bui-field__label:not([data-x]),
-.bui-field__small[data-float="floating"]:not([data-control="select"]) .bui-field__cell:focus-within .bui-field__label,
-.bui-field__small[data-float="floating"][data-control="select"] .bui-field__label {
-  top: var(--fs-float-top);
 }
 .bui-field {
   --tf-line: 22px;
@@ -2764,7 +2751,7 @@ textarea.bui-input {
 .bui-field__small[data-float="floating"][data-control]:not([data-multiple])[data-filled] .bui-typeahead__input {
   transform: translateY(8px);
 }
-.bui-field__small[data-float="floating"][data-filled] .bui-selector__value:not([data-placeholder]) {
+.bui-field__small[data-float="floating"]:is([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value {
   transform: translateY(8px);
 }
 .bui-field__small .bui-typeahead__clear {

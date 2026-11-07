@@ -50,6 +50,7 @@ src/components/Switch.js
 src/components/Table.js
 src/components/Tabs.js
 src/components/TextInput.js
+src/components/Textarea.js
 src/components/Toast.js
 src/components/Token.js
 src/components/TokenGroup.js
@@ -128,6 +129,7 @@ src/stories/Switch.stories.js
 src/stories/Table.stories.js
 src/stories/Tabs.stories.js
 src/stories/TextInput.stories.js
+src/stories/Textarea.stories.js
 src/stories/Toast.stories.js
 src/stories/Token.stories.js
 src/stories/TokenGroup.stories.js

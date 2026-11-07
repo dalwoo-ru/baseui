@@ -11,20 +11,18 @@ const info = (
 export default meta({
   title: 'Components/TextInput',
   component: TextInput,
-  args: { label: 'Label', variant: 'filled', size: 'md', floatingLabel: true, caption: '', disabled: false, loading: false, action: 'none', multiline: false },
+  args: { label: 'Label', labelPlacement: 'inside', placeholder: '', variant: 'filled', size: 'md', caption: '', disabled: false, loading: false, action: 'none' },
   argTypes: {
     label: { control: 'text' },
     variant: { control: 'inline-radio', options: ['filled', 'standard'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
-    floatingLabel: { control: 'boolean' },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
+    placeholder: { control: 'text' },
     caption: { control: 'text' },
     status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
     disabled: { control: 'boolean' },
     loading: { control: 'boolean' },
     action: { control: 'inline-radio', options: ['none', 'clear', 'info', 'custom'] },
-    multiline: { control: 'boolean' },
-    minRows: { control: 'number', if: { arg: 'multiline', eq: true } },
-    maxRows: { control: 'number', if: { arg: 'multiline', eq: true } },
     prefix: { control: 'text' },
     suffix: { control: 'text' },
   },
@@ -94,25 +92,19 @@ export const Actions = example({
   ),
   source: `<TextInput label="Clearable" clearable actionLabel="Clear" />`,
 });
-export const Multiline = example({
-  name: 'Multiline',
+export const LabelAndPlaceholder = example({
+  name: 'Label and Placeholder',
+  description: 'The label names the field: inside (it has the size of the text, and floats up one step smaller in focus or with a value), outside (a title above the box) or none (an accessible name only). The placeholder is a hint of what to type, apart from the label: with an inside label it shows in gray under the floated label, with the others before the focus.',
   render: () => (
     <Col>
-      <TextInput label="Multiline" multiline defaultValue={'Multiline\nFilled text'} />
-      <TextInput label="minRows=2, maxRows=4" multiline minRows={2} maxRows={4} />
+      <TextInput label="Email" placeholder="name@example.com" />
+      <TextInput label="Email" labelPlacement="outside" placeholder="name@example.com" />
+      <TextInput label="Email" labelPlacement="none" placeholder="Email" />
     </Col>
   ),
-  source: `<TextInput label="Notes" multiline minRows={2} maxRows={4} />`,
-});
-export const PlaceholderLabel = example({
-  name: 'Placeholder Label',
-  render: () => (
-    <Col>
-      <TextInput label="Label" floatingLabel={false} />
-      <TextInput label="Label" floatingLabel={false} defaultValue="Filled text" />
-    </Col>
-  ),
-  source: `<TextInput label="Label" floatingLabel={false} />`,
+  source: `<TextInput label="Email" placeholder="name@example.com" />
+<TextInput label="Email" labelPlacement="outside" placeholder="name@example.com" />
+<TextInput label="Email" labelPlacement="none" placeholder="Email" />`,
 });
 export const OutsideLabel = example({
   name: 'Outside Label',
@@ -138,7 +130,7 @@ export const Search = example({
   name: 'Search',
   render: () => (
     <Col>
-      <TextInput type="search" />
+      <TextInput type="search" placeholder="Search games, offers and sellers" />
       <TextInput type="search" label="Search people" defaultValue="Amelia" />
       <TextInput type="search" size="sm" />
     </Col>
@@ -172,8 +164,7 @@ export const __namedExportsOrder = [
   'States',
   'Sizes',
   'Actions',
-  'Multiline',
-  'PlaceholderLabel',
+    'LabelAndPlaceholder',
   'OutsideLabel',
   'WithIcon',
   'Search', 'Caption',

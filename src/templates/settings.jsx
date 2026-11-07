@@ -21,8 +21,8 @@ const opts = (...v) => v.map((x) => ({ value: x, label: x }));
 const Profile = () => (
   <Form as="div">
     <Stack direction="row" gap={4} align="center"><Avatar alt="Amelia Brooks" size="lg" /><Button label="Change photo" variant="secondary" size="sm" /></Stack>
-    <TextInput label="Name" defaultValue="Amelia Brooks" />
-    <TextInput label="Email" defaultValue="amelia@acme.com" type="email" />
+    <TextInput label="Name" placeholder="Your name" defaultValue="Amelia Brooks" />
+    <TextInput label="Email" placeholder="name@example.com" defaultValue="amelia@acme.com" type="email" />
     <Selector label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
   </Form>
 );

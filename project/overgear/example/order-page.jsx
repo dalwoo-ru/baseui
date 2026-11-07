@@ -17,6 +17,7 @@ import { Rating, RatingDisplay } from '../../../src/components/Rating.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
+import { Textarea } from '../../../src/components/Textarea.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
 import { money, gameOf, offerOf, saleOf } from './data.js';
@@ -163,7 +164,7 @@ function DeliveryDetails({ order, onSave }) {
               </ul>
             </div>
             {fields.map((f) => (
-              <TextInput key={f.key} label={f.label} type={f.secret ? 'password' : 'text'} value={values[f.key] || ''} autoComplete="off" {...form.field(f.key, { caption: f.note, onChange: (e) => setValues({ ...values, [f.key]: e.target.value }) })} />
+              <TextInput key={f.key} label={f.label} placeholder={f.placeholder} type={f.secret ? 'password' : 'text'} value={values[f.key] || ''} autoComplete="off" {...form.field(f.key, { caption: f.note, onChange: (e) => setValues({ ...values, [f.key]: e.target.value }) })} />
             ))}
             <Button type="submit" variant="primary" size="lg" label="Submit Details" data-test-id="order-delivery-submit" />
           </FormSection>
@@ -201,7 +202,7 @@ function ReviewModal({ open, onOpenChange, existing, onSubmit }) {
     <Dialog open={open} onOpenChange={onOpenChange} title={existing ? 'Update your review' : 'Rate your order'} primaryAction={<Button variant="primary" size="lg" width="100%" label={existing ? 'Update review' : 'Submit your review'} disabled={!reviewReady(rate, text)} onClick={() => onSubmit(rate, text)} data-test-id="order-review-submit" />}>
       <div className="og-stack">
         <Rating label="Your rate" value={rate} onValueChange={setRate} size="lg" />
-        <TextInput multiline minRows={4} label="Your review" value={text} onChange={(e) => setText(e.target.value)} status={error ? 'error' : undefined} caption={error || `${MIN_REVIEW} to ${MAX_REVIEW} characters, you can leave it empty`} data-test-id="order-review-text" />
+        <Textarea minRows={4} label="Your review" placeholder="What went well and what could be better" value={text} onChange={(e) => setText(e.target.value)} status={error ? 'error' : undefined} caption={error || `${MIN_REVIEW} to ${MAX_REVIEW} characters, you can leave it empty`} data-test-id="order-review-text" />
       </div>
     </Dialog>
   );
@@ -301,7 +302,7 @@ function Conversation({ order, onSend }) {
           {messages.map((m, i) => <li key={i} className={`og-chat__msg og-chat__msg--${m.from}`}><span>{m.text}</span><span className="og-meta">{cardDate(m.at)}</span></li>)}
         </ul>
         <form noValidate className="og-chat__form" onSubmit={send}>
-          <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
+          <TextInput label="Message" placeholder="Write to the booster" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
           <IconButton type="submit" variant="primary" size="lg" label="Send" icon={<Icon name="Send01" size={24} />} />
         </form>
       </div>
@@ -362,7 +363,7 @@ function HelpDialog({ open, onOpenChange, onSubmit }) {
     <Dialog open={open} onOpenChange={onOpenChange} title="I need help" primaryAction={<Button variant="primary" size="lg" width="100%" label="Open a dispute" disabled={text.trim().length < MIN_REVIEW} onClick={() => onSubmit(text)} data-test-id="order-help-submit" />}>
       <div className="og-stack">
         <p className="og-text">Tell us what is wrong with the order. Our team will review the case and notify you of the decision as soon as possible</p>
-        <TextInput multiline minRows={4} label="What happened" value={text} onChange={(e) => setText(e.target.value)} />
+        <Textarea minRows={4} label="What happened" placeholder="Describe the problem" value={text} onChange={(e) => setText(e.target.value)} />
       </div>
     </Dialog>
   );

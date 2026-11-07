@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useEffect, useMemo, useCallback, useId } from '../react.js';
 import { Combobox } from '@base-ui/react/combobox';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
 import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Selector.jsx';
@@ -108,7 +108,6 @@ export function Typeahead({
   options,
   label,
   placeholder,
-  floatingLabel = true,
   labelPlacement,
   caption,
   status,
@@ -183,8 +182,10 @@ export function Typeahead({
   const labelOf = useCallback((v) => optionLabel(optionByValue.get(v), v), [optionByValue]);
   const describedBy = [ariaDescribedBy, caption ? captionId : undefined].filter(Boolean).join(' ') || undefined;
   const plainLabel = text(label);
-  const plainPlaceholder = text(multiple ? (placeholder ?? label) : placeholder);
-  const labelledBy = ariaLabelledBy ?? (!ariaLabel && !multiple && label ? labelId : undefined);
+  const plainPlaceholder = text(placeholder);
+  // an inside label is not drawn with tokens (`multiple`): the label is then the name of the field, and the placeholder is the hint
+  const shown = !!label && (labelPlacement === 'outside' || (!multiple && labelPlacement !== 'none'));
+  const labelledBy = ariaLabelledBy ?? (!ariaLabel && shown ? labelId : undefined);
   const name = ariaLabel ?? (labelledBy ? undefined : plainLabel?.trim() || plainPlaceholder?.trim() || undefined);
   const input = {
     inputId,
@@ -205,10 +206,9 @@ export function Typeahead({
       variant={variant}
       size={size}
       textSize={textSize}
-      label={multiple ? undefined : label}
+      label={shown ? label : undefined}
       labelId={labelId}
-      floatingLabel={floatingLabel}
-      labelPlacement={labelPlacement}
+      labelPlacement={labelPlacement === 'none' ? 'none' : multiple && labelPlacement !== 'outside' ? 'none' : labelPlacement}
       caption={caption}
       captionId={captionId}
       status={status}
@@ -289,9 +289,8 @@ describe(
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
     onValueChange: ['(value) => void', null, 'Called when the selection changes'],
     label: ['ReactNode', null, 'Field label (a single field only; a multiple field shows tokens)'],
-    placeholder: ['string', null, 'Placeholder of the search input'],
-  labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
-    floatingLabel: ['boolean', 'true', 'Label behavior on focus/value: true floats it up in small text, false works like a placeholder'],
+    placeholder: FIELD_PLACEHOLDER_DOC,
+    labelPlacement: FIELD_LABEL_DOC,
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
     size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
     textSize: FIELD_TEXT_DOC,
