@@ -34,7 +34,7 @@ export default [
       { title: 'Color', file: F('Color'), icon: 'Droplets01' },
       { title: 'Constitution', file: F('Constitution'), icon: 'Scales01', lead: 'The design rules to follow so that an interface is at least acceptable: what to do and what not to do' },
       { title: 'Focus', file: F('Focus'), icon: 'Scan' },
-      { title: 'Icons', file: F('Icons'), icon: 'Star01', lead: 'The icon catalog. Choose outline or filled, and the stroke width for outline' },
+      { title: 'Icons', file: F('Icons'), icon: 'Star01', lead: 'The icon sets: the Base catalog and the open-source libraries Lucide, Tabler, Phosphor, Hugeicons and Material Symbols. Choose the set, outline or filled, and the stroke width; a setting a set does not have is off' },
       { title: 'Layout', file: F('Layout'), icon: 'LayoutGrid01' },
       { title: 'Motion', file: F('Motion'), icon: 'PlayCircle' },
       { title: 'Projects', file: F('Projects'), icon: 'FolderCode', lead: 'Products built on baseui: where they live and the rules between a project and the system' },

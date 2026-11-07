@@ -10,6 +10,7 @@ import { Switch } from '../components/Switch.jsx';
 import { Token } from '../components/Token.jsx';
 import { Plus } from '../stories/_ui.jsx';
 import { Card } from '../components/Card.jsx';
+import { Icon } from '../components/Icon.jsx';
 import {
   applyTheme,
   saveTheme,
@@ -20,6 +21,7 @@ import {
   SHAPE_OPTIONS,
   unionOf,
   MOTION_OPTIONS,
+  ICON_SET_OPTIONS,
   BRAND_OPTIONS,
   HEADLINE_FONTS,
   TEXT_FONTS,
@@ -50,6 +52,9 @@ export function ThemePreview(theme) {
         <Button label="Secondary" />
         <Button variant="ghost" label="Ghost" />
         <IconButton label="Add" icon={<Plus size={24} />} />
+      </div>
+      <div style={row} aria-label="Icons">
+        {['Star01', 'Home01', 'Heart', 'Bell01', 'Settings01', 'Lock01', 'ShoppingCart01', 'AlertTriangle'].map((n) => <Icon key={n} name={n} size={32} />)}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--bui-spacing-4)', alignItems: 'flex-start' }}>
         <div style={{ width: 240 }}>
@@ -105,6 +110,11 @@ describe(ThemePreview, 'The theme of this site and of your own app: the settings
     'Bars and panels float above the content: rounded, inset, with a shadow (`data-floating` on `<html>`; the Navbar and Bottom Bar follow it)',
   ],
   glass: ['boolean', 'false', 'Translucent, blurred surfaces for bars, menus, dialogs and toasts (`data-glass` on `<html>`)'],
+  iconSet: [
+    unionOf(ICON_SET_OPTIONS),
+    "'base'",
+    'The icon set every `Icon` draws from (`data-icon-set` on `<html>`): base is the catalog of the components, the others are the open-source libraries Lucide, Tabler, Phosphor, Hugeicons and Material Symbols. An icon takes the same name in the set, else the nearest name by its words, else the icon of base',
+  ],
 });
 
 const custom = { preset: 'custom' };
@@ -123,6 +133,7 @@ const meta = {
     motion: { control: 'inline-radio', options: MOTION_OPTIONS, derive: () => custom },
     floating: { control: 'boolean', derive: () => custom },
     glass: { control: 'boolean', derive: () => custom },
+    iconSet: { control: 'select', options: ICON_SET_OPTIONS, derive: () => custom },
   },
   // What a click on Reset restores: the default theme, also in the cookie.
   onReset: () => {

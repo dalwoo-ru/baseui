@@ -2,7 +2,7 @@
 // every setting of the theme has a line in its documentation, and the options of a documented setting are the options of the code.
 import { describe, expect, test } from 'vitest';
 import { literalsOf } from '../site/controls-docs.js';
-import { DEFAULT, PRESETS, PRESET_OPTIONS, SHAPE_OPTIONS, MOTION_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
+import { DEFAULT, PRESETS, PRESET_OPTIONS, SHAPE_OPTIONS, MOTION_OPTIONS, ICON_SET_OPTIONS, BRAND_OPTIONS } from '../site/theme.js';
 import { Button } from '../src/components/Button.jsx';
 import { Badge } from '../src/components/Badge.jsx';
 import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
@@ -23,6 +23,7 @@ describe('theme settings', () => {
     for (const key of Object.keys(DEFAULT)) expect([key, key in docs]).toEqual([key, true]);
     expect(literals(ThemeSettings.component, 'shape')).toEqual(SHAPE_OPTIONS);
     expect(literals(ThemeSettings.component, 'motion')).toEqual(MOTION_OPTIONS);
+    expect(literals(ThemeSettings.component, 'iconSet')).toEqual(ICON_SET_OPTIONS);
     expect(literals(ThemeSettings.component, 'brand')).toEqual(BRAND_OPTIONS);
     expect(literals(ThemeSettings.component, 'preset')).toEqual(PRESET_OPTIONS);
   });

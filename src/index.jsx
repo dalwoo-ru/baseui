@@ -19,6 +19,7 @@ export { Divider } from './components/Divider.jsx';
 export { Dropdown } from './components/Dropdown.jsx';
 export { Form, FormRow, FormSection } from './components/Form.jsx';
 export { Icon } from './components/Icon.jsx';
+export { registerIconMap, ICON_SETS, ICON_SET_OPTIONS } from './icon-sets.js';
 export { Stack, HStack, VStack, Center, Grid, Section, Group, Bleed, ControlRow } from './components/Layout.jsx';
 export { Link } from './components/Link.jsx';
 export { List, ListItem } from './components/List.jsx';

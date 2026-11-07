@@ -2,6 +2,10 @@
 // Overgear has no glass, no floating bars and no blur in the header.
 import { DEFAULT, applyTheme, loadTheme, setThemeStart } from '../../site/theme.js';
 import { CATALOGUE_FONTS } from './fonts/catalogue/catalogue.js';
+import { registerIconMap } from '../../src/icon-sets.js';
+import iconMap from './icons.map.js';
+
+registerIconMap(iconMap);   // the icons of the project in the icon sets of the theme (node tools/icons/switch.mjs overgear --write)
 
 export const COOKIE = 'baseui-overgear-theme';
 /** The five steps of the blue cast of the dark theme: the share of the chroma of its grays that stays. The last one is the full cast of Overgear. */
@@ -32,7 +36,7 @@ setThemeStart(COOKIE, START);
  * Every setting of START has a place: a row on the Theme page (SHOWN), a value the product fixes (FIXED: `resolveTheme`), or it is left to the documentation site (UNUSED).
  * project/overgear/tests/theme-settings.test.js holds the page and the lists to START, so a new setting cannot be forgotten and a stale row cannot stay.
  */
-export const SHOWN = ['fonts', 'shape', 'radius', 'motion', 'tint', 'brand', 'brandColor', 'audience'];
+export const SHOWN = ['fonts', 'shape', 'radius', 'motion', 'iconSet', 'tint', 'brand', 'brandColor', 'audience'];
 export const FIXED = { floating: false, glass: false };
 export const UNUSED = ['preset', 'headingFont', 'textFont'];
 const fontOf = (t) => (FONTS.some(([key]) => key === t.fonts) ? t.fonts : FONTS_DEFAULT);

@@ -159,6 +159,16 @@
           "target": "~/baseui/src/highlight.js"
         },
         {
+          "path": "src/icon-match.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/icon-match.js"
+        },
+        {
+          "path": "src/icon-sets.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/icon-sets.js"
+        },
+        {
           "path": "src/icon-weight.js",
           "type": "registry:lib",
           "target": "~/baseui/src/icon-weight.js"

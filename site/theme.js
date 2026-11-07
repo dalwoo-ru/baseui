@@ -15,7 +15,7 @@ export const TEXT_FONTS = {
   Geist: null, Inter: '400;600;700', Manrope: '400;600;700', Roboto: '400;500;700', 'Open Sans': '400;600;700', 'PT Sans': '400;700', Nunito: '400;600;700', 'Golos Text': '400;600;700', Onest: '400;600;700', 'IBM Plex Sans': '400;600;700',
 };
 
-export const DEFAULT = { preset: 'default', brand: 'default', brandColor: '#534ff6', shape: 'rounded', radius: 12, headingFont: 'Geist', textFont: 'Geist', motion: 'basic', floating: false, glass: false };
+export const DEFAULT = { preset: 'default', brand: 'default', brandColor: '#534ff6', shape: 'rounded', radius: 12, headingFont: 'Geist', textFont: 'Geist', motion: 'basic', floating: false, glass: false, iconSet: 'base' };
 export const PRESETS = {
   default: { ...DEFAULT },
   ocean: { brand: 'blue', shape: 'rounded', radius: 16, headingFont: 'Montserrat Alternates', textFont: 'Inter', motion: 'enhanced', floating: false, glass: true },
@@ -26,6 +26,8 @@ export const PRESETS = {
 };
 delete PRESETS.default.preset;
 export const MOTION_OPTIONS = ['off', 'basic', 'enhanced'];
+/** The icon sets (src/icon-sets.js): the Icon of the page draws from the one the theme chooses. */
+export { ICON_SET_OPTIONS } from '../src/icon-sets.js';
 /** The values of the `shape` of a component and of the theme: tests/theme-settings.test.js holds them to the components. */
 export const SHAPE_OPTIONS = ['rounded', 'full'];
 /** The words a setting shows for a value (the value of the code is `full`, the word is "full rounded"). */
@@ -89,6 +91,7 @@ export function applyTheme(t) {
   loadFont(t.headingFont, head); loadFont(t.textFont, text);
   set('--bui-typography-headline-font-family', family(t.headingFont, head));
   set('--bui-typography-font-family', family(t.textFont, text));
+  root.dataset.iconSet = t.iconSet || 'base';
   root.dataset.motion = t.motion; root.dataset.floating = t.floating ? 'on' : 'off'; root.dataset.glass = t.glass === 'dropdowns' ? 'dropdowns' : t.glass ? 'on' : 'off';
 }
 

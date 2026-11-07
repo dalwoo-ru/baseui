@@ -377,8 +377,9 @@ export const USAGE = {
       'Keep the standard stroke of the outline icon: do not set a weight to match the text',
       'Give an icon that stands alone a `label`',
       'Use one style of icon, outline, with filled for the active or selected state',
+      'Let the theme choose the icon set (`iconSet`); name the icon as in the Base catalog and the Icon finds the nearest name in another set. When a project changes its set, run `node tools/icons/switch.mjs <project> --write` and look at the names it could not match',
     ],
-    dont: ['Let an icon be the only way to know something', 'Mix icon styles in one place', 'Draw raw SVG: use Icon'],
+    dont: ['Let an icon be the only way to know something', 'Mix icon styles or icon sets in one place', 'Draw raw SVG: use Icon', 'Import an icon component from the Base catalog straight into a page: an icon set does not change it'],
   },
   Rating: { do: ['Give it a label'], dont: ['Use stars for something that is not a rating'] },
 };

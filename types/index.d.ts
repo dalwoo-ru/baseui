@@ -1434,9 +1434,13 @@ export interface IconProps {
    */
   weight?: 'auto' | number;
   /**
-   * Force the filled (true) or the outline (false) icon; by default the outline one (with weight auto, the text decides)
+   * Force the filled (true) or the outline (false) icon; by default the outline one (with weight auto, the text decides). A set without solid icons draws the outline one
    */
   filled?: boolean;
+  /**
+   * The icon set; by default the one of the theme (`data-icon-set` on `<html>`). The name is looked up in the set, else the nearest name by its words is taken, else the icon of the base set. `weight` is a stroke width in Base, Lucide, Tabler and Hugeicons, a style (thin, light, regular, bold) in Phosphor and nothing in Material; `filled` is not in Lucide and Hugeicons
+   */
+  set?: 'base' | 'lucide' | 'tabler' | 'phosphor' | 'hugeicons' | 'material';
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
@@ -2292,6 +2296,7 @@ export interface RatingDisplayProps {
 /** Shows a rating as stars, for example an average score. It cannot be changed */
 export function RatingDisplay(props: RatingDisplayProps): ReactElement | null;
 
+export function registerIconMap(...args: any[]): any;
 export function rule(...args: any[]): any;
 export function ruleText(...args: any[]): any;
 export interface SectionProps {

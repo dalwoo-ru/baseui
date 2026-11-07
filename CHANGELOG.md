@@ -1,5 +1,12 @@
 # Changelog
 
+## Icon sets: Lucide, Tabler, Phosphor, Hugeicons and Material Symbols besides the Base catalog (new; the default is as before)
+
+- **A new theme setting `iconSet`** (`base`, `lucide`, `tabler`, `phosphor`, `hugeicons`, `material`; `data-icon-set` on `<html>`) and a prop `set` of `Icon`. The sets are built from the npm packages into `lib/icons/<id>.js` (`node tools/icons/build-sets.mjs`) and loaded the first time a set is used; until then the Base icon is drawn. The documentation site has the switch on the Icons page and in Theme Settings, the Theme page of the showcase has a row "Icons".
+- **A setting a set does not have is off, not hidden:** the stroke weight is a stroke in Base, Lucide, Tabler and Hugeicons, the nearest style (thin, light, regular, bold) in Phosphor and nothing in Material; solid icons are in Base, Tabler, Phosphor and Material, not in Lucide and Hugeicons (the outline icon is drawn). The controls of the docs take a `disabled` (a boolean or a function of the arguments) and an `apply`.
+- **Names are not mapped.** An icon is looked up by its name in the set; else the nearest name by its words is taken (`src/icon-match.js`: `AlertTriangle` = `triangle-alert`, `ShoppingCart01` = `shopping-cart`; numbers, sizes and styles are dropped); else, below the minimum score, the Base icon. `node tools/icons/switch.mjs <project> [set] --write` lists what a project uses, what it found and what it could not, and writes `project/<id>/icons.map.js` (a pinned choice; a line can be changed by hand), registered once with `registerIconMap`. A name that only a synonym finds (`Home01` → Phosphor `house`) stays the Base icon until it is pinned.
+- **Weight of the package:** `lib/icons` is about 13 MB (Hugeicons 4.3, Phosphor 3.3, Material 3.3, Tabler 1.7, Lucide 0.5), loaded one set at a time. The registry of `baseui add` carries the Base catalog only.
+
 ## Group: the heading is farther from the content than the blocks under it are from each other (shared; changes the default of Group)
 
 - **`Group` puts its heading 16px (`related`) from the content by default** (it was 8px, `tight`; `titleGap="tight"` still gives 8). The blocks under a heading are one collection and stand closer to each other than to the heading (the tiles at `item` 12, `tight` 8 or `hair` 4): the gaps get smaller with every level of nesting. The default `Spacing`, the usage of Group, the docs of `titleGap` and the Relation example say it. `Group` is used by no product yet, only by the example.

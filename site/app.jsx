@@ -124,17 +124,20 @@ const ui = { Button, TextInput, Switch, Token };
 
 function Control({ name, spec, value, onChange, args }) {
   if (spec.if && args[spec.if.arg] !== spec.if.eq) return null;
+  // `disabled` is a boolean or a function of the arguments: a setting the current choice does not have is shown, off
+  const disabled = typeof spec.disabled === 'function' ? !!spec.disabled(args) : !!spec.disabled;
   const { Switch, TextInput } = ui;
   const type = typeof spec.control === 'string' ? spec.control : spec.control?.type;
   let input = null;
   if (type === 'boolean') {
-    input = <Switch size="sm" label={name} checked={!!value} onCheckedChange={onChange} />;
+    input = <Switch size="sm" label={name} checked={!!value} disabled={disabled} onCheckedChange={onChange} />;
   } else if (type === 'inline-radio' || type === 'radio' || type === 'select') {
     const options = spec.options || [];
     input = (
       <TokenGroup
         size="sm"
         title={name}
+        disabled={disabled}
         value={[String(value)]}
         onValueChange={(v) => {
           const next = v[v.length - 1];
@@ -145,7 +148,7 @@ function Control({ name, spec, value, onChange, args }) {
     );
   } else if (type === 'range') {
     const { min = 0, max = 100, step = 1 } = spec.control;
-    input = <Slider min={min} max={max} step={step} value={value ?? min} label={name} showValue onValueChange={onChange} />;
+    input = <Slider min={min} max={max} step={step} value={value ?? min} label={name} showValue disabled={disabled} onValueChange={onChange} />;
   } else if (type === 'number') {
     input = (
       <TextInput
@@ -173,7 +176,7 @@ function Control({ name, spec, value, onChange, args }) {
     input = <TextInput label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
   }
   if (!input) return null;
-  return <div className="control">{input}</div>;
+  return <div className="control" data-disabled={disabled || undefined}>{input}</div>;
 }
 
 function Controls({ meta, args, setOverride, reset, title = 'Settings', showReset = true }) {
@@ -189,6 +192,7 @@ function Controls({ meta, args, setOverride, reset, title = 'Settings', showRese
   // A control can also set others: a preset sets all the theme settings, any of them turns the preset into custom.
   const change = (name, spec, v) => {
     setOverride(name, v);
+    if (spec.apply) spec.apply(v);
     const more = spec.derive && spec.derive(v);
     if (more) Object.entries(more).forEach(([k, x]) => setOverride(k, x));
   };

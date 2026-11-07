@@ -71,7 +71,7 @@
 - [Color](docs/foundations/color.md)
 - [Constitution](docs/foundations/constitution.md): The design rules to follow so that an interface is at least acceptable: what to do and what not to do
 - [Focus](docs/foundations/focus.md)
-- [Icons](docs/foundations/icons.md): The icon catalog. Choose outline or filled, and the stroke width for outline
+- [Icons](docs/foundations/icons.md): The icon sets: the Base catalog and the open-source libraries Lucide, Tabler, Phosphor, Hugeicons and Material Symbols. Choose the set, outline or filled, and t
 - [Layout](docs/foundations/layout.md)
 - [Motion](docs/foundations/motion.md)
 - [Projects](docs/foundations/projects.md): Products built on baseui: where they live and the rules between a project and the system

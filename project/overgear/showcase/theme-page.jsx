@@ -12,6 +12,7 @@ import { TokenGroup } from '../../../src/components/TokenGroup.jsx';
 import { Tabs } from '../../../src/components/Tabs.jsx';
 import { Selector } from '../../../src/components/Selector.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS, SHAPE_OPTIONS, optionLabel } from '../../../site/theme.js';
+import { ICON_SETS } from '../../../src/icon-sets.js';
 import { AUDIENCES, AUDIENCE_DEFAULT, audienceOf } from '../audience.js';
 import { COOKIE, START, TINT_DEFAULT, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
 
@@ -58,6 +59,9 @@ export function Theme() {
           </Row>
           <Row title="Animation" hint="Off: nothing moves. Basic: simple transitions. Enhanced: highlights slide, menus grow from their trigger">
             <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
+          </Row>
+          <Row title="Icons" hint="The icon set of the icons of the example: Base is the catalog of the components; the others are open-source libraries. A name is looked for in the set, else the nearest name by its words is taken, else the icon of Base">
+            <Selector label="Icons" options={ICON_SETS.map(({ id, label }) => ({ value: id, label }))} value={theme.iconSet || 'base'} onValueChange={(iconSet) => set({ iconSet })} />
           </Row>
           <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
             <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
