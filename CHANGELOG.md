@@ -1,5 +1,10 @@
 # Changelog
 
+## Relations follow the text size of their context, not the device
+
+- **`--bui-rel-*` are fractions of `--bui-fs`, the text size of the context** (16px by default): pair 0, tight .5, related 1, group 1.5, section 2.5 of it. At 16px they are the same 0 / 8 / 16 / 24 / 40px as before, so no page changes; a block of 14px text gets 7 / 14 / 21 / 35.
+- **New optional prop `size` on `Stack` and `Group`** (`xs`, `sm`, `base`, `xl`, `2xl`): it sets the font size of the block, marks it `data-fs` and the relations inside it follow that size. Without it nothing changes. The page padding still depends on the width of the screen.
+
 ## Rule U16: the errors of a form are the component's, never the browser's
 
 - **`Form` is `novalidate`, always.** The bubble of the browser ("Fill out this field", drawn by the operating system in its own font and place) never appears; a form shows its errors with its fields (`useFieldErrors`: the status and the caption). A form that is not a `Form` must say `novalidate` itself.

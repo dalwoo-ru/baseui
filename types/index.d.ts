@@ -1354,10 +1354,14 @@ export interface GroupProps {
    */
   titleAs?: ElementType;
   /**
-   * The distance between the heading and the content: 8px (tight) or 16px (related)
+   * The distance between the heading and the content: half (tight) or one (related) of the text size of the block: 8px or 16px at 16px
    * @default 'tight'
    */
   titleGap?: 'tight' | 'related';
+  /**
+   * The text size of the block: the relations inside it are taken from it
+   */
+  size?: 'xs' | 'sm' | 'base' | 'xl' | '2xl';
   /**
    * HTML tag
    * @default 'section'
@@ -2709,9 +2713,13 @@ export interface StackProps {
    */
   gap?: number;
   /**
-   * The gap by how closely the blocks belong together (0 / 8 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space
+   * The gap by how closely the blocks belong together (0 / .5 / 1 / 1.5 / 2.5 of the text size of the context: 0 / 8 / 16 / 24 / 40px at 16px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space
    */
   relation?: 'pair' | 'tight' | 'related' | 'group' | 'section';
+  /**
+   * The text size of the block (its font size): the relations inside it are taken from it, so a block of 14px text is tighter than a page of 16px text. Without it the block takes the size of its context
+   */
+  size?: 'xs' | 'sm' | 'base' | 'xl' | '2xl';
   /**
    * Cross-axis alignment
    */

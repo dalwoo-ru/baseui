@@ -8,24 +8,23 @@ const ALIGN = { start: 'flex-start', end: 'flex-end', center: 'center', stretch:
 const JUSTIFY = { start: 'flex-start', end: 'flex-end', center: 'center', between: 'space-between', around: 'space-around' };
 
 /** The levels of relation between blocks (rule H3): a gap is chosen by how closely the blocks belong together, not by a number. */
+/** The text size of a block, by name: its relations are taken from it (a card of 14px text is tighter than a page of 16px text). Set on the block, it also sets the font size. */
+const TEXT_SIZES = { xs: 'var(--bui-text-xs)', sm: 'var(--bui-text-sm)', base: 'var(--bui-text-base)', xl: 'var(--bui-text-xl)', '2xl': 'var(--bui-text-2xl)' };
+const fit = (size, style) => (size ? { 'data-fs': size, style: { '--bui-fs': TEXT_SIZES[size], fontSize: TEXT_SIZES[size], ...style } } : { style });
 const RELATION = { pair: 'var(--bui-rel-pair)', tight: 'var(--bui-rel-tight)', related: 'var(--bui-rel-related)', group: 'var(--bui-rel-group)', section: 'var(--bui-rel-section)' };
 
-export function Stack({ direction = 'column', gap = 4, relation, align, justify, wrap = false, as = 'div', className, style, children, ...rest }) {
+export function Stack({ direction = 'column', gap = 4, relation, size, align, justify, wrap = false, as = 'div', className, style, children, ...rest }) {
   const Tag = as;
+  const own = fit(size, {
+    flexDirection: direction,
+    gap: relation ? RELATION[relation] : sp(gap),
+    alignItems: ALIGN[align],
+    justifyContent: JUSTIFY[justify],
+    flexWrap: wrap ? 'wrap' : undefined,
+    ...style,
+  });
   return (
-    <Tag
-      data-slot="stack"
-      className={cx('bui-stack', className)}
-      style={{
-        flexDirection: direction,
-        gap: relation ? RELATION[relation] : sp(gap),
-        alignItems: ALIGN[align],
-        justifyContent: JUSTIFY[justify],
-        flexWrap: wrap ? 'wrap' : undefined,
-        ...style,
-      }}
-      {...rest}
-    >
+    <Tag data-slot="stack" className={cx('bui-stack', className)} {...own} {...rest}>
       {children}
     </Tag>
   );
@@ -62,10 +61,10 @@ export function Section({ as = 'section', padding = 6, maxWidth, className, styl
 }
 
 /** A block with its heading: the heading belongs to the content under it, so it sits close to it (8px), and the block takes its distance from the neighbours from the Stack around it. Put the content in one block (a Stack, a list, a grid): every child is `titleGap` from the one before. */
-export function Group({ title, titleAs: Title = 'h2', titleGap = 'tight', as = 'section', className, children, ...rest }) {
+export function Group({ title, titleAs: Title = 'h2', titleGap = 'tight', size, as = 'section', className, children, ...rest }) {
   const Tag = as;
   return (
-    <Tag data-slot="group" className={cx('bui-group', className)} style={{ gap: RELATION[titleGap] }} {...rest}>
+    <Tag data-slot="group" className={cx('bui-group', className)} {...fit(size, { gap: RELATION[titleGap] })} {...rest}>
       {title != null && <Title className="bui-group__title">{title}</Title>}
       {children}
     </Tag>
@@ -114,7 +113,8 @@ export function Bleed({ scroll = false, outset, as = 'div', className, style, ch
 describe(Stack, 'A flex container with a consistent gap', {
   direction: ["'row' | 'column'", "'column'", 'Main axis'],
   gap: ['number', '4', 'Gap in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px'],
-  relation: ["'pair' | 'tight' | 'related' | 'group' | 'section'", null, 'The gap by how closely the blocks belong together (0 / 8 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space'],
+  relation: ["'pair' | 'tight' | 'related' | 'group' | 'section'", null, 'The gap by how closely the blocks belong together (0 / .5 / 1 / 1.5 / 2.5 of the text size of the context: 0 / 8 / 16 / 24 / 40px at 16px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space'],
+  size: ["'xs' | 'sm' | 'base' | 'xl' | '2xl'", null, 'The text size of the block (its font size): the relations inside it are taken from it, so a block of 14px text is tighter than a page of 16px text. Without it the block takes the size of its context'],
   align: ["'start' | 'center' | 'end' | 'stretch' | 'baseline'", null, 'Cross-axis alignment'],
   justify: ["'start' | 'center' | 'end' | 'between' | 'around'", null, 'Main-axis distribution'],
   wrap: ['boolean', 'false', 'Allow items to wrap'],
@@ -136,7 +136,8 @@ describe(Section, 'A padded block with an optional maximum width', {
 describe(Group, 'A block with its heading: the heading sits close to the content, the group takes its distance from the Stack around it', {
   title: ['ReactNode', null, 'Heading of the group'],
   titleAs: ['ElementType', "'h2'", 'Heading tag'],
-  titleGap: ["'tight' | 'related'", "'tight'", 'The distance between the heading and the content: 8px (tight) or 16px (related)'],
+  titleGap: ["'tight' | 'related'", "'tight'", 'The distance between the heading and the content: half (tight) or one (related) of the text size of the block: 8px or 16px at 16px'],
+  size: ["'xs' | 'sm' | 'base' | 'xl' | '2xl'", null, 'The text size of the block: the relations inside it are taken from it'],
   as: ['ElementType', "'section'", 'HTML tag'],
 });
 describe(Bleed, 'A block that runs out to the edges of the screen with the padding of the page kept inside: a row of tags, a scroller or a listing', {
