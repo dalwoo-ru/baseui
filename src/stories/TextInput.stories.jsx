@@ -112,7 +112,7 @@ export const OutsideLabel = example({
   render: () => (
     <Col>
       <TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />
-      <TextInput label="Email" labelPlacement="outside" placeholder="name@example.com" caption="We send the receipt here" />
+      <TextInput label="Email" labelPlacement="outside" caption="We send the receipt here" />
     </Col>
   ),
   source: `<TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />`,
