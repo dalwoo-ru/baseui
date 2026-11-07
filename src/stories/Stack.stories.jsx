@@ -44,7 +44,7 @@ export const Relation = example({
     <div style={{ width: 360, maxWidth: '100%' }}>
       <Stack relation="section">
         <Group title="Popular">
-          <Stack relation="related">
+          <Stack relation="item">
             <Box>Tile</Box>
             <Box>Tile</Box>
           </Stack>
@@ -58,7 +58,7 @@ export const Relation = example({
     </div>
   ),
   source: `<Stack relation="section">
-  <Group title="Popular"><Stack relation="related">…</Stack></Group>
+  <Group title="Popular"><Stack relation="item">…</Stack></Group>
   <Group title="How it works">…</Group>
 </Stack>`,
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## Examples: closer tiles, a gap of 5 in the Grid, a bigger inside in the Spacing balance
+
+- The Relation example of Stack has its tiles at `item` (12px), not `related` (16px): the tiles are the items of one collection. The gap control of the Grid story offers 5 (20px) too. In the Spacing balance the correct example has 8px inside and 24 between (it was 4 and 24).
+
 ## The margin has a token for every breakpoint
 
 - `--bui-layout-margin-xs` (below sm), `-sm`, `-md`, `-lg`, `-xl` and `-2xl` hold the margin of each breakpoint (Tailwind's names, mobile first): 16, 16, 24, 24, 24, 24px, so nothing moves. `--bui-layout-margin` stays the one that pages, sheets and dialogs take: it follows the breakpoint of the screen (`tokens.css`), so a margin is changed by the value of a breakpoint, never in the places that use it. The Layout page of the docs lists them all.

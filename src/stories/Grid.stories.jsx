@@ -5,7 +5,7 @@ export default meta({
   title: 'Components/Grid',
   component: Grid,
   args: { columns: 3, gap: 3 },
-  argTypes: { columns: { control: 'inline-radio', options: [1, 2, 3, 4] }, gap: { control: 'inline-radio', options: [0, 1, 2, 3, 4, 6] } },
+  argTypes: { columns: { control: 'inline-radio', options: [1, 2, 3, 4] }, gap: { control: 'inline-radio', options: [0, 1, 2, 3, 4, 5, 6] } },
 });
 export const Playground = {
   ...playground({ source: `<Grid columns={3} gap={3}>…</Grid>` }),
