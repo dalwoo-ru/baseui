@@ -64,7 +64,7 @@ export function page() {
           }
         </p>
         <div ref={examples} data-spacing-ignore="" style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>
-          <Groups inner={8} outer={24} label="8 inside, 24 between: two groups" />
+          <Groups inner={12} outer={24} label="12 inside, 24 between: two groups" />
           <Groups inner={12} outer={16} label="12 inside, 16 between: weak, the groups blur" />
           <Groups inner={16} outer={12} label="16 inside, 12 between: inverted, the lines pair up wrongly" />
         </div>

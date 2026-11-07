@@ -2,7 +2,7 @@
 
 ## Examples: closer tiles, a gap of 5 in the Grid, a bigger inside in the Spacing balance
 
-- The Relation example of Stack has its tiles at `item` (12px), not `related` (16px): the tiles are the items of one collection. The gap control of the Grid story offers 5 (20px) too. In the Spacing balance the correct example has 8px inside and 24 between (it was 4 and 24).
+- The Relation example of Stack has its tiles at `item` (12px), not `related` (16px): the tiles are the items of one collection. The gap control of the Grid story offers 5 (20px) too. In the Spacing balance the correct example has 12px inside and 24 between (it was 4 and 24).
 
 ## The margin has a token for every breakpoint
 
