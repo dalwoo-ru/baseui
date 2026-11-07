@@ -446,6 +446,12 @@ describe('Card padding and Stack relation', () => {
     const { container } = render(<Card padding={3}>x</Card>);
     expect(container.querySelector('[data-slot="card"]').style.getPropertyValue('--bui-card-pad')).toBe('var(--bui-spacing-3)');
   });
+  test('Stack relation takes the new levels hair and item', () => {
+    const a = render(<Stack relation="hair"><span>a</span></Stack>);
+    expect(a.container.firstChild.style.gap).toBe('var(--bui-rel-hair)');
+    const b = render(<Stack relation="item"><span>a</span></Stack>);
+    expect(b.container.firstChild.style.gap).toBe('var(--bui-rel-item)');
+  });
   test('Stack relation="pair" has no gap', () => {
     const { container } = render(<Stack relation="pair"><span>a</span><span>b</span></Stack>);
     expect(container.firstChild.style.gap).toBe('var(--bui-rel-pair)');

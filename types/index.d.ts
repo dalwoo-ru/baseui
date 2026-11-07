@@ -2709,9 +2709,9 @@ export interface StackProps {
    */
   gap?: number;
   /**
-   * The gap by how closely the blocks belong together (0 / 8 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space
+   * The gap by how closely the blocks belong together (0 / 4 / 8 / 12 / 16 / 24 / 40px); it replaces `gap`. `pair` is a title and the line that describes it: no gap, the line-height is the space
    */
-  relation?: 'pair' | 'tight' | 'related' | 'group' | 'section';
+  relation?: 'pair' | 'hair' | 'tight' | 'item' | 'related' | 'group' | 'section';
   /**
    * Cross-axis alignment
    */

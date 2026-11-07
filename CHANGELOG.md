@@ -1,5 +1,9 @@
 # Changelog
 
+## Two new relations: hair (4px) and item (12px)
+
+- **`--bui-rel-hair` (4px)** is a value next to its label or unit, the parts of one line (a rating, a count, a price and its unit); **`--bui-rel-item` (12px)** is the items of one collection (the rows of a list or a summary, the payment methods, the parts of a tile). Together with pair 0, tight 8, related 16, group 24 and section 40 there are seven relations; `Stack relation`, the docs of Spacing and the usage of Stack list them. Nothing changes for a page that does not use them.
+
 ## Rule U16: the errors of a form are the component's, never the browser's
 
 - **`Form` is `novalidate`, always.** The bubble of the browser ("Fill out this field", drawn by the operating system in its own font and place) never appears; a form shows its errors with its fields (`useFieldErrors`: the status and the caption). A form that is not a `Form` must say `novalidate` itself.

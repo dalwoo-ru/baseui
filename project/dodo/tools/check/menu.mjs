@@ -33,6 +33,7 @@ for (const [width, phone] of [[1440, false], [390, true]]) {
   expectThat((await page.getByTestId('dd-cart-button').textContent()).includes('₽'), `${where}: the cart button does not show the total`);
   await page.getByTestId('dd-checkout').click();
   await page.waitForFunction(() => location.hash === '#/checkout');
+  await page.locator('.dd-summary .dd-line').first().waitFor();   // the page is drawn after the hash changes
   expectThat((await page.locator('.dd-summary .dd-line').count()) === 1, `${where}: the checkout does not list the line of the cart`);
   expectThat(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${where}: the checkout scrolls sideways`);
   // Pay with empty fields: the errors are the ones of the fields (captions), the form is novalidate, and the focus goes to the first wrong field; the browser draws no bubble

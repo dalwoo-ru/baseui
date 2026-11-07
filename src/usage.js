@@ -103,7 +103,7 @@ export const USAGE = {
   Group: { do: ['Use it for a heading with its content: the heading sits tight (8px) to what it names', 'Put the content in one block and let the Stack around the groups set the distance between them'], dont: ['Space a heading from its content as far as from the block above', 'Pull a block closer with a negative margin: put it in the same Group'] },
   Bleed: { do: ['Use it for a row of tags, a scroller or a listing that must reach the screen edges', 'Keep the first item on the edge of the text: the padding stays inside', 'Use `outset` when only a card background should reach out and the picture keeps the edge'], dont: ['Write a negative margin for it by hand', 'Use it for text, which must keep its margin'] },
   Stack: {
-    do: ['Use `relation` (tight, related, group, section) for the gap when the blocks belong together to a degree; use `gap` for a number of the scale', 'Use `gap` for the space between items, never margins on the children', 'Let items flow with `wrap` when they do not fit'],
+    do: ['Use `relation` (hair, tight, item, related, group, section) for the gap when the blocks belong together to a degree; use `gap` for a number of the scale', 'Use `gap` for the space between items, never margins on the children', 'Let items flow with `wrap` when they do not fit'],
     dont: ['Nest stacks inside stacks to get a grid: use Grid'],
   },
   HStack: { do: ['Use `gap` for the space between items', 'Use `wrap` for a row that must reflow'], dont: ['Use a wrapping HStack as a grid: use Grid'] },
