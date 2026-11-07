@@ -26,11 +26,11 @@ export function page() {
     <>
       <Block title="Margins">
         <p className="doc-p">
-                  The space between a screen edge and its content. There is a token for every breakpoint (mobile first, as the container padding of Tailwind; base is below sm),
+                  The space between a screen edge and its content. There is a token for every breakpoint (mobile first, as the container padding of Tailwind; xs is below sm),
                   and --bui-layout-margin is the one of the screen now: pages, sheets and dialogs take it, so change the value of a breakpoint, not the places that use it
                 </p>
         <div className="layout-frames">
-          {frame(220, value('layout-margin-base'), `Below md ${value('layout-margin-base')}`)}
+          {frame(220, value('layout-margin-xs'), `Below md ${value('layout-margin-xs')}`)}
           {frame(320, value('layout-margin-md'), `From md ${value('layout-margin-md')}`)}
         </div>
         <TokenTable tokens={group('Margins')} />

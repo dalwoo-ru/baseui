@@ -2,7 +2,7 @@
 
 ## The margin has a token for every breakpoint
 
-- `--bui-layout-margin-base` (below sm), `-sm`, `-md`, `-lg`, `-xl` and `-2xl` hold the margin of each breakpoint (Tailwind's names, mobile first): 16, 16, 24, 24, 24, 24px, so nothing moves. `--bui-layout-margin` stays the one that pages, sheets and dialogs take: it follows the breakpoint of the screen (`tokens.css`), so a margin is changed by the value of a breakpoint, never in the places that use it. The Layout page of the docs lists them all.
+- `--bui-layout-margin-xs` (below sm), `-sm`, `-md`, `-lg`, `-xl` and `-2xl` hold the margin of each breakpoint (Tailwind's names, mobile first): 16, 16, 24, 24, 24, 24px, so nothing moves. `--bui-layout-margin` stays the one that pages, sheets and dialogs take: it follows the breakpoint of the screen (`tokens.css`), so a margin is changed by the value of a breakpoint, never in the places that use it. The Layout page of the docs lists them all.
 
 ## One margin token: --bui-layout-margin, 16px and 24px from md (breaking for the names; shared)
 
