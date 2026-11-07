@@ -888,10 +888,10 @@ export function ClickableCard(props: ClickableCardProps): ReactElement | null;
 
 export interface ConstitutionBannerProps {
   /**
-   * The broken rules by id (`H2`), each with an optional note on where it is broken. With none (and no audit) nothing renders
+   * The broken rules by id (`H2`), each with an optional note on where it is broken. `by: 'agent'` marks a rule the agent broke on its own judgment while working alone (the note says why); without it, the request broke it. With none (and no audit) nothing renders
    * @default []
    */
-  violations?: Array<string | { id: string; note?: string }>;
+  violations?: Array<string | { id: string; note?: string; by?: 'agent' }>;
   /**
    * Also run auditConstitution() on the page and add what it finds; repeats when the page changes
    * @default false

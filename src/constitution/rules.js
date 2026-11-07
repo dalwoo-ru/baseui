@@ -563,6 +563,7 @@ export const AGENT_PROTOCOL = [
   '2. In the prototype, put a ConstitutionBanner at the very top of the page, before any other content, stretched across the full width: `<ConstitutionBanner violations={[{ id: \'H2\', note: \'Captions are 10px\' }]} />`. List every rule you knowingly break, with a note of where. The banner is not dismissible and stays as long as a rule is broken',
   '3. Do not remove the banner to make the prototype look cleaner, and do not add rules that were not broken. If the person later changes the request so that the rule holds, remove its entry; when none are left, remove the banner',
   'Rules you break by accident are your mistake, not the person’s: fix them before you answer. `auditConstitution()` finds the ones marked check: auto',
+  'When you yourself want to break a rule (the request does not ask for it), follow the judgment lens at the top of `AGENTS.md`: say which rule, why, and how the rule could change; with the person here, only with their yes; working alone, break it with a note of the reason (on a page, a banner entry with `by: \'agent\'`) and list it in your answer',
 ];
 
 /**

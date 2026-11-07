@@ -2,6 +2,70 @@
   "id": "overgear",
   "name": "Overgear",
   "description": "A store of game services on top of baseui: its own components, rules, theme, a showcase and an example store",
+  "map": {
+    "about": "a marketplace of game services: boosting, raids, leveling, gold and coaching, done by verified players for World of Warcraft, Diablo and other games",
+    "people": "players who pay for a result in a game they care about and fear being cheated, banned or kept waiting; they compare price, time and trust",
+    "business": "orders of services; the cashback in OG Coins, the top-ups and the ranks bring a player back",
+    "lookAt": "other game-service and boosting marketplaces, stores of game items and gold, and marketplaces of paid services in general",
+    "flows": [
+      {
+        "name": "Find and choose",
+        "job": "find the right service for a game and trust it enough to buy",
+        "files": [
+          "example/home.jsx",
+          "example/catalog.jsx",
+          "example/games.jsx",
+          "example/search.jsx",
+          "example/offer.jsx"
+        ]
+      },
+      {
+        "name": "Cart and checkout",
+        "job": "pay for the chosen services quickly and safely, with coins and a promo code",
+        "files": [
+          "example/cart.jsx",
+          "example/order.jsx",
+          "example/order-result.jsx"
+        ]
+      },
+      {
+        "name": "Orders",
+        "job": "follow an order to the result and talk to the booster",
+        "files": [
+          "example/order-core.js",
+          "example/orders.jsx",
+          "example/order-page.jsx"
+        ]
+      },
+      {
+        "name": "Wallet",
+        "job": "see the balance and the coins, and top up",
+        "files": [
+          "example/wallet.jsx",
+          "example/wallet-page.jsx",
+          "example/transactions.jsx"
+        ]
+      },
+      {
+        "name": "Rank and bonuses",
+        "job": "see what the spending gives back and what is next",
+        "files": [
+          "example/rank-core.js",
+          "example/rank.jsx",
+          "example/bonuses.jsx"
+        ]
+      },
+      {
+        "name": "Account",
+        "job": "manage the profile, the settings and the preferences",
+        "files": [
+          "example/account.jsx",
+          "example/settings.jsx",
+          "example/prefs.jsx"
+        ]
+      }
+    ]
+  },
   "entries": {
     "showcase": "index.html",
     "example": "example/index.html"

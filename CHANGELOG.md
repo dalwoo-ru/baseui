@@ -1,5 +1,13 @@
 # Changelog
 
+## The ontology: what an agent reads first
+
+- **`AGENTS.md` begins with four lenses** (`src/constitution/ontology.js`): judgment (the rules are a floor; a rule the agent wants to break is said with the reason and a proposed change of the rule, broken only with the person's yes, or, working alone, broken with a note), the system, the project and the flow, each with its question. Read down (system, project, flow), change up (the lowest level that does it); a choice that repeats goes up a level. For a new or architectural choice the agent proposes in one line where to look (other design systems, the competitors, the best practice of the job) and asks; it does not look for a gap or a color.
+- **"Where things live"** is a section of its own: the lenses are how to think, the folders and the tiers are how the code is laid out; they mostly match and need not.
+- **The map of a project** (`map` in `project.json`: what it is, who uses and pays, the business, whom to compare with, its flows with their files) is the top of its `AGENTS.md`; a project without a generator of its own gets an `AGENTS.md` of its map. A flow is a line of the map, not a folder.
+- **The protocol** has the case of the agent that wants to break a rule; `ConstitutionBanner` shows an entry with `by: 'agent'` as broken by the agent. `CONSTITUTION.md` is read when a choice touches a rule, not before every task.
+- `tests/ontology.test.js`: the lenses are first and at most 25 lines; every project has a map, first in its `AGENTS.md`, and the files of its flows exist.
+
 ## Icon sets: Lucide, Tabler, Phosphor, Hugeicons and Material Symbols besides the Base catalog (new; the default is as before)
 
 - **A new theme setting `iconSet`** (`base`, `lucide`, `tabler`, `phosphor`, `hugeicons`, `material`; `data-icon-set` on `<html>`) and a prop `set` of `Icon`. The sets are built from the npm packages into `lib/icons/<id>.js` (`node tools/icons/build-sets.mjs`) and loaded the first time a set is used; until then the Base icon is drawn. The documentation site has the switch on the Icons page and in Theme Settings, the Theme page of the showcase has a row "Icons".

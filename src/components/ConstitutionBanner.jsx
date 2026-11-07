@@ -72,12 +72,13 @@ export function ConstitutionBanner({ violations = [], audit = false, href = CONS
       </div>
       {open && (
         <ul id={listId} data-slot="constitution-list" className="bui-constitution__list">
-          {items.map(({ id, note, rule: r }) => (
+          {items.map(({ id, note, by, rule: r }) => (
             <li key={id} data-slot="constitution-item" data-level={r.level}>
               <strong>
                 {r.id} · {r.title}
               </strong>
               <span className="bui-constitution__level">{r.level === 'must' ? 'must' : 'should'}</span>
+              {by === 'agent' && <span className="bui-constitution__level">by the agent</span>}
               {note && <span className="bui-constitution__note">{note}</span>}
               <span className="bui-constitution__rule">
                 <b>Do:</b> {r.do}
@@ -96,7 +97,7 @@ describe(
   ConstitutionBanner,
   'A strip across the top of a prototype that warns it breaks the design constitution: which rules, where, and what each one asks for. It is not dismissible',
   {
-    violations: ["Array<string | { id: string; note?: string }>", '[]', 'The broken rules by id (`H2`), each with an optional note on where it is broken. With none (and no audit) nothing renders'],
+    violations: ["Array<string | { id: string; note?: string; by?: 'agent' }>", '[]', 'The broken rules by id (`H2`), each with an optional note on where it is broken. `by: \'agent\'` marks a rule the agent broke on its own judgment while working alone (the note says why); without it, the request broke it. With none (and no audit) nothing renders'],
     audit: ['boolean', 'false', 'Also run auditConstitution() on the page and add what it finds; repeats when the page changes'],
     rules: ["Array<{ id: string; title: string; level: 'must' | 'should'; do: string; dont: string }>", 'baseui rules', 'Definitions used to resolve violations; a product supplies its shared and local rules together'],
     href: ['string', 'the Constitution page', 'Where "Read the constitution" leads'],

@@ -10,6 +10,7 @@ import { dirname, join } from 'node:path';
 import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RETIRED, RULES } from '../../src/constitution/rules.js';
 import { ruleMarkdown } from './constitution-markdown.mjs';
 import { PRODUCT_LADDER, VOCABULARY_LINES } from '../../src/constitution/vocabulary.js';
+import { ontologyLines, WHERE } from '../../src/constitution/ontology.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const musts = RULES.filter((r) => r.level === 'must').length;
@@ -59,9 +60,16 @@ if (existsSync(join(root, 'docs', 'foundations'))) await writeFile(join(root, 'd
 const agents = [
   '# Instructions for agents',
   '',
+  ...ontologyLines(),
+  '## Where things live',
+  '',
+  ...WHERE.map((l) => `- ${l}`),
+  '',
+  '## Building with the system',
+  '',
   'This repository is the baseui design system. When you build an interface or a prototype with it:',
   '',
-  '1. Read `CONSTITUTION.md` (the design rules, with ids such as `H2`).',
+  '1. Know the rules of the constitution (`CONSTITUTION.md`, ids such as `H2`): the defaults below are their short form; open a rule when a choice touches it.',
   '2. Use the components and tokens of the system (`README.md`, `llms.txt`, `types/index.d.ts`, `registry.json`).',
   '3. Follow the constitution protocol:',
   '',
@@ -102,7 +110,7 @@ const agents = [
   '',
   ...PRODUCT_LADDER.map((l) => `- ${l}`),
   '- Shared rules in `src/constitution/rules.js` must apply across projects. The decisions of one product (its navigation, commerce, brand) belong to its project, not to the shared constitution, defaults, component usage guidance or audit tools',
-  '- A project lives in `project/<id>/` and describes itself in `project/<id>/project.json` (see `project/README.md`). For any request about a project, including one made from the repository root, read `project/<id>/AGENTS.md` and `project/<id>/CONSTITUTION.md`. Its rules, checks and tests are in its own folder',
+  '- A project lives in `project/<id>/` and describes itself in `project/<id>/project.json` (see `project/README.md`). For any request about a project, including one made from the repository root, read `project/<id>/AGENTS.md` (its map first) and its `CONSTITUTION.md` when it has one. Its rules, checks and tests are in its own folder',
   '- Keep dependencies one-way: a project may import baseui; baseui does not import a project and does not name one outside `project/`: the shared runtime, rules, tools and documents work for any project (`tests/boundary.test.js` holds it)',
   '',
 ];

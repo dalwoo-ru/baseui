@@ -46,7 +46,9 @@ describe('baseui does not know its projects', () => {
     const names = all.flatMap((p) => [p.id, p.name]).map((n) => n.toLowerCase());
     expect(names.length).toBeGreaterThan(0);
     const files = execSync('git ls-files', { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n').filter((f) => f && !f.startsWith('project/') && /\.(js|jsx|mjs|css|html|md|json|txt)$/.test(f) && existsSync(resolve(root, f)));
-    const found = files.filter((f) => { const text = read(f).toLowerCase(); return names.some((n) => text.includes(n)); });
+    // a name as a word: a project name inside another word (an icon called RedoDot, say) is not the project
+    const words = names.map((n) => new RegExp(`(^|[^a-z0-9])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`));
+    const found = files.filter((f) => { const text = read(f).toLowerCase(); return words.some((w) => w.test(text)); });
     expect(found).toEqual([]);
   });
 

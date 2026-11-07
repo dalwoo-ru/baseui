@@ -26,6 +26,7 @@ project/<id>/
 | Key | What it is for |
 |---|---|
 | `id`, `name`, `description` | the list of projects |
+| `map` | what an agent reads first about the project, at the top of its `AGENTS.md`: `about`, `people` (who uses and pays, and what they fear), `business`, `lookAt` (whom to compare with), `flows` (`name`, the `job` of the person, the `files` of its core and pages; a test checks they exist). A flow is a line of the map, not a folder |
 | `entries` | `showcase` and `example`: the pages of the project, relative to its folder |
 | `importmapPages` | the pages that get the import map of the vendored libraries (`npm run vendor`) |
 | `constitution` | a script that writes the constitution and the agent instructions of the project (`npm run constitution` runs it) |

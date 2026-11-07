@@ -2,6 +2,10 @@
 import { writeFile } from 'node:fs/promises';
 import { RULES, RETIRED, CONSTITUTION_VERSION } from '../../constitution/rules.js';
 import { ruleMarkdown } from '../../../../tools/build/constitution-markdown.mjs';
+import { readFileSync } from 'node:fs';
+import { projectMapLines } from '../../../../src/constitution/ontology.js';
+
+const project = JSON.parse(readFileSync(new URL('../../project.json', import.meta.url), 'utf8'));
 
 const md = [
   '# Overgear design constitution',
@@ -44,6 +48,9 @@ await writeFile(new URL('../../CONSTITUTION.md', import.meta.url), `${md.join('\
 
 const agents = [
   '# Instructions for Overgear',
+  '',
+  ...projectMapLines(project),
+  '## Working in the project',
   '',
   'This directory is the Overgear sublibrary, showcase and store. Read the root `AGENTS.md`, the shared `CONSTITUTION.md`, then `project/overgear/CONSTITUTION.md` before changing an Overgear interface.',
   '',

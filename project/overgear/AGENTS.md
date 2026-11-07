@@ -1,5 +1,21 @@
 # Instructions for Overgear
 
+## The map
+
+- **What:** a marketplace of game services: boosting, raids, leveling, gold and coaching, done by verified players for World of Warcraft, Diablo and other games
+- **Who:** players who pay for a result in a game they care about and fear being cheated, banned or kept waiting; they compare price, time and trust
+- **Business:** orders of services; the cashback in OG Coins, the top-ups and the ranks bring a player back
+- **Look at:** other game-service and boosting marketplaces, stores of game items and gold, and marketplaces of paid services in general
+- **Flows:**
+  - Find and choose: find the right service for a game and trust it enough to buy (`example/home.jsx`, `example/catalog.jsx`, `example/games.jsx`, `example/search.jsx`, `example/offer.jsx`)
+  - Cart and checkout: pay for the chosen services quickly and safely, with coins and a promo code (`example/cart.jsx`, `example/order.jsx`, `example/order-result.jsx`)
+  - Orders: follow an order to the result and talk to the booster (`example/order-core.js`, `example/orders.jsx`, `example/order-page.jsx`)
+  - Wallet: see the balance and the coins, and top up (`example/wallet.jsx`, `example/wallet-page.jsx`, `example/transactions.jsx`)
+  - Rank and bonuses: see what the spending gives back and what is next (`example/rank-core.js`, `example/rank.jsx`, `example/bonuses.jsx`)
+  - Account: manage the profile, the settings and the preferences (`example/account.jsx`, `example/settings.jsx`, `example/prefs.jsx`)
+
+## Working in the project
+
 This directory is the Overgear sublibrary, showcase and store. Read the root `AGENTS.md`, the shared `CONSTITUTION.md`, then `project/overgear/CONSTITUTION.md` before changing an Overgear interface.
 
 - All new rules specific to this store belong in `project/overgear/constitution/rules.js`, including navigation, catalog, checkout, empty states, merchandising and brand choices. This also applies when the request arrives at the repository root

@@ -2,6 +2,31 @@
   "id": "dodo",
   "name": "Dodo",
   "description": "A pizza delivery site on top of baseui: the menu, a product, the cart and the checkout. Built from a saved copy of a public site, with sample data and the pictures linked from its CDN",
+  "map": {
+    "about": "a pizza delivery site: a menu of pizzas, combos, snacks and drinks, a product with its options, the cart and the checkout",
+    "people": "hungry people who want their usual order or a good deal fast, often on a phone",
+    "business": "orders of food; combos, offers and the upsell in the cart raise the order",
+    "lookAt": "other pizza and food delivery sites and apps",
+    "flows": [
+      {
+        "name": "Choose from the menu",
+        "job": "find something to eat and pick its size and options",
+        "files": [
+          "example/home.jsx",
+          "example/product.jsx",
+          "example/menu-data.js"
+        ]
+      },
+      {
+        "name": "Cart and checkout",
+        "job": "check the order and pay for it with the address and the phone",
+        "files": [
+          "example/cart-core.js",
+          "example/cart.jsx"
+        ]
+      }
+    ]
+  },
   "entries": {
     "showcase": "index.html",
     "example": "example/index.html"

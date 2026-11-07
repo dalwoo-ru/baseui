@@ -204,6 +204,11 @@
           "target": "~/baseui/src/constitution/audit.js"
         },
         {
+          "path": "src/constitution/ontology.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/ontology.js"
+        },
+        {
           "path": "src/constitution/rules.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/rules.js"
