@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -451,6 +451,12 @@ describe('Card padding and Stack relation', () => {
     expect(a.container.firstChild.style.gap).toBe('var(--bui-rel-hair)');
     const b = render(<Stack relation="item"><span>a</span></Stack>);
     expect(b.container.firstChild.style.gap).toBe('var(--bui-rel-item)');
+  });
+  test('Group puts its heading farther from the content than the blocks under it are from each other', () => {
+    const { container } = render(<Group title="Popular"><span>a</span></Group>);
+    expect(container.firstChild.style.gap).toBe('var(--bui-rel-related)');
+    const tight = render(<Group title="Popular" titleGap="tight"><span>a</span></Group>);
+    expect(tight.container.firstChild.style.gap).toBe('var(--bui-rel-tight)');
   });
   test('Stack relation="pair" has no gap', () => {
     const { container } = render(<Stack relation="pair"><span>a</span><span>b</span></Stack>);

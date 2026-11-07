@@ -61,8 +61,8 @@ export function Section({ as = 'section', padding = 6, maxWidth, className, styl
   );
 }
 
-/** A block with its heading: the heading belongs to the content under it, so it sits close to it (8px), and the block takes its distance from the neighbours from the Stack around it. Put the content in one block (a Stack, a list, a grid): every child is `titleGap` from the one before. */
-export function Group({ title, titleAs: Title = 'h2', titleGap = 'tight', as = 'section', className, children, ...rest }) {
+/** A block with its heading: the heading belongs to the content under it, so it sits close to it (16px), and the blocks under it are closer to each other than to the heading (the gaps get smaller with every level of nesting: a heading to its content 16, the tiles of one collection 12 or 8). The block takes its distance from the neighbours from the Stack around it. Put the content in one block (a Stack, a list, a grid): every child is `titleGap` from the one before. */
+export function Group({ title, titleAs: Title = 'h2', titleGap = 'related', as = 'section', className, children, ...rest }) {
   const Tag = as;
   return (
     <Tag data-slot="group" className={cx('bui-group', className)} style={{ gap: RELATION[titleGap] }} {...rest}>
@@ -136,7 +136,7 @@ describe(Section, 'A padded block with an optional maximum width', {
 describe(Group, 'A block with its heading: the heading sits close to the content, the group takes its distance from the Stack around it', {
   title: ['ReactNode', null, 'Heading of the group'],
   titleAs: ['ElementType', "'h2'", 'Heading tag'],
-  titleGap: ["'tight' | 'related'", "'tight'", 'The distance between the heading and the content: 8px (tight) or 16px (related)'],
+  titleGap: ["'tight' | 'related'", "'related'", 'The distance between the heading and the content: 16px (related) or 8px (tight). The blocks inside the content stand closer to each other than this (item 12, tight 8, hair 4)'],
   as: ['ElementType', "'section'", 'HTML tag'],
 });
 describe(Bleed, 'A block that runs out to the edges of the screen with the padding of the page kept inside: a row of tags, a scroller or a listing', {

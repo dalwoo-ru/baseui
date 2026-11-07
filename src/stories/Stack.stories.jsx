@@ -39,7 +39,7 @@ export const VerticalStack = example({
 });
 export const Relation = example({
   name: 'Relation',
-  description: 'The gap is chosen by how closely the blocks belong together: hair 4, tight 8, item 12, related 16, group 24, section 40. The heading of a Group sits tight to its content, and the Stack around it keeps the distance between groups',
+  description: 'The gap is chosen by how closely the blocks belong together: hair 4, tight 8, item 12, related 16, group 24, section 40. The heading of a Group sits 16px from its content and the tiles under it are closer to each other (item 12), so the gaps get smaller with every level inside; the Stack around the groups keeps the distance between them',
   render: () => (
     <div style={{ width: 360, maxWidth: '100%' }}>
       <Stack relation="section">

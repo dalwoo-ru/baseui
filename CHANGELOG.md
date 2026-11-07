@@ -1,5 +1,9 @@
 # Changelog
 
+## Group: the heading is farther from the content than the blocks under it are from each other (shared; changes the default of Group)
+
+- **`Group` puts its heading 16px (`related`) from the content by default** (it was 8px, `tight`; `titleGap="tight"` still gives 8). The blocks under a heading are one collection and stand closer to each other than to the heading (the tiles at `item` 12, `tight` 8 or `hair` 4): the gaps get smaller with every level of nesting. The default `Spacing`, the usage of Group, the docs of `titleGap` and the Relation example say it. `Group` is used by no product yet, only by the example.
+
 ## Examples: closer tiles, a gap of 5 in the Grid, a bigger inside in the Spacing balance
 
 - The Relation example of Stack has its tiles at `item` (12px), not `related` (16px): the tiles are the items of one collection. The gap control of the Grid story offers 5 (20px) too. In the Spacing balance the correct example has 12px inside and 24 between (it was 4 and 24).

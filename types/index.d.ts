@@ -1354,8 +1354,8 @@ export interface GroupProps {
    */
   titleAs?: ElementType;
   /**
-   * The distance between the heading and the content: 8px (tight) or 16px (related)
-   * @default 'tight'
+   * The distance between the heading and the content: 16px (related) or 8px (tight). The blocks inside the content stand closer to each other than this (item 12, tight 8, hair 4)
+   * @default 'related'
    */
   titleGap?: 'tight' | 'related';
   /**
