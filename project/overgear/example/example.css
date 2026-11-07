@@ -4,7 +4,7 @@
 body { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :root { --og-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }   /* the plain bottom bar of the tabs: 56 and the safe area under it */
-.og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--bui-page-pad); }
+.og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--bui-layout-margin); }
 .og { --og-header-h: 72px; }
 .og-header { position: sticky; top: 0; z-index: var(--bui-z-index-30); background: var(--bui-background-primary); }
 .og-top { display: flex; align-items: center; gap: var(--bui-rel-hair); padding-block: var(--bui-spacing-3); }
@@ -96,7 +96,7 @@ a { color: inherit; }
 .og-table-wrap { overflow-x: auto; }
 .og-qty { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--bui-z-index-30); }
-.og--mobile .og-wrap { padding-inline: var(--bui-page-pad); }
+.og--mobile .og-wrap { padding-inline: var(--bui-layout-margin); }
 .og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
 .og--mobile .og-page--tight { padding-top: var(--bui-spacing-1); }
 .og--mobile .og-offer-top { gap: var(--bui-rel-item); }   /* on a phone the row is close to the bar over it and to the title under it */
@@ -166,7 +166,7 @@ a { color: inherit; }
 .og-gchip { position: relative; display: block; height: 76px; overflow: hidden; border-radius: var(--bui-card-radius, var(--bui-radius-3xl)); }   /* the chip fills its card (padding 0), so it has the radius of the card, whatever size the card is */
 .og-gchip__name { position: absolute; top: var(--bui-spacing-3); left: var(--bui-spacing-3); right: 40%; z-index: 1; font: var(--bui-font-weight-semibold) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); text-align: start; }
 .og-gchip__art { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; height: 100%; object-fit: cover; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
-.og-wrap { --og-pad: var(--bui-spacing-6); --bui-page-pad: var(--og-pad); }
+.og-wrap { --og-pad: var(--bui-spacing-6); --bui-layout-margin: var(--og-pad); }
 .og--mobile .og-wrap { --og-pad: var(--bui-spacing-4); }
 /* a product that is a 3D object stands on the color of its game */
 
@@ -709,7 +709,7 @@ a { color: inherit; }
 .og-cursign { display: inline-grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; border-radius: var(--bui-radius-full); background: var(--bui-background-tertiary); color: var(--bui-text-and-icon-primary); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); font-weight: 700; line-height: 1; }
 
 /* the line under the title of an offer (the Trustpilot widget, the completed count) is one line, as on a desktop: on a phone it scrolls sideways, out to the edge of the screen, and never wraps */
-.og--mobile .og-offer-meta { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline-end: calc(var(--bui-page-pad) * -1); padding-inline-end: var(--bui-page-pad); }
+.og--mobile .og-offer-meta { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline-end: calc(var(--bui-layout-margin) * -1); padding-inline-end: var(--bui-layout-margin); }
 .og--mobile .og-offer-meta::-webkit-scrollbar { display: none; }
 .og--mobile .og-offer-meta > * { flex: none; }
 

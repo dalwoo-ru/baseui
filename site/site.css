@@ -15,16 +15,17 @@ code {
   background: var(--bui-background-secondary);
 }
 
-:root { --bar-h: var(--bui-layout-header-height); }
+:root { --site-header-height: 64px; --site-sidebar-width: 280px; --site-settings-width: 280px; --site-content-max-width: 1040px; --site-mobile-preview-width: 360px; }   /* the frame of this site: not tokens of the system */
+:root { --bar-h: var(--site-header-height); }
 .shell { min-height: 100vh; }
-.body { display: grid; grid-template-columns: var(--bui-layout-sidebar-width) minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
-.body--settings { grid-template-columns: var(--bui-layout-sidebar-width) minmax(0, 1fr) var(--bui-layout-settings-width); }
+.body { display: grid; grid-template-columns: var(--site-sidebar-width) minmax(0, 1fr); min-height: calc(100vh - var(--bar-h)); }
+.body--settings { grid-template-columns: var(--site-sidebar-width) minmax(0, 1fr) var(--site-settings-width); }
 .settings { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: hidden; box-sizing: border-box; border-left: 1px solid var(--bui-border-primary); background: var(--bui-background-primary); }
 .settings .controls, .settings-sheet .controls { border: 0; border-radius: 0; padding: 0; background: none; }
 .settings-fab { display: none; }
 
 /* top bar: logo on the left, width and theme on the right, across the whole window */
-.appbar { position: sticky; top: 0; z-index: var(--bui-z-index-10); box-sizing: border-box; height: var(--bar-h); display: flex; align-items: center; gap: var(--bui-spacing-3); padding: 0 var(--bui-layout-margin-desktop); background: var(--bui-background-primary); border-bottom: 1px solid var(--bui-border-primary); }
+.appbar { position: sticky; top: 0; z-index: var(--bui-z-index-10); box-sizing: border-box; height: var(--bar-h); display: flex; align-items: center; gap: var(--bui-spacing-3); padding: 0 var(--bui-layout-margin); background: var(--bui-background-primary); border-bottom: 1px solid var(--bui-border-primary); }
 .appbar-end { margin-left: auto; display: flex; align-items: center; gap: var(--bui-spacing-3); }
 .menu-btn { display: none; }
 
@@ -45,7 +46,7 @@ code {
 
 /* main */
 main { min-width: 0; }
-.page { max-width: var(--bui-layout-content-max-width); margin: 0 auto; padding: var(--bui-spacing-12) var(--bui-spacing-8) var(--bui-spacing-16); }
+.page { max-width: var(--site-content-max-width); margin: 0 auto; padding: var(--bui-spacing-12) var(--bui-spacing-8) var(--bui-spacing-16); }
 .eyebrow {
   font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); text-transform: uppercase; letter-spacing: .08em;
   color: var(--bui-text-and-icon-secondary);
@@ -119,13 +120,13 @@ code.type { white-space: pre-wrap; word-break: break-word; color: var(--bui-text
 @media (max-width: 767px) {
   .body { display: block; }
   .side { display: none; }
-  .appbar { padding: 0 var(--bui-layout-margin-mobile); }
+  .appbar { padding: 0 var(--bui-layout-margin); }
   .menu-btn { display: inline-flex; }
   .view-control { display: none; }
   .body--settings { display: block; }
   .settings { display: none; }
-  .settings-fab { display: inline-flex; position: fixed; right: var(--bui-layout-margin-mobile); bottom: var(--bui-layout-margin-mobile); z-index: 15; box-shadow: var(--bui-shadow-lg); }
-  .page { padding: var(--bui-spacing-6) var(--bui-layout-margin-mobile) var(--bui-spacing-12); }
+  .settings-fab { display: inline-flex; position: fixed; right: var(--bui-layout-margin); bottom: var(--bui-layout-margin); z-index: 15; box-shadow: var(--bui-shadow-lg); }
+  .page { padding: var(--bui-spacing-6) var(--bui-layout-margin) var(--bui-spacing-12); }
   h1 { font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); }
 }
 
@@ -188,7 +189,7 @@ code.val { background: none; padding: 0; color: var(--bui-text-and-icon-secondar
 
 /* Mobile preview: the whole content block becomes a 360px column */
 main[data-viewport="mobile"] { background: var(--bui-background-secondary); padding-top: var(--bui-spacing-4); }
-main[data-viewport="mobile"] .page { max-width: var(--bui-layout-mobile-preview-width); min-height: calc(100vh - var(--bar-h) - var(--bui-spacing-4)); border-radius: var(--bui-radius-3xl) var(--bui-radius-3xl) 0 0; background: var(--bui-background-primary); padding: var(--bui-spacing-6) var(--bui-layout-margin-mobile) var(--bui-spacing-12); }
+main[data-viewport="mobile"] .page { max-width: var(--site-mobile-preview-width); min-height: calc(100vh - var(--bar-h) - var(--bui-spacing-4)); border-radius: var(--bui-radius-3xl) var(--bui-radius-3xl) 0 0; background: var(--bui-background-primary); padding: var(--bui-spacing-6) var(--bui-layout-margin) var(--bui-spacing-12); }
 main[data-viewport="mobile"] .page > h1 { font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); }
 
 .tok-pair { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); }
@@ -207,9 +208,9 @@ main[data-viewport="mobile"] .page > h1 { font: var(--bui-font-weight-bold) var(
 
 /* Theme: floating panels and glass (data-floating, data-glass on <html>) */
 /* the header floats 12px from the top; the columns start 12px below it, on the same z-index so their shadows do not cover each other */
-html[data-floating="on"] { --bar-h: calc(var(--bui-layout-header-height) + var(--bui-spacing-3) + var(--bui-spacing-3)); }
+html[data-floating="on"] { --bar-h: calc(var(--site-header-height) + var(--bui-spacing-3) + var(--bui-spacing-3)); }
 html[data-floating="on"] :is(.appbar, .side, .settings) { z-index: var(--bui-z-index-10); }
-html[data-floating="on"] .appbar { top: var(--bui-spacing-3); height: var(--bui-layout-header-height); margin: var(--bui-spacing-3) var(--bui-spacing-3) 0; border: 0; border-radius: var(--bui-radius-3xl); background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-md); }
+html[data-floating="on"] .appbar { top: var(--bui-spacing-3); height: var(--site-header-height); margin: var(--bui-spacing-3) var(--bui-spacing-3) 0; border: 0; border-radius: var(--bui-radius-3xl); background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-md); }
 html[data-floating="on"] .side { top: var(--bar-h); height: calc(100vh - var(--bar-h) - var(--bui-spacing-3)); margin: 0 0 var(--bui-spacing-3) var(--bui-spacing-3); border: 0; border-radius: var(--bui-radius-3xl); background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-md); }
 html[data-floating="on"] .settings { top: var(--bar-h); height: calc(100vh - var(--bar-h) - var(--bui-spacing-3)); margin: 0 var(--bui-spacing-3) var(--bui-spacing-3) 0; border: 0; border-radius: var(--bui-radius-3xl); background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-md); }
 /* the same glass as the panels of the components (src/components.css, Glass) */
@@ -218,8 +219,8 @@ html[data-glass="on"] :is(.appbar, .side, .settings) { background: color-mix(in 
 .controls-reset { margin-top: var(--bui-spacing-4); }
 
 /* floating: the columns keep their width, their 12px margin comes on top of it */
-html[data-floating="on"] .body { grid-template-columns: calc(var(--bui-layout-sidebar-width) + var(--bui-spacing-3)) minmax(0, 1fr); }
-html[data-floating="on"] .body--settings { grid-template-columns: calc(var(--bui-layout-sidebar-width) + var(--bui-spacing-3)) minmax(0, 1fr) calc(var(--bui-layout-settings-width) + var(--bui-spacing-3)); }
+html[data-floating="on"] .body { grid-template-columns: calc(var(--site-sidebar-width) + var(--bui-spacing-3)) minmax(0, 1fr); }
+html[data-floating="on"] .body--settings { grid-template-columns: calc(var(--site-sidebar-width) + var(--bui-spacing-3)) minmax(0, 1fr) calc(var(--site-settings-width) + var(--bui-spacing-3)); }
 
 /* mobile preview with floating panels: the gray reaches the whole page, behind the header and the columns and above the header too (the header margin collapses into the body) */
 html[data-floating="on"]:has(main[data-viewport="mobile"]) body { background: var(--bui-background-secondary); }

@@ -13,6 +13,8 @@ export function loadTokens() {
 }
 
 function parse(css) {
+  // the values a token takes from md up (`@media (width >= 768px) { :root { --bui-x: ... } }`)
+  const fromMd = Object.fromEntries([...(css.match(/@media\s*\(\s*(?:min-width:\s*768px|width\s*>=\s*768px)\s*\)\s*\{\s*:root\s*\{[^}]*\}/g) || []).join('').matchAll(/--bui-([\w-]+):\s*([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
   css = css.replace(/@font-face\{[^}]*\}/g, '').replace(/@(?:media|supports)[^{]*\{[^{}]*\{[^}]*\}\s*\}/g, '');
   const parts = css.split(/\/\*\s*-{5,}\s*(.+?)\s*-{5,}\s*\*\/|\/\*\s*(Typography)\s*\*\//);
   const sections = [];
@@ -56,7 +58,7 @@ function parse(css) {
     // a token set again for another mode (motion off) is listed once, with its first value
     const seen = new Set();
     const tokens = blocks.flatMap((b) => groupsOf(b.body).flatMap((g) => g.tokens)).filter((t) => !seen.has(t.name) && seen.add(t.name));
-    return { title, themed: false, groups: [{ title: '', tokens }] };
+    return { title, themed: false, fromMd, groups: [{ title: '', tokens }] };
   });
 }
 

@@ -266,16 +266,10 @@
 /* Page and container geometry. The breakpoints are Tailwind's; media queries cannot read variables, so they are written out in CSS: below md (767px) is mobile, below md (767px) a dialog or a list is a sheet. */
 :root {
   /* Margins */
-  --bui-layout-margin-mobile: 20px;
-  --bui-layout-margin-desktop: 24px;
+  --bui-layout-margin: 16px;
 
   /* Sizes */
-  --bui-layout-header-height: 64px;
-  --bui-layout-sidebar-width: 280px;
-  --bui-layout-settings-width: 280px;
-  --bui-layout-content-max-width: 1040px;
   --bui-layout-dialog-width: 520px;
-  --bui-layout-mobile-preview-width: 360px;
 
   /* Breakpoints (Tailwind's) */
   --bui-breakpoint-sm: 640px;
@@ -284,6 +278,10 @@
   --bui-breakpoint-xl: 1280px;
   --bui-breakpoint-2xl: 1536px;
 
+}
+/* The margin is one token, mobile first as Tailwind's container padding: 16px, and 24px from md. A sheet or a dialog of a phone and the page of a phone take the first, wide screens the second. */
+@media (width >= 768px) {
+  :root { --bui-layout-margin: 24px; }
 }
 
 /* ---------- Radius ---------- */

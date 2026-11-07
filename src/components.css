@@ -664,10 +664,10 @@
   display: flex;
 }
 .bui-dialog__header[data-header="close"] {
-  padding-left: var(--bui-layout-margin-mobile);
+  padding-left: var(--bui-layout-margin);
 }
 .bui-dialog__header[data-header="title-only"] {
-  padding-inline: var(--bui-layout-margin-mobile);
+  padding-inline: var(--bui-layout-margin);
 }
 .bui-dialog__title-block {
   min-width: 0;
@@ -734,7 +734,7 @@
   overscroll-behavior: contain;
   width: 100%;
   min-height: 0;
-  padding: 0 var(--bui-layout-margin-mobile) var(--bui-layout-margin-mobile);
+  padding: 0 var(--bui-layout-margin) var(--bui-layout-margin);
   background-color: var(--bui-background-primary);
   color: var(--bui-text-and-icon-primary);
   font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
@@ -742,7 +742,7 @@
   overflow-y: auto;
 }
 .bui-dialog__content[data-without-header] {
-  padding-top: var(--bui-layout-margin-mobile);
+  padding-top: var(--bui-layout-margin);
 }
 .bui-dialog__popup[data-height="viewport"] .bui-dialog__content {
   flex: auto;
@@ -750,7 +750,7 @@
 .bui-dialog__actions {
   box-sizing: border-box;
   width: 100%;
-  padding: 0 var(--bui-layout-margin-mobile) var(--bui-layout-margin-mobile);
+  padding: 0 var(--bui-layout-margin) var(--bui-layout-margin);
   gap: var(--bui-spacing-3);
   background-color: var(--bui-background-primary);
   flex-direction: column;
@@ -834,30 +834,30 @@
 }
 @media (width>=768px) {
   .bui-dialog__header[data-header="close"] {
-    padding-left: var(--bui-layout-margin-desktop);
+    padding-left: var(--bui-layout-margin);
   }
   .bui-dialog__header[data-header="title-only"] {
-    padding-inline: var(--bui-layout-margin-desktop);
+    padding-inline: var(--bui-layout-margin);
   }
   .bui-dialog__title-block {
     padding-top: var(--bui-spacing-5, var(--bui-spacing-5));
   }
   .bui-dialog__content {
-    padding-inline: var(--bui-layout-margin-desktop);
-    padding-bottom: var(--bui-layout-margin-desktop);
+    padding-inline: var(--bui-layout-margin);
+    padding-bottom: var(--bui-layout-margin);
   }
   .bui-dialog__content[data-without-header] {
-    padding-top: var(--bui-layout-margin-desktop);
+    padding-top: var(--bui-layout-margin);
     margin-top: 0;
   }
   .bui-dialog__actions {
-    padding: 0 var(--bui-layout-margin-desktop) var(--bui-layout-margin-desktop);
+    padding: 0 var(--bui-layout-margin) var(--bui-layout-margin);
   }
   .bui-dialog__close-button {
-    margin-right: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-2));
+    margin-right: calc(var(--bui-layout-margin) - var(--bui-spacing-2));
   }
   .bui-dialog__icon-button:first-child:not(.bui-dialog__close-button) {
-    margin-left: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-2));
+    margin-left: calc(var(--bui-layout-margin) - var(--bui-spacing-2));
   }
 }
 .bui-dialog__backdrop {
@@ -905,10 +905,10 @@
   }
 }
 .bui-dialog__close-button {
-  margin-right: calc(var(--bui-layout-margin-mobile) - var(--bui-spacing-2));
+  margin-right: calc(var(--bui-layout-margin) - var(--bui-spacing-2));
 }
 .bui-dialog__icon-button:first-child:not(.bui-dialog__close-button) {
-  margin-left: calc(var(--bui-layout-margin-mobile) - var(--bui-spacing-2));
+  margin-left: calc(var(--bui-layout-margin) - var(--bui-spacing-2));
 }
 .bui-dialog__viewport {
   height: var(--dialog-visual-viewport-height, 100%);
@@ -921,7 +921,7 @@
 }
 @media (width>=768px) {
   .bui-dialog__close-button {
-    margin-right: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-2));
+    margin-right: calc(var(--bui-layout-margin) - var(--bui-spacing-2));
   }
   .bui-dialog__popup {
     width: var(--bui-layout-dialog-width);
@@ -933,7 +933,7 @@
 }
 @media (width>=768px) {
   .bui-dialog__icon-button {
-    margin-block: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-1) - var(--bui-spacing-2)) var(--bui-spacing-1);
+    margin-block: calc(var(--bui-layout-margin) - var(--bui-spacing-1) - var(--bui-spacing-2)) var(--bui-spacing-1);
   }
 }
 .bui-dialog__close-button svg path,
@@ -949,10 +949,10 @@
 /* the close button and the title: the middle of the glyph is the middle of the first line of the title (the box of the button stood 2px higher), and the edge of the glyph, not of its 24px box, stands on the edge of the content
    (the glyph is 12px in the middle of the box and its stroke is 2.5px: it begins 4.75px inside) */
 .bui-dialog__icon-button { margin-top: calc(var(--bui-spacing-2) + 2px); }
-.bui-dialog__close-button { margin-right: calc(var(--bui-layout-margin-mobile) - var(--bui-spacing-2) - 4.75px); }
+.bui-dialog__close-button { margin-right: calc(var(--bui-layout-margin) - var(--bui-spacing-2) - 4.75px); }
 @media (width>=768px) {
-  .bui-dialog__icon-button { margin-block-start: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-1) - var(--bui-spacing-2) + 2px); }
-  .bui-dialog__close-button { margin-right: calc(var(--bui-layout-margin-desktop) - var(--bui-spacing-2) - 4.75px); }
+  .bui-dialog__icon-button { margin-block-start: calc(var(--bui-layout-margin) - var(--bui-spacing-1) - var(--bui-spacing-2) + 2px); }
+  .bui-dialog__close-button { margin-right: calc(var(--bui-layout-margin) - var(--bui-spacing-2) - 4.75px); }
 }
 
 /* Dialog (sheet on small screens): 12px above a full-height sheet; the floating one has 12px on every side.
@@ -964,7 +964,7 @@
   /* room for the home indicator of a phone under the last control of the sheet */
   [data-slot="dialog-footer"] { padding-bottom: var(--bui-sheet-bottom); }
   [data-slot="dialog-content"]:not(:has(+ [data-slot="dialog-footer"])) { padding-bottom: var(--bui-sheet-bottom); }
-  .bui-dialog--floating [data-slot="dialog-footer"], .bui-dialog--floating [data-slot="dialog-content"] { padding-bottom: var(--bui-layout-margin-mobile); }
+  .bui-dialog--floating [data-slot="dialog-footer"], .bui-dialog--floating [data-slot="dialog-content"] { padding-bottom: var(--bui-layout-margin); }
   [data-slot="dialog"] { max-height: 100%; }
   [data-slot="dialog"][data-height="viewport"] { height: 100%; }
   .bui-dialog--floating { width: calc(100% - 2 * var(--bui-spacing-3)); margin: 0 var(--bui-spacing-3) calc(var(--bui-spacing-3) + env(safe-area-inset-bottom, 0px)); border-radius: var(--bui-radius-custom-28); max-height: calc(100% - var(--bui-spacing-3)); }
@@ -1177,8 +1177,7 @@
 .bui-section { box-sizing: border-box; width: 100%; margin-inline: auto; }
 /* the levels of relation between blocks (rule H3): 0 / 4 / 8 / 12 / 16 / 24 / 40; on a phone only the page padding is smaller */
 :root { --bui-sheet-bottom: calc(var(--bui-spacing-2) + max(var(--bui-spacing-2), env(safe-area-inset-bottom, 0px))); }   /* the room under the last button of a sheet or of a bar pinned to the bottom of a phone: the same for both, so a button does not jump between them */
-:root { --bui-rel-pair: 0px; --bui-rel-hair: var(--bui-spacing-1); --bui-rel-tight: var(--bui-spacing-2); --bui-rel-item: var(--bui-spacing-3); --bui-rel-related: var(--bui-spacing-4); --bui-rel-group: var(--bui-spacing-6); --bui-rel-section: var(--bui-spacing-10); --bui-page-pad: var(--bui-spacing-6); }
-@media (max-width: 767px) { :root { --bui-page-pad: var(--bui-spacing-4); } }
+:root { --bui-rel-pair: 0px; --bui-rel-hair: var(--bui-spacing-1); --bui-rel-tight: var(--bui-spacing-2); --bui-rel-item: var(--bui-spacing-3); --bui-rel-related: var(--bui-spacing-4); --bui-rel-group: var(--bui-spacing-6); --bui-rel-section: var(--bui-spacing-10); }
 /* A form: one gap (--bui-form-gap) between rows and between columns, so the distance is the same in both directions. The form is a container: its rows stack when it is narrow. */
 .bui-form { --bui-form-gap: var(--bui-spacing-4); display: flex; flex-direction: column; gap: var(--bui-form-gap); min-width: 0; container-type: inline-size; }
 .bui-form:has(> .bui-form__section) { gap: var(--bui-rel-group); }
@@ -1189,7 +1188,7 @@
 .bui-form__fields { display: flex; flex-direction: column; gap: var(--bui-form-gap, var(--bui-spacing-4)); min-width: 0; }
 .bui-group { display: flex; flex-direction: column; gap: var(--bui-rel-tight); min-width: 0; }
 .bui-group__title { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); color: var(--bui-text-and-icon-primary); }
-.bui-bleed { --bui-bleed: var(--bui-page-pad); margin-inline: calc(var(--bui-bleed) * -1); padding-inline: var(--bui-bleed); }
+.bui-bleed { --bui-bleed: var(--bui-layout-margin); margin-inline: calc(var(--bui-bleed) * -1); padding-inline: var(--bui-bleed); }
 .bui-bleed[data-scroll] { overflow-x: auto; scrollbar-width: none; }
 .bui-bleed[data-scroll]::-webkit-scrollbar { display: none; }
 
@@ -1441,14 +1440,14 @@
 
 /* ---------- Mobile navigation: Navbar, Bottom Bar ---------- */
 /* the navbar is pinned to the top of its screen (sticky: it stays in view while the page scrolls, and sits in the flow, as the bottom bar does at the bottom) */
-.bui-navbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--bui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-page-pad, var(--bui-spacing-4)); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); }
+.bui-navbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--bui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-layout-margin, var(--bui-spacing-4)); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); }
 .bui-navbar__side { display: flex; align-items: center; gap: var(--bui-spacing-1); }
 .bui-navbar__side--end { justify-content: flex-end; }
 /* the icon of the edge buttons stands on the margin of the content: the button (48px, icon 24px) reaches 12px past it */
 .bui-navbar:not(.bui-navbar--floating) .bui-navbar__side:not(.bui-navbar__side--end) > [data-slot="icon-button"]:first-child { margin-inline-start: calc(var(--bui-spacing-3) * -1); }
 .bui-navbar:not(.bui-navbar--floating) .bui-navbar__side--end > [data-slot="icon-button"]:last-child { margin-inline-end: calc(var(--bui-spacing-3) * -1); }
 /* the back arrow: its frame (the button) is moved, not the icon inside it, which stays in the middle of the button. The frame stands on the edge of the screen (0), so the arrow, drawn 5px inside the 24px icon, starts 17px from the edge, 1px right of the margin of the page */
-.bui-navbar:not(.bui-navbar--floating) .bui-navbar__side:not(.bui-navbar__side--end) > [data-slot="icon-button"]:first-child.bui-navbar__back { margin-inline-start: calc(var(--bui-page-pad, var(--bui-spacing-4)) * -1); }
+.bui-navbar:not(.bui-navbar--floating) .bui-navbar__side:not(.bui-navbar__side--end) > [data-slot="icon-button"]:first-child.bui-navbar__back { margin-inline-start: calc(var(--bui-layout-margin, var(--bui-spacing-4)) * -1); }
 .bui-navbar__heading { min-width: 0; text-align: center; }
 .bui-navbar__title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .bui-navbar__title { transition: opacity var(--bui-duration-200, 200ms) ease; }

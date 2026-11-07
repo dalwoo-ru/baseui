@@ -1,5 +1,10 @@
 # Changelog
 
+## One margin token: --bui-layout-margin, 16px and 24px from md (breaking for the names; shared)
+
+- **`--bui-layout-margin-mobile` (20px), `--bui-layout-margin-desktop` (24px) and `--bui-page-pad` (16px on a phone) are one token**, `--bui-layout-margin`: 16px, and 24px from md (768px), mobile first as the container padding of Tailwind. The pages, the navbar, `Bleed`, the sheets and the dialogs take it, so the margin of a phone is 16px everywhere (the sheets and dialogs of a phone were 20px). The old names are gone, with no alias.
+- **The sizes of the frame of the documentation are not tokens of the system**: the header height, the widths of the sidebar and of the settings column, the maximum width of the content and the width of the mobile preview moved into `site/site.css` (`--site-*`). `--bui-layout-dialog-width` stays. The Layout page of the docs shows the margin (16 / 24) and the dialog width.
+
 ## Two new relations: hair (4px) and item (12px)
 
 - **`--bui-rel-hair` (4px)** is a value next to its label or unit, the parts of one line (a rating, a count, a price and its unit); **`--bui-rel-item` (12px)** is the items of one collection (the rows of a list or a summary, the payment methods, the parts of a tile). Together with pair 0, tight 8, related 16, group 24 and section 40 there are seven relations; `Stack relation`, the docs of Spacing and the usage of Stack list them. Nothing changes for a page that does not use them.
