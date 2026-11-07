@@ -4,11 +4,11 @@
 body { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 :root { --og-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }   /* the plain bottom bar of the tabs: 56 and the safe area under it */
-.og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--bui-spacing-6); }
+.og-wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--bui-page-pad); }
 .og { --og-header-h: 72px; }
 .og-header { position: sticky; top: 0; z-index: var(--bui-z-index-30); background: var(--bui-background-primary); }
 .og-top { display: flex; align-items: center; gap: var(--bui-spacing-1); padding-block: var(--bui-spacing-3); }
-.og-brand { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); text-decoration: none; font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); flex: none; }
+.og-brand { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); text-decoration: none; font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); flex: none; }
 .og-brand__mark { width: 48px; height: 48px; border-radius: var(--bui-radius-2xl); display: grid; place-items: center; background: var(--bui-background-secondary); color: var(--bui-text-and-icon-primary); }
 .og-search { position: relative; flex: 1; max-width: 520px; min-width: 0; }
 /* the suggestions of the search: a dropdown under the field on a desktop, the body of a screen of its own on a phone */
@@ -32,7 +32,7 @@ a { color: inherit; }
 .og-searchscreen .og-sg__row { padding-inline: 0; }   /* the pictures start on the left margin of the screen, where the back button starts */
 .og-actions { display: flex; align-items: center; gap: var(--bui-spacing-1); margin-inline-start: auto; }
 .og-cats { padding-bottom: 0; }
-.og-page { display: flex; flex-direction: column; gap: var(--bui-spacing-10); padding-block: var(--bui-spacing-8) var(--bui-spacing-16); min-width: 0; }
+.og-page { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-block: var(--bui-spacing-8) var(--bui-spacing-16); min-width: 0; }
 .og-page { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-block: var(--bui-spacing-8) var(--bui-spacing-16); min-width: 0; }
 /* The gaps between blocks are the relation scale of baseui (--bui-rel-*), by how closely the blocks belong together; a page names the relation and has no gap of its own:
    pair 0 (a title and the line that describes it), hair 4 (inside an element), tight 8 (a heading and its content), related 16 (the cards of a stack, the default),
@@ -53,8 +53,8 @@ a { color: inherit; }
 .og-text { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-meta { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 .og-section { display: flex; flex-direction: column; gap: var(--bui-rel-related); }
-.og-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
-.og-hero { display: flex; flex-direction: column; gap: var(--bui-spacing-4); align-items: center; text-align: center; padding-top: var(--bui-spacing-2); }
+.og-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bui-rel-related); flex-wrap: wrap; }
+.og-hero { display: flex; flex-direction: column; gap: var(--bui-rel-related); align-items: center; text-align: center; padding-top: var(--bui-spacing-2); }
 .og-hero h1 { margin: 0; max-width: 20ch; font: var(--bui-font-weight-bold) var(--bui-header-3xl) / var(--bui-header-3xl--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); text-wrap: balance; }
 .og-hero__head { align-items: center; }
 @keyframes og-shine { 0% { transform: scale(1) rotate(0); filter: brightness(1); } 30% { transform: scale(1.3) rotate(-10deg); filter: brightness(1.5); } 55% { transform: scale(1.12) rotate(8deg); filter: brightness(1.2); } 100% { transform: scale(1) rotate(0); filter: brightness(1); } }
@@ -66,8 +66,8 @@ a { color: inherit; }
 .og-hero__ico.is-shine { animation-name: og-shine; }
 .og-hero__ico.is-spin { animation-name: og-spin; animation-duration: calc(var(--bui-duration-500) * 1.4); }
 .og-hero__ico.is-jump { animation-name: og-jump; animation-duration: calc(var(--bui-duration-500) * 1.3); }
-.og-grid { display: grid; gap: var(--bui-spacing-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--og-min, 220px)), 1fr)); }
-.og-grid--games { --og-min: 156px; gap: var(--bui-spacing-2); }
+.og-grid { display: grid; gap: var(--bui-rel-related); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--og-min, 220px)), 1fr)); }
+.og-grid--games { --og-min: 156px; gap: var(--bui-rel-tight); }
 .og-grid--cards { --og-min: 260px; }
 .og-grid--three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .og-split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--bui-spacing-8); align-items: start; }
@@ -77,7 +77,7 @@ a { color: inherit; }
 .og-art { aspect-ratio: 16 / 9; border-radius: var(--bui-radius-custom-14); display: grid; place-items: center; color: var(--bui-text-and-icon-primary); background: var(--bui-background-tertiary); }
 .og-art--lg { aspect-ratio: 4 / 3; border-radius: var(--bui-radius-3xl); }
 .og-bullets { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--bui-spacing-1); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-bullets li { display: flex; gap: var(--bui-spacing-2); align-items: flex-start; }
+.og-bullets li { display: flex; gap: var(--bui-rel-tight); align-items: flex-start; }
 .og-bullets svg { flex: none; margin-top: 2px; }
 .og-price { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og-price--lg { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-xl) / var(--bui-header-xl--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
@@ -86,17 +86,17 @@ a { color: inherit; }
 .og-step-n { width: 36px; height: 36px; border-radius: var(--bui-radius-full); display: grid; place-items: center; background: var(--bui-background-brand); color: var(--bui-extensions-text-and-icon-on-brand); font: var(--bui-font-weight-bold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-steps li { display: flex; flex-direction: column; }
 .og-steps li > * { flex: 1; display: flex; flex-direction: column; gap: var(--bui-rel-related); align-items: flex-start; }
-.og-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: var(--bui-spacing-4); overflow-x: auto; padding-bottom: var(--bui-spacing-2); scroll-snap-type: x proximity; }
+.og-scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, 1fr); gap: var(--bui-rel-related); overflow-x: auto; padding-bottom: var(--bui-spacing-2); scroll-snap-type: x proximity; }
 .og-scroller > * { scroll-snap-align: start; }
 .og-footer { padding-block: var(--bui-spacing-10); background: var(--bui-background-secondary); }
-.og--mobile .og-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
-.og-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
+.og--mobile .og-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
+.og-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-links a { text-decoration: none; color: var(--bui-text-and-icon-secondary); }
 .og-links a:hover { color: var(--bui-text-and-icon-primary); }
 .og-table-wrap { overflow-x: auto; }
-.og-qty { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-qty { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--bui-z-index-30); }
-.og--mobile .og-wrap { padding-inline: var(--bui-spacing-4); }
+.og--mobile .og-wrap { padding-inline: var(--bui-page-pad); }
 .og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
 .og--mobile .og-page--tight { padding-top: var(--bui-spacing-1); }
 .og--mobile .og-offer-top { gap: var(--bui-spacing-3); }   /* on a phone the row is close to the bar over it and to the title under it */
@@ -114,13 +114,13 @@ a { color: inherit; }
 }
 .og-grid > .bui-card, .og-scroller > .bui-card { height: 100%; }
 
-.og-cart { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-6); }
+.og-cart { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
 .og-cart__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--bui-spacing-3) var(--bui-spacing-4); align-items: start; }
 .og-cart__qty { grid-column: 1 / -1; max-width: 240px; }
 .og-promo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--bui-spacing-3); align-items: start; }
 .og-cats .bui-tab__line { background: transparent; }
 
-.og-login { display: flex; flex-direction: column; gap: var(--bui-spacing-6); }
+.og-login { display: flex; flex-direction: column; gap: var(--bui-rel-group); }
 .og-login__social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bui-spacing-3); }
 .og-login__code { display: flex; }
 .og-login__legal { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
@@ -159,10 +159,10 @@ a { color: inherit; }
 .og-art { position: relative; overflow: hidden; }
 
 /* the games block: two rows of light tiles of different widths that scroll sideways together, out to the edges of the page */
-.og-grows { display: flex; flex-direction: column; gap: var(--bui-spacing-2); width: max-content; }
-.og-grow { display: flex; gap: var(--bui-spacing-2); }
+.og-grows { display: flex; flex-direction: column; gap: var(--bui-rel-tight); width: max-content; }
+.og-grow { display: flex; gap: var(--bui-rel-tight); }
 /* the tiles of an audience with a family and the rest: one row of two levels, the group (a rectangle of its own) and the rest, a tile gap between them; the tiles have the widths they are drawn for, on a phone too */
-.og-tiles { display: flex; gap: var(--bui-spacing-2); width: max-content; }   /* the gap of the tiles: the group and the rest are 8px apart like any two tiles */
+.og-tiles { display: flex; gap: var(--bui-rel-tight); width: max-content; }   /* the gap of the tiles: the group and the rest are 8px apart like any two tiles */
 .og-gchip { position: relative; display: block; height: 76px; overflow: hidden; border-radius: var(--bui-card-radius, var(--bui-radius-3xl)); }   /* the chip fills its card (padding 0), so it has the radius of the card, whatever size the card is */
 .og-gchip__name { position: absolute; top: var(--bui-spacing-3); left: var(--bui-spacing-3); right: 40%; z-index: 1; font: var(--bui-font-weight-semibold) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); text-align: start; }
 .og-gchip__art { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; height: 100%; object-fit: cover; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 55%); mask-image: linear-gradient(to right, transparent, #000 55%); }
@@ -196,10 +196,10 @@ a { color: inherit; }
 @keyframes og-heart-off { 0% { transform: scale(1); } 40% { transform: scale(0.72); } 100% { transform: scale(1); } }
 
 /* the desktop header: 16px between the logo, the search and the icons, the search takes the width between them */
-.og:not(.og--mobile) .og-top { gap: var(--bui-spacing-4); }
+.og:not(.og--mobile) .og-top { gap: var(--bui-rel-related); }
 .og:not(.og--mobile) .og-search { max-width: none; }
 /* the catalog button and the search are one group, 8px apart; the group takes the width between the logo and the buttons, 16px from each */
-.og-find { display: flex; align-items: center; gap: var(--bui-spacing-2); flex: 1; min-width: 0; }
+.og-find { display: flex; align-items: center; gap: var(--bui-rel-tight); flex: 1; min-width: 0; }
 .og-find .og-search { flex: 1; }
 .og:not(.og--mobile) .og-actions { margin-inline-start: 0; }
 
@@ -235,7 +235,7 @@ a { color: inherit; }
 .og-footer .og-stack--lg { gap: var(--bui-rel-section); }
 .og--mobile .og-grid--three, .og--mobile .og-steps { gap: var(--bui-spacing-3); }
 
-.og-pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); }
+.og-pay { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bui-rel-related); }
 .og-pay img { display: block; height: 28px; width: auto; }
 
 .og-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bui-rel-section) var(--bui-rel-group); }
@@ -246,7 +246,7 @@ a { color: inherit; }
 .og-caption { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 .og-coins { border-radius: var(--bui-radius-3xl); }
 .og-coins__row { display: flex; align-items: center; gap: var(--bui-spacing-3); padding: var(--bui-spacing-4) var(--bui-spacing-5); min-height: 56px; }   /* a row as high as the promo code row under it */
-.og-coins__label { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); margin-inline-end: auto; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
+.og-coins__label { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); margin-inline-end: auto; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-coins__value { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-coupon { overflow: hidden; border-radius: var(--bui-radius-3xl); }   /* the radius of the item card and of the large button (the same in the checkout, the cart and the mini-cart) */
 .og-coupon .bui-list__row { padding-inline: var(--bui-spacing-5); min-height: 56px; }   /* as high as the large button of the page (56px) */   /* the fields at the sides as in the summary above; the whole row is the button */
@@ -257,7 +257,7 @@ a { color: inherit; }
 .og-footer__bottom { align-items: center; gap: var(--bui-rel-group); flex-wrap: wrap; }
 .og-footer__bottom .og-pay { justify-content: flex-end; gap: var(--bui-rel-group); }
 .og-footer__bottom .og-pay img { height: 24px; }
-.og-social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--bui-spacing-2); }
+.og-social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--bui-rel-tight); }
 .og-footer .og-links { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 
 /* desktop: a 14px name on the game chips, the picture grows a little on hover */
@@ -272,7 +272,7 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-about .og-h3 { font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og--mobile .og-about { gap: var(--bui-spacing-8); }
 .og--mobile .og-page--roomy { gap: var(--bui-rel-section); }
-.og-lead { display: flex; flex-direction: column; gap: var(--bui-spacing-10); }
+.og-lead { display: flex; flex-direction: column; gap: var(--bui-rel-section); }
 .og:not(.og--mobile) .og-lead { gap: var(--bui-spacing-12); }
 .og--mobile .og-lead { gap: var(--bui-spacing-8); }
 .og:not(.og--mobile) .og-page--roomy { gap: calc(var(--bui-spacing-20) + var(--bui-spacing-4)); }
@@ -284,7 +284,7 @@ a { color: inherit; }
 /* the hover is the one of a mouse only (a touch leaves no stuck state) and it has to beat the hover of the secondary button, which paints the button dark under a dark mark */
 @media (hover: hover) { .og-social [data-slot="icon-button"][data-variant]:hover:not(:disabled):not([data-disabled]) { background-color: var(--bui-text-and-icon-primary); } }
 /* on a phone the logo and the networks are one row too tight: 24px between them when they wrap */
-.og--mobile .og-footer__brand { row-gap: var(--bui-spacing-6); }
+.og--mobile .og-footer__brand { row-gap: var(--bui-rel-group); }
 
 .og-trust { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .og:not(.og--mobile) .og-trust--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bui-rel-related) var(--bui-rel-group); }   /* the promises of the offer: two columns on a desktop, one on a phone */
@@ -306,7 +306,7 @@ a { color: inherit; }
 /* the second row of the purchase card: the cart button stretched up to the heart */
 
 .og-stars { display: inline-flex; gap: var(--bui-spacing-1); color: var(--bui-extensions-text-and-icon-warning); }
-.og-arrows { display: flex; gap: var(--bui-spacing-2); }
+.og-arrows { display: flex; gap: var(--bui-rel-tight); }
 .og--mobile .og-arrows { display: none; }
 
 /* the hiring block: a heading, a text and a button, centered on a card */
@@ -351,7 +351,7 @@ a { color: inherit; }
 .og--mobile .og-head-row--top { font: var(--bui-font-weight-bold) var(--bui-header-base) / var(--bui-header-base--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og-head-row--top > .og-stack { padding-top: 4px; }   /* the title is 4px lower than the top of the picture on a desktop, 2px on a phone */
 .og--mobile .og-head-row--top > .og-stack { padding-top: 2px; }
-.og-slottitle { display: inline-flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--bui-spacing-2); }
+.og-slottitle { display: inline-flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--bui-rel-tight); }
 .og-slottitle__note { font-weight: 400; color: var(--bui-text-and-icon-secondary); }   /* the spots left: the size of the title, secondary and regular */
 .og-head-row--top > .og-art--square { margin-top: calc((1lh - 1cap) / 2); }
 .og:not(.og--mobile) .og-head-row--top > .og-art--square { margin-top: 0; }   /* on a desktop the picture starts at the top of the block, level with the card of the payment at the right */   /* the picture starts where the letters of the title start, not at its line box */
@@ -361,16 +361,16 @@ a { color: inherit; }
 /* the cashback tag sits at the right of the price */
 .og-pricerow { display: flex; align-items: center; gap: var(--bui-spacing-3); }
 .og-pricerow__wish { margin-inline-start: auto; flex: none; }
-.og--mobile .og-pricerow { gap: var(--bui-spacing-2); flex-wrap: wrap; }   /* the price, the cashback and the heart in one row of a phone */   /* the heart of the favorites stands in the top right corner of the block of the purchase */
+.og--mobile .og-pricerow { gap: var(--bui-rel-tight); flex-wrap: wrap; }   /* the price, the cashback and the heart in one row of a phone */   /* the heart of the favorites stands in the top right corner of the block of the purchase */
 
 /* the catalog of a game: quick links, then the groups of offers as blocks in columns (a heading, the kinds under it) */
-.og-quick { display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); }
+.og-quick { display: flex; flex-wrap: wrap; gap: var(--bui-rel-tight); }
 .og--mobile .og-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .og-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--bui-rel-section) var(--bui-rel-group); }
 .og-block { display: flex; flex-direction: column; gap: var(--bui-rel-related); min-width: 0; }
 .og-block__title { margin: 0; font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); font-weight: 600; }
 .og-block__title a { color: var(--bui-text-and-icon-primary); text-decoration: none; }
-.og-block__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
+.og-block__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-block__list a { color: var(--bui-text-and-icon-secondary); text-decoration: none; }
 .og-block a:hover { color: var(--bui-text-and-icon-primary); }
 .og-catalog__right.og-stack { gap: var(--bui-spacing-8); }
@@ -408,13 +408,13 @@ a { color: inherit; }
 .og-checkout__logo { display: inline-flex; }
 .og-checkout__support { margin-inline-start: auto; }   /* the support button is at the end of the top */
 /* the top of the checkout of a desktop: the button back and the logo in a row, a divider under it; the title is plain under the divider */
-.og-checkout__top { display: flex; align-items: center; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-4); }
+.og-checkout__top { display: flex; align-items: center; gap: var(--bui-rel-related); padding-block: var(--bui-spacing-4); }
 .og-checkout__head { padding-top: var(--bui-spacing-12); }
 .og--mobile .og-checkout__head { padding-top: var(--bui-spacing-1); }
 .og-order__title { padding: 0; }   /* lower than it was, and close to the blocks under it (the padding of .og-co is the rest) */
    /* 4px under the bar of the phone */
 .og-co__main { gap: var(--bui-spacing-12); }   /* the sections of the left column (the items, the payment method, the promo code) are further apart than the items are from each other */
-.og--mobile .og-co__main { gap: var(--bui-spacing-6); }   /* the sections of the checkout on a phone: 24px apart (a group), it was 32px */
+.og--mobile .og-co__main { gap: var(--bui-rel-group); }   /* the sections of the checkout on a phone: 24px apart (a group), it was 32px */
 .og-co__pay > .og-h2 { margin-bottom: var(--bui-spacing-2); }   /* the heading of the methods stands 24px from them */
 .og--mobile .og-co__pay > .og-h2 { margin-bottom: 0; }   /* on a phone 16px: a heading is at least 16 and at most 60% of its size from what it names */
 .og--mobile .og-checkout .og-co { padding-top: var(--bui-rel-related); }   /* the checkout: 16px between the title and the first card (it was 0) */
@@ -422,8 +422,8 @@ a { color: inherit; }
 .og-checkout__main { flex: 1; }
 .og-checkout .og-sticky { top: var(--bui-spacing-6); }   /* the checkout has no header that sticks: the summary stays 24px from the top, not under a header that is not there */
 .og-checkout__foot { padding-block: var(--bui-spacing-6); background: var(--bui-background-secondary); }
-.og-checkout__foot .og-row { align-items: center; gap: var(--bui-spacing-6); }
-.og-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--bui-spacing-2); }
+.og-checkout__foot .og-row { align-items: center; gap: var(--bui-rel-group); }
+.og-methods { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--bui-rel-tight); }
 /* a payment method: a radio in an outline; the chosen one has 2px in the selected color, the others the standard outline */
 .og-methodcard { position: relative; display: flex; align-items: center; padding: var(--bui-spacing-3) var(--bui-spacing-4); border: 1px solid var(--bui-border-primary); border-radius: var(--bui-radius-2xl); cursor: pointer; }
 .og-methodcard input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -468,9 +468,9 @@ a { color: inherit; }
 /* the balance: the money and the OG Coins side by side in the button of the header, and the card of the account tab of a phone */
 .og-amounts { display: inline-flex; align-items: center; line-height: 20px; gap: var(--bui-spacing-3); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }   /* regular, all in the color of the button: the money and the coins are one line */
 .og-amounts__coins { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); }
-.og-balance { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); }
+.og-balance { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-rel-related); }
 .og-balance__money, .og-balance__coin { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-base) / var(--bui-header-base--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
-.og-balance__coin { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-balance__coin { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 .og-balance__coin svg { width: 24px; height: 24px; }
 .og-balance__coins { align-items: flex-end; text-align: end; }
 
@@ -488,37 +488,37 @@ a { color: inherit; }
 
 /* ---- the orders after the purchase: the list, the page of an order, the result of a payment ---- */
 /* a card of the list: the picture, the info, the game, the seller, the price and Reorder in a row; on a phone the picture stands by the info and the rest in two rows under it */
-.og-ocard__row { display: grid; grid-template-columns: 56px minmax(0, 1.6fr) 150px 170px 100px auto; gap: var(--bui-spacing-4); align-items: center; }
+.og-ocard__row { display: grid; grid-template-columns: 56px minmax(0, 1.6fr) 150px 170px 100px auto; gap: var(--bui-rel-related); align-items: center; }
 .og-ocard__head { display: contents; }
 .og-ocard__pic { position: relative; width: 56px; height: 56px; border-radius: var(--bui-radius-lg); overflow: hidden; display: grid; place-items: center; background: var(--bui-background-tertiary); }
 .og-ocard__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .og-ocard__info { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .og-ocard__title { font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.og-ocard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2); }
+.og-ocard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-rel-tight); }
 .og-ocard__chip, .og-ocard__price { display: flex; flex-direction: column; gap: var(--bui-spacing-0-5, 2px); min-width: 0; }
 .og-ocard__chip > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-ocard__price strong { font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
-.og-seller { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); min-width: 0; }
+.og-seller { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); min-width: 0; }
 .og-seller__name { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .og--mobile .og-ocard__row { grid-template-columns: 1fr 1fr; }
 .og--mobile .og-ocard__head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--bui-spacing-3); }
 .og--mobile .og-ocard__pic { flex: none; }
 .og--mobile .og-ocard__row > .bui-button { width: 100%; }   /* the price and Reorder share the last row */
 /* the four filters of the orders on a desktop fill the row in equal parts (the sort as well) */
-.og-ofilters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bui-spacing-2); }
+.og-ofilters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--bui-rel-tight); }
 
 /* the states of a page are opened from a line of links at its end (the demo) */
 
 /* the result of a payment: a standalone page with a slim top bar and one block in the middle */
 .og-result { min-height: 100vh; display: flex; flex-direction: column; }
 .og-result > .og-wrap { width: 100%; box-sizing: border-box; }   /* the top is as wide as the checkout one */
-.og-result__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--bui-spacing-6); padding: var(--bui-spacing-8) var(--bui-spacing-4); }
-.og-result__block { display: flex; flex-direction: column; align-items: center; gap: var(--bui-spacing-4); width: min(540px, 100%); }
+.og-result__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--bui-rel-group); padding: var(--bui-spacing-8) var(--bui-spacing-4); }
+.og-result__block { display: flex; flex-direction: column; align-items: center; gap: var(--bui-rel-related); width: min(540px, 100%); }
 .og-result__block .bui-status { width: 100%; }
 .og-result__spin { position: relative; display: inline-grid; place-items: center; }
 .og-result__spin .bui-spinner { position: absolute; inset: -14px; margin: auto; }
 /* the page of an order */
-.og-order { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: var(--bui-spacing-6); align-items: start; }
+.og-order { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: var(--bui-rel-group); align-items: start; }
 .og-ostatus { overflow: hidden; }
 .og-ostatus__head { padding: var(--bui-spacing-4) var(--bui-spacing-8) var(--bui-spacing-6); align-items: center; text-align: center; }   /* no tint: the tracker, then the status and its words, centered */
 .og-ostatus__head .og-stack { align-items: center; }
@@ -527,42 +527,42 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-ostatus__foot .bui-button-group { justify-content: center; }
 .og-ostatus__foot { padding: var(--bui-spacing-5); }
 .og-ostatus__text { margin: 0; white-space: pre-wrap; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-ostatus__time { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
+.og-ostatus__time { margin: 0; display: flex; align-items: center; gap: var(--bui-rel-tight); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-ostatus__note { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-info { margin: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
-.og-info__row { display: flex; justify-content: space-between; gap: var(--bui-spacing-4); }
+.og-info__row { display: flex; justify-content: space-between; gap: var(--bui-rel-related); }
 .og-info__row dd { margin: 0; text-align: right; font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
-.og-chat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); max-height: 280px; overflow-y: auto; }
+.og-chat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); max-height: 280px; overflow-y: auto; }
 .og-chat__msg { display: flex; flex-direction: column; gap: var(--bui-spacing-0-5, 2px); max-width: 80%; padding: var(--bui-spacing-2) var(--bui-spacing-3); border-radius: var(--bui-radius-xl); background: var(--bui-background-tertiary); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-chat__msg--me { align-self: flex-end; background: var(--bui-extensions-background-light-accent); }
 .og-chat__msg--system { align-self: center; background: transparent; text-align: center; max-width: 100%; }
-.og-chat__form { display: grid; grid-template-columns: 1fr auto; gap: var(--bui-spacing-2); align-items: center; }
-.og-next { border: 1px dashed var(--bui-border-primary); display: flex; flex-direction: column; gap: var(--bui-spacing-4); }
-.og-next__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
+.og-chat__form { display: grid; grid-template-columns: 1fr auto; gap: var(--bui-rel-tight); align-items: center; }
+.og-next { border: 1px dashed var(--bui-border-primary); display: flex; flex-direction: column; gap: var(--bui-rel-related); }
+.og-next__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); }
 .og-next__list li { align-items: center; gap: var(--bui-spacing-3); }
 .og-next__list li { display: grid; grid-template-columns: 88px auto; justify-content: start; }
 .og-result__block .bui-status__text { white-space: pre-line; }
 
 /* the balance of the header: the card that opens on hover (the balance, the coins, the top-up, what the coins are) and the top-up with its bonus */
-.og-wallet .og-info { gap: var(--bui-spacing-2); }
+.og-wallet .og-info { gap: var(--bui-rel-tight); }
 .og-wallet .og-info dt, .og-wallet .og-info dd { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }   /* the name and the value of a row are one size */
 .og-wallet .og-info dd { font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-wallet__note { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }   /* what a coin is and the way to the loyalty program: 14px, secondary */
 .og-wallet__note p { margin: 0; }
 .og-wallet__note a { font: inherit; color: inherit; }
-.og-wallet { width: 280px; display: flex; flex-direction: column; gap: var(--bui-spacing-4); padding: var(--bui-spacing-1); }
+.og-wallet { width: 280px; display: flex; flex-direction: column; gap: var(--bui-rel-related); padding: var(--bui-spacing-1); }
 .og-wallet__coins { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); }
 .og-topup__bonus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bui-spacing-3); }
 .og-topup__coins { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); }
 .og-topup__brackets { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-spacing-3) var(--bui-spacing-5); }
-.og-topup__brackets li { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-topup__brackets li { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 .bui-button__label:has(> .og-amounts) { display: flex; align-items: center; }   /* the amounts are centered in the button: as an inline box they sat on the baseline of a taller line */
 .og-wallet-btn { box-shadow: inset 0 0 0 1px var(--bui-border-primary); }   /* the balance in the header has an outline, not a gray fill; it stands from the search as the catalog button does (the gap of the row) */
-.og-topup__box { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); box-sizing: border-box; height: 72px; padding: 0 var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); background: var(--bui-background-secondary); }   /* the bonus of the top-up: the coins on the left, the percent on the right */
+.og-topup__box { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-rel-related); box-sizing: border-box; height: 72px; padding: 0 var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); background: var(--bui-background-secondary); }   /* the bonus of the top-up: the coins on the left, the percent on the right */
 .og-topup__what { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
 .og-topup__rate { font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og-topup__rules { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
-.og-topup__chip { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-topup__chip { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 
 /* the mini-cart of a desktop slides in from the right and slides out to it; the scrim fades. The animation setting of the theme ([data-motion="off"]) stops them. */
 @keyframes og-drawer-in { from { transform: translateX(100%); } }
@@ -592,7 +592,7 @@ a { color: inherit; }
 .og-rankmenu .og-meta { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-avatarrank { position: relative; display: inline-flex; }
 .og-avatarrank__badge { position: absolute; right: -6px; bottom: -4px; display: inline-flex; }
-.og-rank__now { display: flex; align-items: center; gap: var(--bui-spacing-4); }
+.og-rank__now { display: flex; align-items: center; gap: var(--bui-rel-related); }
 .og-rank__goal { align-items: flex-end; }
 .og-rank__next { display: flex; align-items: center; gap: var(--bui-spacing-3); text-align: right; }
 .og-rank__nextname { align-items: flex-end; }
@@ -614,12 +614,12 @@ a { color: inherit; }
 .og-rank__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2) var(--bui-spacing-6); }   /* the two links under the button: text with an underline, on the left */
 
 .og-rank__how { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-ostatus__foot { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }
+.og-ostatus__foot { display: flex; flex-direction: column; gap: var(--bui-rel-tight); }
 /* the guarantee under the button of the offer: one green line with a shield */
-.og-guarantee { margin: 0; display: flex; align-items: center; justify-content: center; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-extensions-text-and-icon-success); }
+.og-guarantee { margin: 0; display: flex; align-items: center; justify-content: center; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-extensions-text-and-icon-success); }
 /* the two facts under the price, as on the real page: a clock, the value in bold, then what it is */
-.og-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
-.og-facts li { display: flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
+.og-facts li { display: flex; align-items: center; gap: var(--bui-rel-tight); }
 .og-facts svg { flex: none; }
 .og-facts b { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 /* the payment logos under the button of the offer: one row, smaller than in the footer */
@@ -629,26 +629,26 @@ a { color: inherit; }
 
 /* the offer page, in the order of the real pages: the head and the lead, the wins, the steps, why Overgear, reviews, more offers, the custom offer, the texts; the purchase card on the right has the picture with the options on it */
 .og-wins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-3); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-wins li { display: flex; gap: var(--bui-spacing-2); align-items: flex-start; }
+.og-wins li { display: flex; gap: var(--bui-rel-tight); align-items: flex-start; }
 .og-wins svg { flex: none; margin-top: 2px; }
 /* the reviews: the avatar at the left, and the background only under the text (the nick, the rating, the text) */
 .og-reviewlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
 .og-review { display: block; }
 .og-review__head { display: flex; align-items: center; gap: var(--bui-spacing-3); }   /* the avatar is inside the card, before the name and the stars */
 .og-review__head > [data-slot="avatar"], .og-review__head > .bui-avatar { flex: none; }
-.og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-extensions-background-surface); }   /* the card of a review is the surface, the avatar in it the usual secondary */
+.og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-extensions-background-surface); }   /* the card of a review is the surface, the avatar in it the usual secondary */
 .og-review__name { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-stars { display: inline-flex; gap: 2px; color: var(--bui-extensions-text-and-icon-info, var(--bui-text-and-icon-primary)); }
-.og-custom { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bui-spacing-4); }   /* the words, then the button: both start at the left edge */
+.og-custom { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bui-rel-related); }   /* the words, then the button: both start at the left edge */
 .og-custom__act { align-items: flex-start; }
-.og:not(.og--mobile) .og-custom__act { flex-direction: row; align-items: center; gap: var(--bui-spacing-4); }   /* on a desktop the note about the reply is at the right of the button */
+.og:not(.og--mobile) .og-custom__act { flex-direction: row; align-items: center; gap: var(--bui-rel-related); }   /* on a desktop the note about the reply is at the right of the button */
 .og-custom__reply { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); }
 .og-custom__reply b { color: var(--bui-text-and-icon-primary); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 /* the selling points of the offer, between the head and the form: separate tags on a surface, each as wide as its text; on a phone the row (inside a Bleed) scrolls sideways */
-.og-usp { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-spacing-2); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-wishlink { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); padding: 0; border: 0; background: none; cursor: pointer; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }   /* the heart and the words: a link of the row of information, in its type */
+.og-usp { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--bui-rel-tight); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
+.og-wishlink { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); padding: 0; border: 0; background: none; cursor: pointer; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }   /* the heart and the words: a link of the row of information, in its type */
 .og-wishlink:hover span { text-decoration: underline; }
-.og-offer-meta { gap: var(--bui-spacing-2); padding-top: 4px; }   /* 4px lower than the title block would put it */   /* the dots between the facts sit 8 from each of them */
+.og-offer-meta { gap: var(--bui-rel-tight); padding-top: 4px; }   /* 4px lower than the title block would put it */   /* the dots between the facts sit 8 from each of them */
 .og-dot { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 .og-wishlink:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); outline-offset: 2px; border-radius: var(--bui-radius-sm); }
 .og--mobile .og-usp { flex-wrap: nowrap; width: max-content; }
@@ -660,7 +660,7 @@ a { color: inherit; }
 /* the subscriptions side by side on a desktop; the status "Subscribed" looks like a button: a light green background and a filled green icon (it is not pressed) */
 .og-subs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--bui-spacing-3); align-items: stretch; }
 .og--mobile .og-subs-grid { grid-template-columns: minmax(0, 1fr); }
-.og-subscribed { display: flex; align-items: center; justify-content: center; gap: var(--bui-spacing-2); min-height: 56px; padding-inline: var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); background: var(--bui-background-secondary); color: var(--bui-text-and-icon-primary); font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.og-subscribed { display: flex; align-items: center; justify-content: center; gap: var(--bui-rel-tight); min-height: 56px; padding-inline: var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); background: var(--bui-background-secondary); color: var(--bui-text-and-icon-primary); font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-subscribed svg { color: var(--bui-extensions-text-and-icon-success); }
 /* the card of a subscription fills the height of its row, and its button is always at the bottom, so the two buttons stand on one line */
 .og-subs-grid > .bui-card { display: flex; flex-direction: column; }
@@ -680,10 +680,10 @@ a { color: inherit; }
 /* the offers at the bottom of an offer page: bigger cards (the narrowest 280px, four in a row on a desktop) */
 
 /* the payment history: the filters in a row, the amount and the state of a transaction */
-.og-txfilters { display: flex; align-items: center; gap: var(--bui-spacing-6); flex-wrap: wrap; }
+.og-txfilters { display: flex; align-items: center; gap: var(--bui-rel-group); flex-wrap: wrap; }
 .og-txfilters > :first-child { width: min(100%, 328px); }
 .og--mobile .og-txfilters { flex-direction: column; align-items: stretch; gap: var(--bui-spacing-3); }
-.og-tx { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); }
+.og-tx { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-rel-related); }
 .og-tx__main { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .og-tx__title { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); overflow-wrap: anywhere; }
 .og-tx__link { text-decoration: none; }   /* the title is a link to the order, but it reads as a title: the color of the text */
@@ -760,7 +760,7 @@ a { color: inherit; }
 .og-ostatus__done-dot { width: 56px; height: 56px; border-radius: var(--bui-radius-full); display: grid; place-items: center; background: var(--bui-extensions-background-light-success); color: var(--bui-extensions-text-and-icon-success); }
 .og-ostatus__review { align-items: center; }
 
-.og-bullets--body { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); gap: var(--bui-spacing-2); }   /* a list of the points of a block of the order page: 16, the color of the text */
+.og-bullets--body { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); gap: var(--bui-rel-tight); }   /* a list of the points of a block of the order page: 16, the color of the text */
 
 /* the page of an order on a desktop: the status, the delivery details and the info of the order on the left, the Discord panel and the chat on the right */
 /* the buttons of a block of the status: the main one on a whole row, the others two to a row (a lone one on a row takes the whole row) */
@@ -768,7 +768,7 @@ a { color: inherit; }
 .og-ostatus__foot .bui-button-group > :first-child, .og-ostatus__foot .bui-button-group > :last-child:nth-child(even) { grid-column: 1 / -1; }
 
 /* the sale: the price before it is crossed out and quiet (the card is a baseui part), the line of the offer page has the percent, the old price and the saving, the lines of the cart and the summary have the old price and the discount */
-.og-sale { margin: 0; display: flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: wrap; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.og-sale { margin: 0; display: flex; align-items: center; gap: var(--bui-rel-tight); flex-wrap: wrap; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-sale s, .og-line__was { color: var(--bui-text-and-icon-secondary); }
 .og-sale > s, .og-sale__save { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
