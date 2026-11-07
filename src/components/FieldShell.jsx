@@ -14,6 +14,7 @@ import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
 export function FieldShell({
   variant = 'filled',
   size: sizeProp,
+  text,
   control = 'text',
   label,
   labelId,
@@ -61,6 +62,7 @@ export function FieldShell({
       data-slot="textinput"
       data-variant={variant}
       data-size={size}
+      data-text={text}
       className={cx(
         'bui-field',
         `bui-field__${variant}`,

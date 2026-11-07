@@ -212,8 +212,6 @@ a { color: inherit; }
 .og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) auto minmax(0, 1fr); gap: var(--bui-spacing-8); align-items: start; }
 .og-catalog > .bui-divider { align-self: stretch; height: auto; }
 .og-catalog__title { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
-/* the search is smaller (the small field) with the text of 16px */
-.og-catalog__search .bui-input, .og-catalog__search .bui-field__label { font-size: 16px; }
 .og-catalog__games { max-height: calc(100vh - 280px); }   /* a bui-list-scroll box: the text stands on the edge of the column and the highlight reaches out and is not cut */
 .og--mobile .og-catalog__games { max-height: none; overflow: visible; }   /* on a phone the list is the page: it scrolls with it */
 
@@ -331,7 +329,6 @@ a { color: inherit; }
 /* the account and the pages behind it have the navbar with back on a phone, so the breadcrumbs are not drawn there (they stay on a desktop) */
 .og--mobile .og-page--bar .bui-breadcrumbs { display: none; }
 .og--mobile .og-catalog__left .bui-control-row { --row-text: 14px; }   /* the text of the search is the text of the search of the header */
-.og--mobile .og-catalog__search .bui-input, .og--mobile .og-catalog__search .bui-field__label { font-size: 14px; }
 
 /* the chips of the subcategories and the sorting chip are one row: the chips scroll, the sorting stays at the right end; on a phone the sorting goes under them */
 .og-chiprow { display: flex; align-items: center; gap: var(--bui-rel-related); }
@@ -377,7 +374,6 @@ a { color: inherit; }
 
 /* desktop header: the Catalog and Log in buttons and the search have 16px text (a phone keeps its sizes) */
 .og:not(.og--mobile) .og-header .bui-button[data-text] { font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
-.og:not(.og--mobile) .og-header .og-search .bui-input, .og:not(.og--mobile) .og-header .og-search .bui-field__label { font-size: 16px; }
 
 /* the cart: the lines of an order, the summary, the side panel */
 .og-lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
@@ -524,7 +520,6 @@ a { color: inherit; }
 .og-ostatus__head .og-stack { align-items: center; }
 .og-ostatus__time { justify-content: center; }
 .og-ostatus__foot { align-items: stretch; text-align: center; }
-.og:not(.og--mobile) .og-ostatus__foot .bui-button-group { justify-content: center; }
 .og-ostatus__foot { padding: var(--bui-spacing-5); }
 .og-ostatus__text { margin: 0; white-space: pre-wrap; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-ostatus__time { margin: 0; display: flex; align-items: center; gap: var(--bui-rel-tight); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
@@ -763,9 +758,6 @@ a { color: inherit; }
 .og-bullets--body { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); gap: var(--bui-rel-tight); }   /* a list of the points of a block of the order page: 16, the color of the text */
 
 /* the page of an order on a desktop: the status, the delivery details and the info of the order on the left, the Discord panel and the chat on the right */
-/* the buttons of a block of the status: the main one on a whole row, the others two to a row (a lone one on a row takes the whole row) */
-.og-ostatus__foot .bui-button-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-.og-ostatus__foot .bui-button-group > :first-child, .og-ostatus__foot .bui-button-group > :last-child:nth-child(even) { grid-column: 1 / -1; }
 
 /* the sale: the price before it is crossed out and quiet (the card is a baseui part), the line of the offer page has the percent, the old price and the saving, the lines of the cart and the summary have the old price and the discount */
 .og-sale { margin: 0; display: flex; align-items: center; gap: var(--bui-rel-tight); flex-wrap: wrap; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }

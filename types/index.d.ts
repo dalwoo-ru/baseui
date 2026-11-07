@@ -495,6 +495,15 @@ export interface ButtonGroupProps {
    */
   size?: 'xsm' | 'sm' | 'md' | 'lg';
   /**
+   * Lays the buttons in a grid of this many equal columns, each button filling its cell, instead of a row; it holds on a phone too (it wins over `stackOnMobile`). A button left alone in the last row takes the whole row
+   */
+  columns?: number;
+  /**
+   * With `columns`: the first button takes a whole row (the main action over the rest, which stand in the columns)
+   * @default false
+   */
+  fullFirst?: boolean;
+  /**
    * Gap between the buttons in steps of 4px
    * @default 3
    */
@@ -3044,6 +3053,10 @@ export interface TextInputProps {
    * @default 'md'
    */
   size?: 'md' | 'sm';
+  /**
+   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow); with it the field keeps it, as a Button does with its own `text`
+   */
+  text?: '12' | '14' | '16' | '20';
   /**
    * Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)
    */

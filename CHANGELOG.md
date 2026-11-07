@@ -1,5 +1,11 @@
 # Changelog
 
+## TextInput `text` and ButtonGroup `columns`, from the first /improve of the system (optional props; the default is the old behavior; shared)
+
+- **`TextInput text="12|14|16|20"`**: the text size apart from the height (a 48px field with 16px text), as a Button has its own `text`. A field with a `text` keeps it in a `ControlRow` too. Without it nothing changes.
+- **`ButtonGroup columns={n}`** lays the buttons in a grid of n equal columns (each fills its cell; it holds on a phone and wins over `stackOnMobile`), **`fullFirst`** gives the first button a whole row (the main action over the rest), and a button left alone in the last row takes the whole row.
+- A project lost 7 rules of its own CSS for them: the text of its header search (`text="16"`), the grid of the actions of an order (`columns={2} fullFirst`; the geometry of one, two and three buttons is the same on a desktop and on a phone), and two overrides of the text of the catalog search that the `ControlRow` already did.
+
 ## The self-improvement loop: /improve
 
 - **A skill, `.claude/skills/improve`**, run on request (`/improve system`, `/improve <project>`): it gathers the signals, the connected data and context when there are some (else judgment and best practice), and answers with the problems and the possible solutions, each by priority (impact × confidence ÷ cost), for the person to choose. Nothing is changed before the choice, and nothing is stored: after a chosen change the same signal is run again and shown before and after.

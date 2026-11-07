@@ -452,6 +452,26 @@ describe('Card padding and Stack relation', () => {
     const b = render(<Stack relation="item"><span>a</span></Stack>);
     expect(b.container.firstChild.style.gap).toBe('var(--bui-rel-item)');
   });
+  test('ButtonGroup columns lays the buttons in a grid, the first can take a row, and a lone last one takes the whole row', () => {
+    const three = render(<ButtonGroup columns={2} fullFirst><button>a</button><button>b</button><button>c</button></ButtonGroup>).container.firstChild;
+    expect(three.getAttribute('data-columns')).toBe('2');
+    expect(three.hasAttribute('data-full-first')).toBe(true);
+    expect(three.hasAttribute('data-alone')).toBe(false);   // a, then b and c in a row
+    expect(three.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
+    const two = render(<ButtonGroup columns={2} fullFirst><button>a</button><button>b</button></ButtonGroup>).container.firstChild;
+    expect(two.hasAttribute('data-alone')).toBe(true);   // a, then b alone on its row
+    const odd = render(<ButtonGroup columns={2}><button>a</button><button>b</button><button>c</button></ButtonGroup>).container.firstChild;
+    expect(odd.hasAttribute('data-alone')).toBe(true);
+    const row = render(<ButtonGroup><button>a</button></ButtonGroup>).container.firstChild;
+    expect(row.hasAttribute('data-columns')).toBe(false);   // without columns nothing changes
+  });
+  test('TextInput text sets the text size apart from the height', () => {
+    const { container } = render(<TextInput label="Search" size="sm" text="16" />);
+    const field = container.querySelector('[data-slot="textinput"]');
+    expect(field.getAttribute('data-size')).toBe('sm');
+    expect(field.getAttribute('data-text')).toBe('16');
+    expect(render(<TextInput label="Search" />).container.querySelector('[data-slot="textinput"]').hasAttribute('data-text')).toBe(false);
+  });
   test('Group puts its heading farther from the content than the blocks under it are from each other', () => {
     const { container } = render(<Group title="Popular"><span>a</span></Group>);
     expect(container.firstChild.style.gap).toBe('var(--bui-rel-related)');

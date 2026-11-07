@@ -124,7 +124,7 @@ function StatusPanel({ order, now, actions, track, extra = [] }) {
       </div>
       {(extra.length > 0 || actions.length > 0) && (
         <div className="og-ostatus__foot">
-          <ButtonGroup orientation="horizontal" stackOnMobile>
+          <ButtonGroup columns={2} fullFirst>
             {extra.map((a) => <Button key={a.id} variant={a.variant} size="lg" label={a.label} disabled={a.disabled} onClick={a.run} data-test-id={a.testId} />)}
             {actions.map((a) => <Button key={a.id} variant={extra.length ? 'secondary' : a.variant} size="lg" label={a.label} disabled={a.disabled} onClick={a.run} data-test-id={`order-action-${a.id}`} />)}
           </ButtonGroup>

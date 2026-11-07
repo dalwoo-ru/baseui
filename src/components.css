@@ -2991,3 +2991,16 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-control-row .bui-field__icon svg,
 .bui-control-row .bui-field__action svg,
 .bui-control-row .bui-input__icon-button svg { width: var(--row-icon); height: var(--row-icon); }
+
+/* The buttons of a group in columns (ButtonGroup `columns`): a grid, the buttons fill their cells; wins over the stack of a phone */
+.bui-button-group[data-columns] { display: grid; align-items: stretch; }
+.bui-button-group[data-columns] > * { min-width: 0; }
+.bui-button-group[data-columns][data-full-first] > :first-child, .bui-button-group[data-columns][data-alone] > :last-child { grid-column: 1 / -1; }
+
+/* A field with a text size of its own (TextInput `text`): the text is apart from the height, and the field keeps it in a ControlRow too, as a Button keeps its own `text`. */
+.bui-field[data-text="12"] { --ft: var(--bui-text-xs); --ftl: var(--bui-text-xs--line-height); }
+.bui-field[data-text="14"] { --ft: var(--bui-text-sm); --ftl: var(--bui-text-sm--line-height); }
+.bui-field[data-text="16"] { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); }
+.bui-field[data-text="20"] { --ft: var(--bui-text-xl); --ftl: var(--bui-text-xl--line-height); }
+.bui-field[data-text] :is(.bui-input, .bui-input__affix) { font: var(--bui-font-weight-normal) var(--ft) / var(--ftl) var(--bui-typography-font-family); }
+.bui-field[data-text] .bui-field__label { font-size: var(--ft); }

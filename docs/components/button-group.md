@@ -25,6 +25,8 @@ The layout of the buttons of one decision: a row, or a column in which every but
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Horizontal is a row; vertical is a column and the buttons take the full width of the group |
 | `stackOnMobile` | `boolean` | `false` | A horizontal group becomes vertical below 768px (the mobile breakpoint), so the buttons of a dialog or a card are full width on a phone |
 | `size` | `'xsm' \| 'sm' \| 'md' \| 'lg'` | — | One tier for the buttons of the group: the same height, text size and icon size. A button with its own size keeps it |
+| `columns` | `number` | — | Lays the buttons in a grid of this many equal columns, each button filling its cell, instead of a row; it holds on a phone too (it wins over `stackOnMobile`). A button left alone in the last row takes the whole row |
+| `fullFirst` | `boolean` | `false` | With `columns`: the first button takes a whole row (the main action over the rest, which stand in the columns) |
 | `gap` | `number` | `3` | Gap between the buttons in steps of 4px |
 | `justify` | `'start' \| 'center' \| 'end' \| 'between'` | — | Horizontal only: where the buttons stand in the row |
 | `label` | `string` | — | The name of the group for a screen reader (aria-label), when the buttons alone do not say what they are for |
