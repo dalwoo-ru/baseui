@@ -450,17 +450,6 @@ describe('Card padding and Stack relation', () => {
     const { container } = render(<Stack relation="pair"><span>a</span><span>b</span></Stack>);
     expect(container.firstChild.style.gap).toBe('var(--bui-rel-pair)');
   });
-  test('Stack size sets the text size its relations follow', () => {
-    const { container } = render(<Stack relation="related" size="sm"><span>a</span></Stack>);
-    const el = container.firstChild;
-    expect(el.getAttribute('data-fs')).toBe('sm');
-    expect(el.style.getPropertyValue('--bui-fs')).toBe('var(--bui-text-sm)');
-    expect(el.style.fontSize).toBe('var(--bui-text-sm)');
-  });
-  test('without size a Stack takes the text size of its context', () => {
-    const { container } = render(<Stack relation="related"><span>a</span></Stack>);
-    expect(container.firstChild.hasAttribute('data-fs')).toBe(false);
-  });
 });
 
 describe('ProductCard points', () => {
