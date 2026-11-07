@@ -88,7 +88,7 @@ function GamesColumn({ active, onSelect }) {
   return (
     <div className="og-stack og-catalog__left">
       <ControlRow size="md">
-        <TextInput type="search" className="og-catalog__search" text={mobile ? '14' : '16'} label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
+        <TextInput type="search" className="og-catalog__search" textSize={mobile ? 14 : 16} label="Find a game" value={q} onChange={(e) => setQ(e.target.value)} />
         <Dropdown
           placement="bottom-end"
           label="Sort games"

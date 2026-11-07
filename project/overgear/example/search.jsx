@@ -88,7 +88,7 @@ function SearchDropdown({ query }) {
       {/* the page behind is dimmed while the dropdown is open; a click on it closes the dropdown (the pointer handler of the document) */}
       {open && <div className="og-scrim og-scrim--search" aria-hidden="true" onPointerDown={() => setOpen(false)} />}
       <TextInput
-        type="search" size="sm" text="16" label="Search" value={s.q} autoComplete="off"
+        type="search" size="sm" textSize={16} label="Search" value={s.q} autoComplete="off"
         role="combobox" aria-expanded={open} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
         onChange={(e) => { s.setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
@@ -117,7 +117,7 @@ function SearchScreen({ query, onClose }) {
         {/* the back button stands where the logo stood, in the same rectangle */}
         <IconButton variant="secondary" size="md" className="og-searchscreen__back" label="Close the search" icon={<Icon name="ArrowLeft" size={24} />} onClick={onClose} />
         <TextInput
-          type="search" size="sm" text="14" label="Search" value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
+          type="search" size="sm" textSize={14} label="Search" value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
           role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
           onChange={(e) => s.setQ(e.target.value)} onKeyDown={s.onKeyDown}
         />

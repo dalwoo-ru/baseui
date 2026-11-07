@@ -466,16 +466,16 @@ describe('Card padding and Stack relation', () => {
     const row = render(<ButtonGroup><button>a</button></ButtonGroup>).container.firstChild;
     expect(row.hasAttribute('data-columns')).toBe(false);   // without columns nothing changes
   });
-  test('TextInput text sets the text size apart from the height', () => {
-    const { container } = render(<TextInput label="Search" size="sm" text="16" />);
+  test('TextInput textSize sets the text size apart from the height', () => {
+    const { container } = render(<TextInput label="Search" size="sm" textSize={16} />);
     const field = container.querySelector('[data-slot="textinput"]');
     expect(field.getAttribute('data-size')).toBe('sm');
     expect(field.getAttribute('data-text')).toBe('16');
     expect(render(<TextInput label="Search" />).container.querySelector('[data-slot="textinput"]').hasAttribute('data-text')).toBe(false);
   });
-  test('every field of the text field family takes `text`, and the label is one step smaller than the text in CSS for all states', () => {
+  test('every field of the text field family takes `textSize`, and the label is one step smaller than the text in CSS for all states', () => {
     const opts = [{ value: 'a', label: 'A' }];
-    for (const [name, el] of Object.entries({ Selector: <Selector label="L" options={opts} text="16" />, Typeahead: <Typeahead label="L" options={opts} text="16" /> })) {
+    for (const [name, el] of Object.entries({ Selector: <Selector label="L" options={opts} textSize={16} />, Typeahead: <Typeahead label="L" options={opts} textSize={16} /> })) {
       expect([name, render(el).container.querySelector('[data-slot]')?.closest('.bui-field')?.getAttribute('data-text')]).toEqual([name, '16']);
     }
     const css = readFileSync('src/components.css', 'utf8');

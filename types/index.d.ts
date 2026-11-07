@@ -1725,9 +1725,9 @@ export interface NumberInputProps {
    */
   size?: 'sm' | 'md';
   /**
-   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
    */
-  text?: '14' | '16';
+  textSize?: 14 | 16;
   /**
    * Disabled state of the field and of its buttons
    * @default false
@@ -1747,7 +1747,7 @@ export interface NumberInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, text) */
+/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, textSize) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {
@@ -2526,9 +2526,9 @@ export interface SelectorProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
    */
-  text?: '14' | '16';
+  textSize?: 14 | 16;
   /**
    * The only text under the field: a gray hint, and with `status` a colored message
    */
@@ -3062,9 +3062,9 @@ export interface TextInputProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
    */
-  text?: '14' | '16';
+  textSize?: 14 | 16;
   /**
    * Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)
    */
@@ -3433,9 +3433,9 @@ export interface TypeaheadProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
    */
-  text?: '14' | '16';
+  textSize?: 14 | 16;
   /**
    * The only text under the field: a gray hint, and with `status` a colored message
    */

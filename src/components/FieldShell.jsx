@@ -13,12 +13,12 @@ import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
  */
 /** The docs of the two props every field has (TextInput, NumberInput, Selector, Typeahead): one text, so a change reaches all of them. The CSS is one place too (`--ft`, `--fl` in components.css). */
 export const FIELD_SIZE_DOC = ["'md' | 'sm'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'];
-export const FIELD_TEXT_DOC = ["'14' | '16'", null, 'The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state'];
+export const FIELD_TEXT_DOC = ['14 | 16', null, 'The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state'];
 
 export function FieldShell({
   variant = 'filled',
   size: sizeProp,
-  text,
+  textSize,
   control = 'text',
   label,
   labelId,
@@ -66,7 +66,7 @@ export function FieldShell({
       data-slot="textinput"
       data-variant={variant}
       data-size={size}
-      data-text={text}
+      data-text={textSize}
       className={cx(
         'bui-field',
         `bui-field__${variant}`,

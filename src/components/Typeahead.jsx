@@ -127,7 +127,7 @@ export function Typeahead({
   loading = false,
   variant,
   size,
-  text: fieldText,
+  textSize,
   startIcon,
   prefix,
   suffix,
@@ -204,7 +204,7 @@ export function Typeahead({
       control="autocomplete"
       variant={variant}
       size={size}
-      text={fieldText}
+      textSize={textSize}
       label={multiple ? undefined : label}
       labelId={labelId}
       floatingLabel={floatingLabel}
@@ -294,7 +294,7 @@ describe(
     floatingLabel: ['boolean', 'true', 'Label behavior on focus/value: true floats it up in small text, false works like a placeholder'],
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
     size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
-    text: FIELD_TEXT_DOC,
+    textSize: FIELD_TEXT_DOC,
     caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message'],
     status: [
       "'error' | 'warning' | 'success'",

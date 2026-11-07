@@ -38,6 +38,7 @@ function SellerInfo({ seller }) {
 /** A card of the list. The whole card is the link to the order; Reorder stays a button of its own. */
 export function OrderCard({ order }) {
   const game = gameOf(order.game)?.name || '';
+  const mobile = useMedia('(max-width: 767px)');
   return (
     <ClickableCard href={href(`/order/${order.link}`)} label={order.title} variant="surface" padding={4} className="og-ocard" data-test-id="order-card">
       <div className="og-ocard__row">
@@ -54,7 +55,7 @@ export function OrderCard({ order }) {
         <span className="og-ocard__chip" data-test-id="order-card-game"><span>{game}</span><span className="og-meta">game</span></span>
         <SellerInfo seller={order.seller} />
         <span className="og-ocard__price" data-test-id="order-card-price"><strong>{money(order.price)}</strong><span className="og-meta">price</span></span>
-        <Button variant="secondary" size="sm" label="Reorder" onClick={() => go(reorderPath(order))} data-test-id="order-card-reorder" />
+        <Button variant="secondary" size="sm" width={mobile ? '100%' : undefined} label="Reorder" onClick={() => go(reorderPath(order))} data-test-id="order-card-reorder" />
       </div>
     </ClickableCard>
   );

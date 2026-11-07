@@ -1,5 +1,9 @@
 # Changelog
 
+## `textSize` for the fields, as the Button has it (breaking for one day: `text` is gone, no alias; shared)
+
+- The prop of TextInput, NumberInput, Selector and Typeahead that sets the text apart from the height is **`textSize={14 | 16}`**, the name and the kind of value of the Button's `textSize` (it was `text="14" | "16"`, one word for one idea). The CSS, `data-text` and the label that is one step smaller than the text are as in the entry below.
+
 ## The text of the fields: one place, the label always one step smaller than the text (shared; the label of the fields changes)
 
 - **`text` is `'14' | '16'`** (12 and 20 are gone) on every field of the text field family: **TextInput, NumberInput, Selector, Typeahead**. Their docs share one text (`FIELD_SIZE_DOC`, `FIELD_TEXT_DOC` in `FieldShell.jsx`) and each description says that it is part of the family.

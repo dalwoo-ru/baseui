@@ -13,7 +13,7 @@ import { describe } from '../doc.js';
 export function TextInput({
   variant = 'filled',
   size,
-  text,
+  textSize,
   label,
   floatingLabel,
   labelPlacement,
@@ -101,7 +101,7 @@ export function TextInput({
     <FieldShell
       variant={variant}
       size={size}
-      text={text}
+      textSize={textSize}
       control="text"
       label={label}
       floatingLabel={search ? false : (floatingLabel ?? true)}
@@ -134,7 +134,7 @@ describe(TextInput, 'A single-line or multi-line text field with a floating labe
     'Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat)',
   ],
   size: FIELD_SIZE_DOC,
-  text: FIELD_TEXT_DOC,
+  textSize: FIELD_TEXT_DOC,
   label: ['ReactNode', null, 'Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)'],
   labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
   floatingLabel: [

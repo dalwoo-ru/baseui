@@ -105,7 +105,7 @@ function Reviews() {
     >
       <div className="og-scroller" ref={row}>
         {REVIEWS.map(([name, text]) => (
-          <Card key={name} variant="surface" padding={5} style={CARD_X}>
+          <Card key={name} variant="surface" padding={5} height="100%" style={CARD_X}>
             <div className="og-stack">
               <div className="og-row"><Avatar alt={name} size="sm" shape="rounded" /><span className="og-text">{name}</span></div>
               <span className="og-stars" role="img" aria-label="5 out of 5">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="Star01" size={20} filled aria-hidden="true" />)}</span>
@@ -248,7 +248,7 @@ export function Home() {
         <Section title="Gamers trust Overgear to supply everything they're looking for in online games">
           <div className="og-grid og-grid--three">
             {BENEFITS.map(([img, t, d]) => (
-              <Card key={t} variant="surface" padding={5} style={CARD_X}>
+              <Card key={t} variant="surface" padding={5} height="100%" style={CARD_X}>
                 <div className="og-stack og-stack--related og-center"><img src={`./assets/benefits/${img}.png`} alt="" width="96" height="96" loading="lazy" /><div className="og-stack og-stack--tight"><h3 className="og-h3">{t}</h3><p className="og-text">{d}</p></div></div>
               </Card>
             ))}

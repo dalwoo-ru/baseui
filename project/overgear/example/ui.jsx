@@ -89,7 +89,7 @@ export function GameChip({ slug, width, grow, tag }) {
 /** A game tile: a cover with the name of the game over it. The cover is drawn from the tone of the game; `game.cover` (an image url) replaces it. */
 export function GameTile({ game }) {
   return (
-    <ClickableCard label={game.name} variant="transparent" padding={0} onClick={() => go(`/catalog/${game.slug}`)}>
+    <ClickableCard label={game.name} variant="transparent" padding={0} height="100%" onClick={() => go(`/catalog/${game.slug}`)}>
       <span className="og-cover" data-tone={game.tone} style={game.cover ? { backgroundImage: `url(${game.cover})` } : undefined}>
         <span className="og-cover__title">{game.name}</span>
       </span>

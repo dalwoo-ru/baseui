@@ -117,7 +117,7 @@ export function Selector({
   loading = false,
   variant,
   size,
-  text,
+  textSize,
   startIcon,
   prefix,
   suffix,
@@ -248,7 +248,7 @@ export function Selector({
       control="select"
       variant={variant}
       size={size}
-      text={text}
+      textSize={textSize}
       label={label}
       floatingLabel={floatingLabel}
       labelPlacement={labelPlacement}
@@ -295,7 +295,7 @@ describe(
     ],
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
     size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
-    text: FIELD_TEXT_DOC,
+    textSize: FIELD_TEXT_DOC,
     caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message'],
     status: [
       "'error' | 'warning' | 'success'",
