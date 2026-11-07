@@ -1,5 +1,9 @@
 # Changelog
 
+## The margin has a token for every breakpoint
+
+- `--bui-layout-margin-base` (below sm), `-sm`, `-md`, `-lg`, `-xl` and `-2xl` hold the margin of each breakpoint (Tailwind's names, mobile first): 16, 16, 24, 24, 24, 24px, so nothing moves. `--bui-layout-margin` stays the one that pages, sheets and dialogs take: it follows the breakpoint of the screen (`tokens.css`), so a margin is changed by the value of a breakpoint, never in the places that use it. The Layout page of the docs lists them all.
+
 ## One margin token: --bui-layout-margin, 16px and 24px from md (breaking for the names; shared)
 
 - **`--bui-layout-margin-mobile` (20px), `--bui-layout-margin-desktop` (24px) and `--bui-page-pad` (16px on a phone) are one token**, `--bui-layout-margin`: 16px, and 24px from md (768px), mobile first as the container padding of Tailwind. The pages, the navbar, `Bleed`, the sheets and the dialogs take it, so the margin of a phone is 16px everywhere (the sheets and dialogs of a phone were 20px). The old names are gone, with no alias.

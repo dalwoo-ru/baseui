@@ -20,19 +20,18 @@ export function page() {
   // Non-themed sections are one flat list: the groups are told apart by token name.
   const all = s.groups.flatMap((g) => g.tokens);
   const group = (title) =>
-    all.filter((t) => (title === 'Margins' ? /-margin$/ : title === 'Breakpoints' ? /^breakpoint-/ : /-(height|width|max-width)$/).test(t.name));
-  const mobile = all.find((t) => t.name === 'layout-margin')?.value;
-  const desktop = s.fromMd?.['layout-margin'];
+    all.filter((t) => (title === 'Margins' ? /-margin(-|$)/ : title === 'Breakpoints' ? /^breakpoint-/ : /-(height|width|max-width)$/).test(t.name));
+  const value = (name) => all.find((t) => t.name === name)?.value;
   return (
     <>
       <Block title="Margins">
         <p className="doc-p">
-                  The space between a screen edge and its content: one token, mobile first, as the container padding of Tailwind. It is 16px, and 24px from md (768px). Pages, sheets
-                  and dialogs take it, so the margin of a phone is the same everywhere
+                  The space between a screen edge and its content. There is a token for every breakpoint (mobile first, as the container padding of Tailwind; base is below sm),
+                  and --bui-layout-margin is the one of the screen now: pages, sheets and dialogs take it, so change the value of a breakpoint, not the places that use it
                 </p>
         <div className="layout-frames">
-          {frame(220, mobile, `Mobile ${mobile}`)}
-          {frame(320, desktop, `From md ${desktop}`)}
+          {frame(220, value('layout-margin-base'), `Below md ${value('layout-margin-base')}`)}
+          {frame(320, value('layout-margin-md'), `From md ${value('layout-margin-md')}`)}
         </div>
         <TokenTable tokens={group('Margins')} />
       </Block>
