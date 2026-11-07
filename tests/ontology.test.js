@@ -34,3 +34,12 @@ describe('the map of a project', () => {
     });
   }
 });
+
+describe('the signals of /improve', () => {
+  test('the system: the numbers the skill reads are there', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const out = JSON.parse(execFileSync('node', ['tools/improve/signals.mjs', 'system'], { encoding: 'utf8' }));
+    for (const key of ['components', 'propsMost', 'componentsNoProjectUses', 'rules', 'instructions', 'weight', 'checks', 'projects']) expect([key, key in out]).toEqual([key, true]);
+    expect(out.projects.length).toBe(projects().length);
+  });
+});

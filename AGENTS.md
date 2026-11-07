@@ -19,6 +19,7 @@ When a choice is new or shapes more than one place, say in one line where it wou
 - The system: `src/` (components, the rules in `src/constitution/`), `tokens.css`, the docs site; a change is T3
 - A project: `project/<id>/` and its `project.json`; the map at the top of its `AGENTS.md` says what it is and lists its flows; a shared part of it is T2, one page T1
 - A flow: a line of the map of its project (the job of the person, its core and its pages); it has no folder of its own
+- What to improve, on request: `/improve system` or `/improve <project>` (`.claude/skills/improve`, signals by `tools/improve/signals.mjs`) gives problems and solutions by priority, and the person chooses
 - The full text of the rules is `CONSTITUTION.md` (and `project/<id>/CONSTITUTION.md`): read a rule when you need it; the defaults and the protocol below are the part to keep in mind
 
 ## Building with the system

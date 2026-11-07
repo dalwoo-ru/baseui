@@ -1,5 +1,11 @@
 # Changelog
 
+## The self-improvement loop: /improve
+
+- **A skill, `.claude/skills/improve`**, run on request (`/improve system`, `/improve <project>`): it gathers the signals, the connected data and context when there are some (else judgment and best practice), and answers with the problems and the possible solutions, each by priority (impact × confidence ÷ cost), for the person to choose. Nothing is changed before the choice, and nothing is stored: after a chosen change the same signal is run again and shown before and after.
+- **The goals.** The system: universality, simplicity, scale, the most quality for the least resources, and the efficiency of every project. A project: the same locally, and the product side of each flow of its map (friction, missing states, trust, speed, new functionality).
+- **`tools/improve/signals.mjs`**: the components and their props, the components no project uses, the rules, the length of the instructions, the weight, the checks and their seconds; for a project its flows (files, lines), the system components it uses against its own, the token share of its CSS, the steps of the scale where a relation could stand, what it overrides of the system and, with `--pages`, the share of the visible elements of its pages that the system draws.
+
 ## The ontology: what an agent reads first
 
 - **`AGENTS.md` begins with four lenses** (`src/constitution/ontology.js`): judgment (the rules are a floor; a rule the agent wants to break is said with the reason and a proposed change of the rule, broken only with the person's yes, or, working alone, broken with a note), the system, the project and the flow, each with its question. Read down (system, project, flow), change up (the lowest level that does it); a choice that repeats goes up a level. For a new or architectural choice the agent proposes in one line where to look (other design systems, the competitors, the best practice of the job) and asks; it does not look for a gap or a color.
