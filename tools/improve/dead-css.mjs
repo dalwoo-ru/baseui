@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Finds the dead rules of the CSS of a project: a rule that changes nothing on any page it is drawn on. It opens the pages of the project (`crawl` in its project.json: the page, the routes,
-// and a `seed` that puts the app in a state worth looking at), at a desktop and at a phone, and for every rule of the project's stylesheets that matches an element, takes the rule
+// and a `seed` that puts the app in a state worth looking at; each page is opened with it and without it), at a desktop and at a phone, and for every rule of the project's stylesheets that matches an element, takes the rule
 // away for a moment and compares the computed values of the properties it sets. No difference on any page and width: the rule is dead here (the value is already what it sets, or another rule wins anyway).
 //
 //   node tools/improve/dead-css.mjs <project>          # a list, with the file and the line
@@ -76,15 +76,17 @@ const ANALYZE = ({ prefix }) => {
 
 const browser = await launch();
 const widths = [[1440, false], [390, true]];
-const jobs = widths.flatMap(([width, touch]) => project.crawl.routes.map((route) => ({ width, touch, route })));
+// with a seed every page is opened twice: in the state of the seed and as it starts (a visitor who is not signed in has other rules at work)
+const states = seed ? [true, false] : [false];
+const jobs = widths.flatMap(([width, touch]) => states.flatMap((seeded) => project.crawl.routes.map((route) => ({ width, touch, route, seeded }))));
 const seen = new Map();   // key -> { selector, file, matched, effective }
 const pages = new Map();  // one page per width, kept for its routes
 let skipped = 0;
-await pool(jobs, 3, async ({ width, touch, route }) => {
+await pool(jobs, 3, async ({ width, touch, route, seeded }) => {
   const page = await openPage(browser, { width, touch });
   try {
     await page.goto(`${base}#/`);
-    if (seed) { await seed(page); await page.reload(); }
+    if (seeded) { await seed(page); await page.reload(); }
     await page.goto(`${base}${route}`);
     await page.reload();
     await ready(page, 300);
@@ -105,9 +107,10 @@ const used = new Map();
 const lineOf = (key, selector) => {
   const file = key.split('|')[0];
   if (!files.has(file)) files.set(file, existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8').split('\n') : []);
-  const tokens = (selector.match(/\.[\w-]+|\[[^\]]+\]|#[\w-]+/g) || []).map((t) => t.replace(/^\[|\]$/g, '').split('=')[0]);
+  const tokens = selector.match(/\.[\w-]+|\[[^\]]+\]|#[\w-]+/g) || [];
+  const has = (l, t) => (t.startsWith('[') ? l.replace(/'/g, '"').includes(t.replace(/'/g, '"')) : new RegExp(`${t.replace(/[.#]/g, '\\$&')}(?![\\w-])`).test(l));
   const at = [];
-  files.get(file).forEach((l, i) => { if (tokens.length && tokens.every((t) => l.includes(t))) at.push(i + 1); });
+  files.get(file).forEach((l, i) => { if (tokens.length && tokens.every((t) => has(l, t))) at.push(i + 1); });
   const k = `${file}|${selector}`;
   const n = used.get(k) || 0;
   used.set(k, n + 1);
@@ -115,16 +118,17 @@ const lineOf = (key, selector) => {
   return `${file.replace(/^\//, '')}${line ? `:${line}` : ''}`;
 };
 const all = [...seen.entries()];
+const lines = new Map(all.map(([k, r]) => [k, lineOf(k, r.selector)]));   // in the order of the document: the first rule of a selector gets the first line
 const checked = all.filter(([, r]) => !r.skipped && r.matched > 0);
 const dead = checked.filter(([, r]) => !r.effective);
 const never = all.filter(([, r]) => !r.skipped && r.matched === 0);
 if (json) {
-  console.log(JSON.stringify({ project: project.id, rules: all.length, checked: checked.length, dead: dead.map(([k, r]) => ({ at: lineOf(k, r.selector), selector: r.selector })), neverMatched: never.map(([k, r]) => ({ at: lineOf(k, r.selector), selector: r.selector })), skippedRoutes: skipped }, null, 2));
+  console.log(JSON.stringify({ project: project.id, rules: all.length, checked: checked.length, dead: dead.map(([k, r]) => ({ at: lines.get(k), selector: r.selector })), neverMatched: never.map(([k, r]) => ({ at: lines.get(k), selector: r.selector })), skippedRoutes: skipped }, null, 2));
 } else {
   console.log(`${project.id}: ${all.length} rules in the sheets of the project; ${checked.length} matched on the pages (${jobs.length} loads), ${all.filter(([, r]) => r.skipped).length} left out (hover, focus, pseudo-elements)`);
   console.log(`\nDead here (match, and change nothing at a desktop or at a phone): ${dead.length}`);
-  for (const [k, r] of dead) console.log(`  ${lineOf(k, r.selector)}  ${r.selector.slice(0, 110)}`);
+  for (const [k, r] of dead) console.log(`  ${lines.get(k)}  ${r.selector.slice(0, 110)}`);
   console.log(`\nNever matched (a state the crawl does not reach, or a leftover): ${never.length}`);
-  for (const [k, r] of never.slice(0, 60)) console.log(`  ${lineOf(k, r.selector)}  ${r.selector.slice(0, 110)}`);
+  for (const [k, r] of never.slice(0, 60)) console.log(`  ${lines.get(k)}  ${r.selector.slice(0, 110)}`);
   if (never.length > 60) console.log(`  … and ${never.length - 60} more (--json)`);
 }

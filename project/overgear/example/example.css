@@ -32,7 +32,6 @@ a { color: inherit; }
 .og-actions { display: flex; align-items: center; gap: var(--bui-rel-hair); margin-inline-start: auto; }
 .og-cats { padding-bottom: 0; }
 .og-page { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-block: var(--bui-spacing-8) var(--bui-spacing-16); min-width: 0; }
-.og-page { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-block: var(--bui-spacing-8) var(--bui-spacing-16); min-width: 0; }
 /* The gaps between blocks are the relation scale of baseui (--bui-rel-*), by how closely the blocks belong together; a page names the relation and has no gap of its own:
    pair 0 (a title and the line that describes it), hair 4 (inside an element), tight 8 (a heading and its content), related 16 (the cards of a stack, the default),
    group 24 (a group of blocks), section 40 (the big blocks of a page, the groups of a description). Change the token, not the page. */
@@ -95,7 +94,6 @@ a { color: inherit; }
 .og-table-wrap { overflow-x: auto; }
 .og-qty { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); }
 .og-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--bui-z-index-30); }
-.og--mobile .og-wrap { padding-inline: var(--bui-layout-margin); }
 .og:not(.og--mobile) .og-page--tight { padding-top: var(--bui-spacing-2); }
 .og--mobile .og-page--tight { padding-top: var(--bui-spacing-1); }
 .og--mobile .og-offer-top { gap: var(--bui-rel-item); }   /* on a phone the row is close to the bar over it and to the title under it */
@@ -139,7 +137,6 @@ a { color: inherit; }
 .og-orders.is-bump { animation: og-orders var(--bui-duration-300) var(--bui-ease-out); }
 
 /* the logo is a picture of the real service, shown in its own colors */
-.og-brand__full { display: block; height: 32px; width: auto; }
 /* the mark of the full logo, cropped: the box shows the first 29 of its 145 pixels (scaled to 28px high) and hides the name */
 .og-brand__crop { display: block; width: 25px; height: 28px; overflow: hidden; }
 .og-brand__crop img { display: block; height: 28px; width: auto; max-width: none; }
@@ -198,8 +195,6 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-search { max-width: none; }
 /* the catalog button and the search are one group, 8px apart; the group takes the width between the logo and the buttons, 16px from each */
 .og-find { display: flex; align-items: center; gap: var(--bui-rel-tight); flex: 1; min-width: 0; }
-.og-find .og-search { flex: 1; }
-.og:not(.og--mobile) .og-actions { margin-inline-start: 0; }
 
 /* the headline of the home page is two lines on a desktop; the trust lines are one line with a divider */
 .og:not(.og--mobile) .og-hero h1 { max-width: 32ch; }
@@ -208,7 +203,6 @@ a { color: inherit; }
 
 /* the catalog of a desktop: the games on the left, the kinds of offers of the chosen game on the right */
 .og-catalog { display: grid; grid-template-columns: minmax(280px, 360px) auto minmax(0, 1fr); gap: var(--bui-spacing-8); align-items: start; }
-.og-catalog > .bui-divider { align-self: stretch; height: auto; }
 .og-catalog__title { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-lg) / var(--bui-header-lg--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og-catalog__games { max-height: calc(100vh - 280px); }   /* a bui-list-scroll box: the text stands on the edge of the column and the highlight reaches out and is not cut */
 .og--mobile .og-catalog__games { max-height: none; overflow: visible; }   /* on a phone the list is the page: it scrolls with it */
@@ -227,7 +221,6 @@ a { color: inherit; }
 .og-gchip__tag { display: flex; position: absolute; left: var(--bui-spacing-3); bottom: var(--bui-spacing-3); z-index: 1; }
 
 /* the home page on a desktop: the main blocks are 48px apart, a little more air than the other pages */
-.og:not(.og--mobile) .og-page--roomy { gap: var(--bui-spacing-12); }
 .og-footer .og-stack--lg { gap: var(--bui-rel-section); }
 .og--mobile .og-grid--three, .og--mobile .og-steps { gap: var(--bui-rel-item); }
 
@@ -243,18 +236,15 @@ a { color: inherit; }
 .og-coins { border-radius: var(--bui-radius-3xl); }
 .og-coins__row { display: flex; align-items: center; gap: var(--bui-rel-item); padding: var(--bui-spacing-4) var(--bui-spacing-5); min-height: 56px; }   /* a row as high as the promo code row under it */
 .og-coins__label { display: inline-flex; align-items: center; gap: var(--bui-rel-tight); margin-inline-end: auto; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
-.og-coins__value { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-coupon { overflow: hidden; border-radius: var(--bui-radius-3xl); }   /* the radius of the item card and of the large button (the same in the checkout, the cart and the mini-cart) */
 .og-coupon .bui-list__row { padding-inline: var(--bui-spacing-5); min-height: 56px; }   /* as high as the large button of the page (56px) */   /* the fields at the sides as in the summary above; the whole row is the button */
 .og-coupon, .og-coupon :is([data-slot=list-item-header], [data-slot=list-item-title]) { color: var(--bui-text-and-icon-secondary); }   /* the promo code row: secondary, no card around it, under the summary */
 .og-caption--legal { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); }   /* the terms under the pay button: 12px, 8px from the button */
-.og-caption--dim { color: var(--bui-text-and-icon-secondary); }
 .og-footer__logo { display: block; height: 36px; width: auto; filter: url(#og-tint); }
 .og-footer__bottom { align-items: center; gap: var(--bui-rel-group); flex-wrap: wrap; }
 .og-footer__bottom .og-pay { justify-content: flex-end; gap: var(--bui-rel-group); }
 .og-footer__bottom .og-pay img { height: 24px; }
 .og-social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--bui-rel-tight); }
-.og-footer .og-links { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 
 /* desktop: a 14px name on the game chips, the picture grows a little on hover */
 .og:not(.og--mobile) .og-gchip__name { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
@@ -267,7 +257,6 @@ a { color: inherit; }
 .og:not(.og--mobile) .og-about .og-section { gap: var(--bui-rel-group); }
 .og:not(.og--mobile) .og-about .og-h3 { font: var(--bui-font-weight-bold) var(--bui-header-sm) / var(--bui-header-sm--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); font-family: var(--bui-typography-headline-font-family); }
 .og--mobile .og-about { gap: var(--bui-spacing-8); }
-.og--mobile .og-page--roomy { gap: var(--bui-rel-section); }
 .og-lead { display: flex; flex-direction: column; gap: var(--bui-rel-section); }
 .og:not(.og--mobile) .og-lead { gap: var(--bui-spacing-12); }
 .og--mobile .og-lead { gap: var(--bui-spacing-8); }
@@ -295,13 +284,11 @@ a { color: inherit; }
 .og-rate__star { flex: none; color: var(--bui-text-and-icon-primary); }
 .og-rate__text { display: inline-flex; align-items: baseline; gap: var(--bui-rel-hair); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-rate[data-size="md"] .og-rate__text { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
-.og-rate__value { color: var(--bui-text-and-icon-primary); }
 .og-rate__count { color: var(--bui-text-and-icon-secondary); }
 .og-rate__text--md { display: inline-flex; font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 
 /* the second row of the purchase card: the cart button stretched up to the heart */
 
-.og-stars { display: inline-flex; gap: var(--bui-rel-hair); color: var(--bui-extensions-text-and-icon-warning); }
 .og-arrows { display: flex; gap: var(--bui-rel-tight); }
 .og--mobile .og-arrows { display: none; }
 
@@ -316,7 +303,6 @@ a { color: inherit; }
 .og--mobile .og-hire { padding-top: 128px; }
 .og--mobile .og-hire__elf { width: 240px; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
 .og-hire p { max-width: 64ch; }
-.og--mobile .og-hire { gap: var(--bui-rel-related); }
 
 /* a page that starts with breadcrumbs: the crumbs are 4px higher, and the title is 16px under them (it was 8px) */
 .og-stack--crumbs { gap: var(--bui-rel-related); }
@@ -336,7 +322,6 @@ a { color: inherit; }
 .og-count { margin-inline-start: var(--bui-spacing-1); font-weight: 400; color: var(--bui-text-and-icon-secondary); }
 
 /* the text inside the sections of an offer (about, requirements, reviews) is 16px */
-.og-offer-info .og-bullets, .og-offer-info .og-text, .og-offer-info .bui-list__title, .og-offer-info .bui-list__subtitle { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .og-offer-info .og-bullets svg { margin-top: 4px; }
 
 /* the picture of an offer is a square before the title; the title and its line stay together at its right */
@@ -403,7 +388,6 @@ a { color: inherit; }
 .og-checkout__top { display: flex; align-items: center; gap: var(--bui-rel-related); padding-block: var(--bui-spacing-4); }
 .og-checkout__head { padding-top: var(--bui-spacing-12); }
 .og--mobile .og-checkout__head { padding-top: var(--bui-spacing-1); }
-.og-order__title { padding: 0; }   /* lower than it was, and close to the blocks under it (the padding of .og-co is the rest) */
    /* 4px under the bar of the phone */
 .og-co__main { gap: var(--bui-spacing-12); }   /* the sections of the left column (the items, the payment method, the promo code) are further apart than the items are from each other */
 .og--mobile .og-co__main { gap: var(--bui-rel-group); }   /* the sections of the checkout on a phone: 24px apart (a group), it was 32px */
@@ -476,7 +460,6 @@ a { color: inherit; }
 /* on a phone the search and the sort stay at the top of the list while it scrolls */
 .og--mobile .og-catalog__left > .bui-control-row { position: sticky; top: 0; z-index: 3; background: var(--bui-background-primary); padding-block: var(--bui-spacing-3) var(--bui-spacing-2); }   /* the 12px above are the top of the bar, where the bar of the header stands: the page has none of its own here */
 /* the steps of the catalog on a phone: the title of the page under the bar, 4px from it; the bar shows it once it scrolls away */
-.og-step__title { padding-top: 0; }
 
 /* ---- the orders after the purchase: the list, the page of an order, the result of a payment ---- */
 /* a card of the list: the picture, the info, the game, the seller, the price and Reorder in a row; on a phone the picture stands by the info and the rest in two rows under it */
@@ -505,7 +488,6 @@ a { color: inherit; }
 .og-result > .og-wrap { width: 100%; box-sizing: border-box; }   /* the top is as wide as the checkout one */
 .og-result__main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--bui-rel-group); padding: var(--bui-spacing-8) var(--bui-spacing-4); }
 .og-result__block { display: flex; flex-direction: column; align-items: center; gap: var(--bui-rel-related); width: min(540px, 100%); }
-.og-result__block .bui-status { width: 100%; }
 .og-result__spin { position: relative; display: inline-grid; place-items: center; }
 .og-result__spin .bui-spinner { position: absolute; inset: -14px; margin: auto; }
 /* the page of an order */
@@ -599,7 +581,6 @@ a { color: inherit; }
 .og-acc__div { margin-block: var(--bui-spacing-3); }   /* 12px above and below the divider of the profile */
 /* the profile row: 12px above and below the avatar, as at its side; its corners are concentric with the row (16px - 12px = 4px) */
 .og-profilerow .bui-list__header { min-height: calc(48px + 2 * var(--bui-spacing-3)); }
-.og-profilerow__avatar { border-radius: var(--bui-radius-sm); }
 
 .og-rank__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2) var(--bui-spacing-6); }   /* the two links under the button: text with an underline, on the left */
 
@@ -615,7 +596,6 @@ a { color: inherit; }
 /* the payment logos under the button of the offer: one row, smaller than in the footer */
 .og-offer-pay .og-pay { flex-wrap: wrap; justify-content: center; gap: var(--bui-spacing-2) var(--bui-spacing-3); }
 .og-offer-pay .og-pay img { height: 16px; }
-.og--mobile .og-offer-pay .og-pay { flex-wrap: wrap; justify-content: center; gap: var(--bui-spacing-2) var(--bui-spacing-3); }
 
 /* the offer page, in the order of the real pages: the head and the lead, the wins, the steps, why Overgear, reviews, more offers, the custom offer, the texts; the purchase card on the right has the picture with the options on it */
 .og-wins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-item); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
@@ -625,7 +605,6 @@ a { color: inherit; }
 .og-reviewlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-item); }
 .og-review { display: block; }
 .og-review__head { display: flex; align-items: center; gap: var(--bui-rel-item); }   /* the avatar is inside the card, before the name and the stars */
-.og-review__head > [data-slot="avatar"], .og-review__head > .bui-avatar { flex: none; }
 .og-review__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); background: var(--bui-extensions-background-surface); }   /* the card of a review is the surface, the avatar in it the usual secondary */
 .og-review__name { font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .og-stars { display: inline-flex; gap: 2px; color: var(--bui-extensions-text-and-icon-info, var(--bui-text-and-icon-primary)); }
@@ -656,13 +635,11 @@ a { color: inherit; }
 .og-sub { flex: 1; }
 .og-sub__act { margin-top: auto; padding-top: var(--bui-spacing-2); display: flex; flex-direction: column; }
 .og-sub__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-rel-item); }
-.og-sub__head .bui-badge { flex: none; }
 /* page density: dense is the blocks of a list page 16px apart; airy is the blocks of a page of a few big ones 56px apart (a section on a phone) */
 .og-page--dense { gap: var(--bui-rel-related); }
 .og:not(.og--mobile) .og-page--airy { gap: calc(var(--bui-spacing-12) + var(--bui-spacing-2)); }
 /* the amounts and the top-up on one background (secondary): 16px of padding, the wrapper 28px, so what is inside has 12px (28 - 16: the class bui-nested), 12px gaps */
 .og-wwrap { --bui-card-radius: var(--bui-radius-custom-28); --bui-card-pad: var(--bui-spacing-4); padding: var(--bui-card-pad); border-radius: var(--bui-card-radius); background: var(--bui-background-secondary); gap: var(--bui-rel-item); }
-.og-wwrap .og-amounts-grid { gap: var(--bui-rel-item); }
 .og-wamount__label { display: inline-flex; align-items: center; gap: var(--bui-rel-hair); }
 /* the terms: 16px from the edge of the surface to the icon (the list bleeds 12px, so 4px of side padding) and a bigger gap between the rows */
 .og-terms [data-slot="list"] { gap: var(--bui-rel-item); }
@@ -713,7 +690,6 @@ a { color: inherit; }
 .og-extra__price s { margin-inline-end: var(--bui-spacing-1); }
 .og-extra__price b { color: var(--bui-extensions-text-and-icon-success, var(--bui-text-and-icon-primary)); font-weight: inherit; }
 .og-slothelp { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-rel-item); padding: var(--bui-spacing-3) var(--bui-spacing-4); border-radius: var(--bui-radius-2xl); background: var(--bui-background-secondary); }
-.og-slothelp p { margin: 0; }
 
 /* the side padding of the cards of the pages: 24 on a desktop (20 and 4 more), 20 on a phone */
 .og { --og-card-x: var(--bui-spacing-6); }
