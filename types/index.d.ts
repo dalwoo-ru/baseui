@@ -1725,6 +1725,10 @@ export interface NumberInputProps {
    */
   size?: 'sm' | 'md';
   /**
+   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   */
+  text?: '14' | '16';
+  /**
    * Disabled state of the field and of its buttons
    * @default false
    */
@@ -1743,7 +1747,7 @@ export interface NumberInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel) */
+/** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, text) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
 export interface OtpInputProps {
@@ -2522,6 +2526,10 @@ export interface SelectorProps {
    */
   size?: 'md' | 'sm';
   /**
+   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   */
+  text?: '14' | '16';
+  /**
    * The only text under the field: a gray hint, and with `status` a colored message
    */
   caption?: ReactNode;
@@ -2595,7 +2603,7 @@ export interface SelectorProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet */
+/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function Selector(props: SelectorProps): ReactElement | null;
 
 export interface SkeletonProps {
@@ -3054,9 +3062,9 @@ export interface TextInputProps {
    */
   size?: 'md' | 'sm';
   /**
-   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow); with it the field keeps it, as a Button does with its own `text`
+   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
    */
-  text?: '12' | '14' | '16' | '20';
+  text?: '14' | '16';
   /**
    * Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)
    */
@@ -3161,7 +3169,7 @@ export interface TextInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line or multi-line text field with a floating label, built on the Base UI Input */
+/** A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of the same shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {
@@ -3425,6 +3433,10 @@ export interface TypeaheadProps {
    */
   size?: 'md' | 'sm';
   /**
+   * The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state
+   */
+  text?: '14' | '16';
+  /**
    * The only text under the field: a gray hint, and with `status` a colored message
    */
   caption?: ReactNode;
@@ -3523,7 +3535,7 @@ export interface TypeaheadProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search */
+/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function Typeahead(props: TypeaheadProps): ReactElement | null;
 
 export function useColumns(...args: any[]): any;

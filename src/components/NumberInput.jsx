@@ -1,3 +1,4 @@
+import { FIELD_TEXT_DOC } from './FieldShell.jsx';
 import { useControllable, useId } from '../react.js';
 import { TextInput } from './TextInput.jsx';
 import { Icon } from './Icon.jsx';
@@ -59,7 +60,7 @@ export function NumberInput({ value, defaultValue, onValueChange, min = -Infinit
     </span>
   );
 }
-describe(NumberInput, 'A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel)', {
+describe(NumberInput, 'A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, floatingLabel, size, text)', {
   value: ['number | string', null, 'Value'],
   defaultValue: ['number', null, 'Initial value'],
   onValueChange: ['(value: number | string) => void', null, 'Called when the value changes'],
@@ -68,6 +69,7 @@ describe(NumberInput, 'A text input for numbers: a minus button first, the numbe
   step: ['number', '1', 'Step'],
   label: ['string', null, 'Text above the field, outside of it, semi-bold (the field hugs its content). Without it pass `aria-label`'],
   size: ["'sm' | 'md'", null, 'Input size (same as Text Input): the buttons are 36px in md and 32px in sm'],
+  text: FIELD_TEXT_DOC,
   disabled: ['boolean', 'false', 'Disabled state of the field and of its buttons'],
   loading: ['boolean', 'false', 'Loading state of the field (the buttons are off)'],
   readOnly: ['boolean', 'false', 'The value can be read and copied but not changed: the buttons and the arrow keys are off'],

@@ -1955,7 +1955,7 @@
   min-width: 0;
   height: 22px;
   color: var(--bui-text-and-icon-primary);
-  font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   text-overflow: ellipsis;
   flex: auto;
   transition: transform var(--bui-duration-150) var(--bui-ease-out);
@@ -2139,7 +2139,7 @@
   min-width: 0;
   height: 100%;
   color: var(--bui-text-and-icon-primary);
-  font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   cursor: pointer;
   align-items: center;
   display: flex;
@@ -2474,7 +2474,7 @@
 .bui-field__label {
   text-overflow: ellipsis;
   white-space: nowrap;
-  font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--fl, var(--bui-text-sm)) / var(--fll, var(--bui-text-sm--line-height)) var(--bui-typography-font-family);
   color: var(--bui-text-and-icon-secondary);
   pointer-events: none;
   transition:
@@ -2502,7 +2502,6 @@
 [data-float="floating"][data-filled] .bui-field__label,
 [data-float="floating"]:not([data-control="select"]) .bui-field__cell:focus-within .bui-field__label {
   top: var(--fs-float-top);
-  font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family);
   translate: 0;
 }
 [data-float="placeholder"] .bui-field__label {
@@ -2513,7 +2512,6 @@
 }
 [data-control="select"] .bui-field__label {
   top: var(--fs-float-top);
-  font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family);
   translate: 0;
 }
 [data-control="select"]:not([data-filled]) .bui-field__label,
@@ -2569,7 +2567,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   color: var(--bui-text-and-icon-primary);
   background: 0 0;
   border: none;
@@ -2615,7 +2613,7 @@ textarea.bui-input {
 .bui-input__affix {
   white-space: nowrap;
   visibility: hidden;
-  font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  font: var(--bui-font-weight-normal) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   color: var(--bui-text-and-icon-secondary);
   flex-shrink: 0;
 }
@@ -2659,14 +2657,6 @@ textarea.bui-input {
 [data-focused] .bui-input__revealable,
 [data-filled] .bui-input__revealable {
   visibility: visible;
-}
-.bui-field__small .bui-field__label {
-  font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family);
-}
-.bui-field__small[data-float="floating"][data-filled] .bui-field__label,
-.bui-field__small[data-float="floating"]:not([data-control="select"]) .bui-field__cell:focus-within .bui-field__label,
-.bui-field__small[data-control="select"] .bui-field__label {
-  font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family);
 }
 .bui-field__small[data-float="floating"][data-control="text"] .bui-field__inner {
   padding-top: var(--fs-float-pad);
@@ -2766,16 +2756,6 @@ textarea.bui-input {
   .bui-field:not(.bui-field__filled):not(.bui-field__disabled):not(.bui-field__loading) .bui-field__cell:hover:not(:focus-within):not(:has([data-popup-open])) {
     background-color: var(--bui-background-primary-hover);
   }
-}
-.bui-field__small .bui-input,
-.bui-field__small .bui-input__affix,
-.bui-field__small .bui-selector__trigger,
-.bui-field__small .bui-selector__affix,
-.bui-field__small .bui-typeahead__input,
-.bui-field__small .bui-typeahead__affix,
-.bui-field__small .bui-typeahead__token,
-.bui-field__small .bui-typeahead__counter-token {
-  font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family);
 }
 .bui-field__small .bui-typeahead__input {
   height: 20px;
@@ -2980,11 +2960,8 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 /* ---------- Control row ----------
    One row of controls (ControlRow, rule D15). The components take the height and the text size from the tier through the context; here the row lays them out
    and gives them one icon size (16px in xsm, 20px in the others) and one text size (12, 14, 16, 16: the text of a field is the text of the buttons). A field takes the rest of the width. */
-.bui-control-row { display: flex; min-width: 0; --row-icon: 20px; --row-text: 16px; }
-.bui-control-row[data-control-row="xsm"] { --row-icon: 16px; --row-text: 12px; }
-.bui-control-row[data-control-row="sm"] { --row-text: 14px; }
-.bui-control-row .bui-field .bui-input,
-.bui-control-row .bui-field__label { font-size: var(--row-text); }
+.bui-control-row { display: flex; min-width: 0; --row-icon: 20px; }
+.bui-control-row[data-control-row="xsm"] { --row-icon: 16px; }
 .bui-control-row > .bui-field { flex: 1 1 0; width: auto; min-width: 0; }
 .bui-control-row .bui-button { --btn-icon: var(--row-icon); }
 .bui-control-row .bui-button[data-slot="icon-button"] svg,
@@ -2997,10 +2974,10 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-button-group[data-columns] > * { min-width: 0; }
 .bui-button-group[data-columns][data-full-first] > :first-child, .bui-button-group[data-columns][data-alone] > :last-child { grid-column: 1 / -1; }
 
-/* A field with a text size of its own (TextInput `text`): the text is apart from the height, and the field keeps it in a ControlRow too, as a Button keeps its own `text`. */
-.bui-field[data-text="12"] { --ft: var(--bui-text-xs); --ftl: var(--bui-text-xs--line-height); }
-.bui-field[data-text="14"] { --ft: var(--bui-text-sm); --ftl: var(--bui-text-sm--line-height); }
-.bui-field[data-text="16"] { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); }
-.bui-field[data-text="20"] { --ft: var(--bui-text-xl); --ftl: var(--bui-text-xl--line-height); }
-.bui-field[data-text] :is(.bui-input, .bui-input__affix) { font: var(--bui-font-weight-normal) var(--ft) / var(--ftl) var(--bui-typography-font-family); }
-.bui-field[data-text] .bui-field__label { font-size: var(--ft); }
+/* The text of the fields (TextInput, NumberInput, Selector, Typeahead): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
+   The text follows the size of the field (md 16, sm 14), or the tier of a ControlRow (a field of a row has the text of its buttons: 16, and 14 in the sm row), or the `text` of the field itself,
+   which wins (as a Button keeps its own `text`). Change the text of the fields here and it changes in all of them. */
+.bui-field { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }
+.bui-field__small, .bui-control-row[data-control-row="sm"] .bui-field:not([data-text]), .bui-field[data-text="14"] { --ft: var(--bui-text-sm); --ftl: var(--bui-text-sm--line-height); --fl: var(--bui-text-xs); --fll: var(--bui-text-xs--line-height); }
+.bui-control-row:not([data-control-row="sm"]) .bui-field:not([data-text]), .bui-field[data-text="16"] { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }
+.bui-field :is(.bui-input, .bui-input__affix, .bui-selector__trigger, .bui-selector__affix, .bui-typeahead__input, .bui-typeahead__affix, .bui-typeahead__token, .bui-typeahead__counter-token) { font: var(--bui-font-weight-normal) var(--ft) / var(--ftl) var(--bui-typography-font-family); }

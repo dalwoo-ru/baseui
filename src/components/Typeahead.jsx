@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useEffect, useMemo, useCallback, useId } from '../react.js';
 import { Combobox } from '@base-ui/react/combobox';
-import { FieldShell } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
 import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Selector.jsx';
@@ -127,6 +127,7 @@ export function Typeahead({
   loading = false,
   variant,
   size,
+  text: fieldText,
   startIcon,
   prefix,
   suffix,
@@ -203,6 +204,7 @@ export function Typeahead({
       control="autocomplete"
       variant={variant}
       size={size}
+      text={fieldText}
       label={multiple ? undefined : label}
       labelId={labelId}
       floatingLabel={floatingLabel}
@@ -280,7 +282,7 @@ export function Typeahead({
 }
 describe(
   Typeahead,
-  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search',
+  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
   {
     options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
@@ -291,7 +293,8 @@ describe(
   labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
     floatingLabel: ['boolean', 'true', 'Label behavior on focus/value: true floats it up in small text, false works like a placeholder'],
     variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
-    size: ["'md' | 'sm'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it'],
+    size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
+    text: FIELD_TEXT_DOC,
     caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message'],
     status: [
       "'error' | 'warning' | 'success'",

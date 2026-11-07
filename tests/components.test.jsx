@@ -1,4 +1,5 @@
 // Behaviour of the main components: what a user does and what the component reports.
+import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
@@ -471,6 +472,16 @@ describe('Card padding and Stack relation', () => {
     expect(field.getAttribute('data-size')).toBe('sm');
     expect(field.getAttribute('data-text')).toBe('16');
     expect(render(<TextInput label="Search" />).container.querySelector('[data-slot="textinput"]').hasAttribute('data-text')).toBe(false);
+  });
+  test('every field of the text field family takes `text`, and the label is one step smaller than the text in CSS for all states', () => {
+    const opts = [{ value: 'a', label: 'A' }];
+    for (const [name, el] of Object.entries({ Selector: <Selector label="L" options={opts} text="16" />, Typeahead: <Typeahead label="L" options={opts} text="16" /> })) {
+      expect([name, render(el).container.querySelector('[data-slot]')?.closest('.bui-field')?.getAttribute('data-text')]).toEqual([name, '16']);
+    }
+    const css = readFileSync('src/components.css', 'utf8');
+    // one place for the text (--ft) and the label (--fl); the states of the label do not set a size of their own
+    expect(css).toMatch(/\.bui-field \{ --ft: var\(--bui-text-base\);[^}]*--fl: var\(--bui-text-sm\)/);
+    expect(css).not.toMatch(/\.bui-field__small\[data-float="floating"\]\[data-filled\] \.bui-field__label,[^}]*font:/);
   });
   test('Group puts its heading farther from the content than the blocks under it are from each other', () => {
     const { container } = render(<Group title="Popular"><span>a</span></Group>);

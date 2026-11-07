@@ -1,5 +1,10 @@
 # Changelog
 
+## The text of the fields: one place, the label always one step smaller than the text (shared; the label of the fields changes)
+
+- **`text` is `'14' | '16'`** (12 and 20 are gone) on every field of the text field family: **TextInput, NumberInput, Selector, Typeahead**. Their docs share one text (`FIELD_SIZE_DOC`, `FIELD_TEXT_DOC` in `FieldShell.jsx`) and each description says that it is part of the family.
+- **The label follows the text, in every state.** It is one step smaller than the text (text 16, label 14; text 14, label 12) at rest, floating and in focus, in all four fields (it was the text size at rest and a step smaller only when floating, and my first `text` made the two disagree). The sizes are in one place of `components.css`: `--ft` (text) and `--fl` (label) with their line heights, set by the size of the field, the tier of a `ControlRow` (16, 14 in the sm row) or the field's own `text`, which wins. A field in a row no longer reads `--row-text`.
+
 ## TextInput `text` and ButtonGroup `columns`, from the first /improve of the system (optional props; the default is the old behavior; shared)
 
 - **`TextInput text="12|14|16|20"`**: the text size apart from the height (a 48px field with 16px text), as a Button has its own `text`. A field with a `text` keeps it in a `ControlRow` too. Without it nothing changes.

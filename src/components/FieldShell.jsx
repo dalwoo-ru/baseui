@@ -11,6 +11,10 @@ import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
  * An error goes at the first change of the value (`valueKey` is the value as a string or a number): the field stops looking wrong and drops the error text (the caption), whatever the form does.
  * It comes back when the form is submitted again, or when `status` or `caption` change (a new error): the form need not know about it.
  */
+/** The docs of the two props every field has (TextInput, NumberInput, Selector, Typeahead): one text, so a change reaches all of them. The CSS is one place too (`--ft`, `--fl` in components.css). */
+export const FIELD_SIZE_DOC = ["'md' | 'sm'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'];
+export const FIELD_TEXT_DOC = ["'14' | '16'", null, 'The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). The label is always one step smaller than the text, in every state'];
+
 export function FieldShell({
   variant = 'filled',
   size: sizeProp,

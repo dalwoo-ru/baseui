@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
-import { FieldShell } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC } from './FieldShell.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { Icon as CatalogIcon } from './Icon.jsx';
 import { describe } from '../doc.js';
@@ -127,14 +127,14 @@ export function TextInput({
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line or multi-line text field with a floating label, built on the Base UI Input', {
+describe(TextInput, 'A single-line or multi-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector and Typeahead are made of the same shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",
     'Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat)',
   ],
-  size: ["'md' | 'sm'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'],
-  text: ["'12' | '14' | '16' | '20'", null, 'The text size in px, apart from the height: a 48px field with 16px text. Without it the text follows `size` (or the ControlRow); with it the field keeps it, as a Button does with its own `text`'],
+  size: FIELD_SIZE_DOC,
+  text: FIELD_TEXT_DOC,
   label: ['ReactNode', null, 'Field label. An empty field shows it centered like a placeholder; on focus or value it floats up (see floatingLabel)'],
   labelPlacement: ["'inside' | 'outside'", "'inside'", 'Where the label stands: `inside` is the floating label in the box; `outside` is a semi-bold title above the box, as the title of a group of radios, checkboxes or tags (the box then has no label of its own: set `placeholder`)'],
   floatingLabel: [
