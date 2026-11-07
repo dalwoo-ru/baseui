@@ -40,6 +40,13 @@
       "example/"
     ]
   },
+  "crawl": {
+    "page": "example/index.html",
+    "routes": [
+      "#/",
+      "#/checkout"
+    ]
+  },
   "tiers": {
     "text": [
       "*.md",

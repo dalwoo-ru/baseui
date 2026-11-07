@@ -32,6 +32,7 @@ project/<id>/
 | `constitution` | a script that writes the constitution and the agent instructions of the project (`npm run constitution` runs it) |
 | `tiers` | globs of the project by what a change of them is: `text`, `test`, `check`, `shared` (a part many pages use), `page` (one page). `npm run verify` picks what to run by them |
 | `checks` | the browser checks of the project: `name`, `script`, `cost` (seconds), `touches` (globs; `~/` starts from the root of the repository) |
+| `crawl` | what `tools/improve/dead-css.mjs` opens to find the dead rules of the project's CSS: `page`, the `routes` (hashes) and a `seed` script (`export default async (page) => …`) that puts the app in a state worth looking at (signed in, a cart) |
 | `fixtures` | pages of the project that the checks of baseui sweep, for example `sizes` and `breadcrumbs` |
 
 ## Rules

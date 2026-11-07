@@ -10,6 +10,7 @@ The loop is run on request, for the design system (`/improve system`) or for one
 ## 1. Gather
 
 - **Signals**: `node tools/improve/signals.mjs system`, or `node tools/improve/signals.mjs <id> --pages` for a project (the share of what the system draws on its pages needs a browser). They are numbers, not verdicts.
+- **Dead CSS of a project**: `node tools/improve/dead-css.mjs <id>` (about a minute, opens a browser) lists the rules of its stylesheets that change nothing on any page of its `crawl` at a desktop and a phone (the value is already what the rule sets, or a later rule wins), and the rules that never match. It cannot see a state the crawl does not reach, so read the list before deleting.
 - **Data and context, when connected**: an analytics connector, an issue tracker, a document or a message the person gave. Use them first for what they cover (real metrics beat a guess); say what you used.
 - **Judgment**: read what the numbers point at (the files, the CSS, the pages), and what they cannot see: a muddled concept, two ways of doing one thing, a flow that makes a person work, a missing state.
 - **Looking outside**: when a problem is new or its solution is architectural, propose in one line where to look (other design systems; the competitors of the project; the best practice of the flow) and ask, as the ontology says. Without data, the product side of a project is best practice and judgment: say so.

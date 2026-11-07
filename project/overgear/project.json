@@ -83,6 +83,34 @@
       "example/index.html#/games/wow"
     ]
   },
+  "crawl": {
+    "page": "example/index.html",
+    "seed": "tools/improve/seed.mjs",
+    "routes": [
+      "#/",
+      "#/catalog",
+      "#/catalog/wow",
+      "#/games",
+      "#/games/wow",
+      "#/games/wow/gold",
+      "#/offer/venomous-abyss-heroic",
+      "#/search?q=wow",
+      "#/cart",
+      "#/checkout",
+      "#/checkout/result/success",
+      "#/checkout/result/error",
+      "#/orders",
+      "#/orders?demo=empty",
+      "#/order/1202_171037",
+      "#/order/1204_171111",
+      "#/order/1202_171222",
+      "#/rank",
+      "#/wallet",
+      "#/wallet/history",
+      "#/wallet/bonuses",
+      "#/account"
+    ]
+  },
   "tiers": {
     "text": [
       "example/assets/**",

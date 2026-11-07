@@ -1,5 +1,9 @@
 # Changelog
 
+## A tool for the dead rules of the CSS of a project
+
+- **`tools/improve/dead-css.mjs <project>`** opens the pages of a project (`crawl` in its `project.json`: the page, the routes, a `seed` for the state) at a desktop and at a phone, takes each rule of its stylesheets away for a moment and compares the computed values of the properties it sets: a rule that changes nothing anywhere is dead here (the value is already what it sets, or another rule wins). It lists those, with the file and the line, and apart the rules that never match (a state it does not reach, or a leftover). Rules with `:hover`, `:focus` or a pseudo-element, and rules that only set a transition or an animation, are left out. The `improve` skill uses it.
+
 ## One idea, one name: a check of the names of the props, and `ListItem current` (breaking: `active` is gone, no alias; shared)
 
 - **`tools/lib/prop-names.mjs` and `tests/prop-names.test.js`** read every `describe()` and fail on: a name that is another name (`fontSize`, `isDisabled`, `pill`, `rounded`, `kind`...), a word the vocabulary retires (`active`, `chip`), `size`, `shape` and `textSize` with a value outside their set, and two names that share most of their values (what `text` beside `textSize` was). `tools/improve/signals.mjs system` prints the findings.
