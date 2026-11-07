@@ -53,7 +53,7 @@ export function FileExplorer() {
       <PageHeader title="Files" actions={<SegmentedControl label="View" size="sm" items={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} value={view} onValueChange={setView} />} />
       <Breadcrumbs items={[{ label: 'Files', href: '#' }, { label: folder }]} />
       <div className="tpl-split" style={{ gridTemplateColumns: '220px minmax(0, 1fr) 260px' }}>
-        <Card variant="surface" padding={2}><List>{TREE.map((f) => <ListItem key={f.name} icon={<Icon name="Folder" size={20} />} active={f.name === folder} onClick={() => { setFolder(f.name); setFile(null); }}>{f.name}</ListItem>)}</List></Card>
+        <Card variant="surface" padding={2}><List>{TREE.map((f) => <ListItem key={f.name} icon={<Icon name="Folder" size={20} />} current={f.name === folder} onClick={() => { setFolder(f.name); setFile(null); }}>{f.name}</ListItem>)}</List></Card>
         {view === 'list' ? (
           <Table data={files} caption={folder} hoverable onRowClick={(r) => setFile(r)} columns={[{ key: 'name', header: 'Name', width: proportional(3, { minWidth: 160 }), renderCell: (r) => <Stack direction="row" gap={2} align="center"><Icon name="File01" size={20} />{r.name}</Stack> }, { key: 'size', header: 'Size', width: proportional(1, { minWidth: 70 }) }, { key: 'modified', header: 'Modified', width: proportional(1, { minWidth: 80 }) }]} />
         ) : (

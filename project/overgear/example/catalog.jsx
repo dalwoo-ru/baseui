@@ -100,7 +100,7 @@ function GamesColumn({ active, onSelect }) {
       </ControlRow>
       <div className="og-catalog__games bui-list-scroll">
         <List aria-label="Games">
-          {list.map((g) => <ListItem key={g.slug} active={g.slug === active} avatar={<GamePic game={g} />} onClick={() => onSelect(g.slug)} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
+          {list.map((g) => <ListItem key={g.slug} current={g.slug === active} avatar={<GamePic game={g} />} onClick={() => onSelect(g.slug)} details={<Icon name="ChevronRight" size={20} />}>{g.name}</ListItem>)}
         </List>
         {!list.length && <Status status="neutral" title="No game found" description="Try another name" />}
       </div>

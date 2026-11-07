@@ -1613,10 +1613,10 @@ export interface ListItemProps {
    */
   subitem?: boolean;
   /**
-   * The current item: a filled background and `aria-current` on an interactive row
+   * The row of the page or the step where the person is now: a filled background and `aria-current` on an interactive row (the word of the vocabulary: not `active`)
    * @default false
    */
-  active?: boolean;
+  current?: boolean;
   /**
    * An inactive row: muted texts, no clicks, the control is inert
    * @default false

@@ -61,7 +61,7 @@ export function SettingsPanels() {
       <PageHeader title="Settings" subtitle="Saved as you go" />
       <div className="tpl-split" style={{ gridTemplateColumns: '240px minmax(0, 1fr)' }}>
         <Card variant="surface" padding={2}>
-          <List>{areas.map((a) => <ListItem key={a.id} icon={<Icon name={a.icon} size={20} />} active={a.id === id} onClick={() => setId(a.id)}>{a.label}</ListItem>)}</List>
+          <List>{areas.map((a) => <ListItem key={a.id} icon={<Icon name={a.icon} size={20} />} current={a.id === id} onClick={() => setId(a.id)}>{a.label}</ListItem>)}</List>
         </Card>
         <Panel title={area.label}>{area.body}</Panel>
       </div>

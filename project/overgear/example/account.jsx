@@ -20,11 +20,11 @@ import { rankLine } from './rank-core.js';
 const Value = ({ children }) => <span className="og-row og-row--nowrap">{children}<Icon name="ChevronRight" size={20} /></span>;
 
 /** The profile row: the avatar with the picture of the rank at its corner, the nick, and the rank under it ("Rank: Guardian"); a click opens the page of the rank. */
-export function ProfileRow({ active, onPick }) {
+export function ProfileRow({ current, onPick }) {
   const store = useStore();
   const { grade } = useRank();
   return (
-    <ListItem avatar={<span className="og-avatarrank"><Avatar name={store.user.name} src={store.user.avatar} size={48} shape="rounded" className="og-profilerow__avatar" /><span className="og-avatarrank__badge"><RankBadge grade={grade} size={24} /></span></span>} subtitle={rankLine(grade)} onClick={() => { onPick?.(); go('/rank'); }} active={active} details={<Value />} className="og-profilerow" data-test-id="profile-rank-row">{store.user.name}</ListItem>
+    <ListItem avatar={<span className="og-avatarrank"><Avatar name={store.user.name} src={store.user.avatar} size={48} shape="rounded" className="og-profilerow__avatar" /><span className="og-avatarrank__badge"><RankBadge grade={grade} size={24} /></span></span>} subtitle={rankLine(grade)} onClick={() => { onPick?.(); go('/rank'); }} current={current} details={<Value />} className="og-profilerow" data-test-id="profile-rank-row">{store.user.name}</ListItem>
   );
 }
 
@@ -39,12 +39,12 @@ export function AccountMenu({ active, hide = [], prefs, onPick, ...rest }) {
   const { currency, language, open } = prefs || own;
   const wished = store.wishlist.map(offerOf).filter(Boolean);
   const pick = (fn) => () => { onPick?.(); fn(); };
-  const row = (id, icon, label, props) => !hide.includes(id) && <ListItem key={id} icon={<Icon name={icon} size={24} />} active={active === id} data-test-id={`account-menu-${id}`} {...props}>{label}</ListItem>;
+  const row = (id, icon, label, props) => !hide.includes(id) && <ListItem key={id} icon={<Icon name={icon} size={24} />} current={active === id} data-test-id={`account-menu-${id}`} {...props}>{label}</ListItem>;
   return (
     <div className="og-accmenu">
       {store.user && !hide.includes('profile') && (
         <>
-          <List aria-label="Profile"><ProfileRow active={active === 'rank'} onPick={onPick} /></List>
+          <List aria-label="Profile"><ProfileRow current={active === 'rank'} onPick={onPick} /></List>
           <Divider className="og-acc__div" />
         </>
       )}

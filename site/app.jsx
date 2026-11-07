@@ -631,12 +631,11 @@ function Nav({ entry, query }) {
     return (
       <ListItem
         key={k}
-        active={false}
         expanded={query ? true : openKey === k}
         onExpandedChange={toggle}
         onClick={() => toggle()}
         items={list.map((c) => (
-          <ListItem key={c.title} subitem active={entry === c} onClick={go(c)}>
+          <ListItem key={c.title} subitem current={entry === c} onClick={go(c)}>
             {c.title}
           </ListItem>
         ))}
@@ -672,7 +671,7 @@ function Nav({ entry, query }) {
         <List key={section} title={manifest.find((m) => m.section === section).hideTitle ? undefined : section} size="sm" divider={i < sections.length - 1 && !(manifest.find((m) => m.section === section).hideTitle && manifest.find((m) => m.section === sections[i + 1].section).hideTitle)}>
           {shown.map((e) =>
             e.p ? (
-              <ListItem key={e.p.title} active={entry === e.p} icon={pageIcon(e.p, 20)} onClick={go(e.p)}>
+              <ListItem key={e.p.title} current={entry === e.p} icon={pageIcon(e.p, 20)} onClick={go(e.p)}>
                 {e.p.title}
               </ListItem>
             ) : (

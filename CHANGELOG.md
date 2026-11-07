@@ -1,5 +1,10 @@
 # Changelog
 
+## One idea, one name: a check of the names of the props, and `ListItem current` (breaking: `active` is gone, no alias; shared)
+
+- **`tools/lib/prop-names.mjs` and `tests/prop-names.test.js`** read every `describe()` and fail on: a name that is another name (`fontSize`, `isDisabled`, `pill`, `rounded`, `kind`...), a word the vocabulary retires (`active`, `chip`), `size`, `shape` and `textSize` with a value outside their set, and two names that share most of their values (what `text` beside `textSize` was). `tools/improve/signals.mjs system` prints the findings.
+- **It found one: `ListItem active`.** The vocabulary says "active: not used", and the prop marks the row of the page where the person is, so it is **`current`** (`aria-current` was already there); the class is `bui-list__current`. The templates, the stories, the docs site and the projects that used it are changed.
+
 ## `textSize` for the fields, as the Button has it (breaking for one day: `text` is gone, no alias; shared)
 
 - The prop of TextInput, NumberInput, Selector and Typeahead that sets the text apart from the height is **`textSize={14 | 16}`**, the name and the kind of value of the Button's `textSize` (it was `text="14" | "16"`, one word for one idea). The CSS, `data-text` and the label that is one step smaller than the text are as in the entry below.

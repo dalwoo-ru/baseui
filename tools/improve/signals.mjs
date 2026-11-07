@@ -11,6 +11,8 @@ import { createServer } from 'node:http';
 import { projects, root } from '../lib/projects.mjs';
 import { CHECKS } from '../check/manifest.mjs';
 import { RULES } from '../../src/constitution/rules.js';
+import { rowsOf, findings } from '../lib/prop-names.mjs';
+import { pathToFileURL } from 'node:url';
 
 const [what = 'system', ...flags] = process.argv.slice(2);
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -123,11 +125,16 @@ async function drawnBySystem(p) {
 const all = projects();
 if (what === 'system') {
   const props = components();
+  // the names of the props (tools/lib/prop-names.mjs; a test holds it at none): the compiled components are read
+  const modules = [];
+  for (const f of files('src/components', (p) => p.endsWith('.js') && existsSync(join(root, `${p}x`)))) modules.push(await import(pathToFileURL(join(root, f)).href).catch(() => ({})));
+  const names = findings(rowsOf(modules));
   const used = new Set();
   for (const p of all) for (const f of sources(p.dir)) for (const m of read(f).matchAll(/import\s*\{([^}]+)\}\s*from\s*['"][^'"]*src\/(?:components\/\w+|index)\.jsx?['"]/g)) m[1].split(',').forEach((n) => used.add(n.trim().split(' as ')[0]));
   const agents = read('AGENTS.md').split('\n').length;
   console.log(JSON.stringify({
     components: Object.keys(props).length,
+    propNames: { described: rowsOf(modules).length, findings: names },
     propsMost: Object.entries(props).sort((a, b) => b[1] - a[1]).slice(0, 8),
     componentsNoProjectUses: Object.keys(props).filter((c) => !used.has(c)).sort(),
     rules: { all: RULES.length, must: RULES.filter((r) => r.level === 'must').length, checkedByTool: RULES.filter((r) => r.check && r.check !== 'review').length },

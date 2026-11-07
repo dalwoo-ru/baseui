@@ -115,7 +115,7 @@ export function InboxTable() {
         <Card variant="surface" padding={2}>
           <List>
             {MAIL.map((m) => (
-              <ListItem key={m.id} avatar={<Avatar alt={m.from} />} subtitle={m.preview} details={m.time} active={m.id === open} onClick={() => setOpen(m.id)}>{m.unread ? <strong>{m.subject}</strong> : m.subject}</ListItem>
+              <ListItem key={m.id} avatar={<Avatar alt={m.from} />} subtitle={m.preview} details={m.time} current={m.id === open} onClick={() => setOpen(m.id)}>{m.unread ? <strong>{m.subject}</strong> : m.subject}</ListItem>
             ))}
           </List>
         </Card>

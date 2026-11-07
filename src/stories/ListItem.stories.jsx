@@ -14,7 +14,7 @@ export default meta({
     interactive: true,
     nested: false,
     defaultExpanded: false,
-    active: false,
+    current: false,
     disabled: false,
     subitem: false,
   },
@@ -29,7 +29,7 @@ export default meta({
     },
     nested: { control: 'boolean', docs: false, description: 'Gives the row `items`, so it expands (a story setting)', if: { arg: 'subitem', eq: false } },
     defaultExpanded: { control: 'boolean', if: { arg: 'nested', eq: true } },
-    active: { control: 'boolean' },
+    current: { control: 'boolean' },
     disabled: { control: 'boolean' },
     subitem: { control: 'boolean' },
   },
@@ -66,7 +66,7 @@ export const Playground = {
           key={`${a.size}${nested}${defaultExpanded}`}
           defaultExpanded={defaultExpanded}
           size={a.size}
-          active={a.active}
+          current={a.current}
           disabled={a.disabled}
           subitem={a.subitem}
           {...rowProps(a, a.size)}
@@ -85,7 +85,7 @@ export const States = example({
       360,
       <List>
         <ListItem onClick={() => {}}>Enabled</ListItem>
-        <ListItem active onClick={() => {}}>
+        <ListItem current onClick={() => {}}>
           Active
         </ListItem>
         <ListItem disabled onClick={() => {}}>
@@ -94,7 +94,7 @@ export const States = example({
         <ListItem>Presentational: no onClick, no hover</ListItem>
       </List>,
     ),
-  source: `<ListItem onClick={open}>Enabled</ListItem>\n<ListItem active onClick={open}>Active</ListItem>\n<ListItem disabled onClick={open}>Disabled</ListItem>`,
+  source: `<ListItem onClick={open}>Enabled</ListItem>\n<ListItem current onClick={open}>Active</ListItem>\n<ListItem disabled onClick={open}>Disabled</ListItem>`,
 });
 export const Leading = example({
   name: 'Leading',

@@ -53,7 +53,7 @@ export function ListItem({
   defaultExpanded = false,
   onExpandedChange,
   subitem = false,
-  active = false,
+  current = false,
   disabled = false,
   onClick,
   children,
@@ -118,7 +118,7 @@ export function ListItem({
           'bui-list__header',
           `bui-list__${sz}`,
           interactive && 'bui-list__interactive',
-          active && 'bui-list__active',
+          current && 'bui-list__current',
           disabled && 'bui-list__disabled',
           hasControl && 'bui-list__has-control',
         )}
@@ -127,7 +127,7 @@ export function ListItem({
           <Button
             className={rowClass}
             disabled={disabled}
-            aria-current={active || undefined}
+            aria-current={current || undefined}
             aria-expanded={expandable ? open : undefined}
             aria-controls={expandable ? nestedId : undefined}
             onClick={press}
@@ -174,7 +174,7 @@ describe(
     defaultExpanded: ['boolean', 'false', 'Whether the row is initially expanded'],
     onExpandedChange: ['(expanded: boolean) => void', null, 'Called with the new expansion state'],
     subitem: ['boolean', 'false', 'A second-level row: shifted to the right by the indent width'],
-    active: ['boolean', 'false', 'The current item: a filled background and `aria-current` on an interactive row'],
+    current: ['boolean', 'false', 'The row of the page or the step where the person is now: a filled background and `aria-current` on an interactive row (the word of the vocabulary: not `active`)'],
     disabled: ['boolean', 'false', 'An inactive row: muted texts, no clicks, the control is inert'],
     onClick: ['(event) => void', null, 'Click handler: makes the row a button; with `items` it is called before expanding'],
     className: ['string', null, 'Extra class on the root `<li>` (merged)'],
