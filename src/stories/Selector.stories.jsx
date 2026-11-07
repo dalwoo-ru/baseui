@@ -22,7 +22,7 @@ export default meta({
   component: Selector,
   description:
     'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection, validation, keyboard navigation',
-  args: { label: 'Team', labelPlacement: 'inside', placeholder: 'Choose a team', options: OPTIONS, disabled: false },
+  args: { label: 'Team', labelPlacement: 'inside', options: OPTIONS, disabled: false },
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },

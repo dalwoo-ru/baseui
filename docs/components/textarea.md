@@ -9,7 +9,7 @@ A text field of several lines, in the shell of the Text Input
 **Do**
 
 - Use it for text of several lines: a message, a review, a note
-- Give it a label and a placeholder like the Text Input, and `minRows` for the height people expect
+- Give it a label like the Text Input, and `minRows` for the height people expect
 - Let it grow with its text (`resize="auto"`) and cap it with `maxRows`
 
 **Don't**

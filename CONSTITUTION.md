@@ -55,6 +55,11 @@ A **must** protects people and is always reported. A **should** is a strong defa
 - Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own
 - Show the errors of a form with the fields themselves (`useFieldErrors`: the status and the caption of a field), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page
 
+### Placeholders
+
+- The label and the placeholder are two things. With a label on (inside or outside) do not invent a placeholder: add one only when the person asks for it, and never one for an email ("name@example.com") unless asked
+- A field with no visible label (a search, `labelPlacement="none"`) has its placeholder as its only hint: give it one, and a name for a screen reader
+
 ### Hug and fill
 
 - A control or a tag is as wide as its content (hug) unless it stands alone in a row of its own or the row is a grid of equal cells (fill). A row of filters is a grid of equal cells: every filter fills, the sort too. On a phone the filters are not a row: they open in a sheet from a button opposite the title, and from the right side of the navbar once the title has scrolled under it
@@ -474,8 +479,8 @@ The interface is made of the system, not next to it
 
 ### D14 Search is always the same field (should)
 
-- **Do:** Make a search from the Text Input with `type="search"`: the label works as a placeholder and never floats, the icon is the library search icon (SearchSm, 24px), and the clear button is on
-- **Don't:** float the label of a search, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation
+- **Do:** Make a search from the Text Input with `type="search"`: it has no visible label (the label, "Search" by default, is its accessible name and its placeholder), the icon is the library search icon (SearchSm, 24px), and the clear button is on
+- **Don't:** give a search a floating label, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation
 - **Why:** People know a search by its icon and its placeholder; a floating label turns it into a form field
 - **Source:** baseui Text Input; needs a review
 - **Requests that lead here:** add a search box; search with a floating label; a different search icon; a search field

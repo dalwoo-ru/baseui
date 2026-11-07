@@ -91,7 +91,7 @@ export const Combinations = example({
         <FormSection>
           <FormRow><TextInput label="Promo code" /><Button variant="secondary" label="Apply" /></FormRow>
           <FormRow columns={[2, 1]} align="center"><TextInput label="Nickname" /><Switch label="Public" defaultChecked /></FormRow>
-          <Textarea label="Message" placeholder="How can we help?" minRows={3} />
+          <Textarea label="Message" minRows={3} />
           <Button variant="primary" label="Save" width="100%" />
         </FormSection>
       </Form>

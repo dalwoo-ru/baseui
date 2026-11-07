@@ -28,11 +28,11 @@ export const Rows = example({
   description: 'It has `minRows` rows when empty and grows with its text up to `maxRows`, then it scrolls.',
   render: () => (
     <Col>
-      <Textarea label="Notes" placeholder="Anything the seller should know" defaultValue={'First line\nSecond line'} />
-      <Textarea label="A short note" minRows={2} maxRows={4} placeholder="Two to four rows" />
+      <Textarea label="Notes" defaultValue={'First line\nSecond line'} />
+      <Textarea label="A short note" minRows={2} maxRows={4} />
     </Col>
   ),
-  source: `<Textarea label="Notes" minRows={2} maxRows={4} placeholder="Anything the seller should know" />`,
+  source: `<Textarea label="Notes" minRows={2} maxRows={4} />`,
 });
 export const Resize = example({
   name: 'Resize',

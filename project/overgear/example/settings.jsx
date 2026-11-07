@@ -47,13 +47,13 @@ function Password() {
     form.reset();
     toast({ message: 'Your password is changed', status: 'success' });
   };
-  const field = (key, label, caption, placeholder) => <TextInput label={label} placeholder={placeholder} type="password" autoComplete={key === 'current' ? 'current-password' : 'new-password'} value={values[key]} {...form.field(key, { caption, onChange: set(key) })} data-test-id={`settings-password-${key}`} />;
+  const field = (key, label, caption) => <TextInput label={label} type="password" autoComplete={key === 'current' ? 'current-password' : 'new-password'} value={values[key]} {...form.field(key, { caption, onChange: set(key) })} data-test-id={`settings-password-${key}`} />;
   return (
     <Card variant="surface" padding={5} style={CARD_X}>
       <form className="og-stack" noValidate onSubmit={save} style={{ maxWidth: 480 }} data-test-id="settings-password">
-        {field('current', 'Current password', undefined, 'The password you use now')}
-        {field('next', 'New password', 'At least 8 characters, with a letter and a digit', 'Think of a new one')}
-        {field('repeat', 'Repeat the new password', undefined, 'The same password again')}
+        {field('current', 'Current password')}
+        {field('next', 'New password', 'At least 8 characters, with a letter and a digit')}
+        {field('repeat', 'Repeat the new password')}
         <Button variant="primary" label="Change password" type="submit" data-test-id="settings-password-save" />
       </form>
     </Card>
@@ -112,7 +112,7 @@ export function Settings() {
       <Card variant="surface" padding={5} style={CARD_X}>
         <div className="og-stack" style={{ maxWidth: 480 }}>
           <AvatarEditor />
-          <TextInput label="Name" placeholder="How we call you" value={name} onChange={(e) => setName(e.target.value)} />
+          <TextInput label="Name" value={name} onChange={(e) => setName(e.target.value)} />
           <TextInput label="Email" value={store.user?.email || ''} disabled />
           <Button variant="primary" label="Save" onClick={() => store.login({ ...store.user, name })} />
         </div>

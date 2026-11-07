@@ -75,7 +75,7 @@ function Mode({ theme, title }) {
         <Card variant="surface" padding={4}>
           <div className="ov-preview">
             <div className="ov-row"><Button variant="primary" label="Buy now" /><Button variant="secondary" label="Add to cart" /><Badge variant="accent" label="Hot Offer" /></div>
-            <TextInput label="Email" placeholder="name@example.com" defaultValue="name@example.com" />
+            <TextInput label="Email" defaultValue="name@example.com" />
             <Switch label="Seller online" defaultChecked />
           </div>
         </Card>

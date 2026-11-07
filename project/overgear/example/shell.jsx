@@ -51,7 +51,7 @@ export function LoginDialog({ open, onClose }) {
         {step === 'email' ? (
           <>
             <form className="og-stack og-stack--lg" noValidate onSubmit={(e) => { e.preventDefault(); next(); }}>
-              <TextInput id="og-login-email" type="email" label="Email" placeholder="name@example.com" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
+              <TextInput id="og-login-email" type="email" label="Email" startIcon={<Icon name="Mail01" size={24} />} autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setTried(false); }} status={tried && bad ? 'error' : undefined} caption={tried && bad ? 'Enter an email address, for example name@example.com' : undefined} />
               <Button variant="primary" size="lg" textSize={16} width="100%" label="Continue" type="submit" />
             </form>
             <Divider label="Or" />

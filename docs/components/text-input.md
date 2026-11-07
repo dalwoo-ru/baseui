@@ -9,7 +9,7 @@ A single-line text field with a floating label
 **Do**
 
 - Name every field: an inside label (it floats), an outside title, or none with an accessible name
-- Give a field a placeholder that shows what to type ("name@example.com"), apart from the label
+- Add a placeholder only when the person asks for it: with a label on, do not invent one. A field with no visible label (a search) has its placeholder as its only hint
 - Explain a validation error in words, next to the field: "Email must include @", with `status="error"` and a caption
 - Size the field to the expected input
 - Mark as required only what is

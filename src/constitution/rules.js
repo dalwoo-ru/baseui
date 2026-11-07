@@ -403,8 +403,8 @@ export const RULES = [
   },
   {
     id: 'D14', category: 'D', level: 'should', title: 'Search is always the same field',
-    do: 'Make a search from the Text Input with `type="search"`: the label works as a placeholder and never floats, the icon is the library search icon (SearchSm, 24px), and the clear button is on',
-    dont: 'Do not float the label of a search, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation',
+    do: 'Make a search from the Text Input with `type="search"`: it has no visible label (the label, "Search" by default, is its accessible name and its placeholder), the icon is the library search icon (SearchSm, 24px), and the clear button is on',
+    dont: 'Do not give a search a floating label, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation',
     why: 'People know a search by its icon and its placeholder; a floating label turns it into a form field',
     source: 'baseui Text Input', check: 'review',
     signals: ['add a search box', 'search with a floating label', 'a different search icon', 'a search field'],
@@ -640,6 +640,15 @@ export const AGENT_DEFAULTS = [
     text: [
       'Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own',
       'Show the errors of a form with the fields themselves (`useFieldErrors`: the status and the caption of a field), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page',
+    ],
+  },
+  {
+    id: 'placeholders',
+    rules: ['A6', 'D14'],
+    title: 'Placeholders',
+    text: [
+      'The label and the placeholder are two things. With a label on (inside or outside) do not invent a placeholder: add one only when the person asks for it, and never one for an email ("name@example.com") unless asked',
+      'A field with no visible label (a search, `labelPlacement="none"`) has its placeholder as its only hint: give it one, and a name for a screen reader',
     ],
   },
   {

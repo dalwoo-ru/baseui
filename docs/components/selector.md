@@ -8,7 +8,7 @@ A field, or any element, that opens a list of options
 
 **Do**
 
-- Give it a visible label and a placeholder that says what to choose ("Choose a country")
+- Give it a visible label; a placeholder ("Choose a country") only when asked
 - Group the options in sections when there are more than about 8
 - Use `multiple` when several can be chosen
 

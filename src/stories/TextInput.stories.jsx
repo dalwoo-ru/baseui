@@ -94,17 +94,17 @@ export const Actions = example({
 });
 export const LabelAndPlaceholder = example({
   name: 'Label and Placeholder',
-  description: 'The label names the field: inside (it has the size of the text, and floats up one step smaller in focus or with a value), outside (a title above the box) or none (an accessible name only). The placeholder is a hint of what to type, apart from the label: with an inside label it shows in gray under the floated label, with the others before the focus.',
+  description: 'The label names the field: inside (it has the size of the text, and floats up one step smaller in focus or with a value), outside (a title above the box) or none (an accessible name only). The placeholder is a hint of what to type, apart from the label, and is added only on request: with an inside label it shows in gray under the floated label, with the others before the focus.',
   render: () => (
     <Col>
-      <TextInput label="Email" placeholder="name@example.com" />
-      <TextInput label="Email" labelPlacement="outside" placeholder="name@example.com" />
-      <TextInput label="Email" labelPlacement="none" placeholder="Email" />
+      <TextInput label="Full name" />
+      <TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />
+      <TextInput label="Full name" labelPlacement="none" placeholder="Full name" />
     </Col>
   ),
-  source: `<TextInput label="Email" placeholder="name@example.com" />
-<TextInput label="Email" labelPlacement="outside" placeholder="name@example.com" />
-<TextInput label="Email" labelPlacement="none" placeholder="Email" />`,
+  source: `<TextInput label="Full name" />
+<TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />
+<TextInput label="Full name" labelPlacement="none" placeholder="Full name" />`,
 });
 export const OutsideLabel = example({
   name: 'Outside Label',

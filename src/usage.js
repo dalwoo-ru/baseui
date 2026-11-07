@@ -231,7 +231,7 @@ export const USAGE = {
   TextInput: {
     do: [
       'Name every field: an inside label (it floats), an outside title, or none with an accessible name',
-      'Give a field a placeholder that shows what to type ("name@example.com"), apart from the label',
+      'Add a placeholder only when the person asks for it: with a label on, do not invent one. A field with no visible label (a search) has its placeholder as its only hint',
       'Explain a validation error in words, next to the field: "Email must include @", with `status="error"` and a caption',
       'Size the field to the expected input',
       'Mark as required only what is',
@@ -243,12 +243,12 @@ export const USAGE = {
     ],
   },
   Textarea: {
-    do: ['Use it for text of several lines: a message, a review, a note', 'Give it a label and a placeholder like the Text Input, and `minRows` for the height people expect', 'Let it grow with its text (`resize="auto"`) and cap it with `maxRows`'],
+    do: ['Use it for text of several lines: a message, a review, a note', 'Give it a label like the Text Input, and `minRows` for the height people expect', 'Let it grow with its text (`resize="auto"`) and cap it with `maxRows`'],
     dont: ['Use it for one line of text: use the Text Input', 'Make the height a fixed number of pixels: use `minRows`'],
   },
   Selector: {
     do: [
-      'Give it a visible label and a placeholder that says what to choose ("Choose a country")',
+      'Give it a visible label; a placeholder ("Choose a country") only when asked',
       'Group the options in sections when there are more than about 8',
       'Use `multiple` when several can be chosen',
     ],

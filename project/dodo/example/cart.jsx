@@ -66,10 +66,10 @@ export function Checkout() {
       <div className="dd-checkout">
         <Form onSubmit={send}>
           <FormRow>
-            <TextInput label="Имя" placeholder="Как к вам обращаться" autoComplete="name" value={v.name} {...form.field('name', { onChange: set('name') })} />
-            <TextInput label="Телефон" placeholder="+7 900 000-00-00" type="tel" autoComplete="tel" value={v.phone} {...form.field('phone', { onChange: set('phone') })} />
+            <TextInput label="Имя" autoComplete="name" value={v.name} {...form.field('name', { onChange: set('name') })} />
+            <TextInput label="Телефон" type="tel" autoComplete="tel" value={v.phone} {...form.field('phone', { onChange: set('phone') })} />
           </FormRow>
-          <TextInput label="Адрес доставки" placeholder="Улица, дом, квартира" autoComplete="street-address" value={v.address} {...form.field('address', { onChange: set('address') })} />
+          <TextInput label="Адрес доставки" autoComplete="street-address" value={v.address} {...form.field('address', { onChange: set('address') })} />
           <Selector label="Когда доставить" options={WHEN} value={when} onValueChange={setWhen} />
           <SegmentedControl label="Оплата" fullWidth shape="full" items={[{ value: 'card', label: 'Картой онлайн' }, { value: 'cash', label: 'Наличными' }]} value={pay} onValueChange={setPay} />
           <Button type="submit" variant="primary" size="lg" shape="full" width="100%" label={`Оплатить ${money(store.total)}`} />

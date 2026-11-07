@@ -71,7 +71,7 @@ function Promo() {
       </List>
       <Dialog open={open} onOpenChange={setOpen} title="Promo code" primaryAction={<Button variant="primary" type="submit" form="og-promo-form" label="Apply" />}>
         <form id="og-promo-form" className="og-stack og-stack--lg" noValidate onSubmit={(e) => { e.preventDefault(); apply(); }}>
-          <TextInput id="og-promo-code" label="Promo code" placeholder="Enter a code" autoComplete="off" value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : 'Try WELCOME10'} />
+          <TextInput id="og-promo-code" label="Promo code" autoComplete="off" value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} status={bad ? 'error' : undefined} caption={bad ? 'This code does not work' : 'Try WELCOME10'} />
         </form>
       </Dialog>
     </>

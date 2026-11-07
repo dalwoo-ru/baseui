@@ -13,7 +13,7 @@ const Composer = ({ onSend }) => {
   const [text, setText] = useState('');
   return (
     <form noValidate className="tpl-composer" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onSend && onSend(text); setText(''); } }}>
-      <TextInput label="Message" placeholder="How can we help?" value={text} onChange={(e) => setText(e.target.value)} action={<IconButton icon={<Icon name="Send01" size={20} />} label="Send" variant="primary" size="sm" onClick={() => { if (text.trim()) { onSend && onSend(text); setText(''); } }} />} />
+      <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} action={<IconButton icon={<Icon name="Send01" size={20} />} label="Send" variant="primary" size="sm" onClick={() => { if (text.trim()) { onSend && onSend(text); setText(''); } }} />} />
     </form>
   );
 };

@@ -7,8 +7,8 @@ const DAY = 24 * HOUR;
 
 /** What a seller needs from the buyer to deliver: for a service the character, the realm and the password (deleted when the order is completed), for currency the character and the realm. */
 export const deliveryFor = (productType) => (productType === 'currency'
-  ? [{ key: 'character', label: 'Character name', placeholder: 'As in the game', required: true }, { key: 'realm', label: 'Realm', placeholder: 'For example, Area 52', required: true }]
-  : [{ key: 'character', label: 'Character name', placeholder: 'As in the game', required: true }, { key: 'realm', label: 'Realm', placeholder: 'For example, Area 52', required: true }, { key: 'password', label: 'Account password', required: true, secret: true, note: 'Will be deleted after order completion' }]);
+  ? [{ key: 'character', label: 'Character name', required: true }, { key: 'realm', label: 'Realm', required: true }]
+  : [{ key: 'character', label: 'Character name', required: true }, { key: 'realm', label: 'Realm', required: true }, { key: 'password', label: 'Account password', required: true, secret: true, note: 'Will be deleted after order completion' }]);
 
 const GOLD = { id: 'wow-gold-500k', title: 'WoW Gold, 500K', price: 24.5, eta: '15 minutes', productType: 'currency' };
 const pick = (id) => OFFERS.find((o) => o.id === id) || OFFERS[0];

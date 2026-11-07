@@ -185,7 +185,7 @@ export function Checkout() {
             <div className="og-stack og-stack--xl og-co__main">
               <div className="og-stack">
                 <ItemLines />
-                {!store.user && <TextInput label="Email" placeholder="name@example.com" type="email" value={email} {...form.field('email', { caption: 'The receipt and the order chat link come here', onChange: (e) => setEmail(e.target.value) })} />}
+                {!store.user && <TextInput label="Email" type="email" value={email} {...form.field('email', { caption: 'The receipt and the order chat link come here', onChange: (e) => setEmail(e.target.value) })} />}
               </div>
               <div className="og-stack og-co__pay">
                 <h2 className="og-h2">Payment method</h2>

@@ -138,7 +138,7 @@ export function ProductDetail() {
           <Stack gap={2}><h1 className="tpl-title">Standing desk</h1><Stack direction="row" gap={2} align="center"><RatingDisplay value={4} /><span className="tpl-meta">128 reviews</span></Stack><span className="tpl-figure">{money(590)}</span></Stack>
           <Stack gap={3}>
             <Stack direction="row" gap={2}>{['S', 'M', 'L'].map((s) => <Token key={s} pressed={size === s} onPressedChange={() => setSize(s)}>{s}</Token>)}</Stack>
-            <Selector label="Finish" placeholder="Choose" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
+            <Selector label="Finish" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
             <Button label="Add to cart" size="lg" variant="primary" width="100%" />
           </Stack>
           </Stack>

@@ -1,5 +1,10 @@
 # Changelog
 
+## A placeholder only on request
+
+- **A new agent default, "Placeholders"** (and the usage of the fields): with a label on, inside or outside, no placeholder is invented; one is added when the person asks for it (never an email example unless asked). A field with no visible label (a search) has its placeholder as its only hint. The rule D14 says the search has no visible label.
+- The placeholders that were filled in the templates, the docs, the stories and the projects with a label on are gone (the emails too); the searches and the fields with no visible label keep theirs, and the pre-existing ones (the outside label of a selector) stay.
+
 ## The label and the placeholder are two things; `Textarea` is a component of its own (breaking: `floatingLabel`, `multiline`, `minRows`, `maxRows` of the Text Input are gone, no alias; shared)
 
 - **The label** is `labelPlacement="inside" | "outside" | "none"` in TextInput, Selector, Typeahead and Textarea (`floatingLabel` is gone). **Inside:** it has the size of the text until the field is in focus or has a value, then it floats up and is one step smaller (text 16, label 14; text 14, label 12). **Outside:** a title above the box. **None:** no visible label; a string `label` is the accessible name (`aria-label`).
