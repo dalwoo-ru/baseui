@@ -1,5 +1,12 @@
 # Changelog
 
+## An Assets section, SearchInput and MessageInput (breaking: `TextInput type="search"` is a plain input again; shared)
+
+- **A new docs section "Assets"** after Components: parts of a product that are more than a control, made of the components of the system. The Product Listing and the Product Card moved there (the code stays in `src/components`, the imports are the same).
+- **`SearchInput`**: the search field out of the Text Input. No visible label (its `label`, "Search" by default, is the accessible name and the default placeholder), the search icon, a clear button; it takes the props and the ref of the Text Input. `TextInput type="search"` has no special mode now. The rule D14 says to use it.
+- **`MessageInput`**: the field of a chat or a messenger, out of the Text Input and made of the Textarea: one row that grows to `maxRows` (6), a send button inside at its end (active while there is nothing to send, rule U11: it puts the focus in the field), Enter sends and Shift+Enter starts a new line (`sendOnEnter`), `onSend(text)`, it clears itself after a send unless it is controlled. The `Textarea` takes an `action` and a `startIcon` for it.
+- The templates, the choice sheet, the docs site and the projects use them; the usage of both is in the docs.
+
 ## A placeholder only on request
 
 - **A new agent default, "Placeholders"** (and the usage of the fields): with a label on, inside or outside, no placeholder is invented; one is added when the person asks for it (never an email example unless asked). A field with no visible label (a search) has its placeholder as its only hint. The rule D14 says the search has no visible label.

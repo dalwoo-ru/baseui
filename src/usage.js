@@ -242,6 +242,14 @@ export const USAGE = {
       'Mark every field as required',
     ],
   },
+  SearchInput: {
+    do: ['Use it for every search: it is always the same field, with the search icon and a clear button', 'Give it a placeholder that says what can be found ("Search games, offers and sellers"): it has no visible label, so the placeholder is its only hint'],
+    dont: ['Draw another magnifier, add a floating label, or a search button next to it unless the search is slow or needs a confirmation', 'Make a search from a Text Input'],
+  },
+  MessageInput: {
+    do: ['Use it for the field of a chat or a messenger: it grows with the text and has the send button inside', 'Let Enter send and Shift+Enter start a new line (the default)'],
+    dont: ['Put a send button beside a Text Input: use this field', 'Use it for a form field that is not a message: use the Textarea'],
+  },
   Textarea: {
     do: ['Use it for text of several lines: a message, a review, a note', 'Give it a label like the Text Input, and `minRows` for the height people expect', 'Let it grow with its text (`resize="auto"`) and cap it with `maxRows`'],
     dont: ['Use it for one line of text: use the Text Input', 'Make the height a fixed number of pixels: use `minRows`'],

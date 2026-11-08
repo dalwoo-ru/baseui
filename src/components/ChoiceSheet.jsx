@@ -1,6 +1,6 @@
 import { cx, useState, useEffect, useMemo, useRef, useId } from '../react.js';
 import { Dialog } from './Dialog.jsx';
-import { TextInput } from './TextInput.jsx';
+import { SearchInput } from './SearchInput.jsx';
 import { Button } from './Button.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
@@ -85,14 +85,13 @@ export function ChoiceSheet({
     >
       <div className="bui-choice-sheet__body" data-testid="choice-field-mobile-dialog-body">
         {searchable && (
-          <TextInput
+          <SearchInput
             ref={search}
             className="bui-choice-sheet__search"
             size="sm"
-            type="search"
             value={query}
             placeholder={searchPlaceholder}
-            aria-label={searchLabel}
+            label={searchLabel}
             data-testid="choice-field-mobile-search-input"
             autoComplete="off"
             onChange={(e) => setQuery(e.currentTarget.value)}

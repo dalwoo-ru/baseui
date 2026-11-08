@@ -32,6 +32,8 @@ A text field of several lines, in the shell of the Text Input
 | `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
 | `minRows` | `number` | `3` | The number of rows the field has when it is empty (and the least it has) |
 | `maxRows` | `number` | — | The most rows the field grows to; then it scrolls. Without it the field grows with its text |
+| `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
+| `action` | `ReactNode` | — | A custom action at the end of the field (a button): it stands at the bottom corner when the field grows |
 | `resize` | `'auto' \| 'vertical' \| 'none'` | `'auto'` | How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls) |
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |

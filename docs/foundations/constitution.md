@@ -479,8 +479,8 @@ The interface is made of the system, not next to it
 
 ### D14 Search is always the same field (should)
 
-- **Do:** Make a search from the Text Input with `type="search"`: it has no visible label (the label, "Search" by default, is its accessible name and its placeholder), the icon is the library search icon (SearchSm, 24px), and the clear button is on
-- **Don't:** give a search a floating label, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation
+- **Do:** Make a search with the `SearchInput`: it has no visible label (the label, "Search" by default, is its accessible name and its placeholder), the icon is the library search icon (SearchSm, 24px), and the clear button is on
+- **Don't:** make a search from a Text Input, give it a floating label, draw another magnifier, or add a search button next to the field unless the search is slow or needs a confirmation
 - **Why:** People know a search by its icon and its placeholder; a floating label turns it into a form field
 - **Source:** baseui Text Input; needs a review
 - **Requests that lead here:** add a search box; search with a floating label; a different search icon; a search field

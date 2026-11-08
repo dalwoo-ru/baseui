@@ -113,7 +113,7 @@
 - [Selector](docs/components/selector.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bo
 - [Slider](docs/components/slider.md): Selects a number in a range, or with `range` two numbers: a lower and an upper bound
 - [Switch](docs/components/switch.md): An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Che
-- [Text Input](docs/components/text-input.md): A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the
+- [Text Input](docs/components/text-input.md): A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and 
 - [Textarea](docs/components/textarea.md): A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with i
 - [Typeahead](docs/components/typeahead.md): A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below
 - [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right
@@ -125,12 +125,12 @@
 - [Link](docs/components/link.md): A hyperlink in the color of the text, underlined by default
 - [List](docs/components/list.md): A vertical list of rows with an optional title and divider
 - [List Item](docs/components/list-item.md): A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text
+- [Message Input](docs/components/message-input.md): The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line
 - [Pagination](docs/components/pagination.md): Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so 
 - [Popover](docs/components/popover.md): A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped b
-- [Product Listing](docs/components/product-listing.md): A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the defa
-- [Product Card](docs/components/product-card.md): The card of a product in a listing: a picture with a badge and a heart over it, the price, the title in two lines, the rating and one line of meta (for example 
 - [Progress Bar](docs/components/progress-bar.md): A linear progress indicator
 - [Rating Display](docs/components/rating-display.md): Shows a rating as stars, for example an average score. It cannot be changed
+- [Search Input](docs/components/search-input.md): A search field, always the same one: a Text Input with no visible label, a placeholder, the search icon and a clear button. Use it for every search
 - [Segmented Control](docs/components/segmented-control.md): A control for switching between a few exclusive options
 - [Skeleton](docs/components/skeleton.md): A placeholder shown while content loads
 - [Spinner](docs/components/spinner.md): A loading indicator
@@ -142,6 +142,11 @@
 - [Token Group](docs/components/token-group.md): A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `ch
 - [Tooltip](docs/components/tooltip.md): A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way
 - [Hint](docs/components/hint.md): A question mark (or any small element you give it, such as a badge) that explains something: a tooltip with a mouse, a dialog with the text and a Close button o
+
+## Assets
+
+- [Product Listing](docs/assets/product-listing.md): A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the defa
+- [Product Card](docs/assets/product-card.md): The card of a product in a listing: a picture with a badge and a heart over it, the price, the title in two lines, the rating and one line of meta (for example 
 
 ## Tools
 

@@ -7,7 +7,7 @@ export const art = (hue, hue2 = hue + 60) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 55%)"/><stop offset="1" stop-color="hsl(${hue2} 65% 28%)"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="210" cy="230" r="90" fill="rgba(255,255,255,.18)"/></svg>`)}`;
 
 export default meta({
-  title: 'Components/Product Card',
+  title: 'Assets/Product Card',
   component: ProductCard,
   args: { title: 'Mythic+ Bundle, 3+1 keys', price: '$149.00', badge: 'Hot offer', badgeVariant: 'critical', rating: 4.9, meta: '2.1K sold' },
   argTypes: {

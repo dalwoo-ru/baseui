@@ -91,7 +91,7 @@ export function TemplatePage({ entry, routeOf, pages }) {
   const t = TEMPLATES_BY_ID[entry.template];
   const link = (name) => {
     const title = PAGE_TITLE[name] || name;
-    const page = pages.find((p) => p.section === 'Components' && (p.title === title || kebab(p.title) === kebab(title)));
+    const page = pages.find((p) => (p.section === 'Components' || p.section === 'Assets') && (p.title === title || kebab(p.title) === kebab(title)));
     return page ? (
       <a key={name} className="tpl-use" href={routeOf(page)}>
         {name}

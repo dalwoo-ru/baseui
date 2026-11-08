@@ -2,7 +2,6 @@ import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
 import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
-import { Icon as CatalogIcon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -43,17 +42,6 @@ export function TextInput({
     if (value === undefined) setInner(e.target.value);
     onChange?.(e);
   };
-  // a search field is always the same: no visible label (its name is the accessible name), a placeholder, the icon of the library, a clear button
-  const search = type === 'search';
-  const named = label != null || rest['aria-label'] != null || rest['aria-labelledby'] != null;
-  if (search) {
-    label = named ? label : 'Search';
-    labelPlacement = labelPlacement ?? 'none';
-    placeholder = placeholder ?? (typeof label === 'string' ? label : undefined);
-    startIcon = startIcon ?? <CatalogIcon name="SearchSm" size={24} />;
-    clearable = true;
-    actionLabel = actionLabel ?? 'Clear search';
-  }
   // no visible label: a string label is the name of the field for a screen reader
   const ariaLabel = rest['aria-label'] ?? (labelPlacement === 'none' && typeof label === 'string' ? label : undefined);
   // the clear button is the default of a text field: it shows while the field is in focus and has a character, unless another action stands at its end (a password, an `action`), the field is a textarea or it is read-only; `clearable` says it either way
@@ -122,7 +110,7 @@ export function TextInput({
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea', {
+describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",
@@ -158,7 +146,7 @@ describe(TextInput, 'A single-line text field with a floating label, built on th
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],
   onChange: ['(event) => void', null, 'Called on every change'],
-  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle; `search` makes a search field: no visible label (the label, "Search" by default, is its accessible name and the default placeholder), the icon is SearchSm at 24px and the clear button is on'],
+  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle. A search is the SearchInput, a message the MessageInput'],
   disabled: ['boolean', 'false', 'Disabled state'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)'],
   ref: ['Ref<HTMLInputElement>', null, 'Ref to the input element itself'],

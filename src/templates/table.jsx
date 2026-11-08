@@ -6,7 +6,7 @@ import { Badge } from '../components/Badge.jsx';
 import { Button } from '../components/Button.jsx';
 import { Token } from '../components/Token.jsx';
 import { Selector } from '../components/Selector.jsx';
-import { TextInput } from '../components/TextInput.jsx';
+import { SearchInput } from '../components/SearchInput.jsx';
 import { Textarea } from '../components/Textarea.jsx';
 import { Table, proportional } from '../components/Table.jsx';
 import { Tabs } from '../components/Tabs.jsx';
@@ -33,7 +33,7 @@ export function SearchableTable() {
   return (
     <Page>
       <PageHeader title="People" subtitle={`${rows.length} of ${PEOPLE.length} shown`} actions={<Button variant="primary" label="Invite" size="sm" />} />
-      <TextInput type="search" label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
+      <SearchInput label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
       <Table data={rows} columns={cols} caption="People" emptyState={<Status title="No one found" description="Try another name, team or city" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />} />
       <Stack align="center"><Pagination page={1} total={5} onPageChange={() => {}} /></Stack>
     </Page>

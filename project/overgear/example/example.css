@@ -510,7 +510,6 @@ a { color: inherit; }
 .og-chat__msg { display: flex; flex-direction: column; gap: var(--bui-spacing-0-5, 2px); max-width: 80%; padding: var(--bui-spacing-2) var(--bui-spacing-3); border-radius: var(--bui-radius-xl); background: var(--bui-background-tertiary); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-chat__msg--me { align-self: flex-end; background: var(--bui-extensions-background-light-accent); }
 .og-chat__msg--system { align-self: center; background: transparent; text-align: center; max-width: 100%; }
-.og-chat__form { display: grid; grid-template-columns: 1fr auto; gap: var(--bui-rel-tight); align-items: center; }
 .og-next { border: 1px dashed var(--bui-border-primary); display: flex; flex-direction: column; gap: var(--bui-rel-related); }
 .og-next__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-tight); }
 .og-next__list li { align-items: center; gap: var(--bui-rel-item); }

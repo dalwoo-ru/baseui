@@ -45,6 +45,8 @@ export { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell, pi
 export { Tabs } from './components/Tabs.jsx';
 export { TextInput } from './components/TextInput.jsx';
 export { Textarea } from './components/Textarea.jsx';
+export { SearchInput } from './components/SearchInput.jsx';
+export { MessageInput } from './components/MessageInput.jsx';
 export { ToastProvider, useToast } from './components/Toast.jsx';
 export { useFieldErrors } from './use-field-errors.js';
 export { Token } from './components/Token.jsx';

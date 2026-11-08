@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { React } from '../src/react.js';
 import manifest from './manifest.js';
 import { TextInput } from '../src/components/TextInput.jsx';
+import { SearchInput } from '../src/components/SearchInput.jsx';
 import { Switch } from '../src/components/Switch.jsx';
 import { Token } from '../src/components/Token.jsx';
 import { TokenGroup } from '../src/components/TokenGroup.jsx';
@@ -760,8 +761,7 @@ function App() {
   );
   const catalog = [
     <div className="search" key="search">
-      <TextInput
-        type="search"
+      <SearchInput
         size="sm"
         value={q}
         onChange={(e) => setQ(e.target.value)}

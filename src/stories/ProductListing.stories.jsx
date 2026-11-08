@@ -17,7 +17,7 @@ const product = (i) => ({
 const make = (n) => Array.from({ length: n }, (_, i) => product(i));
 
 export default meta({
-  title: 'Components/Product Listing',
+  title: 'Assets/Product Listing',
   component: ProductListing,
   args: { more: 'button', rows: 2 },
   argTypes: {

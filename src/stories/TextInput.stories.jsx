@@ -126,18 +126,6 @@ export const WithIcon = example({
   ),
   source: `<TextInput label="Label" startIcon={<Heart />} />`,
 });
-export const Search = example({
-  name: 'Search',
-  render: () => (
-    <Col>
-      <TextInput type="search" placeholder="Search games, offers and sellers" />
-      <TextInput type="search" label="Search people" defaultValue="Amelia" />
-      <TextInput type="search" size="sm" />
-    </Col>
-  ),
-  source: `<TextInput type="search" />
-<TextInput type="search" label="Search people" />`,
-});
 export const Caption = example({
   name: 'Caption',
   render: () => (
@@ -167,6 +155,6 @@ export const __namedExportsOrder = [
     'LabelAndPlaceholder',
   'OutsideLabel',
   'WithIcon',
-  'Search', 'Caption',
+  'Caption',
   'PrefixSuffix',
 ];

@@ -29,6 +29,7 @@ src/components/Icon.js
 src/components/Layout.js
 src/components/Link.js
 src/components/List.js
+src/components/MessageInput.js
 src/components/MobileNavigation.js
 src/components/NumberInput.js
 src/components/OtpInput.js
@@ -40,6 +41,7 @@ src/components/ProgressBar.js
 src/components/Radio.js
 src/components/RadioGroup.js
 src/components/Rating.js
+src/components/SearchInput.js
 src/components/SegmentedControl.js
 src/components/Selector.js
 src/components/Skeleton.js
@@ -103,6 +105,7 @@ src/stories/IconButton.stories.js
 src/stories/Link.stories.js
 src/stories/List.stories.js
 src/stories/ListItem.stories.js
+src/stories/MessageInput.stories.js
 src/stories/Navbar.stories.js
 src/stories/NumberInput.stories.js
 src/stories/OtpInput.stories.js
@@ -115,6 +118,7 @@ src/stories/Radio.stories.js
 src/stories/RadioGroup.stories.js
 src/stories/Rating.stories.js
 src/stories/RatingDisplay.stories.js
+src/stories/SearchInput.stories.js
 src/stories/Section.stories.js
 src/stories/SegmentedControl.stories.js
 src/stories/SelectableCard.stories.js

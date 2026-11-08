@@ -2,7 +2,7 @@
 // own with the field on top and the suggestions under it. With nothing typed both show three kinds: the recent searches, the popular games and the popular offers.
 import { createPortal } from 'react-dom';
 import { useState, useRef, useEffect, useId } from '../../../src/react.js';
-import { TextInput } from '../../../src/components/TextInput.jsx';
+import { SearchInput } from '../../../src/components/SearchInput.jsx';
 import { IconButton } from '../../../src/components/Button.jsx';
 import { ControlRow } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
@@ -90,8 +90,8 @@ function SearchDropdown({ query }) {
     <form noValidate className="og-search" data-open={open || undefined} role="search" ref={box} onSubmit={(e) => { e.preventDefault(); }}>
       {/* the page behind is dimmed while the dropdown is open; a click on it closes the dropdown (the pointer handler of the document) */}
       {open && <div className="og-scrim og-scrim--search" aria-hidden="true" onPointerDown={() => setOpen(false)} />}
-      <TextInput
-        type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={s.q} autoComplete="off"
+      <SearchInput
+        size="sm" placeholder={SEARCH_HINT} value={s.q} autoComplete="off"
         role="combobox" aria-expanded={open} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
         onChange={(e) => { s.setQ(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
@@ -119,8 +119,8 @@ function SearchScreen({ query, onClose }) {
       <ControlRow size="md" gap={1} className="og-top og-searchscreen__bar">
         {/* the back button stands where the logo stood, in the same rectangle */}
         <IconButton variant="secondary" size="md" className="og-searchscreen__back" label="Close the search" icon={<Icon name="ArrowLeft" size={24} />} onClick={onClose} />
-        <TextInput
-          type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
+        <SearchInput
+          size="sm" placeholder={SEARCH_HINT} value={s.q} autoComplete="off" autoFocus enterKeyHint="search"
           role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-activedescendant={activeId}
           onChange={(e) => s.setQ(e.target.value)} onKeyDown={s.onKeyDown}
         />
@@ -138,7 +138,7 @@ export function Search({ query }) {
   const close = () => { setScreen(false); opener.current?.querySelector('input')?.blur(); };
   return (
     <div className="og-search" ref={opener}>
-      <TextInput type="search" size="sm" label="Search" placeholder={SEARCH_HINT} value={query || ''} readOnly aria-haspopup="dialog" onFocus={() => setScreen(true)} onClick={() => setScreen(true)} onChange={() => {}} />
+      <SearchInput size="sm" placeholder={SEARCH_HINT} value={query || ''} readOnly aria-haspopup="dialog" onFocus={() => setScreen(true)} onClick={() => setScreen(true)} onChange={() => {}} />
       {/* in the body, not in the header: the screen covers the bottom bar too, which the stacking of the header would not let it */}
       {screen && createPortal(<SearchScreen query={query} onClose={close} />, document.body)}
     </div>

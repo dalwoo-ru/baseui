@@ -18,6 +18,7 @@ import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Textarea } from '../../../src/components/Textarea.jsx';
+import { MessageInput } from '../../../src/components/MessageInput.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
 import { money, gameOf, offerOf, saleOf } from './data.js';
@@ -290,9 +291,7 @@ function InfoPanel({ order }) {
 
 /** The conversation of the order: the messages and a field. (The real one is the chat with the seller, or with support for an order of the shop.) */
 function Conversation({ order, onSend }) {
-  const [text, setText] = useState('');
   const who = order.og ? 'Overgear support' : order.seller?.name || 'the seller';
-  const send = (e) => { e.preventDefault(); if (!text.trim()) return; onSend(text.trim()); setText(''); };
   const messages = [{ from: 'system', text: 'The order was placed', at: order.createdAt }, ...order.messages];
   return (
     <Card variant="surface" padding={5} style={CARD_X} data-test-id="order-chat">
@@ -301,10 +300,7 @@ function Conversation({ order, onSend }) {
         <ul className="og-chat" aria-label="Messages">
           {messages.map((m, i) => <li key={i} className={`og-chat__msg og-chat__msg--${m.from}`}><span>{m.text}</span><span className="og-meta">{cardDate(m.at)}</span></li>)}
         </ul>
-        <form noValidate className="og-chat__form" onSubmit={send}>
-          <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
-          <IconButton type="submit" variant="primary" size="lg" label="Send" icon={<Icon name="Send01" size={24} />} />
-        </form>
+        <MessageInput onSend={onSend} autoComplete="off" />
       </div>
     </Card>
   );

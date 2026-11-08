@@ -4,7 +4,7 @@
 //   /catalog/:slug/:group   the kinds of a group (a row opens the listing of that kind); on a phone, laid out as the step before it
 // On a desktop both are one page of two columns: the games on the left, the kinds of the chosen game on the right. On a phone the left column is the page /catalog, and a game opens the second.
 import { useState } from '../../../src/react.js';
-import { TextInput } from '../../../src/components/TextInput.jsx';
+import { SearchInput } from '../../../src/components/SearchInput.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { ControlRow } from '../../../src/components/Layout.jsx';
@@ -87,7 +87,7 @@ function GamesColumn({ active, onSelect }) {
   return (
     <div className="og-stack og-catalog__left">
       <ControlRow size="md">
-        <TextInput type="search" className="og-catalog__search" label="Find a game" placeholder="Search games" value={q} onChange={(e) => setQ(e.target.value)} />
+        <SearchInput className="og-catalog__search" label="Find a game" placeholder="Search games" value={q} onChange={(e) => setQ(e.target.value)} />
         <Dropdown
           placement="bottom-end"
           label="Sort games"

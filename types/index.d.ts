@@ -1640,6 +1640,95 @@ export interface ListItemProps {
 /** A list row: an icon or an avatar, a title with a caption, details and a control. A row with `onClick` or `items` is a button; otherwise it is plain text */
 export function ListItem(props: ListItemProps): ReactElement | null;
 
+export interface MessageInputProps {
+  /**
+   * The accessible name of the field (it is not drawn); also the placeholder when there is none
+   * @default 'Message'
+   */
+  label?: string;
+  /**
+   * The hint ("Write to the seller"); by default the label
+   */
+  placeholder?: string;
+  /**
+   * The accessible name of the send button
+   * @default 'Send'
+   */
+  sendLabel?: string;
+  /**
+   * Called with the trimmed text when the button is pressed, or Enter is (see `sendOnEnter`); not called while the field is empty (pressing the button then puts the focus in the field)
+   */
+  onSend?: (text: string) => void;
+  /**
+   * Enter sends and Shift+Enter starts a new line; with false Enter starts a new line and only the button sends
+   * @default true
+   */
+  sendOnEnter?: boolean;
+  /**
+   * The rows the field has when it is empty
+   * @default 1
+   */
+  minRows?: number;
+  /**
+   * The most rows the field grows to; then it scrolls
+   * @default 6
+   */
+  maxRows?: number;
+  /**
+   * Icon or button at the start of the field (an attachment)
+   */
+  startIcon?: ReactNode;
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * Visual variant: `standard` has no background (a chat)
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Value (controlled): then the field does not clear itself after a send
+   */
+  value?: string;
+  /**
+   * Initial value (uncontrolled)
+   */
+  defaultValue?: string;
+  /**
+   * Called on every change
+   */
+  onChange?: (event: any) => void;
+  /**
+   * Called on every key; preventDefault() keeps Enter from sending
+   */
+  onKeyDown?: (event: any) => void;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Loading state: the field and the button are blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the textarea itself
+   */
+  ref?: Ref<HTMLTextAreaElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line */
+export function MessageInput(props: MessageInputProps): ReactElement | null;
+
 export interface NavbarProps {
   /**
    * Screen title, centered; a long one is truncated
@@ -2312,6 +2401,80 @@ export function RatingDisplay(props: RatingDisplayProps): ReactElement | null;
 export function registerIconMap(...args: any[]): any;
 export function rule(...args: any[]): any;
 export function ruleText(...args: any[]): any;
+export interface SearchInputProps {
+  /**
+   * The accessible name of the field (it is not drawn); also the placeholder when there is none
+   * @default 'Search'
+   */
+  label?: string;
+  /**
+   * The hint of what can be found ("Search games, offers and sellers"); by default the label
+   */
+  placeholder?: string;
+  /**
+   * The accessible name of the clear button
+   * @default 'Clear search'
+   */
+  actionLabel?: string;
+  /**
+   * Another icon at the start; by default the search icon at 24px
+   */
+  startIcon?: ReactNode;
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * The text size in px, apart from the height
+   */
+  textSize?: 14 | 16;
+  /**
+   * Visual variant of the Text Input
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Value (controlled)
+   */
+  value?: string;
+  /**
+   * Initial value (uncontrolled)
+   */
+  defaultValue?: string;
+  /**
+   * Called on every change
+   */
+  onChange?: (event: any) => void;
+  /**
+   * Called after the field is cleared with the × button
+   */
+  onClear?: () => void;
+  /**
+   * Loading state: a skeleton instead of the content, input is blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the input element itself
+   */
+  ref?: Ref<HTMLInputElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A search field, always the same one: a Text Input with no visible label, a placeholder, the search icon and a clear button. Use it for every search */
+export function SearchInput(props: SearchInputProps): ReactElement | null;
+
 export interface SectionProps {
   /**
    * The HTML tag to render
@@ -3096,6 +3259,14 @@ export interface TextareaProps {
    */
   maxRows?: number;
   /**
+   * Icon at the start of the field (24px)
+   */
+  startIcon?: ReactNode;
+  /**
+   * A custom action at the end of the field (a button): it stands at the bottom corner when the field grows
+   */
+  action?: ReactNode;
+  /**
    * How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls)
    * @default 'auto'
    */
@@ -3215,7 +3386,7 @@ export interface TextInputProps {
    */
   onChange?: (event: any) => void;
   /**
-   * Input type; `password` adds the visibility toggle; `search` makes a search field: no visible label (the label, "Search" by default, is its accessible name and the default placeholder), the icon is SearchSm at 24px and the clear button is on
+   * Input type; `password` adds the visibility toggle. A search is the SearchInput, a message the MessageInput
    * @default 'text'
    */
   type?: string;
@@ -3236,7 +3407,7 @@ export interface TextInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea */
+/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea */
 export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {

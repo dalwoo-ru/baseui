@@ -42,4 +42,4 @@ The card of a product in a listing: a picture with a badge and a heart over it, 
 - Without Picture
 - art
 
-Live page: https://baseuikit.vercel.app/#/components/product-card
+Live page: https://baseuikit.vercel.app/#/assets/product-card

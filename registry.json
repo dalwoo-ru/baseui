@@ -507,7 +507,7 @@
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/dialog.json",
         "https://baseuikit.vercel.app/r/dropdown-parts.json",
-        "https://baseuikit.vercel.app/r/text-input.json"
+        "https://baseuikit.vercel.app/r/search-input.json"
       ],
       "files": [
         {
@@ -762,6 +762,28 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message-input",
+      "type": "registry:ui",
+      "title": "MessageInput",
+      "description": "The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/button.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/MessageInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/MessageInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "mobile-navigation",
       "type": "registry:ui",
       "title": "Navbar",
@@ -996,6 +1018,27 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "SearchInput",
+      "description": "A search field, always the same one: a Text Input with no visible label, a placeholder, the search icon and a clear button. Use it for every search",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/icon.json",
+        "https://baseuikit.vercel.app/r/text-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/SearchInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/SearchInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "SegmentedControl",
@@ -1200,12 +1243,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -1244,7 +1287,7 @@
         "https://baseuikit.vercel.app/r/card.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/message-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1282,7 +1325,7 @@
         "https://baseuikit.vercel.app/r/card.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
+        "https://baseuikit.vercel.app/r/message-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1598,12 +1641,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2006,12 +2049,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2191,12 +2234,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2238,12 +2281,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2766,12 +2809,12 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
+        "https://baseuikit.vercel.app/r/search-input.json",
         "https://baseuikit.vercel.app/r/selector.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -3285,15 +3328,14 @@
       "name": "text-input",
       "type": "registry:ui",
       "title": "TextInput",
-      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead and Textarea are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea",
+      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/field-shell.json",
-        "https://baseuikit.vercel.app/r/icon.json"
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {

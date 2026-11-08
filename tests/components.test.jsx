@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, Textarea, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, Textarea, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -261,19 +261,62 @@ describe('ProgressBar', () => {
   });
 });
 
-describe('TextInput type="search"', () => {
-  test('has no visible label (its name is the accessible name and the placeholder), the search icon and a clear button', async () => {
-    const { TextInput: TextInput } = await import('../src/components/TextInput.jsx');
-    const { container } = render(<TextInput type="search" defaultValue="abc" />);
+describe('SearchInput', () => {
+  test('has no visible label (its name is the accessible name and the placeholder), the search icon and a clear button', () => {
+    const { container } = render(<SearchInput defaultValue="abc" />);
     const field = container.querySelector('[data-slot="textinput"]');
     expect(field.getAttribute('data-float')).not.toBe('floating');
     expect(container.querySelector('[data-slot="textinput-label"]')).toBeNull();
     const input = container.querySelector('input');
+    expect(input.getAttribute('type')).toBe('search');
     expect(input.getAttribute('aria-label')).toBe('Search');
     expect(input.getAttribute('placeholder')).toBe('Search');
     expect(container.querySelector('[aria-label="Clear search"]')).toBeTruthy();
     expect(container.querySelector('svg')).toBeTruthy();
-    expect(render(<TextInput type="search" label="Find a game" placeholder="Search games, offers and sellers" />).container.querySelector('input').getAttribute('placeholder')).toBe('Search games, offers and sellers');
+    expect(render(<SearchInput label="Find a game" placeholder="Search games, offers and sellers" />).container.querySelector('input').getAttribute('placeholder')).toBe('Search games, offers and sellers');
+  });
+  test('TextInput has no search mode of its own any more', () => {
+    const { container } = render(<TextInput label="Name" type="search" />);
+    expect(container.querySelector('[data-slot="textinput-label"]')?.textContent).toBe('Name');
+  });
+});
+
+describe('MessageInput', () => {
+  const type = (area, text) => fireEvent.change(area, { target: { value: text } });
+  test('with nothing to send the button stays active and puts the focus in the field, and Enter sends the text and clears the field', () => {
+    const sent = [];
+    const { container } = render(<MessageInput onSend={(t) => sent.push(t)} />);
+    const area = container.querySelector('textarea');
+    const button = container.querySelector('button[aria-label="Send"]');
+    expect(button.disabled).toBe(false);
+    fireEvent.click(button);
+    expect(sent).toEqual([]);
+    expect(document.activeElement).toBe(area);
+    type(area, '  Hello  ');
+    fireEvent.keyDown(area, { key: 'Enter' });
+    expect(sent).toEqual(['Hello']);
+    expect(area.value).toBe('');
+  });
+  test('Shift+Enter is a new line, not a send; with sendOnEnter off only the button sends', () => {
+    const sent = [];
+    const { container } = render(<MessageInput onSend={(t) => sent.push(t)} sendOnEnter={false} />);
+    const area = container.querySelector('textarea');
+    type(area, 'a');
+    fireEvent.keyDown(area, { key: 'Enter' });
+    expect(sent).toEqual([]);
+    fireEvent.click(container.querySelector('button[aria-label="Send"]'));
+    expect(sent).toEqual(['a']);
+    const on = render(<MessageInput onSend={(t) => sent.push(t)} />).container.querySelector('textarea');
+    type(on, 'b');
+    fireEvent.keyDown(on, { key: 'Enter', shiftKey: true });
+    expect(sent).toEqual(['a']);
+  });
+  test('a controlled field does not clear itself, and it has no visible label', () => {
+    const { container } = render(<MessageInput value="kept" onChange={() => {}} onSend={() => {}} />);
+    fireEvent.keyDown(container.querySelector('textarea'), { key: 'Enter' });
+    expect(container.querySelector('textarea').value).toBe('kept');
+    expect(container.querySelector('[data-slot="textinput-label"]')).toBeNull();
+    expect(container.querySelector('textarea').getAttribute('aria-label')).toBe('Message');
   });
 });
 

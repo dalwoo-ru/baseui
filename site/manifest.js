@@ -86,11 +86,12 @@ export default [
       { title: 'Layout', file: N('Stack'), lead: 'Containers that arrange content with consistent spacing', children: [{ title: 'Center', file: N('Center') }, { title: 'Grid', file: N('Grid') }, { title: 'Section', file: N('Section') }] },
       { title: 'Link', file: N('Link') },
       { title: 'List', file: N('List'), lead: 'A vertical list of rows with an optional title and divider. Text, titles and dividers line up with the content edge; hover reaches beyond it', children: [{ title: 'List Item', file: N('ListItem'), lead: 'A row with an icon or avatar, text, details and a control: the Avatar, Switch, Checkbox and Badge of the design system' }] },
+      { title: 'Message Input', file: N('MessageInput'), lead: 'The field of a messenger or a chat: it grows with the text, with a send button inside' },
       { title: 'Pagination', file: N('Pagination') },
       { title: 'Popover', file: N('Popover') },
-      { title: 'Product Listing', file: N('ProductListing'), lead: 'A listing of products: cards that take the whole width of a row, whole rows, then Show more, an endless scroll or pagination by setting', children: [{ title: 'Product Card', file: N('ProductCard') }] },
       { title: 'Progress Bar', file: N('ProgressBar') },
       { title: 'Rating Display', file: N('RatingDisplay'), lead: 'Stars that show a rating, such as an average score' },
+      { title: 'Search Input', file: N('SearchInput'), lead: 'A search field, always the same one: no visible label, a placeholder, the search icon and a clear button' },
       { title: 'Segmented Control', file: N('SegmentedControl') },
       { title: 'Skeleton', file: N('Skeleton') },
       { title: 'Spinner', file: N('Spinner') },
@@ -101,6 +102,13 @@ export default [
       { title: 'Token', file: N('Token'), lead: 'A small token that can be selected or removed', children: [{ title: 'Token Group', file: N('TokenGroup'), lead: 'A group of tokens with single or multiple selection' }] },
       { title: 'Tooltip', file: N('Tooltip') },
       { title: 'Hint', file: N('Hint') },
+    ],
+  },
+  {
+    // product assets: parts of a product that are more than a control, made of the components of the system
+    section: 'Assets',
+    items: [
+      { title: 'Product Listing', file: N('ProductListing'), lead: 'A listing of products: cards that take the whole width of a row, whole rows, then Show more, an endless scroll or pagination by setting', children: [{ title: 'Product Card', file: N('ProductCard') }] },
     ],
   },
   {

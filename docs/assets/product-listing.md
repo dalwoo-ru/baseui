@@ -37,4 +37,4 @@ A listing of products: cards that take the whole width of a row, whole rows, the
 
 - Endless
 
-Live page: https://baseuikit.vercel.app/#/components/product-listing
+Live page: https://baseuikit.vercel.app/#/assets/product-listing

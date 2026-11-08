@@ -2,21 +2,16 @@
 import { useState } from '../react.js';
 import { Stack } from '../components/Layout.jsx';
 import { Button } from '../components/Button.jsx';
-import { IconButton } from '../components/Button.jsx';
-import { TextInput } from '../components/TextInput.jsx';
+import { MessageInput } from '../components/MessageInput.jsx';
 import { Token } from '../components/Token.jsx';
 import { Avatar } from '../components/Avatar.jsx';
-import { Icon } from '../components/Icon.jsx';
 import { Page } from './_kit.jsx';
 
-const Composer = ({ onSend }) => {
-  const [text, setText] = useState('');
-  return (
-    <form noValidate className="tpl-composer" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onSend && onSend(text); setText(''); } }}>
-      <TextInput label="Message" value={text} onChange={(e) => setText(e.target.value)} action={<IconButton icon={<Icon name="Send01" size={20} />} label="Send" variant="primary" size="sm" onClick={() => { if (text.trim()) { onSend && onSend(text); setText(''); } }} />} />
-    </form>
-  );
-};
+const Composer = ({ onSend }) => (
+  <div className="tpl-composer">
+    <MessageInput placeholder="Ask anything" onSend={(text) => onSend && onSend(text)} />
+  </div>
+);
 
 export function AiChatConversation() {
   const [turns, setTurns] = useState([

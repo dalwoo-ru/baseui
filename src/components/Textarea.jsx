@@ -21,6 +21,8 @@ export function Textarea({
   minRows = 3,
   maxRows,
   resize = 'auto',
+  startIcon,
+  action,
   className,
   ref,
   value,
@@ -59,6 +61,8 @@ export function Textarea({
       disabled={disabled}
       loading={loading}
       multiline
+      startIcon={startIcon}
+      trailing={action}
       focusRef={control}
       valueKey={String(current ?? '')}
       className={cx(className)}
@@ -79,6 +83,8 @@ describe(Textarea, 'A text field of several lines (the name is shadcn’s), in t
   loading: ['boolean', 'false', 'Loading state: a skeleton instead of the content, input is blocked'],
   minRows: ['number', '3', 'The number of rows the field has when it is empty (and the least it has)'],
   maxRows: ['number', null, 'The most rows the field grows to; then it scrolls. Without it the field grows with its text'],
+  startIcon: ['ReactNode', null, 'Icon at the start of the field (24px)'],
+  action: ['ReactNode', null, 'A custom action at the end of the field (a button): it stands at the bottom corner when the field grows'],
   resize: ["'auto' | 'vertical' | 'none'", "'auto'", 'How the height is set: `auto` grows with the text; `vertical` is `minRows` high with a handle to drag its height; `none` is `minRows` high and fixed (it scrolls)'],
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],

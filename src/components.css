@@ -2961,6 +2961,9 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-button-group[data-columns] > * { min-width: 0; }
 .bui-button-group[data-columns][data-full-first] > :first-child, .bui-button-group[data-columns][data-alone] > :last-child { grid-column: 1 / -1; }
 
+/* The field of a messenger (MessageInput): the send button stands in the bottom corner of the field when it grows */
+.bui-message .bui-field__action { align-self: flex-end; padding-top: 0; padding-bottom: 6px; }
+
 /* The text of the fields (TextInput, NumberInput, Selector, Typeahead): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
    The text follows the size of the field (md 16, sm 14), or the tier of a ControlRow (a field of a row has the text of its buttons: 16, and 14 in the sm row), or the `text` of the field itself,
    which wins (as a Button keeps its own `text`). Change the text of the fields here and it changes in all of them. */
