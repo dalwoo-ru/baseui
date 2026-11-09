@@ -4,7 +4,7 @@ import { Card } from '../components/Card.jsx';
 import { Stack } from '../components/Layout.jsx';
 import { Badge } from '../components/Badge.jsx';
 import { Button } from '../components/Button.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Table, proportional } from '../components/Table.jsx';
 import { SegmentedControl } from '../components/SegmentedControl.jsx';
 import { Tabs } from '../components/Tabs.jsx';
@@ -54,7 +54,7 @@ export function AnalyticsDashboard() {
 export function DataDashboard() {
   return (
     <Page>
-      <PageHeader title="Data" subtitle="Compare segments over time" actions={<><Selector label="Region" size="sm" options={['All regions', 'Europe', 'Americas', 'Asia'].map((v) => ({ value: v, label: v }))} defaultValue="All regions" /><Button label="Export" variant="secondary" size="sm" /></>} />
+      <PageHeader title="Data" subtitle="Compare segments over time" actions={<><SelectInput label="Region" size="sm" options={['All regions', 'Europe', 'Americas', 'Asia'].map((v) => ({ value: v, label: v }))} defaultValue="All regions" /><Button label="Export" variant="secondary" size="sm" /></>} />
       <Fluid min={200} gap={3}>
         <Tile label="Active users" value="21,904" delta={8.2} spark={spark(3)} />
         <Tile label="Sessions per user" value="4.6" delta={1.9} spark={spark(6)} />
@@ -109,7 +109,7 @@ export function FunnelCohortDashboard() {
   const cohorts = [['Jan', 100, 62, 48, 41], ['Feb', 100, 66, 51, 44], ['Mar', 100, 59, 45, 0], ['Apr', 100, 64, 0, 0], ['May', 100, 0, 0, 0]];
   return (
     <Page>
-      <PageHeader title="Funnel and cohorts" subtitle="Where people drop off and who stays" actions={<Selector size="sm" label="Segment" options={['All users', 'Free', 'Trial'].map((v) => ({ value: v, label: v }))} defaultValue="All users" />} />
+      <PageHeader title="Funnel and cohorts" subtitle="Where people drop off and who stays" actions={<SelectInput size="sm" label="Segment" options={['All users', 'Free', 'Trial'].map((v) => ({ value: v, label: v }))} defaultValue="All users" />} />
       <Panel title="Funnel" subtitle="Share of visitors that reach each step"><HBars series={steps} /></Panel>
       <Panel title="Retention by cohort" subtitle="Share of a signup month still active">
         <div className="tpl-heat" style={{ gridTemplateColumns: '64px repeat(4, 1fr)' }}>

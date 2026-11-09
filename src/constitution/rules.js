@@ -173,8 +173,8 @@ export const RULES = [
   },
   {
     id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
-    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Selector for one of many, Typeahead for a long or remote list, Dropdown for actions',
-    dont: 'Do not use a Selector for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
+    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, SelectInput for one of many, AutocompleteInput for a long or remote list, Dropdown for actions',
+    dont: 'Do not use a SelectInput for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
     why: 'The shape of the control tells people how many choices there are and when the choice takes effect',
     source: 'Astryx guidelines (adapted); design critique: usability', check: 'review',
     signals: ['a dropdown for yes or no', 'a toggle in a form with a save button', 'radio buttons for twenty countries', 'a select with two options'],
@@ -314,7 +314,7 @@ export const RULES = [
   },
   {
     id: 'D2', category: 'D', level: 'must', title: 'Components, not lookalikes',
-    do: 'Use the system component when there is one: Button, Text Input, Selector, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing',
+    do: 'Use the system component when there is one: Button, Text Input, SelectInput, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing',
     dont: 'Do not restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there',
     why: 'The system keeps behavior, states and accessibility together',
     source: 'Design system: components', check: 'review',
@@ -516,10 +516,10 @@ export const RULES = [
   },
   {
     id: 'M4', category: 'M', level: 'must', title: 'A list of options is a sheet on a phone',
-    do: 'On a phone (below 768px) open every list of options (`Selector`, `Typeahead`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop',
+    do: 'On a phone (below 768px) open every list of options (`SelectInput`, `AutocompleteInput`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop',
     dont: 'Do not draw a list of options with a menu of your own that floats over the page on a phone, and do not turn the sheet off (`sheet={false}`) to keep a menu on a phone',
     why: 'A menu over a phone page is small, hides behind the thumb and the keyboard and gets cut by the edge of the screen; a sheet is as wide as the screen and its rows are easy to reach',
-    source: 'baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice', check: 'auto',   // the lists decide it (useMediaQuery(SHEET_QUERY) in Selector, Dropdown and Typeahead), tests/components.test.jsx holds it
+    source: 'baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice', check: 'auto',   // the lists decide it (useMediaQuery(SHEET_QUERY) in SelectInput, Dropdown and AutocompleteInput), tests/components.test.jsx holds it
     signals: ['a dropdown on a phone', 'a menu opens over the page on mobile', 'a popup list on a phone', 'a sort menu on mobile', 'a select on mobile'],
   },
 ];

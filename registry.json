@@ -47,6 +47,31 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "autocomplete-input",
+      "type": "registry:ui",
+      "title": "AutocompleteInput",
+      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/choice-sheet.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json",
+        "https://baseuikit.vercel.app/r/field-shell.json",
+        "https://baseuikit.vercel.app/r/select-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/AutocompleteInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/AutocompleteInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -582,7 +607,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Selector is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers",
+      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -765,14 +790,14 @@
       "name": "message-input",
       "type": "registry:ui",
       "title": "MessageInput",
-      "description": "The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line",
+      "description": "The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
         "https://baseuikit.vercel.app/r/button.json",
         "https://baseuikit.vercel.app/r/icon.json",
-        "https://baseuikit.vercel.app/r/textarea.json"
+        "https://baseuikit.vercel.app/r/text-area-input.json"
       ],
       "files": [
         {
@@ -1059,10 +1084,10 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "selector",
+      "name": "select-input",
       "type": "registry:ui",
-      "title": "Selector",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "title": "SelectInput",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -1075,9 +1100,9 @@
       ],
       "files": [
         {
-          "path": "src/components/Selector.jsx",
+          "path": "src/components/SelectInput.jsx",
           "type": "registry:ui",
-          "target": "~/baseui/src/components/Selector.jsx"
+          "target": "~/baseui/src/components/SelectInput.jsx"
         }
       ]
     },
@@ -1244,12 +1269,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1367,7 +1392,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -1410,7 +1435,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token-group.json",
@@ -1457,7 +1482,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -1504,10 +1529,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1553,10 +1578,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1597,7 +1622,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token-group.json",
@@ -1642,12 +1667,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1693,10 +1718,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1738,7 +1763,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -1786,10 +1811,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -1833,7 +1858,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -1878,7 +1903,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
@@ -1924,7 +1949,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -1967,7 +1992,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -2050,12 +2075,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2101,10 +2126,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -2146,7 +2171,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -2192,7 +2217,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2235,12 +2260,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2282,12 +2307,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2333,10 +2358,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -2542,7 +2567,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token-group.json",
@@ -2589,7 +2614,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
@@ -2633,7 +2658,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -2679,7 +2704,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -2721,7 +2746,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token-group.json",
@@ -2766,7 +2791,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -2810,12 +2835,12 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/pagination.json",
         "https://baseuikit.vercel.app/r/search-input.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2857,7 +2882,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json"
@@ -2902,7 +2927,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json"
@@ -2947,7 +2972,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json"
@@ -2994,7 +3019,7 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/segmented-control.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-input.json"
@@ -3076,7 +3101,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/slider.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
@@ -3204,10 +3229,10 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -3254,10 +3279,10 @@
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/switch.json",
+        "https://baseuikit.vercel.app/r/text-area-input.json",
         "https://baseuikit.vercel.app/r/text-input.json",
-        "https://baseuikit.vercel.app/r/textarea.json",
         "https://baseuikit.vercel.app/r/token-group.json"
       ],
       "files": [
@@ -3301,7 +3326,7 @@
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
         "https://baseuikit.vercel.app/r/rating.json",
-        "https://baseuikit.vercel.app/r/selector.json",
+        "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -3325,10 +3350,32 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "text-area-input",
+      "type": "registry:ui",
+      "title": "TextAreaInput",
+      "description": "A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/TextAreaInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/TextAreaInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "text-input",
       "type": "registry:ui",
       "title": "TextInput",
-      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea",
+      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3342,28 +3389,6 @@
           "path": "src/components/TextInput.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/TextInput.jsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "textarea",
-      "type": "registry:ui",
-      "title": "Textarea",
-      "description": "A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/field-shell.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/Textarea.jsx",
-          "type": "registry:ui",
-          "target": "~/baseui/src/components/Textarea.jsx"
         }
       ]
     },
@@ -3447,31 +3472,6 @@
           "path": "src/components/Tooltip.jsx",
           "type": "registry:ui",
           "target": "~/baseui/src/components/Tooltip.jsx"
-        }
-      ]
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "typeahead",
-      "type": "registry:ui",
-      "title": "Typeahead",
-      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/choice-sheet.json",
-        "https://baseuikit.vercel.app/r/dropdown-parts.json",
-        "https://baseuikit.vercel.app/r/field-shell.json",
-        "https://baseuikit.vercel.app/r/selector.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/Typeahead.jsx",
-          "type": "registry:ui",
-          "target": "~/baseui/src/components/Typeahead.jsx"
         }
       ]
     }

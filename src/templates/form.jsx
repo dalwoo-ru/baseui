@@ -7,8 +7,8 @@ import { Button } from '../components/Button.jsx';
 import { ButtonGroup } from '../components/ButtonGroup.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { TextInput } from '../components/TextInput.jsx';
-import { Textarea } from '../components/Textarea.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { TextAreaInput } from '../components/TextAreaInput.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Switch } from '../components/Switch.jsx';
 import { Dialog } from '../components/Dialog.jsx';
 import { TokenGroup } from '../components/TokenGroup.jsx';
@@ -31,9 +31,9 @@ export function ContactForm() {
         <Form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
             <TextInput label="Name" />
             <TextInput label="Email" type="email" />
-            <Selector label="Topic" options={opts('Sales', 'Support', 'Press', 'Something else')} />
+            <SelectInput label="Topic" options={opts('Sales', 'Support', 'Press', 'Something else')} />
             <TokenGroup title="How did you hear about us?" options={opts('Search', 'Friend', 'Social', 'Event')} />
-            <Textarea label="Message" minRows={4} />
+            <TextAreaInput label="Message" minRows={4} />
             <Checkbox label="Send me product news" />
             <Button variant="primary" label="Send message" width="100%" />
         </Form>
@@ -55,7 +55,7 @@ export function TwoColumnForm() {
           <Divider />
           <FormSection title="Address">
             <TextInput label="Street" />
-            <FormRow><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></FormRow>
+            <FormRow><TextInput label="City" /><SelectInput label="Country" options={COUNTRIES} /></FormRow>
           </FormSection>
           <Divider />
           <Switch label="Send an invoice by email" defaultChecked />
@@ -86,7 +86,7 @@ function ShippingFields({ onChange }) {
     <Form as="div">
       <TextInput label="Full name" />
       <TextInput label="Address" />
-      <FormRow><TextInput label="City" /><Selector label="Country" options={COUNTRIES} /></FormRow>
+      <FormRow><TextInput label="City" /><SelectInput label="Country" options={COUNTRIES} /></FormRow>
       <RadioGroup title="Delivery" defaultValue="free" onValueChange={(v) => onChange && onChange(v === 'fast' ? 25 : 0)} options={[{ value: 'free', label: 'Standard, 5 days, free' }, { value: 'fast', label: 'Express, 2 days, $25' }]} />
     </Form>
   );
@@ -152,7 +152,7 @@ export function FormWizard() {
       <Card variant="surface" padding={6}>
         <Stack gap={6}>
           {w.step === 0 && <Stack gap={4}><TextInput label="Workspace name" /><TextInput label="Web address" suffix=".acme.com" /></Stack>}
-          {w.step === 1 && <Stack gap={4}><Selector label="Team size" options={opts('Just me', '2 to 10', '11 to 50', 'More than 50')} /><Selector label="Industry" options={opts('Software', 'Retail', 'Finance', 'Education')} /></Stack>}
+          {w.step === 1 && <Stack gap={4}><SelectInput label="Team size" options={opts('Just me', '2 to 10', '11 to 50', 'More than 50')} /><SelectInput label="Industry" options={opts('Software', 'Retail', 'Finance', 'Education')} /></Stack>}
           {w.step === 2 && <Stack gap={4}><Banner status="info" title="Almost done">Review your choices, then create the workspace</Banner><Switch label="Invite teammates after creating" defaultChecked /></Stack>}
           <Nav w={w} finish="Create workspace" />
         </Stack>
@@ -174,7 +174,7 @@ export function VerticalWizard() {
         <Panel title={steps[w.step]}>
           <Stack gap={6}>
             {w.step === 0 && <Stack gap={4}><TextInput label="Email" type="email" /><TextInput label="Password" type="password" /></Stack>}
-            {w.step === 1 && <Stack gap={4}><TextInput label="Display name" /><Selector label="Role" options={opts('Designer', 'Engineer', 'Manager')} /></Stack>}
+            {w.step === 1 && <Stack gap={4}><TextInput label="Display name" /><SelectInput label="Role" options={opts('Designer', 'Engineer', 'Manager')} /></Stack>}
             {w.step === 2 && <Stack gap={4}><Switch label="Email notifications" defaultChecked /><Switch label="Weekly digest" /></Stack>}
             {w.step === 3 && <p className="tpl-text">Everything is ready. Create the account to continue</p>}
             <Nav w={w} finish="Create account" />
@@ -192,7 +192,7 @@ export function InlineWizard() {
       <Card variant="surface" padding={6}>
         <Stack gap={5}>
           <Stack gap={1}><h1 className="tpl-h2">Invite a teammate</h1><p className="tpl-meta">{`Step ${w.step + 1} of 2`}</p></Stack>
-          {w.step === 0 ? <Stack gap={4}><TextInput label="Email" type="email" /><Selector label="Role" options={opts('Viewer', 'Editor', 'Admin')} /></Stack> : <Stack gap={4}><TokenGroup title="Projects" multiple options={opts('Website', 'Mobile app', 'Billing')} /></Stack>}
+          {w.step === 0 ? <Stack gap={4}><TextInput label="Email" type="email" /><SelectInput label="Role" options={opts('Viewer', 'Editor', 'Admin')} /></Stack> : <Stack gap={4}><TokenGroup title="Projects" multiple options={opts('Website', 'Mobile app', 'Billing')} /></Stack>}
           <Nav w={w} finish="Send invite" />
         </Stack>
       </Card>
@@ -215,7 +215,7 @@ export function DialogWizard() {
         secondaryAction={<Button variant="secondary" label={w.first ? 'Cancel' : 'Back'} onClick={() => (w.first ? setOpen(false) : w.back())} />}
         primaryAction={<Button variant="primary" label={w.last ? 'Create' : 'Next'} onClick={() => (w.last ? setOpen(false) : w.next())} />}
       >
-        {w.step === 0 ? <Stack gap={4}><TextInput label="Project name" /><Selector label="Template" options={opts('Blank', 'Website', 'Mobile app')} /></Stack> : <Stack gap={4}><Switch label="Make it private" defaultChecked /><Switch label="Add the whole team" /></Stack>}
+        {w.step === 0 ? <Stack gap={4}><TextInput label="Project name" /><SelectInput label="Template" options={opts('Blank', 'Website', 'Mobile app')} /></Stack> : <Stack gap={4}><Switch label="Make it private" defaultChecked /><Switch label="Add the whole team" /></Stack>}
       </Dialog>
     </Page>
   );

@@ -49,7 +49,7 @@ npm i baseui-kit react react-dom
 ```
 
 ```js
-import { Button, Switch, Selector } from 'baseui-kit';
+import { Button, Switch, SelectInput } from 'baseui-kit';
 import 'baseui-kit/styles.css';              // tokens + components
 ```
 
@@ -126,7 +126,7 @@ Every custom property is `--bui-` plus lowercase kebab-case, with no exceptions 
 
 ## Conventions
 
-- **One name per component.** The title of its page in the menu, the story file, the component file, the export from `src/index.jsx` (never an alias) and the registry item (kebab-case) are the same word: Selector, Typeahead, Token, TokenGroup, TextInput, Dialog. `tests/naming.test.js` fails when one of them differs. CSS classes (`bui-*`) and `data-slot` may keep an older word, they are not API.
+- **One name per component.** The title of its page in the menu, the story file, the component file, the export from `src/index.jsx` (never an alias) and the registry item (kebab-case) are the same word: SelectInput, AutocompleteInput, Token, TokenGroup, TextInput, Dialog. `tests/naming.test.js` fails when one of them differs. CSS classes (`bui-*`) and `data-slot` may keep an older word, they are not API.
 - **Props follow Base UI:** `disabled`, `loading`, `open` / `onOpenChange`, `value` / `defaultValue` / `onValueChange`, `checked` / `defaultChecked` / `onCheckedChange`; plain adjectives for flags (`striped`, `hoverable`, `grouped`). `label`, `variant` and `size` (`xsm · sm · md · lg · xl`) as before.
 - **Base UI first.** A component is built from the Base UI parts (`@base-ui/react`) when Base UI has them; the DS adds the look and what a product needs on top. Wrappers of compiled components keep their docs with `describeWrapper()`.
 - **Hooks for styles and tests.** Every element a DS component renders has `data-slot` (its name: `button`, `tablist`, `otp-cell`…). Size, variant and state go to `data-size`, `data-variant`, `data-status`, `data-checked`. Product CSS selects these or the readable `bui-<component>__<part>` classes.

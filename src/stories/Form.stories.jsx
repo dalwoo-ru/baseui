@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Form, FormRow } from '../components/Form.jsx';
 import { TextInput } from '../components/TextInput.jsx';
-import { Textarea } from '../components/Textarea.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { TextAreaInput } from '../components/TextAreaInput.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Button } from '../components/Button.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
 import { CheckboxGroup } from '../components/CheckboxGroup.jsx';
@@ -24,7 +24,7 @@ export const Playground = {
     source: `<Form>
   <TextInput label="Full name" />
   <TextInput label="Address" />
-  <FormRow><TextInput label="City" /><Selector label="Country" options={countries} /></FormRow>
+  <FormRow><TextInput label="City" /><SelectInput label="Country" options={countries} /></FormRow>
   <FormRow columns={[2, 1]}><TextInput label="Card number" /><TextInput label="CVC" /></FormRow>
   <Button variant="primary" label="Pay now" width="100%" />
 </Form>`,
@@ -34,7 +34,7 @@ export const Playground = {
       <Form {...args} as="div">
         <TextInput label="Full name" />
         <TextInput label="Address" />
-        <FormRow><TextInput label="City" /><Selector label="Country" options={countries} /></FormRow>
+        <FormRow><TextInput label="City" /><SelectInput label="Country" options={countries} /></FormRow>
         <FormRow columns={[2, 1]}><TextInput label="Card number" /><TextInput label="CVC" /></FormRow>
         <Button variant="primary" label="Pay now" width="100%" />
       </Form>,
@@ -79,7 +79,7 @@ export const Combinations = example({
         <FormSection title="Account">
           <FormRow><TextInput label="First name" /><TextInput label="Last name" /></FormRow>
           <TextInput label="Email" type="email" />
-          <FormRow columns={[2, 1]}><TextInput label="Company" /><Selector label="Size" options={['1–10', '11–50', '51+'].map((v) => ({ value: v, label: v }))} /></FormRow>
+          <FormRow columns={[2, 1]}><TextInput label="Company" /><SelectInput label="Size" options={['1–10', '11–50', '51+'].map((v) => ({ value: v, label: v }))} /></FormRow>
           <Checkbox label="Remember this device" />
         </FormSection>
         <FormSection title="Notifications">
@@ -91,7 +91,7 @@ export const Combinations = example({
         <FormSection>
           <FormRow><TextInput label="Promo code" /><Button variant="secondary" label="Apply" /></FormRow>
           <FormRow columns={[2, 1]} align="center"><TextInput label="Nickname" /><Switch label="Public" defaultChecked /></FormRow>
-          <Textarea label="Message" minRows={3} />
+          <TextAreaInput label="Message" minRows={3} />
           <Button variant="primary" label="Save" width="100%" />
         </FormSection>
       </Form>

@@ -15,7 +15,7 @@ Radio buttons for choosing one option from a list
 **Don't**
 
 - Use it when several can be chosen: use CheckboxGroup
-- Use it for a long list: use Selector
+- Use it for a long list: use SelectInput
 - Lay out more than 4 options in a row
 
 ## Props

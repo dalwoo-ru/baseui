@@ -43,7 +43,7 @@ export function page() {
       </Block>
       <Block title="Text Fields">
         <p className="doc-p">
-                  Text Input and Selector draw the ring flush against the field, with no gap. Validation outlines (error, warning, success) are also drawn outside the
+                  Text Input and SelectInput draw the ring flush against the field, with no gap. Validation outlines (error, warning, success) are also drawn outside the
                   field, so only one outline is visible at a time
                 </p>
         <div className="focus-demo">

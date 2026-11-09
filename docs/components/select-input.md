@@ -1,30 +1,34 @@
-# Typeahead
+# Select Input
 
-A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
+A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
 
-A text field that suggests options as you type
+A field, or any element, that opens a list of options
 
 ## Usage
 
 **Do**
 
-- Use it for long lists and remote search, with a placeholder that says what can be searched
-- Keep the typed text and the chosen value as separate things
+- Give it a visible label; a placeholder ("Choose a country") only when asked
+- Group the options in sections when there are more than about 8
+- Use `multiple` when several can be chosen
 
 **Don't**
 
-- Use it for a short fixed list: use Selector
-- Place several of them side by side without clear labels
+- Use it for a menu of actions: use Dropdown
+- Use it for two options: use SegmentedControl or Radio
+- Use it for yes or no: use Switch or Checkbox
+- Put more than about 20 options in without sections: use AutocompleteInput
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>` | — | Options |
+| `options` | `Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? } \| { type: 'group'; label } \| { type: 'divider' }>` | — | Options, group titles and dividers |
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
 | `onValueChange` | `(value) => void` | — | Called when the selection changes |
-| `label` | `ReactNode` | — | Field label (a single field only; a multiple field shows tokens) |
+| `trigger` | `ReactNode` | — | Any element that opens the list: a button, an icon button or text. Without it the field itself is the trigger. A string becomes a plain button; an element gets the trigger props and a ref |
+| `label` | `ReactNode` | — | Field label |
 | `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
 | `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
 | `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none |
@@ -32,32 +36,28 @@ A text field that suggests options as you type
 | `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
 | `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message |
 | `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
-| `prefix` | `ReactNode` | — | Prefix before the value (a single field) |
-| `suffix` | `ReactNode` | — | Suffix after the value (a single field) |
+| `prefix` | `ReactNode` | — | Prefix before the value |
+| `suffix` | `ReactNode` | — | Suffix after the value |
 | `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
-| `multiple` | `boolean` | `false` | Several options can be selected |
-| `multipleDisplay` | `'tokens' \| 'counter'` | `'tokens'` | How the selected values are shown in multiple mode |
+| `multiple` | `boolean` | `false` | Several options can be selected; on a phone the sheet gets an Apply button |
 | `selectAll` | `boolean` | `false` | Multiple only: a "Select all" / "Remove all" row above the options |
-| `emptyText` | `ReactNode` | `'Nothing found'` | Content of the empty state after filtering |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
 | `modal` | `boolean` | `true` | Block the page behind the open list |
 | `open` | `boolean` | — | Open state (controlled) |
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
-| `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
 | `mobileDialogProps` | `object` | — | Settings of the Dialog used instead of the dropdown below 768px |
-| `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
-| `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
-| `ref` | `Ref<HTMLInputElement>` | — | Ref to the visible search input |
+| `ref` | `Ref<HTMLButtonElement>` | — | Ref to the trigger button (`<button role="combobox">`) |
 
 ## Examples
 
 - Icon And Loading
+- Label And Placeholder
 - Mobile Sheet
 - Multiple
 - Opened
 - States
 
-Live page: https://baseuikit.vercel.app/#/components/typeahead
+Live page: https://baseuikit.vercel.app/#/components/select-input

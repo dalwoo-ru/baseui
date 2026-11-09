@@ -6,7 +6,7 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { Card } from '../../../src/components/Card.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
 import { Pagination } from '../../../src/components/Pagination.jsx';
-import { Selector } from '../../../src/components/Selector.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { go, href } from './util.js';
 import { gameOf } from './data.js';
@@ -70,7 +70,7 @@ export function TransactionsPage({ onLogin }) {
       <div className="og-stack" data-test-id="transactions-page">
         <PageHead crumbs={[{ label: 'Home', href: '#/' }, { label: 'Account', href: '#/account' }, { label: 'Wallet', href: '#/wallet' }, { label: 'Payment History' }]} title="Payment History" />
         <div className="og-txfilters" data-test-id="transactions-filters">
-          <Selector size="sm" label="Type" value={direction} onValueChange={(v) => { setDirection(v); setPage(1); }} options={DIRECTION_OPTIONS} data-test-id="transactions-direction" />
+          <SelectInput size="sm" label="Type" value={direction} onValueChange={(v) => { setDirection(v); setPage(1); }} options={DIRECTION_OPTIONS} data-test-id="transactions-direction" />
           <Checkbox label="Show incomplete transactions" checked={showIncomplete} onCheckedChange={(v) => { setShowIncomplete(v); setPage(1); }} data-test-id="transactions-incomplete" />
         </div>
         {!list.length ? (

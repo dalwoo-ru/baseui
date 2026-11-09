@@ -4,7 +4,7 @@ import { Button } from '../../../src/components/Button.jsx';
 import { Token } from '../../../src/components/Token.jsx';
 import { TokenGroup } from '../../../src/components/TokenGroup.jsx';
 import { Tabs } from '../../../src/components/Tabs.jsx';
-import { Selector } from '../../../src/components/Selector.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { Table, proportional } from '../../../src/components/Table.jsx';
 import { Accordion } from '../../../src/components/Accordion.jsx';
@@ -133,9 +133,9 @@ export function Gold() {
       <div className="og-split og-split--right">
         <div className="og-stack og-stack--lg">
           <div className="og-row">
-            <Selector size="sm" label="Region" value={region} onValueChange={(v) => { setRegion(v); setRealm(REALMS[v][0]); }} options={REGIONS.map((r) => ({ value: r, label: r }))} />
-            <Selector size="sm" label="Realm" value={realm} onValueChange={setRealm} options={REALMS[region].map((r) => ({ value: r, label: r }))} />
-            <Selector size="sm" label="Faction" value={faction} onValueChange={setFaction} options={FACTIONS.map((r) => ({ value: r, label: r }))} />
+            <SelectInput size="sm" label="Region" value={region} onValueChange={(v) => { setRegion(v); setRealm(REALMS[v][0]); }} options={REGIONS.map((r) => ({ value: r, label: r }))} />
+            <SelectInput size="sm" label="Realm" value={realm} onValueChange={setRealm} options={REALMS[region].map((r) => ({ value: r, label: r }))} />
+            <SelectInput size="sm" label="Faction" value={faction} onValueChange={setFaction} options={FACTIONS.map((r) => ({ value: r, label: r }))} />
           </div>
           <div className="og-row og-row--between">
             <Switch label="Seller online" checked={online} onCheckedChange={setOnline} />

@@ -1,6 +1,6 @@
 # Text Input
 
-A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea
+A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput
 
 A single-line text field with a floating label
 
@@ -17,7 +17,7 @@ A single-line text field with a floating label
 **Don't**
 
 - Use the placeholder in place of a label, or the label as a placeholder: they are two things
-- Use a single-line field for long text: use the Textarea
+- Use a single-line field for long text: use the TextAreaInput
 - Mark every field as required
 
 ## Props

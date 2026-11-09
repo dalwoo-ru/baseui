@@ -1,5 +1,5 @@
 import { useState } from '../react.js';
-import { Selector } from '../components/Selector.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Dialog } from '../components/Dialog.jsx';
 import { Button, IconButton } from '../components/Button.jsx';
 import { meta, example, Row } from './_helpers.jsx';
@@ -12,13 +12,13 @@ const options = [
 ];
 const labelOf = (v) => (options.find((o) => o.value === v) || {}).label;
 
-export default meta({ title: 'Components/Selector Trigger', component: Selector, args: {}, argTypes: {}, description: 'The list can open from any element' });
+export default meta({ title: 'Components/Select Input Trigger', component: SelectInput, args: {}, argTypes: {}, description: 'The list can open from any element' });
 
 function IconDemo() {
   const [v, setV] = useState('name');
   return (
     <Row>
-      <Selector
+      <SelectInput
         trigger={<IconButton variant="ghost" label="Sort by" icon={<Settings02 />} />}
         options={options}
         value={v}
@@ -31,11 +31,11 @@ function IconDemo() {
 }
 function ButtonDemo() {
   const [v, setV] = useState('date');
-  return <Selector trigger={<Button variant="secondary">{`Sort: ${labelOf(v)}`}</Button>} options={options} value={v} onValueChange={setV} />;
+  return <SelectInput trigger={<Button variant="secondary">{`Sort: ${labelOf(v)}`}</Button>} options={options} value={v} onValueChange={setV} />;
 }
 function TextDemo() {
   const [v, setV] = useState('size');
-  return <Selector trigger={`${labelOf(v)} ▾`} options={options} value={v} onValueChange={setV} />;
+  return <SelectInput trigger={`${labelOf(v)} ▾`} options={options} value={v} onValueChange={setV} />;
 }
 function DialogDemo() {
   const [a, setA] = useState(false);
@@ -56,7 +56,7 @@ function DialogDemo() {
         }
       >
         <div style={{ display: 'grid', gap: 12, paddingTop: 8 }}>
-          <Selector label="Sort by" options={options} value={v} onValueChange={setV} />
+          <SelectInput label="Sort by" options={options} value={v} onValueChange={setV} />
         </div>
       </Dialog>
       <Dialog open={b} onOpenChange={setB} title="More options" primaryAction={<Button onClick={() => setB(false)}>Close</Button>}>
@@ -68,21 +68,21 @@ function DialogDemo() {
 export const IconTrigger = example({
   name: 'Icon Trigger',
   render: () => <IconDemo />,
-  source: `<Selector trigger={<IconButton label="Sort by" icon={<Settings02 />} />} options={options} value={v} onValueChange={setV} />`,
+  source: `<SelectInput trigger={<IconButton label="Sort by" icon={<Settings02 />} />} options={options} value={v} onValueChange={setV} />`,
 });
 export const ButtonTrigger = example({
   name: 'Button Trigger',
   render: () => <ButtonDemo />,
-  source: `<Selector trigger={<Button variant="secondary">Sort: Date</Button>} options={options} value={v} onValueChange={setV} />`,
+  source: `<SelectInput trigger={<Button variant="secondary">Sort: Date</Button>} options={options} value={v} onValueChange={setV} />`,
 });
 export const TextTrigger = example({
   name: 'Text Trigger',
   render: () => <TextDemo />,
-  source: `<Selector trigger="Size ▾" options={options} value={v} onValueChange={setV} />`,
+  source: `<SelectInput trigger="Size ▾" options={options} value={v} onValueChange={setV} />`,
 });
 export const InDialog = example({
   name: 'In a Dialog',
   render: () => <DialogDemo />,
-  source: `<Dialog open={open} …><Selector label="Sort by" options={options} /></Dialog>  // the list opens above the dialog`,
+  source: `<Dialog open={open} …><SelectInput label="Sort by" options={options} /></Dialog>  // the list opens above the dialog`,
 });
 export const __namedExportsOrder = ['IconTrigger', 'ButtonTrigger', 'TextTrigger', 'InDialog'];

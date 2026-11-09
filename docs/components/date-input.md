@@ -1,8 +1,8 @@
-# Date Picker
+# Date Input
 
 A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input
 
-A date field that opens the calendar in a popover, or in a Dialog sheet on small screens
+A date field that opens the calendar in a popover or, on a phone, in a dialog; a single date or a range
 
 ## Usage
 
@@ -46,4 +46,4 @@ A date field that opens the calendar in a popover, or in a Dialog sheet on small
 - In Dialog
 - Range Value
 
-Live page: https://baseuikit.vercel.app/#/components/date-picker
+Live page: https://baseuikit.vercel.app/#/components/date-input

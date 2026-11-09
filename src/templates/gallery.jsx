@@ -6,7 +6,7 @@ import { Badge } from '../components/Badge.jsx';
 import { Button } from '../components/Button.jsx';
 import { Token } from '../components/Token.jsx';
 import { TokenGroup } from '../components/TokenGroup.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Tabs } from '../components/Tabs.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
 import { CheckboxGroup } from '../components/CheckboxGroup.jsx';
@@ -71,7 +71,7 @@ export function ProductGallery() {
   const list = [...PRODUCTS].sort((a, b) => (sort === 'low' ? a.price - b.price : sort === 'high' ? b.price - a.price : a.id - b.id));
   return (
     <Page>
-      <PageHeader title="Workspace" subtitle={`${list.length} products`} actions={<Selector size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'low', label: 'Price, low to high' }, { value: 'high', label: 'Price, high to low' }]} />} />
+      <PageHeader title="Workspace" subtitle={`${list.length} products`} actions={<SelectInput size="sm" label="Sort by" value={sort} onValueChange={setSort} options={[{ value: 'popular', label: 'Popular' }, { value: 'low', label: 'Price, low to high' }, { value: 'high', label: 'Price, high to low' }]} />} />
       <TokenGroup size="sm" title="Filter" options={['All', 'Desks', 'Chairs', 'Accessories'].map((v) => ({ value: v, label: v }))} defaultValue={['All']} />
       <Grid columns="repeat(auto-fill, minmax(min(220px, 100%), 1fr))" gap={4}>{list.map((p) => <ProductCard key={p.id} p={p} />)}</Grid>
     </Page>

@@ -89,7 +89,7 @@ This repository is the baseui design system. When you build an interface or a pr
 ## Vocabulary
 
 - **pressed**: the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill; not selected
-- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a Selector; not a highlight
+- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a SelectInput; not a highlight
 - **current**: the page or the step where the person is now (breadcrumbs, a step of a flow, the tab of a page)
 - **highlighted**: a row of a list that the pointer or the arrow keys are on now (`data-highlighted`): short-lived, it is not data; not pressed or selected
 - **active**: not used: it has meant pressed, selected, current and highlighted, so say which

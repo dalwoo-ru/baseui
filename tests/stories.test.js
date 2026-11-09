@@ -11,7 +11,7 @@ beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new D
 afterAll(() => vi.useRealTimers());
 
 // the components whose markup is worth a snapshot
-const SNAPSHOT = new Set(['Calendar', 'DatePicker', 'Table', 'Dialog', 'Selector', 'Typeahead', 'Tabs', 'Dropdown', 'List', 'ProductCard']);
+const SNAPSHOT = new Set(['Calendar', 'DateInput', 'Table', 'Dialog', 'SelectInput', 'AutocompleteInput', 'Tabs', 'Dropdown', 'List', 'ProductCard']);
 
 const dirs = ['src/stories', 'src/foundations', 'src/theming'];
 // sources are .jsx; a .js beside one is its build output

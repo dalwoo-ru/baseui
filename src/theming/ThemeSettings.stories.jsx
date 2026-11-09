@@ -102,7 +102,7 @@ describe(ThemePreview, 'The theme of this site and of your own app: the settings
   motion: [
     unionOf(MOTION_OPTIONS),
     "'basic'",
-    'off: nothing moves (loading indicators still run); basic (the default): simple transitions, the highlight of a tab, segment or bar item appears in its new place with a fade; enhanced: the highlight slides there, and the underline of the tabs also nudges toward the hovered tab; menus and panels (Dropdown, Popover, the lists of Selector and Typeahead) grow from their trigger and play out when they close (`data-motion` on `<html>`)',
+    'off: nothing moves (loading indicators still run); basic (the default): simple transitions, the highlight of a tab, segment or bar item appears in its new place with a fade; enhanced: the highlight slides there, and the underline of the tabs also nudges toward the hovered tab; menus and panels (Dropdown, Popover, the lists of SelectInput and AutocompleteInput) grow from their trigger and play out when they close (`data-motion` on `<html>`)',
   ],
   floating: [
     'boolean',

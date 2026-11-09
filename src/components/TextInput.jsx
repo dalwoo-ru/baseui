@@ -7,7 +7,7 @@ import { describe } from '../doc.js';
 /**
  * A text field: the Base UI Input in the shared field shell. The shell gives the box, the floating label, the caption and the wiring of
  * the label, the control and the caption; the field adds the actions (clear, reveal a password, a custom one), a prefix and a suffix.
- * Several lines are the `Textarea`. The label and the placeholder are two things: the label names the field (inside, outside or none), the placeholder is a hint of what to type.
+ * Several lines are the `TextAreaInput`. The label and the placeholder are two things: the label names the field (inside, outside or none), the placeholder is a hint of what to type.
  * Without a visible `label` give the field a name with `aria-label` (or a string `label` with `labelPlacement="none"`).
  */
 export function TextInput({
@@ -110,7 +110,7 @@ export function TextInput({
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea', {
+describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",

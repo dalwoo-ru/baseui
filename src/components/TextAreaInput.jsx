@@ -8,7 +8,7 @@ import { describe } from '../doc.js';
  * Text Input. By default it grows with its text, from `minRows` to `maxRows`, then it scrolls. Without a visible `label` give it a name with `aria-label`
  * (or a string `label` with `labelPlacement="none"`).
  */
-export function Textarea({
+export function TextAreaInput({
   variant = 'filled',
   size,
   textSize,
@@ -71,7 +71,7 @@ export function Textarea({
     </FieldShell>
   );
 }
-describe(Textarea, 'A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`', {
+describe(TextAreaInput, 'A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`', {
   variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background, `standard` has none'],
   size: FIELD_SIZE_DOC,
   textSize: FIELD_TEXT_DOC,

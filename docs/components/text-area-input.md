@@ -1,4 +1,4 @@
-# Textarea
+# Text Area Input
 
 A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`
 
@@ -49,4 +49,4 @@ A text field of several lines, in the shell of the Text Input
 - Rows
 - States
 
-Live page: https://baseuikit.vercel.app/#/components/textarea
+Live page: https://baseuikit.vercel.app/#/components/text-area-input

@@ -3,7 +3,7 @@ import { Combobox } from '@base-ui/react/combobox';
 import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
-import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './Selector.jsx';
+import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './SelectInput.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { useMediaQuery } from '../theme-flags.js';
 import { describe } from '../doc.js';
@@ -104,7 +104,7 @@ function SingleControl({ prefix, suffix, ...input }) {
  * A typeahead: a text field that suggests options as you type. The Base UI Combobox in the shared field shell (the shell sits outside the root
  * so that the filled state reaches the Field). The text you type and the selected value are separate states. Below 768px the list is a bottom sheet with a search.
  */
-export function Typeahead({
+export function AutocompleteInput({
   options,
   label,
   placeholder,
@@ -281,8 +281,8 @@ export function Typeahead({
   );
 }
 describe(
-  Typeahead,
-  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
+  AutocompleteInput,
+  'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
   {
     options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],

@@ -327,11 +327,11 @@ describe(Calendar, 'A month grid for picking a date or a date range', {
   handleRef: ['Ref<{ navigateTo(date) }>', null, 'Imperative handle: `navigateTo(date)` shows that month'],
 });
 
-/* ------------------------------------------------------------- DatePicker */
+/* ------------------------------------------------------------- DateInput */
 
 // the panel of a date picker follows its control between these widths (a calendar is not narrower than a week of dates, nor wider than 480)
 const CALENDAR_WIDTH = { min: 320, max: 480 };
-export function DatePicker({
+export function DateInput({
   value,
   defaultValue,
   onValueChange,
@@ -467,7 +467,7 @@ export function DatePicker({
   );
 }
 describe(
-  DatePicker,
+  DateInput,
   'A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input',
   {
     value: ['ISODateString | { start, end } | null', null, 'Selected date or range (controlled)'],

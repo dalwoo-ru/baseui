@@ -8,7 +8,7 @@ import { Banner } from '../components/Banner.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Breadcrumbs } from '../components/Breadcrumbs.jsx';
 import { Tabs } from '../components/Tabs.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { RatingDisplay } from '../components/Rating.jsx';
 import { Token } from '../components/Token.jsx';
 import { List, ListItem } from '../components/List.jsx';
@@ -138,7 +138,7 @@ export function ProductDetail() {
           <Stack gap={2}><h1 className="tpl-title">Standing desk</h1><Stack direction="row" gap={2} align="center"><RatingDisplay value={4} /><span className="tpl-meta">128 reviews</span></Stack><span className="tpl-figure">{money(590)}</span></Stack>
           <Stack gap={3}>
             <Stack direction="row" gap={2}>{['S', 'M', 'L'].map((s) => <Token key={s} pressed={size === s} onPressedChange={() => setSize(s)}>{s}</Token>)}</Stack>
-            <Selector label="Finish" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
+            <SelectInput label="Finish" options={['Oak', 'Walnut', 'White'].map((v) => ({ value: v, label: v }))} defaultValue="Oak" />
             <Button label="Add to cart" size="lg" variant="primary" width="100%" />
           </Stack>
           </Stack>

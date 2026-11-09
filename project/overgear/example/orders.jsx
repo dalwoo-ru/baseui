@@ -6,7 +6,7 @@ import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Dialog } from '../../../src/components/Dialog.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
 import { ClickableCard } from '../../../src/components/Card.jsx';
-import { Selector } from '../../../src/components/Selector.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Skeleton } from '../../../src/components/Skeleton.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Avatar } from '../../../src/components/Avatar.jsx';
@@ -124,10 +124,10 @@ export function Orders({ onLogin, demo = '' }) {
   // the four filters, all the same: on a desktop in a row, on a phone in the sheet
   const selectors = (size, labelPlacement) => (
     <>
-      <Selector size={size} label="Game" labelPlacement={labelPlacement} value={game} onValueChange={setGame} options={gameFilters(store.orders, (g) => gameOf(g)?.name)} />
-      <Selector size={size} label="State" labelPlacement={labelPlacement} value={state} onValueChange={setState} options={STATE_FILTERS} />
-      <Selector size={size} label="Status" labelPlacement={labelPlacement} value={status} onValueChange={setStatus} options={STATUS_FILTERS} />
-      <Selector size={size} label="Sort by" labelPlacement={labelPlacement} value={sort} onValueChange={setSort} options={SORTS} data-test-id="orders-sort" />
+      <SelectInput size={size} label="Game" labelPlacement={labelPlacement} value={game} onValueChange={setGame} options={gameFilters(store.orders, (g) => gameOf(g)?.name)} />
+      <SelectInput size={size} label="State" labelPlacement={labelPlacement} value={state} onValueChange={setState} options={STATE_FILTERS} />
+      <SelectInput size={size} label="Status" labelPlacement={labelPlacement} value={status} onValueChange={setStatus} options={STATUS_FILTERS} />
+      <SelectInput size={size} label="Sort by" labelPlacement={labelPlacement} value={sort} onValueChange={setSort} options={SORTS} data-test-id="orders-sort" />
     </>
   );
   return (

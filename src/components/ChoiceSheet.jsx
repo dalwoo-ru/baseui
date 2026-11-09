@@ -5,13 +5,13 @@ import { Button } from './Button.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
 
-/** Up to this width a list of options (Selector, Typeahead, Dropdown) opens as a bottom sheet, not as a menu over the page (rule M4). */
+/** Up to this width a list of options (SelectInput, AutocompleteInput, Dropdown) opens as a bottom sheet, not as a menu over the page (rule M4). */
 export const SHEET_QUERY = '(max-width: 767px)';
 
 const matches = (option, query) => optionLabel(option, option.value).toLocaleLowerCase().includes(query);
 
 /**
- * The mobile list of a Selector or a Typeahead: a bottom sheet with the options (and a search for a Typeahead), which picks the value
+ * The mobile list of a SelectInput or an AutocompleteInput: a bottom sheet with the options (and a search for an AutocompleteInput), which picks the value
  * at once (`commitOnSelect`) or on Apply. It is a Dialog; the options are plain buttons, so the page keeps its own scroll and keyboard. An option may have an `icon` or an `avatar` (a picture) before its label, as in the Dropdown.
  */
 export function ChoiceSheet({

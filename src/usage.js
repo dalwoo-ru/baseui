@@ -219,7 +219,7 @@ export const USAGE = {
     dont: ['Use it for an action that is not destructive: use Dialog', 'Signal danger by color alone: the label has to say it'],
   },
   Dropdown: {
-    do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a Selector does'],
+    do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a SelectInput does'],
     dont: ['Use a menu for navigation', 'Put more than 10–12 items in one menu without sections'],
   },
   Accordion: {
@@ -238,7 +238,7 @@ export const USAGE = {
     ],
     dont: [
       'Use the placeholder in place of a label, or the label as a placeholder: they are two things',
-      'Use a single-line field for long text: use the Textarea',
+      'Use a single-line field for long text: use the TextAreaInput',
       'Mark every field as required',
     ],
   },
@@ -248,13 +248,13 @@ export const USAGE = {
   },
   MessageInput: {
     do: ['Use it for the field of a chat or a messenger: it grows with the text and has the send button inside', 'Let Enter send and Shift+Enter start a new line (the default)'],
-    dont: ['Put a send button beside a Text Input: use this field', 'Use it for a form field that is not a message: use the Textarea'],
+    dont: ['Put a send button beside a Text Input: use this field', 'Use it for a form field that is not a message: use the TextAreaInput'],
   },
-  Textarea: {
+  TextAreaInput: {
     do: ['Use it for text of several lines: a message, a review, a note', 'Give it a label like the Text Input, and `minRows` for the height people expect', 'Let it grow with its text (`resize="auto"`) and cap it with `maxRows`'],
     dont: ['Use it for one line of text: use the Text Input', 'Make the height a fixed number of pixels: use `minRows`'],
   },
-  Selector: {
+  SelectInput: {
     do: [
       'Give it a visible label; a placeholder ("Choose a country") only when asked',
       'Group the options in sections when there are more than about 8',
@@ -264,12 +264,12 @@ export const USAGE = {
       'Use it for a menu of actions: use Dropdown',
       'Use it for two options: use SegmentedControl or Radio',
       'Use it for yes or no: use Switch or Checkbox',
-      'Put more than about 20 options in without sections: use Typeahead',
+      'Put more than about 20 options in without sections: use AutocompleteInput',
     ],
   },
-  Typeahead: {
+  AutocompleteInput: {
     do: ['Use it for long lists and remote search, with a placeholder that says what can be searched', 'Keep the typed text and the chosen value as separate things'],
-    dont: ['Use it for a short fixed list: use Selector', 'Place several of them side by side without clear labels'],
+    dont: ['Use it for a short fixed list: use SelectInput', 'Place several of them side by side without clear labels'],
   },
   Switch: {
     do: ['Use it for a setting that applies at once, with no save', 'Give it a short label that names the setting'],
@@ -280,13 +280,13 @@ export const USAGE = {
     dont: ['Use one when only one choice is possible: use Radio'],
   },
   CheckboxGroup: {
-    do: ['Keep it to 3–7 options; beyond that use Selector with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
+    do: ['Keep it to 3–7 options; beyond that use SelectInput with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
     dont: ['Use it when only one thing can be chosen: use RadioGroup'],
   },
   Radio: { do: ['Use it inside a RadioGroup with a clear label'], dont: ['Use it alone: a single radio cannot be turned off'] },
   RadioGroup: {
     do: ['Keep it to 2–7 options', 'Pre-select a sensible default', 'Use clear labels that differ at a glance'],
-    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use Selector', 'Lay out more than 4 options in a row'],
+    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use SelectInput', 'Lay out more than 4 options in a row'],
   },
   SegmentedControl: {
     do: ['Use it to switch between 2–5 views or modes where all options should stay visible', 'Give it a label'],
@@ -320,7 +320,7 @@ export const USAGE = {
     do: ['Limit the dates with `min`, `max` and constraints when only some are valid'],
     dont: ['Use it for something that is not a date'],
   },
-  DatePicker: {
+  DateInput: {
     do: ['Give it a label that says which date is meant', 'Limit the dates with `min` and `max` when only some are valid'],
     dont: ['Hide the label without context that makes the field obvious', 'Use it for free text that is not a date'],
   },

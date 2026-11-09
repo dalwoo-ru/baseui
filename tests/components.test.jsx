@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, Typeahead, Card, ProductCard, Stack, Group, Textarea, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, Selector, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, AutocompleteInput, Card, ProductCard, Stack, Group, TextAreaInput, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, SelectInput, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -131,21 +131,21 @@ describe('Dialog', () => {
   });
 });
 
-describe('Selector', () => {
+describe('SelectInput', () => {
   const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
   test('picks an option', async () => {
     const onValueChange = vi.fn();
-    render(<Selector label="Letter" options={options} onValueChange={onValueChange} />);
+    render(<SelectInput label="Letter" options={options} onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
     expect(onValueChange).toHaveBeenCalledWith('b');
   });
   test('shows the chosen label', () => {
-    render(<Selector label="Letter" options={options} defaultValue="a" />);
+    render(<SelectInput label="Letter" options={options} defaultValue="a" />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Alpha');
   });
   test('disabled does not open', async () => {
-    render(<Selector label="Letter" options={options} disabled />);
+    render(<SelectInput label="Letter" options={options} disabled />);
     await userEvent.click(screen.getByRole('combobox'));
     expect(screen.queryByRole('option')).toBeNull();
   });
@@ -332,8 +332,8 @@ describe('the label and the placeholder are two things', () => {
     expect(none.querySelector('.bui-field__label, .bui-field__title')).toBeNull();
     expect(none.querySelector('input').getAttribute('aria-label')).toBe('Email');
   });
-  test('Textarea is a field of its own: rows, resize and the same label and placeholder', () => {
-    const { container } = render(<Textarea label="Message" placeholder="How can we help?" minRows={4} resize="vertical" />);
+  test('TextAreaInput is a field of its own: rows, resize and the same label and placeholder', () => {
+    const { container } = render(<TextAreaInput label="Message" placeholder="How can we help?" minRows={4} resize="vertical" />);
     const area = container.querySelector('textarea');
     expect(area.getAttribute('rows')).toBe('4');
     expect(area.getAttribute('data-resize')).toBe('vertical');
@@ -442,17 +442,17 @@ describe('Dialog: data-dialog-close', () => {
     expect(outer).not.toHaveBeenCalled();
   });
 });
-describe('Selector on a phone', () => {
+describe('SelectInput on a phone', () => {
   test('a single choice closes the sheet by itself; a multiple one waits for Apply', async () => {
     const original = window.matchMedia;
     window.matchMedia = (q) => ({ matches: q.includes('767'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
     const opts = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
-    const { unmount } = render(<Selector label="Pick" options={opts} />);
+    const { unmount } = render(<SelectInput label="Pick" options={opts} />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
     await waitFor(() => expect(screen.queryByRole('option', { name: 'Beta' })).toBeNull());
     unmount();
-    render(<Selector label="Pick" multiple options={opts} />);
+    render(<SelectInput label="Pick" multiple options={opts} />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Alpha' }));
     expect(screen.getByRole('option', { name: 'Alpha' })).toBeInTheDocument();
@@ -551,7 +551,7 @@ describe('Card padding and Stack relation', () => {
   });
   test('every field of the text field family takes `textSize`, and the label is one step smaller than the text in CSS for all states', () => {
     const opts = [{ value: 'a', label: 'A' }];
-    for (const [name, el] of Object.entries({ Selector: <Selector label="L" options={opts} textSize={16} />, Typeahead: <Typeahead label="L" options={opts} textSize={16} /> })) {
+    for (const [name, el] of Object.entries({ SelectInput: <SelectInput label="L" options={opts} textSize={16} />, AutocompleteInput: <AutocompleteInput label="L" options={opts} textSize={16} /> })) {
       expect([name, render(el).container.querySelector('[data-slot]')?.closest('.bui-field')?.getAttribute('data-text')]).toEqual([name, '16']);
     }
     const css = readFileSync('src/components.css', 'utf8');
@@ -680,10 +680,10 @@ describe('Hint (rule U10): a dialog where there is no hover, a tooltip with a mo
   });
 });
 
-describe('Typeahead (rule M4): a sheet on a phone', () => {
+describe('AutocompleteInput (rule M4): a sheet on a phone', () => {
   test('on a phone the list opens in a dialog', async () => {
     const restore = media((q) => q.includes('767'));
-    render(<Typeahead label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
+    render(<AutocompleteInput label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
     await userEvent.click(screen.getByRole('combobox'));
     const dialog = await screen.findByRole('dialog');
     expect(dialog.querySelector('[role="listbox"], [role="option"]')).not.toBeNull();
@@ -774,7 +774,7 @@ describe('an error goes at the first change of the value, in any field (no help 
     expect(screen.getByText('two')).toBeInTheDocument();
   });
   test('a selector drops its error when another option is chosen', async () => {
-    render(<Selector label="Letter" status="error" caption="Pick one" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
+    render(<SelectInput label="Letter" status="error" caption="Pick one" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
     expect(screen.getByText('Pick one')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));

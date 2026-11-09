@@ -1,5 +1,10 @@
 # Changelog
 
+## The inputs: one family, one name (breaking: four components are renamed, no alias; shared)
+
+- **Renamed** (the file, the export, the story, the page, the registry item and every use): `Selector` → **`SelectInput`**, `Typeahead` → **`AutocompleteInput`**, `Textarea` → **`TextAreaInput`**, `DatePicker` → **`DateInput`**. The CSS classes (`bui-selector__*`, `bui-typeahead__*`, `bui-datepicker__*`) are internal and stay.
+- **The docs menu:** the group **Inputs** is the family of the text field: Autocomplete Input, Date Input, Message Input, Number Input, OTP Input, Search Input, Select Input, Text Area Input and Text Input. Calendar, Checkbox, Radio, Rating, Slider and Switch are in the general list of the components again. The date as a token (`DateInput appearance="token"`) has its own page, **Date Token**, as an example under Token.
+
 ## An Assets section, SearchInput and MessageInput (breaking: `TextInput type="search"` is a plain input again; shared)
 
 - **A new docs section "Assets"** after Components: parts of a product that are more than a control, made of the components of the system. The Product Listing and the Product Card moved there (the code stays in `src/components`, the imports are the same).

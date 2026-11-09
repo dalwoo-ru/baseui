@@ -4,7 +4,7 @@ import { Dialog } from '../../../src/components/Dialog.jsx';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
-import { Selector } from '../../../src/components/Selector.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { useFieldErrors } from '../../../src/use-field-errors.js';
@@ -70,7 +70,7 @@ export function Checkout() {
             <TextInput label="Телефон" type="tel" autoComplete="tel" value={v.phone} {...form.field('phone', { onChange: set('phone') })} />
           </FormRow>
           <TextInput label="Адрес доставки" autoComplete="street-address" value={v.address} {...form.field('address', { onChange: set('address') })} />
-          <Selector label="Когда доставить" options={WHEN} value={when} onValueChange={setWhen} />
+          <SelectInput label="Когда доставить" options={WHEN} value={when} onValueChange={setWhen} />
           <SegmentedControl label="Оплата" fullWidth shape="full" items={[{ value: 'card', label: 'Картой онлайн' }, { value: 'cash', label: 'Наличными' }]} value={pay} onValueChange={setPay} />
           <Button type="submit" variant="primary" size="lg" shape="full" width="100%" label={`Оплатить ${money(store.total)}`} />
         </Form>

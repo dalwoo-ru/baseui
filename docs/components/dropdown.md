@@ -1,8 +1,8 @@
 # Dropdown
 
-A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Selector is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers
+A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers
 
-The list that opens under a Selector or a Typeahead
+The list that opens under a Select Input or an Autocomplete Input
 
 ## Usage
 
@@ -10,7 +10,7 @@ The list that opens under a Selector or a Typeahead
 
 - Keep items short and about an action
 - Group related items in sections when there are many
-- Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a Selector does
+- Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a SelectInput does
 
 **Don't**
 
@@ -34,11 +34,11 @@ The list that opens under a Selector or a Typeahead
 | `onOpenChange` | `(open: boolean) => void` | — | Called when it opens or closes |
 | `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Where the menu appears |
 | `panelClassName` | `string` | — | A class for the list that opens (it is not inside the root, so the class of the root does not reach it) |
-| `size` | `'sm' \| 'md'` | `'md'` | Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Selector and Typeahead do it by themselves |
+| `size` | `'sm' \| 'md'` | `'md'` | Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; SelectInput and AutocompleteInput do it by themselves |
 | `label` | `string` | — | Accessible name of the menu |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animation of opening and closing: off, basic (a quick fade), or enhanced (the menu grows from its trigger, and it plays out when it closes); by default the Animations setting of the theme |
 | `glass` | `boolean` | `theme` | Translucent, blurred menu; true or false overrides the Glass setting of the theme |
-| `sheet` | `boolean` | `true` | Below 768px the options open as a bottom sheet (the same as the list of a Selector), not as a menu over the page; false keeps the menu on a phone too |
+| `sheet` | `boolean` | `true` | Below 768px the options open as a bottom sheet (the same as the list of a SelectInput), not as a menu over the page; false keeps the menu on a phone too |
 
 ## Examples
 

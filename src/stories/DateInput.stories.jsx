@@ -1,4 +1,4 @@
-import { DatePicker } from '../components/Calendar.jsx';
+import { DateInput } from '../components/Calendar.jsx';
 import TextFieldStory from './TextInput.stories.jsx';
 import { meta, playground, example } from './_helpers.jsx';
 
@@ -11,12 +11,12 @@ const inDays = (n) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const tp = TextFieldStory.component.__docgenInfo.props;
-const hp = /** @type {any} */ (DatePicker).__docgenInfo.props;
+const hp = /** @type {any} */ (DateInput).__docgenInfo.props;
 for (const k of shared) if (tp[k]) hp[k] = { ...hp[k], ...tp[k] };
 
 export default meta({
-  title: 'Components/Date Picker',
-  component: DatePicker,
+  title: 'Components/Date Input',
+  component: DateInput,
   args: {
     label: 'Date',
     mode: 'single',
@@ -38,25 +38,25 @@ export default meta({
   },
 });
 export const Playground = {
-  ...playground({ source: `<DatePicker label="Date" value={date} onValueChange={setDate} />` }),
+  ...playground({ source: `<DateInput label="Date" value={date} onValueChange={setDate} />` }),
   render: (args) => (
     <div style={{ minHeight: 440 }}>
-      <DatePicker key={args.mode + args.presentation} {...args} />
+      <DateInput key={args.mode + args.presentation} {...args} />
     </div>
   ),
 };
 export const InDialog = example({
   name: 'In a Dialog',
-  render: () => <DatePicker label="Check-in" presentation="dialog" weekStartsOn={1} locale="en-US" defaultValue={inDays(2)} />,
-  source: `<DatePicker label="Check-in" presentation="dialog" />  // on screens below 768px "auto" does the same`,
+  render: () => <DateInput label="Check-in" presentation="dialog" weekStartsOn={1} locale="en-US" defaultValue={inDays(2)} />,
+  source: `<DateInput label="Check-in" presentation="dialog" />  // on screens below 768px "auto" does the same`,
 });
 export const RangeValue = example({
   name: 'Range',
   render: () => (
     <div style={{ minHeight: 440 }}>
-      <DatePicker label="Stay" mode="range" weekStartsOn={1} locale="en-US" min={inDays(0)} />
+      <DateInput label="Stay" mode="range" weekStartsOn={1} locale="en-US" min={inDays(0)} />
     </div>
   ),
-  source: `<DatePicker label="Stay" mode="range" min={today} />`,
+  source: `<DateInput label="Stay" mode="range" min={today} />`,
 });
 export const __namedExportsOrder = ['Playground', 'InDialog', 'RangeValue'];

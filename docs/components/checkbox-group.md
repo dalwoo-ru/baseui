@@ -8,7 +8,7 @@ A list of checkboxes with a title, a caption, an error and nested subgroups with
 
 **Do**
 
-- Keep it to 3–7 options; beyond that use Selector with `multiple`
+- Keep it to 3–7 options; beyond that use SelectInput with `multiple`
 - Give the group a label that says what the choices are: "Export formats", not "Options"
 
 **Don't**

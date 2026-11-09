@@ -1,11 +1,11 @@
 import { useState, useRef } from '../react.js';
-import { Textarea } from './Textarea.jsx';
+import { TextAreaInput } from './TextAreaInput.jsx';
 import { IconButton } from './Button.jsx';
 import { Icon } from './Icon.jsx';
 import { describe } from '../doc.js';
 
 /**
- * The field of a messenger or a chat: a Textarea of one row that grows with the text up to `maxRows`, with a send button inside at its end. Enter sends, Shift+Enter starts a new line;
+ * The field of a messenger or a chat: a TextAreaInput of one row that grows with the text up to `maxRows`, with a send button inside at its end. Enter sends, Shift+Enter starts a new line;
  * the button stays active while there is nothing to send (rule U11): pressing it then puts the focus in the field. It has no visible label (its `label`, "Message" by default, is the accessible name) and a placeholder. It clears itself after a send
  * unless its value is controlled.
  */
@@ -53,7 +53,7 @@ export function MessageInput({
     }
   };
   return (
-    <Textarea
+    <TextAreaInput
       {...rest}
       ref={area}
       className={['bui-message', rest.className].filter(Boolean).join(' ')}
@@ -72,7 +72,7 @@ export function MessageInput({
     />
   );
 }
-describe(MessageInput, 'The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line', {
+describe(MessageInput, 'The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line', {
   label: ['string', "'Message'", 'The accessible name of the field (it is not drawn); also the placeholder when there is none'],
   placeholder: ['string', null, 'The hint ("Write to the seller"); by default the label'],
   sendLabel: ['string', "'Send'", 'The accessible name of the send button'],

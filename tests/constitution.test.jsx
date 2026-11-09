@@ -186,7 +186,7 @@ describe('constitution', () => {
     test('every key of USAGE is an exported component, and every entry has Do and Don’t lines', async () => {
       const { USAGE } = await import('../src/usage.js');
       const lib = await import('../src/index.jsx');
-      const names = new Set([...Object.keys(lib), 'Typeahead', 'Dropdown', 'Token', 'TokenGroup', 'Selector', 'Switch', 'TextInput', 'Dialog', 'Checkbox', 'CheckboxGroup']);
+      const names = new Set([...Object.keys(lib), 'AutocompleteInput', 'Dropdown', 'Token', 'TokenGroup', 'SelectInput', 'Switch', 'TextInput', 'Dialog', 'Checkbox', 'CheckboxGroup']);
       for (const [name, u] of Object.entries(USAGE)) {
         expect(names.has(name), `${name} is not a component`).toBe(true);
         expect(u.do.length, `${name} do`).toBeGreaterThan(0);
@@ -205,7 +205,7 @@ describe('constitution', () => {
     test('the components people reach for first have guidance', async () => {
       const lib = await import('../src/index.jsx');
       const { usageOf } = await import('../src/usage.js');
-      for (const n of ['Button', 'IconButton', 'Card', 'Banner', 'Badge', 'Dialog', 'AlertDialog', 'Selector', 'TextInput', 'Switch', 'Table', 'Tabs', 'Toast'.replace('Toast', 'ToastProvider'), 'Tooltip', 'ProgressBar']) {
+      for (const n of ['Button', 'IconButton', 'Card', 'Banner', 'Badge', 'Dialog', 'AlertDialog', 'SelectInput', 'TextInput', 'Switch', 'Table', 'Tabs', 'Toast'.replace('Toast', 'ToastProvider'), 'Tooltip', 'ProgressBar']) {
         expect(usageOf(lib[n]), n).toBeTruthy();
       }
     });

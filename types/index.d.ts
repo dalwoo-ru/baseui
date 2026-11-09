@@ -113,6 +113,152 @@ export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
 export function auditTabs(...args: any[]): any;
+export interface AutocompleteInputProps {
+  /**
+   * Options
+   */
+  options?: Array<{ value: string; label: ReactNode; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any }>;
+  /**
+   * Selected value, or the values when `multiple` (controlled)
+   */
+  value?: string | string[] | null;
+  /**
+   * Initial selection (uncontrolled)
+   */
+  defaultValue?: string | string[] | null;
+  /**
+   * Called when the selection changes
+   */
+  onValueChange?: (value: any) => void;
+  /**
+   * Field label (a single field only; a multiple field shows tokens)
+   */
+  label?: ReactNode;
+  /**
+   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
+   */
+  placeholder?: string;
+  /**
+   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * @default 'inside'
+   */
+  labelPlacement?: 'inside' | 'outside' | 'none';
+  /**
+   * Visual variant: `filled` has a background (the main one), `standard` has none
+   * @default 'filled'
+   */
+  variant?: 'filled' | 'standard';
+  /**
+   * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
+   * @default 'md'
+   */
+  size?: 'md' | 'sm';
+  /**
+   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
+   */
+  textSize?: 14 | 16;
+  /**
+   * The only text under the field: a gray hint, and with `status` a colored message
+   */
+  caption?: ReactNode;
+  /**
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
+   */
+  status?: 'error' | 'warning' | 'success';
+  /**
+   * Prefix before the value (a single field)
+   */
+  prefix?: ReactNode;
+  /**
+   * Suffix after the value (a single field)
+   */
+  suffix?: ReactNode;
+  /**
+   * Icon at the start of the field (24px)
+   */
+  startIcon?: ReactNode;
+  /**
+   * Several options can be selected
+   * @default false
+   */
+  multiple?: boolean;
+  /**
+   * How the selected values are shown in multiple mode
+   * @default 'tokens'
+   */
+  multipleDisplay?: 'tokens' | 'counter';
+  /**
+   * Multiple only: a "Select all" / "Remove all" row above the options
+   * @default false
+   */
+  selectAll?: boolean;
+  /**
+   * Content of the empty state after filtering
+   * @default 'Nothing found'
+   */
+  emptyText?: ReactNode;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Loading state: a skeleton instead of the content, input is blocked
+   * @default false
+   */
+  loading?: boolean;
+  /**
+   * Block the page behind the open list
+   * @default true
+   */
+  modal?: boolean;
+  /**
+   * Open state (controlled)
+   */
+  open?: boolean;
+  /**
+   * Initially open
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /**
+   * Called when the list opens or closes
+   */
+  onOpenChange?: (open: boolean,details: any) => void;
+  /**
+   * Open the list when the input is clicked
+   * @default true
+   */
+  openOnInputClick?: boolean;
+  /**
+   * Settings of the Dialog used instead of the dropdown below 768px
+   */
+  mobileDialogProps?: object;
+  /**
+   * Placeholder of the search input inside the sheet
+   * @default 'Type'
+   */
+  mobileSearchPlaceholder?: string;
+  /**
+   * Accessible name of the search input inside the sheet
+   * @default 'Search'
+   */
+  mobileSearchLabel?: string;
+  /**
+   * Extra class on the outer wrapper (merged)
+   */
+  className?: string;
+  /**
+   * Ref to the visible search input
+   */
+  ref?: Ref<HTMLInputElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
+export function AutocompleteInput(props: AutocompleteInputProps): ReactElement | null;
+
 export interface AvatarProps {
   /**
    * Source of the initials and the default alt text
@@ -968,7 +1114,7 @@ export interface ControlRowProps {
 /** A row of controls with one height, one text size and one icon size: the controls take the size of the row unless they have their own */
 export function ControlRow(props: ControlRowProps): ReactElement | null;
 
-export interface DatePickerProps {
+export interface DateInputProps {
   /**
    * Selected date or range (controlled)
    */
@@ -1037,7 +1183,7 @@ export interface DatePickerProps {
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
 /** A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come from Text Input */
-export function DatePicker(props: DatePickerProps): ReactElement | null;
+export function DateInput(props: DateInputProps): ReactElement | null;
 
 export interface DialogProps {
   /**
@@ -1232,7 +1378,7 @@ export interface DropdownProps {
    */
   panelClassName?: string;
   /**
-   * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Selector and Typeahead do it by themselves
+   * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; SelectInput and AutocompleteInput do it by themselves
    * @default 'md'
    */
   size?: 'sm' | 'md';
@@ -1251,7 +1397,7 @@ export interface DropdownProps {
    */
   glass?: boolean;
   /**
-   * Below 768px the options open as a bottom sheet (the same as the list of a Selector), not as a menu over the page; false keeps the menu on a phone too
+   * Below 768px the options open as a bottom sheet (the same as the list of a SelectInput), not as a menu over the page; false keeps the menu on a phone too
    * @default true
    */
   sheet?: boolean;
@@ -1259,7 +1405,7 @@ export interface DropdownProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Selector is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Selector and Typeahead draw their lists with the same items, groups and dividers */
+/** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
 export interface FormProps {
@@ -1726,7 +1872,7 @@ export interface MessageInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The field of a messenger or a chat: a Textarea that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line */
+/** The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line */
 export function MessageInput(props: MessageInputProps): ReactElement | null;
 
 export interface NavbarProps {
@@ -2639,7 +2785,7 @@ export interface SelectableCardProps {
 /** A card that can be selected, like a checkbox */
 export function SelectableCard(props: SelectableCardProps): ReactElement | null;
 
-export interface SelectorProps {
+export interface SelectInputProps {
   /**
    * Options, group titles and dividers
    */
@@ -2761,8 +2907,8 @@ export interface SelectorProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
-export function Selector(props: SelectorProps): ReactElement | null;
+/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
+export function SelectInput(props: SelectInputProps): ReactElement | null;
 
 export interface SkeletonProps {
   /**
@@ -3208,7 +3354,7 @@ export interface TabsProps {
 /** Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from the lg breakpoint (1024px); below it the row is scrolled by touch or the wheel */
 export function Tabs(props: TabsProps): ReactElement | null;
 
-export interface TextareaProps {
+export interface TextAreaInputProps {
   /**
    * Visual variant: `filled` has a background, `standard` has none
    * @default 'filled'
@@ -3301,7 +3447,7 @@ export interface TextareaProps {
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
 /** A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows` */
-export function Textarea(props: TextareaProps): ReactElement | null;
+export function TextAreaInput(props: TextAreaInputProps): ReactElement | null;
 
 export interface TextInputProps {
   /**
@@ -3407,7 +3553,7 @@ export interface TextInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Selector, Typeahead, Textarea, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Textarea */
+/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput */
 export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {
@@ -3624,152 +3770,6 @@ export interface TooltipProps {
 }
 /** A short hint on hover or focus. It is never shown on a touch screen (no hover there), so keep the information available some other way */
 export function Tooltip(props: TooltipProps): ReactElement | null;
-
-export interface TypeaheadProps {
-  /**
-   * Options
-   */
-  options?: Array<{ value: string; label: ReactNode; details?: any; icon?: any; avatar?: any; subitem?: any; disabled?: any }>;
-  /**
-   * Selected value, or the values when `multiple` (controlled)
-   */
-  value?: string | string[] | null;
-  /**
-   * Initial selection (uncontrolled)
-   */
-  defaultValue?: string | string[] | null;
-  /**
-   * Called when the selection changes
-   */
-  onValueChange?: (value: any) => void;
-  /**
-   * Field label (a single field only; a multiple field shows tokens)
-   */
-  label?: ReactNode;
-  /**
-   * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
-   */
-  placeholder?: string;
-  /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
-   * @default 'inside'
-   */
-  labelPlacement?: 'inside' | 'outside' | 'none';
-  /**
-   * Visual variant: `filled` has a background (the main one), `standard` has none
-   * @default 'filled'
-   */
-  variant?: 'filled' | 'standard';
-  /**
-   * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
-   * @default 'md'
-   */
-  size?: 'md' | 'sm';
-  /**
-   * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
-   */
-  textSize?: 14 | 16;
-  /**
-   * The only text under the field: a gray hint, and with `status` a colored message
-   */
-  caption?: ReactNode;
-  /**
-   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
-   */
-  status?: 'error' | 'warning' | 'success';
-  /**
-   * Prefix before the value (a single field)
-   */
-  prefix?: ReactNode;
-  /**
-   * Suffix after the value (a single field)
-   */
-  suffix?: ReactNode;
-  /**
-   * Icon at the start of the field (24px)
-   */
-  startIcon?: ReactNode;
-  /**
-   * Several options can be selected
-   * @default false
-   */
-  multiple?: boolean;
-  /**
-   * How the selected values are shown in multiple mode
-   * @default 'tokens'
-   */
-  multipleDisplay?: 'tokens' | 'counter';
-  /**
-   * Multiple only: a "Select all" / "Remove all" row above the options
-   * @default false
-   */
-  selectAll?: boolean;
-  /**
-   * Content of the empty state after filtering
-   * @default 'Nothing found'
-   */
-  emptyText?: ReactNode;
-  /**
-   * Disabled state
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * Loading state: a skeleton instead of the content, input is blocked
-   * @default false
-   */
-  loading?: boolean;
-  /**
-   * Block the page behind the open list
-   * @default true
-   */
-  modal?: boolean;
-  /**
-   * Open state (controlled)
-   */
-  open?: boolean;
-  /**
-   * Initially open
-   * @default false
-   */
-  defaultOpen?: boolean;
-  /**
-   * Called when the list opens or closes
-   */
-  onOpenChange?: (open: boolean,details: any) => void;
-  /**
-   * Open the list when the input is clicked
-   * @default true
-   */
-  openOnInputClick?: boolean;
-  /**
-   * Settings of the Dialog used instead of the dropdown below 768px
-   */
-  mobileDialogProps?: object;
-  /**
-   * Placeholder of the search input inside the sheet
-   * @default 'Type'
-   */
-  mobileSearchPlaceholder?: string;
-  /**
-   * Accessible name of the search input inside the sheet
-   * @default 'Search'
-   */
-  mobileSearchLabel?: string;
-  /**
-   * Extra class on the outer wrapper (merged)
-   */
-  className?: string;
-  /**
-   * Ref to the visible search input
-   */
-  ref?: Ref<HTMLInputElement>;
-  children?: ReactNode;
-  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
-}
-/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Selector, Typeahead): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
-export function Typeahead(props: TypeaheadProps): ReactElement | null;
 
 export function useColumns(...args: any[]): any;
 export function useFieldErrors(...args: any[]): any;

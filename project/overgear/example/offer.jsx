@@ -5,9 +5,9 @@ import { Breadcrumbs } from '../../../src/components/Breadcrumbs.jsx';
 import { Card } from '../../../src/components/Card.jsx';
 import { TokenGroup } from '../../../src/components/TokenGroup.jsx';
 import { Token } from '../../../src/components/Token.jsx';
-import { DatePicker } from '../../../src/components/Calendar.jsx';
+import { DateInput } from '../../../src/components/Calendar.jsx';
 import { CheckboxGroup } from '../../../src/components/CheckboxGroup.jsx';
-import { Selector } from '../../../src/components/Selector.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Avatar } from '../../../src/components/Avatar.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
@@ -183,14 +183,14 @@ export function Offer({ id }) {
             <Card variant="surface" padding={5} style={CARD_X}>
               <div className="og-stack og-stack--lg og-offerform">
                 <TokenGroup title="Region" options={REGIONS} value={[region]} onValueChange={(v) => v[0] && setRegion(v[0])} />
-                <Selector label="Loot options" labelPlacement="outside" placeholder="Choose" options={LOOT} value={loot} onValueChange={setLoot} />
+                <SelectInput label="Loot options" labelPlacement="outside" placeholder="Choose" options={LOOT} value={loot} onValueChange={setLoot} />
                 <TokenGroup title="Number of bosses" options={BOSSES.map((d) => ({ value: d.value, label: <>{d.label} <span className="og-pill__price">{money(offer.price * d.k)}</span></> }))} value={[bosses]} onValueChange={(v) => v[0] && setBosses(v[0])} />
                 <TokenGroup title="Boost method" options={MODES.map((m) => ({ value: m.value, label: <>{m.label}{m.note && <> <span className="og-pill__price">{m.note}</span></>}</> }))} value={[mode]} onValueChange={(v) => v[0] && setMode(v[0])} />
                 <CheckboxGroup title="Additional options" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: <span className="og-extra"><span>{e.label}</span>{e.was ? <span className="og-extra__price"><s>{money(e.was)}</s> <b>{money(e.price)}</b></span> : <span className="og-extra__price">{`+${money(e.price)}`}</span>}</span> }))} />
                 <div className="og-stack og-stack--tight" data-test-id="offer-slot">
                   <TokenGroup title={<span className="og-slottitle">Select raid slot<span className="og-slottitle__note">8 spots left in this run</span></span>}>
                     {DAYS.map((d) => <Token key={d.value} pressed={!date && day === d.value} onPressedChange={() => { setDay(d.value); setDate(null); }}>{d.label}</Token>)}
-                    <DatePicker appearance="token" label="Choose date" value={date} onValueChange={setDate} />
+                    <DateInput appearance="token" label="Choose date" value={date} onValueChange={setDate} />
                   </TokenGroup>
                   <TokenGroup options={TIMES} value={[time]} onValueChange={(v) => v[0] && setTime(v[0])} />
                 </div>

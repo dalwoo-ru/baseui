@@ -5,7 +5,7 @@ import { Stack } from '../components/Layout.jsx';
 import { Form } from '../components/Form.jsx';
 import { Button } from '../components/Button.jsx';
 import { TextInput } from '../components/TextInput.jsx';
-import { Selector } from '../components/Selector.jsx';
+import { SelectInput } from '../components/SelectInput.jsx';
 import { Switch } from '../components/Switch.jsx';
 import { RadioGroup } from '../components/RadioGroup.jsx';
 import { Dialog } from '../components/Dialog.jsx';
@@ -23,7 +23,7 @@ const Profile = () => (
     <Stack direction="row" gap={4} align="center"><Avatar alt="Amelia Brooks" size="lg" /><Button label="Change photo" variant="secondary" size="sm" /></Stack>
     <TextInput label="Name" defaultValue="Amelia Brooks" />
     <TextInput label="Email" defaultValue="amelia@acme.com" type="email" />
-    <Selector label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
+    <SelectInput label="Language" options={opts('English', 'Deutsch', 'Español')} defaultValue="English" />
   </Form>
 );
 const Notifications = () => (

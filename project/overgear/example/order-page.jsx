@@ -17,7 +17,7 @@ import { Rating, RatingDisplay } from '../../../src/components/Rating.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
-import { Textarea } from '../../../src/components/Textarea.jsx';
+import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { MessageInput } from '../../../src/components/MessageInput.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
@@ -203,7 +203,7 @@ function ReviewModal({ open, onOpenChange, existing, onSubmit }) {
     <Dialog open={open} onOpenChange={onOpenChange} title={existing ? 'Update your review' : 'Rate your order'} primaryAction={<Button variant="primary" size="lg" width="100%" label={existing ? 'Update review' : 'Submit your review'} disabled={!reviewReady(rate, text)} onClick={() => onSubmit(rate, text)} data-test-id="order-review-submit" />}>
       <div className="og-stack">
         <Rating label="Your rate" value={rate} onValueChange={setRate} size="lg" />
-        <Textarea minRows={4} label="Your review" value={text} onChange={(e) => setText(e.target.value)} status={error ? 'error' : undefined} caption={error || `${MIN_REVIEW} to ${MAX_REVIEW} characters, you can leave it empty`} data-test-id="order-review-text" />
+        <TextAreaInput minRows={4} label="Your review" value={text} onChange={(e) => setText(e.target.value)} status={error ? 'error' : undefined} caption={error || `${MIN_REVIEW} to ${MAX_REVIEW} characters, you can leave it empty`} data-test-id="order-review-text" />
       </div>
     </Dialog>
   );
@@ -359,7 +359,7 @@ function HelpDialog({ open, onOpenChange, onSubmit }) {
     <Dialog open={open} onOpenChange={onOpenChange} title="I need help" primaryAction={<Button variant="primary" size="lg" width="100%" label="Open a dispute" disabled={text.trim().length < MIN_REVIEW} onClick={() => onSubmit(text)} data-test-id="order-help-submit" />}>
       <div className="og-stack">
         <p className="og-text">Tell us what is wrong with the order. Our team will review the case and notify you of the decision as soon as possible</p>
-        <Textarea minRows={4} label="What happened" value={text} onChange={(e) => setText(e.target.value)} />
+        <TextAreaInput minRows={4} label="What happened" value={text} onChange={(e) => setText(e.target.value)} />
       </div>
     </Dialog>
   );
