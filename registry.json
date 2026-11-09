@@ -50,7 +50,7 @@
       "name": "autocomplete-input",
       "type": "registry:ui",
       "title": "AutocompleteInput",
-      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -607,7 +607,7 @@
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers",
+      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -790,7 +790,7 @@
       "name": "message-input",
       "type": "registry:ui",
       "title": "MessageInput",
-      "description": "The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line",
+      "description": "The field of a messenger or a chat: a Text Area Input that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1087,7 +1087,7 @@
       "name": "select-input",
       "type": "registry:ui",
       "title": "SelectInput",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3375,7 +3375,7 @@
       "name": "text-input",
       "type": "registry:ui",
       "title": "TextInput",
-      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput",
+      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input",
       "dependencies": [
         "@base-ui/react"
       ],

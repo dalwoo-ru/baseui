@@ -245,7 +245,7 @@
 .bui-datepicker .bui-popover__trigger { display: block; width: 100%; }
 .bui-datepicker--token, .bui-datepicker--token.bui-popover, .bui-datepicker--token .bui-popover__trigger { display: inline-flex; width: auto; }   /* a chip hugs its text, in a row with other chips */
 .bui-datepicker__field { display: block; width: 100%; cursor: pointer; }
-/* the same surface as the SelectInput / AutocompleteInput dropdown */
+/* the same surface as the Select Input / Autocomplete Input dropdown */
 .bui-datepicker__panel.bui-popover__panel { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); box-shadow: 0 4px 28px color-mix(in srgb, var(--bui-extensions-text-and-icon-always-dark) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) { .bui-calendar__day, .bui-calendar__nav { transition: none; } }
 
@@ -1133,7 +1133,7 @@
   background-color: transparent;
 }
 
-/* Dropdown size: the list follows the size of the field it opens from (SelectInput, AutocompleteInput and Dropdown set data-size). sm = 40px items, 20px icons,
+/* Dropdown size: the list follows the size of the field it opens from (Select Input, Autocomplete Input and Dropdown set data-size). sm = 40px items, 20px icons,
    radius 12 inside the 16 of the list (concentric: 16 - 4px padding) */
 .bui-dropdown[data-size="sm"] { border-radius: var(--bui-radius-2xl); }
 .bui-dropdown[data-size="sm"] .bui-dropdown__item { height: 40px; border-radius: var(--bui-radius-xl); }
@@ -1141,15 +1141,15 @@
 .bui-dropdown[data-size="sm"] .bui-dropdown__check svg { width: 20px; height: 20px; }
 .bui-dropdown[data-size="sm"] .bui-dropdown__item--subitem { padding-left: calc(var(--bui-spacing-3) + var(--bui-spacing-5)); }
 .bui-dropdown[data-size="sm"] .bui-dropdown__group { padding: var(--bui-spacing-2) var(--bui-spacing-3) var(--bui-spacing-1); }
-/* the standalone Dropdown (the item styles live in lib/components.css as .bui-dropdown*, shared with SelectInput and AutocompleteInput) */
+/* the standalone Dropdown (the item styles live in lib/components.css as .bui-dropdown*, shared with Select Input and Autocomplete Input) */
 .bui-dropdown-root { position: relative; display: inline-flex; }
 .bui-dropdown--standalone { position: fixed; z-index: var(--bui-z-index-40); min-width: 240px; max-width: calc(100vw - 16px); max-height: 360px; overflow-y: auto; animation: bui-fade var(--bui-duration-150) var(--bui-ease-out); }
 @media (prefers-reduced-motion: reduce) { .bui-dropdown--standalone { animation: none; } }
-/* One animation for every menu and panel: Dropdown, SelectInput, AutocompleteInput and Popover.
+/* One animation for every menu and panel: Dropdown, Select Input, Autocomplete Input and Popover.
    They all draw .bui-dropdown (the Popover its .bui-popover__panel), so the motion is defined once here.
    basic = a quick fade (as before), off = none (data-motion="off"), enhanced = the panel grows from its trigger and plays out when it closes.
    The theme sets data-motion on <html>; a Dropdown or Popover with the motion prop sets it on its panel.
-   A panel is closing when it has data-closing (Dropdown, Popover) or data-ending-style (Base UI: SelectInput, AutocompleteInput). */
+   A panel is closing when it has data-closing (Dropdown, Popover) or data-ending-style (Base UI: Select Input, Autocomplete Input). */
 @keyframes bui-menu-in { from { opacity: 0; transform: translateY(var(--bui-menu-shift, -6px)) scale(0.92); } }
 @keyframes bui-menu-out { to { opacity: 0; transform: translateY(var(--bui-menu-shift, -6px)) scale(0.95); } }
 :is(.bui-dropdown, .bui-popover__panel) {
@@ -1939,7 +1939,7 @@
 /* the panel follows the size of its tabs: closer to small ones */
 .bui-tabs:has(> .bui-tablist-wrap--sm) > .bui-tabpanel { padding-top: var(--bui-spacing-2); }
 
-/* ---------- Text Input, SelectInput and AutocompleteInput: the field shell and the input ---------- */
+/* ---------- Text Input, Select Input and Autocomplete Input: the field shell and the input ---------- */
 .bui-typeahead__control {
   box-sizing: border-box;
   align-items: center;
@@ -2203,7 +2203,7 @@
   align-items: center;
   display: flex;
 }
-.bui-datepicker__chevron { display: flex; color: var(--bui-text-and-icon-primary); pointer-events: none; }   /* the mark of a field that opens a list, as in a SelectInput */
+.bui-datepicker__chevron { display: flex; color: var(--bui-text-and-icon-primary); pointer-events: none; }   /* the mark of a field that opens a list, as in a Select Input */
 .bui-selector__chevron svg {
   width: 24px;
   height: 24px;
@@ -2961,10 +2961,10 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-button-group[data-columns] > * { min-width: 0; }
 .bui-button-group[data-columns][data-full-first] > :first-child, .bui-button-group[data-columns][data-alone] > :last-child { grid-column: 1 / -1; }
 
-/* The field of a messenger (MessageInput): the send button stands in the bottom corner of the field when it grows */
+/* The field of a messenger (Message Input): the send button stands in the bottom corner of the field when it grows */
 .bui-message .bui-field__action { align-self: flex-end; padding-top: 0; padding-bottom: 6px; }
 
-/* The text of the fields (TextInput, NumberInput, SelectInput, AutocompleteInput): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
+/* The text of the fields (Text Input, Number Input, Select Input, Autocomplete Input): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
    The text follows the size of the field (md 16, sm 14), or the tier of a ControlRow (a field of a row has the text of its buttons: 16, and 14 in the sm row), or the `text` of the field itself,
    which wins (as a Button keeps its own `text`). Change the text of the fields here and it changes in all of them. */
 .bui-field { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }

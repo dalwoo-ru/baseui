@@ -247,8 +247,8 @@ A person can finish what they came for, without guessing
 
 ### U8 The right control for the choice (should)
 
-- **Do:** Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, SelectInput for one of many, AutocompleteInput for a long or remote list, Dropdown for actions
-- **Don't:** use a SelectInput for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list
+- **Do:** Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Autocomplete Input for a long or remote list, Dropdown for actions
+- **Don't:** use a Select Input for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list
 - **Why:** The shape of the control tells people how many choices there are and when the choice takes effect
 - **Source:** Astryx guidelines (adapted); design critique: usability; needs a review
 - **Requests that lead here:** a dropdown for yes or no; a toggle in a form with a save button; radio buttons for twenty countries; a select with two options
@@ -391,7 +391,7 @@ The interface is made of the system, not next to it
 
 ### D2 Components, not lookalikes (must)
 
-- **Do:** Use the system component when there is one: Button, Text Input, SelectInput, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing
+- **Do:** Use the system component when there is one: Button, Text Input, Select Input, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing
 - **Don't:** restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there
 - **Why:** The system keeps behavior, states and accessibility together
 - **Source:** Design system: components; needs a review
@@ -602,7 +602,7 @@ It moves with care and fits the screen it is on
 The words of the system. A word means this and nothing else, in a request, in a prop and in a changelog.
 
 - **pressed**: the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill; not selected
-- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a SelectInput; not a highlight
+- **selected**: one choice out of a set: a Radio, an item of a Segmented Control, a row of a Select Input; not a highlight
 - **current**: the page or the step where the person is now (breadcrumbs, a step of a flow, the tab of a page)
 - **highlighted**: a row of a list that the pointer or the arrow keys are on now (`data-highlighted`): short-lived, it is not data; not pressed or selected
 - **active**: not used: it has meant pressed, selected, current and highlighted, so say which

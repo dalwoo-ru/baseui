@@ -131,7 +131,7 @@ describe('Dialog', () => {
   });
 });
 
-describe('SelectInput', () => {
+describe('Select Input', () => {
   const options = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }];
   test('picks an option', async () => {
     const onValueChange = vi.fn();
@@ -151,7 +151,7 @@ describe('SelectInput', () => {
   });
 });
 
-describe('TextInput', () => {
+describe('Text Input', () => {
   test('types and reports the value', async () => {
     const onChange = vi.fn();
     render(<TextInput label="Name" onChange={onChange} />);
@@ -166,7 +166,7 @@ describe('TextInput', () => {
   });
 });
 
-describe('OtpInput', () => {
+describe('OTP Input', () => {
   test('fills cells and completes', async () => {
     const onComplete = vi.fn();
     render(<OtpInput length={4} label="Code" onComplete={onComplete} />);
@@ -261,7 +261,7 @@ describe('ProgressBar', () => {
   });
 });
 
-describe('SearchInput', () => {
+describe('Search Input', () => {
   test('has no visible label (its name is the accessible name and the placeholder), the search icon and a clear button', () => {
     const { container } = render(<SearchInput defaultValue="abc" />);
     const field = container.querySelector('[data-slot="textinput"]');
@@ -275,13 +275,13 @@ describe('SearchInput', () => {
     expect(container.querySelector('svg')).toBeTruthy();
     expect(render(<SearchInput label="Find a game" placeholder="Search games, offers and sellers" />).container.querySelector('input').getAttribute('placeholder')).toBe('Search games, offers and sellers');
   });
-  test('TextInput has no search mode of its own any more', () => {
+  test('Text Input has no search mode of its own any more', () => {
     const { container } = render(<TextInput label="Name" type="search" />);
     expect(container.querySelector('[data-slot="textinput-label"]')?.textContent).toBe('Name');
   });
 });
 
-describe('MessageInput', () => {
+describe('Message Input', () => {
   const type = (area, text) => fireEvent.change(area, { target: { value: text } });
   test('with nothing to send the button stays active and puts the focus in the field, and Enter sends the text and clears the field', () => {
     const sent = [];
@@ -332,7 +332,7 @@ describe('the label and the placeholder are two things', () => {
     expect(none.querySelector('.bui-field__label, .bui-field__title')).toBeNull();
     expect(none.querySelector('input').getAttribute('aria-label')).toBe('Email');
   });
-  test('TextAreaInput is a field of its own: rows, resize and the same label and placeholder', () => {
+  test('Text Area Input is a field of its own: rows, resize and the same label and placeholder', () => {
     const { container } = render(<TextAreaInput label="Message" placeholder="How can we help?" minRows={4} resize="vertical" />);
     const area = container.querySelector('textarea');
     expect(area.getAttribute('rows')).toBe('4');
@@ -442,7 +442,7 @@ describe('Dialog: data-dialog-close', () => {
     expect(outer).not.toHaveBeenCalled();
   });
 });
-describe('SelectInput on a phone', () => {
+describe('Select Input on a phone', () => {
   test('a single choice closes the sheet by itself; a multiple one waits for Apply', async () => {
     const original = window.matchMedia;
     window.matchMedia = (q) => ({ matches: q.includes('767'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -542,7 +542,7 @@ describe('Card padding and Stack relation', () => {
     const row = render(<ButtonGroup><button>a</button></ButtonGroup>).container.firstChild;
     expect(row.hasAttribute('data-columns')).toBe(false);   // without columns nothing changes
   });
-  test('TextInput textSize sets the text size apart from the height', () => {
+  test('Text Input textSize sets the text size apart from the height', () => {
     const { container } = render(<TextInput label="Search" size="sm" textSize={16} />);
     const field = container.querySelector('[data-slot="textinput"]');
     expect(field.getAttribute('data-size')).toBe('sm');
@@ -608,7 +608,7 @@ describe('Dialog actions', () => {
   });
 });
 
-describe('TextInput clear button by default', () => {
+describe('Text Input clear button by default', () => {
   const has = (ui) => render(ui).container.querySelector('.bui-input__clear-btn') !== null;
   test('a text field has it', () => { expect(has(<TextInput label="Name" defaultValue="a" />)).toBe(true); });
   test('not with another action at the end, with several lines, read-only or with clearable off', () => {
@@ -680,7 +680,7 @@ describe('Hint (rule U10): a dialog where there is no hover, a tooltip with a mo
   });
 });
 
-describe('AutocompleteInput (rule M4): a sheet on a phone', () => {
+describe('Autocomplete Input (rule M4): a sheet on a phone', () => {
   test('on a phone the list opens in a dialog', async () => {
     const restore = media((q) => q.includes('767'));
     render(<AutocompleteInput label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);

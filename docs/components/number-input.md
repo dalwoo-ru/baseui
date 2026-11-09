@@ -11,7 +11,7 @@ A text input for numbers: a minus button first, the number in the middle, a plus
 
 **Don't**
 
-- Use it for free text that has numbers in it: use TextInput
+- Use it for free text that has numbers in it: use Text Input
 
 ## Props
 

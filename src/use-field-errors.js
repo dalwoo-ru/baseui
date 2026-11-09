@@ -11,7 +11,7 @@ import { useRef, useState } from './react.js';
  *   <form onSubmit={(e) => { e.preventDefault(); form.reveal(); if (!valid) return; … form.reset(); }}>
  *     <TextInput label="New password" value={v} {...form.field('next', { caption: 'At least 8 characters', onChange: set('next') })} />
  *
- * `field(name, { caption, onChange })` gives a TextInput (or any field that takes them) the `ref`, the `status`, the `caption` (the error while it is shown, otherwise `caption`)
+ * `field(name, { caption, onChange })` gives a Text Input (or any field that takes them) the `ref`, the `status`, the `caption` (the error while it is shown, otherwise `caption`)
  * and an `onChange` that hides the error (and calls yours). `shown(name)` says whether the error of a field is on screen.
  * `reveal()` also puts the focus on the first wrong field (in the order of the page), so the person can type at once and the keyboard of a phone is already there; its error stays
  * until the first character is typed.

@@ -4,7 +4,7 @@
 /** [term, what it is, what it is not]. `not` can be empty. */
 export const VOCABULARY = [
   ['pressed', 'the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill', 'selected'],
-  ['selected', 'one choice out of a set: a Radio, an item of a Segmented Control, a row of a SelectInput', 'a highlight'],
+  ['selected', 'one choice out of a set: a Radio, an item of a Segmented Control, a row of a Select Input', 'a highlight'],
   ['current', 'the page or the step where the person is now (breadcrumbs, a step of a flow, the tab of a page)', ''],
   ['highlighted', 'a row of a list that the pointer or the arrow keys are on now (`data-highlighted`): short-lived, it is not data', 'pressed or selected'],
   ['active', 'not used: it has meant pressed, selected, current and highlighted, so say which', ''],

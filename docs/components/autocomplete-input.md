@@ -1,6 +1,6 @@
 # Autocomplete Input
 
-A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
+A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
 
 A text field that suggests options as you type
 
@@ -13,7 +13,7 @@ A text field that suggests options as you type
 
 **Don't**
 
-- Use it for a short fixed list: use SelectInput
+- Use it for a short fixed list: use Select Input
 - Place several of them side by side without clear labels
 
 ## Props

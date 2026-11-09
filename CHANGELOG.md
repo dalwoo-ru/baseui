@@ -1,5 +1,9 @@
 # Changelog
 
+## Names in prose have spaces, names in code do not (shared)
+
+- In the descriptions (the docs, the comments, the rules, the usage notes, the tests' titles) the components are written with spaces: Select Input, Autocomplete Input, Text Area Input, Date Input, Text Input, Number Input, OTP Input, Search Input, Message Input. In the code (identifiers, imports, JSX tags, file names, the keys of a lookup) the names stay without spaces.
+
 ## The inputs: one family, one name (breaking: four components are renamed, no alias; shared)
 
 - **Renamed** (the file, the export, the story, the page, the registry item and every use): `Selector` → **`SelectInput`**, `Typeahead` → **`AutocompleteInput`**, `Textarea` → **`TextAreaInput`**, `DatePicker` → **`DateInput`**. The CSS classes (`bui-selector__*`, `bui-typeahead__*`, `bui-datepicker__*`) are internal and stay.

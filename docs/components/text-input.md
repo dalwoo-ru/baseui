@@ -1,6 +1,6 @@
 # Text Input
 
-A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput
+A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input
 
 A single-line text field with a floating label
 
@@ -17,7 +17,7 @@ A single-line text field with a floating label
 **Don't**
 
 - Use the placeholder in place of a label, or the label as a placeholder: they are two things
-- Use a single-line field for long text: use the TextAreaInput
+- Use a single-line field for long text: use the Text Area Input
 - Mark every field as required
 
 ## Props
@@ -43,7 +43,7 @@ A single-line text field with a floating label
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |
-| `type` | `string` | `'text'` | Input type; `password` adds the visibility toggle. A search is the SearchInput, a message the MessageInput |
+| `type` | `string` | `'text'` | Input type; `password` adds the visibility toggle. A search is the Search Input, a message the Message Input |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLInputElement>` | — | Ref to the input element itself |

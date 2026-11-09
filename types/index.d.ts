@@ -256,7 +256,7 @@ export interface AutocompleteInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
+/** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function AutocompleteInput(props: AutocompleteInputProps): ReactElement | null;
 
 export interface AvatarProps {
@@ -1378,7 +1378,7 @@ export interface DropdownProps {
    */
   panelClassName?: string;
   /**
-   * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; SelectInput and AutocompleteInput do it by themselves
+   * Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Select Input and Autocomplete Input do it by themselves
    * @default 'md'
    */
   size?: 'sm' | 'md';
@@ -1397,7 +1397,7 @@ export interface DropdownProps {
    */
   glass?: boolean;
   /**
-   * Below 768px the options open as a bottom sheet (the same as the list of a SelectInput), not as a menu over the page; false keeps the menu on a phone too
+   * Below 768px the options open as a bottom sheet (the same as the list of a Select Input), not as a menu over the page; false keeps the menu on a phone too
    * @default true
    */
   sheet?: boolean;
@@ -1405,7 +1405,7 @@ export interface DropdownProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers */
+/** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
 export interface FormProps {
@@ -1872,7 +1872,7 @@ export interface MessageInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line */
+/** The field of a messenger or a chat: a Text Area Input that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line */
 export function MessageInput(props: MessageInputProps): ReactElement | null;
 
 export interface NavbarProps {
@@ -2907,7 +2907,7 @@ export interface SelectInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, SelectInput, AutocompleteInput): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
+/** A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function SelectInput(props: SelectInputProps): ReactElement | null;
 
 export interface SkeletonProps {
@@ -3532,7 +3532,7 @@ export interface TextInputProps {
    */
   onChange?: (event: any) => void;
   /**
-   * Input type; `password` adds the visibility toggle. A search is the SearchInput, a message the MessageInput
+   * Input type; `password` adds the visibility toggle. A search is the Search Input, a message the Message Input
    * @default 'text'
    */
   type?: string;
@@ -3553,7 +3553,7 @@ export interface TextInputProps {
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
-/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput */
+/** A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input */
 export function TextInput(props: TextInputProps): ReactElement | null;
 
 export interface ToastProviderProps {

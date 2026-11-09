@@ -12,7 +12,7 @@ Selects a number in a range, or with `range` two numbers: a lower and an upper b
 
 **Don't**
 
-- Use it to enter an exact number: use NumberInput
+- Use it to enter an exact number: use Number Input
 - Give it so large a step that only a few positions exist: use SegmentedControl
 
 ## Props

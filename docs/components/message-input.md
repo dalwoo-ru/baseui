@@ -1,6 +1,6 @@
 # Message Input
 
-The field of a messenger or a chat: a TextAreaInput that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line
+The field of a messenger or a chat: a Text Area Input that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line
 
 The field of a messenger or a chat: it grows with the text, with a send button inside
 
@@ -14,7 +14,7 @@ The field of a messenger or a chat: it grows with the text, with a send button i
 **Don't**
 
 - Put a send button beside a Text Input: use this field
-- Use it for a form field that is not a message: use the TextAreaInput
+- Use it for a form field that is not a message: use the Text Area Input
 
 ## Props
 

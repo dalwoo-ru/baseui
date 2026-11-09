@@ -219,7 +219,7 @@ export const USAGE = {
     dont: ['Use it for an action that is not destructive: use Dialog', 'Signal danger by color alone: the label has to say it'],
   },
   Dropdown: {
-    do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a SelectInput does'],
+    do: ['Keep items short and about an action', 'Group related items in sections when there are many', 'Leave the sheet on a phone: below 768px the options open as a bottom sheet, as the list of a Select Input does'],
     dont: ['Use a menu for navigation', 'Put more than 10–12 items in one menu without sections'],
   },
   Accordion: {
@@ -238,7 +238,7 @@ export const USAGE = {
     ],
     dont: [
       'Use the placeholder in place of a label, or the label as a placeholder: they are two things',
-      'Use a single-line field for long text: use the TextAreaInput',
+      'Use a single-line field for long text: use the Text Area Input',
       'Mark every field as required',
     ],
   },
@@ -248,7 +248,7 @@ export const USAGE = {
   },
   MessageInput: {
     do: ['Use it for the field of a chat or a messenger: it grows with the text and has the send button inside', 'Let Enter send and Shift+Enter start a new line (the default)'],
-    dont: ['Put a send button beside a Text Input: use this field', 'Use it for a form field that is not a message: use the TextAreaInput'],
+    dont: ['Put a send button beside a Text Input: use this field', 'Use it for a form field that is not a message: use the Text Area Input'],
   },
   TextAreaInput: {
     do: ['Use it for text of several lines: a message, a review, a note', 'Give it a label like the Text Input, and `minRows` for the height people expect', 'Let it grow with its text (`resize="auto"`) and cap it with `maxRows`'],
@@ -264,12 +264,12 @@ export const USAGE = {
       'Use it for a menu of actions: use Dropdown',
       'Use it for two options: use SegmentedControl or Radio',
       'Use it for yes or no: use Switch or Checkbox',
-      'Put more than about 20 options in without sections: use AutocompleteInput',
+      'Put more than about 20 options in without sections: use Autocomplete Input',
     ],
   },
   AutocompleteInput: {
     do: ['Use it for long lists and remote search, with a placeholder that says what can be searched', 'Keep the typed text and the chosen value as separate things'],
-    dont: ['Use it for a short fixed list: use SelectInput', 'Place several of them side by side without clear labels'],
+    dont: ['Use it for a short fixed list: use Select Input', 'Place several of them side by side without clear labels'],
   },
   Switch: {
     do: ['Use it for a setting that applies at once, with no save', 'Give it a short label that names the setting'],
@@ -280,13 +280,13 @@ export const USAGE = {
     dont: ['Use one when only one choice is possible: use Radio'],
   },
   CheckboxGroup: {
-    do: ['Keep it to 3–7 options; beyond that use SelectInput with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
+    do: ['Keep it to 3–7 options; beyond that use Select Input with `multiple`', 'Give the group a label that says what the choices are: "Export formats", not "Options"'],
     dont: ['Use it when only one thing can be chosen: use RadioGroup'],
   },
   Radio: { do: ['Use it inside a RadioGroup with a clear label'], dont: ['Use it alone: a single radio cannot be turned off'] },
   RadioGroup: {
     do: ['Keep it to 2–7 options', 'Pre-select a sensible default', 'Use clear labels that differ at a glance'],
-    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use SelectInput', 'Lay out more than 4 options in a row'],
+    dont: ['Use it when several can be chosen: use CheckboxGroup', 'Use it for a long list: use Select Input', 'Lay out more than 4 options in a row'],
   },
   SegmentedControl: {
     do: ['Use it to switch between 2–5 views or modes where all options should stay visible', 'Give it a label'],
@@ -294,11 +294,11 @@ export const USAGE = {
   },
   Slider: {
     do: ['Give it a label', 'Show the value with its unit ("$50", "75%")', 'Use `range` to choose from and to'],
-    dont: ['Use it to enter an exact number: use NumberInput', 'Give it so large a step that only a few positions exist: use SegmentedControl'],
+    dont: ['Use it to enter an exact number: use Number Input', 'Give it so large a step that only a few positions exist: use SegmentedControl'],
   },
   NumberInput: {
     do: ['Set `min`, `max` and `step` to guide toward valid values', 'Show the unit'],
-    dont: ['Use it for free text that has numbers in it: use TextInput'],
+    dont: ['Use it for free text that has numbers in it: use Text Input'],
   },
   OtpInput: {
     do: ['Match the number of cells to the code that was sent', 'Show an error next to the cells when the code is wrong'],

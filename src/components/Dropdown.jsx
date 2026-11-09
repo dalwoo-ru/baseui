@@ -7,7 +7,7 @@ import { Floating, useAnchoredPosition, panelStyle, useDismiss } from '../floati
 import { DropdownItemContent, DropdownGroup, DropdownDivider, DropdownSelectAll, CheckMark, trackSelection, itemClass, isOption } from './dropdown-parts.jsx';
 
 /**
- * A menu of options that opens from any trigger. It is standalone: no field, no SelectInput. SelectInput and AutocompleteInput draw
+ * A menu of options that opens from any trigger. It is standalone: no field, no SelectInput. Select Input and Autocomplete Input draw
  * their lists with the same items, groups and dividers.
  */
 export function Dropdown({
@@ -33,7 +33,7 @@ export function Dropdown({
   ...rest
 }) {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
-  // below 768px the list is a bottom sheet, as the list of a SelectInput is (rule M4); `sheet={false}` keeps the menu over the page
+  // below 768px the list is a bottom sheet, as the list of a Select Input is (rule M4); `sheet={false}` keeps the menu over the page
   const sheet = useMediaQuery(SHEET_QUERY) && sheetAllowed;
   const [selected, setSelected] = useControllable(value, defaultValue ?? (multiple ? [] : null), onValueChange);
   const [active, setActive] = useState(-1);
@@ -180,7 +180,7 @@ export function Dropdown({
 }
 describe(
   Dropdown,
-  'A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a SelectInput is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: SelectInput and AutocompleteInput draw their lists with the same items, groups and dividers',
+  'A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers',
   {
     trigger: ['ReactElement | (props) => ReactElement', null, 'What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button'],
     options: [
@@ -202,7 +202,7 @@ describe(
     size: [
       "'sm' | 'md'",
       "'md'",
-      'Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; SelectInput and AutocompleteInput do it by themselves',
+      'Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Select Input and Autocomplete Input do it by themselves',
     ],
     label: ['string', null, 'Accessible name of the menu'],
     motion: [
@@ -211,6 +211,6 @@ describe(
       'Animation of opening and closing: off, basic (a quick fade), or enhanced (the menu grows from its trigger, and it plays out when it closes); by default the Animations setting of the theme',
     ],
     glass: ['boolean', 'theme', 'Translucent, blurred menu; true or false overrides the Glass setting of the theme'],
-    sheet: ['boolean', 'true', 'Below 768px the options open as a bottom sheet (the same as the list of a SelectInput), not as a menu over the page; false keeps the menu on a phone too'],
+    sheet: ['boolean', 'true', 'Below 768px the options open as a bottom sheet (the same as the list of a Select Input), not as a menu over the page; false keeps the menu on a phone too'],
   },
 );

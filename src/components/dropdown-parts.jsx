@@ -1,5 +1,5 @@
-// Dropdown parts shared by the standalone Dropdown, SelectInput and AutocompleteInput: the item markup, groups, dividers and the select-all row,
-// plus the adapter that draws them with the Base UI parts of a SelectInput or a Combobox. Specs follow the Figma "Menu" and "Menu Item".
+// Dropdown parts shared by the standalone Dropdown, Select Input and Autocomplete Input: the item markup, groups, dividers and the select-all row,
+// plus the adapter that draws them with the Base UI parts of a Select Input or a Combobox. Specs follow the Figma "Menu" and "Menu Item".
 import { Fragment, useMemo } from '../react.js';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 
@@ -66,7 +66,7 @@ export const DropdownSelectAll = ({ label, onClick }) => (
 );
 
 /**
- * A ref for the panel of any dropdown (standalone, SelectInput, AutocompleteInput): it keeps `data-was` on the items that were selected before the panel started closing,
+ * A ref for the panel of any dropdown (standalone, Select Input, Autocomplete Input): it keeps `data-was` on the items that were selected before the panel started closing,
  * so a menu that plays out after a choice does not show the new check mark on a fading panel (see the menu CSS).
  */
 export function trackSelection(panel) {
@@ -98,7 +98,7 @@ export function trackSelection(panel) {
 }
 
 /**
- * Draws the list of a SelectInput or an AutocompleteInput.
+ * Draws the list of a Select Input or an AutocompleteInput.
  * @param parts     Base UI parts of the host: `{ Portal, Positioner, Popup, List, Item, Indicator, ItemText?, Empty? }`.
  * @param size      `sm` or `md` (default): follows the size of the field it opens from.
  * @param mode      `select` renders the options as children (groups, dividers and select-all supported), `combobox` as a render function (filtered list and empty state).

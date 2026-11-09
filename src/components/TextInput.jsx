@@ -110,7 +110,7 @@ export function TextInput({
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, SelectInput, AutocompleteInput, TextAreaInput, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the TextAreaInput', {
+describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input', {
   variant: [
     "'filled' | 'standard'",
     "'filled'",
@@ -146,7 +146,7 @@ describe(TextInput, 'A single-line text field with a floating label, built on th
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],
   onChange: ['(event) => void', null, 'Called on every change'],
-  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle. A search is the SearchInput, a message the MessageInput'],
+  type: ['string', "'text'", 'Input type; `password` adds the visibility toggle. A search is the Search Input, a message the Message Input'],
   disabled: ['boolean', 'false', 'Disabled state'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)'],
   ref: ['Ref<HTMLInputElement>', null, 'Ref to the input element itself'],
