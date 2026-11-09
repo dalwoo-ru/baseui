@@ -1,13 +1,12 @@
 import { useState, useEffect } from '../../../src/react.js';
 import { Skeleton } from '../../../src/components/Skeleton.jsx';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
+import { ButtonGroup } from '../../../src/components/ButtonGroup.jsx';
 import { Breadcrumbs } from '../../../src/components/Breadcrumbs.jsx';
 import { Card } from '../../../src/components/Card.jsx';
 import { TokenGroup } from '../../../src/components/TokenGroup.jsx';
 import { Token } from '../../../src/components/Token.jsx';
-import { DateInput } from '../../../src/components/Calendar.jsx';
 import { CheckboxGroup } from '../../../src/components/CheckboxGroup.jsx';
-import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Avatar } from '../../../src/components/Avatar.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
@@ -23,13 +22,11 @@ import { PayBar } from './order.jsx';
 import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, badgeIcon, USP_ICONS, WishButton, CashbackTag, CASHBACK, cashbackOf, PaymentLogos, PAY_OFFER, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
+import { klarnaMonthly } from './details.jsx';
 
 const REGIONS = [{ value: 'eu', label: 'EU' }, { value: 'us', label: 'US' }];
-const LOOT = [{ value: 'group', label: 'Group loot' }, { value: 'personal', label: 'Personal loot' }, { value: 'master', label: 'Master loot' }];
 // the way it is played: the price of a way is a share of the price of the offer
 const MODES = [{ value: 'self', label: 'Self-play', k: 1 }, { value: 'piloted', label: 'Piloted', k: 1 }, { value: 'remote', label: 'Remote', k: 1.05, note: '+5%' }];
-const DAYS = [{ value: 'today', label: 'Today' }, { value: 'tomorrow', label: 'Tomorrow' }];
-const TIMES = ['22:30', '22:45', '23:00', '23:30', '23:45'].map((v) => ({ value: v, label: v }));
 const EXTRAS = [{ value: 'grotto', label: 'Add Tidebound Grotto at 30% OFF', price: 10.95, was: 15.64 }, { value: 'kithix', label: "Add Kith'ix", price: 11.17 }];
 const TRUST = [
   ['UserCheck01', 'ID-verified pros', 'Every player passes our selection and checks'],
@@ -65,12 +62,8 @@ export function Offer({ id }) {
   const addedToCart = useAddedToCart();
   const offer = offerOf(id);
   const [region, setRegion] = useState('eu');
-  const [loot, setLoot] = useState('group');
   const [mode, setMode] = useState('self');
   const [bosses, setBosses] = useState('all');
-  const [day, setDay] = useState('today');
-  const [date, setDate] = useState(null);
-  const [time, setTime] = useState('22:30');
   const [extras, setExtras] = useState([]);
   const mobile = useMedia('(max-width: 767px)');
   const [reviewsShown, setReviewsShown] = useState(4);
@@ -87,10 +80,11 @@ export function Offer({ id }) {
   const sale = saleOf(offer);
   const unit = +(offer.price * bossK * MODES.find((m) => m.value === mode).k + extra).toFixed(2);
   const service = SERVICES.find((s) => s.id === offer.service) || { id: offer.service, label: 'Services' };
-  const add = () => {
-    store.add({ key: `${offer.id}-${mode}-${bosses}-${extras.join()}`, id: offer.id, image: offer.image, eta: offer.eta, title: offer.title, sub: `${MODES.find((m) => m.value === mode).label}, ${BOSSES.find((d) => d.value === bosses).label}${extras.length ? `, ${extras.length} extras` : ''}`, price: unit, qty: 1 });
-    addedToCart();
-  };
+  const line = () => ({ key: `${offer.id}-${mode}-${bosses}-${extras.join()}`, id: offer.id, image: offer.image, eta: offer.eta, title: offer.title, sub: `${MODES.find((m) => m.value === mode).label}, ${BOSSES.find((d) => d.value === bosses).label}${extras.length ? `, ${extras.length} extras` : ''}`, price: unit, qty: 1 });
+  // "Add to cart" keeps shopping (the mini-cart opens); "Buy now" goes on to the second step, the details of the order, and then to the payment (Klarna arrives chosen)
+  const add = () => { store.add(line()); addedToCart(); };
+  const buy = (method) => { store.add(line()); store.setDetails({ method: method || null }); go('/checkout/details'); };
+  const monthly = klarnaMonthly(unit);
   // all the other offers, closest first (the listing shows whole rows and goes on as it is scrolled): the same service first, then the other offers of the game, then the most sold ones of the other games
   const others = OFFERS.filter((o) => o.id !== offer.id);
   const rank = (o) => (o.service === offer.service ? 0 : o.game === offer.game ? 1 : 2);
@@ -139,7 +133,11 @@ export function Offer({ id }) {
           <li><Icon name="Clock" size={20} /><span><b>3 hours 15 minutes</b> order completion</span></li>
         </ul>
         <div className="og-stack">
-          <Button variant={mobile ? 'secondary' : 'primary'} size="lg" width="100%" label="Add to cart" icon={<Icon name="ShoppingCart01" size={24} />} onClick={add} />
+          <ButtonGroup className="og-buy" label="Buy">
+            <Button variant="primary" size="lg" label="Buy now" onClick={() => buy()} data-test-id="offer-buy" />
+            <IconButton variant="secondary" size="lg" label="Add to cart" icon={<Icon name="ShoppingCart01" size={24} />} onClick={add} data-test-id="offer-add" />
+          </ButtonGroup>
+          {monthly && <Button variant="secondary" size="lg" width="100%" label={`Pay with Klarna · ${money(monthly)}/mo`} onClick={() => buy('klarna')} data-test-id="offer-klarna" />}
           <div className="og-offer-pay"><PaymentLogos items={PAY_OFFER} /></div>
           <p className="og-guarantee" data-test-id="offer-guarantee"><Icon name="ShieldTick" size={20} />100% moneyback guarantee</p>
         </div>
@@ -183,18 +181,9 @@ export function Offer({ id }) {
             <Card variant="surface" padding={5} style={CARD_X}>
               <div className="og-stack og-stack--lg og-offerform">
                 <TokenGroup title="Region" options={REGIONS} value={[region]} onValueChange={(v) => v[0] && setRegion(v[0])} />
-                <SelectInput label="Loot options" labelPlacement="outside" placeholder="Choose" options={LOOT} value={loot} onValueChange={setLoot} />
                 <TokenGroup title="Number of bosses" options={BOSSES.map((d) => ({ value: d.value, label: <>{d.label} <span className="og-pill__price">{money(offer.price * d.k)}</span></> }))} value={[bosses]} onValueChange={(v) => v[0] && setBosses(v[0])} />
                 <TokenGroup title="Boost method" options={MODES.map((m) => ({ value: m.value, label: <>{m.label}{m.note && <> <span className="og-pill__price">{m.note}</span></>}</> }))} value={[mode]} onValueChange={(v) => v[0] && setMode(v[0])} />
                 <CheckboxGroup title="Additional options" value={extras} onValueChange={setExtras} options={EXTRAS.map((e) => ({ value: e.value, label: <span className="og-extra"><span>{e.label}</span>{e.was ? <span className="og-extra__price"><s>{money(e.was)}</s> <b>{money(e.price)}</b></span> : <span className="og-extra__price">{`+${money(e.price)}`}</span>}</span> }))} />
-                <div className="og-stack og-stack--tight" data-test-id="offer-slot">
-                  <TokenGroup title={<span className="og-slottitle">Select raid slot<span className="og-slottitle__note">8 spots left in this run</span></span>}>
-                    {DAYS.map((d) => <Token key={d.value} pressed={!date && day === d.value} onPressedChange={() => { setDay(d.value); setDate(null); }}>{d.label}</Token>)}
-                    <DateInput appearance="token" label="Choose date" value={date} onValueChange={setDate} />
-                  </TokenGroup>
-                  <TokenGroup options={TIMES} value={[time]} onValueChange={(v) => v[0] && setTime(v[0])} />
-                </div>
-                <div className="og-slothelp"><p className="og-text">Can't find a time that works for you? Send us a message and we'll find one that does</p><Button variant="primary" size="sm" label="Chat" /></div>
               </div>
             </Card>
             {mobile && aside}
@@ -288,7 +277,7 @@ export function Offer({ id }) {
           </div>
         </Section>
       )}
-      {mobile && <PayBar above amount={unit} was={sale ? wasPrice(unit, sale.percent) : undefined} action="Add to cart" onClick={add} />}
+      {mobile && <PayBar above amount={unit} was={sale ? wasPrice(unit, sale.percent) : undefined} action="Buy now" onClick={() => buy()} extra={<IconButton variant="secondary" size="lg" label="Add to cart" icon={<Icon name="ShoppingCart01" size={24} />} onClick={add} />} />}
     </Page>
   );
 }

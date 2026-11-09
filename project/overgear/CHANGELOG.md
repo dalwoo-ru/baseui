@@ -2,6 +2,12 @@
 
 The changes of this project, newest first. The changes of baseui itself are in the `CHANGELOG.md` of the repository root; where a change here needed a change of baseui, the entry says so.
 
+## The purchase in three steps: Buy now, the details, the payment
+
+- The offer has **Buy now** as its primary button and the cart as a small icon button beside it (a phone: in the pay bar, `PayBar` takes an optional `extra`). The offer keeps the options that change the price or already have a value (region, bosses, method, additional options); the loot rule, the raid slot and the note moved to the next step
+- A new second step, **Order details** (`/checkout/details`, `example/details.jsx`): the character (required) and Discord, the loot, the slot, a note for the booster. The cart and the mini-cart lead to it too, and the answers go into the orders. `CheckoutFrame` (the slim bar, the title and the foot of the checkout) is shared by both steps
+- From $60 an offer has **Pay with Klarna · $X/mo** (six monthly parts): it goes through the details step and the payment opens with Klarna chosen
+
 ## Offer on a phone: a tighter row, a back toggle like the others
 
 - The back button of the row is a `Token` of the same size as the categories (it was an icon button of another shape and fill). The row is closer to the bar over it (4px) and to the title under it (12px, was 24).

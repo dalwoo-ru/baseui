@@ -8,7 +8,7 @@ import { seedLog, refillEntry, bonusEntry, giftEntry } from './transactions-core
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
-const initial = () => ({ cart: [], wishlist: ['venomous-abyss-heroic', 'power-leveling'], orders: seedOrders(Date.now()), user: null, temp: null, discord: false, pending: null, promo: '', wallet: WALLET_START });
+const initial = () => ({ cart: [], wishlist: ['venomous-abyss-heroic', 'power-leveling'], orders: seedOrders(Date.now()), user: null, temp: null, discord: false, pending: null, promo: '', details: null, wallet: WALLET_START });
 
 /** The shop of this browser: the cart, the wishlist, the orders and the account. It lives in localStorage; nothing leaves the device. */
 export function StoreProvider({ children }) {
@@ -42,12 +42,14 @@ export function StoreProvider({ children }) {
       setQty: (key, qty) => patch((s) => ({ cart: qty < 1 ? s.cart.filter((i) => i.key !== key) : s.cart.map((i) => (i.key === key ? { ...i, qty } : i)) })),
       remove: (key) => patch((s) => ({ cart: s.cart.filter((i) => i.key !== key) })),
       setPromo: (promo) => patch(() => ({ promo })),
+      // the second step of the purchase: what the booster needs to know about the order (the character, the loot, the slot, the contact), and the method chosen on the offer
+      setDetails: (change) => patch((s) => ({ details: { ...(s.details || {}), ...change } })),
       toggleWish: (id) => patch((s) => ({ wishlist: s.wishlist.includes(id) ? s.wishlist.filter((x) => x !== id) : [...s.wishlist, id] })),
       login: (user) => patch(() => ({ user })),
       logout: () => patch(() => ({ user: null })),
       // a payment makes the orders (see ordersFromCart); a buyer who is not signed in becomes a temporary (guest) account: it has the page of each of its orders but no history
       placeOrders: (orders, info) => {
-        patch((s) => ({ orders: [...orders, ...(s.orders || [])], cart: [], promo: '', temp: s.user ? s.temp : { email: info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (info?.cashback ?? 0) - (info?.coinsSpent ?? 0)) }));
+        patch((s) => ({ orders: [...orders, ...(s.orders || [])], cart: [], promo: '', details: null, temp: s.user ? s.temp : { email: info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (info?.cashback ?? 0) - (info?.coinsSpent ?? 0)) }));
         return orders;
       },
       updateOrder: (link, change) => patch((s) => ({ orders: s.orders.map((o) => (o.link === link ? (typeof change === 'function' ? change(o) : { ...o, ...change }) : o)) })),
@@ -57,7 +59,7 @@ export function StoreProvider({ children }) {
       joinDiscord: () => patch((s) => { const { subs, reward } = withSubscription(s.subs, 'discord', true); return { subs, discord: true, wallet: reward ? withCoins(s.wallet || WALLET_START, reward) : s.wallet, ...(reward ? { txlog: [...(s.txlog || seedLog(Date.now())), giftEntry(reward, Date.now(), 'Reward for the Discord notifications')] } : {}) }; }),
       // a payment that waits for its provider: the orders it will make once it settles
       setPending: (pending) => patch(() => ({ pending })),
-      settlePending: () => patch((s) => (s.pending ? { orders: [...s.pending.orders, ...(s.orders || [])], cart: [], promo: '', pending: null, temp: s.user ? s.temp : { email: s.pending.info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (s.pending.info?.cashback ?? 0) - (s.pending.info?.coinsSpent ?? 0)) } : {})),
+      settlePending: () => patch((s) => (s.pending ? { orders: [...s.pending.orders, ...(s.orders || [])], cart: [], promo: '', details: null, pending: null, temp: s.user ? s.temp : { email: s.pending.info?.email || '' }, wallet: withCoins(s.wallet || WALLET_START, (s.pending.info?.cashback ?? 0) - (s.pending.info?.coinsSpent ?? 0)) } : {})),
       reset: () => setState(initial()),
     };
   }, [state, patch, setState]);

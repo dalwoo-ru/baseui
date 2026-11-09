@@ -13,6 +13,7 @@ import { Offers, Game, Gold, SearchResults } from './games.jsx';
 import { Catalog, CatalogDesktop, CatalogGame, CatalogGroup, CatalogBar } from './catalog.jsx';
 import { Offer } from './offer.jsx';
 import { Cart, CartDrawer, Checkout } from './cart.jsx';
+import { Details } from './details.jsx';
 import { Orders, OrdersBar } from './orders.jsx';
 import { OrderPage } from './order-page.jsx';
 import { RankPage } from './rank.jsx';
@@ -39,7 +40,7 @@ function Body({ route, onLogin, mobile }) {
   if (first === 'search') return <SearchResults q={route.query.q} />;
   if (first === 'offer') return <Offer id={second} />;
   if (first === 'cart') return <Cart />;
-  if (first === 'checkout') return second === 'result' ? <CheckoutResult result={third} orderLink={route.query.orderLink} transaction={route.query.transaction} /> : <Checkout />;
+  if (first === 'checkout') return second === 'result' ? <CheckoutResult result={third} orderLink={route.query.orderLink} transaction={route.query.transaction} /> : second === 'details' ? <Details /> : <Checkout />;
   if (first === 'rank') return <RankPage onLogin={onLogin} />;
   if (first === 'wallet') return second === 'history' ? <TransactionsPage onLogin={onLogin} /> : second === 'bonuses' ? <BonusesPage onLogin={onLogin} /> : <WalletPage onLogin={onLogin} />;
   if (first === 'orders') return <Orders onLogin={onLogin} demo={route.query.demo} />;

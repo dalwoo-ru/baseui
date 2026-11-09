@@ -21,22 +21,25 @@ function useRoom(ref, on) {
 }
 
 /** The bar that is pinned to the bottom of the screen of a phone: what is to pay and the button that pays. `above` lifts it over the bottom bar of the tabs (the cart); the checkout has none. `inline`: the foot of a panel, not pinned. */
-export function PayBar({ amount, was, action, onClick, above, inline = false }) {
+export function PayBar({ amount, was, action, onClick, extra, above, inline = false }) {
   const ref = useRef(null);
   useRoom(ref, !inline);
   return (
     <div ref={ref} className={inline ? 'og-paybar og-paybar--inline' : 'og-paybar'} data-pinned={inline ? undefined : ''} data-above={!inline && above ? '' : undefined} style={inline ? undefined : { '--og-paybar-bottom': above ? 'var(--og-bottom)' : '0px' }}>
-      <PayBarContent amount={amount} was={was} action={action} onClick={onClick} />
+      <PayBarContent amount={amount} was={was} action={action} onClick={onClick} extra={extra} />
     </div>
   );
 }
 
 /** What is in the pay bar: the price with the bonus tag next to it, then the button. The footer of the dialog of the mini-cart on a phone holds it as well. */
-export function PayBarContent({ amount, was, action, onClick }) {
+export function PayBarContent({ amount, was, action, onClick, extra }) {
   return (
     <div className="og-paybar__in">
       <p className="og-paybar__sum"><span className="og-paybar__amount">{money(amount)}</span>{was > amount && <s className="bui-strike og-paybar__was">{money(was)}</s>}<CashbackTag size="lg" label={`+${cashbackOf(amount)}`} /></p>
-      <Button variant="primary" size="lg" textSize={16} label={action} onClick={onClick} />
+      <div className="og-paybar__act">
+        <Button variant="primary" size="lg" textSize={16} label={action} onClick={onClick} />
+        {extra}
+      </div>
     </div>
   );
 }

@@ -19,6 +19,9 @@ import { deliveryFor } from './order-seed.js';
 import { Page, PaymentLogos, PAY_BADGES, cashbackOf } from './ui.jsx';
 import { useStore } from './store.jsx';
 
+// the way to pay starts with the details of the order (the second step), then the payment
+const toCheckout = () => go('/checkout/details');
+
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 
 const EmptyCart = ({ onBrowse }) => (
@@ -29,7 +32,7 @@ const EmptyCart = ({ onBrowse }) => (
 export function CartDrawer({ open, onClose }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
-  const checkout = () => { onClose(); go('/checkout'); };
+  const checkout = () => { onClose(); toCheckout(); };
   const [shown, closing] = usePresence(open, 280);   // the panel stays mounted while it slides out
   useEffect(() => {
     if (!open || mobile) return undefined;
@@ -80,10 +83,10 @@ export function Cart() {
         <OrderHead title="Shopping Cart" count={store.count} />
         <div className="og-co og-co--cart">
           <ItemLines />
-          <div className="og-stack og-sticky"><OrderSummary label="Subtotal" amount={store.total} action="Secure checkout" onAction={() => go('/checkout')} pinned={mobile} /></div>
+          <div className="og-stack og-sticky"><OrderSummary label="Subtotal" amount={store.total} action="Secure checkout" onAction={toCheckout} pinned={mobile} /></div>
         </div>
       </div>
-      {mobile && <PayBar above amount={store.total} was={store.saved > 0 ? store.total + store.saved : undefined} action="Secure checkout" onClick={() => go('/checkout')} />}
+      {mobile && <PayBar above amount={store.total} was={store.saved > 0 ? store.total + store.saved : undefined} action="Secure checkout" onClick={toCheckout} />}
     </Page>
   );
 }
@@ -129,14 +132,45 @@ function MethodTiles({ value, onChange, methods, extra, open }) {
   );
 }
 
+/** The frame of the checkout steps (the details and the payment): a slim top bar of its own (back, logo, support) and no footer of the shop; the title with the count, then the step. */
+export function CheckoutFrame({ title = 'Secure Checkout', counted = true, children }) {
+  const store = useStore();
+  const mobile = useMedia('(max-width: 767px)');
+  const support = useSupportAction();
+  const scrolled = useTitleUnderBar('.og-order__title');   // the bar shows the title only once the heading of the page has scrolled under it
+  return (
+    <div className="og-checkout">
+      {mobile ? (
+        <Navbar title={title} titleVisible={scrolled} onBack={() => window.history.back()} actions={[support]} />
+      ) : (
+        <>
+          <div className="og-wrap og-checkout__top">
+            <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} />
+            <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
+            <SupportButton />
+          </div>
+          <Divider />
+        </>
+      )}
+      <div className="og-wrap og-checkout__main">
+        <OrderHead title={title} count={counted && store.cart.length ? store.count : 0} className="og-checkout__head" />
+        {children}
+      </div>
+      <div className="og-checkout__foot">
+        <div className="og-wrap og-row og-row--between">
+          <p className="og-caption og-caption--dim">This payment will show on your account as OVERGEAR LIMITED. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
+          <PaymentLogos items={PAY_BADGES} label="Security badges" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Checkout() {
   const store = useStore();
-  const [method, setMethod] = useState('card');
+  const [method, setMethod] = useState(store.details?.method || 'card');   // Klarna from the offer arrives chosen
   const [more, setMore] = useState(false)
-  const support = useSupportAction();
   const [useCoins, setUseCoins] = useState(false);   // pay with the OG Coins of the wallet
-  const scrolled = useTitleUnderBar('.og-order__title');   // the bar shows the title only once the heading of the page has scrolled under it
-
   const [email, setEmail] = useState(store.user?.email || '');
   const mobile = useMedia('(max-width: 767px)');
   const fee = [...METHODS, ...MORE_METHODS].find((m) => m.id === method)?.fee ?? 0;
@@ -151,7 +185,7 @@ export function Checkout() {
     const outcome = outcomeOf(method);
     const info = { email: store.user?.email || email, cashback: +cashbackOf(amount), coinsSpent: coins };
     if (outcome === 'error') { go('/checkout/result/error'); return; }
-    const orders = ordersFromCart(store.cart, { now: Date.now(), seed: Math.floor(Math.random() * 1e6), method, fee, discountRate: store.subtotal ? (store.discount + coins) / store.subtotal : 0, email: info.email, delivery: (line) => deliveryFor(/gold/i.test(line.title) ? 'currency' : 'service') });
+    const orders = ordersFromCart(store.cart, { now: Date.now(), seed: Math.floor(Math.random() * 1e6), method, fee, discountRate: store.subtotal ? (store.discount + coins) / store.subtotal : 0, email: info.email, delivery: (line) => deliveryFor(/gold/i.test(line.title) ? 'currency' : 'service') }).map((o) => (store.details ? { ...o, details: store.details } : o));
     const next = (orders.length === 1 ? `?orderLink=${orders[0].link}` : '');
     if (outcome === 'check') {
       const id = `tx${Date.now()}`;
@@ -163,49 +197,28 @@ export function Checkout() {
     go(`/checkout/result/success${next}`);
   };
   return (
-    <div className="og-checkout">
-      {mobile ? (
-        <Navbar title="Secure Checkout" titleVisible={scrolled} onBack={() => window.history.back()} actions={[support]} />
+    <CheckoutFrame>
+      {!store.cart.length ? (
+        <Page><Status status="neutral" title="Nothing to pay for" description="Your cart is empty" actionLabel="Browse games" onAction={() => go('/catalog')} /></Page>
       ) : (
-        <>
-          <div className="og-wrap og-checkout__top">
-            <IconButton variant="secondary" size="sm" label="Back" icon={<Icon name="ArrowLeft" size={20} />} onClick={() => window.history.back()} />
-            <a className="og-checkout__logo" href={href('/')} aria-label="Overgear"><img src={LOGO_FULL} alt="" width="145" height="32" /></a>
-            <SupportButton />
-          </div>
-          <Divider />
-        </>
-      )}
-      <div className="og-wrap og-checkout__main">
-        <OrderHead title="Secure Checkout" count={store.cart.length ? store.count : 0} className="og-checkout__head" />
-        {!store.cart.length ? (
-          <Page><Status status="neutral" title="Nothing to pay for" description="Your cart is empty" actionLabel="Browse games" onAction={() => go('/catalog')} /></Page>
-        ) : (
-          <div className="og-co">
-            <div className="og-stack og-stack--xl og-co__main">
-              <div className="og-stack">
-                <ItemLines />
-                {!store.user && <TextInput label="Email" type="email" value={email} {...form.field('email', { caption: 'The receipt and the order chat link come here', onChange: (e) => setEmail(e.target.value) })} />}
-              </div>
-              <div className="og-stack og-co__pay">
-                <h2 className="og-h2">Payment method</h2>
-                <MethodTiles value={method} onChange={setMethod} methods={METHODS} extra={MORE_METHODS} open={more} />
-                <Button variant="secondary" width="100%" label={more ? 'Less' : 'More'} endContent={<Icon name={more ? 'ArrowUp' : 'ArrowDown'} size={20} />} aria-expanded={more} aria-controls="og-more-methods" onClick={() => setMore((v) => !v)} />
-              </div>
+        <div className="og-co">
+          <div className="og-stack og-stack--xl og-co__main">
+            <div className="og-stack">
+              <ItemLines />
+              {!store.user && <TextInput label="Email" type="email" value={email} {...form.field('email', { caption: 'The receipt and the order chat link come here', onChange: (e) => setEmail(e.target.value) })} />}
             </div>
-            <div className="og-stack og-sticky">
-              <OrderSummary fee={fee} amount={amount} action="Pay" onAction={pay} pinned={mobile} terms coins={coins} onCoins={setUseCoins} />
+            <div className="og-stack og-co__pay">
+              <h2 className="og-h2">Payment method</h2>
+              <MethodTiles value={method} onChange={setMethod} methods={METHODS} extra={MORE_METHODS} open={more} />
+              <Button variant="secondary" width="100%" label={more ? 'Less' : 'More'} endContent={<Icon name={more ? 'ArrowUp' : 'ArrowDown'} size={20} />} aria-expanded={more} aria-controls="og-more-methods" onClick={() => setMore((v) => !v)} />
             </div>
           </div>
-        )}
-        {mobile && !!store.cart.length && <PayBar amount={amount} was={store.saved > 0 ? amount + store.saved : undefined} action="Pay" onClick={pay} />}
-      </div>
-      <div className="og-checkout__foot">
-        <div className="og-wrap og-row og-row--between">
-          <p className="og-caption og-caption--dim">This payment will show on your account as OVERGEAR LIMITED. Diagorou 4, Kermia Building, 3rd floor, Nicosia, Cyprus. Reg. number: HE395043</p>
-          <PaymentLogos items={PAY_BADGES} label="Security badges" />
+          <div className="og-stack og-sticky">
+            <OrderSummary fee={fee} amount={amount} action="Pay" onAction={pay} pinned={mobile} terms coins={coins} onCoins={setUseCoins} />
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+      {mobile && !!store.cart.length && <PayBar amount={amount} was={store.saved > 0 ? amount + store.saved : undefined} action="Pay" onClick={pay} />}
+    </CheckoutFrame>
   );
 }

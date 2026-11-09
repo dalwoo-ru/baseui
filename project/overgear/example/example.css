@@ -736,3 +736,8 @@ a { color: inherit; }
 .og-sale > s, .og-sale__save { font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }   /* the old price and the saving are one size */
 .og-line__was { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-line__pricebox { display: flex; flex-direction: column; align-items: flex-end; }
+
+/* the purchase: "Buy now" fills the row, the cart is a small icon button beside it */
+.og-buy { flex-wrap: nowrap; }
+.og-buy > :first-child { flex: 1; min-width: 0; }
+.og-buy [data-slot='icon-button'] { flex: none; }
