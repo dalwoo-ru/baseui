@@ -205,7 +205,7 @@ export function ServiceMonitoringDashboard() {
         {services.map((s) => (
           <Card variant="surface" key={s.name} padding={4}>
             <Stack gap={2}>
-              <Stack direction="row" justify="space-between" align="center"><span className="tpl-h2">{s.name}</span><Badge variant={STATUS_TONE[s.status]} label={s.status === 'Active' ? 'Operational' : 'Degraded'} /></Stack>
+              <Stack direction="row" justify="between" align="center"><span className="tpl-h2">{s.name}</span><Badge variant={STATUS_TONE[s.status]} label={s.status === 'Active' ? 'Operational' : 'Degraded'} /></Stack>
               <span className="tpl-meta">{`Uptime ${s.uptime}`}</span>
               <Spark data={spark(s.latency % 7 + 2)} />
               <span className="tpl-meta">{`${s.latency} ms median`}</span>

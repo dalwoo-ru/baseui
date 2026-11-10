@@ -25,12 +25,12 @@ export function KanbanBoard() {
       <div className="tpl-kanban">
         {COLUMNS.map((c) => (
           <Stack key={c.id} gap={3}>
-            <Stack direction="row" justify="space-between" align="center"><h2 className="tpl-h2">{c.title}</h2><Badge type="counter" variant="secondary" label={c.cards.length} /></Stack>
+            <Stack direction="row" justify="between" align="center"><h2 className="tpl-h2">{c.title}</h2><Badge type="counter" variant="secondary" label={c.cards.length} /></Stack>
             {c.cards.map((card) => (
               <Card variant="surface" key={card.t} padding={4}>
                 <Stack gap={3}>
                   <span className="tpl-text">{card.t}</span>
-                  <Stack direction="row" justify="space-between" align="center"><Badge variant="secondary" label={card.tag} /><AvatarGroup size="sm">{card.who.map((n) => <Avatar key={n} alt={n} size="sm" />)}</AvatarGroup></Stack>
+                  <Stack direction="row" justify="between" align="center"><Badge variant="secondary" label={card.tag} /><AvatarGroup size="sm">{card.who.map((n) => <Avatar key={n} alt={n} size="sm" />)}</AvatarGroup></Stack>
                 </Stack>
               </Card>
             ))}

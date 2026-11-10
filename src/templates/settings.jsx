@@ -47,7 +47,7 @@ export function SettingsForm() {
       <Panel title="Profile"><Profile /></Panel>
       <Panel title="Notifications"><Notifications /></Panel>
       <Panel title="Appearance"><Appearance /></Panel>
-      <Card variant="surface" padding={4}><Stack direction="row" gap={2} justify="flex-end"><Button label="Discard" variant="secondary" /><Button variant="primary" label="Save changes" /></Stack></Card>
+      <Card variant="surface" padding={4}><Stack direction="row" gap={2} justify="end"><Button label="Discard" variant="secondary" /><Button variant="primary" label="Save changes" /></Stack></Card>
     </Page>
   );
 }

@@ -55,11 +55,12 @@ else if (tier >= 1) commands.push(`npx vitest run ${[...new Set(files.map((f) =>
 else if (changedTests.length) commands.push(`npx vitest run ${changedTests.join(' ')}`);
 if (full || tier >= 3) commands.push('npm run build');
 if (code || full) commands.push('npm run typecheck');
+if (code || full) commands.push('npm run lint');   // the sources read as text: raw values, native controls, unknown classes (a second)
 if (chosen.length) commands.push(`node tools/check/all.mjs ${chosen.length === 1 ? `${chosen[0].name},${chosen[0].name}` : chosen.map((c) => c.name).join(',')}`);
 
 // about how long: the unit tests, the build and the types, then the checks, three at a time (the longest one is the floor)
 const browser = chosen.length ? Math.max(Math.max(...chosen.map((c) => c.cost)), chosen.reduce((n, c) => n + c.cost, 0) / 2.2) : 0;
-const seconds = (full || tier >= 3 ? 20 + 6 : tier >= 1 ? 7 : changedTests.length ? 5 : 0) + (code || full ? 4 : 0) + browser;
+const seconds = (full || tier >= 3 ? 20 + 6 : tier >= 1 ? 7 : changedTests.length ? 5 : 0) + (code || full ? 11 : 0) + browser;
 const label = full ? 'everything' : tier === 0 ? (code ? 'a test or a check' : 'text only') : tier === 1 ? 'a page of a project' : tier === 2 ? 'a shared part of a project' : 'baseui itself';
 console.log(`Changed files: ${files.length}. Tier T${tier} (${label}).`);
 if (!commands.length) console.log('Nothing to run.');

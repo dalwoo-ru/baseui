@@ -1,0 +1,267 @@
+// The lint of the sources: what a page must not write, found by reading the file (no browser, milliseconds), with what to write instead.
+// It holds the part of the constitution that is a fact of the source, which the audit of the rendered page sees late or not at all: a color or a gap written by hand (D1),
+// a native control where the system has a component (D2), a negative margin (H8), a third font weight (H9), a placeholder beside a label, a class that no stylesheet defines,
+// a component of the system restyled from the CSS of a project. A finding says the rule, the place and the replacement, so the one who wrote it can fix it without a look.
+//
+// It reads the code that uses the system (the pages and the CSS of the projects, the templates), never the system itself.
+// What was there before the lint is its baseline (lint-baseline.json beside the code): a known finding does not fail, a new one does, and the baseline only shrinks.
+// A finding that is right for its place is kept with a comment on its line or on the line above, with the reason: `lint-ok <id>: <why>`.
+import ts from 'typescript';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { root, projects } from './projects.mjs';
+
+/** The findings: the rule of the constitution each one holds, and what to write instead. */
+export const LINT = {
+  'raw-color': { rule: 'D1', fix: 'Take the token of its job: a text `var(--bui-text-and-icon-primary|secondary|accent)`, a background `var(--bui-background-primary|secondary|tertiary|accent)`, a border `var(--bui-border-primary)`, a status `var(--bui-extensions-…)`; the list is docs/foundations/color.md' },
+  'raw-size': { rule: 'D1', fix: 'Take it from the scale' },
+  'negative-margin': { rule: 'H8', fix: 'Put the block in the group it belongs to (`Stack relation`, `Group`) instead of pulling it; a row that must reach the edges of the screen is a `Bleed`' },
+  'font-weight': { rule: 'H9', fix: 'Take bold (`var(--bui-font-weight-bold)`) for what leads or regular for the rest; semi-bold comes only from the components that carry it' },
+  'custom-radius': { rule: 'D4', fix: 'Take a radius of the named scale (`var(--bui-radius-sm…4xl|full)`). A custom radius is for concentric corners (the outer radius minus the padding) or when the person asks for it: then say so in the comment' },
+  'native-control': { rule: 'D2', fix: 'Use the component of the system' },
+  'placeholder-with-label': { rule: 'A6', fix: 'Remove `placeholder`: with a label on, a field has none unless the person asks for it (and never an example of an email). If the person asked, say so in the comment' },
+  'unlabelled-field': { rule: 'A6', fix: 'A field with no visible label has its placeholder as its only hint: give it a `placeholder`, and a `label` for a screen reader' },
+  'button-label': { rule: 'C1', fix: 'Start the label with a verb and name the outcome: "Save changes", "Create account", "Pay $89"' },
+  'search-field': { rule: 'D14', fix: 'A search is a `SearchInput` (no visible label, the search icon, the clear button), not a Text Input' },
+  'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
+  'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
+  important: { rule: 'D2', fix: 'Remove `!important`: make the selector as specific as it needs, or use a prop or a class hook of the component' },
+};
+
+const SPACING = { 0: 'pair', 4: 'hair', 8: 'tight', 12: 'item', 16: 'related', 24: 'group', 40: 'section' };
+/** The tokens of the scale by their value in px, from tokens.css. */
+const scale = (() => {
+  const css = readFileSync(join(root, 'tokens.css'), 'utf8');
+  const map = (re) => Object.fromEntries([...css.matchAll(re)].map((m) => [Number(m[2]), m[1]]).reverse());
+  return { spacing: map(/--bui-spacing-([\d-]+):\s*(\d+)px/g), radius: map(/--bui-radius-((?!custom)[a-z0-9]+):\s*(\d+)(?:px)?;/g) };
+})();
+const px = (v) => { const m = String(v).trim().match(/^(-?\d+(?:\.\d+)?)(px)?$/); return m ? Math.abs(Number(m[1])) : null; };
+function sizeHint(kind, value) {
+  const n = px(value);
+  if (kind === 'radius') return n != null && scale.radius[n] ? `\`var(--bui-radius-${scale.radius[n]})\`` : 'a radius of the named scale: `var(--bui-radius-sm|md|lg|xl|2xl|3xl|4xl|full)`';
+  if (kind === 'type') return 'a type token: `var(--bui-text-xs|sm|base|lg|xl…)` for a text, `var(--bui-header-…)` for a heading (docs/foundations/typography.md)';
+  const rel = n != null && SPACING[n] ? `the relation \`${SPACING[n]}\` (\`Stack relation="${SPACING[n]}"\`, \`var(--bui-rel-${SPACING[n]})\`)` : null;
+  const step = n != null && scale.spacing[n] != null ? `\`var(--bui-spacing-${scale.spacing[n]})\`` : null;
+  return [rel, step].filter(Boolean).join(' or ') || 'a relation (`Stack relation="tight|item|related|group|section"`) or a step of the scale (`var(--bui-spacing-N)`, N × 4px)';
+}
+
+const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/i;
+const NAMED_COLOR = /^(white|black|red|green|blue|gray|grey|yellow|orange|purple|pink|silver|navy|teal)$/i;
+const SEMI = /^(500|600)$|font-weight-(medium|semibold)/;
+const withoutVars = (v) => { let s = String(v); for (let prev; prev !== s;) { prev = s; s = s.replace(/var\([^()]*\)/g, ''); } return s; };
+const isNegative = (v) => /^\s*-\s*(\d|\.|var\(|calc\()/.test(v) || /calc\(\s*-/.test(v) || /\*\s*-\s*1\b/.test(v) || /-\s*1\s*\*/.test(v);
+
+/** The comments that keep a finding, by line: `lint-ok <id>: <why>` on the line of the finding or on the line above (the reason is not optional). */
+function exceptions(text) {
+  const byLine = new Map();
+  text.split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/lint-ok\s+([a-z-]+)\s*:\s*([^*\n]*?\S)\s*(?:\*\/|$|\}|-->)/g)) byLine.set(i + 1, [...(byLine.get(i + 1) || []), m[1]]);
+  });
+  return (line, id) => (byLine.get(line) || []).includes(id) || (byLine.get(line - 1) || []).includes(id);
+}
+
+// ---- JSX -----------------------------------------------------------------------------------------------------------------------------------------------------
+const FIELDS = new Set(['TextInput', 'TextAreaInput', 'SelectInput', 'AutocompleteInput', 'NumberInput', 'DateInput']);
+const NATIVE = {
+  button: 'Use `Button` (`IconButton` for an icon alone, `Token` for a toggle, `Link` for a navigation)',
+  select: 'Use `SelectInput` (`SegmentedControl` or `RadioGroup` for a few options that fit)',
+  textarea: 'Use `TextAreaInput`',
+  dialog: 'Use `Dialog` (`AlertDialog` to confirm)',
+};
+const NATIVE_INPUT = { checkbox: 'Use `Checkbox` (`Switch` for a setting that applies at once)', radio: 'Use `RadioGroup`, or `SelectableCard` for a choice drawn as cards', range: 'Use `Slider`', search: 'Use `SearchInput`', number: 'Use `NumberInput`', date: 'Use `DateInput`' };
+const BAD_LABELS = new Set(['ok', 'okay', 'submit', 'click here', 'yes']);
+const STYLE_SPACING = /^(margin|padding)(Top|Right|Bottom|Left|Block|Inline|BlockStart|BlockEnd|InlineStart|InlineEnd)?$|^(gap|rowGap|columnGap)$/;
+const STYLE_COLOR = /^(color|background|backgroundColor|borderColor|border(Top|Right|Bottom|Left)?Color|fill|stroke|outlineColor|boxShadow|border|outline)$/;
+
+/**
+ * The findings of a JSX file. `classes`, when it is given, is what tells a defined class from an unknown one: { has(name): boolean }.
+ * Each finding: { id, rule, line, col, snippet, message }.
+ */
+export function lintJsx(file, text, { classes } = {}) {
+  const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JSX);
+  const kept = exceptions(text);
+  const out = [];
+  let ok = 0;
+  const add = (node, id, what, hint) => {
+    const { line, character } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
+    if (kept(line + 1, id)) { ok += 1; return; }
+    const snippet = node.getText(sf).replace(/\s+/g, ' ').slice(0, 120);
+    out.push({ id, rule: LINT[id].rule, line: line + 1, col: character + 1, snippet, message: `${what}. ${hint || LINT[id].fix}` });
+  };
+  const literal = (node) => (node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) ? node.text : node && ts.isNumericLiteral(node) ? Number(node.text)
+    : node && ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand) ? -Number(node.operand.text) : undefined);
+  const attrsOf = (el) => Object.fromEntries(el.attributes.properties.filter(ts.isJsxAttribute).map((a) => [a.name.getText(sf), a]));
+  const valueOf = (attr) => (!attr ? undefined : !attr.initializer ? true : ts.isStringLiteral(attr.initializer) ? attr.initializer.text : ts.isJsxExpression(attr.initializer) ? literal(attr.initializer.expression) : undefined);
+
+  /** A style object: `style={{ … }}`, or a constant of the file that a `style` takes. */
+  const style = (obj) => {
+    for (const p of obj.properties) {
+      if (!ts.isPropertyAssignment(p)) continue;
+      const name = p.name.getText(sf).replace(/^['"]|['"]$/g, '');
+      const v = literal(p.initializer);
+      if (v === undefined) continue;
+      const s = String(v);
+      const bare = withoutVars(s);
+      const sized = typeof v === 'number' ? v !== 0 : /\d(px|rem)\b/.test(bare);
+      if (/^margin/.test(name) && (typeof v === 'number' ? v < 0 : isNegative(s))) add(p, 'negative-margin', `\`${name}: ${s}\` pulls a block with a negative margin`);
+      else if (STYLE_SPACING.test(name) && sized) add(p, 'raw-size', `\`${name}: ${s}\` is a gap written by hand`, `Use ${sizeHint('spacing', v)}`);
+      if (/Radius$/.test(name) && sized) add(p, 'raw-size', `\`${name}: ${s}\` is a radius written by hand`, `Use ${sizeHint('radius', v)}`);
+      if (name === 'fontSize' && sized) add(p, 'raw-size', `\`${name}: ${s}\` is a font size written by hand`, `Use ${sizeHint('type', v)}`);
+      if (name === 'fontWeight' && SEMI.test(s)) add(p, 'font-weight', `\`${name}: ${s}\` is a third weight`);
+      if (STYLE_COLOR.test(name) && typeof v === 'string' && (COLOR.test(bare) || NAMED_COLOR.test(bare.trim()))) add(p, 'raw-color', `\`${name}: ${s}\` is a color written by hand`);
+      if (/radius-custom-/.test(s)) add(p, 'custom-radius', `\`${name}: ${s}\` is a custom radius`);
+    }
+  };
+  const styleConstants = new Map();   // the object constants of the file, by name
+  const usedAsStyle = new Set();
+
+  /** The class names written in a `className`: whole words of its strings (a word that touches a `${}` is a part of a name, not a name). */
+  const classNames = (node, into) => {
+    const words = (s, cutStart, cutEnd) => { const w = s.split(/\s+/); if (cutStart && !/^\s/.test(s)) w.shift(); if (cutEnd && !/\s$/.test(s)) w.pop(); for (const x of w) if (x) into.push([x, node]); };
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) words(node.text, false, false);
+    else if (ts.isTemplateExpression(node)) { words(node.head.text, false, true); node.templateSpans.forEach((sp) => { classNames(sp.expression, into); words(sp.literal.text, true, ts.isTemplateMiddle(sp.literal)); }); }
+    else if (ts.isJsxExpression(node) || ts.isParenthesizedExpression(node)) { if (node.expression) classNames(node.expression, into); }
+    else if (ts.isConditionalExpression(node)) { classNames(node.whenTrue, into); classNames(node.whenFalse, into); }
+    else if (ts.isBinaryExpression(node) && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.PlusToken].includes(node.operatorToken.kind)) {
+      if (node.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) classNames(node.left, into);
+      classNames(node.right, into);
+    } else if (ts.isCallExpression(node) && /^(cx|clsx|classNames|cn)$/.test(node.expression.getText(sf))) node.arguments.forEach((a) => classNames(a, into));
+    else if (ts.isArrayLiteralExpression(node)) node.elements.forEach((e) => classNames(e, into));
+  };
+
+  const visit = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) styleConstants.set(node.name.text, node.initializer);
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const tag = node.tagName.getText(sf);
+      const attrs = attrsOf(node);
+      if (attrs.style?.initializer && ts.isJsxExpression(attrs.style.initializer) && attrs.style.initializer.expression) {
+        const e = attrs.style.initializer.expression;
+        if (ts.isObjectLiteralExpression(e)) style(e);
+        else if (ts.isIdentifier(e)) usedAsStyle.add(e.text);
+      }
+      if (NATIVE[tag]) add(node.tagName, 'native-control', `\`<${tag}>\` is a control drawn by hand`, NATIVE[tag]);
+      if (tag === 'input') {
+        const type = valueOf(attrs.type);
+        if (type !== 'hidden' && type !== 'file') add(node.tagName, 'native-control', `\`<input${typeof type === 'string' ? ` type="${type}"` : ''}>\` is a control drawn by hand`, NATIVE_INPUT[type] || 'Use `TextInput` (`SearchInput`, `NumberInput`, `DateInput`, `OtpInput` for their jobs)');
+      }
+      if (FIELDS.has(tag)) {
+        const placement = valueOf(attrs.labelPlacement);
+        if (attrs.label && attrs.placeholder && placement !== 'none') add(attrs.placeholder, 'placeholder-with-label', `\`${tag}\` has a label and a placeholder`);
+        if (placement === 'none' && !attrs.placeholder) add(node.tagName, 'unlabelled-field', `\`${tag} labelPlacement="none"\` has no placeholder`);
+        if (tag === 'TextInput' && valueOf(attrs.type) === 'search') add(attrs.type, 'search-field', '`TextInput type="search"` is a search made from a Text Input');
+      }
+      if ((tag === 'Button' || tag === 'IconButton') && typeof valueOf(attrs.label) === 'string' && BAD_LABELS.has(valueOf(attrs.label).trim().toLowerCase())) add(attrs.label, 'button-label', `The label "${valueOf(attrs.label)}" does not say what the button does`);
+      if (classes && attrs.className?.initializer) {
+        const found = [];
+        classNames(attrs.className.initializer, found);
+        for (const [name, at] of found) if (!classes.has(name)) add(at, 'unknown-class', `The class \`${name}\` is not defined`);
+      }
+    }
+    node.forEachChild(visit);
+  };
+  visit(sf);
+  for (const name of usedAsStyle) if (styleConstants.has(name)) style(styleConstants.get(name));
+  return { findings: out, kept: ok };
+}
+
+// ---- CSS -----------------------------------------------------------------------------------------------------------------------------------------------------
+/** What a selector styles: the last compound of each of its parts (`.a .b > .c, .d` styles `.c` and `.d`); what stands in brackets says when, not what. */
+function subjects(selector) {
+  let s = selector;
+  for (let prev; prev !== s;) { prev = s; s = s.replace(/\([^()]*\)/g, ''); }
+  return s.replace(/\[[^\]]*\]/g, '').split(',').map((part) => part.trim().split(/\s*[>+~]\s*|\s+/).pop() || '');
+}
+/** The findings of a stylesheet of a project (or of the templates). */
+export function lintCss(file, text) {
+  const kept = exceptions(text);
+  const bare = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));   // the comments out, the places kept
+  const lineAt = (i) => bare.slice(0, i).split('\n').length;
+  const out = [];
+  let ok = 0;
+  const add = (at, id, snippet, what, hint) => {
+    const line = lineAt(at);
+    if (kept(line, id)) { ok += 1; return; }
+    out.push({ id, rule: LINT[id].rule, line, col: 1, snippet: snippet.replace(/\s+/g, ' ').trim().slice(0, 120), message: `${what}. ${hint || LINT[id].fix}` });
+  };
+  for (const m of bare.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
+    const selector = m[1].trim();
+    const selectorAt = m.index + m[1].length - m[1].trimStart().length;
+    const system = [...new Set(subjects(selector).flatMap((sub) => [...sub.matchAll(/\.bui-[a-z0-9-_]+/g)].map((x) => x[0])))];
+    if (system.length && !selector.startsWith('@')) add(selectorAt, 'system-override', selector, `\`${selector.replace(/\s+/g, ' ')}\` restyles ${system.map((x) => `\`${x}\``).join(', ')} of the system`);
+    const bodyAt = m.index + m[1].length + 1;
+    for (const d of m[2].matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
+      const [prop, value] = [d[1], d[2].trim()];
+      const at = bodyAt + d.index;
+      const where = `${selector.replace(/\s+/g, ' ')} { ${prop}: ${value} }`;
+      const rest = withoutVars(value);
+      if (prop.startsWith('--')) continue;   // the value of a custom property is the definition of a token of the project
+      if (/!important/.test(value)) add(at, 'important', where, `\`${prop}: ${value}\` forces its way`);
+      if (/radius-custom-/.test(value)) add(at, 'custom-radius', where, `\`${prop}: ${value}\` is a custom radius`);
+      if (/^margin/.test(prop) && value.split(/\s+(?![^()]*\))/).some((part) => isNegative(part))) { add(at, 'negative-margin', where, `\`${prop}: ${value}\` pulls a block with a negative margin`); continue; }
+      const sized = /(?<![\w.-])\d*\.?\d+(px|rem)\b/.test(rest) && !/^(0(px)?\s*)+$/.test(rest.trim());
+      if (/^(margin|padding|gap|row-gap|column-gap)/.test(prop) && sized) add(at, 'raw-size', where, `\`${prop}: ${value}\` is a gap written by hand`, `Use ${sizeHint('spacing', value)}`);
+      if (/radius/.test(prop) && sized) add(at, 'raw-size', where, `\`${prop}: ${value}\` is a radius written by hand`, `Use ${sizeHint('radius', value)}`);
+      if (prop === 'font-size' && sized) add(at, 'raw-size', where, `\`${prop}: ${value}\` is a font size written by hand`, `Use ${sizeHint('type', value)}`);
+      if (prop === 'font-weight' && SEMI.test(value)) add(at, 'font-weight', where, `\`${prop}: ${value}\` is a third weight`);
+      if (/^(color|background|background-color|border|border-[a-z-]*color|border-(top|right|bottom|left)|outline|outline-color|fill|stroke|box-shadow|text-shadow|caret-color)$/.test(prop)
+        && (COLOR.test(rest) || rest.trim().split(/\s+/).some((w) => NAMED_COLOR.test(w)))) add(at, 'raw-color', where, `\`${prop}: ${value}\` is a color written by hand`);
+    }
+  }
+  return { findings: out, kept: ok };
+}
+
+// ---- what is linted --------------------------------------------------------------------------------------------------------------------------------------------
+const walk = (dir, keep, skip = /^(node_modules|tests|tools|fonts|assets|icons)$/) => {
+  const out = [];
+  const go = (d) => { for (const e of readdirSync(join(root, d), { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) { if (!skip.test(e.name)) go(p); } else if (keep(p)) out.push(p); } };
+  if (existsSync(join(root, dir))) go(dir);
+  return out.sort();
+};
+const read = (f) => readFileSync(join(root, f), 'utf8');
+const SYSTEM_CSS = ['tokens.css', 'src/components.css'];
+/** The classes a scope may use: the ones its stylesheets and the ones of the system define, and the ones its scripts look for (a hook of a check or of a query has no style). */
+function classesOf(cssFiles, scriptFiles) {
+  const names = new Set();
+  for (const f of cssFiles) for (const m of read(f).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) names.add(m[1]);
+  for (const f of scriptFiles) for (const m of read(f).matchAll(/['"`\s(,>+~:]\.(-?[_a-zA-Z][\w-]*)/g)) names.add(m[1]);
+  return names;
+}
+/**
+ * The scopes of the lint: each project (its pages, its components, its CSS) and the templates of the system. A scope has its own baseline beside its code.
+ * { name, dir, jsx: [...], css: [...], classes, baseline }
+ */
+export function scopes() {
+  const isSource = (p) => p.endsWith('.jsx');
+  const all = [];
+  for (const p of projects()) {
+    const css = walk(p.dir, (f) => f.endsWith('.css'));
+    const scripts = walk(p.dir, (f) => /\.(jsx|mjs)$/.test(f) || (f.endsWith('.js') && !existsSync(join(root, `${f}x`))), /^(node_modules|fonts|assets)$/);
+    all.push({ name: p.id, dir: p.dir, jsx: walk(p.dir, isSource), css, classes: classesOf([...SYSTEM_CSS, ...css], scripts), baseline: `${p.dir}/lint-baseline.json` });
+  }
+  const tpl = 'src/templates';
+  const css = [...walk(tpl, (f) => f.endsWith('.css')), ...walk('site', (f) => f.endsWith('.css'))];
+  all.push({ name: 'templates', dir: tpl, jsx: walk(tpl, isSource), css: walk(tpl, (f) => f.endsWith('.css')), classes: classesOf([...SYSTEM_CSS, ...css], [...walk(tpl, isSource), ...walk('tools', (f) => f.endsWith('.mjs'), /^$/)]), baseline: `${tpl}/lint-baseline.json` });
+  return all;
+}
+/** The key of a finding in a baseline: the file inside its scope, the finding and its text (a line number would move with every edit). */
+export const keyOf = (scope, file, f) => `${file.slice(scope.dir.length + 1)}\t${f.id}\t${f.snippet}`;
+/** Lints a scope: every finding, with its file. */
+export function lintScope(scope, only) {
+  const findings = [];
+  let kept = 0;
+  const take = (file, r) => { kept += r.kept; for (const f of r.findings) findings.push({ file, ...f, key: keyOf(scope, file, f) }); };
+  for (const f of scope.jsx) if (!only || only.has(f)) take(f, lintJsx(f, read(f), { classes: scope.classes }));
+  for (const f of scope.css) if (!only || only.has(f)) take(f, lintCss(f, read(f)));
+  return { findings, kept };
+}
+/** Splits the findings by a baseline (a list of keys, one for each known finding): the new ones, the known ones, and the keys of the baseline that are fixed. */
+export function againstBaseline(findings, known) {
+  const left = new Map();
+  for (const k of known) left.set(k, (left.get(k) || 0) + 1);
+  const fresh = [];
+  const old = [];
+  for (const f of findings) { const n = left.get(f.key) || 0; if (n > 0) { left.set(f.key, n - 1); old.push(f); } else fresh.push(f); }
+  const fixed = [...left].flatMap(([k, n]) => Array(n).fill(k));
+  return { fresh, old, fixed };
+}
+export const readBaseline = (scope) => (existsSync(join(root, scope.baseline)) ? JSON.parse(read(scope.baseline)).known || [] : []);

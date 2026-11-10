@@ -1,0 +1,10 @@
+{
+ "note": "What the lint found when it came: known, so it does not fail. It only shrinks: a fixed finding leaves by itself (npm run lint), a new one is fixed, not added here.",
+ "known": [
+  "_kit.jsx\tunknown-class\t\"tpl-header__text\"",
+  "templates.css\tfont-weight\t.tpl-sidenav__link[aria-current=\"page\"] { font-weight: 600 }",
+  "templates.css\tfont-weight\t.tpl-steps li[aria-current=\"step\"] { font-weight: 600 }",
+  "templates.css\timportant\t.tpl-split[style] { grid-template-columns: minmax(0, 1fr) !important }",
+  "templates.css\traw-size\t.tpl-heat { gap: 2px }"
+ ]
+}

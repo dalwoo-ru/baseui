@@ -123,7 +123,7 @@ export function InboxTable() {
         <Panel title={mail.subject} subtitle={`From ${mail.from}`} actions={<Button label={reply ? 'Cancel' : 'Reply'} variant="secondary" size="sm" onClick={() => setReply(!reply)} />}>
           <p className="tpl-text">{`${mail.preview}. Let me know what works for you and I will update the invite`}</p>
           {reply && (
-            <Stack gap={3}><TextAreaInput label="Your reply" minRows={3} /><Stack direction="row" justify="flex-end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
+            <Stack gap={3}><TextAreaInput label="Your reply" minRows={3} /><Stack direction="row" justify="end"><Button variant="primary" label="Send" size="sm" /></Stack></Stack>
           )}
         </Panel>
       </div>

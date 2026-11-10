@@ -119,7 +119,7 @@ export function OrderDetail() {
         </Stack>
         <Stack gap={4}>
           <Panel title="Delivery"><p className="tpl-text">12 Rosenthaler Strasse, Berlin</p></Panel>
-          <Panel title="Payment"><Stack gap={2}><Stack direction="row" justify="space-between"><span className="tpl-meta">Subtotal</span><span className="tpl-text">{money(850)}</span></Stack><Stack direction="row" justify="space-between"><span className="tpl-meta">Shipping</span><span className="tpl-text">Free</span></Stack><Divider /><Stack direction="row" justify="space-between"><strong className="tpl-text">Total</strong><strong className="tpl-text">{money(850)}</strong></Stack></Stack></Panel>
+          <Panel title="Payment"><Stack gap={2}><Stack direction="row" justify="between"><span className="tpl-meta">Subtotal</span><span className="tpl-text">{money(850)}</span></Stack><Stack direction="row" justify="between"><span className="tpl-meta">Shipping</span><span className="tpl-text">Free</span></Stack><Divider /><Stack direction="row" justify="between"><strong className="tpl-text">Total</strong><strong className="tpl-text">{money(850)}</strong></Stack></Stack></Panel>
         </Stack>
       </div>
     </Page>
@@ -170,7 +170,7 @@ export function WorkItemDetail() {
         </Stack>
         <Panel title="Details">
           <Stack gap={3}>
-            {[['Status', <Badge key="s" variant="accent" label="In progress" />], ['Assignee', <Stack key="a" direction="row" gap={2} align="center"><Avatar alt="Oliver Grant" size="sm" /><span className="tpl-text">Oliver Grant</span></Stack>], ['Priority', <Badge key="p" variant="warning" label="High" />], ['Due', <span key="d" className="tpl-text">Nov 3</span>]].map(([k, v]) => <Stack key={k} direction="row" justify="space-between" align="center"><span className="tpl-meta">{k}</span>{v}</Stack>)}
+            {[['Status', <Badge key="s" variant="accent" label="In progress" />], ['Assignee', <Stack key="a" direction="row" gap={2} align="center"><Avatar alt="Oliver Grant" size="sm" /><span className="tpl-text">Oliver Grant</span></Stack>], ['Priority', <Badge key="p" variant="warning" label="High" />], ['Due', <span key="d" className="tpl-text">Nov 3</span>]].map(([k, v]) => <Stack key={k} direction="row" justify="between" align="center"><span className="tpl-meta">{k}</span>{v}</Stack>)}
           </Stack>
         </Panel>
       </div>

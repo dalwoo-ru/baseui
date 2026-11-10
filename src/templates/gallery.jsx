@@ -32,7 +32,7 @@ export function CardGrid() {
     <Page>
       <PageHeader title="Collection" subtitle={`${shown.length} items`} />
       <KindTabs kind={kind} setKind={setKind}>
-      {shown.length ? <Grid columns="repeat(auto-fill, minmax(min(240px, 100%), 1fr))" gap={4}>{shown.map((i) => <ClickableCard variant="surface" key={i.id} label={i.title} padding={3} onClick={() => {}}><Stack gap={3}><Pic label={i.title} /><Stack direction="row" justify="space-between" align="center"><span className="tpl-text">{i.title}</span><Badge variant="secondary" label={i.kind} /></Stack></Stack></ClickableCard>)}</Grid> : <Status title="Nothing here" description="Try another category" />}
+      {shown.length ? <Grid columns="repeat(auto-fill, minmax(min(240px, 100%), 1fr))" gap={4}>{shown.map((i) => <ClickableCard variant="surface" key={i.id} label={i.title} padding={3} onClick={() => {}}><Stack gap={3}><Pic label={i.title} /><Stack direction="row" justify="between" align="center"><span className="tpl-text">{i.title}</span><Badge variant="secondary" label={i.kind} /></Stack></Stack></ClickableCard>)}</Grid> : <Status title="Nothing here" description="Try another category" />}
       </KindTabs>
     </Page>
   );

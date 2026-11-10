@@ -1,0 +1,21 @@
+{
+ "note": "What the lint found when it came: known, so it does not fail. It only shrinks: a fixed finding leaves by itself (npm run lint), a new one is fixed, not added here.",
+ "known": [
+  "components/components.css\traw-color\t.dd-tile--hero .dd-tile__name { color: #fff }",
+  "components/components.css\traw-color\t.dd-tile--hero .dd-tile__price { background: #fff }",
+  "components/components.css\traw-color\t.dd-tile--hero .dd-tile__price { color: #111 }",
+  "components/components.css\traw-color\t.dd-tile--hero { color: #fff }",
+  "components/components.css\traw-size\t.dd-tile__none { font-size: 64px }",
+  "components/producttile.jsx\tnative-control\tbutton",
+  "example/example.css\traw-color\t.dd-banner { background: linear-gradient(180deg, #ff6900, #ff8a33) }",
+  "example/example.css\traw-color\t.dd-banner { color: #fff }",
+  "example/example.css\traw-color\t.dd-count { background: rgba(255, 255, 255, 0.28) }",
+  "example/example.css\traw-color\t.dd-topbar__live i { background: #ff6b6b }",
+  "example/example.css\traw-size\t.dd-count { padding-inline: 6px }",
+  "example/example.css\traw-size\t.dd-product__pic span { font-size: 96px }",
+  "example/example.css\traw-size\t.dd-quick .dd-tile__price { font-size: 12px }",
+  "example/example.css\tsystem-override\t.dd-header__act .bui-button:nth-child(2)",
+  "example/product.jsx\tunknown-class\t\"dd-product\"",
+  "example/shell.jsx\tnative-control\tbutton"
+ ]
+}

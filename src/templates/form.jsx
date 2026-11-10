@@ -72,10 +72,10 @@ function Summary({ shipping }) {
   return (
     <Panel title="Order summary">
       <Stack gap={2}>
-        {ITEMS.map((i) => <Stack key={i.name} direction="row" justify="space-between"><span className="tpl-text">{i.name}</span><span className="tpl-text">{money(i.price)}</span></Stack>)}
-        <Stack direction="row" justify="space-between"><span className="tpl-meta">Shipping</span><span className="tpl-meta">{shipping ? money(shipping) : 'Free'}</span></Stack>
+        {ITEMS.map((i) => <Stack key={i.name} direction="row" justify="between"><span className="tpl-text">{i.name}</span><span className="tpl-text">{money(i.price)}</span></Stack>)}
+        <Stack direction="row" justify="between"><span className="tpl-meta">Shipping</span><span className="tpl-meta">{shipping ? money(shipping) : 'Free'}</span></Stack>
         <Divider />
-        <Stack direction="row" justify="space-between"><strong className="tpl-text">Total</strong><strong className="tpl-text">{money(sub + shipping)}</strong></Stack>
+        <Stack direction="row" justify="between"><strong className="tpl-text">Total</strong><strong className="tpl-text">{money(sub + shipping)}</strong></Stack>
       </Stack>
     </Panel>
   );
@@ -117,7 +117,7 @@ function useSteps(count) {
   return { step, next: () => setStep((s) => Math.min(count - 1, s + 1)), back: () => setStep((s) => Math.max(0, s - 1)), last: step === count - 1, first: step === 0 };
 }
 const Nav = ({ w, label = 'Continue', finish = 'Place order' }) => (
-  <Stack direction="row" justify="space-between"><Button label="Back" variant="secondary" onClick={w.back} disabled={w.first} /><Button variant="primary" label={w.last ? finish : label} onClick={w.next} /></Stack>
+  <Stack direction="row" justify="between"><Button label="Back" variant="secondary" onClick={w.back} disabled={w.first} /><Button variant="primary" label={w.last ? finish : label} onClick={w.next} /></Stack>
 );
 
 export function CheckoutWizard() {
@@ -131,7 +131,7 @@ export function CheckoutWizard() {
       <div className="tpl-split">
         <Panel title={names[w.step]}>
           <Stack gap={6}>
-            {w.step === 0 && <Stack gap={2}>{ITEMS.map((i) => <Stack key={i.name} direction="row" justify="space-between"><span className="tpl-text">{i.name}</span><span className="tpl-text">{money(i.price)}</span></Stack>)}</Stack>}
+            {w.step === 0 && <Stack gap={2}>{ITEMS.map((i) => <Stack key={i.name} direction="row" justify="between"><span className="tpl-text">{i.name}</span><span className="tpl-text">{money(i.price)}</span></Stack>)}</Stack>}
             {w.step === 1 && <ShippingFields onChange={setShipping} />}
             {w.step === 2 && <PaymentFields />}
             <Nav w={w} />

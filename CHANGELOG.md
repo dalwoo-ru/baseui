@@ -1,5 +1,10 @@
 # Changelog
 
+## Checks that read the source: the contract of the components and a lint (shared)
+
+- **Types against the contract.** The code that uses the system (a page of a project, a template, a story, the site) is now checked against `types/index.d.ts`: a prop that does not exist, a misspelled name (`lable`) or a written value outside the list of a prop (`variant="primery"`, `justify="space-between"`) is an error with the allowed values. The code of the system itself is checked as before. `types/index.d.ts` now also says what a component takes beside its described props (`className`, `style`, the attributes of its element, the props of the component it passes the rest to). 17 wrong calls it found are fixed (`justify="between"` in the templates, `Badge light`)
+- **Lint of the sources** (`npm run lint`, `tools/lib/source-lint.mjs`, about a second, in the plan with the types): a color, a gap, a radius or a font size written by hand, a negative margin, a third weight, a native `<button>` or `<input>`, a placeholder beside a label, a field with no label and no placeholder, a button called "OK" or "Submit", a class that no stylesheet defines, `!important`, a component of the system restyled from a project. Each finding names the rule, the place and the replacement; `lint-ok <id>: <why>` keeps one that is right. What was there before is the `lint-baseline.json` of each scope (the projects, the templates): only new findings fail and the baseline only shrinks
+
 ## Names in prose have spaces, names in code do not (shared)
 
 - In the descriptions (the docs, the comments, the rules, the usage notes, the tests' titles) the components are written with spaces: Select Input, Autocomplete Input, Text Area Input, Date Input, Text Input, Number Input, OTP Input, Search Input, Message Input. In the code (identifiers, imports, JSX tags, file names, the keys of a lookup) the names stay without spaces.
