@@ -29,7 +29,7 @@ A listing of products: cards that take the whole width of a row, whole rows, the
 | `onLoadMore` | `() => void` | — | Called when the listing needs more products than it has |
 | `loading` | `boolean` | `false` | Loading: skeletons of the next rows are shown, and the button waits |
 | `page` | `number` | — | Pagination: the current page |
-| `onPageChange` | `(page: number) => void` | — | Pagination: called with the new page |
+| `onPageChange` | `(page: number, details: { reason: string; event?: Event }) => void` | — | Pagination: called with the new page |
 | `moreLabel` | `string` | `'Show more'` | The label of the button |
 | `label` | `string` | `'Products'` | Accessible name of the list |
 

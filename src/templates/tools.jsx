@@ -50,7 +50,7 @@ export function FileExplorer() {
   const files = TREE.find((f) => f.name === folder).files;
   return (
     <Page width={1120}>
-      <PageHeader title="Files" actions={<SegmentedControl label="View" size="sm" items={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} value={view} onValueChange={setView} />} />
+      <PageHeader title="Files" actions={<SegmentedControl label="View" size="sm" options={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} value={view} onValueChange={setView} />} />
       <Breadcrumbs items={[{ label: 'Files', href: '#' }, { label: folder }]} />
       <div className="tpl-split" style={{ gridTemplateColumns: '220px minmax(0, 1fr) 260px' }}>
         <Card variant="surface" padding={2}><List>{TREE.map((f) => <ListItem key={f.name} icon={<Icon name="Folder" size={20} />} current={f.name === folder} onClick={() => { setFolder(f.name); setFile(null); }}>{f.name}</ListItem>)}</List></Card>

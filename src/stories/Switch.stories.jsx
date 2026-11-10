@@ -4,14 +4,14 @@ import { meta, playground, example, Row, Stack } from './_helpers.jsx';
 export default meta({
   title: 'Components/Switch',
   component: Switch,
-  args: { label: 'Label', size: 'md', shape: 'full', defaultChecked: false, disabled: false, error: '' },
+  args: { label: 'Label', size: 'md', shape: 'full', defaultChecked: false, disabled: false, status: 'normal' },
   argTypes: {
     label: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     shape: { control: 'inline-radio', options: ['full', 'rounded'] },
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
-    error: { control: 'text' },
+    status: { control: 'inline-radio', options: ['normal', 'error'], mapping: { normal: undefined }, title: 'state' },
   },
 });
 export const Playground = playground({ source: '{}' });
@@ -46,7 +46,7 @@ export const WithLabel = example({
 });
 export const WithError = example({
   name: 'With Error',
-  render: () => <Switch label="I accept the terms" error="Accept the terms to continue" />,
-  source: `<Switch label="I accept the terms" error="Accept the terms to continue" />`,
+  render: () => <Switch label="I accept the terms" status="error" caption="Accept the terms to continue" />,
+  source: `<Switch label="I accept the terms" status="error" caption="Accept the terms to continue" />`,
 });
 export const __namedExportsOrder = ['Playground', 'States', 'WithLabel', 'WithError'];

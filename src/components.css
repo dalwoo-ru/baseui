@@ -375,6 +375,8 @@
   padding-left: 36px;
 }
 .bui-slider__caption,
+.bui-checkbox__caption,
+.bui-switch__caption,
 .bui-checkbox-group__caption,
 .bui-radio-group__caption,
 .bui-token-group__caption {

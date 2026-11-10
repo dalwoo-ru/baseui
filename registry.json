@@ -489,7 +489,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline",
+      "description": "A box that turns one option on or off, with an optional label. The caption is text under the box; an error has no outline: only the text",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -511,7 +511,7 @@
       "name": "checkbox-group",
       "type": "registry:ui",
       "title": "CheckboxGroup",
-      "description": "A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red",
+      "description": "A group of checkboxes: the value is an array of the checked `value`s. An error is a message under the group (`status=\"error\"` and a `caption`); the boxes do not turn red",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -534,7 +534,7 @@
       "name": "choice-sheet",
       "type": "registry:ui",
       "title": "ChoiceSheet",
-      "description": "",
+      "description": "The bottom sheet with a list of options that a Select Input, a Combobox Input and a Dropdown open on a phone. It is their part: use those components, which open it by themselves; it is exported for a choice that has no field",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1079,7 +1079,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "RadioGroup",
-      "description": "A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red",
+      "description": "A group of radio buttons: the value is the `value` of the selected option. An error is a message under the group (`status=\"error\"` and a `caption`); the circles do not turn red",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3537,6 +3537,7 @@
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [

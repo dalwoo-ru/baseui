@@ -18,6 +18,7 @@ export function rowsOf(modules) {
 /** The names that mean something else's name: [name]: the name to take. */
 export const ALIASES = {
   fontSize: 'textSize', isDisabled: 'disabled', isLoading: 'loading', isOpen: 'open', isSelected: 'selected', isChecked: 'checked',
+  error: 'status="error"` and `caption',
   pill: 'shape="full"', circle: 'shape="full"', rounded: 'shape', kind: 'variant',
 };
 /** Words the vocabulary retires (src/constitution/vocabulary.js): they are not a name of a prop. */
@@ -42,7 +43,16 @@ export function findings(rows) {
   for (const { component, prop, type } of rows) {
     if (ALIASES[prop] && !(prop === 'rounded' && literals(type))) out.push({ kind: 'alias', where: `${component}.${prop}`, what: `use \`${ALIASES[prop]}\`` });
     if (RETIRED[prop]) out.push({ kind: 'retired', where: `${component}.${prop}`, what: `the vocabulary does not use this word: ${RETIRED[prop]}` });
+    // a change callback is `(value, details)`: the details say why and carry the event
+    if (/^on[A-Z]\w*Change$/.test(prop) && !/details|event/.test(type)) out.push({ kind: 'callback', where: `${component}.${prop}`, what: 'a change callback takes `(value, details: { reason, event })`' });
+    // a type that is not written out (an ellipsis, a bare `function` or `object`) is `any` for the type check
+    if (/…|\bfunction\b|^object$|\?[;}]| \?\s*[;}]/.test(type)) out.push({ kind: 'loose', where: `${component}.${prop}`, what: `write the type out: \`${type}\`` });
     const own = UNIVERSE[prop], values = literals(type);
+    // the values of a scale stand in its order (sm before md)
+    if (own && values && (prop === 'size' || prop === 'textSize')) {
+      const order = values.filter((v) => own.includes(v)).map((v) => own.indexOf(v));
+      if (order.some((n, i) => i && n < order[i - 1])) out.push({ kind: 'order', where: `${component}.${prop}`, what: `write the values in the order of the scale: ${own.filter((v) => values.includes(v)).join(', ')}` });
+    }
     if (own && values) {
       const stray = values.filter((v) => !own.includes(v) && String(Number(v)) !== v);
       if (stray.length || (prop === 'textSize' && values.some((v) => !own.includes(v)))) out.push({ kind: 'values', where: `${component}.${prop}`, what: `${prop} takes ${own.join(' | ')}; found ${stray.length ? stray.join(', ') : values.join(', ')}` });

@@ -21,13 +21,13 @@ A field to choose from a list that you can filter by typing
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>` | — | Options |
+| `options` | `Array<{ value: string; label: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; subitem?: boolean; disabled?: boolean }>` | — | Options |
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
-| `onValueChange` | `(value) => void` | — | Called when the selection changes |
+| `onValueChange` | `(value, details: { reason: string; event?: Event }) => void` | — | Called when the selection changes |
 | `id` | `string` | — | The id of the input (for a label of your own) |
 | `onBlur` | `(event) => void` | — | Called when the focus leaves the field |
-| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<string \| string[] \| null \| undefined>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
 | `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
 | `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `label` | `ReactNode` | — | Field label (a single field only; a multiple field shows tokens) |
@@ -52,7 +52,7 @@ A field to choose from a list that you can filter by typing
 | `defaultOpen` | `boolean` | `false` | Initially open |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
 | `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
-| `mobileDialogProps` | `object` | — | Settings of the Dialog used instead of the dropdown below 768px |
+| `mobileDialogProps` | `Record<string, unknown>` | — | Settings of the Dialog used instead of the dropdown below 768px |
 | `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
 | `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |

@@ -1,5 +1,14 @@
 # Changelog
 
+## One name for one idea, callbacks with details, props in parts everywhere (breaking: `error` of the controls and `items` of the Segmented Control; shared)
+
+- **`status` and `caption` instead of `error`** on Checkbox, Switch, Radio Group, Checkbox Group, Slider and Token Group: `status="error"` with a `caption` (one text, or `{ normal, error }`), as the fields have. The message of `validate` shows in the same place. OTP Input has no `error` prop: `status="error"` with `errorText`
+- **`options` for a set to choose from:** the Segmented Control takes `options` (it was `items`). `items` stays for what is shown, not chosen (Tabs, Accordion, Breadcrumbs, Bottom Bar, a listing)
+- **Every change callback is `(value, details)`:** `details` is `{ reason, event }`. The 30 callbacks that gave the value alone now give details too (the ones of Base UI pass theirs on; `useControllable` and `changeDetails` in `src/react.js` do it for the rest). A handler that takes one argument works as before
+- **Props in parts for every component with 8 props or more:** `describe()` puts a prop in Look, Label, Control, State, Value or Other by its name when it does not say it (`src/doc.js`), so the Props tables and the Settings read the same way everywhere (45 components)
+- **Types written out:** no prop is `any` in `types/index.d.ts` (`weekStartsOn`, `initialFocus`, `trigger`, `rowKey`, the shape of an option, `validate`), and Choice Sheet and the parts of a Table are described
+- **Held by `tests/prop-names.test.js`:** a prop named `error`, a change callback without details, a type that is not written out, and the values of `size` out of the order of the scale are findings
+
 ## Numbers: one format, large steps, the committed value (shared)
 
 - **`format` and `locale`** (the options of `Intl.NumberFormat`) on Number Input, Slider and Progress Bar, from one helper (`src/number-format.js`, `formatNumber`). A Number Input shows the formatted number out of focus and the plain one while it is edited; with a format a hidden input carries the number to the form

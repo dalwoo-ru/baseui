@@ -43,8 +43,8 @@ A panel that comes in from an edge of the screen and is swiped away
 | `modal` | `boolean \| 'trap-focus'` | `true` | `true` traps the focus, locks the scroll of the page and blocks it; `false` leaves the page usable; `trap-focus` traps the focus only |
 | `disablePointerDismissal` | `boolean` | `false` | A press outside does not close the drawer |
 | `keepMounted` | `boolean` | `false` | Keeps the drawer in the page when it is closed |
-| `initialFocus` | `boolean \| RefObject \| (() => …)` | — | What gets the focus when it opens |
-| `finalFocus` | `boolean \| RefObject \| (() => …)` | — | What gets the focus when it closes |
+| `initialFocus` | `boolean \| RefObject<HTMLElement \| null> \| (() => HTMLElement \| boolean \| null \| undefined)` | — | What gets the focus when it opens |
+| `finalFocus` | `boolean \| RefObject<HTMLElement \| null> \| (() => HTMLElement \| boolean \| null \| undefined)` | — | What gets the focus when it closes |
 | `portalContainer` | `HTMLElement` | — | Where it is drawn (the end of the body by default) |
 | `contentClassName` | `string` | — | Extra class on the content |
 | `className` | `string` | — | Extra class on the panel (merged) |

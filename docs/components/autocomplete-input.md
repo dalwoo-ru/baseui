@@ -21,7 +21,7 @@ A field of free text that suggests as you type
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `Array<string \| { value: string; label?: ReactNode; details?; icon?; avatar?; disabled? }>` | `[]` | The suggestions: a text, or an object whose `value` is the text that fills the field and whose `label` is what the list draws. Without `filter` the list shows the ones that contain what is typed |
+| `options` | `Array<string \| { value: string; label?: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; disabled?: boolean }>` | `[]` | The suggestions: a text, or an object whose `value` is the text that fills the field and whose `label` is what the list draws. Without `filter` the list shows the ones that contain what is typed |
 | `mode` | `'list' \| 'both' \| 'inline' \| 'none'` | `'list'` | `list` suggests in a list and the field keeps the text; `both` also fills the field with the highlighted suggestion (the rest selected); `inline` fills the field with it and does not open a list; `none` does neither: the list only follows the text |
 | `filter` | `((item: string, query: string) => boolean) \| null` | — | Decides which suggestions show for the text. The default shows the ones that contain it; `null` shows `options` as they are (a search that the server does: set `options` from the answer and `searching` while it runs) |
 | `limit` | `number` | — | The most suggestions to show (all by default) |
@@ -44,7 +44,7 @@ A field of free text that suggests as you type
 | `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, the field is blocked |
 | `readOnly` | `boolean` | `false` | The text can be read and copied but not changed |
-| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<string \| string[] \| null \| undefined>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
 | `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
 | `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `value` | `string` | — | The text (controlled) |

@@ -19,7 +19,7 @@ export default meta({
   component: SegmentedControl,
   args: {
     motion: 'theme',
-    items,
+    options: items,
     size: 'md',
     fullWidth: false,
     showIcon: true,
@@ -38,7 +38,7 @@ export default meta({
     showLabel: { control: 'boolean' },
     showCounter: { control: 'boolean' },
     showBadge: { control: 'boolean' },
-    items: { control: false },
+    options: { control: false },
   },
 });
 export const Playground = { ...playground({ source: '{}' }), render: (args) => <SegmentedControl {...args} /> };
@@ -46,25 +46,25 @@ export const Item = example({
   name: 'Segmented Control Item',
   render: () => (
     <SegmentedControl
-      items={[
+      options={[
         { value: 'list', label: 'List' },
         { value: 'grid', label: 'Grid' },
       ]}
       label="View"
     />
   ),
-  source: `<SegmentedControl items={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} />`,
+  source: `<SegmentedControl options={[{ value: 'list', label: 'List' }, { value: 'grid', label: 'Grid' }]} />`,
 });
 export const IconsOnly = example({
   name: 'Icons Only',
-  render: () => <SegmentedControl items={items.slice(0, 3).map(({ counter, badge, ...i }) => i)} showLabel={false} label="View" defaultValue="grid" />,
-  source: `<SegmentedControl showLabel={false} items={[{ value: 'list', label: 'List', icon: <Menu01 /> }, …]} />`,
+  render: () => <SegmentedControl options={items.slice(0, 3).map(({ counter, badge, ...i }) => i)} showLabel={false} label="View" defaultValue="grid" />,
+  source: `<SegmentedControl showLabel={false} options={[{ value: 'list', label: 'List', icon: <Menu01 /> }, …]} />`,
 });
 export const CounterAndBadge = example({
   name: 'Counter and Badge',
   render: () => (
     <SegmentedControl
-      items={[
+      options={[
         { value: 'all', label: 'All', counter: 24 },
         { value: 'open', label: 'Open', counter: 8 },
         { value: 'review', label: 'Review', badge: 'New' },
@@ -73,17 +73,17 @@ export const CounterAndBadge = example({
       defaultValue="all"
     />
   ),
-  source: `<SegmentedControl items={[{ value: 'all', label: 'All', counter: 24 }, { value: 'review', label: 'Review', badge: 'New' }]} />`,
+  source: `<SegmentedControl options={[{ value: 'all', label: 'All', counter: 24 }, { value: 'review', label: 'Review', badge: 'New' }]} />`,
 });
 export const FullWidth = example({
   name: 'Full Width',
-  render: () => <SegmentedControl items={plain} fullWidth label="Range" />,
-  source: `<SegmentedControl fullWidth items={items} />`,
+  render: () => <SegmentedControl options={plain} fullWidth label="Range" />,
+  source: `<SegmentedControl fullWidth options={items} />`,
 });
 export const OutsideLabel = example({
   name: 'Outside Label',
   description: 'The label is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags',
-  render: () => <SegmentedControl label="Difficulty" labelPlacement="outside" items={[{ value: 'normal', label: 'Normal' }, { value: 'heroic', label: 'Heroic' }, { value: 'mythic', label: 'Mythic' }]} defaultValue="heroic" />,
-  source: `<SegmentedControl label="Difficulty" labelPlacement="outside" items={items} />`,
+  render: () => <SegmentedControl label="Difficulty" labelPlacement="outside" options={[{ value: 'normal', label: 'Normal' }, { value: 'heroic', label: 'Heroic' }, { value: 'mythic', label: 'Mythic' }]} defaultValue="heroic" />,
+  source: `<SegmentedControl label="Difficulty" labelPlacement="outside" options={items} />`,
 });
 export const __namedExportsOrder = ['Playground', 'Item', 'IconsOnly', 'CounterAndBadge', 'FullWidth', 'OutsideLabel'];

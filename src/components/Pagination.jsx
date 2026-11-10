@@ -27,7 +27,7 @@ export function Pagination({
   className,
   ...rest
 }) {
-  const go = (p) => p >= 1 && p <= total && p !== page && onPageChange(p);
+  const go = (p) => p >= 1 && p <= total && p !== page && onPageChange(p, { reason: 'page-press', event: undefined });
   const [paused, setPaused] = useState(false);
   const latest = useRef({ page, total, onPageChange, loop });
   latest.current = { page, total, onPageChange, loop };
@@ -38,8 +38,8 @@ export function Pagination({
       () => {
         if (document.hidden) return;
         const c = latest.current;
-        if (c.page < c.total) c.onPageChange(c.page + 1);
-        else if (c.loop) c.onPageChange(1);
+        if (c.page < c.total) c.onPageChange(c.page + 1, { reason: 'auto', event: undefined });
+        else if (c.loop) c.onPageChange(1, { reason: 'auto', event: undefined });
       },
       Math.max(300, autoScrollInterval),
     );
@@ -104,7 +104,7 @@ describe(
   {
     page: ['number', null, 'Current page (1-based)'],
     total: ['number', null, 'Number of pages'],
-    onPageChange: ['(page: number) => void', null, 'Called with the new page'],
+    onPageChange: ['(page: number, details: { reason: string; event?: Event }) => void', null, 'Called with the new page'],
     siblings: ['number', '1', 'Pages shown on each side of the current one'],
     autoScroll: [
       'boolean',

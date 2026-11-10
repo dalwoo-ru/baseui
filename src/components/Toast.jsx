@@ -162,7 +162,7 @@ describe(ToastProvider, 'Shows brief notifications: a message, an optional actio
   action: ['{ label: string; onClick?: () => void }', null, 'toast() option: an optional button; it closes the toast'],
   duration: ['number', '5000', 'toast() option: milliseconds before it closes; 0 keeps it open'],
   promise: [
-    '(promise, { loading, success?, error? }) => Promise',
+    '(promise: Promise<unknown>, messages: { loading: ReactNode; success?: ReactNode | ((result: unknown) => ReactNode); error?: ReactNode | ((error: unknown) => ReactNode) }) => Promise<unknown>',
     null,
     'useToast() method: a toast that follows a promise. It shows a spinner and `loading` while the promise runs, then switches to success or error (a message or a function of the result / error) and closes by `duration`. Returns the promise',
   ],

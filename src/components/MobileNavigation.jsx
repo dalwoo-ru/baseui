@@ -153,7 +153,7 @@ describe(
     ],
     value: ['string', null, 'Active destination (controlled)'],
     defaultValue: ['string', null, 'Initially active destination; the first by default'],
-    onValueChange: ['(value: string) => void', null, 'Called when a destination is chosen'],
+    onValueChange: ['(value: string, details: { reason: string; event?: Event }) => void', null, 'Called when a destination is chosen'],
     showLabels: ['boolean', 'true', 'Show the labels under the icons; without them each label stays as the accessible name'],
     floating: [
       'boolean',

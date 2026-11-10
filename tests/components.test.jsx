@@ -87,7 +87,7 @@ describe('Tabs', () => {
     const onValueChange = vi.fn();
     render(tabs({ onValueChange }));
     await userEvent.click(screen.getByRole('tab', { name: 'Second' }));
-    expect(onValueChange).toHaveBeenCalledWith('b');
+    expect(onValueChange).toHaveBeenCalledWith('b', expect.anything());
   });
   test('the panel is labelled by the selected tab, and children fill it for tabs without content', async () => {
     render(<Tabs label="Demo" items={[{ value: 'a', label: 'First' }, { value: 'b', label: 'Second' }]}>{(v) => `panel of ${v}`}</Tabs>);
@@ -138,7 +138,7 @@ describe('Select Input', () => {
     render(<SelectInput label="Letter" options={options} onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole('combobox'));
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
-    expect(onValueChange).toHaveBeenCalledWith('b');
+    expect(onValueChange).toHaveBeenCalledWith('b', expect.anything());
   });
   test('shows the chosen label', () => {
     render(<SelectInput label="Letter" options={options} defaultValue="a" />);
@@ -189,7 +189,7 @@ describe('Pagination', () => {
     const onPageChange = vi.fn();
     render(<Pagination page={2} total={5} onPageChange={onPageChange} />);
     await userEvent.click(screen.getByRole('button', { name: /3/ }));
-    expect(onPageChange).toHaveBeenCalledWith(3);
+    expect(onPageChange).toHaveBeenCalledWith(3, expect.anything());
   });
 });
 
@@ -199,7 +199,7 @@ describe('Rating', () => {
     render(<Rating label="Rate" onValueChange={onValueChange} />);
     expect(screen.getByRole('group', { name: 'Rate' })).toBeInTheDocument();
     await userEvent.click(screen.getAllByRole('button')[3]);
-    expect(onValueChange).toHaveBeenCalledWith(4);
+    expect(onValueChange).toHaveBeenCalledWith(4, expect.anything());
   });
 });
 
@@ -485,7 +485,7 @@ describe('Dropdown (rule M4: a list of options is a sheet on a phone)', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     expect(document.querySelector('.bui-dropdown')).toBeNull();
     await userEvent.click(await screen.findByRole('option', { name: 'Beta' }));
-    expect(onValueChange).toHaveBeenCalledWith('b');
+    expect(onValueChange).toHaveBeenCalledWith('b', expect.anything());
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     restore();
   });
@@ -498,7 +498,7 @@ describe('Dropdown (rule M4: a list of options is a sheet on a phone)', () => {
     await userEvent.click(await screen.findByRole('option', { name: 'Alpha' }));
     expect(onValueChange).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole('button', { name: 'Apply' }));
-    expect(onValueChange).toHaveBeenCalledWith(['a']);
+    expect(onValueChange).toHaveBeenCalledWith(['a'], expect.anything());
     restore();
   });
 
@@ -848,7 +848,7 @@ describe('Accordion', () => {
     const onOpenChange = vi.fn();
     render(<Accordion title="Details" onOpenChange={onOpenChange}>Content</Accordion>);
     await userEvent.click(screen.getByRole('button', { name: 'Details' }));
-    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(onOpenChange).toHaveBeenCalledWith(true, expect.anything());
   });
 });
 

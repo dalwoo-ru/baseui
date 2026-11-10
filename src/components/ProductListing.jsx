@@ -94,7 +94,7 @@ export function ProductListing({
         <Button variant="secondary" size="lg" textSize={16} width="100%" label={moreLabel} disabled={loading} loading={loading} onClick={showMore} />
       )}
       {more === 'infinite' && hidden && <div ref={sentinel} data-slot="product-listing-end" className="bui-listing__end" aria-hidden="true" />}
-      {more === 'pagination' && pages > 1 && <Pagination page={page} total={pages} onPageChange={(p) => { setPageState(p); onPageChange?.(p); }} />}
+      {more === 'pagination' && pages > 1 && <Pagination page={page} total={pages} onPageChange={(p, details) => { setPageState(p); onPageChange?.(p, details); }} />}
     </div>
   );
 }
@@ -108,7 +108,7 @@ describe(ProductListing, 'A listing of products: the cards take the whole width 
   onLoadMore: ['() => void', null, 'Called when the listing needs more products than it has'],
   loading: ['boolean', 'false', 'Loading: skeletons of the next rows are shown, and the button waits'],
   page: ['number', null, 'Pagination: the current page'],
-  onPageChange: ['(page: number) => void', null, 'Pagination: called with the new page'],
+  onPageChange: ['(page: number, details: { reason: string; event?: Event }) => void', null, 'Pagination: called with the new page'],
   moreLabel: ['string', "'Show more'", 'The label of the button'],
   label: ['string', "'Products'", 'Accessible name of the list'],
 });

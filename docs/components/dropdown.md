@@ -21,17 +21,17 @@ The list that opens under a Select Input or a Combobox Input
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `trigger` | `ReactElement \| (props) => ReactElement` | — | What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button |
-| `options` | `Array<{ value; label; details?; icon?; avatar?; subitem?; disabled? } \| { type: 'group'; label } \| { type: 'divider' }>` | — | Items, group titles and dividers |
+| `trigger` | `ReactElement \| ((props: Record<string, any>) => ReactElement)` | — | What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button |
+| `options` | `Array<{ value: string; label: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; subitem?: boolean; disabled?: boolean } \| { type: 'group'; label: ReactNode } \| { type: 'divider' }>` | — | Items, group titles and dividers |
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
-| `onValueChange` | `(value) => void` | — | Called when the selection changes |
+| `onValueChange` | `(value, details: { reason: string; event?: Event }) => void` | — | Called when the selection changes |
 | `multiple` | `boolean` | `false` | Several items can be selected; the menu stays open |
 | `selectAll` | `boolean` | `false` | Multiple only: a "Select all" / "Remove all" row above the items |
 | `selectable` | `boolean` | `true` | Whether the list shows what is chosen: a check mark column is reserved at the end of every row. false for a menu of actions: no column, so the details of a row stand at the right edge |
 | `open` | `boolean` | — | Open state (controlled) |
 | `defaultOpen` | `boolean` | `false` | Initially open |
-| `onOpenChange` | `(open: boolean) => void` | — | Called when it opens or closes |
+| `onOpenChange` | `(open: boolean, details: { reason: string; event?: Event }) => void` | — | Called when it opens or closes |
 | `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Where the menu appears |
 | `panelClassName` | `string` | — | A class for the list that opens (it is not inside the root, so the class of the root does not reach it) |
 | `size` | `'sm' \| 'md'` | `'md'` | Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Select Input and Combobox Input do it by themselves |

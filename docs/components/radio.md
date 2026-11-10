@@ -1,6 +1,6 @@
 # Radio
 
-A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red
+A group of radio buttons: the value is the `value` of the selected option. An error is a message under the group (`status="error"` and a `caption`); the circles do not turn red
 
 Radio buttons for choosing one option from a list
 
@@ -26,9 +26,9 @@ Radio buttons for choosing one option from a list
 | `options` | `Array<{ value: string; label: ReactNode; disabled?: boolean }>` | — | The radio buttons of the group |
 | `value` | `string \| null` | — | Selected value (controlled); null means nothing is selected |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
-| `onValueChange` | `(value: string) => void` | — | Called with the value of the selected option |
-| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode }` | — | Caption under the group: one text, or an object by status (`error` is shown while the group has an error) |
-| `error` | `ReactNode` | — | Error text under the group (replaces the caption). The circles do not turn red: only the message. The message of `validate` shows in the same place |
+| `onValueChange` | `(value: string, details: { reason: string; event?: Event }) => void` | — | Called with the value of the selected option |
+| `status` | `'error'` | — | The state of the control: `error` marks it invalid for a screen reader and shows the caption as an error (there is no outline: only the text). `validate` sets it by itself |
+| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode }` | — | The text under the control: one text, or an object by status (`{ normal: "You can change it later", error: "Choose one" }`). It is the same prop as the caption of a field |
 | `readOnly` | `boolean` | `false` | Prevents choosing another radio |
 | `required` | `boolean` | `false` | A radio must be chosen before the form is sent |
 | `size` | `'sm' \| 'md'` | `'md'` | sm is a 20px control with a 14px label; md is 24px with a 16px label |
@@ -38,7 +38,7 @@ Radio buttons for choosing one option from a list
 | `form` | `string` | — | The id of the form that owns the control, when it stands outside of it |
 | `id` | `string` | — | The id of the hidden input |
 | `inputRef` | `Ref<HTMLInputElement>` | — | Ref to the hidden input |
-| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<string \| string[] \| null \| undefined>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
 | `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
 | `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `className` | `string` | — | Extra class on the wrapper (merged) |

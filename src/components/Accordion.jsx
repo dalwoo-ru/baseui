@@ -16,7 +16,7 @@ export function Accordion({ items, title, children, headingLevel = 3, multiple =
   // a single section keeps the open state as a boolean; a set keeps the values of the open sections
   const controlled = one ? (open === undefined ? undefined : open ? [ONE] : []) : value;
   const initial = one ? (defaultOpen ? [ONE] : []) : defaultValue ?? [];
-  const change = (next) => (one ? onOpenChange?.(next.includes(ONE)) : onValueChange?.(next));
+  const change = (next, details) => (one ? onOpenChange?.(next.includes(ONE), details) : onValueChange?.(next, details));
   return (
     <BaseAccordion.Root
       data-slot="accordion"
@@ -58,9 +58,9 @@ describe(Accordion, 'Sections that expand and collapse, one open at a time or se
   multiple: ['boolean', 'false', 'Allow several open sections'],
   value: ['string[]', null, 'The open sections of a set (controlled)'],
   defaultValue: ['string[]', '[]', 'The sections of a set that are open at first'],
-  onValueChange: ['(value: string[]) => void', null, 'Called when the open sections of a set change'],
+  onValueChange: ['(value: string[], details: { reason: string; event?: Event }) => void', null, 'Called when the open sections of a set change'],
   open: ['boolean', null, 'Open state of a single section (controlled)'],
   defaultOpen: ['boolean', 'false', 'A single section that is open at first'],
-  onOpenChange: ['(open: boolean) => void', null, 'Called when a single section opens or closes'],
+  onOpenChange: ['(open: boolean, details: { reason: string; event?: Event }) => void', null, 'Called when a single section opens or closes'],
   disabled: ['boolean', 'false', 'Prevent a single section from toggling'],
 });

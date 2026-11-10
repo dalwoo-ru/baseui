@@ -52,19 +52,19 @@ export function Theme() {
             <SelectInput label="Font" options={FONTS.map(([value, label]) => ({ value, label }))} value={FONTS.some(([key]) => key === theme.fonts) ? theme.fonts : FONTS_DEFAULT} onValueChange={(fonts) => set({ fonts })} />
           </Row>
           <Row title="Shape" hint="Buttons, fields and tags: rounded by the radius, or full rounded">
-            <SegmentedControl label="Shape" items={seg(SHAPE_OPTIONS)} value={theme.shape} onValueChange={(shape) => set({ shape })} />
+            <SegmentedControl label="Shape" options={seg(SHAPE_OPTIONS)} value={theme.shape} onValueChange={(shape) => set({ shape })} />
           </Row>
           <Row title="Radius" hint="The base radius in px; every radius token scales from it, 0 is square">
             <Slider label="Radius" showValue min={0} max={24} step={2} value={theme.radius} onValueChange={(radius) => set({ radius })} />
           </Row>
           <Row title="Animation" hint="Off: nothing moves. Basic: simple transitions. Enhanced: highlights slide, menus grow from their trigger">
-            <SegmentedControl label="Animation" items={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
+            <SegmentedControl label="Animation" options={seg(MOTION_OPTIONS)} value={theme.motion} onValueChange={(motion) => set({ motion })} />
           </Row>
           <Row title="Icons" hint="The icon set of the icons of the example: Base is the catalog of the components; the others are open-source libraries. A name is looked for in the set, else the nearest name by its words is taken, else the icon of Base">
             <SelectInput label="Icons" options={ICON_SETS.map(({ id, label }) => ({ value: id, label }))} value={theme.iconSet || 'base'} onValueChange={(iconSet) => set({ iconSet })} />
           </Row>
           <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
-            <SegmentedControl label="Blue cast" items={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
+            <SegmentedControl label="Blue cast" options={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
           </Row>
           <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme. Custom takes any color">
             <TokenGroup aria-label="Brand" options={seg(BRAND_OPTIONS)} value={[BRAND_OPTIONS.includes(theme.brand) ? theme.brand : 'default']} onValueChange={(v) => v[0] && set({ brand: v[0] })} />
@@ -100,7 +100,7 @@ export function Theme() {
           </div>
           <div className="ov-row">
             <div style={{ width: 240 }}><TextInput label="Search" defaultValue="" /></div>
-            <SegmentedControl label="Range" items={seg(['day', 'week', 'month'])} defaultValue="week" />
+            <SegmentedControl label="Range" options={seg(['day', 'week', 'month'])} defaultValue="week" />
           </div>
           <Tabs label="Sections" items={[{ value: 'a', label: 'Overview' }, { value: 'b', label: 'Activity' }, { value: 'c', label: 'Settings' }]} />
           <Card variant="surface" padding={4}><span className="ov-note">A card with a surface</span></Card>

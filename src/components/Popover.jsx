@@ -64,7 +64,7 @@ describe(
     matchWidth: ['boolean | { min?: number; max?: number }', 'false', 'Give the panel the width of its trigger; `{ min, max }` keeps that width between two limits in px'],
     open: ['boolean', null, 'Open state'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
-    onOpenChange: ['(open: boolean) => void', null, 'Called when it opens or closes'],
+    onOpenChange: ['(open: boolean, details: { reason: string; event?: Event }) => void', null, 'Called when it opens or closes'],
     placement: ["'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'", "'bottom-start'", 'Where the panel appears'],
     label: ['string', null, 'Accessible name of the panel'],
     motion: [

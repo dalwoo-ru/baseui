@@ -1,4 +1,4 @@
-import { cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
+import { changeDetails, cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { ChoiceSheet, SHEET_QUERY } from './ChoiceSheet.jsx';
@@ -158,9 +158,9 @@ export function SelectInput({
     if (sheet && wasOpen.current && !isOpen) cell.current?.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
     wasOpen.current = isOpen;
   }, [sheet, isOpen]);
-  const change = (next) => {
+  const change = (next, details) => {
     if (value === undefined) setInner(next);
-    onValueChange?.(next);
+    onValueChange?.(next, details && typeof details === 'object' && 'reason' in details ? details : changeDetails());
   };
   const setOpen = (next, details) => {
     onOpenChange?.(next, details);
@@ -193,7 +193,7 @@ export function SelectInput({
       value={current}
       open={!sheet && isOpen}
       onOpenChange={rootOpenChange}
-      onValueChange={(v) => change(v)}
+      onValueChange={(v, d) => change(v, d)}
     >
       {custom ? (
         <BaseSelect.Trigger {...triggerProps} render={customTrigger} />
@@ -279,13 +279,13 @@ describe(
   'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
   {
     options: [
-      "Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? } | { type: 'group'; label } | { type: 'divider' }>",
+      "Array<{ value: string; label: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; subitem?: boolean; disabled?: boolean } | { type: 'group'; label: ReactNode } | { type: 'divider' }>",
       null,
       'Options, group titles and dividers',
     ],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
-    onValueChange: ['(value) => void', null, 'Called when the selection changes'],
+    onValueChange: ['(value, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
     onBlur: ['(event) => void', null, 'Called when the focus leaves the field'],
     validate: FIELD_VALIDATE_DOC,
     validationMode: FIELD_VALIDATION_MODE_DOC,
@@ -318,7 +318,7 @@ describe(
     open: ['boolean', null, 'Open state (controlled)'],
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
-    mobileDialogProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
+    mobileDialogProps: ['Record<string, unknown>', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],
     ref: ['Ref<HTMLButtonElement>', null, 'Ref to the trigger button (`<button role="combobox">`)'],
   },

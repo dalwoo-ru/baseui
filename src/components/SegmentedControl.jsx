@@ -5,7 +5,7 @@ import { describe } from '../doc.js';
 import { Badge } from './Badge.jsx';
 
 export function SegmentedControl({
-  items,
+  options: items,
   value,
   defaultValue,
   onValueChange,
@@ -133,14 +133,14 @@ export function SegmentedControl({
   );
 }
 describe(SegmentedControl, 'A control for switching between a few exclusive options', {
-  items: [
+  options: [
     'Array<{ value: string; label: string; icon?: ReactNode; counter?: number | string; badge?: ReactNode | string; disabled?: boolean }>',
     null,
     'Segments',
   ],
   value: ['string', null, 'Selected value'],
   defaultValue: ['string', null, 'Initial value (first enabled)'],
-  onValueChange: ['(value: string) => void', null, 'Called when the selection changes'],
+  onValueChange: ['(value: string, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
   size: ["'sm' | 'md'", "'md'", 'Control height'],
   fullWidth: ['boolean', 'false', 'Fill the container width; segments are equal'],
   showIcon: ['boolean', 'true', 'Show the item icons'],

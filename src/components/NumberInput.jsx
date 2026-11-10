@@ -79,7 +79,7 @@ export function NumberInput({ value, defaultValue, onValueChange, onValueCommitt
 describe(NumberInput, 'A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, labelPlacement, placeholder, size, textSize)', {
   value: ['number | string', null, 'Value'],
   defaultValue: ['number', null, 'Initial value'],
-  onValueChange: ['(value: number | string) => void', null, 'Called when the value changes'],
+  onValueChange: ['(value: number | string, details: { reason: string; event?: Event }) => void', null, 'Called when the value changes'],
   min: ['number', null, 'Minimum'],
   max: ['number', null, 'Maximum'],
   step: ['number', '1', 'Step of the buttons and of the arrow keys'],

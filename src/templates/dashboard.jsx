@@ -32,7 +32,7 @@ export function AnalyticsDashboard() {
       <PageHeader
         title="Analytics"
         subtitle="Traffic and revenue for the selected period"
-        actions={<SegmentedControl label="Period" items={RANGES} value={range} onValueChange={setRange} size="sm" />}
+        actions={<SegmentedControl label="Period" options={RANGES} value={range} onValueChange={setRange} size="sm" />}
       />
       <Fluid min={200}>
         <Tile label="Revenue" value="$128,400" delta={12.4} footnote="vs previous period" spark={spark(3)} />
@@ -135,7 +135,7 @@ export function PortfolioDashboard() {
   ];
   return (
     <Page>
-      <PageHeader title="Portfolio" subtitle="All accounts" actions={<SegmentedControl label="Period" items={RANGES} value={range} onValueChange={setRange} size="sm" />} />
+      <PageHeader title="Portfolio" subtitle="All accounts" actions={<SegmentedControl label="Period" options={RANGES} value={range} onValueChange={setRange} size="sm" />} />
       <Fluid min={300}>
         <Card variant="surface" padding={5}><Stack gap={2}><span className="tpl-meta">Total value</span><span className="tpl-figure">$383,000</span><Badge variant="success" label="+3.1% this period" /><Spark data={spark(4)} height={64} /></Stack></Card>
         <Panel title="Allocation"><HBars series={holdings.map((h) => ({ label: h.name, value: h.value, text: money(h.value) }))} /></Panel>

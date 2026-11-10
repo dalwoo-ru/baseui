@@ -1,6 +1,7 @@
 import { cx, useId } from '../react.js';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { Token } from './Token.jsx';
+import { controlNote, CONTROL_STATE_DOC } from './FieldShell.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -17,12 +18,13 @@ export function TokenGroup({
   onValueChange,
   multiple = false,
   caption,
-  error,
+  status,
   className,
   ref,
   ...rest
 }) {
   const titleId = useId();
+  const note = controlNote({ status, caption });
   return (
     <div className={cx('bui-token-group__field', size === 'sm' && 'bui-token-group__small', className)}>
       {title && (
@@ -37,7 +39,7 @@ export function TokenGroup({
           multiple={multiple}
           value={value}
           defaultValue={defaultValue}
-          onValueChange={(v) => onValueChange?.(v)}
+          onValueChange={(v, details) => onValueChange?.(v, details)}
           aria-labelledby={title ? titleId : undefined}
           {...rest}
         >
@@ -52,13 +54,13 @@ export function TokenGroup({
           {children}
         </div>
       )}
-      {error ? (
+      {note.text && (note.isError ? (
         <span className="bui-token-group__error" data-test="inputError">
-          {error}
+          {note.text}
         </span>
       ) : (
-        caption && <span className="bui-token-group__caption">{caption}</span>
-      )}
+        <span className="bui-token-group__caption">{note.text}</span>
+      ))}
     </div>
   );
 }
@@ -67,15 +69,14 @@ describe(
   'A group of chips: a title, a wrapping container and a caption or an error. With `options` a managed set (the value is an array of the selected values), with `children` a free layout',
   {
     title: ['ReactNode', null, 'Group title'],
-    options: ['Array<{ value: string; label: ReactNode; disabled?: boolean; icon?; avatar?; counter? }>', null, 'The chips of a managed group'],
+    options: ['Array<{ value: string; label: ReactNode; disabled?: boolean; icon?: ReactNode; avatar?: ReactNode; counter?: ReactNode }>', null, 'The chips of a managed group'],
     children: ['ReactNode', null, 'Chips of a free layout (without `options`)'],
-    size: ["'md' | 'sm'", "'md'", 'Size of the chips and the title'],
+    size: ["'sm' | 'md'", "'md'", 'Size of the chips and the title'],
     multiple: ['boolean', 'false', 'Several chips can be selected'],
     value: ['string[]', null, 'Selected values (controlled)'],
     defaultValue: ['string[]', null, 'Initially selected values (uncontrolled)'],
-    onValueChange: ['(value: string[]) => void', null, 'Called with the new array of selected values'],
-    caption: ['ReactNode', null, 'Caption under the group'],
-    error: ['ReactNode', null, 'Error text under the group (replaces the caption)'],
+    onValueChange: ['(value: string[], details: { reason: string; event?: Event }) => void', null, 'Called with the new array of selected values'],
+    ...CONTROL_STATE_DOC,
     className: ['string', null, 'Extra class on the wrapper (merged)'],
     ref: ['Ref<HTMLDivElement>', null, 'Ref to the group'],
   },

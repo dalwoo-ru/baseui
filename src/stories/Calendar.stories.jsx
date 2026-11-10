@@ -24,7 +24,7 @@ export default meta({
   },
   argTypes: {
     mode: { control: 'inline-radio', options: ['single', 'range'] },
-    weekStartsOn: { control: 'inline-radio', options: [0, 1] },
+    weekStartsOn: { control: 'inline-radio', options: [0, 1], own: true },
     numberOfMonths: { control: 'inline-radio', options: [1, 2] },
     hasOutsideDays: { control: 'boolean' },
     hasVariableRowCount: { control: 'boolean' },

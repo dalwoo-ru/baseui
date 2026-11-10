@@ -13,13 +13,13 @@ const options = [
 export default meta({
   title: 'Components/TokenGroup',
   component: TokenGroup,
-  args: { title: 'Topics', options, multiple: true, defaultValue: ['design'], size: 'md', caption: '', error: '' },
+  args: { title: 'Topics', options, multiple: true, defaultValue: ['design'], size: 'md', caption: '', status: 'normal' },
   argTypes: {
     title: { control: 'text' },
     multiple: { control: 'boolean' },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     caption: { control: 'text' },
-    error: { control: 'text' },
+    status: { control: 'inline-radio', options: ['normal', 'error'], mapping: { normal: undefined }, title: 'state' },
   },
 });
 const story = (name, text, args, source) => ({ name, args, parameters: { docs: { description: { story: text }, source: { originalSource: source } } } });
@@ -33,8 +33,8 @@ export const Single = story(
 export const CaptionAndError = story(
   'Caption and Error',
   'A caption, or an error that replaces it',
-  { caption: 'Pick the topics you follow', error: '' },
-  `<TokenGroup options={options} error="Pick at least one topic" />`,
+  { caption: 'Pick the topics you follow', status: 'normal' },
+  `<TokenGroup options={options} status="error" caption="Pick at least one topic" />`,
 );
 export const Small = story('Small', 'Size `sm`', { size: 'sm' }, `<TokenGroup size="sm" options={options} />`);
 export const WithIcons = story(

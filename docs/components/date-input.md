@@ -22,7 +22,7 @@ A date field that opens the calendar in a popover or, on a phone, in a dialog; a
 | --- | --- | --- | --- |
 | `value` | `ISODateString \| { start, end } \| null` | — | Selected date or range (controlled) |
 | `defaultValue` | `ISODateString \| { start, end } \| null` | — | Initial selection (uncontrolled) |
-| `onValueChange` | `(value) => void` | — | Called when a date (or a complete range) is chosen |
+| `onValueChange` | `(value, details: { reason: string; event?: Event }) => void` | — | Called when a date (or a complete range) is chosen |
 | `mode` | `'single' \| 'range'` | `'single'` | One date or a range of two |
 | `label` | `string` | `'Date'` | Accessible name and label of the field; with `appearance="token"` the text of the chip while nothing is chosen |
 | `validate` | `(value: string \| { start: string; end?: string } \| null) => string \| string[] \| null \| undefined` | — | Checks the selected date (or range) and returns the message when it is wrong; the field shows it. The other validation props are those of the Text Input |
@@ -33,7 +33,7 @@ A date field that opens the calendar in a popover or, on a phone, in a dialog; a
 | `min` | `ISODateString` | — | Earliest selectable date |
 | `max` | `ISODateString` | — | Latest selectable date |
 | `dateConstraints` | `Array<(date: Date) => boolean>` | — | Custom rules: a date is selectable when every function returns true |
-| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 'mon' \| …` | `0` | First day of the week |
+| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | `0` | First day of the week |
 | `locale` | `string` | — | BCP 47 locale for names and the formatted value |
 | `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat) |
 | `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |

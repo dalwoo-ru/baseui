@@ -1,6 +1,6 @@
 import { cx, useState } from '../react.js';
 import { useControlValidation } from '../use-field-validation.js';
-import { CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
+import { controlNote, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC, CONTROL_STATE_DOC } from './FieldShell.jsx';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 import { describe } from '../doc.js';
 
@@ -9,7 +9,7 @@ import { describe } from '../doc.js';
  * which brings the state (data-checked, data-disabled), the keyboard, the hidden input of a form and the field context.
  * If `label` is not set, give the switch a name with `aria-label` or `aria-labelledby`.
  */
-export function Switch({ label, size = 'md', shape, error: errorProp, className, ref, validate, validationMode, validationDebounceTime, checked, defaultChecked, onCheckedChange, ...rest }) {
+export function Switch({ label, size = 'md', shape, status, caption, className, ref, validate, validationMode, validationDebounceTime, checked, defaultChecked, onCheckedChange, ...rest }) {
   const [inner, setInner] = useState(defaultChecked ?? false);
   const current = checked ?? inner;
   const change = (next, details) => {
@@ -17,20 +17,22 @@ export function Switch({ label, size = 'md', shape, error: errorProp, className,
     onCheckedChange?.(next, details);
   };
   const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: current, disabled: rest.disabled, name: rest.name });
-  const error = errorProp ?? check.error;
+  const note = controlNote({ status, caption, own: check.error });
   return (
     <span ref={check.ref} onBlur={check.onBlur} data-slot="switch" data-size={size} className={cx('bui-switch__field', shape && `bui-shape-${shape}`, className)}>
       <label data-slot="switch-label" className="bui-switch">
-        <BaseSwitch.Root ref={ref} data-slot="switch-track" className="bui-switch__track" aria-invalid={error ? true : undefined} checked={current} onCheckedChange={change} {...rest}>
+        <BaseSwitch.Root ref={ref} data-slot="switch-track" className="bui-switch__track" aria-invalid={note.isError ? true : undefined} checked={current} onCheckedChange={change} {...rest}>
           <BaseSwitch.Thumb data-slot="switch-thumb" className="bui-switch__thumb" />
         </BaseSwitch.Root>
         {label && <span>{label}</span>}
       </label>
-      {error && (
+      {note.text && (note.isError ? (
         <span data-slot="switch-error" className="bui-switch__error">
-          {error}
+          {note.text}
         </span>
-      )}
+      ) : (
+        <span data-slot="switch-caption" className="bui-switch__caption">{note.text}</span>
+      ))}
     </span>
   );
 }
@@ -45,7 +47,6 @@ describe(
       "'full'",
       'full (default) is the classic switch: a full rounded track and a round thumb; rounded gives a rounded rectangle and an oval thumb',
     ],
-    error: ['ReactNode', null, 'Error text under the switch; marks it invalid for screen readers. There is no outline: only the text'],
     checked: ['boolean', null, 'Checked state (controlled)'],
     defaultChecked: ['boolean', 'false', 'Initial state (uncontrolled)'],
     onCheckedChange: ['(checked: boolean, event) => void', null, 'Called when the state changes'],
@@ -55,7 +56,8 @@ describe(
     value: ['string', null, 'Value submitted when the switch is on'],
     uncheckedValue: ['string', null, 'Value submitted when the switch is off (nothing is submitted by default)'],
     ...CONTROL_FORM_DOC,
-    ...CONTROL_VALIDATE_DOC,
+    ...CONTROL_STATE_DOC,
+  ...CONTROL_VALIDATE_DOC,
     className: ['string', null, 'Extra class on the wrapper (merged)'],
     ref: ['Ref<HTMLElement>', null, 'Ref to the track (a `span role="switch"`)'],
   },

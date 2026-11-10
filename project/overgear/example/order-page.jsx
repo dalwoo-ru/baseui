@@ -225,7 +225,7 @@ function TipsModal({ open, onOpenChange, onTip }) {
     <Dialog open={open} onOpenChange={onOpenChange} title="Leave Tips" primaryAction={<Button variant="primary" size="lg" width="100%" label={`Send ${money(amount)}`} onClick={() => onTip(amount)} data-test-id="order-tip-send" />}>
       <div className="og-stack">
         <p className="og-text">Thank the booster. He will be grateful</p>
-        <SegmentedControl label="Tip amount" fullWidth value={String(amount)} onValueChange={(v) => setAmount(+v)} items={TIPS.map((t) => ({ value: String(t), label: money(t) }))} />
+        <SegmentedControl label="Tip amount" fullWidth value={String(amount)} onValueChange={(v) => setAmount(+v)} options={TIPS.map((t) => ({ value: String(t), label: money(t) }))} />
       </div>
     </Dialog>
   );
@@ -426,7 +426,7 @@ export function OrderPage({ link, onLogin }) {
         <OrderHead title={order.title} image={order.image} link={order.link} createdAt={order.createdAt} />
         {mobile ? (
           <div className="og-stack">
-            <SegmentedControl label="Order sections" fullWidth value={tab} onValueChange={setTab} items={[{ value: 'status', label: 'Status' }, { value: 'chat', label: 'Chat' }]} />
+            <SegmentedControl label="Order sections" fullWidth value={tab} onValueChange={setTab} options={[{ value: 'status', label: 'Status' }, { value: 'chat', label: 'Chat' }]} />
             {tab === 'status' ? <>{left}{join}<InfoPanel order={order} /></> : chat}
           </div>
         ) : (

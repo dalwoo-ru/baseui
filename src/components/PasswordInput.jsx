@@ -20,7 +20,7 @@ export function PasswordInput({ label = 'Password', showLabel = 'Show password',
   const toggle = () => {
     const next = !shown;
     setShown(next);
-    onVisibleChange?.(next);
+    onVisibleChange?.(next, { reason: 'trigger-press', event: undefined });
     const el = control.current;
     if (el instanceof HTMLInputElement) {
       const { selectionStart: a, selectionEnd: b } = el;
@@ -38,7 +38,7 @@ describe(PasswordInput, 'A password field: a Text Input with the text hidden and
   label: ['ReactNode', "'Password'", 'The name of the field', 'Label'],
   showLabel: ['string', "'Show password'", 'The accessible name of the button while the password is hidden', 'Control'],
   hideLabel: ['string', "'Hide password'", 'The accessible name of the button while the password is shown', 'Control'],
-  onVisibleChange: ['(visible: boolean) => void', null, 'Called when the button shows or hides the password', 'Control'],
+  onVisibleChange: ['(visible: boolean, details: { reason: string; event?: Event }) => void', null, 'Called when the button shows or hides the password', 'Control'],
   autoComplete: ['string', "'current-password'", 'What the browser may fill: `current-password` to sign in, `new-password` to choose one', 'Control'],
   disabled: ['boolean', 'false', 'Disabled state', 'State'],
   ref: ['Ref<HTMLInputElement>', null, 'Ref to the input element itself', 'Other'],

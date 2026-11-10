@@ -23,7 +23,7 @@ A floating panel anchored to a trigger. It opens over the page (drawn in the bod
 | `matchWidth` | `boolean \| { min?: number; max?: number }` | `false` | Give the panel the width of its trigger; `{ min, max }` keeps that width between two limits in px |
 | `open` | `boolean` | — | Open state |
 | `defaultOpen` | `boolean` | `false` | Initially open |
-| `onOpenChange` | `(open: boolean) => void` | — | Called when it opens or closes |
+| `onOpenChange` | `(open: boolean, details: { reason: string; event?: Event }) => void` | — | Called when it opens or closes |
 | `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Where the panel appears |
 | `label` | `string` | — | Accessible name of the panel |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animation of opening and closing: off, basic (a quick fade), or enhanced (the panel grows from its trigger and plays out when it closes); by default the Animations setting of the theme |

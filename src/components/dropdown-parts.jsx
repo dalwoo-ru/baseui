@@ -3,7 +3,7 @@
 import { Fragment, useMemo } from '../react.js';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 
-/** Entries of `options`: an option `{ value, label, details?, icon?, avatar?, subitem?, disabled? }`, a group title `{ type: 'group', label }` or a divider `{ type: 'divider' }`. */
+/** Entries of `options`: an option `{ value, label, details?, icon?, avatar?, subitem?, disabled?: boolean }`, a group title `{ type: 'group', label }` or a divider `{ type: 'divider' }`. */
 export const isOption = (o) => o && o.type !== 'group' && o.type !== 'divider';
 /** The text of an option for matching and for the accessible name: its `textValue`, a string label, or the fallback. */
 export const optionLabel = (o, fallback) => (o ? (o.textValue ? o.textValue : typeof o.label === 'string' ? o.label : fallback) : fallback);

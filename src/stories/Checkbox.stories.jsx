@@ -4,7 +4,7 @@ import { meta, playground, example, Row, Stack } from './_helpers.jsx';
 export default meta({
   title: 'Components/Checkbox',
   component: Checkbox,
-  args: { label: 'Label', size: 'md', motion: 'theme', defaultChecked: false, disabled: false, indeterminate: false, error: '' },
+  args: { label: 'Label', size: 'md', motion: 'theme', defaultChecked: false, disabled: false, indeterminate: false, status: 'normal' },
   argTypes: {
     label: { control: 'text' },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
@@ -12,7 +12,7 @@ export default meta({
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
     indeterminate: { control: 'boolean' },
-    error: { control: 'text' },
+    status: { control: 'inline-radio', options: ['normal', 'error'], mapping: { normal: undefined }, title: 'state' },
   },
 });
 export const Playground = playground({ source: '{}' });
@@ -48,7 +48,7 @@ export const WithLabel = example({
 export const WithError = example({
   name: 'With Error',
   description: 'The error is text under the field; the box has no outline',
-  render: () => <Checkbox label="I agree to the terms" error="Required field" />,
-  source: `<Checkbox label="I agree to the terms" error="Required field" />`,
+  render: () => <Checkbox label="I agree to the terms" status="error" caption="Required field" />,
+  source: `<Checkbox label="I agree to the terms" status="error" caption="Required field" />`,
 });
 export const __namedExportsOrder = ['Playground', 'States', 'WithLabel', 'WithError'];

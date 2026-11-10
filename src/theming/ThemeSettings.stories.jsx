@@ -60,7 +60,7 @@ export function ThemePreview(theme) {
         <div style={{ width: 240 }}>
           <TextInput label="Email" defaultValue="name@example.com" />
         </div>
-        <SegmentedControl items={items} defaultValue="week" label="Range" />
+        <SegmentedControl options={items} defaultValue="week" label="Range" />
       </div>
       <Tabs label="Sections" items={[{ value: 'a', label: 'Overview', counter: 4 }, { value: 'b', label: 'Activity' }, { value: 'c', label: 'Settings' }]} />
       <div style={row}>

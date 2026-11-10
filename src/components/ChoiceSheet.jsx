@@ -4,6 +4,7 @@ import { SearchInput } from './SearchInput.jsx';
 import { Button } from './Button.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { optionLabel } from './dropdown-parts.jsx';
+import { describe } from '../doc.js';
 
 /** Up to this width a list of options (Select Input, Combobox Input, Dropdown) opens as a bottom sheet, not as a menu over the page (rule M4). */
 export const SHEET_QUERY = '(max-width: 767px)';
@@ -156,3 +157,20 @@ export function ChoiceSheet({
     </Dialog>
   );
 }
+describe(ChoiceSheet, 'The bottom sheet with a list of options that a Select Input, a Combobox Input and a Dropdown open on a phone. It is their part: use those components, which open it by themselves; it is exported for a choice that has no field', {
+  open: ['boolean', null, 'Open state (controlled)'],
+  title: ['ReactNode', null, 'The title of the sheet'],
+  options: ['Array<{ value: string; label: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; subitem?: boolean; disabled?: boolean }>', null, 'The options'],
+  value: ['string | string[] | null', null, 'The selected value, or the values with `multiple`'],
+  multiple: ['boolean', 'false', 'Several options can be chosen'],
+  searchable: ['boolean', 'false', 'A search field above the list'],
+  emptyText: ['string', "'Nothing found'", 'What the list says when the search finds nothing'],
+  searchPlaceholder: ['string', "'Type'", 'The placeholder of the search field'],
+  searchLabel: ['string', "'Search'", 'The accessible name of the search field'],
+  action: ["'apply' | 'close'", null, 'The button of the footer: `apply` takes the choice, `close` closes the sheet'],
+  commitOnSelect: ['boolean', 'false', 'A press on an option takes it and closes the sheet (a single choice)'],
+  dialogProps: ['Record<string, unknown>', null, 'Props for the Dialog of the sheet'],
+  dialogRef: ['Ref<HTMLDivElement>', null, 'Ref to the Dialog of the sheet'],
+  onCommit: ['(value: string | string[] | null) => void', null, 'Called with the choice when it is taken'],
+  onOpenChange: ['(open: boolean, details: { reason: string; event?: Event }) => void', null, 'Called when the sheet opens or closes'],
+});

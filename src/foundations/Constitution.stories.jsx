@@ -70,7 +70,7 @@ export function page() {
           label="Show rules"
           value={level}
           onValueChange={setLevel}
-          items={[
+          options={[
             { value: 'all', label: 'All', counter: RULES.length },
             { value: 'must', label: 'Must', counter: musts },
             { value: 'should', label: 'Should', counter: RULES.length - musts },

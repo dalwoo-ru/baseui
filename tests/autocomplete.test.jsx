@@ -51,6 +51,6 @@ describe('Combobox Input', () => {
     render(<ComboboxInput label="Team" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} onValueChange={onValueChange} />);
     await user.click(screen.getByRole('combobox'));
     await user.click(await screen.findByRole('option', { name: 'Beta' }));
-    expect(onValueChange).toHaveBeenCalledWith('b');
+    expect(onValueChange).toHaveBeenCalledWith('b', expect.anything());
   });
 });

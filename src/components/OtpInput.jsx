@@ -30,7 +30,6 @@ export function OtpInput({
   captureTyping = false,
   motion,
   label,
-  error,
   errorText = 'Invalid code',
   verifyingText = 'Verifying your code…',
   successText = 'Code verified',
@@ -61,7 +60,7 @@ export function OtpInput({
   const re = KEY[validationType] || KEY.none;
   // the message of `validate` (checked at the submit of the form, or as the mode says) shows with the others
   const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: code, disabled, name });
-  const visibleError = error ?? check.error ?? (state === 'error' ? errorText : undefined);
+  const visibleError = check.error ?? (state === 'error' ? errorText : undefined);
   const groups = grouped ? GROUPS[size] : [size];
   const starts = new Set(groups.reduce((acc, g) => [...acc, (acc.at(-1) ?? 0) + g], []).slice(0, -1));
 
@@ -279,7 +278,7 @@ describe(
     grouped: ['boolean', 'false', 'Split the cells into groups with a separator: 2 + 2, 2 + 3 or 3 + 3, depending on the length'],
     value: ['string', null, 'The code (controlled)'],
     defaultValue: ['string', "''", 'Initial code (uncontrolled)'],
-    onValueChange: ['(value: string) => void', null, 'Called on every change; ignored while the code is being verified'],
+    onValueChange: ['(value: string, details: { reason: string; event?: Event }) => void', null, 'Called on every change; ignored while the code is being verified'],
     onComplete: [
       '(code: string) => void | boolean | Promise<boolean | void>',
       null,
@@ -291,8 +290,7 @@ describe(
     validationType: ["'numeric' | 'alpha' | 'alphanumeric' | 'none'", "'numeric'", 'Characters the cells accept; any other key shakes the row (enhanced)'],
     mask: ['boolean', 'false', 'Hide the typed characters'],
     label: ['string', null, 'Text above the cells; also the accessible name of the group'],
-    error: ['ReactNode', null, 'Error text under the cells; marks all cells invalid. With status error and no text, errorText is shown'],
-    errorText: ['string', "'Invalid code'", 'Text of the error state when error is not given'],
+    errorText: ['string', "'Invalid code'", 'Text of the error state (`status="error"`, or a check through onComplete that failed)'],
     verifyingText: ['string', "'Verifying your code…'", 'Announced to screen readers while verifying'],
     successText: ['string', "'Code verified'", 'Announced to screen readers after a success'],
     name: ['string', null, 'Name for a native form: the code is sent as one value'],
@@ -302,7 +300,7 @@ describe(
       'The cells pulse while verifying unless off; on enhanced the digits arrive, the focus ring slides and the row shakes',
     ],
     disabled: ['boolean', 'false', 'Disabled state'],
-    validate: ['(code: string) => string | string[] | null | undefined | Promise<…>', null, 'Checks the code the way every field does and returns the message when it is wrong; it shows under the cells. The check through `onComplete` (the server) stays as it is'],
+    validate: ['(code: string) => string | string[] | null | undefined | Promise<string | string[] | null | undefined>', null, 'Checks the code the way every field does and returns the message when it is wrong; it shows under the cells. The check through `onComplete` (the server) stays as it is'],
     validationMode: ["'onSubmit' | 'onBlur' | 'onChange'", "'onSubmit'", 'When `validate` runs'],
     validationDebounceTime: ['number', '0', 'Milliseconds to wait between two runs of `validate` in the mode `onChange`'],
     inputRef: ['Ref<HTMLInputElement>', null, 'Ref to the first cell'],

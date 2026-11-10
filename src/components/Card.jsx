@@ -159,7 +159,7 @@ describe(SelectableCard, 'A card that can be selected, like a checkbox', {
   label: ['string', null, 'Accessible name'],
   checked: ['boolean', null, 'Selected (controlled)'],
   defaultChecked: ['boolean', 'false', 'Initially selected (uncontrolled)'],
-  onCheckedChange: ['(checked: boolean) => void', null, 'Called with the next state'],
+  onCheckedChange: ['(checked: boolean, details: { reason: string; event?: Event }) => void', null, 'Called with the next state'],
   disabled: ['boolean', 'false', 'Disables the card'],
   ...CARD_DOC,
 });

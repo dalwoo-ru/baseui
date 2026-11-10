@@ -71,7 +71,7 @@ export function Checkout() {
           </FormRow>
           <TextInput label="Адрес доставки" autoComplete="street-address" value={v.address} {...form.field('address', { onChange: set('address') })} />
           <SelectInput label="Когда доставить" options={WHEN} value={when} onValueChange={setWhen} />
-          <SegmentedControl label="Оплата" fullWidth shape="full" items={[{ value: 'card', label: 'Картой онлайн' }, { value: 'cash', label: 'Наличными' }]} value={pay} onValueChange={setPay} />
+          <SegmentedControl label="Оплата" fullWidth shape="full" options={[{ value: 'card', label: 'Картой онлайн' }, { value: 'cash', label: 'Наличными' }]} value={pay} onValueChange={setPay} />
           <Button type="submit" variant="primary" size="lg" shape="full" width="100%" label={`Оплатить ${money(store.total)}`} />
         </Form>
         <aside className="dd-summary" aria-label="Order">

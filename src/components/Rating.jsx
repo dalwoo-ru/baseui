@@ -154,7 +154,7 @@ export function Rating({ value, defaultValue = 0, onValueChange, max = 5, size =
 describe(Rating, 'Collects a rating as stars. Only whole values can be chosen', {
   value: ['number', null, 'Selected stars (controlled)'],
   defaultValue: ['number', '0', 'Initially selected stars (uncontrolled)'],
-  onValueChange: ['(value: number) => void', null, 'Called when a star is chosen'],
+  onValueChange: ['(value: number, details: { reason: string; event?: Event }) => void', null, 'Called when a star is chosen'],
   max: ['number', '5', 'Number of stars'],
   size: ["'sm' | 'md' | 'lg'", "'md'", 'Star size'],
   label: ['string', null, 'Label above the stars; also the accessible name'],

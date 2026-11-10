@@ -20,7 +20,7 @@ Stars the user picks to leave a rating
 | --- | --- | --- | --- |
 | `value` | `number` | — | Selected stars (controlled) |
 | `defaultValue` | `number` | `0` | Initially selected stars (uncontrolled) |
-| `onValueChange` | `(value: number) => void` | — | Called when a star is chosen |
+| `onValueChange` | `(value: number, details: { reason: string; event?: Event }) => void` | — | Called when a star is chosen |
 | `max` | `number` | `5` | Number of stars |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Star size |
 | `label` | `string` | — | Label above the stars; also the accessible name |

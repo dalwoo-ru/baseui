@@ -123,6 +123,10 @@ const ui = { Button, TextInput, Switch, Token };
 
 /* ---------------------------------------------------------------- controls */
 
+// the parts of a component, in the order every page shows them (the Props table and the Settings)
+const PART_ORDER = ['Look', 'Label', 'Control', 'State', 'Value', 'Other'];
+const partRank = (g) => (PART_ORDER.indexOf(g) + 1 || PART_ORDER.length + 1);
+
 function Control({ name, spec, value, onChange, args }) {
   // `if` shows a setting only for some choices of another one: `eq` is one value, `in` a list of them
   if (spec.if && !(spec.if.in ? spec.if.in.includes(args[spec.if.arg]) : args[spec.if.arg] === spec.if.eq)) return null;
@@ -185,8 +189,10 @@ function Control({ name, spec, value, onChange, args }) {
 }
 
 function Controls({ meta, args, setOverride, reset, title = 'Settings', showReset = true }) {
-  const items = Object.entries(meta.argTypes || {}).filter(([, s]) => s.control);
-  if (!items.length) return null;
+  const listed = Object.entries(meta.argTypes || {}).filter(([, s]) => s.control);
+  if (!listed.length) return null;
+  // the settings stand in the parts of the component, each part once (a stable sort keeps the order inside a part)
+  const items = listed.some(([, s]) => s.group) ? listed.map((it, i) => [it, i]).sort((a, b) => partRank(a[0][1].group) - partRank(b[0][1].group) || a[1] - b[1]).map(([it]) => it) : listed;
   // Controls with the same `row` sit side by side.
   const groups = [];
   for (const it of items) {
@@ -454,6 +460,7 @@ function PropsTable({ component, title = 'Props', id = 'props' }) {
     if (found) found.rows.push(r);
     else groups.push({ name, rows: [r] });
   }
+  groups.sort((a, b) => partRank(a.name) - partRank(b.name));
   const grouped = rows.some((r) => r.group);
   return (
     <section className="section" id={id} data-anchor={title}>
@@ -765,7 +772,7 @@ function App() {
       label="Theme"
       value={theme}
       onValueChange={setTheme}
-      items={[
+      options={[
         { value: 'light', label: 'Light theme', icon: <icons.Sun /> },
         { value: 'dark', label: 'Dark theme', icon: <icons.Moon01 /> },
       ]}
@@ -778,7 +785,7 @@ function App() {
       label="Preview width"
       value={viewport}
       onValueChange={setViewport}
-      items={[
+      options={[
         { value: 'desktop', label: 'Desktop', icon: <icons.Monitor01 /> },
         { value: 'mobile', label: 'Mobile', icon: <icons.Phone01 /> },
       ]}

@@ -21,7 +21,7 @@ A small token that can be selected or removed
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `'md' \| 'sm'` | `'md'` | Size |
+| `size` | `'sm' \| 'md'` | `'md'` | Size |
 | `status` | `'success' \| 'error'` | — | Semantic status: colors the fill |
 | `icon` | `ReactNode` | — | Leading icon; it follows the text color |
 | `avatar` | `ReactNode` | — | Leading avatar instead of the icon: reduces the left padding. The Avatar must fit the box of the chip: `sm` with `md`, `xsm` with `sm` |
@@ -32,7 +32,7 @@ A small token that can be selected or removed
 | `actionLabel` | `string` | — | Accessible name of an `action` chip without visible text |
 | `pressed` | `boolean` | — | Selected state (controlled) |
 | `defaultPressed` | `boolean` | `false` | Initially selected (uncontrolled) |
-| `onPressedChange` | `(pressed: boolean) => void` | — | Called when the selected state changes |
+| `onPressedChange` | `(pressed: boolean, details: { reason: string; event?: Event }) => void` | — | Called when the selected state changes |
 | `onClick` | `(event) => void` | — | Called when the token is pressed (the toggle changes too) |
 | `value` | `string` | — | The value of the chip in a TokenGroup |
 | `disabled` | `boolean` | `false` | Disabled state |

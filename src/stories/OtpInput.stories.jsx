@@ -16,7 +16,6 @@ export default meta({
     autoReset: true,
     motion: 'theme',
     disabled: false,
-    error: '',
   },
   argTypes: {
     length: { control: 'inline-radio', options: [4, 5, 6] },
@@ -27,11 +26,10 @@ export default meta({
     autoReset: { control: 'boolean' },
     motion: { control: 'inline-radio', options: ['theme', 'off', 'basic', 'enhanced'], mapping: { theme: undefined } },
     disabled: { control: 'boolean' },
-    error: { control: 'text' },
   },
 });
 const view = (args) => (
-  <OtpInput key={`${args.length}-${args.grouped}`} {...args} error={args.error || undefined} onComplete={verify(args.length)} label="Verification code" />
+  <OtpInput key={`${args.length}-${args.grouped}`} {...args} onComplete={verify(args.length)} label="Verification code" />
 );
 export const Playground = {
   ...playground({

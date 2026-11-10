@@ -20,15 +20,15 @@ A group of tokens with single or multiple selection
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `ReactNode` | — | Group title |
-| `options` | `Array<{ value: string; label: ReactNode; disabled?: boolean; icon?; avatar?; counter? }>` | — | The chips of a managed group |
+| `options` | `Array<{ value: string; label: ReactNode; disabled?: boolean; icon?: ReactNode; avatar?: ReactNode; counter?: ReactNode }>` | — | The chips of a managed group |
 | `children` | `ReactNode` | — | Chips of a free layout (without `options`) |
-| `size` | `'md' \| 'sm'` | `'md'` | Size of the chips and the title |
+| `size` | `'sm' \| 'md'` | `'md'` | Size of the chips and the title |
 | `multiple` | `boolean` | `false` | Several chips can be selected |
 | `value` | `string[]` | — | Selected values (controlled) |
 | `defaultValue` | `string[]` | — | Initially selected values (uncontrolled) |
-| `onValueChange` | `(value: string[]) => void` | — | Called with the new array of selected values |
-| `caption` | `ReactNode` | — | Caption under the group |
-| `error` | `ReactNode` | — | Error text under the group (replaces the caption) |
+| `onValueChange` | `(value: string[], details: { reason: string; event?: Event }) => void` | — | Called with the new array of selected values |
+| `status` | `'error'` | — | The state of the control: `error` marks it invalid for a screen reader and shows the caption as an error (there is no outline: only the text). `validate` sets it by itself |
+| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode }` | — | The text under the control: one text, or an object by status (`{ normal: "You can change it later", error: "Choose one" }`). It is the same prop as the caption of a field |
 | `className` | `string` | — | Extra class on the wrapper (merged) |
 | `ref` | `Ref<HTMLDivElement>` | — | Ref to the group |
 

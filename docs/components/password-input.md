@@ -23,7 +23,7 @@ A text field with the text hidden and a button that shows it
 | `label` | `ReactNode` | `'Password'` | The name of the field |
 | `showLabel` | `string` | `'Show password'` | The accessible name of the button while the password is hidden |
 | `hideLabel` | `string` | `'Hide password'` | The accessible name of the button while the password is shown |
-| `onVisibleChange` | `(visible: boolean) => void` | — | Called when the button shows or hides the password |
+| `onVisibleChange` | `(visible: boolean, details: { reason: string; event?: Event }) => void` | — | Called when the button shows or hides the password |
 | `autoComplete` | `string` | `'current-password'` | What the browser may fill: `current-password` to sign in, `new-password` to choose one |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `ref` | `Ref<HTMLInputElement>` | — | Ref to the input element itself |

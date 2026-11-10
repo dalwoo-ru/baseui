@@ -28,10 +28,10 @@ Sections that expand and collapse, one open at a time or several: each is an isl
 | `multiple` | `boolean` | `false` | Allow several open sections |
 | `value` | `string[]` | — | The open sections of a set (controlled) |
 | `defaultValue` | `string[]` | `[]` | The sections of a set that are open at first |
-| `onValueChange` | `(value: string[]) => void` | — | Called when the open sections of a set change |
+| `onValueChange` | `(value: string[], details: { reason: string; event?: Event }) => void` | — | Called when the open sections of a set change |
 | `open` | `boolean` | — | Open state of a single section (controlled) |
 | `defaultOpen` | `boolean` | `false` | A single section that is open at first |
-| `onOpenChange` | `(open: boolean) => void` | — | Called when a single section opens or closes |
+| `onOpenChange` | `(open: boolean, details: { reason: string; event?: Event }) => void` | — | Called when a single section opens or closes |
 | `disabled` | `boolean` | `false` | Prevent a single section from toggling |
 
 ## Examples

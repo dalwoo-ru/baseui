@@ -19,7 +19,7 @@ A text input for numbers: a minus button first, the number in the middle, a plus
 | --- | --- | --- | --- |
 | `value` | `number \| string` | — | Value |
 | `defaultValue` | `number` | — | Initial value |
-| `onValueChange` | `(value: number \| string) => void` | — | Called when the value changes |
+| `onValueChange` | `(value: number \| string, details: { reason: string; event?: Event }) => void` | — | Called when the value changes |
 | `min` | `number` | — | Minimum |
 | `max` | `number` | — | Maximum |
 | `step` | `number` | `1` | Step of the buttons and of the arrow keys |

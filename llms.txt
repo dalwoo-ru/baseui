@@ -96,8 +96,8 @@
 - [Card](docs/components/card.md): A container that groups related content
 - [Clickable Card](docs/components/clickable-card.md): A card that acts as one link or button
 - [Selectable Card](docs/components/selectable-card.md): A card that can be selected, like a checkbox
-- [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline
-- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red
+- [Checkbox](docs/components/checkbox.md): A box that turns one option on or off, with an optional label. The caption is text under the box; an error has no outline: only the text
+- [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. An error is a message under the group (`status="error"` and a `caption`); the boxes do not
 - [Dialog](docs/components/dialog.md): The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to clo
 - [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel
 - [Drawer](docs/components/drawer.md): A panel that comes in from an edge of the screen, on the Base UI Drawer. It is swiped away with the finger or the pointer, and it can rest at several heights. I
@@ -129,7 +129,7 @@
 - [Pagination](docs/components/pagination.md): Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so 
 - [Popover](docs/components/popover.md): A floating panel anchored to a trigger. It opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped b
 - [Progress Bar](docs/components/progress-bar.md): A linear progress indicator
-- [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. The error is a message under the group; the circles do not turn red
+- [Radio](docs/components/radio.md): A group of radio buttons: the value is the `value` of the selected option. An error is a message under the group (`status="error"` and a `caption`); the circles
 - [Rating](docs/components/rating.md): Collects a rating as stars. Only whole values can be chosen
 - [Rating Display](docs/components/rating-display.md): Shows a rating as stars, for example an average score. It cannot be changed
 - [Segmented Control](docs/components/segmented-control.md): A control for switching between a few exclusive options

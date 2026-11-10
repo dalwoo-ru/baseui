@@ -5,7 +5,7 @@ import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 export function OptionPicker({ label, options, value, onValueChange }) {
   return (
     <div className="dd-picker">
-      <SegmentedControl label={label} fullWidth shape="full" items={options} value={value} onValueChange={onValueChange} />
+      <SegmentedControl label={label} fullWidth shape="full" options={options} value={value} onValueChange={onValueChange} />
     </div>
   );
 }

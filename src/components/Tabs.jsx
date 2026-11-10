@@ -61,7 +61,7 @@ describe(
     ],
     value: ['string', null, 'Selected tab (controlled)'],
     defaultValue: ['string', 'the first enabled tab', 'Initially selected tab'],
-    onValueChange: ['(value: string) => void', null, 'Called when the selected tab changes'],
+    onValueChange: ['(value: string, details: { reason: string; event?: Event }) => void', null, 'Called when the selected tab changes'],
     children: ['ReactNode | ((value: string) => ReactNode)', null, 'The panel under the row for tabs that have no `content`: a node, or a function of the selected value. Everything a tab switches goes here'],
     size: ["'sm' | 'md' | 'lg' | 'xl'", "'md'", 'Tab size: the label goes from 16 to 28px (Figma Small to Extra Large)'],
     showIcon: ['boolean', 'true', 'Show the tab icons'],

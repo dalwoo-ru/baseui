@@ -28,7 +28,7 @@ export function page() {
           <Switch label="Switch" />
           <SegmentedControl
             label="View"
-            items={[
+            options={[
               { value: 'a', label: 'One' },
               { value: 'b', label: 'Two' },
             ]}

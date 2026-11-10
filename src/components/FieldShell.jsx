@@ -29,7 +29,7 @@ export function pickCaption(caption, status) {
 }
 
 /** The docs of the validation props that every field takes (one text, so a change reaches all of them). */
-export const FIELD_VALIDATE_DOC = ['(value) => string | string[] | null | undefined | Promise<…>', null, 'Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it'];
+export const FIELD_VALIDATE_DOC = ['(value) => string | string[] | null | undefined | Promise<string | string[] | null | undefined>', null, 'Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it'];
 export const FIELD_VALIDATION_MODE_DOC = ["'onSubmit' | 'onBlur' | 'onChange'", "'onSubmit'", 'When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again'];
 export const FIELD_VALIDATION_DEBOUNCE_DOC = ['number', '0', 'Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)'];
 
@@ -39,6 +39,18 @@ export const CONTROL_FORM_DOC = {
   form: ['string', null, 'The id of the form that owns the control, when it stands outside of it', 'Value'],
   id: ['string', null, 'The id of the hidden input', 'Other'],
   inputRef: ['Ref<HTMLInputElement>', null, 'Ref to the hidden input', 'Other'],
+};
+/**
+ * The state of a control that is not a field (a checkbox, a switch, a group, a slider) in the words of the fields: `status="error"` and a `caption` (one text, or an object by status).
+ * `own` is the message of its `validate`. Returns whether it is in error and the text to show under it.
+ */
+export function controlNote({ status, caption, own }) {
+  const isError = !!own || status === 'error';
+  return { isError, text: own ?? pickCaption(caption, isError ? 'error' : undefined) };
+}
+export const CONTROL_STATE_DOC = {
+  status: ["'error'", null, 'The state of the control: `error` marks it invalid for a screen reader and shows the caption as an error (there is no outline: only the text). `validate` sets it by itself', 'State'],
+  caption: ['ReactNode | { normal?: ReactNode; error?: ReactNode }', null, 'The text under the control: one text, or an object by status (`{ normal: "You can change it later", error: "Choose one" }`). It is the same prop as the caption of a field', 'State'],
 };
 export const CONTROL_VALIDATE_DOC = {
   validate: [...FIELD_VALIDATE_DOC, 'State'],

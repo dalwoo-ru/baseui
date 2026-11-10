@@ -4,12 +4,12 @@ import { meta, playground } from './_helpers.jsx';
 const methods = [{ value: 'sms', label: 'SMS' }, { value: 'email', label: 'E-mail' }, { value: 'push', label: 'Push' }, { value: 'call', label: 'Call' }];
 export default meta({
   title: 'Components/CheckboxGroup', component: CheckboxGroup,
-  args: { title: 'Notification methods', options: methods, defaultValue: ['email'], size: 'md', caption: '', error: '' },
-  argTypes: { title: { control: 'text' }, size: { control: 'inline-radio', options: ['sm', 'md'] }, caption: { control: 'text' }, error: { control: 'text' } },
+  args: { title: 'Notification methods', options: methods, defaultValue: ['email'], size: 'md', caption: '', status: 'normal' },
+  argTypes: { title: { control: 'text' }, size: { control: 'inline-radio', options: ['sm', 'md'] }, caption: { control: 'text' }, status: { control: 'inline-radio', options: ['normal', 'error'], mapping: { normal: undefined }, title: 'state' } },
 });
 export const Playground = playground({ source: '{}' });
 export const WithCaption = { name: 'With Caption', args: { caption: 'You can choose several' }, parameters: { docs: { description: { story: 'A caption under the group' }, source: { originalSource: `<CheckboxGroup title="Methods" options={options} caption="You can choose several" />` } } } };
-export const WithError = { name: 'With Error', args: { defaultValue: [], error: 'Choose at least one method' }, parameters: { docs: { description: { story: 'A validation error: a message under the group, the boxes stay neutral' }, source: { originalSource: `<CheckboxGroup title="Methods" options={options} error="Choose at least one method" />` } } } };
+export const WithError = { name: 'With Error', args: { defaultValue: [], status: 'error', caption: 'Choose at least one method' }, parameters: { docs: { description: { story: 'A validation error: a message under the group, the boxes stay neutral' }, source: { originalSource: `<CheckboxGroup title="Methods" options={options} error="Choose at least one method" />` } } } };
 export const Subgroup = {
   name: 'Subgroup',
   args: { title: 'Notifications', parent: 'All notifications', defaultValue: ['orders'], options: [{ value: 'orders', label: 'Orders' }, { value: 'promo', label: 'Promotions' }, { value: 'news', label: 'News' }] },

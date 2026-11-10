@@ -1,4 +1,4 @@
-import { cx, useState, useRef, useEffect, useMemo, useCallback, useId } from '../react.js';
+import { changeDetails, cx, useState, useRef, useEffect, useMemo, useCallback, useId } from '../react.js';
 import { Combobox } from '@base-ui/react/combobox';
 import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
@@ -163,9 +163,9 @@ export function ComboboxInput({
     if (sheet && wasOpen.current && !isOpen) cell.current?.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
     wasOpen.current = isOpen;
   }, [sheet, isOpen]);
-  const change = (next) => {
+  const change = (next, details) => {
     if (value === undefined) setInner(next);
-    onValueChange?.(next);
+    onValueChange?.(next, details && typeof details === 'object' && 'reason' in details ? details : changeDetails());
   };
   const setOpen = (next, details) => {
     onOpenChange?.(next, details);
@@ -242,7 +242,7 @@ export function ComboboxInput({
         value={current}
         open={!sheet && isOpen}
         onOpenChange={rootOpenChange}
-        onValueChange={(v) => change(v)}
+        onValueChange={(v, d) => change(v, d)}
       >
         <Combobox.InputGroup className="bui-typeahead__control">
           {multiple ? (
@@ -292,10 +292,10 @@ describe(
   ComboboxInput,
   'A field to choose from a list that you filter by typing: the Base UI Combobox in the shared field shell. The value is always one of the options; a field of free text with suggestions is the Autocomplete Input. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
   {
-    options: ['Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>', null, 'Options'],
+    options: ['Array<{ value: string; label: ReactNode; details?: ReactNode; icon?: ReactNode; avatar?: ReactNode; subitem?: boolean; disabled?: boolean }>', null, 'Options'],
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
-    onValueChange: ['(value) => void', null, 'Called when the selection changes'],
+    onValueChange: ['(value, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
     id: ['string', null, 'The id of the input (for a label of your own)'],
     onBlur: ['(event) => void', null, 'Called when the focus leaves the field'],
     validate: FIELD_VALIDATE_DOC,
@@ -327,7 +327,7 @@ describe(
     defaultOpen: ['boolean', 'false', 'Initially open'],
     onOpenChange: ['(open: boolean, details) => void', null, 'Called when the list opens or closes'],
     openOnInputClick: ['boolean', 'true', 'Open the list when the input is clicked'],
-    mobileDialogProps: ['object', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
+    mobileDialogProps: ['Record<string, unknown>', null, 'Settings of the Dialog used instead of the dropdown below 768px'],
     mobileSearchPlaceholder: ['string', "'Type'", 'Placeholder of the search input inside the sheet'],
     mobileSearchLabel: ['string', "'Search'", 'Accessible name of the search input inside the sheet'],
     className: ['string', null, 'Extra class on the outer wrapper (merged)'],

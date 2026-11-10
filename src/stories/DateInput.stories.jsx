@@ -30,7 +30,7 @@ export default meta({
   },
   argTypes: {
     label: T.label,
-    weekStartsOn: { control: 'inline-radio', options: [0, 1] },
+    weekStartsOn: { control: 'inline-radio', options: [0, 1], own: true },
     locale: { control: 'inline-radio', options: ['en-US', 'de-DE', 'ru-RU', 'ja-JP'] },
     mode: { control: 'inline-radio', options: ['single', 'range'] },
     presentation: { control: 'inline-radio', options: ['auto', 'popover', 'dialog'] },

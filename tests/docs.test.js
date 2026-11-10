@@ -4,7 +4,7 @@ import * as mod from '../src/index.js';
 
 const SKIP = new Set(['field', 'className', 'style', 'children', 'ref', 'key', 'rest', 'props']);
 // parts of a compound component, described on the parent
-const NO_DOCGEN = new Set(['ChoiceSheet', 'TableBody', 'TableCell', 'TableHeader', 'TableHeaderCell', 'TableRow']);
+const NO_DOCGEN = new Set();
 
 const components = Object.entries(mod).filter(([name, fn]) => typeof fn === 'function' && /^[A-Z]/.test(name));
 

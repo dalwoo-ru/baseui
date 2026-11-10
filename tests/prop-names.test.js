@@ -18,8 +18,12 @@ describe('the names of the props', () => {
       { component: 'C', prop: 'isDisabled', type: 'boolean' },
       { component: 'D', prop: 'active', type: 'boolean' },
       { component: 'E', prop: 'size', type: "'sm' | 'huge'" },
+      { component: 'F', prop: 'error', type: 'ReactNode' },
+      { component: 'G', prop: 'onValueChange', type: '(value: string) => void' },
+      { component: 'H', prop: 'size', type: "'md' | 'sm'" },
+      { component: 'I', prop: 'filter', type: 'function' },
     ];
     const kinds = findings(rows).map((f) => `${f.kind} ${f.where}`);
-    expect(kinds).toEqual(expect.arrayContaining(['alias C.isDisabled', 'retired D.active', 'values E.size', 'overlap text / textSize']));
+    expect(kinds).toEqual(expect.arrayContaining(['alias C.isDisabled', 'retired D.active', 'values E.size', 'overlap text / textSize', 'alias F.error', 'callback G.onValueChange', 'order H.size', 'loose I.filter']));
   });
 });

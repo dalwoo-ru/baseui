@@ -1,7 +1,7 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { cx, useControllable, useId } from '../react.js';
 import { useControlValidation } from '../use-field-validation.js';
-import { pickCaption, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
+import { controlNote, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC, CONTROL_STATE_DOC } from './FieldShell.jsx';
 import { describe } from '../doc.js';
 import { formatNumber, FORMAT_DOC, LOCALE_DOC } from '../number-format.js';
 
@@ -87,7 +87,7 @@ function RangeSlider({
       data-slot="range-slider"
       className={cx('bui-range', className)}
       value={v}
-      onValueChange={(next) => setV(next)}
+      onValueChange={(next, details) => setV(next, details)}
       onValueCommitted={onValueCommitted ? (next) => onValueCommitted(next) : undefined}
       min={min}
       max={max}
@@ -122,14 +122,14 @@ function RangeSlider({
   );
 }
 
-export function Slider({ range = false, validate, validationMode, validationDebounceTime, error: errorProp, caption, className, ...props }) {
+export function Slider({ range = false, validate, validationMode, validationDebounceTime, status, caption, className, ...props }) {
   // the value is kept here, so the slider can be checked: the one that draws it is always controlled
   const [v, setV] = useControllable(props.value, props.defaultValue ?? (range ? [25, 75] : 0), props.onValueChange);
   const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: v, disabled: props.disabled, name: props.name });
-  const error = errorProp ?? check.error;
-  const note = error ? <span className="bui-slider__error" data-test="inputError">{error}</span> : pickCaption(caption) && <span className="bui-slider__caption">{pickCaption(caption)}</span>;
+  const state = controlNote({ status, caption, own: check.error });
+  const note = state.text && (state.isError ? <span className="bui-slider__error" data-test="inputError">{state.text}</span> : <span className="bui-slider__caption">{state.text}</span>);
   const { defaultValue: _initial, ...others } = props;
-  const shared = { ...others, value: v, onValueChange: setV, 'aria-invalid': error ? true : undefined };
+  const shared = { ...others, value: v, onValueChange: setV, 'aria-invalid': state.isError ? true : undefined };
   return (
     <div ref={check.ref} onBlur={check.onBlur} data-slot="slider-field" className={cx('bui-slider__field', className)}>
       {range ? <RangeSlider {...shared} /> : <SingleSlider {...shared} />}
@@ -141,7 +141,7 @@ describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lo
   range: ['boolean', 'false', 'Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider'],
   value: ['number | [number, number]', null, 'Value; a pair with `range`'],
   defaultValue: ['number | [number, number]', '0', 'Initial value; with `range` a pair, [25, 75] by default'],
-  onValueChange: ['(value: number | [number, number]) => void', null, 'Called when the value changes'],
+  onValueChange: ['(value: number | [number, number], details: { reason: string; event?: Event }) => void', null, 'Called when the value changes'],
   min: ['number', '0', 'Minimum'],
   max: ['number', '100', 'Maximum'],
   step: ['number', '1', 'Step'],
@@ -153,8 +153,7 @@ describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lo
   showValue: ['boolean', 'false', 'Show the current value; a range shows "lower – upper"'],
   thumbLabels: ['[string, string]', "['Minimum', 'Maximum']", 'Range only: accessible names of the two thumbs'],
   onValueCommitted: ['(value: number | [number, number]) => void', null, 'Called when the person lets go of the thumb or the key, with the final value (`onValueChange` is called all the way)'],
-  caption: ["ReactNode | { normal?: ReactNode; error?: ReactNode }", null, 'The text under the slider: one text, or an object by status'],
-  error: ['ReactNode', null, 'Error text under the slider; the message of `validate` shows in the same place'],
+  ...CONTROL_STATE_DOC,
   disabled: ['boolean', 'false', 'Disabled state'],
   ...CONTROL_FORM_DOC,
   ...CONTROL_VALIDATE_DOC,

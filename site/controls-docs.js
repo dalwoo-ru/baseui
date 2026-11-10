@@ -17,7 +17,7 @@ export function literalsOf(raw) {
 }
 
 // props that are a state the component keeps or is given (a control would fight the component), not a setting
-const STATE = new Set(['open', 'defaultOpen', 'checked', 'defaultChecked', 'pressed', 'defaultPressed', 'expanded', 'titleVisible', 'keepMounted', 'manualSort', 'hasMore', 'floating']);
+const STATE = new Set(['validationMode', 'open', 'defaultOpen', 'checked', 'defaultChecked', 'pressed', 'defaultPressed', 'expanded', 'titleVisible', 'keepMounted', 'manualSort', 'hasMore', 'floating']);
 
 /** Makes the controls of a page say what the component says: options from the type of the prop, and a control for every choice and switch of the component that has none. `argTypes[name] = false` leaves a prop out. */
 export function syncControls(meta) {

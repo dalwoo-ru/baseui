@@ -278,13 +278,13 @@ export const TableCell = ({ children, align, ...rest }) => (
 );
 
 describe(Table, 'Tabular data with sorting, selection and several looks', {
-  data: ['object[]', null, 'Row data; without it the table renders its children'],
+  data: ['Array<Record<string, any>>', null, 'Row data; without it the table renders its children'],
   columns: [
     "Array<{ key: string; header?: ReactNode; width?: number | pixel() | proportional(); align?: 'start' | 'center' | 'end'; sortable?: boolean | { sortKey }; sortValue?: (row) => any; renderCell?: (row) => ReactNode }>",
     null,
     'Column definitions',
   ],
-  rowKey: ['string | (row) => string', "'id'", 'Field or function that gives a row its key'],
+  rowKey: ['string | ((row: Record<string, any>) => string)', "'id'", 'Field or function that gives a row its key'],
   caption: ['string', null, 'Accessible caption'],
   density: ["'compact' | 'balanced' | 'spacious'", "'balanced'", 'Row height'],
   dividers: ["'rows' | 'columns' | 'grid' | 'none'", "'rows'", 'Which divider lines to draw'],
@@ -294,15 +294,26 @@ describe(Table, 'Tabular data with sorting, selection and several looks', {
   textOverflow: ["'wrap' | 'truncate'", "'wrap'", 'Wrap long text or cut it with an ellipsis'],
   sort: ["{ key: string; direction: 'asc' | 'desc' } | null", null, 'Sort state (controlled)'],
   defaultSort: ["{ key: string; direction: 'asc' | 'desc' } | null", null, 'Initial sort state'],
-  onSortChange: ['(sort) => void', null, 'Called when a sortable header is clicked'],
+  onSortChange: ['(sort, details: { reason: string; event?: Event }) => void', null, 'Called when a sortable header is clicked'],
   manualSort: ['boolean', 'false', 'Do not sort rows; sort the data yourself'],
   selectionMode: ["'none' | 'single' | 'multiple'", "'none'", 'Adds a selection column'],
   selectedKeys: ['string[]', null, 'Selected row keys (controlled)'],
   defaultSelectedKeys: ['string[]', '[]', 'Initially selected row keys'],
-  onSelectionChange: ['(keys) => void', null, 'Called when the selection changes'],
+  onSelectionChange: ['(keys, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
   onRowClick: ['(row) => void', null, 'Makes rows clickable'],
   stickyHeader: ['boolean', 'false', 'Keep the header visible while scrolling'],
   maxHeight: ['number | string', null, 'Scroll the rows inside this height'],
   loading: ['boolean', 'false', 'Show skeleton rows'],
   emptyState: ['ReactNode', "'No data'", 'Shown when there are no rows'],
+});
+describe(TableHeader, 'The head of a table that is written by hand (`<Table>` with children): a `thead`', { children: ['ReactNode', null, 'Table Row with Table Header Cell'] });
+describe(TableBody, 'The body of a table that is written by hand: a `tbody`', { children: ['ReactNode', null, 'The rows'] });
+describe(TableRow, 'A row of a table that is written by hand: a `tr`', { children: ['ReactNode', null, 'The cells of the row'] });
+describe(TableHeaderCell, 'A cell of the head of a table that is written by hand: a `th` of a column', {
+  align: ["'start' | 'center' | 'end'", "'start'", 'The alignment of the text'],
+  children: ['ReactNode', null, 'The name of the column'],
+});
+describe(TableCell, 'A cell of a table that is written by hand: a `td`', {
+  align: ["'start' | 'center' | 'end'", "'start'", 'The alignment of the text'],
+  children: ['ReactNode', null, 'The content of the cell'],
 });

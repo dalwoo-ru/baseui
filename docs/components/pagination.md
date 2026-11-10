@@ -20,7 +20,7 @@ Navigation between pages. The number of items is always the same (the first and 
 | --- | --- | --- | --- |
 | `page` | `number` | — | Current page (1-based) |
 | `total` | `number` | — | Number of pages |
-| `onPageChange` | `(page: number) => void` | — | Called with the new page |
+| `onPageChange` | `(page: number, details: { reason: string; event?: Event }) => void` | — | Called with the new page |
 | `siblings` | `number` | `1` | Pages shown on each side of the current one |
 | `autoScroll` | `boolean` | `false` | Loads the next page by itself every `autoScrollInterval`; it waits while the pointer or the focus is on the control and while the tab is hidden |
 | `autoScrollInterval` | `number` | `3000` | Auto scroll: milliseconds between pages (at least 300) |

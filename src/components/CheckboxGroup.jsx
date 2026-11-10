@@ -1,6 +1,6 @@
-import { cx, useState } from '../react.js';
+import { cx, useState, changeDetails } from '../react.js';
 import { useControlValidation } from '../use-field-validation.js';
-import { pickCaption, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
+import { controlNote, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC, CONTROL_STATE_DOC } from './FieldShell.jsx';
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Checkbox, SIZE_DOC, MOTION_DOC } from './Checkbox.jsx';
 import { describe } from '../doc.js';
@@ -11,7 +11,7 @@ export function CheckboxGroup({
   parent,
   options,
   caption,
-  error: errorProp,
+  status,
   validate,
   validationMode,
   validationDebounceTime,
@@ -29,13 +29,12 @@ export function CheckboxGroup({
 }) {
   const [inner, setInner] = useState(defaultValue ?? []);
   const current = value ?? inner;
-  const change = (next) => {
+  const change = (next, details) => {
     setInner(next);
-    onValueChange?.(next);
+    onValueChange?.(next, details ?? changeDetails());
   };
   const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: current, disabled: rest.disabled, name: rest.name });
-  const error = errorProp ?? check.error;
-  const note = pickCaption(caption, error ? 'error' : undefined);
+  const note = controlNote({ status, caption, own: check.error });
   const checked = options.filter((o) => current.includes(o.value)).length;
   const all = checked === options.length;
   return (
@@ -58,7 +57,7 @@ export function CheckboxGroup({
             motion={motion}
             checked={all}
             indeterminate={!!checked && !all}
-            onCheckedChange={() => change(all ? [] : options.map((o) => o.value))}
+            onCheckedChange={(c, details) => change(all ? [] : options.map((o) => o.value), details)}
           />
         )}
         {options.map((o) => (
@@ -70,32 +69,32 @@ export function CheckboxGroup({
             motion={motion}
             disabled={o.disabled}
             data-testid={o.dataTestId}
-            onCheckedChange={(c) => onOptionChange?.(o, c)}
+            onCheckedChange={(c, details) => onOptionChange?.(o, c, details)}
             className={cx(parent && 'bui-checkbox-group__subgroup')}
           />
         ))}
       </BaseCheckboxGroup>
-      {error ? (
+      {note.text && (note.isError ? (
         <span className="bui-checkbox-group__error" data-test="inputError">
-          {error}
+          {note.text}
         </span>
       ) : (
-        note && <span className="bui-checkbox-group__caption">{note}</span>
-      )}
+        <span className="bui-checkbox-group__caption">{note.text}</span>
+      ))}
     </div>
   );
 }
 describe(
   CheckboxGroup,
-  'A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red',
+  'A group of checkboxes: the value is an array of the checked `value`s. An error is a message under the group (`status="error"` and a `caption`); the boxes do not turn red',
   {
     title: ['ReactNode', null, 'Group title'],
     options: ['Array<{ value: string; label: ReactNode; disabled?: boolean }>', null, 'The checkboxes of the group'],
     value: ['string[]', null, 'Checked values (controlled)'],
     defaultValue: ['string[]', '[]', 'Initially checked values (uncontrolled)'],
-    onValueChange: ['(value: string[]) => void', null, 'Called with the new array of checked values'],
+    onValueChange: ['(value: string[], details: { reason: string; event?: Event }) => void', null, 'Called with the new array of checked values'],
     onOptionChange: [
-      '(option, checked: boolean) => void',
+      '(option, checked: boolean, details: { reason: string; event?: Event }) => void',
       null,
       'Called for the changed option together with `onValueChange`, with its new state; not for a click on `parent`',
     ],
@@ -104,8 +103,7 @@ describe(
       null,
       'Label of a parent “select all” checkbox. It toggles all options, shows the mixed state on a partial selection and indents the options. It is not part of the value',
     ],
-    caption: ['ReactNode | { normal?: ReactNode; error?: ReactNode }', null, 'Caption under the group: one text, or an object by status (`error` is shown while the group has an error)'],
-    error: ['ReactNode', null, 'Error text under the group (replaces the caption). The boxes do not turn red: only the message. The message of `validate` shows in the same place'],
+    ...CONTROL_STATE_DOC,
     size: ["'sm' | 'md'", "'md'", SIZE_DOC],
     motion: ["'off' | 'basic' | 'enhanced'", 'theme', MOTION_DOC],
     disabled: ['boolean', 'false', 'Disables every checkbox of the group'],

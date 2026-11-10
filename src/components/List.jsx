@@ -73,7 +73,7 @@ export function ListItem({
     onClick?.(e);
     if (expandable) {
       if (!controlled) setInnerExpanded(!open);
-      onExpandedChange?.(!open);
+      onExpandedChange?.(!open, { reason: 'trigger-press', event: undefined });
     }
   };
   const rowClass = cx('bui-list__row', subitem && 'bui-list__subitem', hasControl && 'bui-list__with-control');
@@ -172,7 +172,7 @@ describe(
     items: ['ReactNode', null, 'Nested `ListItem` rows: they make the row expandable (a button with a chevron)'],
     expanded: ['boolean', null, 'Whether the row is expanded (controlled)'],
     defaultExpanded: ['boolean', 'false', 'Whether the row is initially expanded'],
-    onExpandedChange: ['(expanded: boolean) => void', null, 'Called with the new expansion state'],
+    onExpandedChange: ['(expanded: boolean, details: { reason: string; event?: Event }) => void', null, 'Called with the new expansion state'],
     subitem: ['boolean', 'false', 'A second-level row: shifted to the right by the indent width'],
     current: ['boolean', 'false', 'The row of the page or the step where the person is now: a filled background and `aria-current` on an interactive row (the word of the vocabulary: not `active`)'],
     disabled: ['boolean', 'false', 'An inactive row: muted texts, no clicks, the control is inert'],

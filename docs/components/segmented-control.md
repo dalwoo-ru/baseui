@@ -18,10 +18,10 @@ A control for switching between a few exclusive options
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `Array<{ value: string; label: string; icon?: ReactNode; counter?: number \| string; badge?: ReactNode \| string; disabled?: boolean }>` | — | Segments |
+| `options` | `Array<{ value: string; label: string; icon?: ReactNode; counter?: number \| string; badge?: ReactNode \| string; disabled?: boolean }>` | — | Segments |
 | `value` | `string` | — | Selected value |
 | `defaultValue` | `string` | — | Initial value (first enabled) |
-| `onValueChange` | `(value: string) => void` | — | Called when the selection changes |
+| `onValueChange` | `(value: string, details: { reason: string; event?: Event }) => void` | — | Called when the selection changes |
 | `size` | `'sm' \| 'md'` | `'md'` | Control height |
 | `fullWidth` | `boolean` | `false` | Fill the container width; segments are equal |
 | `showIcon` | `boolean` | `true` | Show the item icons |

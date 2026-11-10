@@ -32,6 +32,6 @@ describe('OptionPicker', () => {
     const onValueChange = vi.fn();
     render(<OptionPicker label="Размер" options={[{ value: '25', label: '25 см' }, { value: '30', label: '30 см' }]} value="25" onValueChange={onValueChange} />);
     await userEvent.click(screen.getByRole('radio', { name: '30 см' }));
-    expect(onValueChange).toHaveBeenCalledWith('30');
+    expect(onValueChange).toHaveBeenCalledWith('30', expect.anything());
   });
 });
