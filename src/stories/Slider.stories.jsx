@@ -33,4 +33,10 @@ export const RangeDisabled = example({
   render: () => W(360, <Slider range label="Price" defaultValue={[30, 60]} disabled showValue />),
   source: `<Slider range defaultValue={[30, 60]} disabled />`,
 });
-export const __namedExportsOrder = ['Playground', 'Range', 'MinimumGap', 'RangeDisabled'];
+export const Format = example({
+  name: 'Format',
+  description: 'The value is written with `format`; `onValueCommitted` gets the final value when the thumb or the key is let go',
+  render: () => W(360, <Slider label="Budget" showValue defaultValue={300} max={1000} step={50} largeStep={200} format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }} locale="en-US" />),
+  source: `<Slider label="Budget" showValue max={1000} step={50} format={{ style: 'currency', currency: 'USD' }} onValueCommitted={save} />`,
+});
+export const __namedExportsOrder = ['Playground', 'Range', 'MinimumGap', 'RangeDisabled', 'Format'];

@@ -37,6 +37,7 @@ export function TextInput({
   defaultValue,
   onChange,
   onValueChange,
+  fieldName,
   disabled = false,
   ...rest
 }) {
@@ -95,7 +96,7 @@ export function TextInput({
       validate={validate}
       validationMode={validationMode}
       validationDebounceTime={validationDebounceTime}
-      name={rest.name}
+      name={fieldName ?? rest.name}
       disabled={disabled}
       loading={loading}
       startIcon={startIcon}
@@ -157,6 +158,7 @@ describe(TextInput, 'A single-line text field with a floating label, built on th
   onValueChange: ['(value: string, details: { reason: string; event: Event }) => void', null, 'Called with the new value on every change, as the other fields do; `details.event` is the event of the input', 'Value'],
   onChange: ['(event) => void', null, 'Called on every change with the event of the input (`onValueChange` gives the value)', 'Value'],
   type: ['string', "'text'", 'Input type. A password is the Password Input, a search the Search Input, a message the Message Input', 'Value'],
+  fieldName: ['string', null, '@internal The name of the field for its form when the input itself carries no name (the Number Input with a format)', 'Other'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)', 'Other'],
   ref: ['Ref<HTMLInputElement>', null, 'Ref to the input element itself', 'Other'],
 });

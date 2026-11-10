@@ -26,6 +26,9 @@ Selects a number in a range, or with `range` two numbers: a lower and an upper b
 | `min` | `number` | `0` | Minimum |
 | `max` | `number` | `100` | Maximum |
 | `step` | `number` | `1` | Step |
+| `largeStep` | `number` | `10` | Step with Shift held, and of Page Up and Page Down |
+| `format` | `Intl.NumberFormatOptions` | — | How the number is written for a person: the options of `Intl.NumberFormat` (`{ style: "currency", currency: "USD" }`, `{ style: "percent" }`, `{ style: "unit", unit: "kilogram" }`) |
+| `locale` | `Intl.LocalesArgument` | `the locale of the browser` | The locale of the number format |
 | `minStepsBetweenValues` | `number` | `0` | Range only: the least number of steps between the two thumbs |
 | `label` | `ReactNode` | — | Label above the track |
 | `showValue` | `boolean` | `false` | Show the current value; a range shows "lower – upper" |
@@ -44,6 +47,7 @@ Selects a number in a range, or with `range` two numbers: a lower and an upper b
 
 ## Examples
 
+- Format
 - Minimum Gap
 - Range
 - Range Disabled

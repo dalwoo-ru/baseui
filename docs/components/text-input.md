@@ -50,6 +50,7 @@ A single-line text field with a floating label
 | `onValueChange` | `(value: string, details: { reason: string; event: Event }) => void` | — | Called with the new value on every change, as the other fields do; `details.event` is the event of the input |
 | `onChange` | `(event) => void` | — | Called on every change with the event of the input (`onValueChange` gives the value) |
 | `type` | `string` | `'text'` | Input type. A password is the Password Input, a search the Search Input, a message the Message Input |
+| `fieldName` | `string` | — | @internal The name of the field for its form when the input itself carries no name (the Number Input with a format) |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLInputElement>` | — | Ref to the input element itself |
 

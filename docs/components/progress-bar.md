@@ -21,16 +21,22 @@ A linear progress indicator
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | — | Progress from 0 to 100; omit for indeterminate |
+| `value` | `number \| null` | — | Progress from `min` to `max` (0 to 100 by default); without it, or with null, the bar is indeterminate: something is going on, and how much is not known |
+| `min` | `number` | `0` | The value of an empty bar |
+| `max` | `number` | `100` | The value of a full bar |
+| `format` | `Intl.NumberFormatOptions` | — | How the number is written for a person: the options of `Intl.NumberFormat` (`{ style: "currency", currency: "USD" }`, `{ style: "percent" }`, `{ style: "unit", unit: "kilogram" }`) |
+| `locale` | `Intl.LocalesArgument` | `the locale of the browser` | The locale of the number format |
+| `getAriaValueText` | `(formatted: string, value: number) => string` | — | What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format` |
 | `size` | `'sm' \| 'md'` | `'md'` | Bar thickness |
 | `color` | `'brand' \| 'accent' \| 'success' \| 'warning' \| 'error' \| 'blue' \| 'blue-light' \| 'green' \| 'green-light' \| 'orange' \| 'pink' \| 'red'` | `'brand'` | Color of the fill, a color of the design system: the brand and accent backgrounds, the status colors or an accent color |
 | `sections` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8` | `1` | Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split |
 | `label` | `ReactNode` | — | Label above the bar |
-| `showValue` | `boolean` | `false` | Show the value as a percentage |
+| `showValue` | `boolean` | `false` | Show the value: the percent of the way, or the number as `format` writes it |
 
 ## Examples
 
 - Colors
+- Format
 - Indeterminate
 - Sections
 

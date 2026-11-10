@@ -2388,7 +2388,7 @@ export interface NavbarProps extends Omit<ComponentProps<'header'>, "title" | "s
 /** The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right */
 export function Navbar(props: NavbarProps): ReactElement | null;
 
-export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "label" | "size" | "textSize" | "validate" | "disabled" | "loading" | "readOnly" | "children"> {
+export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "smallStep" | "largeStep" | "format" | "locale" | "onValueCommitted" | "name" | "label" | "size" | "textSize" | "validate" | "disabled" | "loading" | "readOnly" | "children"> {
   /**
    * Value
    */
@@ -2410,10 +2410,37 @@ export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaul
    */
   max?: number;
   /**
-   * Step
+   * Step of the buttons and of the arrow keys
    * @default 1
    */
   step?: number;
+  /**
+   * Step with Alt held
+   * @default 0.1
+   */
+  smallStep?: number;
+  /**
+   * Step with Shift held, and of Page Up and Page Down
+   * @default 10
+   */
+  largeStep?: number;
+  /**
+   * How the number is written for a person: the options of `Intl.NumberFormat` (`{ style: "currency", currency: "USD" }`, `{ style: "percent" }`, `{ style: "unit", unit: "kilogram" }`)
+   */
+  format?: Intl.NumberFormatOptions;
+  /**
+   * The locale of the number format
+   * @default the locale of the browser
+   */
+  locale?: Intl.LocalesArgument;
+  /**
+   * Called when the change is done: the focus leaves the field with another number, or a button is pressed (`onValueChange` is called on every key)
+   */
+  onValueCommitted?: (value: number | null) => void;
+  /**
+   * The name of the number in the data of a form (with `format` a hidden input carries the plain number)
+   */
+  name?: string;
   /**
    * Text above the field, outside of it, semi-bold (the field hugs its content). Without it pass `aria-label`
    */
@@ -2847,11 +2874,34 @@ export interface ProductListingProps extends Omit<ComponentProps<'div'>, "items"
 /** A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the default), an endless scroll or pagination, by setting */
 export function ProductListing(props: ProductListingProps): ReactElement | null;
 
-export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | "size" | "color" | "sections" | "label" | "showValue" | "children"> {
+export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | "min" | "max" | "format" | "locale" | "getAriaValueText" | "size" | "color" | "sections" | "label" | "showValue" | "children"> {
   /**
-   * Progress from 0 to 100; omit for indeterminate
+   * Progress from `min` to `max` (0 to 100 by default); without it, or with null, the bar is indeterminate: something is going on, and how much is not known
    */
-  value?: number;
+  value?: number | null;
+  /**
+   * The value of an empty bar
+   * @default 0
+   */
+  min?: number;
+  /**
+   * The value of a full bar
+   * @default 100
+   */
+  max?: number;
+  /**
+   * How the number is written for a person: the options of `Intl.NumberFormat` (`{ style: "currency", currency: "USD" }`, `{ style: "percent" }`, `{ style: "unit", unit: "kilogram" }`)
+   */
+  format?: Intl.NumberFormatOptions;
+  /**
+   * The locale of the number format
+   * @default the locale of the browser
+   */
+  locale?: Intl.LocalesArgument;
+  /**
+   * What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format`
+   */
+  getAriaValueText?: (formatted: string, value: number) => string;
   /**
    * Bar thickness
    * @default 'md'
@@ -2872,7 +2922,7 @@ export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | 
    */
   label?: ReactNode;
   /**
-   * Show the value as a percentage
+   * Show the value: the percent of the way, or the number as `format` writes it
    * @default false
    */
   showValue?: boolean;
@@ -3521,7 +3571,7 @@ export interface SkeletonProps extends Omit<AllHTMLAttributes<HTMLElement>, "var
 /** A placeholder shown while content loads */
 export function Skeleton(props: SkeletonProps): ReactElement | null;
 
-export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range" | "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "minStepsBetweenValues" | "label" | "showValue" | "thumbLabels" | "onValueCommitted" | "caption" | "error" | "disabled" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "children"> {
+export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range" | "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "largeStep" | "format" | "locale" | "minStepsBetweenValues" | "label" | "showValue" | "thumbLabels" | "onValueCommitted" | "caption" | "error" | "disabled" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "children"> {
   /**
    * Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider
    * @default false
@@ -3555,6 +3605,20 @@ export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range
    * @default 1
    */
   step?: number;
+  /**
+   * Step with Shift held, and of Page Up and Page Down
+   * @default 10
+   */
+  largeStep?: number;
+  /**
+   * How the number is written for a person: the options of `Intl.NumberFormat` (`{ style: "currency", currency: "USD" }`, `{ style: "percent" }`, `{ style: "unit", unit: "kilogram" }`)
+   */
+  format?: Intl.NumberFormatOptions;
+  /**
+   * The locale of the number format
+   * @default the locale of the browser
+   */
+  locale?: Intl.LocalesArgument;
   /**
    * Range only: the least number of steps between the two thumbs
    * @default 0
@@ -4126,7 +4190,7 @@ export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
 /** A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows` */
 export function TextAreaInput(props: TextAreaInputProps): ReactElement | null;
 
-export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "prefix" | "suffix" | "startIcon" | "action" | "actionLabel" | "onAction" | "onClear" | "status" | "caption" | "disabled" | "loading" | "validate" | "validationMode" | "validationDebounceTime" | "value" | "defaultValue" | "onValueChange" | "onChange" | "type" | "className" | "ref" | "children"> {
+export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "prefix" | "suffix" | "startIcon" | "action" | "actionLabel" | "onAction" | "onClear" | "status" | "caption" | "disabled" | "loading" | "validate" | "validationMode" | "validationDebounceTime" | "value" | "defaultValue" | "onValueChange" | "onChange" | "type" | "fieldName" | "className" | "ref" | "children"> {
   /**
    * Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat)
    * @default 'standard'
@@ -4236,6 +4300,10 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    * @default 'text'
    */
   type?: string;
+  /**
+   * @internal The name of the field for its form when the input itself carries no name (the Number Input with a format)
+   */
+  fieldName?: string;
   /**
    * Extra class on the outer wrapper (merged)
    */

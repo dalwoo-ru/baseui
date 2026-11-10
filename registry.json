@@ -197,6 +197,11 @@
           "target": "~/baseui/src/icon-weight.js"
         },
         {
+          "path": "src/number-format.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/number-format.js"
+        },
+        {
           "path": "src/react.js",
           "type": "registry:lib",
           "target": "~/baseui/src/react.js"

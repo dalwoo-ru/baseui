@@ -47,4 +47,10 @@ export const Sections = example({
   ),
   source: `<ProgressBar sections={5} value={70} color="success" />`,
 });
-export const __namedExportsOrder = ['Playground', 'Indeterminate', 'Colors', 'Sections'];
+export const Format = example({
+  name: 'Format',
+  description: 'A scale of its own (`min`, `max`) and the value written with `format`; `getAriaValueText` says it in full for a screen reader',
+  render: () => W(360, <ProgressBar label="Storage" showValue value={3} max={12} format={{ style: 'unit', unit: 'gigabyte' }} locale="en-US" getAriaValueText={(text) => `${text} of 12 GB used`} />),
+  source: `<ProgressBar label="Storage" showValue value={3} max={12} format={{ style: 'unit', unit: 'gigabyte' }} />`,
+});
+export const __namedExportsOrder = ['Playground', 'Indeterminate', 'Colors', 'Sections', 'Format'];

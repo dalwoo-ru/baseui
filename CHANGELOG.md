@@ -1,5 +1,12 @@
 # Changelog
 
+## Numbers: one format, large steps, the committed value (shared)
+
+- **`format` and `locale`** (the options of `Intl.NumberFormat`) on Number Input, Slider and Progress Bar, from one helper (`src/number-format.js`, `formatNumber`). A Number Input shows the formatted number out of focus and the plain one while it is edited; with a format a hidden input carries the number to the form
+- **Number Input:** `largeStep` (Shift with an arrow, Page Up and Page Down; 10), `smallStep` (Alt; 0.1), Home and End go to `min` and `max`, the sum of a step is rounded (0.1 + 0.2 is 0.3), `onValueCommitted` (when the focus leaves with another number, or a button is pressed), `name`
+- **Slider:** `largeStep`, the value written with the format (also `aria-valuetext`)
+- **Progress Bar:** `min` and `max`, `value={null}` is indeterminate as no value is, `getAriaValueText`, `data-indeterminate` and `data-complete`
+
 ## Validation for every control, Form errors, and the Drawer finished (shared)
 
 - **`validate`, `validationMode`, `validationDebounceTime`** now also on Checkbox, Switch, Radio Group, Checkbox Group, Slider and OTP Input (`useControlValidation`, the same rules as a field): the message shows in the place of the control's own `error`, at the submit of a `Form` (it waits for them, the first wrong one gets the focus) or as the mode says. Checkbox and Switch pass the checked state, a group its array or value, a Slider the number or the pair, an OTP Input the code

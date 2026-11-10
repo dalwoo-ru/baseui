@@ -3,6 +3,7 @@ import { cx, useControllable, useId } from '../react.js';
 import { useControlValidation } from '../use-field-validation.js';
 import { pickCaption, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
 import { describe } from '../doc.js';
+import { formatNumber, FORMAT_DOC, LOCALE_DOC } from '../number-format.js';
 
 function SingleSlider({
   value,
@@ -15,18 +16,22 @@ function SingleSlider({
   showValue = false,
   disabled = false,
   onValueCommitted,
+  largeStep = 10,
+  format,
+  locale,
   className,
   ...rest
 }) {
   const [v, setV] = useControllable(value, defaultValue, onValueChange);
   const id = useId();
+  const clamp = (n) => Math.min(max, Math.max(min, n));
   const pct = ((v - min) / (max - min)) * 100;
   return (
     <div data-slot="slider" className={cx('bui-slider', disabled && 'bui-slider--disabled', className)}>
       {(label || showValue) && (
         <div data-slot="slider-head" className="bui-slider__head">
           <label htmlFor={id}>{label}</label>
-          {showValue && <output htmlFor={id}>{v}</output>}
+          {showValue && <output htmlFor={id}>{formatNumber(v, format, locale)}</output>}
         </div>
       )}
       <input
@@ -38,7 +43,15 @@ function SingleSlider({
         value={v}
         disabled={disabled}
         style={{ '--bui-slider-pct': `${pct}%` }}
+        aria-valuetext={format || locale ? formatNumber(v, format, locale) : undefined}
         onChange={(e) => setV(Number(e.target.value))}
+        // a large step: Shift with an arrow, Page Up and Page Down
+        onKeyDown={(e) => {
+          const d = e.key === 'PageUp' || (e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowRight')) ? 1 : e.key === 'PageDown' || (e.shiftKey && (e.key === 'ArrowDown' || e.key === 'ArrowLeft')) ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          setV(clamp(v + d * largeStep));
+        }}
         // the value is committed when the pointer or the key is let go
         onPointerUp={(e) => onValueCommitted?.(Number(e.currentTarget.value))}
         onKeyUp={(e) => onValueCommitted?.(Number(e.currentTarget.value))}
@@ -61,6 +74,9 @@ function RangeSlider({
   disabled = false,
   thumbLabels = ['Minimum', 'Maximum'],
   onValueCommitted,
+  largeStep = 10,
+  format,
+  locale,
   className,
   ...rest
 }) {
@@ -77,6 +93,9 @@ function RangeSlider({
       max={max}
       step={step}
       minStepsBetweenValues={minStepsBetweenValues}
+      largeStep={largeStep}
+      format={format}
+      locale={locale}
       disabled={disabled}
       aria-labelledby={label ? `${id}-label` : undefined}
       {...rest}
@@ -86,7 +105,7 @@ function RangeSlider({
           <span id={`${id}-label`}>{label}</span>
           {showValue && (
             <output>
-              {v[0]} – {v[1]}
+              {formatNumber(v[0], format, locale)} – {formatNumber(v[1], format, locale)}
             </output>
           )}
         </div>
@@ -126,6 +145,9 @@ describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lo
   min: ['number', '0', 'Minimum'],
   max: ['number', '100', 'Maximum'],
   step: ['number', '1', 'Step'],
+  largeStep: ['number', '10', 'Step with Shift held, and of Page Up and Page Down'],
+  format: FORMAT_DOC,
+  locale: LOCALE_DOC,
   minStepsBetweenValues: ['number', '0', 'Range only: the least number of steps between the two thumbs'],
   label: ['ReactNode', null, 'Label above the track'],
   showValue: ['boolean', 'false', 'Show the current value; a range shows "lower – upper"'],
