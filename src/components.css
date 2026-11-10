@@ -357,9 +357,12 @@
 .bui-checkbox-group__title,
 .bui-radio-group__title,
 .bui-token-group__title,
-.bui-field__title,
 .bui-segmented-field__title {
   font: var(--bui-font-weight-semibold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family);
+  color: var(--bui-text-and-icon-primary);
+}
+.bui-field__title {   /* the title of an outside label has the size of the text of its field: 16, and 14 in a small field (as the title of a group of tokens of that size) */
+  font: var(--bui-font-weight-semibold) var(--ft, var(--bui-text-base)) / var(--ftl, var(--bui-text-base--line-height)) var(--bui-typography-font-family);
   color: var(--bui-text-and-icon-primary);
 }
 .bui-checkbox-group__list {

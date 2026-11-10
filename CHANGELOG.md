@@ -1,5 +1,9 @@
 # Changelog
 
+## An outside label has the size of its field (shared)
+
+- The title of an outside label (`.bui-field__title`) follows the text of its field: 16 in a medium field, 14 in a small one, as the title of a group of tokens of that size. It was always 16
+
 ## Text Input: the props in the order of the panel, an action and a caption by status (breaking: `clearable` is gone, the field variants are renamed; shared)
 
 - **Variant:** the fields have `standard` (a background, the default) and `ghost` (none). They were `filled` and `standard`; the value is renamed for the whole family of fields (Text Input, Text Area Input, Select Input, Autocomplete Input, Search Input, Message Input, Date Input, Number Input), because they share one box. The internal classes follow (`bui-field__standard`, `bui-field__ghost`)
