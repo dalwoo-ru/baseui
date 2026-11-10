@@ -245,7 +245,7 @@
 .bui-datepicker .bui-popover__trigger { display: block; width: 100%; }
 .bui-datepicker--token, .bui-datepicker--token.bui-popover, .bui-datepicker--token .bui-popover__trigger { display: inline-flex; width: auto; }   /* a chip hugs its text, in a row with other chips */
 .bui-datepicker__field { display: block; width: 100%; cursor: pointer; }
-/* the same surface as the Select Input / Autocomplete Input dropdown */
+/* the same surface as the Select Input / Combobox Input dropdown */
 .bui-datepicker__panel.bui-popover__panel { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; padding: var(--bui-spacing-4); border-radius: var(--bui-radius-custom-20); box-shadow: 0 4px 28px color-mix(in srgb, var(--bui-extensions-text-and-icon-always-dark) 12%, transparent); }
 @media (prefers-reduced-motion: reduce) { .bui-calendar__day, .bui-calendar__nav { transition: none; } }
 
@@ -1136,7 +1136,7 @@
   background-color: transparent;
 }
 
-/* Dropdown size: the list follows the size of the field it opens from (Select Input, Autocomplete Input and Dropdown set data-size). sm = 40px items, 20px icons,
+/* Dropdown size: the list follows the size of the field it opens from (Select Input, Combobox Input and Dropdown set data-size). sm = 40px items, 20px icons,
    radius 12 inside the 16 of the list (concentric: 16 - 4px padding) */
 .bui-dropdown[data-size="sm"] { border-radius: var(--bui-radius-2xl); }
 .bui-dropdown[data-size="sm"] .bui-dropdown__item { height: 40px; border-radius: var(--bui-radius-xl); }
@@ -1144,15 +1144,15 @@
 .bui-dropdown[data-size="sm"] .bui-dropdown__check svg { width: 20px; height: 20px; }
 .bui-dropdown[data-size="sm"] .bui-dropdown__item--subitem { padding-left: calc(var(--bui-spacing-3) + var(--bui-spacing-5)); }
 .bui-dropdown[data-size="sm"] .bui-dropdown__group { padding: var(--bui-spacing-2) var(--bui-spacing-3) var(--bui-spacing-1); }
-/* the standalone Dropdown (the item styles live in lib/components.css as .bui-dropdown*, shared with Select Input and Autocomplete Input) */
+/* the standalone Dropdown (the item styles live in lib/components.css as .bui-dropdown*, shared with Select Input and Combobox Input) */
 .bui-dropdown-root { position: relative; display: inline-flex; }
 .bui-dropdown--standalone { position: fixed; z-index: var(--bui-z-index-40); min-width: 240px; max-width: calc(100vw - 16px); max-height: 360px; overflow-y: auto; animation: bui-fade var(--bui-duration-150) var(--bui-ease-out); }
 @media (prefers-reduced-motion: reduce) { .bui-dropdown--standalone { animation: none; } }
-/* One animation for every menu and panel: Dropdown, Select Input, Autocomplete Input and Popover.
+/* One animation for every menu and panel: Dropdown, Select Input, Combobox Input and Popover.
    They all draw .bui-dropdown (the Popover its .bui-popover__panel), so the motion is defined once here.
    basic = a quick fade (as before), off = none (data-motion="off"), enhanced = the panel grows from its trigger and plays out when it closes.
    The theme sets data-motion on <html>; a Dropdown or Popover with the motion prop sets it on its panel.
-   A panel is closing when it has data-closing (Dropdown, Popover) or data-ending-style (Base UI: Select Input, Autocomplete Input). */
+   A panel is closing when it has data-closing (Dropdown, Popover) or data-ending-style (Base UI: Select Input, Combobox Input). */
 @keyframes bui-menu-in { from { opacity: 0; transform: translateY(var(--bui-menu-shift, -6px)) scale(0.92); } }
 @keyframes bui-menu-out { to { opacity: 0; transform: translateY(var(--bui-menu-shift, -6px)) scale(0.95); } }
 :is(.bui-dropdown, .bui-popover__panel) {
@@ -1942,7 +1942,7 @@
 /* the panel follows the size of its tabs: closer to small ones */
 .bui-tabs:has(> .bui-tablist-wrap--sm) > .bui-tabpanel { padding-top: var(--bui-spacing-2); }
 
-/* ---------- Text Input, Select Input and Autocomplete Input: the field shell and the input ---------- */
+/* ---------- Text Input, Select Input and Combobox Input: the field shell and the input ---------- */
 .bui-typeahead__control {
   box-sizing: border-box;
   align-items: center;
@@ -2967,10 +2967,60 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 /* The field of a messenger (Message Input): the send button stands in the bottom corner of the field when it grows */
 .bui-message .bui-field__action { align-self: flex-end; padding-top: 0; padding-bottom: 6px; }
 
-/* The text of the fields (Text Input, Number Input, Select Input, Autocomplete Input): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
+/* The text of the fields (Text Input, Number Input, Select Input, Combobox Input): one place. --ft is the text, --fl the label, one step smaller and the same in every state (resting, floating, in focus).
    The text follows the size of the field (md 16, sm 14), or the tier of a ControlRow (a field of a row has the text of its buttons: 16, and 14 in the sm row), or the `text` of the field itself,
    which wins (as a Button keeps its own `text`). Change the text of the fields here and it changes in all of them. */
 .bui-field { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }
 .bui-field__small, .bui-control-row[data-control-row="sm"] .bui-field:not([data-text]), .bui-field[data-text="14"] { --ft: var(--bui-text-sm); --ftl: var(--bui-text-sm--line-height); --fl: var(--bui-text-xs); --fll: var(--bui-text-xs--line-height); }
 .bui-control-row:not([data-control-row="sm"]) .bui-field:not([data-text]), .bui-field[data-text="16"] { --ft: var(--bui-text-base); --ftl: var(--bui-text-base--line-height); --fl: var(--bui-text-sm); --fll: var(--bui-text-sm--line-height); }
 .bui-field :is(.bui-input, .bui-input__affix, .bui-selector__trigger, .bui-selector__affix, .bui-typeahead__input, .bui-typeahead__affix, .bui-typeahead__token, .bui-typeahead__counter-token) { font: var(--bui-font-weight-normal) var(--ft) / var(--ftl) var(--bui-typography-font-family); }
+
+/* ---------- Drawer: a panel from an edge (the header, the content and the footer are the Dialog's) ---------- */
+.bui-drawer__backdrop {
+  z-index: var(--bui-z-index-30);
+  position: fixed;
+  inset: 0;
+  background-color: var(--bui-extensions-background-overlay-dark);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity var(--bui-duration-300) var(--bui-ease-out);
+}
+.bui-drawer__backdrop[data-starting-style], .bui-drawer__backdrop[data-ending-style] { opacity: 0; }
+.bui-drawer__viewport { z-index: var(--bui-z-index-30); position: fixed; inset: 0; display: flex; }
+.bui-drawer__viewport[data-side="bottom"] { align-items: flex-end; justify-content: center; padding-top: var(--bui-spacing-4); }
+.bui-drawer__viewport[data-side="top"] { align-items: flex-start; justify-content: center; padding-bottom: var(--bui-spacing-4); }
+.bui-drawer__viewport[data-side="left"] { justify-content: flex-start; }
+.bui-drawer__viewport[data-side="right"] { justify-content: flex-end; }
+.bui-drawer__popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--bui-background-primary);
+  color: var(--bui-text-and-icon-primary);
+  box-shadow: var(--bui-shadow-lg);
+  transition: transform var(--bui-duration-300) var(--bui-ease-out);
+}
+.bui-drawer__popup[data-side="bottom"], .bui-drawer__popup[data-side="top"] { width: min(100%, var(--bui-layout-dialog-width)); max-height: calc(100dvh - var(--bui-spacing-4)); }
+.bui-drawer__popup[data-side="bottom"] { border-radius: var(--bui-radius-custom-28) var(--bui-radius-custom-28) 0 0; }
+.bui-drawer__popup[data-side="top"] { border-radius: 0 0 var(--bui-radius-custom-28) var(--bui-radius-custom-28); }
+.bui-drawer__popup[data-side="left"], .bui-drawer__popup[data-side="right"] { width: min(var(--bui-layout-dialog-width), calc(100vw - var(--bui-spacing-12))); height: 100%; }
+.bui-drawer__popup[data-side="left"] { border-radius: 0 var(--bui-radius-custom-28) var(--bui-radius-custom-28) 0; }
+.bui-drawer__popup[data-side="right"] { border-radius: var(--bui-radius-custom-28) 0 0 var(--bui-radius-custom-28); }
+/* with snap points the panel is as high as it opens, and the offset of the active point lets the rest of it down */
+.bui-drawer__popup[data-snap] { height: calc(100dvh - var(--bui-spacing-4)); max-height: none; }
+/* the finger or the pointer moves it by the variables of Base UI; it comes in and goes out along its own edge */
+.bui-drawer__popup[data-side="bottom"] { transform: translateY(calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))); }
+.bui-drawer__popup[data-side="top"] { transform: translateY(var(--drawer-swipe-movement-y, 0px)); }
+.bui-drawer__popup[data-side="left"], .bui-drawer__popup[data-side="right"] { transform: translateX(var(--drawer-swipe-movement-x, 0px)); }
+.bui-drawer__popup[data-side="bottom"][data-starting-style], .bui-drawer__popup[data-side="bottom"][data-ending-style] { transform: translateY(100%); }
+.bui-drawer__popup[data-side="top"][data-starting-style], .bui-drawer__popup[data-side="top"][data-ending-style] { transform: translateY(-100%); }
+.bui-drawer__popup[data-side="left"][data-starting-style], .bui-drawer__popup[data-side="left"][data-ending-style] { transform: translateX(-100%); }
+.bui-drawer__popup[data-side="right"][data-starting-style], .bui-drawer__popup[data-side="right"][data-ending-style] { transform: translateX(100%); }
+.bui-drawer__popup[data-ending-style], .bui-drawer__backdrop[data-ending-style] { transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms); }
+.bui-drawer__popup[data-swiping], .bui-drawer__backdrop[data-swiping] { transition-duration: 0ms; }
+.bui-drawer__grabber { flex: none; align-self: center; width: 36px; height: 4px; margin: var(--bui-spacing-2) 0 0; border-radius: var(--bui-radius-full); background-color: var(--bui-border-primary); }
+.bui-drawer__popup[data-side="top"] .bui-drawer__grabber { margin: 0 0 var(--bui-spacing-2); }
+.bui-drawer__content { flex: auto; }
+.bui-drawer__popup .bui-dialog__header { padding-block: 0; }
+@media (prefers-reduced-motion: reduce) { .bui-drawer__popup, .bui-drawer__backdrop { transition: none; } }

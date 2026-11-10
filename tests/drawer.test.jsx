@@ -1,0 +1,39 @@
+// The Drawer: it opens and closes like the Dialog, comes from the side it is given, and has the header, the content and the footer.
+import { describe, test, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Drawer } from '../src/components/Drawer.jsx';
+import { Button } from '../src/components/Button.jsx';
+
+describe('Drawer', () => {
+  test('it is named by its title, has the content and the actions, and closes with its button', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Drawer open onOpenChange={onOpenChange} title="Filters" subtitle="Narrow the list" primaryAction={<Button variant="primary">Show</Button>}>Content</Drawer>);
+    expect(await screen.findByRole('dialog', { name: 'Filters' })).toBeInTheDocument();
+    expect(screen.getByText('Narrow the list')).toBeInTheDocument();
+    expect(screen.getByText('Content')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything());
+  });
+  test('it comes from the side that it is given, and the bottom one has a grabber', async () => {
+    const { rerender } = render(<Drawer open title="A" side="right">x</Drawer>);
+    const popup = await screen.findByRole('dialog');
+    expect(popup).toHaveAttribute('data-side', 'right');
+    expect(popup.querySelector('.bui-drawer__grabber')).toBeNull();
+    rerender(<Drawer open title="A" side="bottom">x</Drawer>);
+    expect((await screen.findByRole('dialog')).querySelector('.bui-drawer__grabber')).not.toBeNull();
+  });
+  test('with snap points the panel is made for them', async () => {
+    render(<Drawer open title="A" snapPoints={['10rem', 1]}>x</Drawer>);
+    expect(await screen.findByRole('dialog')).toHaveAttribute('data-snap');
+  });
+  test('Escape closes it, and it can be uncontrolled', async () => {
+    const user = userEvent.setup();
+    render(<Drawer defaultOpen title="A">x</Drawer>);
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+});

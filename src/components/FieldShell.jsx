@@ -4,7 +4,7 @@ import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
 import { useFieldValidation, registerField } from '../use-field-validation.js';
 
 /**
- * The shared shell of the fields (Text Input, Select Input, Autocomplete Input): a box (standard or ghost, medium or small), a floating label,
+ * The shared shell of the fields (Text Input, Select Input, Combobox Input): a box (standard or ghost, medium or small), a floating label,
  * slots for an icon and an action, and a caption or an error. The label, the control and the caption are wired by the Base UI Field
  * (`aria-describedby`, `aria-invalid`, the data attributes of the states). The control itself is passed as `children`.
  * An internal component: it is not part of the public API.
@@ -12,7 +12,7 @@ import { useFieldValidation, registerField } from '../use-field-validation.js';
  * An error goes at the first change of the value (`valueKey` is the value as a string or a number): the field stops looking wrong and drops the error text (the caption), whatever the form does.
  * It comes back when the form is submitted again, or when `status` or `caption` change (a new error): the form need not know about it.
  */
-/** The docs of the two props every field has (Text Input, Number Input, Select Input, Autocomplete Input): one text, so a change reaches all of them. The CSS is one place too (`--ft`, `--fl` in components.css). */
+/** The docs of the two props every field has (Text Input, Number Input, Select Input, Combobox Input): one text, so a change reaches all of them. The CSS is one place too (`--ft`, `--fl` in components.css). */
 export const FIELD_SIZE_DOC = ["'sm' | 'md'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'];
 export const FIELD_TEXT_DOC = ['14 | 16', null, 'The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller'];
 /** The label and the placeholder are two things (docs shared by every field). The label names the field: inside (it floats), outside (a title) or off. The placeholder is a hint of what to type. */

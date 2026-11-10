@@ -7,7 +7,7 @@ import { Floating, useAnchoredPosition, panelStyle, useDismiss } from '../floati
 import { DropdownItemContent, DropdownGroup, DropdownDivider, DropdownSelectAll, CheckMark, trackSelection, itemClass, isOption } from './dropdown-parts.jsx';
 
 /**
- * A menu of options that opens from any trigger. It is standalone: no field, no SelectInput. Select Input and Autocomplete Input draw
+ * A menu of options that opens from any trigger. It is standalone: no field, no SelectInput. Select Input and Combobox Input draw
  * their lists with the same items, groups and dividers.
  */
 export function Dropdown({
@@ -180,7 +180,7 @@ export function Dropdown({
 }
 describe(
   Dropdown,
-  'A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers',
+  'A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Combobox Input draw their lists with the same items, groups and dividers',
   {
     trigger: ['ReactElement | (props) => ReactElement', null, 'What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button'],
     options: [
@@ -202,7 +202,7 @@ describe(
     size: [
       "'sm' | 'md'",
       "'md'",
-      'Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Select Input and Autocomplete Input do it by themselves',
+      'Item size: sm (40px items) or md (48px). Set it to the size of the field or button the menu opens from; Select Input and Combobox Input do it by themselves',
     ],
     label: ['string', null, 'Accessible name of the menu'],
     motion: [

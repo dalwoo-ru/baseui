@@ -50,7 +50,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('keydown', () => { lastWasKeyboard = true; }, true);
   document.addEventListener('pointerdown', () => { lastWasKeyboard = false; }, true);
 }
-const focusOnKeyboard = () => lastWasKeyboard;
+export const focusOnKeyboard = () => lastWasKeyboard;
 
 /**
  * The dialog of the design system, on the Base UI Dialog: a centered window on a wide screen and a bottom sheet below 768px, which can be

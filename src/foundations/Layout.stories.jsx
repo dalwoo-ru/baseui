@@ -41,7 +41,7 @@ export function page() {
       </Block>
       <Block title="Breakpoints">
         <p className="doc-p">
-                  The breakpoints are Tailwind's. Below md (767px and less) a Dialog, a SelectInput and an AutocompleteInput become a bottom sheet. Media queries cannot read variables, so these values are written out in the CSS
+                  The breakpoints are Tailwind's. Below md (767px and less) a Dialog, a SelectInput and an ComboboxInput become a bottom sheet. Media queries cannot read variables, so these values are written out in the CSS
                 </p>
         <TokenTable tokens={group('Breakpoints')} />
       </Block>

@@ -1,107 +1,77 @@
-import { Fragment } from '../react.js';
+import { useState } from '../react.js';
 import { AutocompleteInput } from '../components/AutocompleteInput.jsx';
-import { SearchSm } from './_ui.jsx';
-import { meta, playground } from './_helpers.jsx';
+import { meta, playground, example } from './_helpers.jsx';
 
-const OPTIONS = [
-  { value: 'design', label: 'Design' },
-  { value: 'engineering', label: 'Engineering' },
-  { value: 'marketing', label: 'Marketing' },
-  { value: 'product', label: 'Product' },
-  { value: 'sales', label: 'Sales' },
-  { value: 'support', label: 'Support' },
-];
-const width = (gap) => (Story) => (
-  <div style={{ ...(gap ? { display: 'flex', flexDirection: 'column', gap } : {}), width: 360 }}>
-    <Story />
-  </div>
-);
+const CITIES = ['Amsterdam', 'Barcelona', 'Berlin', 'Brussels', 'Budapest', 'Copenhagen', 'Dublin', 'Lisbon', 'London', 'Madrid', 'Paris', 'Prague', 'Rome', 'Vienna', 'Warsaw'];
+const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-4)', width: 360, maxWidth: '100%' }}>{children}</div>;
 
 export default meta({
   title: 'Components/Autocomplete Input',
   component: AutocompleteInput,
-  description:
-    'A text field that suggests options as you type: the Base UI Combobox in the shared field shell. It filters the options by label and supports single and multiple selection',
-  args: { label: 'Team', labelPlacement: 'inside', options: OPTIONS, emptyText: 'Nothing found', disabled: false },
+  args: { label: 'City', labelPlacement: 'inside', options: CITIES, mode: 'list', autoHighlight: false, disabled: false },
   argTypes: {
     label: { control: 'text' },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true },
     placeholder: { control: 'text' },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
-    caption: { control: 'text' },
-    status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
-    emptyText: { control: 'text' },
+    mode: { control: 'inline-radio' },
+    autoHighlight: { control: 'boolean' },
+    status: { control: 'inline-radio', options: ['normal', 'error', 'warning', 'success'], mapping: { normal: undefined }, title: 'state', group: 'State', own: true },
     disabled: { control: 'boolean' },
-    mobileSearchPlaceholder: { control: 'text' },
-    mobileDialogProps: { control: false },
     options: { control: false },
   },
-  decorators: [width()],
-});
-const story = (name, text, render, source, gap) => ({
-  name,
-  decorators: gap ? [width(gap)] : undefined,
-  render,
-  parameters: { controls: { disable: true }, docs: { description: { story: text }, source: { originalSource: source } } },
+  decorators: [(Story) => <div style={{ width: 360, minHeight: 260 }}><Story /></div>],
 });
 export const Playground = playground({ source: '{}' });
-export const States = story(
-  'States',
-  'Empty, filled, disabled and validation',
-  () => (
-    <>
-      <AutocompleteInput label="Team" options={OPTIONS} />
-      <AutocompleteInput label="Team" options={OPTIONS} defaultValue="design" />
-      <AutocompleteInput label="Team" options={OPTIONS} disabled />
-      <AutocompleteInput label="Team" options={OPTIONS} defaultValue="design" status="error" caption="Choose a team" />
-      <AutocompleteInput label="Team" options={OPTIONS} defaultValue="design" status="warning" caption="Check your choice" />
-      <AutocompleteInput label="Team" options={OPTIONS} defaultValue="design" status="success" caption="Team is available" />
-    </>
+
+export const Modes = example({
+  name: 'Modes',
+  description: 'The field always keeps the text that is written. `list` only suggests; `both` also fills the field with the highlighted suggestion while the arrow keys move over the list; `inline` fills it and has no list',
+  render: () => (
+    <Col>
+      <AutocompleteInput label="List" options={CITIES} />
+      <AutocompleteInput label="Both" options={CITIES} mode="both" />
+      <AutocompleteInput label="Inline" options={CITIES} mode="inline" />
+    </Col>
   ),
-  `<AutocompleteInput label="Team" options={options} status="error" caption="Choose a team" />`,
-  'var(--bui-spacing-3)',
-);
-export const IconAndLoading = story(
-  'Icon and Loading',
-  'startIcon, loading, prefix and suffix: the chrome shared with the Text Input.',
-  () => (
-    <>
-      <AutocompleteInput label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} />
-      <AutocompleteInput label="Team" options={OPTIONS} startIcon={<SearchSm size={24} />} defaultValue="design" />
-      <AutocompleteInput label="Team" options={OPTIONS} loading />
-      <AutocompleteInput label="Amount" options={OPTIONS} prefix="$" suffix="₽" defaultValue="design" />
-    </>
+  source: `<AutocompleteInput label="City" options={cities} mode="both" autoHighlight />`,
+});
+
+const Remote = () => {
+  const [text, setText] = useState('');
+  const [found, setFound] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const search = (q) => {
+    setText(q);
+    setSearching(true);
+    setTimeout(() => { setFound(q ? CITIES.filter((c) => c.toLowerCase().startsWith(q.toLowerCase())) : []); setSearching(false); }, 500);
+  };
+  return <AutocompleteInput label="City" value={text} onValueChange={search} options={found} filter={null} searching={searching} emptyText="No city starts with this" />;
+};
+export const RemoteSearch = example({
+  name: 'Remote Search',
+  description: 'A search that the server does: `filter={null}` shows `options` as they are, and `searching` says that the answer is on its way',
+  render: () => <Col><Remote /></Col>,
+  source: `<AutocompleteInput value={q} onValueChange={search} options={found} filter={null} searching={loading} />`,
+});
+
+export const Objects = example({
+  name: 'Objects',
+  description: 'A suggestion can be an object: its `value` is the text that fills the field, its `label` is what the list draws, and `details` is a line under it',
+  render: () => (
+    <Col>
+      <AutocompleteInput label="Country" options={[{ value: 'Germany', label: 'Germany', details: 'Berlin' }, { value: 'France', label: 'France', details: 'Paris' }, { value: 'Spain', label: 'Spain', details: 'Madrid' }]} />
+    </Col>
   ),
-  `<AutocompleteInput label="Team" options={options} startIcon={<SearchSm />} />`,
-  12,
-);
-export const Opened = story(
-  'Opened',
-  'The input filters the options by label',
-  () => <AutocompleteInput label="Team" options={OPTIONS} defaultOpen />,
-  `<AutocompleteInput label="Team" options={options} defaultOpen />`,
-);
-export const Multiple = story(
-  'Multiple',
-  'One, a few, a counter and many tokens',
-  () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-3)' }}>
-      <AutocompleteInput multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
-      <AutocompleteInput multiple label="Teams" options={OPTIONS} defaultValue={['design', 'engineering']} />
-      <AutocompleteInput multiple label="Teams" options={OPTIONS} multipleDisplay="counter" defaultValue={OPTIONS.map((o) => o.value)} />
-      <AutocompleteInput multiple label="Teams" options={OPTIONS} defaultValue={OPTIONS.map((o) => o.value)} />
-    </div>
+  source: `<AutocompleteInput label="Country" options={[{ value: 'Germany', details: 'Berlin' }]} />`,
+});
+
+export const Validation = example({
+  name: 'Validation',
+  render: () => (
+    <Col>
+      <AutocompleteInput label="City" options={CITIES} defaultValue="Atlantis" status="warning" caption={{ warning: 'We do not know this city, it will be sent as it is' }} />
+    </Col>
   ),
-  `<AutocompleteInput multiple label="Teams" options={options} multipleDisplay="counter" />`,
-);
-export const MobileSheet = story(
-  'Mobile Sheet',
-  'On viewports below 768px the search moves to a separate input inside a bottom sheet',
-  () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-3)' }}>
-      <AutocompleteInput label="Team" options={OPTIONS} />
-      <AutocompleteInput multiple label="Teams" options={OPTIONS} defaultValue={['design']} />
-    </div>
-  ),
-  `<AutocompleteInput label="Team" options={options} />`,
-);
-export const __namedExportsOrder = ['Playground', 'States', 'IconAndLoading', 'Opened', 'Multiple', 'MobileSheet'];
+  source: `<AutocompleteInput label="City" status="warning" caption={{ warning: 'We do not know this city' }} />`,
+});
+export const __namedExportsOrder = ['Playground', 'Modes', 'RemoteSearch', 'Objects', 'Validation'];

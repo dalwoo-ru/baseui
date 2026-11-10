@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, AutocompleteInput, Card, ProductCard, Stack, Group, TextAreaInput, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, SelectInput, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, ComboboxInput, Card, ProductCard, Stack, Group, TextAreaInput, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, SelectInput, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -551,7 +551,7 @@ describe('Card padding and Stack relation', () => {
   });
   test('every field of the text field family takes `textSize`, and the label is one step smaller than the text in CSS for all states', () => {
     const opts = [{ value: 'a', label: 'A' }];
-    for (const [name, el] of Object.entries({ SelectInput: <SelectInput label="L" options={opts} textSize={16} />, AutocompleteInput: <AutocompleteInput label="L" options={opts} textSize={16} /> })) {
+    for (const [name, el] of Object.entries({ SelectInput: <SelectInput label="L" options={opts} textSize={16} />, ComboboxInput: <ComboboxInput label="L" options={opts} textSize={16} /> })) {
       expect([name, render(el).container.querySelector('[data-slot]')?.closest('.bui-field')?.getAttribute('data-text')]).toEqual([name, '16']);
     }
     const css = readFileSync('src/components.css', 'utf8');
@@ -679,10 +679,10 @@ describe('Hint (rule U10): a dialog where there is no hover, a tooltip with a mo
   });
 });
 
-describe('Autocomplete Input (rule M4): a sheet on a phone', () => {
+describe('Combobox Input (rule M4): a sheet on a phone', () => {
   test('on a phone the list opens in a dialog', async () => {
     const restore = media((q) => q.includes('767'));
-    render(<AutocompleteInput label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
+    render(<ComboboxInput label="Game" options={[{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]} />);
     await userEvent.click(screen.getByRole('combobox'));
     const dialog = await screen.findByRole('dialog');
     expect(dialog.querySelector('[role="listbox"], [role="option"]')).not.toBeNull();

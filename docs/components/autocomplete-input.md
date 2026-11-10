@@ -1,68 +1,68 @@
 # Autocomplete Input
 
-A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
+A field of free text that suggests as you type: the Base UI Autocomplete in the shared field shell. The value is the text that the person writes (a search, a city, a tag), and the suggestions only help to write it. A choice from a list is the Combobox Input, which takes only its options. The suggestions stay under the field on a phone too. Part of the text field family: `size`, `textSize` and the label are those of the Text Input
 
-A text field that suggests options as you type
+A field of free text that suggests as you type
 
 ## Usage
 
 **Do**
 
-- Use it for long lists and remote search, with a placeholder that says what can be searched
-- Keep the typed text and the chosen value as separate things
+- Use it for text that the person writes freely and that you can help with suggestions: a search, an address, a tag
+- For a search that the server does, set `filter={null}`, give `options` from the answer and set `searching` while it runs
+- Say in the label or the placeholder what can be written
 
 **Don't**
 
-- Use it for a short fixed list: use Select Input
-- Place several of them side by side without clear labels
+- Use it to choose one of a fixed list when the value must be one of them: use Combobox Input
+- Use it for a search of the whole site: use Search Input
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `options` | `Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? }>` | — | Options |
-| `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
-| `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
-| `onValueChange` | `(value) => void` | — | Called when the selection changes |
-| `id` | `string` | — | The id of the input (for a label of your own) |
-| `onBlur` | `(event) => void` | — | Called when the focus leaves the field |
+| `options` | `Array<string \| { value: string; label?: ReactNode; details?; icon?; avatar?; disabled? }>` | `[]` | The suggestions: a text, or an object whose `value` is the text that fills the field and whose `label` is what the list draws. Without `filter` the list shows the ones that contain what is typed |
+| `mode` | `'list' \| 'both' \| 'inline' \| 'none'` | `'list'` | `list` suggests in a list and the field keeps the text; `both` also fills the field with the highlighted suggestion (the rest selected); `inline` fills the field with it and does not open a list; `none` does neither: the list only follows the text |
+| `filter` | `((item: string, query: string) => boolean) \| null` | — | Decides which suggestions show for the text. The default shows the ones that contain it; `null` shows `options` as they are (a search that the server does: set `options` from the answer and `searching` while it runs) |
+| `limit` | `number` | — | The most suggestions to show (all by default) |
+| `autoHighlight` | `boolean \| 'always'` | `false` | Highlights the first suggestion while the person types, so Enter takes it |
+| `openOnInputClick` | `boolean` | `false` | Opens the list when the field is clicked (it opens when the person types by default) |
+| `emptyText` | `string` | `'No suggestions'` | What the list says when nothing matches |
+| `searching` | `boolean` | `false` | The list says `searchingText` instead of `emptyText` while a search runs |
+| `searchingText` | `string` | `'Searching'` | What the list says while `searching` |
+| `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
+| `prefix` | `ReactNode` | — | Prefix before the text |
+| `suffix` | `ReactNode` | — | Suffix after the text |
+| `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
+| `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none |
+| `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
+| `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
+| `label` | `ReactNode` | — | The name of the field; see `labelPlacement` |
+| `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
+| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status of the field |
+| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode; warning?: ReactNode; success?: ReactNode }` | — | The text under the field: one text, or an object by status |
+| `disabled` | `boolean` | `false` | Disabled state |
+| `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, the field is blocked |
+| `readOnly` | `boolean` | `false` | The text can be read and copied but not changed |
 | `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
 | `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
 | `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
-| `label` | `ReactNode` | — | Field label (a single field only; a multiple field shows tokens) |
-| `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
-| `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
-| `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar) |
-| `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it |
-| `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
-| `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message |
-| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
-| `prefix` | `ReactNode` | — | Prefix before the value (a single field) |
-| `suffix` | `ReactNode` | — | Suffix after the value (a single field) |
-| `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
-| `multiple` | `boolean` | `false` | Several options can be selected |
-| `multipleDisplay` | `'tokens' \| 'counter'` | `'tokens'` | How the selected values are shown in multiple mode |
-| `selectAll` | `boolean` | `false` | Multiple only: a "Select all" / "Remove all" row above the options |
-| `emptyText` | `ReactNode` | `'Nothing found'` | Content of the empty state after filtering |
-| `disabled` | `boolean` | `false` | Disabled state |
-| `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
-| `modal` | `boolean` | `true` | Block the page behind the open list |
-| `open` | `boolean` | — | Open state (controlled) |
-| `defaultOpen` | `boolean` | `false` | Initially open |
+| `value` | `string` | — | The text (controlled) |
+| `defaultValue` | `string` | `''` | The initial text (uncontrolled) |
+| `onValueChange` | `(value: string, details: { reason: string; event: Event }) => void` | — | Called with the text on every change (typed, or filled by a suggestion) |
 | `onOpenChange` | `(open: boolean, details) => void` | — | Called when the list opens or closes |
-| `openOnInputClick` | `boolean` | `true` | Open the list when the input is clicked |
-| `mobileDialogProps` | `object` | — | Settings of the Dialog used instead of the dropdown below 768px |
-| `mobileSearchPlaceholder` | `string` | `'Type'` | Placeholder of the search input inside the sheet |
-| `mobileSearchLabel` | `string` | `'Search'` | Accessible name of the search input inside the sheet |
+| `name` | `string` | — | The name of the field in the data of a form |
+| `required` | `boolean` | `false` | The text is needed before the form is sent |
+| `id` | `string` | — | The id of the input (for a label of your own) |
+| `onBlur` | `(event) => void` | — | Called when the focus leaves the field |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
-| `ref` | `Ref<HTMLInputElement>` | — | Ref to the visible search input |
+| `ref` | `Ref<HTMLInputElement>` | — | Ref to the input element itself |
 
 ## Examples
 
-- Icon And Loading
-- Mobile Sheet
-- Multiple
-- Opened
-- States
+- Modes
+- Objects
+- Remote Search
+- Validation
 
 Live page: https://baseuikit.vercel.app/#/components/autocomplete-input

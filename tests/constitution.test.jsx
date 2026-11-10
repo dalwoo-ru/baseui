@@ -186,7 +186,7 @@ describe('constitution', () => {
     test('every key of USAGE is an exported component, and every entry has Do and Don’t lines', async () => {
       const { USAGE } = await import('../src/usage.js');
       const lib = await import('../src/index.jsx');
-      const names = new Set([...Object.keys(lib), 'AutocompleteInput', 'Dropdown', 'Token', 'TokenGroup', 'SelectInput', 'Switch', 'TextInput', 'Dialog', 'Checkbox', 'CheckboxGroup']);
+      const names = new Set([...Object.keys(lib), 'ComboboxInput', 'Dropdown', 'Token', 'TokenGroup', 'SelectInput', 'Switch', 'TextInput', 'Dialog', 'Checkbox', 'CheckboxGroup']);
       for (const [name, u] of Object.entries(USAGE)) {
         expect(names.has(name), `${name} is not a component`).toBe(true);
         expect(u.do.length, `${name} do`).toBeGreaterThan(0);

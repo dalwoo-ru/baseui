@@ -100,12 +100,14 @@
 - [Checkbox Group](docs/components/checkbox-group.md): A group of checkboxes: the value is an array of the checked `value`s. The error is a message under the group; the boxes do not turn red
 - [Dialog](docs/components/dialog.md): The dialog: a centered window on a wide screen and a bottom sheet on small ones, built on the Base UI Dialog. The sheet can be dragged down by its header to clo
 - [Alert Dialog](docs/components/alert-dialog.md): A dialog that asks the user to confirm or cancel
+- [Drawer](docs/components/drawer.md): A panel that comes in from an edge of the screen, on the Base UI Drawer. It is swiped away with the finger or the pointer, and it can rest at several heights. I
 - [Divider](docs/components/divider.md): A line that separates content
 - [Dropdown](docs/components/dropdown.md): A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the b
 - [Form](docs/components/form.md): The layout of a form: fields in rows with one gap in both directions, rows of one to four columns, and sections with a heading
 - [Form Row](docs/components/form-row.md): Fields side by side with the gap of the form. Equal columns, or a ratio such as [2, 1]; one column when the form is narrower than 360px
 - [Form Section](docs/components/form-section.md): A group of fields, with a heading or without one, inside a Form. The fields keep the gap of the form; when a form has sections, everything in it is in a section
-- [Autocomplete Input](docs/components/autocomplete-input.md): A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below
+- [Autocomplete Input](docs/components/autocomplete-input.md): A field of free text that suggests as you type: the Base UI Autocomplete in the shared field shell. The value is the text that the person writes (a search, a ci
+- [Combobox Input](docs/components/combobox-input.md): A field to choose from a list that you filter by typing: the Base UI Combobox in the shared field shell. The value is always one of the options; a field of free
 - [Date Input](docs/components/date-input.md): A date field. It opens the calendar in a popover, and in a Dialog sheet on small screens. The field is a Text Input, so its size, variant, label and status come
 - [Message Input](docs/components/message-input.md): The field of a messenger or a chat: a Text Area Input that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line
 - [Number Input](docs/components/number-input.md): A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, pr
@@ -114,7 +116,7 @@
 - [Search Input](docs/components/search-input.md): A search field, always the same one: a Text Input with no visible label, a placeholder, the search icon and a clear button. Use it for every search
 - [Select Input](docs/components/select-input.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bo
 - [Text Area Input](docs/components/text-area-input.md): A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with i
-- [Text Input](docs/components/text-input.md): A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Inpu
+- [Text Input](docs/components/text-input.md): A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Combobox Input, Text Area Input, S
 - [Navbar](docs/components/navbar.md): The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right
 - [Bottom Bar](docs/components/bottom-bar.md): The bar at the bottom of a mobile screen for switching between 2 to 6 top-level sections. The active one is highlighted; it can also float above the content, li
 - [Layout](docs/components/layout.md): A flex container with a consistent gap

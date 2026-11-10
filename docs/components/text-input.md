@@ -1,6 +1,6 @@
 # Text Input
 
-A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input
+A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Combobox Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input
 
 A single-line text field with a floating label
 

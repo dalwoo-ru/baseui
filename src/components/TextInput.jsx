@@ -110,7 +110,7 @@ export function TextInput({
     </FieldShell>
   );
 }
-describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input', {
+describe(TextInput, 'A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Combobox Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input', {
   // Look
   variant: ["'standard' | 'ghost'", "'standard'", 'Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat)', 'Look'],
   size: [...FIELD_SIZE_DOC, 'Look'],

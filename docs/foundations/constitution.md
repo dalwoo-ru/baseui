@@ -247,7 +247,7 @@ A person can finish what they came for, without guessing
 
 ### U8 The right control for the choice (should)
 
-- **Do:** Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Autocomplete Input for a long or remote list, Dropdown for actions
+- **Do:** Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Combobox Input for a long or remote list, Dropdown for actions
 - **Don't:** use a Select Input for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list
 - **Why:** The shape of the control tells people how many choices there are and when the choice takes effect
 - **Source:** Astryx guidelines (adapted); design critique: usability; needs a review
@@ -591,7 +591,7 @@ It moves with care and fits the screen it is on
 
 ### M4 A list of options is a sheet on a phone (must)
 
-- **Do:** On a phone (below 768px) open every list of options (`SelectInput`, `AutocompleteInput`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop
+- **Do:** On a phone (below 768px) open every list of options (`SelectInput`, `ComboboxInput`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop. The suggestions under a field of free text (`AutocompleteInput`) are not a choice: they stay under the field
 - **Don't:** draw a list of options with a menu of your own that floats over the page on a phone, and do not turn the sheet off (`sheet={false}`) to keep a menu on a phone
 - **Why:** A menu over a phone page is small, hides behind the thumb and the keyboard and gets cut by the edge of the screen; a sheet is as wide as the screen and its rows are easy to reach
 - **Source:** baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice; found by `auditConstitution()`

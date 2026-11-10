@@ -94,7 +94,7 @@ const PARTS = {
 /**
  * A selector: a field, or any element, that opens a list of options. The Base UI Select inside the shared field shell (the shell sits outside
  * Select.Root so that the filled state reaches the Field). Single and multiple selection. Below 768px the list is a bottom sheet.
- * For searching the options use the AutocompleteInput.
+ * For searching the options use the ComboboxInput.
  */
 export function SelectInput({
   trigger,
@@ -275,7 +275,7 @@ export function SelectInput({
 }
 describe(
   SelectInput,
-  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
+  'A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them',
   {
     options: [
       "Array<{ value: string; label: ReactNode; details?; icon?; avatar?; subitem?; disabled? } | { type: 'group'; label } | { type: 'divider' }>",

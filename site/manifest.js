@@ -58,13 +58,15 @@ export default [
       { title: 'Card', file: N('Card'), children: [{ title: 'Clickable Card', file: N('ClickableCard') }, { title: 'Selectable Card', file: N('SelectableCard') }] },
       { title: 'Checkbox', file: N('Checkbox'), lead: 'A box that turns one option on or off', children: [{ title: 'Checkbox Group', file: N('CheckboxGroup'), lead: 'A list of checkboxes with a title, a caption, an error and nested subgroups with a parent checkbox' }] },
       { title: 'Dialog', file: N('Dialog'), lead: 'A modal window for focused content. On small screens it becomes a bottom sheet', children: [{ title: 'Alert Dialog', file: N('AlertDialog') }] },
+      { title: 'Drawer', file: N('Drawer'), lead: 'A panel that comes in from an edge of the screen and is swiped away' },
       { title: 'Divider', file: N('Divider') },
-      { title: 'Dropdown', file: N('Dropdown'), lead: 'The list that opens under a Select Input or an Autocomplete Input' },
+      { title: 'Dropdown', file: N('Dropdown'), lead: 'The list that opens under a Select Input or a Combobox Input' },
       { title: 'Form', file: N('Form'), lead: 'The layout of a form: fields in rows with one gap in both directions', children: [{ title: 'Form Row', file: N('FormRow'), lead: 'Fields side by side, equal or in a ratio' }, { title: 'Form Section', file: N('FormSection'), lead: 'A titled group of fields' }] },
       {
         group: 'Inputs',
         items: [
-        { title: 'Autocomplete Input', file: N('AutocompleteInput'), lead: 'A text field that suggests options as you type' },
+        { title: 'Autocomplete Input', file: N('AutocompleteInput'), lead: 'A field of free text that suggests as you type' },
+        { title: 'Combobox Input', file: N('ComboboxInput'), lead: 'A field to choose from a list that you can filter by typing' },
         { title: 'Date Input', file: N('DateInput'), lead: 'A date field that opens the calendar in a popover or, on a phone, in a dialog; a single date or a range' },
         { title: 'Message Input', file: N('MessageInput'), lead: 'The field of a messenger or a chat: it grows with the text, with a send button inside' },
         { title: 'Number Input', file: N('NumberInput') },

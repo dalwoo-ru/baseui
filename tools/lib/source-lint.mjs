@@ -62,7 +62,7 @@ function exceptions(text) {
 }
 
 // ---- JSX -----------------------------------------------------------------------------------------------------------------------------------------------------
-const FIELDS = new Set(['TextInput', 'TextAreaInput', 'SelectInput', 'AutocompleteInput', 'NumberInput', 'DateInput']);
+const FIELDS = new Set(['TextInput', 'TextAreaInput', 'SelectInput', 'ComboboxInput', 'NumberInput', 'DateInput']);
 const NATIVE = {
   button: 'Use `Button` (`IconButton` for an icon alone, `Token` for a toggle, `Link` for a navigation)',
   select: 'Use `SelectInput` (`SegmentedControl` or `RadioGroup` for a few options that fit)',

@@ -1,6 +1,6 @@
 # Select Input
 
-A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
+A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them
 
 A field, or any element, that opens a list of options
 
@@ -17,7 +17,7 @@ A field, or any element, that opens a list of options
 - Use it for a menu of actions: use Dropdown
 - Use it for two options: use SegmentedControl or Radio
 - Use it for yes or no: use Switch or Checkbox
-- Put more than about 20 options in without sections: use Autocomplete Input
+- Put more than about 20 options in without sections: use Combobox Input
 
 ## Props
 

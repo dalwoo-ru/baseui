@@ -269,12 +269,20 @@ export const USAGE = {
       'Use it for a menu of actions: use Dropdown',
       'Use it for two options: use SegmentedControl or Radio',
       'Use it for yes or no: use Switch or Checkbox',
-      'Put more than about 20 options in without sections: use Autocomplete Input',
+      'Put more than about 20 options in without sections: use Combobox Input',
     ],
   },
+  ComboboxInput: {
+    do: ['Use it to choose one (or several) of a long list that you filter by typing', 'Keep the typed text and the chosen value as separate things'],
+    dont: ['Use it for a short fixed list: use Select Input', 'Use it for free text with suggestions (a search, a city, a tag): use Autocomplete Input', 'Place several of them side by side without clear labels'],
+  },
   AutocompleteInput: {
-    do: ['Use it for long lists and remote search, with a placeholder that says what can be searched', 'Keep the typed text and the chosen value as separate things'],
-    dont: ['Use it for a short fixed list: use Select Input', 'Place several of them side by side without clear labels'],
+    do: ['Use it for text that the person writes freely and that you can help with suggestions: a search, an address, a tag', 'For a search that the server does, set `filter={null}`, give `options` from the answer and set `searching` while it runs', 'Say in the label or the placeholder what can be written'],
+    dont: ['Use it to choose one of a fixed list when the value must be one of them: use Combobox Input', 'Use it for a search of the whole site: use Search Input'],
+  },
+  Drawer: {
+    do: ['Use it for a secondary task that keeps the page behind it in view: filters, the details of an item, a cart', 'Give it a title, and a primary action in the footer when it is a form', 'Use `snapPoints` for a panel that is first a peek and then the whole screen (a map, a player)'],
+    dont: ['Use it for a decision that needs an answer: use Dialog or Alert Dialog', 'Use it for a list of options or a menu of actions: use Select Input or Dropdown', 'Put a drawer in a drawer'],
   },
   Switch: {
     do: ['Use it for a setting that applies at once, with no save', 'Give it a short label that names the setting'],

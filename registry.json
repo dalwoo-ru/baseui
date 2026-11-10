@@ -50,17 +50,15 @@
       "name": "autocomplete-input",
       "type": "registry:ui",
       "title": "AutocompleteInput",
-      "description": "A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "description": "A field of free text that suggests as you type: the Base UI Autocomplete in the shared field shell. The value is the text that the person writes (a search, a city, a tag), and the suggestions only help to write it. A choice from a list is the Combobox Input, which takes only its options. The suggestions stay under the field on a phone too. Part of the text field family: `size`, `textSize` and the label are those of the Text Input",
       "dependencies": [
         "@base-ui/react"
       ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/choice-sheet.json",
         "https://baseuikit.vercel.app/r/dropdown-parts.json",
-        "https://baseuikit.vercel.app/r/field-shell.json",
-        "https://baseuikit.vercel.app/r/select-input.json"
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {
@@ -549,6 +547,31 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox-input",
+      "type": "registry:ui",
+      "title": "ComboboxInput",
+      "description": "A field to choose from a list that you filter by typing: the Base UI Combobox in the shared field shell. The value is always one of the options; a field of free text with suggestions is the Autocomplete Input. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/choice-sheet.json",
+        "https://baseuikit.vercel.app/r/dropdown-parts.json",
+        "https://baseuikit.vercel.app/r/field-shell.json",
+        "https://baseuikit.vercel.app/r/select-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ComboboxInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/ComboboxInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "constitution-banner",
       "type": "registry:ui",
       "title": "ConstitutionBanner",
@@ -609,10 +632,32 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that comes in from an edge of the screen, on the Base UI Drawer. It is swiped away with the finger or the pointer, and it can rest at several heights. It has the header, the content and the footer of the Dialog. Use it for a secondary task that keeps the page behind it in view (filters, the details of an item, a cart); a decision that needs an answer is the Dialog",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/Drawer.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/Drawer.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown",
-      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers",
+      "description": "A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Combobox Input draw their lists with the same items, groups and dividers",
       "dependencies": [],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
@@ -1112,7 +1157,7 @@
       "name": "select-input",
       "type": "registry:ui",
       "title": "SelectInput",
-      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
+      "description": "A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bottom sheet. Part of the text field family (Text Input, Number Input, Select Input, Combobox Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -3411,7 +3456,7 @@
       "name": "text-input",
       "type": "registry:ui",
       "title": "TextInput",
-      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Autocomplete Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input",
+      "description": "A single-line text field with a floating label, built on the Base UI Input. It is the text field: Number Input, Select Input, Combobox Input, Text Area Input, Search Input and Message Input are made of the same shell, so `size`, `textSize`, the label and the placeholder are the same in all of them. Several lines are the Text Area Input",
       "dependencies": [
         "@base-ui/react"
       ],

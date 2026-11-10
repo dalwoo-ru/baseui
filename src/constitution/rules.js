@@ -173,7 +173,7 @@ export const RULES = [
   },
   {
     id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
-    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Autocomplete Input for a long or remote list, Dropdown for actions',
+    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Combobox Input for a long or remote list, Dropdown for actions',
     dont: 'Do not use a Select Input for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
     why: 'The shape of the control tells people how many choices there are and when the choice takes effect',
     source: 'Astryx guidelines (adapted); design critique: usability', check: 'review',
@@ -516,10 +516,10 @@ export const RULES = [
   },
   {
     id: 'M4', category: 'M', level: 'must', title: 'A list of options is a sheet on a phone',
-    do: 'On a phone (below 768px) open every list of options (`SelectInput`, `AutocompleteInput`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop',
+    do: 'On a phone (below 768px) open every list of options (`SelectInput`, `ComboboxInput`, `Dropdown`) as a bottom sheet, which the components do by themselves; leave `sheet` on in `Dropdown`. A menu over the page is for a desktop. The suggestions under a field of free text (`AutocompleteInput`) are not a choice: they stay under the field',
     dont: 'Do not draw a list of options with a menu of your own that floats over the page on a phone, and do not turn the sheet off (`sheet={false}`) to keep a menu on a phone',
     why: 'A menu over a phone page is small, hides behind the thumb and the keyboard and gets cut by the edge of the screen; a sheet is as wide as the screen and its rows are easy to reach',
-    source: 'baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice', check: 'auto',   // the lists decide it (useMediaQuery(SHEET_QUERY) in Select Input, Dropdown and Autocomplete Input), tests/components.test.jsx holds it
+    source: 'baseui ChoiceSheet; mobile patterns: a bottom sheet for a choice', check: 'auto',   // the lists decide it (useMediaQuery(SHEET_QUERY) in Select Input, Dropdown and Combobox Input), tests/components.test.jsx holds it
     signals: ['a dropdown on a phone', 'a menu opens over the page on mobile', 'a popup list on a phone', 'a sort menu on mobile', 'a select on mobile'],
   },
 ];

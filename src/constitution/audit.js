@@ -328,6 +328,7 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
   // M4 a list of options is a sheet on a phone: no menu of options floats over the page while the window is narrower than 768px
   if (win.innerWidth < 768) {
     for (const menu of /** @type {any[]} */ ([...root.querySelectorAll('.bui-dropdown')])) {
+      if (menu.hasAttribute('data-suggestions')) continue;   // the suggestions under a field of free text are not a choice
       if (visible(menu, win) && menu.getBoundingClientRect().width > 0) add('M4', menu, `${describeEl(menu)} is a menu over the page on a phone; a list of options is a bottom sheet below 768px (Dropdown has sheet on by default)`);
     }
   }
