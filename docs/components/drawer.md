@@ -27,6 +27,7 @@ A panel that comes in from an edge of the screen and is swiped away
 | `subtitle` | `ReactNode` | — | A line under the title; shown only with the title |
 | `header` | `'close' \| 'title-only' \| false` | `'close'` | The header: with the close button, the title alone, or none (the title is then read by a screen reader only) |
 | `grabber` | `boolean` | `true at the top and the bottom` | The small bar that says the drawer can be dragged |
+| `swipeToOpen` | `boolean` | `false` | An invisible strip along its edge opens the drawer when the finger swipes from the edge in (a cart, a menu). The drawer then keeps being drawn while it is closed only as the strip, so give it an `open` that follows `onOpenChange` |
 | `snapPoints` | `Array<number \| string>` | — | The heights at which the drawer rests when it is dragged: a number from 0 to 1 is a part of the screen, a number over 1 is px, a string takes `px` or `rem` (`"30rem"`). The largest is the open height, for example `["20rem", 1]` |
 | `snapPoint` | `number \| string \| null` | — | The active snap point (controlled) |
 | `defaultSnapPoint` | `number \| string \| null` | — | The snap point it opens at (uncontrolled) |
@@ -55,6 +56,7 @@ A panel that comes in from an edge of the screen and is swiped away
 - Not Modal
 - Sides
 - Snap Points
+- Swipe To Open
 - With Form
 
 Live page: https://baseuikit.vercel.app/#/components/drawer

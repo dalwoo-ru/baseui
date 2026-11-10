@@ -1,5 +1,7 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import { cx, useControllable, useId } from '../react.js';
+import { useControlValidation } from '../use-field-validation.js';
+import { pickCaption, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
 import { describe } from '../doc.js';
 
 function SingleSlider({
@@ -12,6 +14,7 @@ function SingleSlider({
   label,
   showValue = false,
   disabled = false,
+  onValueCommitted,
   className,
   ...rest
 }) {
@@ -36,6 +39,9 @@ function SingleSlider({
         disabled={disabled}
         style={{ '--bui-slider-pct': `${pct}%` }}
         onChange={(e) => setV(Number(e.target.value))}
+        // the value is committed when the pointer or the key is let go
+        onPointerUp={(e) => onValueCommitted?.(Number(e.currentTarget.value))}
+        onKeyUp={(e) => onValueCommitted?.(Number(e.currentTarget.value))}
         {...rest}
       />
     </div>
@@ -54,6 +60,7 @@ function RangeSlider({
   showValue = false,
   disabled = false,
   thumbLabels = ['Minimum', 'Maximum'],
+  onValueCommitted,
   className,
   ...rest
 }) {
@@ -65,6 +72,7 @@ function RangeSlider({
       className={cx('bui-range', className)}
       value={v}
       onValueChange={(next) => setV(next)}
+      onValueCommitted={onValueCommitted ? (next) => onValueCommitted(next) : undefined}
       min={min}
       max={max}
       step={step}
@@ -95,8 +103,20 @@ function RangeSlider({
   );
 }
 
-export function Slider({ range = false, ...props }) {
-  return range ? <RangeSlider {...props} /> : <SingleSlider {...props} />;
+export function Slider({ range = false, validate, validationMode, validationDebounceTime, error: errorProp, caption, className, ...props }) {
+  // the value is kept here, so the slider can be checked: the one that draws it is always controlled
+  const [v, setV] = useControllable(props.value, props.defaultValue ?? (range ? [25, 75] : 0), props.onValueChange);
+  const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: v, disabled: props.disabled, name: props.name });
+  const error = errorProp ?? check.error;
+  const note = error ? <span className="bui-slider__error" data-test="inputError">{error}</span> : pickCaption(caption) && <span className="bui-slider__caption">{pickCaption(caption)}</span>;
+  const { defaultValue: _initial, ...others } = props;
+  const shared = { ...others, value: v, onValueChange: setV, 'aria-invalid': error ? true : undefined };
+  return (
+    <div ref={check.ref} onBlur={check.onBlur} data-slot="slider-field" className={cx('bui-slider__field', className)}>
+      {range ? <RangeSlider {...shared} /> : <SingleSlider {...shared} />}
+      {note}
+    </div>
+  );
 }
 describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lower and an upper bound', {
   range: ['boolean', 'false', 'Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider'],
@@ -110,5 +130,10 @@ describe(Slider, 'Selects a number in a range, or with `range` two numbers: a lo
   label: ['ReactNode', null, 'Label above the track'],
   showValue: ['boolean', 'false', 'Show the current value; a range shows "lower – upper"'],
   thumbLabels: ['[string, string]', "['Minimum', 'Maximum']", 'Range only: accessible names of the two thumbs'],
+  onValueCommitted: ['(value: number | [number, number]) => void', null, 'Called when the person lets go of the thumb or the key, with the final value (`onValueChange` is called all the way)'],
+  caption: ["ReactNode | { normal?: ReactNode; error?: ReactNode }", null, 'The text under the slider: one text, or an object by status'],
+  error: ['ReactNode', null, 'Error text under the slider; the message of `validate` shows in the same place'],
   disabled: ['boolean', 'false', 'Disabled state'],
+  ...CONTROL_FORM_DOC,
+  ...CONTROL_VALIDATE_DOC,
 });

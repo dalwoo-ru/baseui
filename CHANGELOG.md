@@ -1,5 +1,13 @@
 # Changelog
 
+## Validation for every control, Form errors, and the Drawer finished (shared)
+
+- **`validate`, `validationMode`, `validationDebounceTime`** now also on Checkbox, Switch, Radio Group, Checkbox Group, Slider and OTP Input (`useControlValidation`, the same rules as a field): the message shows in the place of the control's own `error`, at the submit of a `Form` (it waits for them, the first wrong one gets the focus) or as the mode says. Checkbox and Switch pass the checked state, a group its array or value, a Slider the number or the pair, an OTP Input the code
+- **Caption by status** (`{ normal, error }`) for Radio Group, Checkbox Group and Slider, as in the fields; the Slider has `error` and `caption` now
+- **Form props of the controls, documented in one place** (`CONTROL_FORM_DOC`): `name`, `form`, `id`, `inputRef`, and for Checkbox and Switch `uncheckedValue`; Radio Group has `readOnly` and `required`; the Slider has `onValueCommitted` (the final value, when the thumb or the key is let go)
+- **`Form`:** `errors` (errors from outside, by the `name` of a field: the field shows its error until its value changes), `validationMode` (the default for the fields), `onFormSubmit(values, { event })` (the values by `name`, when all fields are right; the page is not reloaded) and `actionsRef` (`validate()` or `validate('name')`). `FormSection` is named by its heading (`aria-labelledby` on the fieldset)
+- **Drawer finished:** `swipeToOpen` (a strip along the edge opens it by a swipe), a bottom drawer stays above the keyboard of a phone (`VirtualKeyboardProvider`), a drawer under another one steps back, and `DrawerProvider` with `DrawerIndent` make the page step back (scaled, rounded) while a drawer is open
+
 ## Combobox Input, Autocomplete Input and Drawer (breaking: the old Autocomplete Input is the Combobox Input; shared)
 
 - **Combobox Input** (`ComboboxInput`): the field that was the Autocomplete Input. It is the Base UI Combobox: a choice from a list that you filter by typing, and the value is always one of the options (single or `multiple`, a sheet with a search on a phone). The file, the export, the story, the registry item and every use are renamed, no alias. The CSS classes (`bui-typeahead__*`) are internal and stay

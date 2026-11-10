@@ -24,6 +24,7 @@ export function Drawer({
   subtitle,
   header = 'close',
   grabber,
+  swipeToOpen = false,
   children,
   primaryAction,
   secondaryAction,
@@ -73,6 +74,8 @@ export function Drawer({
       disablePointerDismissal={disablePointerDismissal}
       onOpenChange={change}
     >
+      {swipeToOpen && <BaseDrawer.SwipeArea data-slot="drawer-swipe-area" data-side={side} className="bui-drawer__swipe-area" />}
+      <BaseDrawer.VirtualKeyboardProvider>
       <BaseDrawer.Portal container={portalContainer} keepMounted={keepMounted}>
         <BaseDrawer.Backdrop data-slot="drawer-backdrop" className="bui-drawer__backdrop" />
         <BaseDrawer.Viewport data-slot="drawer-viewport" data-side={side} className="bui-drawer__viewport">
@@ -137,6 +140,7 @@ export function Drawer({
           </BaseDrawer.Popup>
         </BaseDrawer.Viewport>
       </BaseDrawer.Portal>
+      </BaseDrawer.VirtualKeyboardProvider>
     </BaseDrawer.Root>
   );
 }
@@ -149,6 +153,7 @@ describe(
     subtitle: ['ReactNode', null, 'A line under the title; shown only with the title', 'Look'],
     header: ["'close' | 'title-only' | false", "'close'", 'The header: with the close button, the title alone, or none (the title is then read by a screen reader only)', 'Look'],
     grabber: ['boolean', 'true at the top and the bottom', 'The small bar that says the drawer can be dragged', 'Look'],
+    swipeToOpen: ['boolean', 'false', 'An invisible strip along its edge opens the drawer when the finger swipes from the edge in (a cart, a menu). The drawer then keeps being drawn while it is closed only as the strip, so give it an `open` that follows `onOpenChange`', 'Control'],
     snapPoints: ['Array<number | string>', null, 'The heights at which the drawer rests when it is dragged: a number from 0 to 1 is a part of the screen, a number over 1 is px, a string takes `px` or `rem` (`"30rem"`). The largest is the open height, for example `["20rem", 1]`', 'Control'],
     snapPoint: ['number | string | null', null, 'The active snap point (controlled)', 'Control'],
     defaultSnapPoint: ['number | string | null', null, 'The snap point it opens at (uncontrolled)', 'Control'],
@@ -173,3 +178,28 @@ describe(
     ref: ['Ref<HTMLDivElement>', null, 'Ref to the panel', 'Other'],
   },
 );
+
+/**
+ * Wraps the app, so the page can react to a drawer that is open: `DrawerIndent` inside it steps back (smaller, with rounded corners) while any drawer is open.
+ */
+export function DrawerProvider({ children }) {
+  return <BaseDrawer.Provider>{children}</BaseDrawer.Provider>;
+}
+describe(DrawerProvider, 'Wraps the app so that the page can react to an open drawer: the Drawer Indent inside it steps back while any drawer is open. Put the drawers inside it', {
+  children: ['ReactNode', null, 'The app, with the Drawer Indent and the drawers'],
+});
+/** The main UI of the app, inside a `DrawerProvider`: it steps back (scales down, rounded) while a drawer is open, on a background that is behind it. */
+export function DrawerIndent({ className, children, ...rest }) {
+  return (
+    <>
+      <BaseDrawer.IndentBackground data-slot="drawer-indent-background" className="bui-drawer__indent-background" />
+      <BaseDrawer.Indent data-slot="drawer-indent" className={cx('bui-drawer__indent', className)} {...rest}>
+        {children}
+      </BaseDrawer.Indent>
+    </>
+  );
+}
+describe(DrawerIndent, 'The main UI of the app, inside a Drawer Provider: it steps back (smaller, with rounded corners) while a drawer is open, like the page behind a sheet on a phone', {
+  children: ['ReactNode', null, 'The page'],
+  className: ['string', null, 'Extra class (merged)'],
+});

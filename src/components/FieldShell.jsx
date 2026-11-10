@@ -33,6 +33,19 @@ export const FIELD_VALIDATE_DOC = ['(value) => string | string[] | null | undefi
 export const FIELD_VALIDATION_MODE_DOC = ["'onSubmit' | 'onBlur' | 'onChange'", "'onSubmit'", 'When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again'];
 export const FIELD_VALIDATION_DEBOUNCE_DOC = ['number', '0', 'Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)'];
 
+/** The form props of every control (name, form, id, required, readOnly...): one text. They go to the Base UI control, which brings the hidden input of a native form. */
+export const CONTROL_FORM_DOC = {
+  name: ['string', null, 'The name of the control in the data of a form (and the key of its server error in `Form errors`)', 'Value'],
+  form: ['string', null, 'The id of the form that owns the control, when it stands outside of it', 'Value'],
+  id: ['string', null, 'The id of the hidden input', 'Other'],
+  inputRef: ['Ref<HTMLInputElement>', null, 'Ref to the hidden input', 'Other'],
+};
+export const CONTROL_VALIDATE_DOC = {
+  validate: [...FIELD_VALIDATE_DOC, 'State'],
+  validationMode: [...FIELD_VALIDATION_MODE_DOC, 'State'],
+  validationDebounceTime: [...FIELD_VALIDATION_DEBOUNCE_DOC, 'State'],
+};
+
 export function FieldShell({
   variant = 'standard',
   size: sizeProp,
@@ -57,6 +70,7 @@ export function FieldShell({
   validate,
   validationMode,
   validationDebounceTime,
+  name,
   children,
   onBlur,
   className,
@@ -64,7 +78,7 @@ export function FieldShell({
   const row = useControlSize();
   const size = sizeProp ?? (row ? FIELD_OF_TIER[row] : undefined) ?? 'md';
   // the error of `validate` (the field checks its own value); a `status` that the page sets wins over it
-  const check = useFieldValidation({ validate, mode: validationMode, debounce: validationDebounceTime, value: value ?? valueKey, valueKey, disabled: disabled || loading });
+  const check = useFieldValidation({ validate, mode: validationMode, debounce: validationDebounceTime, value: value ?? valueKey, valueKey, disabled: disabled || loading, name });
   const ownError = status === undefined ? check.error : null;
   // the caption is one prop: a text, or an object by status; the field picks the text of its status
   const text = pickCaption(caption, status);
@@ -84,9 +98,9 @@ export function FieldShell({
     if (!form) return undefined;
     const again = () => setDismissed(false);
     form.addEventListener('submit', again);
-    const forget = registerField(form, { el: root.current, has: () => !!validate, check: () => checkRef.current.check() });
+    const forget = registerField(form, { el: root.current, name, has: () => !!validate, check: () => checkRef.current.check() });
     return () => { form.removeEventListener('submit', again); forget(); };
-  }, [!!validate]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [!!validate, name]);   // eslint-disable-line react-hooks/exhaustive-deps
   const shownStatus = ownError ? 'error' : dismissed ? undefined : status;
   const shownText = ownError ?? text;
   const outside = labelPlacement === 'outside' && !!label;

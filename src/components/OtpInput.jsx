@@ -1,5 +1,6 @@
 import { cx, useId, useState, useRef, useEffect, useLayoutEffect, useCallback, useControllable } from '../react.js';
 import { OTPField } from '@base-ui/react/otp-field';
+import { useControlValidation } from '../use-field-validation.js';
 import { describe } from '../doc.js';
 import { useMotion, themeAttrs } from '../theme-flags.js';
 import { useHighlight } from '../highlight.js';
@@ -37,6 +38,9 @@ export function OtpInput({
   mask = false,
   validationType = 'numeric',
   disabled = false,
+  validate,
+  validationMode,
+  validationDebounceTime,
   inputRef,
   className,
   'aria-label': ariaLabel,
@@ -55,7 +59,9 @@ export function OtpInput({
   const locked = state === 'verifying';
   const size = length === 4 || length === 5 ? length : 6;
   const re = KEY[validationType] || KEY.none;
-  const visibleError = error ?? (state === 'error' ? errorText : undefined);
+  // the message of `validate` (checked at the submit of the form, or as the mode says) shows with the others
+  const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: code, disabled, name });
+  const visibleError = error ?? check.error ?? (state === 'error' ? errorText : undefined);
   const groups = grouped ? GROUPS[size] : [size];
   const starts = new Set(groups.reduce((acc, g) => [...acc, (acc.at(-1) ?? 0) + g], []).slice(0, -1));
 
@@ -209,7 +215,8 @@ export function OtpInput({
   }
   return (
     <div
-      ref={root}
+      ref={(el) => { root.current = el; check.ref(el); }}
+      onBlur={check.onBlur}
       data-slot="otp"
       className={cx('bui-otp', className)}
       data-status={state}
@@ -295,6 +302,9 @@ describe(
       'The cells pulse while verifying unless off; on enhanced the digits arrive, the focus ring slides and the row shakes',
     ],
     disabled: ['boolean', 'false', 'Disabled state'],
+    validate: ['(code: string) => string | string[] | null | undefined | Promise<…>', null, 'Checks the code the way every field does and returns the message when it is wrong; it shows under the cells. The check through `onComplete` (the server) stays as it is'],
+    validationMode: ["'onSubmit' | 'onBlur' | 'onChange'", "'onSubmit'", 'When `validate` runs'],
+    validationDebounceTime: ['number', '0', 'Milliseconds to wait between two runs of `validate` in the mode `onChange`'],
     inputRef: ['Ref<HTMLInputElement>', null, 'Ref to the first cell'],
   },
 );

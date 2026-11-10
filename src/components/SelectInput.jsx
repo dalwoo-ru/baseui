@@ -259,6 +259,7 @@ export function SelectInput({
       validate={validate}
       validationMode={validationMode}
       validationDebounceTime={validationDebounceTime}
+      name={rest.name}
       value={current}
       disabled={disabled}
       loading={loading}

@@ -38,6 +38,9 @@ A field for entering a one-time code
 | `name` | `string` | — | Name for a native form: the code is sent as one value |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | The cells pulse while verifying unless off; on enhanced the digits arrive, the focus ring slides and the row shakes |
 | `disabled` | `boolean` | `false` | Disabled state |
+| `validate` | `(code: string) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the code the way every field does and returns the message when it is wrong; it shows under the cells. The check through `onComplete` (the server) stays as it is |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` in the mode `onChange` |
 | `inputRef` | `Ref<HTMLInputElement>` | — | Ref to the first cell |
 
 ## Examples

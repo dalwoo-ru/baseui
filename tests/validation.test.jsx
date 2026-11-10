@@ -108,3 +108,61 @@ describe('Password Input', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 });
+
+describe('the controls that are not fields', () => {
+  test('a checkbox, a switch, a radio group, a checkbox group and a slider are checked by validate at the submit, and a Form waits for them', async () => {
+    const user = userEvent.setup();
+    const submit = vi.fn();
+    const { Checkbox, Switch, RadioGroup, CheckboxGroup, Slider } = await import('../src/index.js');
+    render(
+      <Form onSubmit={submit}>
+        <Checkbox label="Terms" validate={(c) => (c ? null : 'Accept the terms')} />
+        <Switch label="Updates" validate={(c) => (c ? null : 'Turn it on')} />
+        <RadioGroup title="Plan" options={[{ value: 'a', label: 'Basic' }, { value: 'b', label: 'Pro' }]} validate={(v) => (v ? null : 'Choose a plan')} />
+        <CheckboxGroup title="Topics" options={[{ value: 'x', label: 'X' }]} validate={(v) => (v.length ? null : 'Pick a topic')} />
+        <Slider label="Budget" defaultValue={10} validate={(n) => (n >= 50 ? null : 'At least 50')} />
+        <Button type="submit" label="Save" />
+      </Form>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    for (const text of ['Accept the terms', 'Turn it on', 'Choose a plan', 'Pick a topic', 'At least 50']) expect(await screen.findByText(text)).toBeInTheDocument();
+    expect(submit).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('checkbox', { name: 'Terms' }));
+    await waitFor(() => expect(screen.queryByText('Accept the terms')).toBeNull());
+  });
+  test('the caption of a group is one prop by status', async () => {
+    const { RadioGroup } = await import('../src/index.js');
+    render(<RadioGroup title="Plan" options={[{ value: 'a', label: 'Basic' }]} caption={{ normal: 'You can change it later', error: 'x' }} />);
+    expect(screen.getByText('You can change it later')).toBeInTheDocument();
+  });
+});
+
+describe('Form: errors of the server, onFormSubmit, actionsRef', () => {
+  test('errors by name show in the field until its value changes', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Form errors={{ email: 'This email is taken' }}><TextInput label="Email" name="email" /></Form>);
+    expect(await screen.findByText('This email is taken')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Email'), 'a');
+    await waitFor(() => expect(screen.queryByText('This email is taken')).toBeNull());
+    rerender(<Form errors={{ email: 'Taken again' }}><TextInput label="Email" name="email" /></Form>);
+    expect(await screen.findByText('Taken again')).toBeInTheDocument();
+  });
+  test('onFormSubmit gets the values by name when all fields are right', async () => {
+    const user = userEvent.setup();
+    const done = vi.fn();
+    render(<Form onFormSubmit={done}><TextInput label="Email" name="email" defaultValue="a@b" validate={needAt} /><Button type="submit" label="Save" /></Form>);
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(done).toHaveBeenCalledWith({ email: 'a@b' }, expect.anything()));
+  });
+  test('actionsRef validates one field or all of them, and validationMode comes from the form', async () => {
+    const actions = { current: null };
+    const user = userEvent.setup();
+    render(<Form actionsRef={actions} validationMode="onChange"><TextInput label="Email" name="email" validate={needAt} /></Form>);
+    await user.type(screen.getByLabelText('Email'), 'x');
+    expect(await screen.findByText('Enter an email')).toBeInTheDocument();
+    await user.clear(screen.getByLabelText('Email'));
+    await user.type(screen.getByLabelText('Email'), 'a@b');
+    await waitFor(() => expect(screen.queryByText('Enter an email')).toBeNull());
+    actions.current.validate('email');
+  });
+});

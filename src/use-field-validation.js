@@ -7,7 +7,10 @@
 //   validationDebounceTime    ms to wait between two runs of `validate` in the mode `onChange`
 //
 // The field also tells its form (`Form`, see registerField) so that a submit validates every field, the first wrong one gets the focus, and the submit handler runs only when all are right.
-import { useState, useRef, useEffect } from './react.js';
+import { useState, useRef, useEffect, useCallback, createContext, useContext } from './react.js';
+
+/** What a `Form` tells its fields: the errors of the server by `name` of a field (`errors`), and the `validationMode` of the form (a field's own wins). */
+export const FormContext = createContext(/** @type {{ errors?: Record<string, any>, mode?: string }} */ ({}));
 
 /** The messages a `validate` gave, as one text (or null when the value is right). */
 export const messageOf = (result) => {
@@ -16,10 +19,12 @@ export const messageOf = (result) => {
 };
 
 /**
- * @param {{ validate?: (value: any) => any, mode?: 'onSubmit' | 'onBlur' | 'onChange', debounce?: number, value: any, valueKey: string, disabled?: boolean }} o
+ * @param {{ validate?: (value: any) => any, mode?: 'onSubmit' | 'onBlur' | 'onChange', debounce?: number, value: any, valueKey: string, disabled?: boolean, name?: string }} o
  * @returns {{ error: string | null, blur: () => void, check: () => Promise<boolean> }}
  */
-export function useFieldValidation({ validate, mode = 'onSubmit', debounce = 0, value, valueKey, disabled = false }) {
+export function useFieldValidation({ validate, mode: modeProp, debounce = 0, value, valueKey, disabled = false, name }) {
+  const form = useContext(FormContext);
+  const mode = modeProp ?? form.mode ?? 'onSubmit';
   const [error, setError] = useState(/** @type {string | null} */ (null));
   const latest = useRef({ validate, value, disabled });
   latest.current = { validate, value, disabled };
@@ -49,15 +54,39 @@ export function useFieldValidation({ validate, mode = 'onSubmit', debounce = 0, 
     return () => clearTimeout(timer.current);
   }, [valueKey]);   // eslint-disable-line react-hooks/exhaustive-deps
 
+  // the errors of the server (`Form errors`, by the `name` of the field) show until the value is changed
+  const serverText = name ? messageOf(form.errors?.[name]) : null;
+  const served = useRef({ errors: /** @type {any} */ (null), key: valueKey });
+  if (served.current.errors !== form.errors) served.current = { errors: form.errors, key: valueKey };
+  const serverShown = serverText && served.current.key === valueKey ? serverText : null;
   return {
-    error: validate ? error : null,
+    error: (validate ? error : null) ?? serverShown,
     blur: () => { if (mode === 'onBlur') { armed.current = true; run(); } },
     /** The check of a submit: validates now, and keeps checking on every change. */
     check: () => { armed.current = true; return run(); },
   };
 }
 
-/** Lets a form find its fields: `form.__buiFields` is a set of { el, has(), check() }; `Form` reads it at submit. Returns the function that takes the field out again. */
+/**
+ * The validation of a control that is not drawn by the field shell (a checkbox, a switch, a group of radios, a slider): the same rules as a field.
+ * Put `ref` and `onBlur` on its outer element. Returns the message to show (or null).
+ */
+export function useControlValidation({ validate, validationMode, validationDebounceTime, value, disabled, name }) {
+  const check = useFieldValidation({ validate, mode: validationMode, debounce: validationDebounceTime, value, valueKey: JSON.stringify(value ?? null), disabled, name });
+  const [el, setEl] = useState(/** @type {HTMLElement | null} */ (null));
+  const latest = useRef(check);
+  latest.current = check;
+  const has = !!validate;
+  useEffect(() => {
+    const form = el?.closest('form');
+    if (!form || !el) return undefined;
+    return registerField(form, { el, name, has: () => has, check: () => latest.current.check() });
+  }, [el, has, name]);
+  const onBlur = useCallback((e) => { if (!e.currentTarget.contains(e.relatedTarget)) latest.current.blur(); }, []);
+  return { error: check.error, ref: setEl, onBlur };
+}
+
+/** Lets a form find its fields: `form.__buiFields` is a set of { el, name?, has(), check() }; `Form` reads it at submit. Returns the function that takes the field out again. */
 export function registerField(form, entry) {
   const set = (form.__buiFields ||= new Set());
   set.add(entry);

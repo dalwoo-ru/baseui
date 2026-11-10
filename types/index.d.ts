@@ -874,13 +874,13 @@ export interface CenterProps extends Omit<AllHTMLAttributes<HTMLElement>, "as" |
 /** Centers its content */
 export function Center(props: CenterProps): ReactElement | null;
 
-export interface CheckboxProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "error" | "size" | "motion" | "checked" | "defaultChecked" | "onCheckedChange" | "indeterminate" | "disabled" | "readOnly" | "required" | "name" | "value" | "className" | "ref" | "children"> {
+export interface CheckboxProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "error" | "size" | "motion" | "checked" | "defaultChecked" | "onCheckedChange" | "indeterminate" | "disabled" | "readOnly" | "required" | "value" | "uncheckedValue" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "className" | "ref" | "children"> {
   /**
    * Text label to the right of the checkbox. Without it pass `aria-label` or `aria-labelledby`
    */
   label?: ReactNode;
   /**
-   * Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text
+   * Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text. The message of `validate` shows in the same place
    */
   error?: ReactNode;
   /**
@@ -927,13 +927,43 @@ export interface CheckboxProps extends Omit<AllHTMLAttributes<HTMLElement>, "lab
    */
   required?: boolean;
   /**
-   * Name in a native form
-   */
-  name?: string;
-  /**
    * Value submitted when the box is checked
    */
   value?: string;
+  /**
+   * Value submitted when the box is not checked (nothing is submitted by default)
+   */
+  uncheckedValue?: string;
+  /**
+   * The name of the control in the data of a form (and the key of its server error in `Form errors`)
+   */
+  name?: string;
+  /**
+   * The id of the form that owns the control, when it stands outside of it
+   */
+  form?: string;
+  /**
+   * The id of the hidden input
+   */
+  id?: string;
+  /**
+   * Ref to the hidden input
+   */
+  inputRef?: Ref<HTMLInputElement>;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Extra class on the wrapper (merged)
    */
@@ -949,7 +979,7 @@ export interface CheckboxProps extends Omit<AllHTMLAttributes<HTMLElement>, "lab
 /** A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline */
 export function Checkbox(props: CheckboxProps): ReactElement | null;
 
-export interface CheckboxGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "value" | "defaultValue" | "onValueChange" | "onOptionChange" | "parent" | "caption" | "error" | "size" | "motion" | "disabled" | "className" | "id" | "ref" | "children"> {
+export interface CheckboxGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "value" | "defaultValue" | "onValueChange" | "onOptionChange" | "parent" | "caption" | "error" | "size" | "motion" | "disabled" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "className" | "ref" | "children"> {
   /**
    * Group title
    */
@@ -980,11 +1010,11 @@ export interface CheckboxGroupProps extends Omit<AllHTMLAttributes<HTMLElement>,
    */
   parent?: ReactNode;
   /**
-   * Caption under the group
+   * Caption under the group: one text, or an object by status (`error` is shown while the group has an error)
    */
-  caption?: ReactNode;
+  caption?: ReactNode | { normal?: ReactNode; error?: ReactNode };
   /**
-   * Error text under the group (replaces the caption). The boxes do not turn red: only the message
+   * Error text under the group (replaces the caption). The boxes do not turn red: only the message. The message of `validate` shows in the same place
    */
   error?: ReactNode;
   /**
@@ -1003,13 +1033,39 @@ export interface CheckboxGroupProps extends Omit<AllHTMLAttributes<HTMLElement>,
    */
   disabled?: boolean;
   /**
-   * Extra class on the wrapper (merged)
+   * The name of the control in the data of a form (and the key of its server error in `Form errors`)
    */
-  className?: string;
+  name?: string;
+  /**
+   * The id of the form that owns the control, when it stands outside of it
+   */
+  form?: string;
   /**
    * id of the outer container, for example to scroll to the error of the whole group
    */
   id?: string;
+  /**
+   * Ref to the hidden input
+   */
+  inputRef?: Ref<HTMLInputElement>;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
+  /**
+   * Extra class on the wrapper (merged)
+   */
+  className?: string;
   /**
    * Ref to the group (`<div role="group">`)
    */
@@ -1542,7 +1598,7 @@ export interface DividerProps extends Omit<ComponentProps<'div'>, "orientation" 
 export function Divider(props: DividerProps): ReactElement | null;
 
 export function dontBody(...args: any[]): any;
-export interface DrawerProps extends Omit<AllHTMLAttributes<HTMLElement>, "side" | "title" | "subtitle" | "header" | "grabber" | "snapPoints" | "snapPoint" | "defaultSnapPoint" | "onSnapPointChange" | "snapToSequentialPoints" | "children" | "primaryAction" | "secondaryAction" | "closeLabel" | "open" | "defaultOpen" | "onOpenChange" | "modal" | "disablePointerDismissal" | "keepMounted" | "initialFocus" | "finalFocus" | "portalContainer" | "contentClassName" | "className" | "aria-label" | "ref"> {
+export interface DrawerProps extends Omit<AllHTMLAttributes<HTMLElement>, "side" | "title" | "subtitle" | "header" | "grabber" | "swipeToOpen" | "snapPoints" | "snapPoint" | "defaultSnapPoint" | "onSnapPointChange" | "snapToSequentialPoints" | "children" | "primaryAction" | "secondaryAction" | "closeLabel" | "open" | "defaultOpen" | "onOpenChange" | "modal" | "disablePointerDismissal" | "keepMounted" | "initialFocus" | "finalFocus" | "portalContainer" | "contentClassName" | "className" | "aria-label" | "ref"> {
   /**
    * The edge the drawer comes from, and the direction in which it is swiped away
    * @default 'bottom'
@@ -1566,6 +1622,11 @@ export interface DrawerProps extends Omit<AllHTMLAttributes<HTMLElement>, "side"
    * @default true at the top and the bottom
    */
   grabber?: boolean;
+  /**
+   * An invisible strip along its edge opens the drawer when the finger swipes from the edge in (a cart, a menu). The drawer then keeps being drawn while it is closed only as the strip, so give it an `open` that follows `onOpenChange`
+   * @default false
+   */
+  swipeToOpen?: boolean;
   /**
    * The heights at which the drawer rests when it is dragged: a number from 0 to 1 is a part of the screen, a number over 1 is px, a string takes `px` or `rem` (`"30rem"`). The largest is the open height, for example `["20rem", 1]`
    */
@@ -1666,6 +1727,33 @@ export interface DrawerProps extends Omit<AllHTMLAttributes<HTMLElement>, "side"
 /** A panel that comes in from an edge of the screen, on the Base UI Drawer. It is swiped away with the finger or the pointer, and it can rest at several heights. It has the header, the content and the footer of the Dialog. Use it for a secondary task that keeps the page behind it in view (filters, the details of an item, a cart); a decision that needs an answer is the Dialog */
 export function Drawer(props: DrawerProps): ReactElement | null;
 
+export interface DrawerIndentProps extends Omit<AllHTMLAttributes<HTMLElement>, "children" | "className"> {
+  /**
+   * The page
+   */
+  children?: ReactNode;
+  /**
+   * Extra class (merged)
+   */
+  className?: string;
+  ref?: Ref<any>;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** The main UI of the app, inside a Drawer Provider: it steps back (smaller, with rounded corners) while a drawer is open, like the page behind a sheet on a phone */
+export function DrawerIndent(props: DrawerIndentProps): ReactElement | null;
+
+export interface DrawerProviderProps {
+  /**
+   * The app, with the Drawer Indent and the drawers
+   */
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** Wraps the app so that the page can react to an open drawer: the Drawer Indent inside it steps back while any drawer is open. Put the drawers inside it */
+export function DrawerProvider(props: DrawerProviderProps): ReactElement | null;
+
 export interface DropdownProps extends Omit<ComponentProps<'span'>, "trigger" | "options" | "value" | "defaultValue" | "onValueChange" | "multiple" | "selectAll" | "selectable" | "open" | "defaultOpen" | "onOpenChange" | "placement" | "panelClassName" | "size" | "label" | "motion" | "glass" | "sheet" | "children"> {
   /**
    * What opens the menu: an element (it gets the open handler and the ARIA attributes) or a render function that receives the trigger props. Default: an Open button
@@ -1755,7 +1843,24 @@ export interface DropdownProps extends Omit<ComponentProps<'span'>, "trigger" | 
 /** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Combobox Input draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
-export interface FormProps extends Omit<AllHTMLAttributes<HTMLElement>, "onSubmit" | "as" | "children"> {
+export interface FormProps extends Omit<AllHTMLAttributes<HTMLElement>, "errors" | "validationMode" | "onFormSubmit" | "actionsRef" | "onSubmit" | "as" | "children"> {
+  /**
+   * Errors that come from outside, usually the server, by the `name` of a field: the field shows its error in its caption until its value is changed (`{ email: "This email is taken" }`)
+   */
+  errors?: Record<string, string | string[]>;
+  /**
+   * When the `validate` of the fields runs, for the fields that do not say it themselves
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Called when all the fields are right, with the values of the form by `name` (the fields that have no `name` are not in it). The form does not reload the page
+   */
+  onFormSubmit?: (values: Record<string, any>, details: { event: Event }) => void;
+  /**
+   * Lets you check the fields from your code: `validate()` all of them, `validate("email")` one
+   */
+  actionsRef?: RefObject<{ validate: (name?: string) => void }>;
   /**
    * Called at the submit. When a field has a `validate`, the form checks every field first, puts the focus on the first wrong one and calls this only when all are right
    */
@@ -2348,7 +2453,7 @@ export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaul
 /** A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, prefix, suffix, labelPlacement, placeholder, size, textSize) */
 export function NumberInput(props: NumberInputProps): ReactElement | null;
 
-export interface OtpInputProps extends Omit<ComponentProps<'div'>, "length" | "grouped" | "value" | "defaultValue" | "onValueChange" | "onComplete" | "status" | "autoReset" | "captureTyping" | "validationType" | "mask" | "label" | "error" | "errorText" | "verifyingText" | "successText" | "name" | "motion" | "disabled" | "inputRef" | "children"> {
+export interface OtpInputProps extends Omit<ComponentProps<'div'>, "length" | "grouped" | "value" | "defaultValue" | "onValueChange" | "onComplete" | "status" | "autoReset" | "captureTyping" | "validationType" | "mask" | "label" | "error" | "errorText" | "verifyingText" | "successText" | "name" | "motion" | "disabled" | "validate" | "validationMode" | "validationDebounceTime" | "inputRef" | "children"> {
   /**
    * Number of cells
    * @default 6
@@ -2437,6 +2542,20 @@ export interface OtpInputProps extends Omit<ComponentProps<'div'>, "length" | "g
    * @default false
    */
   disabled?: boolean;
+  /**
+   * Checks the code the way every field does and returns the message when it is wrong; it shows under the cells. The check through `onComplete` (the server) stays as it is
+   */
+  validate?: (code: string) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` in the mode `onChange`
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Ref to the first cell
    */
@@ -2804,7 +2923,7 @@ export interface RadioProps extends Omit<AllHTMLAttributes<HTMLElement>, "value"
 /** A radio button for a RadioGroup: it is checked by the group value, it has no `checked` of its own */
 export function Radio(props: RadioProps): ReactElement | null;
 
-export interface RadioGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "value" | "defaultValue" | "onValueChange" | "caption" | "error" | "size" | "motion" | "disabled" | "className" | "ref" | "children"> {
+export interface RadioGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "value" | "defaultValue" | "onValueChange" | "caption" | "error" | "readOnly" | "required" | "size" | "motion" | "disabled" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "className" | "ref" | "children"> {
   /**
    * Group title
    */
@@ -2826,13 +2945,23 @@ export interface RadioGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "t
    */
   onValueChange?: (value: string) => void;
   /**
-   * Caption under the group
+   * Caption under the group: one text, or an object by status (`error` is shown while the group has an error)
    */
-  caption?: ReactNode;
+  caption?: ReactNode | { normal?: ReactNode; error?: ReactNode };
   /**
-   * Error text under the group (replaces the caption). The circles do not turn red: only the message
+   * Error text under the group (replaces the caption). The circles do not turn red: only the message. The message of `validate` shows in the same place
    */
   error?: ReactNode;
+  /**
+   * Prevents choosing another radio
+   * @default false
+   */
+  readOnly?: boolean;
+  /**
+   * A radio must be chosen before the form is sent
+   * @default false
+   */
+  required?: boolean;
   /**
    * sm is a 20px control with a 14px label; md is 24px with a 16px label
    * @default 'md'
@@ -2848,6 +2977,36 @@ export interface RadioGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "t
    * @default false
    */
   disabled?: boolean;
+  /**
+   * The name of the control in the data of a form (and the key of its server error in `Form errors`)
+   */
+  name?: string;
+  /**
+   * The id of the form that owns the control, when it stands outside of it
+   */
+  form?: string;
+  /**
+   * The id of the hidden input
+   */
+  id?: string;
+  /**
+   * Ref to the hidden input
+   */
+  inputRef?: Ref<HTMLInputElement>;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Extra class on the wrapper (merged)
    */
@@ -3362,7 +3521,7 @@ export interface SkeletonProps extends Omit<AllHTMLAttributes<HTMLElement>, "var
 /** A placeholder shown while content loads */
 export function Skeleton(props: SkeletonProps): ReactElement | null;
 
-export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range" | "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "minStepsBetweenValues" | "label" | "showValue" | "thumbLabels" | "disabled" | "children"> {
+export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range" | "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "minStepsBetweenValues" | "label" | "showValue" | "thumbLabels" | "onValueCommitted" | "caption" | "error" | "disabled" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "children"> {
   /**
    * Two thumbs: `value` and `defaultValue` are `[low, high]` and `onValueChange` gets the pair. Built on the Base UI Slider
    * @default false
@@ -3416,10 +3575,52 @@ export interface SliderProps extends Omit<AllHTMLAttributes<HTMLElement>, "range
    */
   thumbLabels?: [string, string];
   /**
+   * Called when the person lets go of the thumb or the key, with the final value (`onValueChange` is called all the way)
+   */
+  onValueCommitted?: (value: number | [number, number]) => void;
+  /**
+   * The text under the slider: one text, or an object by status
+   */
+  caption?: ReactNode | { normal?: ReactNode; error?: ReactNode };
+  /**
+   * Error text under the slider; the message of `validate` shows in the same place
+   */
+  error?: ReactNode;
+  /**
    * Disabled state
    * @default false
    */
   disabled?: boolean;
+  /**
+   * The name of the control in the data of a form (and the key of its server error in `Form errors`)
+   */
+  name?: string;
+  /**
+   * The id of the form that owns the control, when it stands outside of it
+   */
+  form?: string;
+  /**
+   * The id of the hidden input
+   */
+  id?: string;
+  /**
+   * Ref to the hidden input
+   */
+  inputRef?: Ref<HTMLInputElement>;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   children?: ReactNode;
   ref?: Ref<any>;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
@@ -3533,7 +3734,7 @@ export interface StatusProps extends Omit<ComponentProps<'div'>, "status" | "ico
 /** Tells the user the state of a view: nothing to show, information, success, a warning or an error. It fills the container it is in, in width and height, and centers its content */
 export function Status(props: StatusProps): ReactElement | null;
 
-export interface SwitchProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "size" | "shape" | "error" | "checked" | "defaultChecked" | "onCheckedChange" | "disabled" | "readOnly" | "required" | "name" | "value" | "className" | "ref" | "children"> {
+export interface SwitchProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "size" | "shape" | "error" | "checked" | "defaultChecked" | "onCheckedChange" | "disabled" | "readOnly" | "required" | "value" | "uncheckedValue" | "name" | "form" | "id" | "inputRef" | "validate" | "validationMode" | "validationDebounceTime" | "className" | "ref" | "children"> {
   /**
    * Text label to the right of the switch. Without it pass `aria-label` or `aria-labelledby`
    */
@@ -3581,13 +3782,43 @@ export interface SwitchProps extends Omit<AllHTMLAttributes<HTMLElement>, "label
    */
   required?: boolean;
   /**
-   * Name in a native form
-   */
-  name?: string;
-  /**
    * Value submitted when the switch is on
    */
   value?: string;
+  /**
+   * Value submitted when the switch is off (nothing is submitted by default)
+   */
+  uncheckedValue?: string;
+  /**
+   * The name of the control in the data of a form (and the key of its server error in `Form errors`)
+   */
+  name?: string;
+  /**
+   * The id of the form that owns the control, when it stands outside of it
+   */
+  form?: string;
+  /**
+   * The id of the hidden input
+   */
+  id?: string;
+  /**
+   * Ref to the hidden input
+   */
+  inputRef?: Ref<HTMLInputElement>;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Extra class on the wrapper (merged)
    */

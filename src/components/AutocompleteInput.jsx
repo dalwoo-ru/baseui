@@ -100,6 +100,7 @@ export function AutocompleteInput({
       validate={validate}
       validationMode={validationMode}
       validationDebounceTime={validationDebounceTime}
+      name={name}
       value={current}
       disabled={disabled}
       loading={loading}

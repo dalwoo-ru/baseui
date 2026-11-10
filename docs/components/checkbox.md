@@ -20,7 +20,7 @@ A box that turns one option on or off
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `ReactNode` | — | Text label to the right of the checkbox. Without it pass `aria-label` or `aria-labelledby` |
-| `error` | `ReactNode` | — | Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text |
+| `error` | `ReactNode` | — | Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text. The message of `validate` shows in the same place |
 | `size` | `'sm' \| 'md'` | `'md'` | sm is a 20px control with a 14px label; md is 24px with a 16px label |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animations: off, basic (the state changes at once), or enhanced (the check mark is drawn, the box and the dot pop); by default the Animations setting of the theme |
 | `checked` | `boolean` | — | Checked state (controlled) |
@@ -30,8 +30,15 @@ A box that turns one option on or off
 | `disabled` | `boolean` | `false` | Disabled state |
 | `readOnly` | `boolean` | `false` | The state cannot be changed |
 | `required` | `boolean` | `false` | Required in a form |
-| `name` | `string` | — | Name in a native form |
 | `value` | `string` | — | Value submitted when the box is checked |
+| `uncheckedValue` | `string` | — | Value submitted when the box is not checked (nothing is submitted by default) |
+| `name` | `string` | — | The name of the control in the data of a form (and the key of its server error in `Form errors`) |
+| `form` | `string` | — | The id of the form that owns the control, when it stands outside of it |
+| `id` | `string` | — | The id of the hidden input |
+| `inputRef` | `Ref<HTMLInputElement>` | — | Ref to the hidden input |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `className` | `string` | — | Extra class on the wrapper (merged) |
 | `ref` | `Ref<HTMLElement>` | — | Ref to the box (a `span role="checkbox"`) |
 

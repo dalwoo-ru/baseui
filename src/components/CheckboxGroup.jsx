@@ -1,4 +1,6 @@
 import { cx, useState } from '../react.js';
+import { useControlValidation } from '../use-field-validation.js';
+import { pickCaption, CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Checkbox, SIZE_DOC, MOTION_DOC } from './Checkbox.jsx';
 import { describe } from '../doc.js';
@@ -9,7 +11,10 @@ export function CheckboxGroup({
   parent,
   options,
   caption,
-  error,
+  error: errorProp,
+  validate,
+  validationMode,
+  validationDebounceTime,
   size = 'md',
   motion,
   className,
@@ -28,10 +33,13 @@ export function CheckboxGroup({
     setInner(next);
     onValueChange?.(next);
   };
+  const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: current, disabled: rest.disabled, name: rest.name });
+  const error = errorProp ?? check.error;
+  const note = pickCaption(caption, error ? 'error' : undefined);
   const checked = options.filter((o) => current.includes(o.value)).length;
   const all = checked === options.length;
   return (
-    <div className={cx('bui-checkbox-group__field', size === 'sm' && 'bui-check--sm', className)} id={id} data-testid={testId}>
+    <div ref={check.ref} onBlur={check.onBlur} className={cx('bui-checkbox-group__field', size === 'sm' && 'bui-check--sm', className)} id={id} data-testid={testId}>
       {title && <div className="bui-checkbox-group__title">{title}</div>}
       <BaseCheckboxGroup
         ref={ref}
@@ -72,7 +80,7 @@ export function CheckboxGroup({
           {error}
         </span>
       ) : (
-        caption && <span className="bui-checkbox-group__caption">{caption}</span>
+        note && <span className="bui-checkbox-group__caption">{note}</span>
       )}
     </div>
   );
@@ -96,11 +104,13 @@ describe(
       null,
       'Label of a parent “select all” checkbox. It toggles all options, shows the mixed state on a partial selection and indents the options. It is not part of the value',
     ],
-    caption: ['ReactNode', null, 'Caption under the group'],
-    error: ['ReactNode', null, 'Error text under the group (replaces the caption). The boxes do not turn red: only the message'],
+    caption: ['ReactNode | { normal?: ReactNode; error?: ReactNode }', null, 'Caption under the group: one text, or an object by status (`error` is shown while the group has an error)'],
+    error: ['ReactNode', null, 'Error text under the group (replaces the caption). The boxes do not turn red: only the message. The message of `validate` shows in the same place'],
     size: ["'sm' | 'md'", "'md'", SIZE_DOC],
     motion: ["'off' | 'basic' | 'enhanced'", 'theme', MOTION_DOC],
     disabled: ['boolean', 'false', 'Disables every checkbox of the group'],
+    ...CONTROL_FORM_DOC,
+    ...CONTROL_VALIDATE_DOC,
     className: ['string', null, 'Extra class on the wrapper (merged)'],
     id: ['string', null, 'id of the outer container, for example to scroll to the error of the whole group'],
     ref: ['Ref<HTMLDivElement>', null, 'Ref to the group (`<div role="group">`)'],

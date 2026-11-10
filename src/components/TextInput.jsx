@@ -95,6 +95,7 @@ export function TextInput({
       validate={validate}
       validationMode={validationMode}
       validationDebounceTime={validationDebounceTime}
+      name={rest.name}
       disabled={disabled}
       loading={loading}
       startIcon={startIcon}

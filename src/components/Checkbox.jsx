@@ -1,4 +1,6 @@
-import { cx } from '../react.js';
+import { cx, useState } from '../react.js';
+import { useControlValidation } from '../use-field-validation.js';
+import { CONTROL_FORM_DOC, CONTROL_VALIDATE_DOC } from './FieldShell.jsx';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
@@ -12,9 +14,17 @@ export const MOTION_DOC =
  * data-disabled), the keyboard, the hidden input of a form and the field context.
  * If `label` is not set, give the checkbox a name with `aria-label` or `aria-labelledby`.
  */
-export function Checkbox({ label, error, size = 'md', motion, className, ref, ...rest }) {
+export function Checkbox({ label, error: errorProp, size = 'md', motion, className, ref, validate, validationMode, validationDebounceTime, checked, defaultChecked, onCheckedChange, ...rest }) {
+  const [inner, setInner] = useState(defaultChecked ?? false);
+  const current = checked ?? inner;
+  const change = (next, details) => {
+    if (checked === undefined) setInner(next);
+    onCheckedChange?.(next, details);
+  };
+  const check = useControlValidation({ validate, validationMode, validationDebounceTime, value: current, disabled: rest.disabled, name: rest.name });
+  const error = errorProp ?? check.error;
   return (
-    <span className={cx('bui-checkbox__field', size === 'sm' && 'bui-check--sm', className)}>
+    <span ref={check.ref} onBlur={check.onBlur} className={cx('bui-checkbox__field', size === 'sm' && 'bui-check--sm', className)}>
       <label data-slot="checkbox-root" className="bui-checkbox">
         <BaseCheckbox.Root
           ref={ref}
@@ -23,6 +33,8 @@ export function Checkbox({ label, error, size = 'md', motion, className, ref, ..
           aria-invalid={error ? true : undefined}
           data-size={size}
           data-motion={motion}
+          checked={current}
+          onCheckedChange={change}
           {...rest}
         >
           <BaseCheckbox.Indicator data-slot="checkbox-indicator" className="bui-checkbox__indicator">
@@ -42,7 +54,7 @@ export function Checkbox({ label, error, size = 'md', motion, className, ref, ..
 }
 describe(Checkbox, 'A box that turns one option on or off, with an optional label. The error is text under the box: it has no outline', {
   label: ['ReactNode', null, 'Text label to the right of the checkbox. Without it pass `aria-label` or `aria-labelledby`'],
-  error: ['ReactNode', null, 'Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text'],
+  error: ['ReactNode', null, 'Error text under the checkbox; marks it invalid for screen readers. There is no outline: only the text. The message of `validate` shows in the same place'],
   size: ["'sm' | 'md'", "'md'", SIZE_DOC],
   motion: ["'off' | 'basic' | 'enhanced'", 'theme', MOTION_DOC],
   checked: ['boolean', null, 'Checked state (controlled)'],
@@ -52,8 +64,10 @@ describe(Checkbox, 'A box that turns one option on or off, with an optional labe
   disabled: ['boolean', 'false', 'Disabled state'],
   readOnly: ['boolean', 'false', 'The state cannot be changed'],
   required: ['boolean', 'false', 'Required in a form'],
-  name: ['string', null, 'Name in a native form'],
   value: ['string', null, 'Value submitted when the box is checked'],
+  uncheckedValue: ['string', null, 'Value submitted when the box is not checked (nothing is submitted by default)'],
+  ...CONTROL_FORM_DOC,
+  ...CONTROL_VALIDATE_DOC,
   className: ['string', null, 'Extra class on the wrapper (merged)'],
   ref: ['Ref<HTMLElement>', null, 'Ref to the box (a `span role="checkbox"`)'],
 });

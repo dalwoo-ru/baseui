@@ -490,7 +490,8 @@
       ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json"
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {
@@ -512,7 +513,8 @@
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
-        "https://baseuikit.vercel.app/r/checkbox.json"
+        "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {
@@ -1080,6 +1082,7 @@
         "https://baseuikit.vercel.app/r/baseui-core.json",
         "https://baseuikit.vercel.app/r/baseui-styles.json",
         "https://baseuikit.vercel.app/r/checkbox.json",
+        "https://baseuikit.vercel.app/r/field-shell.json",
         "https://baseuikit.vercel.app/r/radio.json"
       ],
       "files": [
@@ -1206,7 +1209,8 @@
       ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json"
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {
@@ -1266,7 +1270,8 @@
       ],
       "registryDependencies": [
         "https://baseuikit.vercel.app/r/baseui-core.json",
-        "https://baseuikit.vercel.app/r/baseui-styles.json"
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/field-shell.json"
       ],
       "files": [
         {

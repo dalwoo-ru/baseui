@@ -2,7 +2,7 @@
 import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Drawer } from '../src/components/Drawer.jsx';
+import { Drawer, DrawerProvider, DrawerIndent } from '../src/components/Drawer.jsx';
 import { Button } from '../src/components/Button.jsx';
 
 describe('Drawer', () => {
@@ -35,5 +35,15 @@ describe('Drawer', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
     await user.keyboard('{Escape}');
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+  test('swipeToOpen draws the strip along its edge', async () => {
+    const { container } = render(<Drawer swipeToOpen side="bottom" title="A">x</Drawer>);
+    expect(container.ownerDocument.querySelector('.bui-drawer__swipe-area')).not.toBeNull();
+  });
+  test('the page inside a Drawer Provider steps back while a drawer is open', async () => {
+    const { container, rerender } = render(<DrawerProvider><DrawerIndent>Page</DrawerIndent><Drawer title="A">x</Drawer></DrawerProvider>);
+    expect(container.querySelector('.bui-drawer__indent')).not.toHaveAttribute('data-active');
+    rerender(<DrawerProvider><DrawerIndent>Page</DrawerIndent><Drawer open title="A">x</Drawer></DrawerProvider>);
+    await vi.waitFor(() => expect(container.querySelector('.bui-drawer__indent')).toHaveAttribute('data-active'));
   });
 });

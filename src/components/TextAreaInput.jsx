@@ -66,6 +66,7 @@ export function TextAreaInput({
       validate={validate}
       validationMode={validationMode}
       validationDebounceTime={validationDebounceTime}
+      name={rest.name}
       disabled={disabled}
       loading={loading}
       multiline

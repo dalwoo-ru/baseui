@@ -27,11 +27,20 @@ Radio buttons for choosing one option from a list
 | `value` | `string \| null` | — | Selected value (controlled); null means nothing is selected |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onValueChange` | `(value: string) => void` | — | Called with the value of the selected option |
-| `caption` | `ReactNode` | — | Caption under the group |
-| `error` | `ReactNode` | — | Error text under the group (replaces the caption). The circles do not turn red: only the message |
+| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode }` | — | Caption under the group: one text, or an object by status (`error` is shown while the group has an error) |
+| `error` | `ReactNode` | — | Error text under the group (replaces the caption). The circles do not turn red: only the message. The message of `validate` shows in the same place |
+| `readOnly` | `boolean` | `false` | Prevents choosing another radio |
+| `required` | `boolean` | `false` | A radio must be chosen before the form is sent |
 | `size` | `'sm' \| 'md'` | `'md'` | sm is a 20px control with a 14px label; md is 24px with a 16px label |
 | `motion` | `'off' \| 'basic' \| 'enhanced'` | `theme` | Animations: off, basic (the state changes at once), or enhanced (the check mark is drawn, the box and the dot pop); by default the Animations setting of the theme |
 | `disabled` | `boolean` | `false` | Disables every radio of the group |
+| `name` | `string` | — | The name of the control in the data of a form (and the key of its server error in `Form errors`) |
+| `form` | `string` | — | The id of the form that owns the control, when it stands outside of it |
+| `id` | `string` | — | The id of the hidden input |
+| `inputRef` | `Ref<HTMLInputElement>` | — | Ref to the hidden input |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `className` | `string` | — | Extra class on the wrapper (merged) |
 | `ref` | `Ref<HTMLDivElement>` | — | Ref to the group (`<div role="radiogroup">`) |
 

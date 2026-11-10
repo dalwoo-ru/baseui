@@ -16,7 +16,7 @@ export { ChoiceSheet } from './components/ChoiceSheet.jsx';
 export { Accordion } from './components/Accordion.jsx';
 export { ConstitutionBanner } from './components/ConstitutionBanner.jsx';
 export { Dialog } from './components/Dialog.jsx';
-export { Drawer } from './components/Drawer.jsx';
+export { Drawer, DrawerProvider, DrawerIndent } from './components/Drawer.jsx';
 export { Divider } from './components/Divider.jsx';
 export { Dropdown } from './components/Dropdown.jsx';
 export { Form, FormRow, FormSection } from './components/Form.jsx';
