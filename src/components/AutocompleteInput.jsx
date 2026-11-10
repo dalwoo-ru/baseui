@@ -291,7 +291,7 @@ describe(
     label: ['ReactNode', null, 'Field label (a single field only; a multiple field shows tokens)'],
     placeholder: FIELD_PLACEHOLDER_DOC,
     labelPlacement: FIELD_LABEL_DOC,
-    variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background (the main one), `standard` has none'],
+    variant: ["'standard' | 'ghost'", "'standard'", 'Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)'],
     size: [...FIELD_SIZE_DOC.slice(0, 2), `${FIELD_SIZE_DOC[2]}; the list follows it`],
     textSize: FIELD_TEXT_DOC,
     caption: ['ReactNode', null, 'The only text under the field: a gray hint, and with `status` a colored message'],

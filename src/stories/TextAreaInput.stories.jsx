@@ -5,12 +5,12 @@ const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'col
 export default meta({
   title: 'Components/Text Area Input',
   component: TextAreaInput,
-  args: { label: 'Message', labelPlacement: 'inside', placeholder: '', variant: 'filled', size: 'md', minRows: 3, resize: 'auto', caption: '', disabled: false, loading: false },
+  args: { label: 'Message', labelPlacement: 'inside', placeholder: '', variant: 'standard', size: 'md', minRows: 3, resize: 'auto', caption: '', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text' },
     labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
     placeholder: { control: 'text' },
-    variant: { control: 'inline-radio', options: ['filled', 'standard'] },
+    variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     minRows: { control: 'number' },
     maxRows: { control: 'number' },

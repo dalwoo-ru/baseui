@@ -147,15 +147,15 @@ export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLEleme
    */
   labelPlacement?: 'inside' | 'outside' | 'none';
   /**
-   * Visual variant: `filled` has a background (the main one), `standard` has none
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
    * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
@@ -1846,12 +1846,12 @@ export interface MessageInputProps extends Omit<TextAreaInputProps, "label" | "p
    * Size: md is 56px with 16px text, sm is 48px with 14px text
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
-   * Visual variant: `standard` has no background (a chat)
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Value (controlled): then the field does not clear itself after a send
    */
@@ -2591,16 +2591,16 @@ export interface SearchInputProps extends Omit<TextInputProps, "label" | "placeh
    * Size: md is 56px with 16px text, sm is 48px with 14px text
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
    * The text size in px, apart from the height
    */
   textSize?: 14 | 16;
   /**
-   * Visual variant of the Text Input
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Value (controlled)
    */
@@ -2842,15 +2842,15 @@ export interface SelectInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "
    */
   labelPlacement?: 'inside' | 'outside' | 'none';
   /**
-   * Visual variant: `filled` has a background (the main one), `standard` has none
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Size: md is 56px with 16px text, sm is 48px with 14px text; the list follows it
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
    * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
@@ -3381,15 +3381,15 @@ export function Tabs(props: TabsProps): ReactElement | null;
 
 export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "caption" | "status" | "loading" | "minRows" | "maxRows" | "startIcon" | "action" | "resize" | "value" | "defaultValue" | "onChange" | "disabled" | "className" | "ref" | "children"> {
   /**
-   * Visual variant: `filled` has a background, `standard` has none
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Size: md is 56px with 16px text, sm is 48px with 14px text
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
    * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
@@ -3474,23 +3474,23 @@ export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
 /** A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows` */
 export function TextAreaInput(props: TextAreaInputProps): ReactElement | null;
 
-export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "caption" | "status" | "loading" | "clearable" | "onClear" | "startIcon" | "action" | "actionLabel" | "prefix" | "suffix" | "value" | "defaultValue" | "onChange" | "type" | "disabled" | "className" | "ref" | "children"> {
+export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "status" | "caption" | "disabled" | "loading" | "action" | "actionLabel" | "onAction" | "onClear" | "startIcon" | "prefix" | "suffix" | "value" | "defaultValue" | "onChange" | "type" | "className" | "ref" | "children"> {
   /**
-   * Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat)
-   * @default 'filled'
+   * Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat)
+   * @default 'standard'
    */
-  variant?: 'filled' | 'standard';
+  variant?: 'standard' | 'ghost';
   /**
    * Size: md is 56px with 16px text, sm is 48px with 14px text
    * @default 'md'
    */
-  size?: 'md' | 'sm';
+  size?: 'sm' | 'md';
   /**
    * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
   /**
-   * The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`
+   * The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`. Without a visible label (`labelPlacement="none"`) a string `label` is the accessible name
    */
   label?: ReactNode;
   /**
@@ -3503,23 +3503,36 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    */
   placeholder?: string;
   /**
-   * The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller
-   */
-  caption?: ReactNode;
-  /**
-   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green. A field with no status is normal; `disabled` and `loading` are their own props
    */
   status?: 'error' | 'warning' | 'success';
+  /**
+   * The only text under the field: a gray hint, and with `status` a colored message. One text, or an object by status (`{ normal: "We send the receipt here", error: "Enter an email" }`): the field shows the one of its status, and `normal` where a status has none. There is no caption prop for each status
+   */
+  caption?: ReactNode | { normal?: ReactNode; error?: ReactNode; warning?: ReactNode; success?: ReactNode };
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
   /**
    * Loading state: a skeleton instead of the content, input is blocked
    * @default false
    */
   loading?: boolean;
   /**
-   * Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines
-   * @default true unless the field has an `action`, a password toggle or is read-only
+   * The action at the end of the field: `clear` is the × button (it shows while the field is in focus and has a character; the default, but not for a read-only field), `none` has none, `info` is an information button (see `onAction`), an element is a custom action (any icon or button). A `type="password"` field has its visibility toggle in this place
+   * @default 'clear'
    */
-  clearable?: boolean;
+  action?: 'clear' | 'none' | 'info' | ReactNode;
+  /**
+   * The accessible name of the built-in action button (clear, info or the password toggle): "Clear" and "More information" by default; set it for the toggle of a password
+   */
+  actionLabel?: string;
+  /**
+   * Called when the `info` button is pressed
+   */
+  onAction?: () => void;
   /**
    * Called after the field is cleared with the × button. The field clears the value itself (an ordinary onChange with an empty value fires too)
    */
@@ -3528,14 +3541,6 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    * Icon at the start of the field (24px)
    */
   startIcon?: ReactNode;
-  /**
-   * A custom action at the end of the field (any icon or button). Not shown where the action slot is taken: the visibility toggle of `type="password"` and the clear button
-   */
-  action?: ReactNode;
-  /**
-   * aria-label of the built-in action button (clear or password toggle); set it, or the button has no accessible name
-   */
-  actionLabel?: string;
   /**
    * Prefix before the value (for example a currency); visible on focus or value
    */
@@ -3561,11 +3566,6 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    * @default 'text'
    */
   type?: string;
-  /**
-   * Disabled state
-   * @default false
-   */
-  disabled?: boolean;
   /**
    * Extra class on the outer wrapper (merged)
    */

@@ -28,8 +28,8 @@ The field of a messenger or a chat: it grows with the text, with a send button i
 | `minRows` | `number` | `1` | The rows the field has when it is empty |
 | `maxRows` | `number` | `6` | The most rows the field grows to; then it scrolls |
 | `startIcon` | `ReactNode` | — | Icon or button at the start of the field (an attachment) |
-| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
-| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `standard` has no background (a chat) |
+| `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
+| `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar) |
 | `value` | `string` | — | Value (controlled): then the field does not clear itself after a send |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |

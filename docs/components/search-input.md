@@ -24,9 +24,9 @@ A search field, always the same one: no visible label, a placeholder, the search
 | `placeholder` | `string` | — | The hint of what can be found ("Search games, offers and sellers"); by default the label |
 | `actionLabel` | `string` | `'Clear search'` | The accessible name of the clear button |
 | `startIcon` | `ReactNode` | — | Another icon at the start; by default the search icon at 24px |
-| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
+| `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
 | `textSize` | `14 \| 16` | — | The text size in px, apart from the height |
-| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant of the Text Input |
+| `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar) |
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |

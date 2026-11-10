@@ -1,58 +1,76 @@
 import { TextInput } from '../components/TextInput.jsx';
-import { InfoCircle, Heart } from './_ui.jsx';
+import { Icon } from '../components/Icon.jsx';
+import { Heart } from './_ui.jsx';
 import { meta, playground, example } from './_helpers.jsx';
 
 const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--bui-spacing-4)', maxWidth: 360 }}>{children}</div>;
-const info = (
-  <button type="button" className="bui-input__icon-button" aria-label="Info">
-    <InfoCircle size={24} />
-  </button>
-);
+// the icons a custom action can take in the Settings
+const ICONS = { heart: 'Heart', star: 'Star01', bell: 'Bell01', settings: 'Settings02' };
+const STATUSES = ['normal', 'error', 'warning', 'success', 'disabled', 'loading'];
+// the caption of each status is its own setting of the page (one field of the panel at a time) and one prop of the component: an object by status
+const captionOf = (status) => ({ if: { arg: 'status', in: status === 'normal' ? ['normal', 'disabled', 'loading'] : [status] }, title: 'caption', control: 'text', labelPlacement: 'inside', docs: false });
+
+// The Settings follow the order of the component: the look, the label and the hint, the state and its caption, the action, what stands inside the box.
+// `label` is on or off (a toggle with the label of the setting, not a switch); the text of the label and its place are there only when it is on.
 export default meta({
-  title: 'Components/TextInput',
+  title: 'Components/Text Input',
   component: TextInput,
-  args: { label: 'Label', labelPlacement: 'inside', placeholder: '', variant: 'filled', size: 'md', caption: '', disabled: false, loading: false, action: 'none' },
-  argTypes: {
-    label: { control: 'text' },
-    variant: { control: 'inline-radio', options: ['filled', 'standard'] },
-    size: { control: 'inline-radio', options: ['md', 'sm'] },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
-    placeholder: { control: 'text' },
-    caption: { control: 'text' },
-    status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
-    disabled: { control: 'boolean' },
-    loading: { control: 'boolean' },
-    action: { control: 'inline-radio', options: ['none', 'clear', 'info', 'custom'] },
-    prefix: { control: 'text' },
-    suffix: { control: 'text' },
+  args: {
+    variant: 'standard', size: 'md', textSize: 16,
+    labelOn: 'on', labelText: 'Label', labelPlacement: 'inside', placeholder: '',
+    status: 'normal', captionNormal: '', captionError: 'Error text', captionWarning: 'Please note', captionSuccess: 'All good',
+    action: 'clear', actionIcon: 'heart', prefix: '', suffix: '',
   },
-  render: (args) => (
-    <TextInput
-      {...args}
-      clearable={args.action === 'clear'}
-      actionLabel={args.action === 'clear' ? 'Clear' : undefined}
-      action={
-        args.action === 'info' ? (
-          info
-        ) : args.action === 'custom' ? (
-          <button type="button" className="bui-input__icon-button" aria-label="Custom action">
-            <Heart size={24} />
-          </button>
-        ) : undefined
-      }
-    />
-  ),
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
+    size: { control: 'inline-radio', options: ['sm', 'md'], row: 'size', derive: (v) => ({ textSize: v === 'sm' ? 14 : 16 }) },
+    textSize: { control: 'inline-radio', options: [14, 16], row: 'size' },
+    labelOn: { control: 'inline-radio', options: ['on', 'off'], title: 'label', docs: false },
+    labelText: { control: 'text', title: 'label text', labelPlacement: 'outside', if: { arg: 'labelOn', eq: 'on' }, docs: false },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true, if: { arg: 'labelOn', eq: 'on' } },
+    placeholder: { control: 'text', labelPlacement: 'outside' },
+    status: { control: 'inline-radio', options: STATUSES, own: true },
+    captionNormal: captionOf('normal'),
+    captionError: captionOf('error'),
+    captionWarning: captionOf('warning'),
+    captionSuccess: captionOf('success'),
+    action: { control: 'inline-radio', options: ['clear', 'none', 'info', 'custom'], own: true },
+    actionIcon: { control: 'inline-radio', options: Object.keys(ICONS), title: 'icon', if: { arg: 'action', eq: 'custom' }, docs: false },
+    prefix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
+    suffix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
+    disabled: false,
+    loading: false,
+  },
+  render: ({ labelOn, labelText, labelPlacement, placeholder, status, captionNormal, captionError, captionWarning, captionSuccess, action, actionIcon, ...args }) => {
+    const labelled = labelOn === 'on';
+    return (
+      <TextInput
+        {...args}
+        label={labelText}
+        labelPlacement={labelled ? labelPlacement : 'none'}
+        // with no label the placeholder is the only hint of the field: the text of the label stands in for it
+        placeholder={placeholder || (labelled ? undefined : labelText)}
+        status={['error', 'warning', 'success'].includes(status) ? status : undefined}
+        disabled={status === 'disabled'}
+        loading={status === 'loading'}
+        caption={{ normal: captionNormal, error: captionError, warning: captionWarning, success: captionSuccess }}
+        action={action === 'custom' ? <button type="button" className="bui-input__icon-button" aria-label="Custom action"><Icon name={ICONS[actionIcon]} size={24} /></button> : action}
+        actionLabel={action === 'clear' ? 'Clear' : undefined}
+      />
+    );
+  },
 });
 export const Playground = playground({ source: '{}' });
 export const Types = example({
   name: 'Types',
   render: () => (
     <Col>
-      <TextInput label="Filled" defaultValue="Filled text" />
-      <TextInput label="Standard" variant="standard" defaultValue="Filled text" />
+      <TextInput label="Standard" defaultValue="Filled text" />
+      <TextInput label="Ghost" variant="ghost" defaultValue="Filled text" />
     </Col>
   ),
-  source: `<TextInput label="Filled" variant="filled" />`,
+  source: `<TextInput label="Standard" />
+<TextInput label="Ghost" variant="ghost" />`,
 });
 export const States = example({
   name: 'States',
@@ -84,13 +102,18 @@ export const Actions = example({
   name: 'Actions',
   render: () => (
     <Col>
-      <TextInput label="Clearable" clearable actionLabel="Clear" defaultValue="Filled text" />
+      <TextInput label="Clear (the default)" defaultValue="Filled text" />
+      <TextInput label="None" action="none" defaultValue="Filled text" />
+      <TextInput label="Info" action="info" actionLabel="More about this field" defaultValue="Filled text" />
       <TextInput label="Password" type="password" actionLabel="Show/hide password" defaultValue="secret123" />
       <TextInput label="Password (empty: the eye shows on focus)" type="password" actionLabel="Show/hide password" />
-      <TextInput label="Custom (visible even when empty)" action={info} />
+      <TextInput label="Custom (visible even when empty)" action={<button type="button" className="bui-input__icon-button" aria-label="Favorite"><Heart size={24} /></button>} />
     </Col>
   ),
-  source: `<TextInput label="Clearable" clearable actionLabel="Clear" />`,
+  source: `<TextInput label="Name" />                          // action="clear" is the default
+<TextInput label="Name" action="none" />
+<TextInput label="Name" action="info" onAction={showHelp} />
+<TextInput label="Name" action={<MyButton />} />`,
 });
 export const LabelAndPlaceholder = example({
   name: 'Label and Placeholder',
@@ -128,13 +151,16 @@ export const WithIcon = example({
 });
 export const Caption = example({
   name: 'Caption',
+  description: 'The caption is one prop: a text for every state, or an object by status. The field shows the text of its status, and `normal` where a status has none',
   render: () => (
     <Col>
       <TextInput label="Label" caption="Caption" />
-      <TextInput label="Label" defaultValue="Filled text" caption="Caption" status="error" />
+      <TextInput label="Email" defaultValue="name" status="error" caption={{ normal: 'We send the receipt here', error: 'Enter an email with @' }} />
+      <TextInput label="Email" defaultValue="name@mail.com" status="success" caption={{ normal: 'We send the receipt here', success: 'Looks right' }} />
     </Col>
   ),
-  source: `<TextInput label="Label" caption="Caption" />`,
+  source: `<TextInput label="Email" status={error ? 'error' : undefined}
+  caption={{ normal: 'We send the receipt here', error: 'Enter an email with @' }} />`,
 });
 export const PrefixSuffix = example({
   name: 'Prefix Suffix',

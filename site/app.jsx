@@ -124,20 +124,23 @@ const ui = { Button, TextInput, Switch, Token };
 /* ---------------------------------------------------------------- controls */
 
 function Control({ name, spec, value, onChange, args }) {
-  if (spec.if && args[spec.if.arg] !== spec.if.eq) return null;
+  // `if` shows a setting only for some choices of another one: `eq` is one value, `in` a list of them
+  if (spec.if && !(spec.if.in ? spec.if.in.includes(args[spec.if.arg]) : args[spec.if.arg] === spec.if.eq)) return null;
+  // a setting can be titled apart from its name (the name is the argument of the story, the title is what the panel shows)
+  const title = spec.title ?? name;
   // `disabled` is a boolean or a function of the arguments: a setting the current choice does not have is shown, off
   const disabled = typeof spec.disabled === 'function' ? !!spec.disabled(args) : !!spec.disabled;
   const { Switch, TextInput } = ui;
   const type = typeof spec.control === 'string' ? spec.control : spec.control?.type;
   let input = null;
   if (type === 'boolean') {
-    input = <Switch size="sm" label={name} checked={!!value} disabled={disabled} onCheckedChange={onChange} />;
+    input = <Switch size="sm" label={title} checked={!!value} disabled={disabled} onCheckedChange={onChange} />;
   } else if (type === 'inline-radio' || type === 'radio' || type === 'select') {
     const options = spec.options || [];
     input = (
       <TokenGroup
         size="sm"
-        title={name}
+        title={title}
         disabled={disabled}
         value={[String(value)]}
         onValueChange={(v) => {
@@ -149,11 +152,11 @@ function Control({ name, spec, value, onChange, args }) {
     );
   } else if (type === 'range') {
     const { min = 0, max = 100, step = 1 } = spec.control;
-    input = <Slider min={min} max={max} step={step} value={value ?? min} label={name} showValue disabled={disabled} onValueChange={onChange} />;
+    input = <Slider min={min} max={max} step={step} value={value ?? min} label={title} showValue disabled={disabled} onValueChange={onChange} />;
   } else if (type === 'number') {
     input = (
       <TextInput
-        label={name}
+        label={title}
         type="number"
         size="sm"
         value={value ?? ''}
@@ -163,18 +166,19 @@ function Control({ name, spec, value, onChange, args }) {
   } else if (type === 'color') {
     input = (
       <div className="color-row">
-        <TextInput label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} />
+        <TextInput label={title} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value || undefined)} />
         <input
           type="color"
           className="swatch"
-          aria-label={name}
+          aria-label={title}
           value={/^#[0-9a-f]{6}$/i.test(value || '') ? value : '#534ff6'}
           onChange={(e) => onChange(e.target.value)}
         />
       </div>
     );
   } else if (type === 'text') {
-    input = <TextInput label={name} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
+    // a text setting can put its label outside, as the title of the box (`labelPlacement`)
+    input = <TextInput label={title} labelPlacement={spec.labelPlacement} size="sm" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />;
   }
   if (!input) return null;
   return <div className="control" data-disabled={disabled || undefined}>{input}</div>;

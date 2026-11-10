@@ -23,7 +23,7 @@ export default meta({
     presentation: 'auto',
     weekStartsOn: 1,
     locale: 'en-US',
-    variant: 'filled',
+    variant: 'standard',
     size: 'md',
     loading: false,
     disabled: false,

@@ -97,7 +97,6 @@ function Gallery({ set = BASE_SET, variant: asked, strokeWidth, size }) {
             placeholder="Search icons"
             size="sm"
             value={query}
-            clearable
             actionLabel="Clear search"
             onChange={(e) => setQuery(e.target.value)}
           />

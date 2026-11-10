@@ -42,7 +42,7 @@ function sizeHint(kind, value) {
   if (kind === 'type') return 'a type token: `var(--bui-text-xs|sm|base|lg|xl…)` for a text, `var(--bui-header-…)` for a heading (docs/foundations/typography.md)';
   const rel = n != null && SPACING[n] ? `the relation \`${SPACING[n]}\` (\`Stack relation="${SPACING[n]}"\`, \`var(--bui-rel-${SPACING[n]})\`)` : null;
   const step = n != null && scale.spacing[n] != null ? `\`var(--bui-spacing-${scale.spacing[n]})\`` : null;
-  return [rel, step].filter(Boolean).join(' or ') || 'a relation (`Stack relation="tight|item|related|group|section"`) or a step of the scale (`var(--bui-spacing-N)`, N × 4px)';
+  return [rel, step].filter(Boolean).join(' or ') || 'a relation (`Stack relation="tight|item|related|group|section"`) or a step of the scale (`var(--bui-spacing-3)` is 12px, a step is a number of 4px)';
 }
 
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/i;

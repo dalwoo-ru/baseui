@@ -2417,7 +2417,7 @@
   outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color);
   outline-offset: 0;
 }
-.bui-field__filled .bui-field__cell {
+.bui-field__standard .bui-field__cell {
   background-color: var(--bui-background-secondary);
 }
 .bui-field__multiline .bui-field__cell,
@@ -2539,7 +2539,7 @@
 .bui-field__disabled .bui-field__cell {
   cursor: not-allowed;
 }
-.bui-field__disabled.bui-field__filled .bui-field__cell {
+.bui-field__disabled.bui-field__standard .bui-field__cell {
   background-color: var(--bui-background-disabled);
 }
 .bui-field__disabled .bui-field__label,
@@ -2737,10 +2737,10 @@ textarea.bui-input {
   font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family);
 }
 @media (hover: hover) {
-  .bui-field__filled:not(.bui-field__disabled):not(.bui-field__loading) .bui-field__cell:hover:not(:focus-within):not(:has([data-popup-open])) {
+  .bui-field__standard:not(.bui-field__disabled):not(.bui-field__loading) .bui-field__cell:hover:not(:focus-within):not(:has([data-popup-open])) {
     background-color: var(--bui-background-secondary-hover);
   }
-  .bui-field:not(.bui-field__filled):not(.bui-field__disabled):not(.bui-field__loading) .bui-field__cell:hover:not(:focus-within):not(:has([data-popup-open])) {
+  .bui-field:not(.bui-field__standard):not(.bui-field__disabled):not(.bui-field__loading) .bui-field__cell:hover:not(:focus-within):not(:has([data-popup-open])) {
     background-color: var(--bui-background-primary-hover);
   }
 }

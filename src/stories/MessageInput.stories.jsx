@@ -6,11 +6,11 @@ const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'col
 export default meta({
   title: 'Components/Message Input',
   component: MessageInput,
-  args: { placeholder: 'Write to the seller', variant: 'filled', size: 'md', maxRows: 6, sendOnEnter: true, disabled: false, loading: false },
+  args: { placeholder: 'Write to the seller', variant: 'standard', size: 'md', maxRows: 6, sendOnEnter: true, disabled: false, loading: false },
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },
-    variant: { control: 'inline-radio', options: ['filled', 'standard'] },
+    variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     minRows: { control: 'number' },
     maxRows: { control: 'number' },

@@ -5,11 +5,11 @@ const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'col
 export default meta({
   title: 'Components/Search Input',
   component: SearchInput,
-  args: { placeholder: 'Search games, offers and sellers', variant: 'filled', size: 'md', disabled: false, loading: false },
+  args: { placeholder: 'Search games, offers and sellers', variant: 'standard', size: 'md', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },
-    variant: { control: 'inline-radio', options: ['filled', 'standard'] },
+    variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     disabled: { control: 'boolean' },
     loading: { control: 'boolean' },

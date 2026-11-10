@@ -24,27 +24,27 @@ A single-line text field with a floating label
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'filled' \| 'standard'` | `'filled'` | Visual variant: `filled` has a background (the main one), `standard` has none (specific scenarios, for example a chat) |
-| `size` | `'md' \| 'sm'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
+| `variant` | `'standard' \| 'ghost'` | `'standard'` | Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat) |
+| `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
 | `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
-| `label` | `ReactNode` | — | The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement` |
+| `label` | `ReactNode` | — | The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`. Without a visible label (`labelPlacement="none"`) a string `label` is the accessible name |
 | `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
 | `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
-| `caption` | `ReactNode` | — | The only text under the field: a gray hint, and with `status` a colored message. Swapping “hint → error” is up to the caller |
-| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green |
+| `status` | `'error' \| 'warning' \| 'success'` | — | Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green. A field with no status is normal; `disabled` and `loading` are their own props |
+| `caption` | `ReactNode \| { normal?: ReactNode; error?: ReactNode; warning?: ReactNode; success?: ReactNode }` | — | The only text under the field: a gray hint, and with `status` a colored message. One text, or an object by status (`{ normal: "We send the receipt here", error: "Enter an email" }`): the field shows the one of its status, and `normal` where a status has none. There is no caption prop for each status |
+| `disabled` | `boolean` | `false` | Disabled state |
 | `loading` | `boolean` | `false` | Loading state: a skeleton instead of the content, input is blocked |
-| `clearable` | `boolean` | `true unless the field has an `action`, a password toggle or is read-only` | Clear button (×): shown while the field is in focus and has a character, never out of focus. Set it to false to switch it off, or to true to have it with an action or on several lines |
+| `action` | `'clear' \| 'none' \| 'info' \| ReactNode` | `'clear'` | The action at the end of the field: `clear` is the × button (it shows while the field is in focus and has a character; the default, but not for a read-only field), `none` has none, `info` is an information button (see `onAction`), an element is a custom action (any icon or button). A `type="password"` field has its visibility toggle in this place |
+| `actionLabel` | `string` | — | The accessible name of the built-in action button (clear, info or the password toggle): "Clear" and "More information" by default; set it for the toggle of a password |
+| `onAction` | `() => void` | — | Called when the `info` button is pressed |
 | `onClear` | `() => void` | — | Called after the field is cleared with the × button. The field clears the value itself (an ordinary onChange with an empty value fires too) |
 | `startIcon` | `ReactNode` | — | Icon at the start of the field (24px) |
-| `action` | `ReactNode` | — | A custom action at the end of the field (any icon or button). Not shown where the action slot is taken: the visibility toggle of `type="password"` and the clear button |
-| `actionLabel` | `string` | — | aria-label of the built-in action button (clear or password toggle); set it, or the button has no accessible name |
 | `prefix` | `ReactNode` | — | Prefix before the value (for example a currency); visible on focus or value |
 | `suffix` | `ReactNode` | — | Suffix after the value; visible on focus or value |
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |
 | `type` | `string` | `'text'` | Input type; `password` adds the visibility toggle. A search is the Search Input, a message the Message Input |
-| `disabled` | `boolean` | `false` | Disabled state |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLInputElement>` | — | Ref to the input element itself |
 

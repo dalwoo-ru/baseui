@@ -9,7 +9,7 @@ import { describe } from '../doc.js';
  * (or a string `label` with `labelPlacement="none"`).
  */
 export function TextAreaInput({
-  variant = 'filled',
+  variant = 'standard',
   size,
   textSize,
   label,
@@ -72,7 +72,7 @@ export function TextAreaInput({
   );
 }
 describe(TextAreaInput, 'A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows`', {
-  variant: ["'filled' | 'standard'", "'filled'", 'Visual variant: `filled` has a background, `standard` has none'],
+  variant: ["'standard' | 'ghost'", "'standard'", 'Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)'],
   size: FIELD_SIZE_DOC,
   textSize: FIELD_TEXT_DOC,
   label: ['ReactNode', null, 'The name of the field; see `labelPlacement`'],
