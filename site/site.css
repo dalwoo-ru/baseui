@@ -82,6 +82,9 @@ h3 { font: var(--bui-font-weight-bold) var(--bui-header-xs) / var(--bui-header-x
 .controls > button { align-self: flex-start; }
 .controls-title { font: var(--bui-font-weight-bold) var(--bui-header-xs) / var(--bui-header-xs--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); color: var(--bui-text-and-icon-primary); margin: 0; padding: var(--bui-spacing-4) 0 var(--bui-spacing-2); }
 .settings .panel-scroll { padding-top: var(--bui-spacing-2); }
+.controls-group { font: var(--bui-font-weight-bold) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); text-transform: uppercase; letter-spacing: 0.04em; padding-top: var(--bui-spacing-2); }
+.props-group__title { font: var(--bui-font-weight-bold) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); margin: var(--bui-spacing-6) 0 var(--bui-spacing-2); }
+.props-group:first-of-type .props-group__title { margin-top: 0; }
 .controls-row { display: flex; gap: var(--bui-spacing-4); }
 .controls-row > .control { flex: 1; min-width: 0; }
 .control { display: flex; flex-direction: column; gap: var(--bui-spacing-2); }

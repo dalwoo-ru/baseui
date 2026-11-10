@@ -28,6 +28,7 @@ export function syncControls(meta) {
     if (spec === false) continue;
     const lits = literalsOf(doc.tsType?.raw ?? doc.tsType?.name);
     if (spec) {
+      if (!spec.group && doc.group) spec.group = doc.group;   // a setting is in the part of the component that its prop is in
       // an empty first option means "not set": it stays
       const choice = typeof spec.control === 'string' && /^(select|inline-radio|radio)$/.test(spec.control);
       if ((spec.options || choice) && lits && !spec.own && !spec.mapping) spec.options = [...(spec.options && (spec.options[0] === '' || spec.options[0] == null) ? [spec.options[0]] : []), ...lits];

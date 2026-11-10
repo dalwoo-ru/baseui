@@ -1,6 +1,7 @@
 import { cx, useState, useEffect, useRef } from '../react.js';
 import { Field } from '@base-ui/react/field';
 import { useControlSize, FIELD_OF_TIER } from '../control-size.js';
+import { useFieldValidation, registerField } from '../use-field-validation.js';
 
 /**
  * The shared shell of the fields (Text Input, Select Input, Autocomplete Input): a box (standard or ghost, medium or small), a floating label,
@@ -27,6 +28,11 @@ export function pickCaption(caption, status) {
   return plain ? caption[status ?? 'normal'] ?? caption.normal : caption;
 }
 
+/** The docs of the validation props that every field takes (one text, so a change reaches all of them). */
+export const FIELD_VALIDATE_DOC = ['(value) => string | string[] | null | undefined | Promise<…>', null, 'Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it'];
+export const FIELD_VALIDATION_MODE_DOC = ["'onSubmit' | 'onBlur' | 'onChange'", "'onSubmit'", 'When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again'];
+export const FIELD_VALIDATION_DEBOUNCE_DOC = ['number', '0', 'Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)'];
+
 export function FieldShell({
   variant = 'standard',
   size: sizeProp,
@@ -47,32 +53,45 @@ export function FieldShell({
   focusRef,
   cellRef,
   valueKey,
+  value,
+  validate,
+  validationMode,
+  validationDebounceTime,
   children,
   onBlur,
   className,
 }) {
   const row = useControlSize();
   const size = sizeProp ?? (row ? FIELD_OF_TIER[row] : undefined) ?? 'md';
-  // the error goes at the first change of the value, and comes back with a new error (status or caption change) or with the next submit of the form
-  const [seen, setSeen] = useState({ valueKey, status, caption });
+  // the error of `validate` (the field checks its own value); a `status` that the page sets wins over it
+  const check = useFieldValidation({ validate, mode: validationMode, debounce: validationDebounceTime, value: value ?? valueKey, valueKey, disabled: disabled || loading });
+  const ownError = status === undefined ? check.error : null;
+  // the caption is one prop: a text, or an object by status; the field picks the text of its status
+  const text = pickCaption(caption, status);
+  // an error of the page goes at the first change of the value, and comes back with a new error (status or caption change) or with the next submit of the form
+  const [seen, setSeen] = useState({ valueKey, status, text });
   const [dismissed, setDismissed] = useState(false);
-  if (seen.valueKey !== valueKey || seen.status !== status || seen.caption !== caption) {
-    setSeen({ valueKey, status, caption });
-    if (seen.status !== status || seen.caption !== caption) setDismissed(false);
+  if (seen.valueKey !== valueKey || seen.status !== status || seen.text !== text) {
+    setSeen({ valueKey, status, text });
+    if (seen.status !== status || seen.text !== text) setDismissed(false);
     else if (status === 'error') setDismissed(true);
   }
   const root = useRef(null);
+  const checkRef = useRef(check);
+  checkRef.current = check;
   useEffect(() => {
     const form = root.current?.closest('form');
     if (!form) return undefined;
     const again = () => setDismissed(false);
     form.addEventListener('submit', again);
-    return () => form.removeEventListener('submit', again);
-  }, []);
-  const shownStatus = dismissed ? undefined : status;
+    const forget = registerField(form, { el: root.current, has: () => !!validate, check: () => checkRef.current.check() });
+    return () => { form.removeEventListener('submit', again); forget(); };
+  }, [!!validate]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const shownStatus = ownError ? 'error' : dismissed ? undefined : status;
+  const shownText = ownError ?? text;
   const outside = labelPlacement === 'outside' && !!label;
   const inside = labelPlacement === 'inside' && !!label;
-  const hasCaption = !loading && !!caption && !(dismissed && status === 'error');
+  const hasCaption = !loading && !!shownText && !(dismissed && status === 'error' && !ownError);
   return (
     <Field.Root
       data-slot="textinput"
@@ -97,6 +116,7 @@ export function FieldShell({
       disabled={disabled || loading}
       invalid={shownStatus === 'error'}
       aria-busy={loading || undefined}
+      onBlur={(e) => { if (!e.currentTarget.contains(/** @type {Node | null} */ (e.relatedTarget))) check.blur(); }}
     >
       {outside && (
         <Field.Label id={labelId} data-slot="textinput-title" className="bui-field__title">
@@ -152,7 +172,7 @@ export function FieldShell({
           className="bui-field__caption"
           data-test={shownStatus === 'error' ? 'inputError' : undefined}
         >
-          {caption}
+          {shownText}
         </Field.Description>
       )}
     </Field.Root>

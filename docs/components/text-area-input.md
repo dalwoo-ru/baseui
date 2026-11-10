@@ -38,6 +38,10 @@ A text field of several lines, in the shell of the Text Input
 | `value` | `string` | — | Value (controlled) |
 | `defaultValue` | `string` | — | Initial value (uncontrolled) |
 | `onChange` | `(event) => void` | — | Called on every change |
+| `onValueChange` | `(value: string, details: { reason: string; event: Event }) => void` | — | Called with the new value on every change, as the other fields do |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `className` | `string` | — | Extra class on the outer wrapper (merged) |
 | `ref` | `Ref<HTMLTextAreaElement>` | — | Ref to the textarea itself |

@@ -27,6 +27,10 @@ A field, or any element, that opens a list of options
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
 | `onValueChange` | `(value) => void` | — | Called when the selection changes |
+| `onBlur` | `(event) => void` | — | Called when the focus leaves the field |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `trigger` | `ReactNode` | — | Any element that opens the list: a button, an icon button or text. Without it the field itself is the trigger. A string becomes a plain button; an element gets the trigger props and a ref |
 | `label` | `ReactNode` | — | Field label |
 | `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |

@@ -69,6 +69,7 @@ export default [
         { title: 'Message Input', file: N('MessageInput'), lead: 'The field of a messenger or a chat: it grows with the text, with a send button inside' },
         { title: 'Number Input', file: N('NumberInput') },
         { title: 'OTP Input', file: N('OtpInput'), lead: 'A field for entering a one-time code' },
+        { title: 'Password Input', file: N('PasswordInput'), lead: 'A text field with the text hidden and a button that shows it' },
         { title: 'Search Input', file: N('SearchInput'), lead: 'A search field, always the same one: no visible label, a placeholder, the search icon and a clear button' },
         { title: 'Select Input', file: N('SelectInput'), lead: 'A field, or any element, that opens a list of options', examples: [{ title: 'Select Input Trigger', file: N('SelectInputTrigger') }] },
         { title: 'Text Area Input', file: N('TextAreaInput'), lead: 'A text field of several lines, in the shell of the Text Input' },

@@ -29,6 +29,7 @@ A person or entity shown as an image, initials or a placeholder
 | `status` | `ReactNode` | — | Corner content, usually an `AvatarStatusDot` |
 | `tooltip` | `string \| boolean` | `true` | Hover text; `true` uses the name, `false` hides it |
 | `href` | `string` | — | Renders a link |
+| `target` | `string` | — | The target of the link when `href` is set (`_blank` opens a new tab) |
 | `onClick` | `(event) => void` | — | Renders a button when there is no `href` |
 
 ## Examples

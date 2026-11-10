@@ -8,17 +8,30 @@ import { ControlSizeContext } from '../control-size.js';
  * The form gives its controls the tier of its fields (56px), so a button beside a field, or a button that closes the form, is as high as the fields (rule D15).
  * A form is `novalidate`, always: the errors are the ones of the fields (their status and caption, `useFieldErrors`), never the bubble of the browser (rule U16).
  */
-export function Form({ as = 'form', className, style, children, ...rest }) {
+export function Form({ as = 'form', className, style, children, onSubmit, ...rest }) {
   const Tag = as;
+  // A submit validates the fields that have a `validate`: every one is checked, the first wrong one (in the order of the page) gets the focus, and `onSubmit` runs only when all are right.
+  // A form with no such field submits as any form does.
+  const submit = (e) => {
+    const fields = [...(e.currentTarget.__buiFields || [])].filter((f) => f.has());
+    if (!fields.length) { onSubmit?.(e); return; }
+    e.preventDefault();
+    Promise.all(fields.map((f) => f.check())).then((ok) => {
+      const wrong = fields.filter((f, i) => !ok[i]).sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      if (wrong.length) wrong[0].el.querySelector('input, textarea, select, button, [tabindex]')?.focus();
+      else onSubmit?.(e);
+    });
+  };
   return (
     <ControlSizeContext.Provider value="lg">
-      <Tag data-slot="form" className={cx('bui-form', className)} style={style} noValidate={as === 'form' ? true : undefined} {...rest}>
+      <Tag data-slot="form" className={cx('bui-form', className)} style={style} noValidate={as === 'form' ? true : undefined} onSubmit={as === 'form' ? submit : onSubmit} {...rest}>
         {children}
       </Tag>
     </ControlSizeContext.Provider>
   );
 }
 describe(Form, 'The layout of a form: fields in rows with one gap in both directions, rows of one to four columns, and sections with a heading', {
+  onSubmit: ['(event) => void', null, 'Called at the submit. When a field has a `validate`, the form checks every field first, puts the focus on the first wrong one and calls this only when all are right'],
   as: ['ElementType', "'form'", 'The element: a form, or a div when the form is only a part of a bigger one. A form is always novalidate: show errors with the status and the caption of the fields (`useFieldErrors`), not with the bubble of the browser'],
   children: ['ReactNode', null, 'Fields (a field alone takes a whole row), `FormRow` for fields side by side, `FormSection` for a titled group'],
 });

@@ -6,7 +6,7 @@ import { describe } from '../doc.js';
 
 const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 
-export function NumberInput({ value, defaultValue, onValueChange, min = -Infinity, max = Infinity, step = 1, label, size, disabled = false, loading = false, readOnly = false, ...rest }) {
+export function NumberInput({ value, defaultValue, onValueChange, min = -Infinity, max = Infinity, step = 1, label, size, disabled = false, loading = false, readOnly = false, validate, ...rest }) {
   const [v, setV] = useControllable(value, defaultValue ?? '', onValueChange);
   const labelId = useId();
   const bump = (d) => setV(clamp((Number(v) || 0) + d * step, min, max));
@@ -31,6 +31,8 @@ export function NumberInput({ value, defaultValue, onValueChange, min = -Infinit
       startIcon={button('Minus', 'Decrease', -1, Number(v) <= min, 'start')}
       action={button('Plus', 'Increase', 1, Number(v) >= max, 'end')}
       className="bui-number"
+      // the page's `validate` gets the number (or null while the field is empty), not the text of the field
+      validate={validate && ((text) => validate(text === '' || text === '-' ? null : Number(text)))}
       onChange={(e) => {
         const raw = e.target.value;
         setV(raw === '' || raw === '-' ? raw : Number.isNaN(Number(raw)) ? v : clamp(Number(raw), min, max));
@@ -70,6 +72,7 @@ describe(NumberInput, 'A text input for numbers: a minus button first, the numbe
   label: ['string', null, 'Text above the field, outside of it, semi-bold (the field hugs its content). Without it pass `aria-label`'],
   size: ["'sm' | 'md'", null, 'Input size (same as Text Input): the buttons are 36px in md and 32px in sm'],
   textSize: FIELD_TEXT_DOC,
+  validate: ['(value: number | null) => string | string[] | null | undefined', null, 'Checks the number (null while the field is empty) and returns the message when it is wrong; the other validation props are those of the Text Input'],
   disabled: ['boolean', 'false', 'Disabled state of the field and of its buttons'],
   loading: ['boolean', 'false', 'Loading state of the field (the buttons are off)'],
   readOnly: ['boolean', 'false', 'The value can be read and copied but not changed: the buttons and the arrow keys are off'],

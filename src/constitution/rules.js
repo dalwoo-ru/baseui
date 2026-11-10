@@ -207,7 +207,7 @@ export const RULES = [
   },
   {
     id: 'U16', category: 'U', level: 'must', title: 'Errors are shown by the component, not by the browser',
-    do: 'Show the errors of a form in the fields themselves (the status and the caption of the field, `useFieldErrors`) and keep the form `novalidate` (the `Form` component does it)',
+    do: 'Show the errors of a form in the fields themselves (`validate` on the field, or the status and the caption of the field with `useFieldErrors` for what depends on several fields) and keep the form `novalidate` (the `Form` component does it)',
     dont: 'Do not leave the validation of the browser on (required, pattern, type=email checked when the form is sent): it draws its own bubble over the page',
     why: 'The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field',
     source: 'WCAG 3.3.1 and 3.3.3; the forms of the system', check: 'auto',
@@ -639,7 +639,7 @@ export const AGENT_DEFAULTS = [
     title: 'Forms',
     text: [
       'Lay out the fields of a form with `Form`, `FormRow` and `FormSection`: one gap between rows and columns, related fields in a row, a titled group as a section. Do not space fields with a Stack and a Grid of your own',
-      'Show the errors of a form with the fields themselves (`useFieldErrors`: the status and the caption of a field), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page',
+      'Show the errors of a form with the fields themselves (`validate` on a field: it gives the message and the field shows it; `useFieldErrors` for what depends on several fields), and keep every form `novalidate` (`Form` does it). Never rely on the bubble of the browser (`required`, `pattern`, `type="email"` checked on submit): it is drawn by the operating system over the page',
     ],
   },
   {

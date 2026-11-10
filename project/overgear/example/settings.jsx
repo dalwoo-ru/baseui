@@ -4,6 +4,7 @@ import { Button } from '../../../src/components/Button.jsx';
 import { Card } from '../../../src/components/Card.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
+import { PasswordInput } from '../../../src/components/PasswordInput.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { Section, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
@@ -47,7 +48,7 @@ function Password() {
     form.reset();
     toast({ message: 'Your password is changed', status: 'success' });
   };
-  const field = (key, label, caption) => <TextInput label={label} type="password" autoComplete={key === 'current' ? 'current-password' : 'new-password'} value={values[key]} {...form.field(key, { caption, onChange: set(key) })} data-test-id={`settings-password-${key}`} />;
+  const field = (key, label, caption) => <PasswordInput label={label} autoComplete={key === 'current' ? 'current-password' : 'new-password'} value={values[key]} {...form.field(key, { caption, onChange: set(key) })} data-test-id={`settings-password-${key}`} />;
   return (
     <Card variant="surface" padding={5} style={CARD_X}>
       <form className="og-stack" noValidate onSubmit={save} style={{ maxWidth: 480 }} data-test-id="settings-password">

@@ -38,6 +38,8 @@ Triggers an action or navigates. A label that does not fit in the width of the b
 | `width` | `number \| string` | — | Number is px; `"100%"` fills the container |
 | `tooltip` | `string \| false` | — | Hover text; false turns the tooltip off (an icon-only button shows its label by default) |
 | `href` | `string` | — | Renders a link |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | The type of the button: `submit` sends the form it is in |
+| `target` | `string` | — | The target of the link when `href` is set (`_blank` opens a new tab) |
 | `onClick` | `(event) => void` | — | Click handler |
 | `clickAction` | `(event) => void \| Promise<void>` | — | Async action; shows loading while pending |
 

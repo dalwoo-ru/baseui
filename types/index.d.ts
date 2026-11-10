@@ -116,7 +116,7 @@ export function AlertDialog(props: AlertDialogProps): ReactElement | null;
 
 export function auditConstitution(...args: any[]): any;
 export function auditTabs(...args: any[]): any;
-export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "options" | "value" | "defaultValue" | "onValueChange" | "label" | "placeholder" | "labelPlacement" | "variant" | "size" | "textSize" | "caption" | "status" | "prefix" | "suffix" | "startIcon" | "multiple" | "multipleDisplay" | "selectAll" | "emptyText" | "disabled" | "loading" | "modal" | "open" | "defaultOpen" | "onOpenChange" | "openOnInputClick" | "mobileDialogProps" | "mobileSearchPlaceholder" | "mobileSearchLabel" | "className" | "ref" | "children"> {
+export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "options" | "value" | "defaultValue" | "onValueChange" | "id" | "onBlur" | "validate" | "validationMode" | "validationDebounceTime" | "label" | "placeholder" | "labelPlacement" | "variant" | "size" | "textSize" | "caption" | "status" | "prefix" | "suffix" | "startIcon" | "multiple" | "multipleDisplay" | "selectAll" | "emptyText" | "disabled" | "loading" | "modal" | "open" | "defaultOpen" | "onOpenChange" | "openOnInputClick" | "mobileDialogProps" | "mobileSearchPlaceholder" | "mobileSearchLabel" | "className" | "ref" | "children"> {
   /**
    * Options
    */
@@ -133,6 +133,28 @@ export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLEleme
    * Called when the selection changes
    */
   onValueChange?: (value: any) => void;
+  /**
+   * The id of the input (for a label of your own)
+   */
+  id?: string;
+  /**
+   * Called when the focus leaves the field
+   */
+  onBlur?: (event: any) => void;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Field label (a single field only; a multiple field shows tokens)
    */
@@ -262,7 +284,7 @@ export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLEleme
 /** A text field that suggests options as you type: the Base UI Combobox in the shared field shell. The typed text and the selected value are separate states. Below 768px the list is a bottom sheet with a search. Part of the text field family (Text Input, Number Input, Select Input, Autocomplete Input): they share the field shell, so `size`, `text` and the label (always one step smaller than the text) are the same in all of them */
 export function AutocompleteInput(props: AutocompleteInputProps): ReactElement | null;
 
-export interface AvatarProps extends Omit<AllHTMLAttributes<HTMLElement>, "name" | "src" | "fallbackSrc" | "alt" | "rel" | "size" | "shape" | "status" | "tooltip" | "href" | "onClick" | "children"> {
+export interface AvatarProps extends Omit<AllHTMLAttributes<HTMLElement>, "name" | "src" | "fallbackSrc" | "alt" | "rel" | "size" | "shape" | "status" | "tooltip" | "href" | "target" | "onClick" | "children"> {
   /**
    * Source of the initials and the default alt text
    */
@@ -306,6 +328,10 @@ export interface AvatarProps extends Omit<AllHTMLAttributes<HTMLElement>, "name"
    * Renders a link
    */
   href?: string;
+  /**
+   * The target of the link when `href` is set (`_blank` opens a new tab)
+   */
+  target?: string;
   /**
    * Renders a button when there is no `href`
    */
@@ -549,7 +575,7 @@ export interface BreadcrumbsProps extends Omit<ComponentProps<'nav'>, "items" | 
 /** Links that show where the user is in a hierarchy. A trail longer than its room stays on one line and scrolls sideways, starting at its end */
 export function Breadcrumbs(props: BreadcrumbsProps): ReactElement | null;
 
-export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "children" | "variant" | "size" | "textSize" | "disabled" | "loading" | "iconOnly" | "rel" | "icon" | "endContent" | "shape" | "width" | "tooltip" | "href" | "onClick" | "clickAction"> {
+export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "children" | "variant" | "size" | "textSize" | "disabled" | "loading" | "iconOnly" | "rel" | "icon" | "endContent" | "shape" | "width" | "tooltip" | "href" | "type" | "target" | "onClick" | "clickAction"> {
   /**
    * Visible text and accessible name
    */
@@ -617,6 +643,15 @@ export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label
    * Renders a link
    */
   href?: string;
+  /**
+   * The type of the button: `submit` sends the form it is in
+   * @default 'button'
+   */
+  type?: 'button' | 'submit' | 'reset';
+  /**
+   * The target of the link when `href` is set (`_blank` opens a new tab)
+   */
+  target?: string;
   /**
    * Click handler
    */
@@ -986,7 +1021,7 @@ export interface CheckboxGroupProps extends Omit<AllHTMLAttributes<HTMLElement>,
 export function CheckboxGroup(props: CheckboxGroupProps): ReactElement | null;
 
 export const ChoiceSheet: ComponentType<any>;
-export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" | "onClick" | "href" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children"> {
+export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" | "onClick" | "href" | "target" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children"> {
   /**
    * Accessible name
    */
@@ -999,6 +1034,10 @@ export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" 
    * Renders a link
    */
   href?: string;
+  /**
+   * The target of the link when `href` is set (`_blank` opens a new tab)
+   */
+  target?: string;
   /**
    * Disables the card
    * @default false
@@ -1124,7 +1163,7 @@ export interface ControlRowProps extends Omit<AllHTMLAttributes<HTMLElement>, "s
 /** A row of controls with one height, one text size and one icon size: the controls take the size of the row unless they have their own */
 export function ControlRow(props: ControlRowProps): ReactElement | null;
 
-export interface DateInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "mode" | "label" | "appearance" | "presentation" | "confirmLabel" | "cancelLabel" | "min" | "max" | "dateConstraints" | "weekStartsOn" | "locale" | "children">, Omit<AllHTMLAttributes<HTMLElement>, "value" | "defaultValue" | "onValueChange" | "mode" | "label" | "appearance" | "presentation" | "confirmLabel" | "cancelLabel" | "min" | "max" | "dateConstraints" | "weekStartsOn" | "locale" | "children" | keyof TextInputProps> {
+export interface DateInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "mode" | "label" | "validate" | "appearance" | "presentation" | "confirmLabel" | "cancelLabel" | "min" | "max" | "dateConstraints" | "weekStartsOn" | "locale" | "children">, Omit<AllHTMLAttributes<HTMLElement>, "value" | "defaultValue" | "onValueChange" | "mode" | "label" | "validate" | "appearance" | "presentation" | "confirmLabel" | "cancelLabel" | "min" | "max" | "dateConstraints" | "weekStartsOn" | "locale" | "children" | keyof TextInputProps> {
   /**
    * Selected date or range (controlled)
    */
@@ -1147,6 +1186,10 @@ export interface DateInputProps extends Omit<TextInputProps, "value" | "defaultV
    * @default 'Date'
    */
   label?: string;
+  /**
+   * Checks the selected date (or range) and returns the message when it is wrong; the field shows it. The other validation props are those of the Text Input
+   */
+  validate?: (value: string | { start: string; end?: string } | null) => string | string[] | null | undefined;
   /**
    * The trigger: a field with the calendar icon and a chevron, or a chip with the date (or the label) and a chevron, selected once a date is chosen, for a row of chips
    * @default 'field'
@@ -1419,7 +1462,11 @@ export interface DropdownProps extends Omit<ComponentProps<'span'>, "trigger" | 
 /** A menu of options that opens from any trigger. Below 768px it is a bottom sheet, as the list of a Select Input is. Above, it opens over the page (drawn in the body, flipped and kept on screen), so it never pushes the content or gets clipped by a scrolling container. It stands alone: Select Input and Autocomplete Input draw their lists with the same items, groups and dividers */
 export function Dropdown(props: DropdownProps): ReactElement | null;
 
-export interface FormProps extends Omit<AllHTMLAttributes<HTMLElement>, "as" | "children"> {
+export interface FormProps extends Omit<AllHTMLAttributes<HTMLElement>, "onSubmit" | "as" | "children"> {
+  /**
+   * Called at the submit. When a field has a `validate`, the form checks every field first, puts the focus on the first wrong one and calls this only when all are right
+   */
+  onSubmit?: (event: any) => void;
   /**
    * The element: a form, or a div when the form is only a part of a bigger one. A form is always novalidate: show errors with the status and the caption of the fields (`useFieldErrors`), not with the bubble of the browser
    * @default 'form'
@@ -1943,7 +1990,7 @@ export interface NavbarProps extends Omit<ComponentProps<'header'>, "title" | "s
 /** The bar at the top of a mobile screen: a back button on the left, the title in the middle and up to two icon actions on the right */
 export function Navbar(props: NavbarProps): ReactElement | null;
 
-export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "label" | "size" | "textSize" | "disabled" | "loading" | "readOnly" | "children"> {
+export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaultValue" | "onValueChange" | "min" | "max" | "step" | "label" | "size" | "textSize" | "validate" | "disabled" | "loading" | "readOnly" | "children"> {
   /**
    * Value
    */
@@ -1981,6 +2028,10 @@ export interface NumberInputProps extends Omit<TextInputProps, "value" | "defaul
    * The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller
    */
   textSize?: 14 | 16;
+  /**
+   * Checks the number (null while the field is empty) and returns the message when it is wrong; the other validation props are those of the Text Input
+   */
+  validate?: (value: number | null) => string | string[] | null | undefined;
   /**
    * Disabled state of the field and of its buttons
    * @default false
@@ -2148,6 +2199,47 @@ export interface PaginationProps extends Omit<ComponentProps<'nav'>, "page" | "t
 }
 /** Navigation between pages. The number of items is always the same (the first and the last page, the current one with its neighbours, and a gap on each side), so nothing jumps; a gap is a button that jumps to the middle of the pages it hides, when the page changes; the arrows stay and are disabled at the ends. It can also move through the pages by itself */
 export function Pagination(props: PaginationProps): ReactElement | null;
+
+export interface PasswordInputProps extends Omit<TextInputProps, "label" | "showLabel" | "hideLabel" | "onVisibleChange" | "autoComplete" | "disabled" | "ref" | "children"> {
+  /**
+   * The name of the field
+   * @default 'Password'
+   */
+  label?: ReactNode;
+  /**
+   * The accessible name of the button while the password is hidden
+   * @default 'Show password'
+   */
+  showLabel?: string;
+  /**
+   * The accessible name of the button while the password is shown
+   * @default 'Hide password'
+   */
+  hideLabel?: string;
+  /**
+   * Called when the button shows or hides the password
+   */
+  onVisibleChange?: (visible: boolean) => void;
+  /**
+   * What the browser may fill: `current-password` to sign in, `new-password` to choose one
+   * @default 'current-password'
+   */
+  autoComplete?: string;
+  /**
+   * Disabled state
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Ref to the input element itself
+   */
+  ref?: Ref<HTMLInputElement>;
+  children?: ReactNode;
+  [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
+  [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
+}
+/** A password field: a Text Input with the text hidden and a button that shows it. It takes the props of the Text Input, apart from `action` and `type` */
+export function PasswordInput(props: PasswordInputProps): ReactElement | null;
 
 export function pixel(...args: any[]): any;
 export interface PopoverProps extends Omit<ComponentProps<'span'>, "trigger" | "children" | "panelClassName" | "matchWidth" | "open" | "defaultOpen" | "onOpenChange" | "placement" | "label" | "motion" | "glass"> {
@@ -2807,7 +2899,7 @@ export interface SelectableCardProps extends Omit<ComponentProps<'div'>, "label"
 /** A card that can be selected, like a checkbox */
 export function SelectableCard(props: SelectableCardProps): ReactElement | null;
 
-export interface SelectInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "options" | "value" | "defaultValue" | "onValueChange" | "trigger" | "label" | "placeholder" | "labelPlacement" | "variant" | "size" | "textSize" | "caption" | "status" | "prefix" | "suffix" | "startIcon" | "multiple" | "selectAll" | "disabled" | "loading" | "modal" | "open" | "defaultOpen" | "onOpenChange" | "mobileDialogProps" | "className" | "ref" | "children"> {
+export interface SelectInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "options" | "value" | "defaultValue" | "onValueChange" | "onBlur" | "validate" | "validationMode" | "validationDebounceTime" | "trigger" | "label" | "placeholder" | "labelPlacement" | "variant" | "size" | "textSize" | "caption" | "status" | "prefix" | "suffix" | "startIcon" | "multiple" | "selectAll" | "disabled" | "loading" | "modal" | "open" | "defaultOpen" | "onOpenChange" | "mobileDialogProps" | "className" | "ref" | "children"> {
   /**
    * Options, group titles and dividers
    */
@@ -2824,6 +2916,24 @@ export interface SelectInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "
    * Called when the selection changes
    */
   onValueChange?: (value: any) => void;
+  /**
+   * Called when the focus leaves the field
+   */
+  onBlur?: (event: any) => void;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
   /**
    * Any element that opens the list: a button, an icon button or text. Without it the field itself is the trigger. A string becomes a plain button; an element gets the trigger props and a ref
    */
@@ -3379,7 +3489,7 @@ export interface TabsProps extends Omit<ComponentProps<'div'>, "items" | "value"
 /** Switches between related views: the row of tabs and the panel under it. A row wider than its container scrolls, with slide buttons and a fade at the edges from the lg breakpoint (1024px); below it the row is scrolled by touch or the wheel */
 export function Tabs(props: TabsProps): ReactElement | null;
 
-export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "caption" | "status" | "loading" | "minRows" | "maxRows" | "startIcon" | "action" | "resize" | "value" | "defaultValue" | "onChange" | "disabled" | "className" | "ref" | "children"> {
+export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "caption" | "status" | "loading" | "minRows" | "maxRows" | "startIcon" | "action" | "resize" | "value" | "defaultValue" | "onChange" | "onValueChange" | "validate" | "validationMode" | "validationDebounceTime" | "disabled" | "className" | "ref" | "children"> {
   /**
    * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
    * @default 'standard'
@@ -3455,6 +3565,24 @@ export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
    */
   onChange?: (event: any) => void;
   /**
+   * Called with the new value on every change, as the other fields do
+   */
+  onValueChange?: (value: string, details: { reason: string; event: Event }) => void;
+  /**
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
+   */
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
+  /**
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
+   */
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
+  /**
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
+   */
+  validationDebounceTime?: number;
+  /**
    * Disabled state
    * @default false
    */
@@ -3474,7 +3602,7 @@ export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
 /** A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with its text, from `minRows` to `maxRows` */
 export function TextAreaInput(props: TextAreaInputProps): ReactElement | null;
 
-export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "status" | "caption" | "disabled" | "loading" | "action" | "actionLabel" | "onAction" | "onClear" | "startIcon" | "prefix" | "suffix" | "value" | "defaultValue" | "onChange" | "type" | "className" | "ref" | "children"> {
+export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "variant" | "size" | "textSize" | "label" | "labelPlacement" | "placeholder" | "prefix" | "suffix" | "startIcon" | "action" | "actionLabel" | "onAction" | "onClear" | "status" | "caption" | "disabled" | "loading" | "validate" | "validationMode" | "validationDebounceTime" | "value" | "defaultValue" | "onValueChange" | "onChange" | "type" | "className" | "ref" | "children"> {
   /**
    * Visual variant: `standard` has a background (the main one), `ghost` has none (specific scenarios, for example a chat)
    * @default 'standard'
@@ -3503,7 +3631,36 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    */
   placeholder?: string;
   /**
-   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green. A field with no status is normal; `disabled` and `loading` are their own props
+   * Prefix before the value (for example a currency); visible on focus or value
+   */
+  prefix?: ReactNode;
+  /**
+   * Suffix after the value; visible on focus or value
+   */
+  suffix?: ReactNode;
+  /**
+   * Icon at the start of the field (24px)
+   */
+  startIcon?: ReactNode;
+  /**
+   * The action at the end of the field: `clear` is the × button (it shows while the field is in focus and has a character; the default, but not for a read-only field), `none` has none, `info` is an information button (see `onAction`), an element is a custom action (any icon or button). A password has its own field, the Password Input
+   * @default 'clear'
+   */
+  action?: 'clear' | 'none' | 'info' | ReactNode;
+  /**
+   * The accessible name of the built-in action button (clear or info): "Clear" and "More information" by default
+   */
+  actionLabel?: string;
+  /**
+   * Called when the `info` button is pressed
+   */
+  onAction?: () => void;
+  /**
+   * Called after the field is cleared with the × button. The field clears the value itself (an ordinary onChange with an empty value fires too)
+   */
+  onClear?: () => void;
+  /**
+   * Validation status: `error` is a red outline and caption plus `aria-invalid`; `warning` is amber; `success` is green. A field with no status is normal; `disabled` and `loading` are their own props. With `validate` the field sets `error` itself
    */
   status?: 'error' | 'warning' | 'success';
   /**
@@ -3521,34 +3678,19 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    */
   loading?: boolean;
   /**
-   * The action at the end of the field: `clear` is the × button (it shows while the field is in focus and has a character; the default, but not for a read-only field), `none` has none, `info` is an information button (see `onAction`), an element is a custom action (any icon or button). A `type="password"` field has its visibility toggle in this place
-   * @default 'clear'
+   * Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it
    */
-  action?: 'clear' | 'none' | 'info' | ReactNode;
+  validate?: (value: any) => string | string[] | null | undefined | Promise<>;
   /**
-   * The accessible name of the built-in action button (clear, info or the password toggle): "Clear" and "More information" by default; set it for the toggle of a password
+   * When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again
+   * @default 'onSubmit'
    */
-  actionLabel?: string;
+  validationMode?: 'onSubmit' | 'onBlur' | 'onChange';
   /**
-   * Called when the `info` button is pressed
+   * Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`)
+   * @default 0
    */
-  onAction?: () => void;
-  /**
-   * Called after the field is cleared with the × button. The field clears the value itself (an ordinary onChange with an empty value fires too)
-   */
-  onClear?: () => void;
-  /**
-   * Icon at the start of the field (24px)
-   */
-  startIcon?: ReactNode;
-  /**
-   * Prefix before the value (for example a currency); visible on focus or value
-   */
-  prefix?: ReactNode;
-  /**
-   * Suffix after the value; visible on focus or value
-   */
-  suffix?: ReactNode;
+  validationDebounceTime?: number;
   /**
    * Value (controlled)
    */
@@ -3558,11 +3700,15 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    */
   defaultValue?: string;
   /**
-   * Called on every change
+   * Called with the new value on every change, as the other fields do; `details.event` is the event of the input
+   */
+  onValueChange?: (value: string, details: { reason: string; event: Event }) => void;
+  /**
+   * Called on every change with the event of the input (`onValueChange` gives the value)
    */
   onChange?: (event: any) => void;
   /**
-   * Input type; `password` adds the visibility toggle. A search is the Search Input, a message the Message Input
+   * Input type. A password is the Password Input, a search the Search Input, a message the Message Input
    * @default 'text'
    */
   type?: string;
@@ -3635,7 +3781,7 @@ export interface ToastProviderProps {
 /** Shows brief notifications: a message, an optional action and a close button. Call `useToast()` to add one */
 export function ToastProvider(props: ToastProviderProps): ReactElement | null;
 
-export interface TokenProps extends Omit<ButtonProps, "size" | "status" | "icon" | "avatar" | "counter" | "endIcon" | "action" | "onAction" | "actionLabel" | "pressed" | "defaultPressed" | "onPressedChange" | "value" | "disabled" | "children" | "className" | "ref">, Omit<AllHTMLAttributes<HTMLElement>, "size" | "status" | "icon" | "avatar" | "counter" | "endIcon" | "action" | "onAction" | "actionLabel" | "pressed" | "defaultPressed" | "onPressedChange" | "value" | "disabled" | "children" | "className" | "ref" | keyof ButtonProps> {
+export interface TokenProps extends Omit<ButtonProps, "size" | "status" | "icon" | "avatar" | "counter" | "endIcon" | "action" | "onAction" | "actionLabel" | "pressed" | "defaultPressed" | "onPressedChange" | "onClick" | "value" | "disabled" | "children" | "className" | "ref">, Omit<AllHTMLAttributes<HTMLElement>, "size" | "status" | "icon" | "avatar" | "counter" | "endIcon" | "action" | "onAction" | "actionLabel" | "pressed" | "defaultPressed" | "onPressedChange" | "onClick" | "value" | "disabled" | "children" | "className" | "ref" | keyof ButtonProps> {
   /**
    * Size
    * @default 'md'
@@ -3687,6 +3833,10 @@ export interface TokenProps extends Omit<ButtonProps, "size" | "status" | "icon"
    * Called when the selected state changes
    */
   onPressedChange?: (pressed: boolean) => void;
+  /**
+   * Called when the token is pressed (the toggle changes too)
+   */
+  onClick?: (event: any) => void;
   /**
    * The value of the chip in a TokenGroup
    */

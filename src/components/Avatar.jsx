@@ -105,6 +105,7 @@ describe(Avatar, 'A person or entity shown as an image, initials or a placeholde
   status: ['ReactNode', null, 'Corner content, usually an `AvatarStatusDot`'],
   tooltip: ['string | boolean', 'true', 'Hover text; `true` uses the name, `false` hides it'],
   href: ['string', null, 'Renders a link'],
+  target: ['string', null, 'The target of the link when `href` is set (`_blank` opens a new tab)'],
   onClick: ['(event) => void', null, 'Renders a button when there is no `href`'],
 });
 

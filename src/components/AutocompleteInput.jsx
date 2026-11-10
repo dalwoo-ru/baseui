@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useEffect, useMemo, useCallback, useId } from '../react.js';
 import { Combobox } from '@base-ui/react/combobox';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { ChoiceSheet } from './ChoiceSheet.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
 import { SHEET_QUERY, useChoiceBlur, useSheetTrigger, selectAllRow } from './SelectInput.jsx';
@@ -111,6 +111,9 @@ export function AutocompleteInput({
   labelPlacement,
   caption,
   status,
+  validate,
+  validationMode,
+  validationDebounceTime,
   value,
   defaultValue,
   multiple = false,
@@ -212,6 +215,10 @@ export function AutocompleteInput({
       caption={caption}
       captionId={captionId}
       status={status}
+      validate={validate}
+      validationMode={validationMode}
+      validationDebounceTime={validationDebounceTime}
+      value={current}
       disabled={disabled}
       loading={loading}
       startIcon={startIcon}
@@ -288,6 +295,11 @@ describe(
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
     onValueChange: ['(value) => void', null, 'Called when the selection changes'],
+    id: ['string', null, 'The id of the input (for a label of your own)'],
+    onBlur: ['(event) => void', null, 'Called when the focus leaves the field'],
+    validate: FIELD_VALIDATE_DOC,
+    validationMode: FIELD_VALIDATION_MODE_DOC,
+    validationDebounceTime: FIELD_VALIDATION_DEBOUNCE_DOC,
     label: ['ReactNode', null, 'Field label (a single field only; a multiple field shows tokens)'],
     placeholder: FIELD_PLACEHOLDER_DOC,
     labelPlacement: FIELD_LABEL_DOC,

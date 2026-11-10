@@ -133,6 +133,8 @@ describe(Button, 'Triggers an action or navigates. A label that does not fit in 
   width: ['number | string', null, 'Number is px; `"100%"` fills the container'],
   tooltip: ['string | false', null, 'Hover text; false turns the tooltip off (an icon-only button shows its label by default)'],
   href: ['string', null, 'Renders a link'],
+  type: ["'button' | 'submit' | 'reset'", "'button'", 'The type of the button: `submit` sends the form it is in'],
+  target: ['string', null, 'The target of the link when `href` is set (`_blank` opens a new tab)'],
   onClick: ['(event) => void', null, 'Click handler'],
   clickAction: ['(event) => void | Promise<void>', null, 'Async action; shows loading while pending'],
 });

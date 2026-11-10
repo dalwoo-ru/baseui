@@ -232,7 +232,7 @@ export const USAGE = {
     do: [
       'Name every field: an inside label (it floats), an outside title, or none with an accessible name',
       'Add a placeholder only when the person asks for it: with a label on, do not invent one. A field with no visible label (a search) has its placeholder as its only hint',
-      'Explain a validation error in words, next to the field: "Email must include @", with `status="error"` and a caption',
+      'Check a value with `validate` on the field: it returns the message ("Email must include @") and the field shows it in its caption with the status `error`; a `Form` checks every field at the submit and focuses the first wrong one',
       'Size the field to the expected input',
       'Mark as required only what is',
     ],
@@ -240,7 +240,12 @@ export const USAGE = {
       'Use the placeholder in place of a label, or the label as a placeholder: they are two things',
       'Use a single-line field for long text: use the Text Area Input',
       'Mark every field as required',
+      'Use `type="password"` for a password: use the Password Input',
     ],
+  },
+  PasswordInput: {
+    do: ['Use it for every password, with `autoComplete="current-password"` to sign in and `"new-password"` to choose one', 'Say the rule of a new password next to the field, with `validate` or a caption'],
+    dont: ['Make a password from a Text Input with `type="password"`', 'Ask the password twice with no way to show it: the button is there for that'],
   },
   SearchInput: {
     do: ['Use it for every search: it is always the same field, with the search icon and a clear button', 'Give it a placeholder that says what can be found ("Search games, offers and sellers"): it has no visible label, so the placeholder is its only hint'],

@@ -4,6 +4,7 @@ import { Stack } from '../components/Layout.jsx';
 import { Form } from '../components/Form.jsx';
 import { Button } from '../components/Button.jsx';
 import { TextInput } from '../components/TextInput.jsx';
+import { PasswordInput } from '../components/PasswordInput.jsx';
 import { Checkbox } from '../components/Checkbox.jsx';
 import { Link } from '../components/Link.jsx';
 import { Divider } from '../components/Divider.jsx';
@@ -13,7 +14,7 @@ import { Icon } from '../components/Icon.jsx';
 const Credentials = ({ remember = true }) => (
   <Form as="div">
     <TextInput label="Email" type="email" />
-    <TextInput label="Password" type="password" />
+    <PasswordInput />
     {remember && <Stack direction="row" justify="between" align="center"><Checkbox label="Remember this device" defaultChecked /><Link href="#">Forgot password?</Link></Stack>}
     <Button label="Sign in" width="100%" variant="primary" />
   </Form>

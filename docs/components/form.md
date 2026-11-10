@@ -25,6 +25,7 @@ The layout of a form: fields in rows with one gap in both directions
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `onSubmit` | `(event) => void` | — | Called at the submit. When a field has a `validate`, the form checks every field first, puts the focus on the first wrong one and calls this only when all are right |
 | `as` | `ElementType` | `'form'` | The element: a form, or a div when the form is only a part of a bigger one. A form is always novalidate: show errors with the status and the caption of the fields (`useFieldErrors`), not with the bubble of the browser |
 | `children` | `ReactNode` | — | Fields (a field alone takes a whole row), `FormRow` for fields side by side, `FormSection` for a titled group |
 

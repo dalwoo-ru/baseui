@@ -1,6 +1,6 @@
 import { cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { ChoiceSheet, SHEET_QUERY } from './ChoiceSheet.jsx';
 import { DropdownList, isOption } from './dropdown-parts.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
@@ -104,6 +104,9 @@ export function SelectInput({
   labelPlacement,
   caption,
   status,
+  validate,
+  validationMode,
+  validationDebounceTime,
   value,
   defaultValue,
   multiple = false,
@@ -253,6 +256,10 @@ export function SelectInput({
       caption={caption}
       captionId={captionId}
       status={status}
+      validate={validate}
+      validationMode={validationMode}
+      validationDebounceTime={validationDebounceTime}
+      value={current}
       disabled={disabled}
       loading={loading}
       startIcon={startIcon}
@@ -278,6 +285,10 @@ describe(
     value: ['string | string[] | null', null, 'Selected value, or the values when `multiple` (controlled)'],
     defaultValue: ['string | string[] | null', null, 'Initial selection (uncontrolled)'],
     onValueChange: ['(value) => void', null, 'Called when the selection changes'],
+    onBlur: ['(event) => void', null, 'Called when the focus leaves the field'],
+    validate: FIELD_VALIDATE_DOC,
+    validationMode: FIELD_VALIDATION_MODE_DOC,
+    validationDebounceTime: FIELD_VALIDATION_DEBOUNCE_DOC,
     trigger: [
       'ReactNode',
       null,

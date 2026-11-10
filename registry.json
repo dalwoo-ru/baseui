@@ -219,6 +219,11 @@
           "target": "~/baseui/src/use-field-errors.js"
         },
         {
+          "path": "src/use-field-validation.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/use-field-validation.js"
+        },
+        {
           "path": "src/constitution/audit-tabs.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/audit-tabs.js"
@@ -892,6 +897,26 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "PasswordInput",
+      "description": "A password field: a Text Input with the text hidden and a button that shows it. It takes the props of the Text Input, apart from `action` and `type`",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://baseuikit.vercel.app/r/baseui-core.json",
+        "https://baseuikit.vercel.app/r/baseui-styles.json",
+        "https://baseuikit.vercel.app/r/text-input.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/PasswordInput.jsx",
+          "type": "registry:ui",
+          "target": "~/baseui/src/components/PasswordInput.jsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -1527,6 +1552,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -1576,6 +1602,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -1716,6 +1743,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -1809,6 +1837,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -2124,6 +2153,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -2356,6 +2386,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -2443,6 +2474,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/text-input.json"
       ],
       "files": [
@@ -2485,6 +2517,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/text-input.json"
       ],
       "files": [
@@ -2527,6 +2560,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/link.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/text-input.json"
       ],
       "files": [
@@ -3227,6 +3261,7 @@
         "https://baseuikit.vercel.app/r/form.json",
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",
@@ -3277,6 +3312,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/list.json",
+        "https://baseuikit.vercel.app/r/password-input.json",
         "https://baseuikit.vercel.app/r/progress-bar.json",
         "https://baseuikit.vercel.app/r/radio-group.json",
         "https://baseuikit.vercel.app/r/select-input.json",

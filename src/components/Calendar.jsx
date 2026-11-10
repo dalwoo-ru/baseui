@@ -347,6 +347,7 @@ export function DateInput({
   confirmLabel = 'Apply',
   cancelLabel = 'Cancel',
   className,
+  validate,
   ...field
 }) {
   const [selected, setSelected] = useControllable(value, defaultValue ?? null, onValueChange);
@@ -394,6 +395,8 @@ export function DateInput({
     >
       <TextInput
         {...field}
+        // the page's `validate` gets the date (or the range) that is selected, not the text of the field
+        validate={validate && (() => validate(selected))}
         label={label}
         readOnly
         value={text}
@@ -475,6 +478,7 @@ describe(
     onValueChange: ['(value) => void', null, 'Called when a date (or a complete range) is chosen'],
     mode: ["'single' | 'range'", "'single'", 'One date or a range of two'],
     label: ['string', "'Date'", 'Accessible name and label of the field; with `appearance="token"` the text of the chip while nothing is chosen'],
+    validate: ['(value: string | { start: string; end?: string } | null) => string | string[] | null | undefined', null, 'Checks the selected date (or range) and returns the message when it is wrong; the field shows it. The other validation props are those of the Text Input'],
     appearance: ["'field' | 'token'", "'field'", 'The trigger: a field with the calendar icon and a chevron, or a chip with the date (or the label) and a chevron, selected once a date is chosen, for a row of chips'],
     presentation: ["'auto' | 'popover' | 'dialog'", "'auto'", 'Where the calendar opens: auto uses the dialog below 768px'],
     confirmLabel: ['string', "'Apply'", 'Dialog apply button text'],

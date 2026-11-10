@@ -24,6 +24,11 @@ A text field that suggests options as you type
 | `value` | `string \| string[] \| null` | — | Selected value, or the values when `multiple` (controlled) |
 | `defaultValue` | `string \| string[] \| null` | — | Initial selection (uncontrolled) |
 | `onValueChange` | `(value) => void` | — | Called when the selection changes |
+| `id` | `string` | — | The id of the input (for a label of your own) |
+| `onBlur` | `(event) => void` | — | Called when the focus leaves the field |
+| `validate` | `(value) => string \| string[] \| null \| undefined \| Promise<…>` | — | Checks the value and returns the message (or a list of them) when it is wrong, nothing when it is right. The field shows it in its caption with the status `error`, and a `Form` does not run its `onSubmit` while a field is wrong (the first wrong one gets the focus). A `status` that you set wins over it |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'` | `'onSubmit'` | When `validate` runs: `onSubmit` at the submit of the form, `onBlur` when the focus leaves the field, `onChange` on every change; after the first run every change is checked again |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait between two runs of `validate` while the person types (the mode `onChange`) |
 | `label` | `ReactNode` | — | Field label (a single field only; a multiple field shows tokens) |
 | `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
 | `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |

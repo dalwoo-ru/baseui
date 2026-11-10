@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC } from './FieldShell.jsx';
+import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { describe } from '../doc.js';
 
 /**
@@ -17,6 +17,9 @@ export function TextAreaInput({
   placeholder,
   caption,
   status,
+  validate,
+  validationMode,
+  validationDebounceTime,
   loading = false,
   minRows = 3,
   maxRows,
@@ -28,6 +31,7 @@ export function TextAreaInput({
   value,
   defaultValue,
   onChange,
+  onValueChange,
   disabled = false,
   ...rest
 }) {
@@ -36,6 +40,7 @@ export function TextAreaInput({
   const change = (e) => {
     if (value === undefined) setInner(e.target.value);
     onChange?.(e);
+    onValueChange?.(e.target.value, { reason: 'input-change', event: e });
   };
   const control = useRef(null);
   const setRef = useCallback(
@@ -58,6 +63,9 @@ export function TextAreaInput({
       labelPlacement={labelPlacement}
       caption={caption}
       status={status}
+      validate={validate}
+      validationMode={validationMode}
+      validationDebounceTime={validationDebounceTime}
       disabled={disabled}
       loading={loading}
       multiline
@@ -89,6 +97,10 @@ describe(TextAreaInput, 'A text field of several lines (the name is shadcn’s),
   value: ['string', null, 'Value (controlled)'],
   defaultValue: ['string', null, 'Initial value (uncontrolled)'],
   onChange: ['(event) => void', null, 'Called on every change'],
+  onValueChange: ['(value: string, details: { reason: string; event: Event }) => void', null, 'Called with the new value on every change, as the other fields do'],
+  validate: FIELD_VALIDATE_DOC,
+  validationMode: FIELD_VALIDATION_MODE_DOC,
+  validationDebounceTime: FIELD_VALIDATION_DEBOUNCE_DOC,
   disabled: ['boolean', 'false', 'Disabled state'],
   className: ['string', null, 'Extra class on the outer wrapper (merged)'],
   ref: ['Ref<HTMLTextAreaElement>', null, 'Ref to the textarea itself'],

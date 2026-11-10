@@ -26,6 +26,7 @@ export { List, ListItem } from './components/List.jsx';
 export { Navbar, BottomBar } from './components/MobileNavigation.jsx';
 export { NumberInput } from './components/NumberInput.jsx';
 export { OtpInput } from './components/OtpInput.jsx';
+export { PasswordInput } from './components/PasswordInput.jsx';
 export { Pagination } from './components/Pagination.jsx';
 export { Popover } from './components/Popover.jsx';
 export { ProductCard } from './components/ProductCard.jsx';

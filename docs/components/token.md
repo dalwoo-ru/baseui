@@ -33,6 +33,7 @@ A small token that can be selected or removed
 | `pressed` | `boolean` | — | Selected state (controlled) |
 | `defaultPressed` | `boolean` | `false` | Initially selected (uncontrolled) |
 | `onPressedChange` | `(pressed: boolean) => void` | — | Called when the selected state changes |
+| `onClick` | `(event) => void` | — | Called when the token is pressed (the toggle changes too) |
 | `value` | `string` | — | The value of the chip in a TokenGroup |
 | `disabled` | `boolean` | `false` | Disabled state |
 | `children` | `ReactNode` | — | Label |

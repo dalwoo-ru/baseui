@@ -125,6 +125,7 @@ describe(Token, 'A chip for selection or indication: a Base UI Toggle with a siz
   pressed: ['boolean', null, 'Selected state (controlled)'],
   defaultPressed: ['boolean', 'false', 'Initially selected (uncontrolled)'],
   onPressedChange: ['(pressed: boolean) => void', null, 'Called when the selected state changes'],
+  onClick: ['(event) => void', null, 'Called when the token is pressed (the toggle changes too)'],
   value: ['string', null, 'The value of the chip in a TokenGroup'],
   disabled: ['boolean', 'false', 'Disabled state'],
   children: ['ReactNode', null, 'Label'],

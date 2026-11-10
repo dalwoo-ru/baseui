@@ -110,6 +110,7 @@
 - [Message Input](docs/components/message-input.md): The field of a messenger or a chat: a Text Area Input that grows from one row to `maxRows` with a send button inside. Enter sends, Shift+Enter starts a new line
 - [Number Input](docs/components/number-input.md): A text input for numbers: a minus button first, the number in the middle, a plus button last. It takes the props of the Text Input (variant, status, caption, pr
 - [OTP Input](docs/components/otp-input.md): A one-time code field. It checks the code through onComplete and shows the states of that check: verifying, error (the row shakes) and success. On enhanced anim
+- [Password Input](docs/components/password-input.md): A password field: a Text Input with the text hidden and a button that shows it. It takes the props of the Text Input, apart from `action` and `type`
 - [Search Input](docs/components/search-input.md): A search field, always the same one: a Text Input with no visible label, a placeholder, the search icon and a clear button. Use it for every search
 - [Select Input](docs/components/select-input.md): A field, or any element, that opens a list of options: the Base UI Select in the shared field shell. Single and multiple selection; below 768px the list is a bo
 - [Text Area Input](docs/components/text-area-input.md): A text field of several lines (the name is shadcn’s), in the same shell as the Text Input: the same box, label, placeholder, caption and states. It grows with i

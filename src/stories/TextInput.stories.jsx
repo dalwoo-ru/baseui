@@ -1,5 +1,7 @@
 import { TextInput } from '../components/TextInput.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { Form } from '../components/Form.jsx';
+import { Button } from '../components/Button.jsx';
 import { Heart } from './_ui.jsx';
 import { meta, playground, example } from './_helpers.jsx';
 
@@ -8,7 +10,7 @@ const Col = ({ children }) => <div style={{ display: 'flex', flexDirection: 'col
 const ICONS = { heart: 'Heart', star: 'Star01', bell: 'Bell01', settings: 'Settings02' };
 const STATUSES = ['normal', 'error', 'warning', 'success', 'disabled', 'loading'];
 // the caption of each status is its own setting of the page (one field of the panel at a time) and one prop of the component: an object by status
-const captionOf = (status) => ({ if: { arg: 'status', in: status === 'normal' ? ['normal', 'disabled', 'loading'] : [status] }, title: 'caption', control: 'text', labelPlacement: 'inside', docs: false });
+const captionOf = (status) => ({ if: { arg: 'status', in: status === 'normal' ? ['normal', 'disabled', 'loading'] : [status] }, title: 'caption', group: 'State', control: 'text', labelPlacement: 'inside', docs: false });
 
 // The Settings follow the order of the component: the look, the label and the hint, the state and its caption, the action, what stands inside the box.
 // `label` is on or off (a toggle with the label of the setting, not a switch); the text of the label and its place are there only when it is on.
@@ -22,22 +24,26 @@ export default meta({
     action: 'clear', actionIcon: 'heart', prefix: '', suffix: '',
   },
   argTypes: {
+    // Look
     variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md'], row: 'size', derive: (v) => ({ textSize: v === 'sm' ? 14 : 16 }) },
     textSize: { control: 'inline-radio', options: [14, 16], row: 'size' },
-    labelOn: { control: 'inline-radio', options: ['on', 'off'], title: 'label', docs: false },
-    labelText: { control: 'text', title: 'label text', labelPlacement: 'outside', if: { arg: 'labelOn', eq: 'on' }, docs: false },
+    // Label
+    labelOn: { control: 'inline-radio', options: ['on', 'off'], title: 'label', group: 'Label', docs: false },
+    labelText: { control: 'text', title: 'label text', group: 'Label', labelPlacement: 'outside', if: { arg: 'labelOn', eq: 'on' }, docs: false },
     labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true, if: { arg: 'labelOn', eq: 'on' } },
+    // Control
     placeholder: { control: 'text', labelPlacement: 'outside' },
-    status: { control: 'inline-radio', options: STATUSES, own: true },
+    prefix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
+    suffix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
+    action: { control: 'inline-radio', options: ['clear', 'none', 'info', 'custom'], own: true },
+    actionIcon: { control: 'inline-radio', options: Object.keys(ICONS), title: 'icon', group: 'Control', if: { arg: 'action', eq: 'custom' }, docs: false },
+    // State: one choice of what the field is now; the status and the other two props of the component are set from it
+    status: { control: 'inline-radio', options: STATUSES, title: 'state', group: 'State', own: true },
     captionNormal: captionOf('normal'),
     captionError: captionOf('error'),
     captionWarning: captionOf('warning'),
     captionSuccess: captionOf('success'),
-    action: { control: 'inline-radio', options: ['clear', 'none', 'info', 'custom'], own: true },
-    actionIcon: { control: 'inline-radio', options: Object.keys(ICONS), title: 'icon', if: { arg: 'action', eq: 'custom' }, docs: false },
-    prefix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
-    suffix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
     disabled: false,
     loading: false,
   },
@@ -105,8 +111,6 @@ export const Actions = example({
       <TextInput label="Clear (the default)" defaultValue="Filled text" />
       <TextInput label="None" action="none" defaultValue="Filled text" />
       <TextInput label="Info" action="info" actionLabel="More about this field" defaultValue="Filled text" />
-      <TextInput label="Password" type="password" actionLabel="Show/hide password" defaultValue="secret123" />
-      <TextInput label="Password (empty: the eye shows on focus)" type="password" actionLabel="Show/hide password" />
       <TextInput label="Custom (visible even when empty)" action={<button type="button" className="bui-input__icon-button" aria-label="Favorite"><Heart size={24} /></button>} />
     </Col>
   ),
@@ -114,6 +118,22 @@ export const Actions = example({
 <TextInput label="Name" action="none" />
 <TextInput label="Name" action="info" onAction={showHelp} />
 <TextInput label="Name" action={<MyButton />} />`,
+});
+export const Validation = example({
+  name: 'Validation',
+  description: 'The field checks its own value: `validate` returns the message when the value is wrong, and the field shows it in its caption with the status `error`. By default it runs at the submit of the form and again on every change after that (`validationMode`: `onBlur`, `onChange`). A `Form` checks every field at the submit, puts the focus on the first wrong one and calls `onSubmit` only when all are right. Press Save changes with an empty field',
+  render: () => (
+    <Form onSubmit={() => {}} style={{ maxWidth: 360 }}>
+      <TextInput label="Email" validate={(v) => (!v.includes('@') ? 'Enter an email with @' : null)} caption="We send the receipt here" />
+      <TextInput label="Nickname" validationMode="onChange" validate={(v) => (v.length < 3 ? 'At least 3 characters' : null)} defaultValue="ab" />
+      <Button variant="primary" type="submit" label="Save changes" />
+    </Form>
+  ),
+  source: `<Form onSubmit={save}>
+  <TextInput label="Email" validate={(v) => !v.includes('@') && 'Enter an email with @'} />
+  <TextInput label="Nickname" validationMode="onChange" validate={(v) => v.length < 3 && 'At least 3 characters'} />
+  <Button variant="primary" type="submit" label="Save changes" />
+</Form>`,
 });
 export const LabelAndPlaceholder = example({
   name: 'Label and Placeholder',
@@ -182,5 +202,6 @@ export const __namedExportsOrder = [
   'OutsideLabel',
   'WithIcon',
   'Caption',
+  'Validation',
   'PrefixSuffix',
 ];

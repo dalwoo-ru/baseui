@@ -22,6 +22,7 @@ export const LINT = {
   'placeholder-with-label': { rule: 'A6', fix: 'Remove `placeholder`: with a label on, a field has none unless the person asks for it (and never an example of an email). If the person asked, say so in the comment' },
   'unlabelled-field': { rule: 'A6', fix: 'A field with no visible label has its placeholder as its only hint: give it a `placeholder`, and a `label` for a screen reader' },
   'button-label': { rule: 'C1', fix: 'Start the label with a verb and name the outcome: "Save changes", "Create account", "Pay $89"' },
+  'password-field': { rule: 'D2', fix: 'A password is a `PasswordInput` (the text hidden and a button that shows it), not a Text Input with `type="password"`' },
   'search-field': { rule: 'D14', fix: 'A search is a `SearchInput` (no visible label, the search icon, the clear button), not a Text Input' },
   'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
   'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
@@ -148,6 +149,7 @@ export function lintJsx(file, text, { classes } = {}) {
         const placement = valueOf(attrs.labelPlacement);
         if (attrs.label && attrs.placeholder && placement !== 'none') add(attrs.placeholder, 'placeholder-with-label', `\`${tag}\` has a label and a placeholder`);
         if (placement === 'none' && !attrs.placeholder) add(node.tagName, 'unlabelled-field', `\`${tag} labelPlacement="none"\` has no placeholder`);
+        if (tag === 'TextInput' && valueOf(attrs.type) === 'password') add(attrs.type, 'password-field', '`TextInput type="password"` is a password made from a Text Input');
         if (tag === 'TextInput' && valueOf(attrs.type) === 'search') add(attrs.type, 'search-field', '`TextInput type="search"` is a search made from a Text Input');
       }
       if ((tag === 'Button' || tag === 'IconButton') && typeof valueOf(attrs.label) === 'string' && BAD_LABELS.has(valueOf(attrs.label).trim().toLowerCase())) add(attrs.label, 'button-label', `The label "${valueOf(attrs.label)}" does not say what the button does`);

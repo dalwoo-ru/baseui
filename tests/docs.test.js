@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import * as mod from '../src/index.js';
 
-const SKIP = new Set(['className', 'style', 'children', 'ref', 'key', 'rest', 'props']);
+const SKIP = new Set(['field', 'className', 'style', 'children', 'ref', 'key', 'rest', 'props']);
 // parts of a compound component, described on the parent
 const NO_DOCGEN = new Set(['ChoiceSheet', 'TableBody', 'TableCell', 'TableHeader', 'TableHeaderCell', 'TableRow']);
 
@@ -13,7 +13,7 @@ function takenProps(fn) {
   const head = src.slice(0, src.indexOf(') {') > 0 ? src.indexOf(') {') : 600);
   const m = head.match(/\(\s*\{([\s\S]*)\}\s*$/);
   if (!m) return [];
-  return [...m[1].matchAll(/(?:^|,)\s*(?:\.\.\.)?([a-zA-Z_]\w*)\s*(?:=|,|:|$)/g)]
+  return [...m[1].matchAll(/(?:^|,)\s*(?:\.\.\.)?([a-zA-Z_]\w*)\s*(?=[=,:]|$)/g)]   // a lookahead: the comma after a name is the start of the next one (it was eaten, and every other prop went unchecked)
     .map((x) => x[1])
     .filter((p) => !SKIP.has(p) && !/^(aria|data)/.test(p));
 }

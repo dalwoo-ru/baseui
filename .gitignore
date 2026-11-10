@@ -35,6 +35,7 @@ src/components/MobileNavigation.js
 src/components/NumberInput.js
 src/components/OtpInput.js
 src/components/Pagination.js
+src/components/PasswordInput.js
 src/components/Popover.js
 src/components/ProductCard.js
 src/components/ProductListing.js
@@ -112,6 +113,7 @@ src/stories/Navbar.stories.js
 src/stories/NumberInput.stories.js
 src/stories/OtpInput.stories.js
 src/stories/Pagination.stories.js
+src/stories/PasswordInput.stories.js
 src/stories/Popover.stories.js
 src/stories/ProductCard.stories.js
 src/stories/ProductListing.stories.js

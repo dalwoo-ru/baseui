@@ -103,6 +103,7 @@ describe(ClickableCard, 'A card that acts as one link or button', {
   label: ['string', null, 'Accessible name'],
   onClick: ['(event) => void', null, 'Click handler'],
   href: ['string', null, 'Renders a link'],
+  target: ['string', null, 'The target of the link when `href` is set (`_blank` opens a new tab)'],
   disabled: ['boolean', 'false', 'Disables the card'],
   ...CARD_DOC,
 });

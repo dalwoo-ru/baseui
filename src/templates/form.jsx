@@ -7,6 +7,7 @@ import { Button } from '../components/Button.jsx';
 import { ButtonGroup } from '../components/ButtonGroup.jsx';
 import { Banner } from '../components/Banner.jsx';
 import { TextInput } from '../components/TextInput.jsx';
+import { PasswordInput } from '../components/PasswordInput.jsx';
 import { TextAreaInput } from '../components/TextAreaInput.jsx';
 import { SelectInput } from '../components/SelectInput.jsx';
 import { Switch } from '../components/Switch.jsx';
@@ -173,7 +174,7 @@ export function VerticalWizard() {
         </ol>
         <Panel title={steps[w.step]}>
           <Stack gap={6}>
-            {w.step === 0 && <Stack gap={4}><TextInput label="Email" type="email" /><TextInput label="Password" type="password" /></Stack>}
+            {w.step === 0 && <Stack gap={4}><TextInput label="Email" type="email" /><PasswordInput /></Stack>}
             {w.step === 1 && <Stack gap={4}><TextInput label="Display name" /><SelectInput label="Role" options={opts('Designer', 'Engineer', 'Manager')} /></Stack>}
             {w.step === 2 && <Stack gap={4}><Switch label="Email notifications" defaultChecked /><Switch label="Weekly digest" /></Stack>}
             {w.step === 3 && <p className="tpl-text">Everything is ready. Create the account to continue</p>}

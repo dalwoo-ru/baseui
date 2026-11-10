@@ -204,8 +204,10 @@ function Controls({ meta, args, setOverride, reset, title = 'Settings', showRese
   return (
     <div className="controls">
       {title && <div className="controls-title">{title}</div>}
-      {groups.map((g) =>
-        g.length === 1 && !g[0][1].row ? (
+      {groups.map((g, i) => (
+        <Fragment key={g[0][0]}>
+          {g[0][1].group && g[0][1].group !== (groups[i - 1]?.[0][1].group) && <div className="controls-group">{g[0][1].group}</div>}
+        {g.length === 1 && !g[0][1].row ? (
           <Control key={g[0][0]} name={g[0][0]} spec={g[0][1]} args={args} value={args[g[0][0]]} onChange={(v) => change(g[0][0], g[0][1], v)} />
         ) : (
           <div key={g[0][0]} className="controls-row">
@@ -213,8 +215,9 @@ function Controls({ meta, args, setOverride, reset, title = 'Settings', showRese
               <Control key={name} name={name} spec={spec} args={args} value={args[name]} onChange={(v) => change(name, spec, v)} />
             ))}
           </div>
-        ),
-      )}
+        )}
+        </Fragment>
+      ))}
       {showReset && (
         <ui.Button variant="secondary" size="md" width="100%" className="controls-reset" onClick={reset}>
           Reset
@@ -443,10 +446,28 @@ function PropsTable({ component, title = 'Props', id = 'props' }) {
       renderCell: (r) => <Md text={brief(r.description)} className="prose small" />,
     },
   ];
+  // props with a `group` in describe() are shown in parts (Look, Label, Control, State, Value), in the order they first appear
+  const groups = [];
+  for (const r of rows) {
+    const name = r.group || 'Other';
+    const found = groups.find((g) => g.name === name);
+    if (found) found.rows.push(r);
+    else groups.push({ name, rows: [r] });
+  }
+  const grouped = rows.some((r) => r.group);
   return (
     <section className="section" id={id} data-anchor={title}>
       <h2>{title}</h2>
-      <Table data={rows} columns={columns} rowKey="name" caption={title} verticalAlign="top" />
+      {grouped ? (
+        groups.map((g) => (
+          <div key={g.name} className="props-group">
+            <h3 className="props-group__title">{g.name}</h3>
+            <Table data={g.rows} columns={columns} rowKey="name" caption={`${title}: ${g.name}`} verticalAlign="top" />
+          </div>
+        ))
+      ) : (
+        <Table data={rows} columns={columns} rowKey="name" caption={title} verticalAlign="top" />
+      )}
     </section>
   );
 }

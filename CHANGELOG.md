@@ -1,5 +1,15 @@
 # Changelog
 
+## Validation in the fields, groups of props, Password Input (breaking: a password is its own field; shared)
+
+- **`validate`, `validationMode`, `validationDebounceTime`** on every field (Text Input, Text Area Input, Number Input, Select Input, Autocomplete Input, Date Input, Password Input; Search and Message Input take them from the Text Input), in the words of Base UI's Field. `validate(value)` returns a message, a list of them, or nothing; it may be async. The field shows the message in its caption with the status `error` (`aria-invalid` too). `onSubmit` (default): at the submit of the form, then on every change; `onBlur`: when the focus leaves the field, then on every change; `onChange`: on every change, after `validationDebounceTime` ms. A `status` that the page sets wins. A Number Input gets the number, a Date Input the date. `use-field-validation.js` is the one place
+- **`Form` validates its fields at the submit:** every field with a `validate` is checked, the first wrong one in the order of the page gets the focus, and `onSubmit` runs only when all are right (a form with no such field submits as before). `useFieldErrors` stays for what depends on several fields or comes from a server. The rules U16 and the forms default now say `validate` first
+- **`caption` by status** moved from Text Input into the shell: every field takes `{ normal, error, warning, success }`
+- **`onValueChange(value, details)`** on Text Input and Text Area Input, next to `onChange` (the others had it)
+- **Password Input** (`PasswordInput`): a Text Input with the text hidden and a button that shows it, `autoComplete="current-password"` by default, `showLabel` and `hideLabel` for the button, `onVisibleChange`. `TextInput type="password"` no longer has the toggle (the lint says to use the Password Input); the templates and the settings of the example use it
+- **Groups in `describe()`:** a prop can have a fourth item, its group (`Look`, `Label`, `Control`, `State`, `Value`, `Other`). The Props table shows them in parts, and the Settings of a page take the group of their prop (a setting of a story can set its own). `state` is the Settings name of what a field is now (normal, error, warning, success, disabled, loading)
+- The docs test read every other prop of a component (the comma after a name was eaten by the match): it reads all now, and the props it found undocumented (`type` and `target` of a Button, `onClick` of a Token, `onBlur` of the select fields and others) are documented
+
 ## An outside label has the size of its field (shared)
 
 - The title of an outside label (`.bui-field__title`) follows the text of its field: 16 in a medium field, 14 in a small one, as the title of a group of tokens of that size. It was always 16
