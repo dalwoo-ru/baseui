@@ -11,7 +11,7 @@ export default meta({
   args: { label: 'City', labelPlacement: 'inside', options: CITIES, mode: 'list', autoHighlight: false, disabled: false },
   argTypes: {
     label: { control: 'text' },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'inline', 'none'] },
     placeholder: { control: 'text' },
     mode: { control: 'inline-radio' },
     autoHighlight: { control: 'boolean' },

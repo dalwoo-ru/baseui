@@ -192,7 +192,9 @@ function Controls({ meta, args, setOverride, reset, title = 'Settings', showRese
   const listed = Object.entries(meta.argTypes || {}).filter(([, s]) => s.control);
   if (!listed.length) return null;
   // the settings stand in the parts of the component, each part once (a stable sort keeps the order inside a part)
-  const items = listed.some(([, s]) => s.group) ? listed.map((it, i) => [it, i]).sort((a, b) => partRank(a[0][1].group) - partRank(b[0][1].group) || a[1] - b[1]).map(([it]) => it) : listed;
+  const items = listed.some(([, s]) => s.group)
+    ? listed.map((it, i) => ({ it, i })).sort((a, b) => partRank(a.it[1].group) - partRank(b.it[1].group) || a.i - b.i).map((x) => x.it)
+    : listed;
   // Controls with the same `row` sit side by side.
   const groups = [];
   for (const it of items) {

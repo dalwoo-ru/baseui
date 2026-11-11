@@ -647,8 +647,8 @@ export const AGENT_DEFAULTS = [
     rules: ['A6', 'D14'],
     title: 'Placeholders',
     text: [
-      'The label and the placeholder are two things. With a label on (inside or outside) do not invent a placeholder: add one only when the person asks for it, and never one for an email ("name@example.com") unless asked',
-      'A field with no visible label (a search, `labelPlacement="none"`) has its placeholder as its only hint: give it one, and a name for a screen reader',
+      'The label and the placeholder are two things. With a label on (`inside`, `outside` or `inline`) do not invent a placeholder (an `inline` label is drawn where the placeholder is, so there is none): add one only when the person asks for it, and never one for an email ("name@example.com") unless asked',
+      'A field with no visible label (a search, `labelPlacement="none"`) has its placeholder as its only hint: give it one, and a name for a screen reader (the `label`)',
     ],
   },
   {

@@ -26,7 +26,7 @@ export default meta({
   argTypes: {
     label: { control: 'text' },
     placeholder: { control: 'text' },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'inline', 'none'] },
     caption: { control: 'text' },
     status: { control: 'inline-radio', options: ['none', 'error', 'warning', 'success'], mapping: { none: undefined } },
     emptyText: { control: 'text' },

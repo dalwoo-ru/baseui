@@ -230,7 +230,7 @@ export const USAGE = {
   // ------------------------------------------------------------------ inputs
   TextInput: {
     do: [
-      'Name every field: an inside label (it floats), an outside title, or none with an accessible name',
+      'Name every field: an inside label (it floats), an outside title, an inline label (in the line, like a placeholder) or none with an accessible name',
       'Add a placeholder only when the person asks for it: with a label on, do not invent one. A field with no visible label (a search) has its placeholder as its only hint',
       'Check a value with `validate` on the field: it returns the message ("Email must include @") and the field shows it in its caption with the status `error`; a `Form` checks every field at the submit and focuses the first wrong one',
       'Size the field to the expected input',

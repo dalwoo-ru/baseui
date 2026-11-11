@@ -1,6 +1,6 @@
 import { changeDetails, cx, isValidElement, useState, useRef, useEffect, useMemo, useId } from '../react.js';
 import { Select as BaseSelect } from '@base-ui/react/select';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
+import { FieldShell, inlineLabel, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { ChoiceSheet, SHEET_QUERY } from './ChoiceSheet.jsx';
 import { DropdownList, isOption } from './dropdown-parts.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
@@ -100,8 +100,8 @@ export function SelectInput({
   trigger,
   options,
   label,
-  placeholder,
-  labelPlacement,
+  placeholder: placeholderProp,
+  labelPlacement: labelPlacementProp,
   caption,
   status,
   validate,
@@ -133,6 +133,8 @@ export function SelectInput({
   'aria-describedby': ariaDescribedBy,
   ...rest
 }) {
+  // an inline label is drawn as the placeholder and is the name of the field
+  const { labelPlacement, placeholder } = inlineLabel(label, labelPlacementProp, placeholderProp);
   const sheet = useMediaQuery(SHEET_QUERY);
   const custom = trigger != null;
   const customTrigger = custom ? (

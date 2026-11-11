@@ -18,7 +18,7 @@ export function SegmentedControl({
   shape = 'rounded',
   motion,
   label,
-  labelPlacement = 'inside',
+  labelPlacement = 'none',
   className,
   ...rest
 }) {
@@ -60,12 +60,13 @@ export function SegmentedControl({
   useAppear(thumbRef, ref, thumb && `${thumb.x}/${thumb.y}/${thumb.w}`);
   const titleId = useId();
   const outside = labelPlacement === 'outside' && !!label;
+  const inline = labelPlacement === 'inline' && !!label;
   const control = (
     <div
       {...themeAttrs({ motion })}
       role="radiogroup"
-      aria-label={outside ? undefined : label}
-      aria-labelledby={outside ? titleId : undefined}
+      aria-label={outside || inline ? undefined : label}
+      aria-labelledby={outside || inline ? titleId : undefined}
       ref={ref}
       onKeyDown={onKeyDown}
       data-slot="segmented"
@@ -124,9 +125,9 @@ export function SegmentedControl({
       ))}
     </div>
   );
-  if (!outside) return control;
+  if (!outside && !inline) return control;
   return (
-    <div className="bui-segmented-field">
+    <div className="bui-segmented-field" data-label={inline ? 'inline' : undefined}>
       <span id={titleId} className="bui-segmented-field__title">{label}</span>
       {control}
     </div>
@@ -153,6 +154,6 @@ describe(SegmentedControl, 'A control for switching between a few exclusive opti
     'Animations of this control: off, basic, or enhanced (the highlight slides); by default the Animations setting of the theme',
   ],
   shape: ["'rounded' | 'full'", "'rounded'", 'full makes the control and its items full rounded; rounded follows the theme radius'],
-  label: ['string', null, 'Accessible name; with `labelPlacement="outside"` also the visible title'],
-  labelPlacement: ["'inside' | 'outside'", "'inside'", 'With `outside` the label is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inside` keeps it as the accessible name only'],
+  label: ['string', null, 'Accessible name; with `labelPlacement` `outside` or `inline` also the visible title'],
+  labelPlacement: ["'outside' | 'inline' | 'none'", "'none'", 'Where the label stands: `outside` is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inline` is the label in the same row, before the control; `none` keeps it as the accessible name only'],
 });

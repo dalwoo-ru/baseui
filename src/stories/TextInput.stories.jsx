@@ -13,13 +13,13 @@ const STATUSES = ['normal', 'error', 'warning', 'success', 'disabled', 'loading'
 const captionOf = (status) => ({ if: { arg: 'status', in: status === 'normal' ? ['normal', 'disabled', 'loading'] : [status] }, title: 'caption', group: 'State', control: 'text', labelPlacement: 'inside', docs: false });
 
 // The Settings follow the order of the component: the look, the label and the hint, the state and its caption, the action, what stands inside the box.
-// `label` is on or off (a toggle with the label of the setting, not a switch); the text of the label and its place are there only when it is on.
+// the label is one choice: inside (it floats), outside (a title), inline (in the line, like a placeholder) or none; its text is a setting of its own.
 export default meta({
   title: 'Components/Text Input',
   component: TextInput,
   args: {
     variant: 'standard', size: 'md', textSize: 16,
-    labelOn: 'on', labelText: 'Label', labelPlacement: 'inside', placeholder: '',
+    labelText: 'Label', labelPlacement: 'inside', placeholder: '',
     status: 'normal', captionNormal: '', captionError: 'Error text', captionWarning: 'Please note', captionSuccess: 'All good',
     action: 'clear', actionIcon: 'heart', prefix: '', suffix: '',
   },
@@ -29,9 +29,8 @@ export default meta({
     size: { control: 'inline-radio', options: ['sm', 'md'], row: 'size', derive: (v) => ({ textSize: v === 'sm' ? 14 : 16 }) },
     textSize: { control: 'inline-radio', options: [14, 16], row: 'size' },
     // Label
-    labelOn: { control: 'inline-radio', options: ['on', 'off'], title: 'label', group: 'Label', docs: false },
-    labelText: { control: 'text', title: 'label text', group: 'Label', labelPlacement: 'outside', if: { arg: 'labelOn', eq: 'on' }, docs: false },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true, if: { arg: 'labelOn', eq: 'on' } },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'inline', 'none'] },
+    labelText: { control: 'text', title: 'label text', group: 'Label', labelPlacement: 'outside', docs: false },
     // Control
     placeholder: { control: 'text', labelPlacement: 'outside' },
     prefix: { control: 'text', labelPlacement: 'inside', row: 'affix' },
@@ -47,15 +46,14 @@ export default meta({
     disabled: false,
     loading: false,
   },
-  render: ({ labelOn, labelText, labelPlacement, placeholder, status, captionNormal, captionError, captionWarning, captionSuccess, action, actionIcon, ...args }) => {
-    const labelled = labelOn === 'on';
+  render: ({ labelText, labelPlacement, placeholder, status, captionNormal, captionError, captionWarning, captionSuccess, action, actionIcon, ...args }) => {
     return (
       <TextInput
         {...args}
         label={labelText}
-        labelPlacement={labelled ? labelPlacement : 'none'}
-        // with no label the placeholder is the only hint of the field: the text of the label stands in for it
-        placeholder={placeholder || (labelled ? undefined : labelText)}
+        labelPlacement={labelPlacement}
+        // with no visible label the placeholder is the only hint of the field: the text of the label stands in for it
+        placeholder={placeholder || (labelPlacement === 'none' ? labelText : undefined)}
         status={['error', 'warning', 'success'].includes(status) ? status : undefined}
         disabled={status === 'disabled'}
         loading={status === 'loading'}
@@ -137,17 +135,19 @@ export const Validation = example({
 });
 export const LabelAndPlaceholder = example({
   name: 'Label and Placeholder',
-  description: 'The label names the field: inside (it has the size of the text, and floats up one step smaller in focus or with a value), outside (a title above the box) or none (an accessible name only). The placeholder is a hint of what to type, apart from the label, and is added only on request: with an inside label it shows in gray under the floated label, with the others before the focus.',
+  description: 'The label names the field: inside (it has the size of the text, and floats up one step smaller in focus or with a value), outside (a title above the box), inline (written in the line, where a placeholder is, and gone when something is typed) or none (an accessible name only). The placeholder is a hint of what to type, apart from the label, and is added only on request: with an inside label it shows in gray under the floated label, with the others before the focus.',
   render: () => (
     <Col>
       <TextInput label="Full name" />
       <TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />
+      <TextInput label="Full name" labelPlacement="inline" />
       <TextInput label="Full name" labelPlacement="none" placeholder="Full name" />
     </Col>
   ),
-  source: `<TextInput label="Full name" />
+  source: `<TextInput label="Full name" />                                                    // inside: floats
 <TextInput label="Full name" labelPlacement="outside" placeholder="As on the passport" />
-<TextInput label="Full name" labelPlacement="none" placeholder="Full name" />`,
+<TextInput label="Full name" labelPlacement="inline" />                            // in the line, like a placeholder
+<TextInput label="Full name" labelPlacement="none" placeholder="Full name" />      // a name for a screen reader only`,
 });
 export const OutsideLabel = example({
   name: 'Outside Label',

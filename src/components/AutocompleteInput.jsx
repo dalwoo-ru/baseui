@@ -1,6 +1,6 @@
 import { cx, useState, useMemo, useId } from '../react.js';
 import { Autocomplete } from '@base-ui/react/autocomplete';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
+import { FieldShell, inlineLabel, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { DropdownList, isOption, optionLabel } from './dropdown-parts.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
@@ -23,8 +23,8 @@ const text = (node) => (typeof node === 'string' || typeof node === 'number' ? S
 export function AutocompleteInput({
   options = [],
   label,
-  placeholder,
-  labelPlacement,
+  placeholder: placeholderProp,
+  labelPlacement: labelPlacementProp,
   caption,
   status,
   validate,
@@ -62,6 +62,8 @@ export function AutocompleteInput({
   'aria-describedby': ariaDescribedBy,
   ...rest
 }) {
+  // an inline label is drawn as the placeholder and is the name of the field
+  const { labelPlacement, placeholder } = inlineLabel(label, labelPlacementProp, placeholderProp);
   const autoId = useId();
   const inputId = id ?? autoId;
   const labelId = useId();

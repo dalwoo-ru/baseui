@@ -8,7 +8,7 @@ export default meta({
   args: { label: 'Message', labelPlacement: 'inside', placeholder: '', variant: 'standard', size: 'md', minRows: 3, resize: 'auto', caption: '', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text' },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'none'] },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'inline', 'none'] },
     placeholder: { control: 'text' },
     variant: { control: 'inline-radio', options: ['standard', 'ghost'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },

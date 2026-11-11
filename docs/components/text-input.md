@@ -8,7 +8,7 @@ A single-line text field with a floating label
 
 **Do**
 
-- Name every field: an inside label (it floats), an outside title, or none with an accessible name
+- Name every field: an inside label (it floats), an outside title, an inline label (in the line, like a placeholder) or none with an accessible name
 - Add a placeholder only when the person asks for it: with a label on, do not invent one. A field with no visible label (a search) has its placeholder as its only hint
 - Check a value with `validate` on the field: it returns the message ("Email must include @") and the field shows it in its caption with the status `error`; a `Form` checks every field at the submit and focuses the first wrong one
 - Size the field to the expected input
@@ -29,7 +29,7 @@ A single-line text field with a floating label
 | `size` | `'sm' \| 'md'` | `'md'` | Size: md is 56px with 16px text, sm is 48px with 14px text |
 | `textSize` | `14 \| 16` | — | The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller |
 | `label` | `ReactNode` | — | The name of the field. Inside it has the size of the text and floats up one step smaller in focus or with a value; see `labelPlacement`. Without a visible label (`labelPlacement="none"`) a string `label` is the accessible name |
-| `labelPlacement` | `'inside' \| 'outside' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder |
+| `labelPlacement` | `'inside' \| 'outside' \| 'inline' \| 'none'` | `'inside'` | Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field) |
 | `placeholder` | `string` | — | A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character |
 | `prefix` | `ReactNode` | — | Prefix before the value (for example a currency); visible on focus or value |
 | `suffix` | `ReactNode` | — | Suffix after the value; visible on focus or value |

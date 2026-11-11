@@ -147,7 +147,7 @@ export function lintJsx(file, text, { classes } = {}) {
       }
       if (FIELDS.has(tag)) {
         const placement = valueOf(attrs.labelPlacement);
-        if (attrs.label && attrs.placeholder && placement !== 'none') add(attrs.placeholder, 'placeholder-with-label', `\`${tag}\` has a label and a placeholder`);
+        if (attrs.label && attrs.placeholder && placement !== 'none') add(attrs.placeholder, 'placeholder-with-label', `\`${tag}\` has a label and a placeholder${placement === 'inline' ? ' (an inline label is drawn as the placeholder: the placeholder is not shown)' : ''}`);
         if (placement === 'none' && !attrs.placeholder) add(node.tagName, 'unlabelled-field', `\`${tag} labelPlacement="none"\` has no placeholder`);
         if (tag === 'TextInput' && valueOf(attrs.type) === 'password') add(attrs.type, 'password-field', '`TextInput type="password"` is a password made from a Text Input');
         if (tag === 'TextInput' && valueOf(attrs.type) === 'search') add(attrs.type, 'search-field', '`TextInput type="search"` is a search made from a Text Input');

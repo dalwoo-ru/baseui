@@ -9,7 +9,7 @@ export default meta({
   args: { label: 'Password', variant: 'standard', size: 'md', labelPlacement: 'inside', status: 'normal' },
   argTypes: {
     label: { control: 'text', group: 'Label' },
-    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside'], own: true },
+    labelPlacement: { control: 'inline-radio', options: ['inside', 'outside', 'inline', 'none'] },
     status: { control: 'inline-radio', options: ['normal', 'error', 'warning', 'success'], mapping: { normal: undefined }, title: 'state', group: 'State' },
     disabled: { control: 'boolean' },
   },

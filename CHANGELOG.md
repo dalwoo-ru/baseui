@@ -1,5 +1,11 @@
 # Changelog
 
+## `labelPlacement`: inside, outside, inline, none (shared)
+
+- **One prop, four places, in every field:** Text Input, Text Area Input, Select Input, Combobox Input, Autocomplete Input, Password Input and the fields that wrap them take `labelPlacement` `inside` (floats), `outside` (a title above), **`inline`** (new: the label is written in the line of the field, where a placeholder is, with no float, and goes when something is typed; it stays the name of the field for a screen reader, and the `placeholder` is not shown beside it) or `none` (a name for a screen reader only). `inlineLabel` in `FieldShell` does it for all of them
+- **Segmented Control:** `labelPlacement` is `outside` (a title above), `inline` (the label in the row before the control) or `none` (the accessible name only; it was `inside`, which meant the same and was the default)
+- **The Settings of the pages:** the Text Input has one choice of the four (the toggle label on or off is gone: `none` is the off), and the other fields list the same four; the placeholder rule of the constitution knows `inline`
+
 ## One name for one idea, callbacks with details, props in parts everywhere (breaking: `error` of the controls and `items` of the Segmented Control; shared)
 
 - **`status` and `caption` instead of `error`** on Checkbox, Switch, Radio Group, Checkbox Group, Slider and Token Group: `status="error"` with a `caption` (one text, or `{ normal, error }`), as the fields have. The message of `validate` shows in the same place. OTP Input has no `error` prop: `status="error"` with `errorText`

@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
 import { useState } from 'react';
-import { Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, ComboboxInput, Card, ProductCard, Stack, Group, TextAreaInput, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, SelectInput, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
+import { AutocompleteInput, Accordion, Breadcrumbs, Badge, Button, useFieldErrors, ChoiceSheet, Hint, ComboboxInput, Card, ProductCard, Stack, Group, TextAreaInput, SearchInput, MessageInput, ButtonGroup, Form, FormRow, FormSection, IconButton, ControlRow, Checkbox, Dialog, OtpInput, Pagination, ProgressBar, Slider, Rating, SelectInput, Dropdown, Switch, Tabs, TextInput } from '../src/index.jsx';
 
 describe('Switch', () => {
   test('toggles and reports', async () => {
@@ -861,5 +861,28 @@ describe('Form', () => {
     const { container } = render(<Form as="div"><input aria-label="Phone" /></Form>);
     expect(container.querySelector('form')).toBeNull();
     expect(container.firstChild.tagName).toBe('DIV');
+  });
+});
+
+describe('an inline label (labelPlacement="inline")', () => {
+  test('it is drawn as the placeholder, stays the name of the field, and does not float', () => {
+    const { container } = render(<><TextInput label="Full name" labelPlacement="inline" /><TextAreaInput label="Note" labelPlacement="inline" /></>);
+    const input = screen.getByRole('textbox', { name: 'Full name' });
+    expect(input).toHaveAttribute('placeholder', 'Full name');
+    expect(screen.getByRole('textbox', { name: 'Note' })).toHaveAttribute('placeholder', 'Note');
+    expect(container.querySelector('.bui-field__label')).toBeNull();
+    expect(container.querySelector('[data-float="floating"]')).toBeNull();
+  });
+  test('the placeholder is not shown beside it, and the other places keep their label', () => {
+    render(<><TextInput label="A" labelPlacement="inline" placeholder="ignored" /><TextInput label="B" labelPlacement="outside" /></>);
+    expect(screen.getByRole('textbox', { name: 'A' })).toHaveAttribute('placeholder', 'A');
+    expect(screen.getByText('B')).toBeInTheDocument();
+  });
+  test('a select, a combobox and an autocomplete take it too', () => {
+    const options = [{ value: 'a', label: 'Alpha' }];
+    render(<><SelectInput label="Team" labelPlacement="inline" options={options} /><ComboboxInput label="Tag" labelPlacement="inline" options={options} /><AutocompleteInput label="City" labelPlacement="inline" options={['Rome']} /></>);
+    expect(screen.getByRole('combobox', { name: 'City' })).toHaveAttribute('placeholder', 'City');
+    expect(screen.getByRole('combobox', { name: 'Tag' })).toHaveAttribute('placeholder', 'Tag');
+    expect(screen.getByRole('combobox', { name: 'Team' })).toHaveTextContent('Team');
   });
 });

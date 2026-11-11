@@ -16,7 +16,15 @@ import { useFieldValidation, registerField } from '../use-field-validation.js';
 export const FIELD_SIZE_DOC = ["'sm' | 'md'", "'md'", 'Size: md is 56px with 16px text, sm is 48px with 14px text'];
 export const FIELD_TEXT_DOC = ['14 | 16', null, 'The text size in px, apart from the height (the same prop as the Button has): a 48px field with 16px text. Without it the text follows `size` (or the ControlRow: 16, and 14 in the sm row). An inside label has the size of the text until the field is in focus or has a value, then it is one step smaller'];
 /** The label and the placeholder are two things (docs shared by every field). The label names the field: inside (it floats), outside (a title) or off. The placeholder is a hint of what to type. */
-export const FIELD_LABEL_DOC = ["'inside' | 'outside' | 'none'", "'inside'", 'Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder'];
+export const FIELD_LABEL_DOC = ["'inside' | 'outside' | 'inline' | 'none'", "'inside'", 'Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)'];
+/**
+ * `inline` is a label that stands where a placeholder does: the field draws it as its placeholder and keeps it as its accessible name, so every field has it from one place.
+ * Returns the placement and the placeholder that the field works with (`inline` becomes `none` with the text of the label as the placeholder).
+ */
+export function inlineLabel(label, labelPlacement, placeholder) {
+  if (labelPlacement !== 'inline') return { labelPlacement, placeholder };
+  return { labelPlacement: 'none', placeholder: typeof label === 'string' || typeof label === 'number' ? String(label) : placeholder };
+}
 export const FIELD_PLACEHOLDER_DOC = ['string', null, 'A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character'];
 
 /**

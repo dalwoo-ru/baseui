@@ -1,6 +1,6 @@
 import { cx, useState, useRef, useCallback } from '../react.js';
 import { Input } from '@base-ui/react/input';
-import { FieldShell, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
+import { FieldShell, inlineLabel, FIELD_SIZE_DOC, FIELD_TEXT_DOC, FIELD_LABEL_DOC, FIELD_PLACEHOLDER_DOC, FIELD_VALIDATE_DOC, FIELD_VALIDATION_MODE_DOC, FIELD_VALIDATION_DEBOUNCE_DOC } from './FieldShell.jsx';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 
@@ -15,8 +15,8 @@ export function TextInput({
   size,
   textSize,
   label,
-  labelPlacement,
-  placeholder,
+  labelPlacement: labelPlacementProp,
+  placeholder: placeholderProp,
   caption,
   status,
   validate,
@@ -41,6 +41,8 @@ export function TextInput({
   disabled = false,
   ...rest
 }) {
+  // an inline label is drawn as the placeholder and is the name of the field
+  const { labelPlacement, placeholder } = inlineLabel(label, labelPlacementProp, placeholderProp);
   const [inner, setInner] = useState(defaultValue ?? '');
   const current = value !== undefined ? value : inner;
   const change = (e) => {

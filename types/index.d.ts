@@ -195,10 +195,10 @@ export interface AutocompleteInputProps extends Omit<AllHTMLAttributes<HTMLEleme
    */
   label?: ReactNode;
   /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside' | 'none';
+  labelPlacement?: 'inside' | 'outside' | 'inline' | 'none';
   /**
    * Validation status of the field
    */
@@ -1271,10 +1271,10 @@ export interface ComboboxInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
    */
   placeholder?: string;
   /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside' | 'none';
+  labelPlacement?: 'inside' | 'outside' | 'inline' | 'none';
   /**
    * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
    * @default 'standard'
@@ -3390,14 +3390,14 @@ export interface SegmentedControlProps extends Omit<ComponentProps<'div'>, "opti
    */
   shape?: 'rounded' | 'full';
   /**
-   * Accessible name; with `labelPlacement="outside"` also the visible title
+   * Accessible name; with `labelPlacement` `outside` or `inline` also the visible title
    */
   label?: string;
   /**
-   * With `outside` the label is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inside` keeps it as the accessible name only
-   * @default 'inside'
+   * Where the label stands: `outside` is a semi-bold title above the control, as the title of a group of radios, checkboxes or tags; `inline` is the label in the same row, before the control; `none` keeps it as the accessible name only
+   * @default 'none'
    */
-  labelPlacement?: 'inside' | 'outside';
+  labelPlacement?: 'outside' | 'inline' | 'none';
   children?: ReactNode;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
@@ -3522,10 +3522,10 @@ export interface SelectInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "
    */
   placeholder?: string;
   /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside' | 'none';
+  labelPlacement?: 'inside' | 'outside' | 'inline' | 'none';
   /**
    * Visual variant: `standard` has a background (the main one), `ghost` has none (a chat, a toolbar)
    * @default 'standard'
@@ -4234,10 +4234,10 @@ export interface TextAreaInputProps extends Omit<AllHTMLAttributes<HTMLElement>,
    */
   label?: ReactNode;
   /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside' | 'none';
+  labelPlacement?: 'inside' | 'outside' | 'inline' | 'none';
   /**
    * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
    */
@@ -4347,10 +4347,10 @@ export interface TextInputProps extends Omit<AllHTMLAttributes<HTMLElement>, "va
    */
   label?: ReactNode;
   /**
-   * Where the label stands: `inside` is in the box (it has the size of the text, and floats up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `none` has no visible label (a string `label` is then the accessible name of the field). The label is not a placeholder
+   * Where the label stands: `inside` is in the box and floats (it has the size of the text, and goes up one step smaller when the field is in focus or has a value); `outside` is a semi-bold title above the box; `inline` is the label written in the line of the field, where a placeholder is, with no float: it goes when something is typed (a text `label`; the `placeholder` is not shown then); `none` has no visible label (a string `label` is then the accessible name of the field)
    * @default 'inside'
    */
-  labelPlacement?: 'inside' | 'outside' | 'none';
+  labelPlacement?: 'inside' | 'outside' | 'inline' | 'none';
   /**
    * A hint of what to type, apart from the label. With an inside label it shows in gray under the floated label when the field is in focus and empty; with an outside label or none it shows before the focus, and in focus until the first character
    */
