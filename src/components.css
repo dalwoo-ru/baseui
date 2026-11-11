@@ -1986,7 +1986,7 @@
 }
 [data-float="floating"][data-control]:not([data-multiple]) .bui-typeahead__control:focus-within .bui-typeahead__input,
 [data-float="floating"][data-control]:not([data-multiple])[data-filled] .bui-typeahead__input {
-  transform: translateY(10px);
+  transform: translateY(calc(var(--fll, 20px) / 2));   /* half the line of the label: the text is under it, close, and the block is in the middle */
 }
 [data-multiple] .bui-typeahead__input {
   flex: 1 0 72px;
@@ -2166,7 +2166,7 @@
   color: var(--bui-text-and-icon-secondary);
 }
 [data-float="floating"]:is([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value {
-  transform: translateY(10px);
+  transform: translateY(calc(var(--fll, 20px) / 2));
 }
 [data-float="floating"]:not([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value[data-placeholder] {
   visibility: hidden;
@@ -3046,3 +3046,15 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-drawer__indent { position: relative; min-height: 100dvh; background-color: var(--bui-background-primary); transform-origin: 50% 0; transition: transform var(--bui-duration-300) var(--bui-ease-out), border-radius var(--bui-duration-300) var(--bui-ease-out); }
 .bui-drawer__indent[data-active] { transform: scale(0.96) translateY(var(--bui-spacing-2)); border-radius: var(--bui-radius-2xl); overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bui-drawer__indent { transition: none; } }
+
+/* A 14px text: the label (one step smaller) and the text are one block, close to each other and in the middle of the box. The block is the line of the label and the line of the text,
+   and the room above and under it is the same. (A 16px text keeps the 4px under the top edge: its lines fill the box.) */
+.bui-field__small:not([data-text="16"], .bui-field__multiline),
+.bui-control-row[data-control-row="sm"] .bui-field:not([data-text], .bui-field__multiline),
+.bui-field[data-text="14"]:not(.bui-field__multiline) {
+  --fs-float-top: calc((var(--fs-height) - var(--fll) - var(--ftl)) / 2);
+  --fs-float-pad: calc(var(--fs-float-top) + var(--fll));
+}
+:is(.bui-field__small:not([data-text="16"]), .bui-control-row[data-control-row="sm"] .bui-field:not([data-text]), .bui-field[data-text="14"]):not(.bui-field__multiline)[data-float="floating"][data-control="text"] .bui-field__inner {
+  padding-bottom: var(--fs-float-top);
+}

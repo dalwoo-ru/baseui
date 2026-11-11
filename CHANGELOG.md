@@ -1,5 +1,9 @@
 # Changelog
 
+## A 14px text: the label and the text are one block in the middle of the box (shared)
+
+- In a field with a 14px text (a small field, or `textSize={14}`) the floated label and the text stand close to each other, and the block of the two lines is centered in the box (the room above and under it is the same: 12 and 12 in a 56px box, 8 and 8 in a 48px one). The float variables follow the lines of the label and of the text (`--fll`, `--ftl`); a 16px text keeps its layout. Select Input and Combobox Input move their value by half the line of the label, so they match
+
 ## `labelPlacement`: inside, outside, inline, none (shared)
 
 - **One prop, four places, in every field:** Text Input, Text Area Input, Select Input, Combobox Input, Autocomplete Input, Password Input and the fields that wrap them take `labelPlacement` `inside` (floats), `outside` (a title above), **`inline`** (new: the label is written in the line of the field, where a placeholder is, with no float, and goes when something is typed; it stays the name of the field for a screen reader, and the `placeholder` is not shown beside it) or `none` (a name for a screen reader only). `inlineLabel` in `FieldShell` does it for all of them
