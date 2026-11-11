@@ -2,7 +2,7 @@
 
 ## The lines of a field with a floated label: one gap and the room under it (shared)
 
-- The label and the text of a field stand 1px apart in every size (the lines of the two; -2px in a small field with a 16px text, where the lines are tall for the box), and the block sits 1px higher than the middle: the room under it is 1px more than the room above it. Measured from the edge of the box: sm 14: 5 above, 6 under; md 14: 9 and 10; sm 16: 2.5 and 3.5; md 16: 5 and 6. One formula for the four (`--fs-gap`, `--fs-top`, `--fs-float-top`, `--fs-float-pad`, `--fs-float-bottom` in `components.css`); Select Input and Combobox Input move their value by the same geometry. This replaces the 14px-only rule of the entry below
+- The label and the text of a field stand 1px apart in every size (the lines of the two; -3px in a small field with a 16px text, where the lines are tall for the box), and the block sits 1px higher than the middle: the room under it is 1px more than the room above it. Measured from the edge of the box: sm 14: 5 above, 6 under; md 14: 9 and 10; sm 16: 3 and 4; md 16: 5 and 6. One formula for the four (`--fs-gap`, `--fs-top`, `--fs-float-top`, `--fs-float-pad`, `--fs-float-bottom` in `components.css`); Select Input and Combobox Input move their value by the same geometry. This replaces the 14px-only rule of the entry below
 
 ## A 14px text: the label and the text are one block in the middle of the box (shared)
 
