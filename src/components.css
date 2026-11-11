@@ -1986,7 +1986,7 @@
 }
 [data-float="floating"][data-control]:not([data-multiple]) .bui-typeahead__control:focus-within .bui-typeahead__input,
 [data-float="floating"][data-control]:not([data-multiple])[data-filled] .bui-typeahead__input {
-  transform: translateY(calc(var(--fll, 20px) / 2));   /* half the line of the label: the text is under it, close, and the block is in the middle */
+  transform: translateY(calc((var(--fll, 20px) + var(--fs-gap, 1px) - 1px) / 2));   /* half the line of the label: the text is under it, close, and the block is in the middle */
 }
 [data-multiple] .bui-typeahead__input {
   flex: 1 0 72px;
@@ -2166,7 +2166,7 @@
   color: var(--bui-text-and-icon-secondary);
 }
 [data-float="floating"]:is([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value {
-  transform: translateY(calc(var(--fll, 20px) / 2));
+  transform: translateY(calc((var(--fll, 20px) + var(--fs-gap, 1px) - 1px) / 2));
 }
 [data-float="floating"]:not([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value[data-placeholder] {
   visibility: hidden;
@@ -2758,10 +2758,10 @@ textarea.bui-input {
 }
 .bui-field__small[data-float="floating"][data-control]:not([data-multiple]) .bui-typeahead__control:focus-within .bui-typeahead__input,
 .bui-field__small[data-float="floating"][data-control]:not([data-multiple])[data-filled] .bui-typeahead__input {
-  transform: translateY(8px);
+  transform: translateY(calc((var(--fll, 20px) + var(--fs-gap, 1px) - 1px) / 2));
 }
 .bui-field__small[data-float="floating"]:is([data-filled], [data-focused], :has([data-popup-open])) .bui-selector__value {
-  transform: translateY(8px);
+  transform: translateY(calc((var(--fll, 20px) + var(--fs-gap, 1px) - 1px) / 2));
 }
 .bui-field__small .bui-typeahead__clear {
   width: 28px;
@@ -3047,14 +3047,18 @@ html[data-motion="off"] .bui-tooltip__bubble, html[data-motion="off"] .bui-toolt
 .bui-drawer__indent[data-active] { transform: scale(0.96) translateY(var(--bui-spacing-2)); border-radius: var(--bui-radius-2xl); overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bui-drawer__indent { transition: none; } }
 
-/* A 14px text: the label (one step smaller) and the text are one block, close to each other and in the middle of the box. The block is the line of the label and the line of the text,
-   and the room above and under it is the same. (A 16px text keeps the 4px under the top edge: its lines fill the box.) */
-.bui-field__small:not([data-text="16"], .bui-field__multiline),
-.bui-control-row[data-control-row="sm"] .bui-field:not([data-text], .bui-field__multiline),
-.bui-field[data-text="14"]:not(.bui-field__multiline) {
-  --fs-float-top: calc((var(--fs-height) - var(--fll) - var(--ftl)) / 2);
-  --fs-float-pad: calc(var(--fs-float-top) + var(--fll));
+
+/* The lines inside a field with a floated label. Measured from the edge of the box, with the lines of the label (--fll) and of the text (--ftl):
+   one block, the label then the text, with a gap of 1px between the two lines (-2px in a small field with a 16px text, where the lines are tall for the box),
+   and the block sits 1px higher than the middle (the room under it is 1px more than the room above it).
+     sm 14: 5 above, 6 under, md 14: 9 and 10, sm 16: 2.5 and 3.5, md 16: 5 and 6.
+   --fs-top is that room above, in the edge of the box; the label, the padding of the text and the room under it are counted from the padding box (the 2px border is out). */
+.bui-field:not(.bui-field__multiline) {
+  --fs-gap: 1px;
+  --fs-top: calc((var(--fs-height) - var(--fll) - var(--fs-gap) - var(--ftl) - 1px) / 2);
+  --fs-float-top: calc(var(--fs-top) - 2px);
+  --fs-float-pad: calc(var(--fs-top) + var(--fll) + var(--fs-gap) - 2px);
+  --fs-float-bottom: calc(var(--fs-height) - var(--fs-top) - var(--fll) - var(--fs-gap) - var(--ftl) - 2px);
 }
-:is(.bui-field__small:not([data-text="16"]), .bui-control-row[data-control-row="sm"] .bui-field:not([data-text]), .bui-field[data-text="14"]):not(.bui-field__multiline)[data-float="floating"][data-control="text"] .bui-field__inner {
-  padding-bottom: var(--fs-float-top);
-}
+.bui-field__small[data-text="16"]:not(.bui-field__multiline) { --fs-gap: -2px; }
+[data-float="floating"][data-control="text"]:not(.bui-field__multiline) .bui-field__inner { padding-bottom: var(--fs-float-bottom); }
