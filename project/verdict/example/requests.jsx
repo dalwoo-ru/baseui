@@ -149,14 +149,18 @@ export function Requests() {
   // the search of the requests looks at the text, the source and the topic of a request, in the topics and in the list alike
   const pool = query.trim() ? inScope.filter((r) => found(r.text) || found(r.source) || found(r.topic.title)) : inScope;
   const freeCount = store.requests.filter(free).length;
-  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null, (id) => store.byId(id)?.emoji || '')  .filter((g) => !topicQuery.trim() || found(g.title, topicQuery));
+  const everyGroup = groupRequests(pool, (id) => store.byId(id)?.name || null, (id) => store.byId(id)?.emoji || '');
+  const groups = everyGroup.filter((g) => !topicQuery.trim() || found(g.title, topicQuery));
   const shown = pool;
   // the list of topics in three blocks, told apart by dividers only: the topics with no hypothesis, the requests with no topic, the topics with a hypothesis
-  const blocks = [groups.filter((g) => g.kind === 'topic' && g.id !== 'other'), groups.filter((g) => g.id === 'other'), groups.filter((g) => g.kind === 'hypothesis')].filter((b) => b.length > 0);
+  const inBlocks = (gs) => [gs.filter((g) => g.kind === 'topic' && g.id !== 'other'), gs.filter((g) => g.id === 'other'), gs.filter((g) => g.kind === 'hypothesis')].filter((b) => b.length > 0);
+  const blocks = inBlocks(groups);
   const ordered = blocks.flat();
-  const selected = ordered.find((g) => g.id === picked) || ordered[0] || null;
+  // when the search of the topics finds nothing, the topic that was open stays open on the right
+  const everyOrdered = inBlocks(everyGroup).flat();
+  const selected = ordered.find((g) => g.id === picked) || everyOrdered.find((g) => g.id === picked) || ordered[0] || everyOrdered[0] || null;
   // a group that is gone from the list is not picked any more, so it does not open again when it comes back
-  useEffect(() => { if (picked && !groups.some((g) => g.id === picked)) setPicked(null); }, [picked, groups.length]);
+  useEffect(() => { if (picked && !everyGroup.some((g) => g.id === picked)) setPicked(null); }, [picked, everyGroup.length]);
   const bar = {
     start: (
       <>
