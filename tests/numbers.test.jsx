@@ -88,3 +88,16 @@ describe('Progress Bar', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('data-complete');
   });
 });
+
+describe('NumberInput buttons', () => {
+  test('the plus and minus change the value although the page gives no onValueCommitted', async () => {
+    const user = userEvent.setup();
+    const changed = vi.fn();
+    render(<NumberInput aria-label="N" defaultValue={5} min={0} onValueChange={changed} />);
+    await user.click(screen.getByRole('button', { name: 'Increase', hidden: true }));
+    expect(screen.getByRole('textbox').value).toBe('6');
+    await user.click(screen.getByRole('button', { name: 'Decrease', hidden: true }));
+    expect(screen.getByRole('textbox').value).toBe('5');
+    expect(changed).toHaveBeenCalledTimes(2);
+  });
+});

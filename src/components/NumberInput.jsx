@@ -22,7 +22,7 @@ export function NumberInput({ value, defaultValue, onValueChange, onValueCommitt
   const frozen = disabled || loading || readOnly;
   const button = (iconName, text, d, off, side) => (
     <span data-slot="stepper-btns" className={`bui-stepper-btns bui-stepper-btns--${side}`}>
-      <button type="button" aria-label={text} tabIndex={-1} onClick={() => onValueCommitted?.(bump(d))} disabled={frozen || off}>
+      <button type="button" aria-label={text} tabIndex={-1} onClick={() => { const next = bump(d); onValueCommitted?.(next); }} disabled={frozen || off}>
         <Icon name={iconName} size={24} weight={2} />
       </button>
     </span>

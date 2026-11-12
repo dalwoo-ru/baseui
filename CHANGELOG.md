@@ -1,5 +1,9 @@
 # Changelog
 
+## Number Input: the plus and minus work with no `onValueCommitted` (shared, a bug fix)
+
+The buttons computed the next value inside the call of `onValueCommitted?.(…)`, so a page that gave no such handler got no change at all. The step is now taken first and then reported.
+
 ## Segmented Control: `size="lg"`, and the toggle look at `size="md"` (shared)
 
 A Segmented Control can be `lg`: 48 px high, the height of a small Search Input, with the text of `md`. A button with `look="toggle"` and `size="md"` is 48 px high with the corners of a large control, to stand in the same row. Both are new optional values: the sizes `sm` and `md` and the toggle look at `size="sm"` are as before.

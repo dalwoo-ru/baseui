@@ -15,8 +15,8 @@ export const NOT_RATED = 'Не оценено';
 export const LEVEL_OPTIONS = [{ value: '0', label: NOT_RATED }, ...LEVELS.map((label, i) => ({ value: String(i + 1), label }))];
 /** What the score takes for an assumption nobody has made yet: a middle value and a low confidence, so that an unrated idea neither leads nor vanishes. */
 export const UNRATED = { value: 2, confidence: 25, days: 3 };
-/** The steps of the complexity to choose from, in days of development. A hypothesis can have another number (the data of the first ones): it is added to the steps. */
-export const DAY_STEPS = [1, 2, 3, 5, 8, 13];
+/** The steps of the complexity to choose from, in days of development; above them the team types the exact number. */
+export const DAY_STEPS = [1, 2, 3, 4, 5];
 /** The hypothesis on the list whose name shares a word with a new name (words of four letters and more, compared by their first five letters). */
 export function similarTo(name, hyps) {
   const words = (t) => new Set(String(t).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4).map((w) => w.slice(0, 5)));
