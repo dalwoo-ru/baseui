@@ -41,8 +41,8 @@ export function Header({ path }) {
         </nav>
         <div className="vd-top__tools">
           <IconButton variant="ghost" size="sm" shape="full" label={store.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'} icon={<Icon name={store.theme === 'dark' ? 'Sun' : 'Moon01'} size={20} />} onClick={() => store.setTheme(store.theme === 'dark' ? 'light' : 'dark')} />
-          <Popover placement="bottom-end" label="Профиль" panelClassName="vd-acc__pop" trigger={(props) => <Avatar name={store.user.name} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
-            <List aria-label="Профиль"><ListItem avatar={<Avatar name={store.user.name} size={48} shape="rounded" tooltip={false} />} subtitle={`${ROLES[store.user.role]} · ${store.team.name}`}>{store.user.name}</ListItem></List>
+          <Popover placement="bottom-end" label="Профиль" panelClassName="vd-acc__pop" trigger={(props) => <Avatar name={store.user.name} src={store.user.avatar} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
+            <List aria-label="Профиль"><ListItem avatar={<Avatar name={store.user.name} src={store.user.avatar} size={48} shape="rounded" tooltip={false} />} subtitle={`${ROLES[store.user.role]} · ${store.team.name}`}>{store.user.name}</ListItem></List>
             <Divider className="vd-acc__div" />
             <List aria-label="Меню профиля">
               <ListItem icon={<Icon name="RefreshCw01" size={24} />} onClick={() => setReset(true)}>Сбросить пример</ListItem>

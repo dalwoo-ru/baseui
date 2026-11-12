@@ -198,7 +198,7 @@ export const REQUESTS = [
 export const TEAM = { id: 'editor', name: 'Команда «Опыт покупателя»' };
 export const PASSWORD = 'demo1234';
 export const USERS = [
-  { id: 'anna', name: 'Анна Соколова', email: 'anna@editor.team', role: 'owner' },
+  { id: 'anna', name: 'Владислав Сливко', email: 'anna@editor.team', role: 'owner', avatar: 'assets/vladislav.jpg' },
   { id: 'ilya', name: 'Илья Орлов', email: 'ilya@editor.team', role: 'member' },
   { id: 'maria', name: 'Мария Ким', email: 'maria@editor.team', role: 'member' },
 ];
