@@ -168,14 +168,14 @@ export function Requests() {
   // a group that is gone from the list is not picked any more, so it does not open again when it comes back
   useEffect(() => { if (picked && !groups.some((g) => g.id === picked)) setPicked(null); }, [picked, groups.length]);
   const bar = {
-    start: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
-    end: (
+    start: (
       <>
         <SegmentedControl label="Вид" showLabel={false} size="sm" value={view} onValueChange={(v) => { setView(v); setQuery(''); }} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
         <SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
         <Button variant="secondary" size="sm" look="toggle" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </>
     ),
+    end: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" className="vd-search" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
   };
   return (
     <div className="vd-wrap vd-page vd-page--fill">

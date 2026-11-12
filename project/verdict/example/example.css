@@ -187,10 +187,10 @@ body { margin: 0; }
 }
 
 .vd-inbox { gap: var(--bui-spacing-4); display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
-.vd-inbox__list { padding: var(--bui-spacing-6); }
+.vd-inbox__list { padding: var(--bui-spacing-3) var(--bui-spacing-6); }   /* the room above the first row is the room at its sides: the highlight of a row reaches 12px past the text */
 .vd-inbox__detail { padding: var(--bui-spacing-6); min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
-.vd-topic__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
+.vd-topic__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { display: flex; align-items: center; gap: var(--bui-spacing-2); }
 .vd-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
@@ -204,7 +204,7 @@ body { margin: 0; }
 
 @media (max-width: 767px) { .vd-inbox { grid-template-columns: minmax(0, 1fr); } }
 .vd-reqs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
-.vd-reqs li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-3); padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
+.vd-reqs li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-3); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-xl); background: var(--bui-background-secondary); }
 .vd-reqs li > div { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { flex-wrap: wrap; }
 
@@ -256,3 +256,8 @@ body { margin: 0; }
 .vd-plan__row > :last-child { flex: none; }
 .vd-plan__days { white-space: nowrap; }
 @media (max-width: 767px) { .vd-plan { grid-template-columns: minmax(0, 1fr); } }
+
+/* the title of a topic is a step larger than the other headings of the page, and stands level with the buttons beside it */
+.vd-topic__title .vd-topic__h { font-size: var(--bui-header-sm); line-height: var(--bui-header-sm--line-height); }
+/* the search stands as high as the toggles beside it (36px), the height of the field is its own property */
+.vd-panel__bar .vd-search.vd-search { --fs-height: 36px; }
