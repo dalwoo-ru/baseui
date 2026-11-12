@@ -1,0 +1,96 @@
+import { Button, IconButton } from '../../../src/components/Button.jsx';
+import { Badge } from '../../../src/components/Badge.jsx';
+import { Dropdown } from '../../../src/components/Dropdown.jsx';
+import { ProgressBar } from '../../../src/components/ProgressBar.jsx';
+import { List, ListItem } from '../../../src/components/List.jsx';
+import { Status } from '../../../src/components/Status.jsx';
+import { Icon } from '../../../src/components/Icon.jsx';
+import { go } from './util.js';
+import { useStore } from './store.jsx';
+import { days } from './core.js';
+import { Panel } from './panel.jsx';
+
+const dayMonth = (iso, withMonth = true) => new Date(iso).toLocaleDateString('ru-RU', withMonth ? { day: 'numeric', month: 'long' } : { day: 'numeric' });
+const period = (sp) => {
+  const [a, b] = [new Date(sp.start), new Date(sp.end)];
+  return `${dayMonth(sp.start, a.getMonth() !== b.getMonth())} – ${dayMonth(sp.end)}`;
+};
+const free = (sp) => sp.capacity - sp.load;
+
+/** The menu of a hypothesis: which sprint it goes to (or goes back to), the days that are free in each shown. */
+function PlanMenu({ h, current }) {
+  const store = useStore();
+  const options = [
+    ...store.sprints.filter((sp) => sp.id !== current).map((sp) => ({ value: `s:${sp.id}`, label: `${sp.name} · свободно ${days(Math.max(0, free(sp)))}` })),
+    ...(current ? [{ type: 'group', label: 'Убрать' }, { value: 'out', label: 'Убрать из спринта', icon: <Icon name="XClose" size={20} /> }] : []),
+  ];
+  const pick = (v) => (v === 'out' ? store.unplan(h.id) : store.plan(h.id, v.slice(2)));
+  const label = current ? 'Ещё про гипотезу в спринте' : 'В спринт';
+  return (
+    <Dropdown
+      label={label} size="sm" selectable={false} options={options} onValueChange={pick}
+      trigger={current
+        ? <IconButton variant="ghost" size="sm" label={label} icon={<Icon name="DotsHorizontal" size={20} />} data-test-id={`plan-menu-${h.id}`} />
+        : <Button variant="secondary" size="sm" label="В спринт" icon={<Icon name="Plus" size={20} />} data-test-id={`plan-add-${h.id}`} />}
+    />
+  );
+}
+
+/** A hypothesis in the plan: its name opens the card, then its days and what to do with it. */
+function PlanRow({ h, current }) {
+  return (
+    <li className="vd-plan__row" data-test-id={`plan-row-${h.id}`}>
+      <List aria-label={h.name} size="md" spacing="md" className="vd-plan__name">
+        <ListItem onClick={() => go(`/h/${h.id}`)} details={<span className="vd-dim vd-plan__days">{days(h.days || 0)}</span>} data-test-id={`plan-open-${h.id}`}>{h.name}</ListItem>
+      </List>
+      <PlanMenu h={h} current={current} />
+    </li>
+  );
+}
+
+function Sprint({ sp }) {
+  const over = sp.load > sp.capacity;
+  return (
+    <section className="vd-island vd-plan__sprint" data-test-id={`plan-sprint-${sp.id}`} aria-label={sp.name}>
+      <header className="vd-plan__head">
+        <div className="vd-plan__title">
+          <h2 className="vd-h3">{sp.name}</h2>
+          <span className="vd-dim">{period(sp)}</span>
+        </div>
+        <span className="vd-plan__load">
+          {over && <Badge size="sm" variant="warning" label="Не помещается" />}
+          <span className={over ? 'vd-num' : 'vd-dim'}>{sp.load} из {days(sp.capacity)}</span>
+        </span>
+      </header>
+      <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" color={over ? 'warning' : 'brand'} />
+      {sp.items.length === 0
+        ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка слева</p>
+        : <ul className="vd-plan__list">{sp.items.map((h) => <PlanRow key={h.id} h={h} current={sp.id} />)}</ul>}
+    </section>
+  );
+}
+
+/** The planning: the hypotheses that the team does, the ones that wait for a sprint, and the sprints with the days they have. */
+export function Planning() {
+  const store = useStore();
+  const waiting = store.unplanned;
+  return (
+    <div className="vd-wrap vd-page">
+      <header className="vd-head"><h1 className="vd-h2">Планирование</h1></header>
+      <Panel split>
+        <div className="vd-plan">
+          <section className="vd-island vd-plan__wait" data-test-id="plan-wait" aria-label="Ждут спринта">
+            <header className="vd-plan__head">
+              <h2 className="vd-h3">Ждут спринта</h2>
+              {waiting.length > 0 && <Badge size="sm" variant="accent" type="counter" label={waiting.length} />}
+            </header>
+            {waiting.length === 0
+              ? <Status status="success" title="Всё, что делаем, уже в спринтах" />
+              : <ul className="vd-plan__list">{waiting.map((h) => <PlanRow key={h.id} h={h} current={null} />)}</ul>}
+          </section>
+          <div className="vd-plan__sprints">{store.sprints.map((sp) => <Sprint key={sp.id} sp={sp} />)}</div>
+        </div>
+      </Panel>
+    </div>
+  );
+}

@@ -7,6 +7,7 @@ import { Header, useShellEffects } from './shell.jsx';
 import { Overview } from './overview.jsx';
 import { HypothesisDrawer } from './hypothesis.jsx';
 import { Requests } from './requests.jsx';
+import { Planning } from './planning.jsx';
 import { Login } from './login.jsx';
 import { Activity } from './activity.jsx';
 
@@ -22,7 +23,7 @@ function App() {
     <div className="vd">
       <Header path={path} />
       <main>
-        {first === 'requests' ? <Requests /> : first === 'activity' ? <Activity /> : <Overview />}
+        {first === 'requests' ? <Requests /> : first === 'activity' ? <Activity /> : first === 'planning' ? <Planning /> : <Overview />}
       </main>
       {first === 'h' && <HypothesisDrawer key={second} id={second} />}
     </div>

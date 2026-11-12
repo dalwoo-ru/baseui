@@ -40,6 +40,15 @@
           "example/decision-dialog.jsx",
           "example/core.js"
         ]
+      },
+      {
+        "name": "Plan the sprints",
+        "job": "see the hypotheses that the team does and that wait for a sprint, put one into a sprint with the days it has, move it to another or take it out",
+        "files": [
+          "example/planning.jsx",
+          "example/store.jsx",
+          "example/data.js"
+        ]
       }
     ]
   },
@@ -61,6 +70,7 @@
     "routes": [
       "#/",
       "#/requests",
+      "#/planning",
       "#/activity"
     ]
   },

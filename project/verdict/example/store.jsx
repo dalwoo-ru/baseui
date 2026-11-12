@@ -1,11 +1,16 @@
 import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
-import { HYPOTHESES, VERDICTS_SEED, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
+import { HYPOTHESES, VERDICTS_SEED, PLAN_SEED, SPRINTS, ACTIVITY_SEED, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
 import { DEFAULTS, scoreAll, rank, suggestions, categorize, topicById, VERDICTS } from './core.js';
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
 const KEY = 'baseui-verdict';
+const range = (from, to, id) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [`r${from + i}`, id]));
+const LINKED_SEED = {
+  r10: 'history', r11: 'history', r13: 'templates', r14: 'templates', r15: 'templates',
+  ...range(31, 36, 'sharing'), ...range(40, 45, 'dark'), ...range(46, 50, 'comments'), ...range(53, 58, 'tables'), ...range(59, 62, 'offline'), ...range(63, 64, 'api'),
+};
 const initial = () => ({
   edits: {},          // the assumptions the team changed, by id of a hypothesis: { value, confidence }
   custom: [],         // the hypotheses the team added
@@ -13,12 +18,13 @@ const initial = () => ({
   topics: {},         // request id -> a topic the team moved it to by hand
   dismissed: {},      // request id -> true: the team skipped it
   counted: {},        // request id -> true: it was added to the number of requests of its hypothesis
-  linked: { r10: 'history', r11: 'history', r13: 'templates', r14: 'templates', r15: 'templates' },   // a few requests are attached to hypotheses from the start         // request id -> the id of the hypothesis it was attached to
+  linked: LINKED_SEED,   // request id -> the id of the hypothesis it was attached to; many are attached from the start, as in a product in use
   session: 'anna',    // who is signed in; null when nobody is
   sources: [{ name: 'Чат поддержки', kind: 'Чат', on: true }, { name: 'Почта', kind: 'Почта', on: true }, { name: 'Интервью', kind: 'Другое', on: true }, { name: 'Отзыв в сторе', kind: 'Другое', on: true }, { name: 'Опрос', kind: 'Опрос', on: true }],
   imported: [],       // the requests that the sources the team added brought
-  activity: [],       // what the people did: { id, at, by, text }
+  activity: [...ACTIVITY_SEED].reverse(),   // what the people did: { id, at, by, text }, the newest first
   verdicts: VERDICTS_SEED,   // what the team decided about a hypothesis
+  planned: PLAN_SEED,        // the sprint of a hypothesis that the team does: { [hypothesis]: sprint }
   theme: 'light',
 });
 
@@ -49,8 +55,15 @@ export function StoreProvider({ children }) {
     const requests = [...REQUESTS, ...state.imported].filter((r) => on.has(r.source));
     const user = USERS.find((u) => u.id === state.session) || null;
     const topicOf = (r) => (state.topics[r.id] ? topicById(state.topics[r.id]) : categorize(r.text).topic);
+    // the plan: a hypothesis is in a sprint only while the team decides to do it
+    const goes = hyps.filter((h) => h.verdict?.decision === 'go');
+    const sprints = SPRINTS.map((sp) => {
+      const items = goes.filter((h) => state.planned[h.id] === sp.id);
+      return { ...sp, items, load: items.reduce((n, h) => n + (h.days || 0), 0) };
+    });
     return {
-      ...state, hyps, weights, scores,
+      ...state, hyps, weights, scores, sprints,
+      unplanned: goes.filter((h) => !SPRINTS.some((sp) => sp.id === state.planned[h.id])),
       requests: requests.map((r) => ({ ...r, topic: topicOf(r), hypothesis: state.linked[r.id] || null, dismissed: !!state.dismissed[r.id] })),
       suggestions: suggestions(requests, { ...state.linked, ...state.dismissed }, topicOf),
       linkedTo: (id) => requests.filter((r) => state.linked[r.id] === id),
@@ -97,6 +110,9 @@ export function StoreProvider({ children }) {
       /** The decision about a hypothesis: "we do it", "we do not", "wait for more signals" and so on, with the reason. */
       decide: (id, decision, note) => patchLog(`${VERDICTS[decision].label}: «${nameOf(state, id)}»`, (s) => ({ verdicts: { ...s.verdicts, [id]: { decision, note: note || '', by: s.session, at: new Date().toISOString() } } })),
       clearDecision: (id) => patchLog(`Снял решение: «${nameOf(state, id)}»`, (s) => { const v = { ...s.verdicts }; delete v[id]; return { verdicts: v }; }),
+      /** Put a hypothesis that the team does into a sprint (or move it to another one). */
+      plan: (id, sprintId) => patchLog(`Поставил «${nameOf(state, id)}» в «${SPRINTS.find((x) => x.id === sprintId)?.name}»`, (s) => ({ planned: { ...s.planned, [id]: sprintId } })),
+      unplan: (id) => patchLog(`Убрал «${nameOf(state, id)}» из спринта`, (s) => { const p = { ...s.planned }; delete p[id]; return { planned: p }; }),
       login: (userId) => patchLog('Вошёл', () => ({ session: userId })),
       logout: () => patchLog('Вышел', () => ({ session: null })),
       toggleSource: (name) => patchLog(`${state.sources.find((x) => x.name === name)?.on ? 'Выключил' : 'Включил'} источник «${name}»`, (s) => ({ sources: s.sources.map((x) => (x.name === name ? { ...x, on: !x.on } : x)) })),

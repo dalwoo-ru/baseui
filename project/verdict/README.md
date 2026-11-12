@@ -9,7 +9,11 @@ A product for small teams: the requests of people come from several sources, the
 3. **A topic or a request becomes a hypothesis or joins one**: the button "Прикрепить" opens a dialog with two tabs, a new hypothesis (the title of the topic is its name) or an existing one (the one the topic fits is chosen). The number of requests of a hypothesis is not typed: it is the requests attached to it.
 4. **The hypotheses wait for a decision** in the second section. The team reads a hypothesis (its assessments with their reasons), edits it in a dialog of its own, and decides: do it, do not, wait for more signals, put it off, with the reason.
 
-Planning, and the decisions as solutions of the problems (not what to do with a hypothesis), are not here: they will be recorded somewhere else.
+5. **What the team does is planned** in the third section: the hypotheses with the decision "Делаем" wait for a sprint on the left, and the sprints stand on the right, each with the days it has and the days the hypotheses in it take. A hypothesis goes into a sprint with the button "В спринт", moves to another or comes out of it from its menu. A sprint that is too full says so, and does not forbid it.
+
+The decisions as solutions of the problems (not what to do with a hypothesis) are not here: they will be recorded somewhere else.
+
+The demo starts as a product in use: twelve hypotheses (some decided, some in sprints), seventy requests from five sources, most of them already attached, and the history of what the team did in the last weeks.
 
 The service is for teams: the demo starts signed in as the owner of a team, and a person can sign out and in as another one (a member has fewer rights: the owner manages the sources). What each person does is written in the history of actions.
 
@@ -20,7 +24,7 @@ Requests are not the value. A hypothesis has **facts** (the requests attached to
 
 ## Places
 
-- **Example** (`example/`): `#/requests` the requests (by topic or as a list, all or only the new, with a search and the sources), `#/` the hypotheses (the ones that wait for a decision, or all), `#/h/:id` one hypothesis in a drawer, `#/activity` the history of actions. A grey page with white islands, the four tabs of the old product are gone.
+- **Example** (`example/`): `#/requests` the requests (by topic or as a list, all or only the new, with a search and the sources), `#/` the hypotheses (the ones that wait for a decision, or all), `#/h/:id` one hypothesis in a drawer, `#/planning` the sprints, `#/activity` the history of actions. A grey page with white islands, three tabs.
 - **Showcase** (`index.html`, `showcase/`): the colors of the project.
 - **Theme** (`verdict.css`): black and white for now, over the light and the dark theme of baseui.
 

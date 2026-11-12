@@ -56,7 +56,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   // 1. the hypotheses that wait for a decision, all of them, one hypothesis
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 4, `${name}: four hypotheses wait for a decision`);
   await page.getByRole('radio', { name: /^Все/ }).click();
-  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in all`);
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 12, `${name}: twelve hypotheses in all`);
   await page.goto(`${base}#/h/collab`);
   await page.waitForSelector('[role=dialog]');
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
@@ -86,7 +86,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   // 1c. requests: groups with the new ones first, a group of a hypothesis is named like it; one button "to a hypothesis"; a request can be skipped and taken back
   await page.goto(`${base}#/requests`);
   await page.waitForSelector('[data-test-id=group-autosave]');
-  ok((await page.locator('[data-test-id^=group-]').count()) === 11, `${name}: the requests are in groups at once`);
+  ok((await page.locator('[data-test-id^=group-]').count()) === 17, `${name}: the requests are in groups at once`);
   await T('search').fill('pdf');
   await page.waitForTimeout(300);
   ok((await page.locator('[data-test-id^=group-]').count()) === 1, `${name}: the search in the topics looks at the titles of the topics`);
@@ -118,17 +118,19 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForTimeout(400);
   await page.keyboard.press('Escape');
   await page.getByRole('radio', { name: /^Новые/ }).click();
-  ok((await T('group-other').count()) === 0, `${name}: a skipped request leaves the new ones`);
+  ok((await T('request-r30').count()) === 0, `${name}: a skipped request leaves the new ones`);
   await page.getByRole('radio', { name: 'Списком' }).click();
   await page.getByRole('radio', { name: /^Все/ }).click();
   await T('restore-r30').click();
   await page.waitForTimeout(300);
   await page.getByRole('radio', { name: 'По темам' }).click();
   await page.getByRole('radio', { name: /^Новые/ }).click();
-  ok((await T('group-other').count()) === 1, `${name}: a request taken back is new again`);
+  await T('group-other').locator('button').dispatchEvent('click');
+  await page.getByText('Спасибо, всё работает хорошо').first().waitFor();
+  ok((await page.getByText('Спасибо, всё работает хорошо').count()) >= 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
-  ok((await page.locator('[role=dialog] .vd-quotes li').count()) === 5, `${name}: the requests of the topic are attached to the hypothesis`);
+  ok((await page.locator('[role=dialog] .vd-quotes li').count()) === 6, `${name}: the requests of the topic are attached to the hypothesis`);
   ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
   // editing is its own flow: the card is read-only, the button opens the dialog
   ok((await T('drawer-edit').count()) === 1 && (await page.locator('[role=dialog] input:not([type=hidden])').count()) === 0, `${name}: the card of a hypothesis is read-only`);
@@ -159,6 +161,19 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 3, `${name}: a hypothesis that is decided leaves the ones that wait`);
   await page.getByRole('radio', { name: /^Все/ }).click();
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в PDF' }).innerText()).includes('Делаем'), `${name}: the list of all shows the decision`);
+
+  // 3. planning: what the team does waits for a sprint, goes into one, and comes out of it
+  await page.goto(`${base}#/planning`);
+  await T('plan-wait').waitFor();
+  ok((await T('plan-wait').locator('li').count()) === 3, `${name}: the hypotheses that the team does wait for a sprint`);
+  await T('plan-add-pdf').click();
+  await page.getByText(/^Спринт 26 · свободно/).click();
+  await page.waitForTimeout(400);
+  ok((await T('plan-sprint-s26').innerText()).includes('Экспорт в PDF') && (await T('plan-wait').locator('li').count()) === 2, `${name}: a hypothesis goes into a sprint`);
+  await T('plan-menu-pdf').click();
+  await page.getByText('Убрать из спринта', { exact: true }).click();
+  await page.waitForTimeout(400);
+  ok((await T('plan-wait').locator('li').count()) === 3, `${name}: a hypothesis comes out of a sprint and waits again`);
   await page.close();
 }
 await browser.close();

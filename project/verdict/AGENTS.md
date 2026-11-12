@@ -10,6 +10,7 @@
   - Sign in and work as a team: sign in as a person of a team, with the rights of the role, and have what each person does written down (`example/login.jsx`, `example/shell.jsx`, `example/activity.jsx`, `example/store.jsx`, `example/data.js`)
   - Collect the requests: see what people ask for, from sources the team turns on and off, sorted by topic with a title for each, and turn a topic into a hypothesis or attach it to one the team has (`example/requests.jsx`, `example/link-dialog.jsx`, `example/add-dialog.jsx`, `example/core.js`, `example/data.js`)
   - Decide about the hypotheses: see the hypotheses that wait for a decision with their cost, demand and assessments, read one, edit it, and decide: do it, do not, wait for more signals, put it off (`example/overview.jsx`, `example/hypothesis.jsx`, `example/edit-dialog.jsx`, `example/decision-dialog.jsx`, `example/core.js`)
+  - Plan the sprints: see the hypotheses that the team does and that wait for a sprint, put one into a sprint with the days it has, move it to another or take it out (`example/planning.jsx`, `example/store.jsx`, `example/data.js`)
 
 ## Working in the project
 

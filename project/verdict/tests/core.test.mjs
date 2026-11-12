@@ -1,7 +1,7 @@
 // The model of the product (example/core.js): the score, the unrated state, the topics of the requests, their groups and the decisions about a hypothesis.
 import { describe, expect, test } from 'vitest';
 import { scoreAll, rank, days, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions, groupRequests, VERDICTS, VERDICT_OPTIONS } from '../example/core.js';
-import { HYPOTHESES, REQUESTS, VERDICTS_SEED } from '../example/data.js';
+import { HYPOTHESES, REQUESTS, VERDICTS_SEED, SPRINTS, PLAN_SEED, ACTIVITY_SEED, USERS } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
 
@@ -24,7 +24,7 @@ describe('the score', () => {
   test('the order by the benefit per day puts the cheap strong idea first and the expensive weak one last', () => {
     const order = rank(HYPOTHESES, scores, 'perDay').map((h) => h.id);
     expect(order[0]).toBe('pdf');
-    expect(order.at(-1)).toBe('collab');
+    expect(order.at(-1)).toBe('offline');
     expect(rank(HYPOTHESES, scores, 'demand')[0].id).toBe('autosave');
     expect(rank(HYPOTHESES, scores, 'fast')[0].id).toBe('pdf');
   });
@@ -46,7 +46,7 @@ describe('a hypothesis that is not rated yet', () => {
   test('a new name that shares a word with one on the list is found, a different one is not', () => {
     expect(similarTo('PDF-экспорт документа', HYPOTHESES)?.id).toBe('pdf');
     expect(similarTo('Экспорт в Word', HYPOTHESES)?.id).toBe('pdf');
-    expect(similarTo('Тёмная тема', HYPOTHESES)).toBe(null);
+    expect(similarTo('Календарь встреч', HYPOTHESES)).toBe(null);
   });
 });
 
@@ -59,7 +59,7 @@ describe('the requests and their suggestions', () => {
   test('every request is in a suggestion at once, and the attached ones are not suggested again', () => {
     const all = suggestions(REQUESTS, {});
     expect(all.find((s) => s.topic.id === 'notifications').requests).toHaveLength(3);
-    expect(all.reduce((n, s) => n + s.requests.length, 0)).toBe(REQUESTS.length - 1);
+    expect(all.reduce((n, s) => n + s.requests.length, 0)).toBe(REQUESTS.filter((r) => categorize(r.text).topic.id !== 'other').length);
     const done = suggestions(REQUESTS, Object.fromEntries(all[0].requests.map((r) => [r.id, 'x'])));
     expect(done.map((s) => s.topic.id)).not.toContain(all[0].topic.id);
   });
@@ -83,8 +83,8 @@ describe('the groups of the requests', () => {
     const auto = g.find((x) => x.id === 'h-autosave');
     expect(auto.kind).toBe('hypothesis');
     expect(auto.title).toBe('Автосохранение черновиков');
-    expect(auto.all).toHaveLength(5);
-    expect(auto.open).toHaveLength(3);
+    expect(auto.all).toHaveLength(6);
+    expect(auto.open).toHaveLength(4);
     expect(g.find((x) => x.id === 'autosave')).toBeUndefined();
   });
   test('a group that is all attached goes below the ones with new requests', () => {
@@ -107,5 +107,30 @@ describe('the decisions about a hypothesis', () => {
     expect(days(1)).toBe('1 день');
     expect(days(3)).toBe('3 дня');
     expect(days(5)).toBe('5 дней');
+  });
+});
+
+describe('the product in use at the start', () => {
+  const ids = HYPOTHESES.map((h) => h.id);
+  test('the plan holds only the hypotheses the team does, in sprints that exist, within the days they have', () => {
+    for (const [id, sprint] of Object.entries(PLAN_SEED)) {
+      expect(ids).toContain(id);
+      expect(VERDICTS_SEED[id]?.decision).toBe('go');
+      expect(SPRINTS.map((s) => s.id)).toContain(sprint);
+    }
+    for (const sp of SPRINTS) {
+      const load = Object.entries(PLAN_SEED).filter(([, s]) => s === sp.id).reduce((n, [id]) => n + HYPOTHESES.find((h) => h.id === id).days, 0);
+      expect(load).toBeLessThanOrEqual(sp.capacity);
+    }
+  });
+  test('some of what the team does still waits for a sprint, and every decision is by a person of the team', () => {
+    const goes = Object.entries(VERDICTS_SEED).filter(([, v]) => v.decision === 'go').map(([id]) => id);
+    expect(goes.some((id) => !PLAN_SEED[id])).toBe(true);
+    for (const v of Object.values(VERDICTS_SEED)) expect(USERS.map((u) => u.id)).toContain(v.by);
+    for (const a of ACTIVITY_SEED) expect(USERS.map((u) => u.id)).toContain(a.by);
+  });
+  test('every request has a topic of its own except the thanks, and the ids are unique', () => {
+    expect(new Set(REQUESTS.map((r) => r.id)).size).toBe(REQUESTS.length);
+    expect(REQUESTS.filter((r) => categorize(r.text).topic.id === 'other').length).toBeLessThanOrEqual(3);
   });
 });
