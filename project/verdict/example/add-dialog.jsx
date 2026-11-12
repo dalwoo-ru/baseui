@@ -71,7 +71,7 @@ export function AddDialog({ onClose, onAdded, initial }) {
     onAdded(id, v.name.trim(), v.value == null || v.confidence == null || !(v.days > 0));
   };
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" subtitle={`Добавит ${store.user.name}`} primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
       <Form id="vd-add" onSubmit={submit}>
         <NewHypothesisFields v={v} set={set} twinAction={{ label: 'Открыть её', run: (t) => { onClose(); go(`/h/${t.id}`); } }} />
       </Form>

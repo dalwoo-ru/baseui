@@ -35,12 +35,12 @@ export function Header({ path }) {
           {NAV.map((n) => (
             <a key={n.path} className="vd-nav__link" href={href(n.path)} aria-current={n.match(path) ? 'page' : undefined}>
               {n.label}
-              {counts[n.path] > 0 && <Badge size="sm" variant={n.match(path) ? 'accent' : 'secondary'} type="counter" label={counts[n.path]} />}
+              {counts[n.path] > 0 && <Badge size="sm" variant={n.match(path) ? 'primary' : 'secondary'} type="counter" label={counts[n.path]} />}
             </a>
           ))}
         </nav>
         <div className="vd-top__tools">
-          <IconButton variant="ghost" size="sm" label={store.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'} icon={<Icon name={store.theme === 'dark' ? 'Sun' : 'Moon01'} size={20} />} onClick={() => store.setTheme(store.theme === 'dark' ? 'light' : 'dark')} />
+          <IconButton variant="ghost" size="sm" shape="full" label={store.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'} icon={<Icon name={store.theme === 'dark' ? 'Sun' : 'Moon01'} size={20} />} onClick={() => store.setTheme(store.theme === 'dark' ? 'light' : 'dark')} />
           <Popover placement="bottom-end" label="Профиль" panelClassName="vd-acc__pop" trigger={(props) => <Avatar name={store.user.name} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
             <List aria-label="Профиль"><ListItem avatar={<Avatar name={store.user.name} size={48} shape="rounded" tooltip={false} />} subtitle={`${ROLES[store.user.role]} · ${store.team.name}`}>{store.user.name}</ListItem></List>
             <Divider className="vd-acc__div" />

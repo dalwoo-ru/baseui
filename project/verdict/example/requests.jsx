@@ -84,7 +84,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
           <li key={r.id} data-test-id={`request-${r.id}`}>
             <div>
               <p className="vd-text" data-user-content>{r.text}</p>
-              <span className="vd-dim vd-reqs__meta">{mixed && !handled(r) && <Badge size="sm" variant="accent" label="Новый" />}{r.source} · {agoText(r.ago)}{handled(r) ? ` · ${statusOf(store, r)}` : ''}</span>
+              <span className="vd-dim vd-reqs__meta">{mixed && !handled(r) && <Badge size="sm" variant="primary" label="Новый" />}{r.source} · {agoText(r.ago)}{handled(r) ? ` · ${statusOf(store, r)}` : ''}</span>
             </div>
             <RequestAction r={r} actions={actions} compact />
           </li>
