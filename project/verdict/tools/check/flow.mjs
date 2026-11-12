@@ -123,7 +123,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await T('group-other').count()) === 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
-  ok(/Запросов за месяц\s*47/.test((await page.locator('[role=dialog]').first().innerText()).replace(/\n+/g, ' ')), `${name}: the requests of the hypothesis grew by the suggestion`);
+  ok((await page.locator('[role=dialog] .vd-quotes li').count()) === 5, `${name}: the requests of the topic are attached to the hypothesis`);
   ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
   // editing is its own flow: the card is read-only, the button opens the dialog
   ok((await T('drawer-edit').count()) === 1 && (await page.locator('[role=dialog] input:not([type=hidden])').count()) === 0, `${name}: the card of a hypothesis is read-only`);

@@ -60,7 +60,6 @@ export function HypothesisDrawer({ id }) {
             <Fact label="Ценность для пользователя" value={valueName(h.value)} why={h.why} />
             <Fact label="Уверенность" value={confidenceName(h.confidence)} why={h.sure} />
             <Fact label="Сложность" value={days(h.days)} why={h.daysWhy} />
-            <Fact label="Запросов за месяц" value={h.requests == null ? 'Нет данных' : h.requests} why={h.evidence} />
           </dl>
         </Part>
         {linked.length > 0 && (
