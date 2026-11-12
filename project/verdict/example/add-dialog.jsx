@@ -7,7 +7,7 @@ import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { useStore } from './store.jsx';
 import { confidenceLevel, similarTo } from './core.js';
-import { LevelChips, DaysChips } from './level-chips.jsx';
+import { LevelChips, DaysChips, Reveal } from './level-chips.jsx';
 
 export const EMPTY = { name: '', what: '', days: null, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
@@ -25,15 +25,15 @@ export function NewHypothesisFields({ v, set, selfId }) {
       </Stack>
       <Stack relation="related">
         <LevelChips title="Ценность для пользователя" level={v.value} onLevel={(n) => set({ value: n })} data-test-id="add-value" />
-        {v.value != null && note('Почему такая ценность', 'why', 'add-why')}
+        {v.value != null && <Reveal>{note('Почему такая ценность', 'why', 'add-why')}</Reveal>}
       </Stack>
       <Stack relation="related">
         <LevelChips title="Уверенность" level={v.confidence == null ? null : confidenceLevel(v.confidence)} onLevel={(n) => set({ confidence: n == null ? null : n * 25 })} data-test-id="add-confidence" />
-        {v.confidence != null && note('Почему такая уверенность', 'sure', 'add-sure')}
+        {v.confidence != null && <Reveal>{note('Почему такая уверенность', 'sure', 'add-sure')}</Reveal>}
       </Stack>
       <Stack relation="related">
         <DaysChips title="Сложность, дней разработки" value={v.days} onValue={(n) => set({ days: n })} data-test-id="add-days" />
-        {v.days != null && note('Почему такая сложность', 'daysWhy', 'add-days-why')}
+        {v.days != null && <Reveal>{note('Почему такая сложность', 'daysWhy', 'add-days-why')}</Reveal>}
       </Stack>
     </>
   );

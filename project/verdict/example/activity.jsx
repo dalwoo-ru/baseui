@@ -24,7 +24,7 @@ export function Activity() {
       <Panel>
         {store.activity.length === 0
           ? <Status status="neutral" icon={<Icon name="Clock" size={28} />} title="Действий пока нет" />
-          : <Table caption="История действий" data={store.activity} columns={columns} framed={false} defaultSort={{ key: 'at', direction: 'desc' }} data-test-id="activity" />}
+          : <Table caption="История действий" data={store.activity} columns={columns} framed={false} density="spacious" defaultSort={{ key: 'at', direction: 'desc' }} data-test-id="activity" />}
       </Panel>
     </div>
   );

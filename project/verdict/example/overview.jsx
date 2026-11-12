@@ -19,7 +19,7 @@ function HypothesisTable({ pendingOnly }) {
   const data = store.hyps.filter((h) => !pendingOnly || !h.verdict).map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
-    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span> },
+    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(4, { minWidth: 160 }), renderCell: (h) => <span className="vd-clamp vd-row__name"><span>{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span></span> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
     { key: 'days', header: 'Сложность', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => (h.days > 0 ? days(h.days) : <span className="vd-dim">{NOT_RATED}</span>) },
     { key: 'value', header: 'Ценность', sortable: true, align: 'end', sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
@@ -31,7 +31,7 @@ function HypothesisTable({ pendingOnly }) {
   const columns = mobile ? all.filter((c) => ['name', 'decision', 'perDay'].includes(c.key)) : all;
   return (
     <Table
-      caption="Гипотезы" data={data} columns={columns} density="balanced" hoverable
+      caption="Гипотезы" data={data} columns={columns} density="spacious" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       onRowClick={(h) => go(`/h/${h.id}`)}
       framed={false} emptyState={pendingOnly ? 'Все гипотезы решены' : 'Гипотез нет'} data-test-id="list"
@@ -53,10 +53,10 @@ export function Overview() {
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
       <Panel
-        start={<SegmentedControl label="Какие" showLabel={false} size="lg" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
+        start={<SegmentedControl label="Какие" showLabel={false} size="sm" className="vd-ctl" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
         end={<>
           {store.removed.length > 0 && <Button variant="ghost" size="sm" label={`Вернуть убранные (${store.removed.length})`} onClick={() => store.restoreHypotheses()} data-test-id="restore" />}
-          <Button variant="secondary" size="md" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
+          <Button variant="secondary" size="sm" className="vd-ctl" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
         </>}
       >
         <HypothesisTable pendingOnly={scope === 'pending'} />

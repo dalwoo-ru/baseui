@@ -90,15 +90,6 @@ body { margin: 0; }
 .vd-split { display: flex; justify-content: space-between; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 
 /* ---- a hypothesis in a drawer ---- */
-.vd-part { display: flex; flex-direction: column; gap: var(--bui-rel-tight); }
-.vd-facts { display: flex; gap: var(--bui-spacing-8); margin: 0; }
-.vd-facts div { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
-.vd-facts dt { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
-.vd-facts dd { margin: 0; font: var(--bui-font-weight-bold) var(--bui-header-xs) / var(--bui-header-xs--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); }
-.vd-calc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.vd-calc li { display: grid; grid-template-columns: 1fr auto 72px; align-items: baseline; gap: var(--bui-spacing-3); padding-block: var(--bui-spacing-2); border-bottom: 1px solid var(--bui-border-primary); font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); font-variant-numeric: tabular-nums; }
-.vd-calc li i { font-style: normal; color: var(--bui-text-and-icon-secondary); text-align: end; }
-.vd-calc li[data-total] b { font-size: var(--bui-text-base); color: var(--bui-text-and-icon-accent); }
 
 /* ---- the comparison ---- */
 .vd-verdict { margin: 0; font: var(--bui-font-weight-normal) var(--bui-text-xl) / var(--bui-text-xl--line-height) var(--bui-typography-font-family); max-width: 70ch; }
@@ -193,8 +184,6 @@ body { margin: 0; }
 .vd-topic__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { display: flex; align-items: center; gap: var(--bui-spacing-2); }
-.vd-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
-.vd-quotes li { display: flex; flex-direction: column; gap: var(--bui-spacing-1); padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
 
 .vd-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--bui-layout-margin); }
 .vd-login__box { width: 100%; max-width: 420px; }
@@ -203,9 +192,6 @@ body { margin: 0; }
 .vd-sources li { padding-block: var(--bui-spacing-3); }
 
 @media (max-width: 767px) { .vd-inbox { grid-template-columns: minmax(0, 1fr); } }
-.vd-reqs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
-.vd-reqs li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-3); padding: var(--bui-spacing-4); border-radius: var(--bui-radius-xl); background: var(--bui-background-secondary); }
-.vd-reqs li > div { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { flex-wrap: wrap; }
 
 /* the white islands */
@@ -215,11 +201,8 @@ body { margin: 0; }
 .vd-panel__split { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 .vd-panel__group { display: flex; align-items: center; gap: var(--bui-spacing-3); flex-wrap: wrap; }
 .vd-pad { padding: var(--bui-spacing-6); }
-.vd-panel__body { min-width: 0; padding: var(--bui-spacing-6); overflow: hidden; }
+.vd-panel__body { min-width: 0; padding: var(--bui-spacing-2); overflow: hidden; }   /* a table brings the room of its own cells, so the hover of a row stays inside the island */
 .vd-panel__body--flush { padding: 0; }
-/* a table runs between the edges of the content of its island: its first and last cells have no room of their own */
-.vd-panel__body tr > :first-child { padding-inline-start: 0; }
-.vd-panel__body tr > :last-child { padding-inline-end: 0; }
 .vd-req-act { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
 /* the requests fill the screen under the bar of the page, so the island does not shrink and grow with its content */
 .vd-panel--fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -236,14 +219,10 @@ body { margin: 0; }
 .vd-clip { display: inline-flex; }
 .vd-topic__h { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
 .vd-reqs__meta { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: wrap; }
-.vd-facts--rows { display: flex; flex-direction: column; gap: var(--bui-rel-related); margin: 0; }
-.vd-fact { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
-.vd-fact dt { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
-.vd-fact dd { margin: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
 .vd-logo { display: block; height: 24px; width: auto; }
 
 /* the planning: the hypotheses that wait for a sprint beside the sprints */
-.vd-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: var(--bui-spacing-4); align-items: start; }
+.vd-plan { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--bui-spacing-4); align-items: start; }
 .vd-plan__wait, .vd-plan__sprint { display: flex; flex-direction: column; gap: var(--bui-rel-group); padding: var(--bui-spacing-6); min-width: 0; }
 .vd-plan__sprints { display: flex; flex-direction: column; gap: var(--bui-spacing-4); min-width: 0; }
 .vd-plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); }
@@ -259,3 +238,27 @@ body { margin: 0; }
 
 /* the title of a topic is a step larger than the other headings of the page, and stands level with the buttons beside it */
 .vd-topic__title .vd-topic__h { font-size: var(--bui-header-sm); line-height: var(--bui-header-sm--line-height); }
+
+/* the controls of a bar of a page: one height of 40px for the toggles, the button and the search */
+.vd-ctl.vd-ctl.vd-ctl { --seg-item: 36px; --btn-h: 40px; --fs-height: 40px; }
+/* the name of a hypothesis in a table: two lines at most, then an ellipsis; every row has the height of two lines, so the rows do not change with a name */
+.vd-clamp { display: flex; align-items: center; min-height: 2lh; }
+.vd-clamp > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+/* the requests of a topic: no fill, a divider between */
+.vd-reqs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vd-reqs li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-3); padding-block: var(--bui-spacing-4); }
+.vd-reqs li + li { border-block-start: 1px solid var(--bui-border-primary); }
+.vd-reqs li > div { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
+/* the card of a hypothesis */
+.vd-card { display: flex; flex-direction: column; gap: var(--bui-spacing-6); }
+.vd-card__sec { display: flex; flex-direction: column; gap: var(--bui-spacing-3); }
+.vd-card__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vd-card__list > li { display: flex; flex-direction: column; gap: var(--bui-spacing-1); padding-block: var(--bui-spacing-3); }
+.vd-card__list > li + li { border-block-start: 1px solid var(--bui-border-primary); }
+.vd-card__list > li:first-child { padding-block-start: 0; }
+.vd-card__line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bui-spacing-4); }
+.vd-card__line b { font-weight: var(--bui-font-weight-bold); }
+.vd-card__quotes { min-width: 0; }
+.vd-card__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2); }
+/* the planning */
+.vd-plan__count { margin-inline-start: var(--bui-spacing-2); color: var(--bui-text-and-icon-secondary); font-weight: var(--bui-font-weight-normal); }

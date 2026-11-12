@@ -121,8 +121,9 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await T('request-r30').count()) === 0, `${name}: a skipped request leaves the new ones`);
   await page.getByRole('radio', { name: 'Списком' }).click();
   await page.getByRole('radio', { name: /^Все/ }).click();
+  await T('request-menu-r30').scrollIntoViewIfNeeded();
   await T('request-menu-r30').dispatchEvent('click');
-  await page.getByText('Вернуть в новые', { exact: true }).click();
+  await page.getByText('Вернуть в новые', { exact: true }).dispatchEvent('click');
   await page.waitForTimeout(300);
   await page.getByRole('radio', { name: 'По темам' }).click();
   await page.getByRole('radio', { name: /^Новые/ }).click();
@@ -131,8 +132,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.getByText('Спасибо, всё работает хорошо').count()) >= 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
-  ok((await page.locator('[role=dialog] .vd-quotes li').count()) === 6, `${name}: the requests of the topic are attached to the hypothesis`);
-  ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
+  ok((await page.locator('[role=dialog] .vd-card__quotes li').count()) === 6, `${name}: the requests of the topic are attached to the hypothesis`);
+  ok(/Запросы · 6/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
   // editing is its own flow: the card is read-only, the button opens the dialog
   ok((await T('drawer-edit').count()) === 1 && (await page.locator('[role=dialog] input:not([type=hidden])').count()) === 0, `${name}: the card of a hypothesis is read-only`);
   await T('drawer-edit').click();
@@ -168,7 +169,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('plan-wait').waitFor();
   ok((await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 3, `${name}: the hypotheses that the team does wait for a sprint`);
   await T('plan-add-pdf').click();
-  await page.getByText(/^Спринт 26 · свободно/).click();
+  await page.locator('[role=menuitem], [role=option]').filter({ hasText: 'Спринт 26' }).click();
   await page.waitForTimeout(400);
   ok((await T('plan-sprint-s26').innerText()).includes('Экспорт в PDF') && (await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 2, `${name}: a hypothesis goes into a sprint`);
   await T('plan-menu-pdf').click();

@@ -1,6 +1,6 @@
-import { useState } from '../../../src/react.js';
+import { useState, useEffect, useRef } from '../../../src/react.js';
 import { TokenGroup } from '../../../src/components/TokenGroup.jsx';
-import { NumberInput } from '../../../src/components/NumberInput.jsx';
+import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { LEVEL_OPTIONS, DAY_STEPS, NOT_RATED, days } from './core.js';
 
@@ -17,6 +17,13 @@ export function LevelChips({ title, level, onLevel, ...rest }) {
 }
 
 const MORE = 'more';
+
+/** Something that appears under the field the person is on: it scrolls into view, so the person sees that something came. */
+export function Reveal({ children }) {
+  const ref = useRef(null);
+  useEffect(() => { ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
+  return <div ref={ref}>{children}</div>;
+}
 /**
  * The complexity in days as chips: not rated, 1 to 5, and "More" that opens a field for the exact number. `value` is a number of days or null.
  * A number above five is "More" with the number in the field.
@@ -39,12 +46,14 @@ export function DaysChips({ title, value, onValue, ...rest }) {
         {...rest}
       />
       {more && (
-        <NumberInput
-          label="Сколько дней точно" min={DAY_STEPS.at(-1) + 1} step={1} value={value > 0 ? value : ''}
-          onValueChange={(n) => onValue(n === '' || n == null ? null : n)}
-          validate={(n) => (n == null || n > DAY_STEPS.at(-1) ? null : `Больше ${DAY_STEPS.at(-1)} дней`)}
-          data-test-id="add-days-exact"
-        />
+        <Reveal>
+          <TextInput
+            label="Сколько дней" labelPlacement="none" placeholder="Сколько дней" inputMode="numeric"
+            value={value > 0 ? String(value) : ''}
+            onChange={(e) => { const n = Number(e.target.value.replace(',', '.')); onValue(Number.isFinite(n) && n > 0 ? n : null); }}
+            data-test-id="add-days-exact"
+          />
+        </Reveal>
       )}
     </Stack>
   );

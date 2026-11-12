@@ -131,7 +131,7 @@ function RequestsList({ data, actions }) {
     { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 120), renderCell: (r) => <RequestAction r={r} actions={actions} compact /> },
   ];
   const columns = mobile ? all.filter((c) => c.key === 'text' || c.key === 'act') : all;
-  return <Table caption="Запросы" data={data} columns={columns} framed={false} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" emptyState="Запросов нет" data-test-id="list" />;
+  return <Table caption="Запросы" data={data} columns={columns} framed={false} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" density="spacious" emptyState="Запросов нет" data-test-id="list" />;
 }
 
 /** Where the requests come from: each source can be turned on or off. Only the owner of the team changes them. */
@@ -173,12 +173,12 @@ export function Requests() {
   const bar = {
     start: (
       <>
-        <SegmentedControl label="Вид" showLabel={false} size="lg" value={view} onValueChange={(v) => { setView(v); setQuery(''); }} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
-        <SegmentedControl label="Какие" showLabel={false} size="lg" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
-        <Button variant="secondary" size="md" look="toggle" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
+        <SegmentedControl label="Вид" showLabel={false} size="sm" className="vd-ctl" value={view} onValueChange={(v) => { setView(v); setQuery(''); }} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
+        <SegmentedControl label="Какие" showLabel={false} size="sm" className="vd-ctl" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
+        <Button variant="secondary" size="sm" look="toggle" className="vd-ctl" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </>
     ),
-    end: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" textSize={14} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
+    end: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" textSize={14} className="vd-ctl" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
   };
   return (
     <div className="vd-wrap vd-page vd-page--fill">

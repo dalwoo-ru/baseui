@@ -17,13 +17,13 @@ const period = (sp) => {
 };
 const free = (sp) => sp.capacity - sp.load;
 
-/** The menu of a hypothesis: which sprint it goes to (or goes back to), the days that are free in each shown. */
+/** The menu of a hypothesis: the sprints it can go to, with the free days of each in grey; in a sprint, "Move" is named and "Take out" stands apart under a divider. */
 function PlanMenu({ h, current }) {
   const store = useStore();
-  const options = [
-    ...store.sprints.filter((sp) => sp.id !== current).map((sp) => ({ value: `s:${sp.id}`, label: `${sp.name} · свободно ${days(Math.max(0, free(sp)))}` })),
-    ...(current ? [{ type: 'group', label: 'Убрать' }, { value: 'out', label: 'Убрать из спринта', icon: <Icon name="XClose" size={20} /> }] : []),
-  ];
+  const sprints = store.sprints.filter((sp) => sp.id !== current).map((sp) => ({ value: `s:${sp.id}`, label: sp.name, details: `свободно ${days(Math.max(0, free(sp)))}` }));
+  const options = current
+    ? [{ type: 'group', label: 'Переместить в спринт' }, ...sprints, { type: 'divider' }, { value: 'out', label: 'Убрать из спринта' }]
+    : sprints;
   const pick = (v) => (v === 'out' ? store.unplan(h.id) : store.plan(h.id, v.slice(2)));
   const label = current ? 'Ещё про гипотезу в спринте' : 'В спринт';
   return (
@@ -31,7 +31,7 @@ function PlanMenu({ h, current }) {
       label={label} size="sm" selectable={false} options={options} onValueChange={pick}
       trigger={current
         ? <IconButton variant="ghost" size="sm" label={label} icon={<Icon name="DotsHorizontal" size={20} />} data-test-id={`plan-menu-${h.id}`} />
-        : <Button variant="secondary" size="sm" label="В спринт" icon={<Icon name="Plus" size={20} />} data-test-id={`plan-add-${h.id}`} />}
+        : <Button variant="secondary" size="sm" label="В спринт" endContent={<Icon name="ChevronDown" size={20} />} data-test-id={`plan-add-${h.id}`} />}
     />
   );
 }
@@ -82,8 +82,7 @@ export function Planning() {
           <div className="vd-plan__sprints">{store.sprints.map((sp) => <Sprint key={sp.id} sp={sp} />)}</div>
           <section className="vd-island vd-plan__wait" data-test-id="plan-wait" aria-label="Ждут спринта">
             <header className="vd-plan__head">
-              <h2 className="vd-h3">Ждут спринта</h2>
-              {waiting.length > 0 && <Badge size="sm" variant="accent" type="counter" label={waiting.length} />}
+              <h2 className="vd-h3">Ждут спринта{waiting.length > 0 && <span className="vd-plan__count">{waiting.length}</span>}</h2>
             </header>
             {waiting.length === 0
               ? <Status status="success" title="Всё, что делаем, уже в спринтах" />
