@@ -15,6 +15,7 @@ import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { TOPICS, OTHER, plural, groupRequests } from './core.js';
 import { LinkDialog } from './link-dialog.jsx';
+import { Emoji } from './emoji.jsx';
 import { Panel } from './panel.jsx';
 
 export const agoText = (n) => (n === 0 ? 'сегодня' : n === 1 ? 'вчера' : `${plural(n, 'день', 'дня', 'дней')} назад`);
@@ -86,7 +87,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
     <section className="vd-topic" data-test-id={`topic-${group.id}`} aria-label={group.title}>
       <header className="vd-topic__head">
         <div className="vd-topic__title">
-          {!inDrawer && <h2 className="vd-h3 vd-topic__h">{group.title}{isHyp && <Clip />}</h2>}
+          {!inDrawer && <h2 className="vd-h3 vd-topic__h"><span><Emoji value={group.emoji} />{group.title}</span>{isHyp && <Clip />}</h2>}
         </div>
         {(isHyp || todo) && (
           <div className="vd-topic__act">
@@ -118,9 +119,9 @@ function RequestsList({ data, actions }) {
   const mobile = useMedia('(max-width: 767px)');
   const topicOf = (r) => {
     const hyp = r.hypothesis && store.byId(r.hypothesis);
-    if (hyp) return <span className="vd-topic__h">{hyp.name}<Clip /></span>;
+    if (hyp) return <span className="vd-topic__h"><span><Emoji value={hyp.emoji} />{hyp.name}</span><Clip /></span>;
     if (r.dismissed) return 'Пропущено';
-    return r.topic.id === 'other' ? 'Без темы' : r.topic.title;
+    return r.topic.id === 'other' ? 'Без темы' : <><Emoji value={r.topic.emoji} />{r.topic.title}</>;
   };
   const topicKey = (r) => (r.hypothesis && store.byId(r.hypothesis)?.name) || (r.dismissed ? 'я' : r.topic.title);
   const all = [
@@ -165,7 +166,7 @@ export function Requests() {
   const pool = (scope === 'new' ? store.requests.filter((r) => !handled(r)) : store.requests);
   const newCount = store.requests.filter((r) => !handled(r)).length;
   // in the topics the search looks at the titles of the topics, in the list at the requests: their text, source and topic
-  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null).filter((g) => !query.trim() || found(g.title));
+  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null, (id) => store.byId(id)?.emoji || '').filter((g) => !query.trim() || found(g.title));
   const shown = view === 'list' ? pool.filter((r) => !query.trim() || found(r.text) || found(r.source) || found(r.topic.title)) : pool;
   const selected = groups.find((g) => g.id === picked) || (mobile ? null : groups[0]) || null;
   // a group that is gone from the list is not picked any more, so it does not open again when it comes back
@@ -197,7 +198,7 @@ export function Requests() {
                 <ListItem
                   key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
                   details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}{g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}</span>}
-                >{g.title}</ListItem>
+                ><Emoji value={g.emoji} />{g.title}</ListItem>
               ))}
             </List>
             {!mobile && selected && <div className="vd-island vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}
@@ -205,7 +206,7 @@ export function Requests() {
         )}
       </Panel>
       {mobile && view === 'topics' && selected && (
-        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={<span className="vd-topic__h">{selected.title}{selected.kind === 'hypothesis' && <Clip />}</span>}>
+        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={<span className="vd-topic__h"><span><Emoji value={selected.emoji} />{selected.title}</span>{selected.kind === 'hypothesis' && <Clip />}</span>}>
           <TopicDetail group={selected} actions={actions} inDrawer />
         </Drawer>
       )}

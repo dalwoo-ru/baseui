@@ -81,24 +81,24 @@ export { dateRu };
 
 /** The topics the AI knows: a title for a suggestion, a category, the words that give a request away, and the hypothesis it belongs to when the team has one. */
 export const TOPICS = [
-  { id: 'autosave', hypothesis: 'autosave', category: 'Надёжность', title: 'Потеря текста при сбое или закрытой вкладке', words: ['пропал', 'потерял', 'не сохранил', 'автосохран', 'сохранялся сам', 'сохранялось само', 'сохраняйте', 'на лету', 'сбой', 'сохранить вручную'] },
-  { id: 'pdf', hypothesis: 'pdf', category: 'Экспорт', title: 'Скачивание документа в PDF', words: ['pdf', 'выгрузк', 'скачать документ', 'печатать'] },
-  { id: 'history', hypothesis: 'history', category: 'Версии', title: 'История изменений и возврат к версии', words: ['истори', 'старой версии', 'прошлой версии', 'откатить', 'что было в документе', 'удалил'] },
-  { id: 'templates', hypothesis: 'templates', category: 'Старт', title: 'Готовые шаблоны документов', words: ['шаблон', 'заготовк', 'пустого листа'] },
-  { id: 'collab', hypothesis: 'collab', category: 'Команда', title: 'Совместное редактирование в реальном времени', words: ['совместн', 'одновременно', 'курсор коллеги', 'писать вдвоём'] },
-  { id: 'hints', hypothesis: 'hints', category: 'Обучение', title: 'Подсказки в интерфейсе для новичков', words: ['подсказк', 'непонятно', 'не понял', 'без обучения'] },
-  { id: 'sharing', hypothesis: 'sharing', category: 'Доступ', title: 'Доступ к документу по ссылке', words: ['по ссылке', 'поделиться', 'доступ для гостей', 'открыть доступ', 'для гостей', 'просмотр по ссылке', 'ссылку на документ', 'ссылка для чтения'] },
-  { id: 'dark', hypothesis: 'dark', category: 'Оформление', title: 'Тёмная тема', words: ['тёмн', 'темн', 'ночью', 'глаза устают'] },
-  { id: 'comments', hypothesis: 'comments', category: 'Команда', title: 'Комментарии к фрагменту текста', words: ['к фрагменту', 'выделенному тексту', 'комментировать', 'оставить комментарий', 'заметку на полях', 'комментарий к абзацу'] },
-  { id: 'tables', hypothesis: 'tables', category: 'Редактор', title: 'Таблицы с формулами', words: ['формул', 'сумма в ячейке', 'ячейк', 'сумму'] },
-  { id: 'offline', hypothesis: 'offline', category: 'Надёжность', title: 'Работа без интернета', words: ['без интернета', 'офлайн', 'без сети', 'в самолёте'] },
-  { id: 'api', hypothesis: 'api', category: 'Интеграции', title: 'Публичный API и вебхуки', words: ['api', 'вебхук', 'своими скриптами'] },
-  { id: 'notifications', hypothesis: null, category: 'Команда', title: 'Уведомления о комментариях и ответах', words: ['уведомлен', 'письмо, когда', 'упоминают', 'ответил'] },
-  { id: 'import', hypothesis: null, category: 'Интеграции', title: 'Импорт документов из Word и Google Docs', words: ['импорт', 'docx', 'word', 'google docs'] },
-  { id: 'mobile', hypothesis: null, category: 'Платформы', title: 'Работа с документами на телефоне', words: ['мобильн', 'с телефона', 'приложени'] },
-  { id: 'search', hypothesis: null, category: 'Навигация', title: 'Поиск по тексту документов', words: ['поиск', 'найти нужный документ'] },
+  { id: 'autosave', hypothesis: 'autosave', emoji: '💾', category: 'Надёжность', title: 'Потеря текста при сбое или закрытой вкладке', words: ['пропал', 'потерял', 'не сохранил', 'автосохран', 'сохранялся сам', 'сохранялось само', 'сохраняйте', 'на лету', 'сбой', 'сохранить вручную'] },
+  { id: 'pdf', hypothesis: 'pdf', emoji: '📄', category: 'Экспорт', title: 'Скачивание документа в PDF', words: ['pdf', 'выгрузк', 'скачать документ', 'печатать'] },
+  { id: 'history', hypothesis: 'history', emoji: '🕘', category: 'Версии', title: 'История изменений и возврат к версии', words: ['истори', 'старой версии', 'прошлой версии', 'откатить', 'что было в документе', 'удалил'] },
+  { id: 'templates', hypothesis: 'templates', emoji: '🧩', category: 'Старт', title: 'Готовые шаблоны документов', words: ['шаблон', 'заготовк', 'пустого листа'] },
+  { id: 'collab', hypothesis: 'collab', emoji: '👥', category: 'Команда', title: 'Совместное редактирование в реальном времени', words: ['совместн', 'одновременно', 'курсор коллеги', 'писать вдвоём'] },
+  { id: 'hints', hypothesis: 'hints', emoji: '💡', category: 'Обучение', title: 'Подсказки в интерфейсе для новичков', words: ['подсказк', 'непонятно', 'не понял', 'без обучения'] },
+  { id: 'sharing', hypothesis: 'sharing', emoji: '🔗', category: 'Доступ', title: 'Доступ к документу по ссылке', words: ['по ссылке', 'поделиться', 'доступ для гостей', 'открыть доступ', 'для гостей', 'просмотр по ссылке', 'ссылку на документ', 'ссылка для чтения'] },
+  { id: 'dark', hypothesis: 'dark', emoji: '🌙', category: 'Оформление', title: 'Тёмная тема', words: ['тёмн', 'темн', 'ночью', 'глаза устают'] },
+  { id: 'comments', hypothesis: 'comments', emoji: '💬', category: 'Команда', title: 'Комментарии к фрагменту текста', words: ['к фрагменту', 'выделенному тексту', 'комментировать', 'оставить комментарий', 'заметку на полях', 'комментарий к абзацу'] },
+  { id: 'tables', hypothesis: 'tables', emoji: '🧮', category: 'Редактор', title: 'Таблицы с формулами', words: ['формул', 'сумма в ячейке', 'ячейк', 'сумму'] },
+  { id: 'offline', hypothesis: 'offline', emoji: '📴', category: 'Надёжность', title: 'Работа без интернета', words: ['без интернета', 'офлайн', 'без сети', 'в самолёте'] },
+  { id: 'api', hypothesis: 'api', emoji: '🔌', category: 'Интеграции', title: 'Публичный API и вебхуки', words: ['api', 'вебхук', 'своими скриптами'] },
+  { id: 'notifications', hypothesis: null, emoji: '🔔', category: 'Команда', title: 'Уведомления о комментариях и ответах', words: ['уведомлен', 'письмо, когда', 'упоминают', 'ответил'] },
+  { id: 'import', hypothesis: null, emoji: '📥', category: 'Интеграции', title: 'Импорт документов из Word и Google Docs', words: ['импорт', 'docx', 'word', 'google docs'] },
+  { id: 'mobile', hypothesis: null, emoji: '📱', category: 'Платформы', title: 'Работа с документами на телефоне', words: ['мобильн', 'с телефона', 'приложени'] },
+  { id: 'search', hypothesis: null, emoji: '🔍', category: 'Навигация', title: 'Поиск по тексту документов', words: ['поиск', 'найти нужный документ'] },
 ];
-export const OTHER = { id: 'other', hypothesis: null, category: 'Прочее', title: 'Без темы', words: [] };
+export const OTHER = { id: 'other', emoji: '', hypothesis: null, category: 'Прочее', title: 'Без темы', words: [] };
 
 /** The topic of a text and how sure the AI is: two words or more is high, one is medium, none is "other". */
 export function categorize(text) {
@@ -133,7 +133,7 @@ export function suggestions(requests, linked, topicOf = (r) => categorize(r.text
  * The groups with new requests come first, the most new first; the group without a topic is the last.
  * { id, kind: 'hypothesis' | 'topic', topic, title, fit, all, open }
  */
-export function groupRequests(requests, hypothesisName) {
+export function groupRequests(requests, hypothesisName, hypothesisEmoji = (_id) => '') {
   const handled = (r) => !!(r.hypothesis || r.dismissed);
   const attachedTo = new Set(requests.filter((r) => r.hypothesis && hypothesisName(r.hypothesis)).map((r) => r.hypothesis));
   const keyOf = (r) => {
@@ -151,7 +151,7 @@ export function groupRequests(requests, hypothesisName) {
     .map(({ id, requests: all }) => {
       const hyp = id.startsWith('h-') ? id.slice(2) : null;
       const topic = all[0].topic;
-      return { id, kind: hyp ? 'hypothesis' : 'topic', topic, title: hyp ? hypothesisName(hyp) : topic.title, fit: hyp || topic.hypothesis || null, all, open: all.filter((r) => !handled(r)) };
+      return { id, kind: hyp ? 'hypothesis' : 'topic', emoji: (hyp ? hypothesisEmoji(hyp) : topic.emoji) || '', topic, title: hyp ? hypothesisName(hyp) : topic.title, fit: hyp || topic.hypothesis || null, all, open: all.filter((r) => !handled(r)) };
     })
     .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || Number(b.open.length > 0) - Number(a.open.length > 0) || b.open.length - a.open.length || b.all.length - a.all.length);
 }
@@ -167,3 +167,6 @@ export const VERDICTS = {
 };
 export const VERDICT_OPTIONS = Object.entries(VERDICTS).map(([value, v]) => ({ value, label: v.label }));
 export const PENDING = 'Ждёт решения';
+
+/** The emoji to choose from for a topic or a hypothesis. */
+export const EMOJIS = ['💡', '🎯', '🚀', '⚡', '🔥', '✨', '🧩', '🧪', '🛠️', '🔧', '⚙️', '🔌', '📄', '📝', '📋', '📊', '📈', '📥', '📤', '📎', '🔗', '🔍', '🔔', '💬', '👥', '👤', '🔒', '🔑', '💾', '🕘', '📅', '🧮', '🌙', '☀️', '🎨', '🖼️', '📱', '💻', '🌐', '📴', '✅', '⚠️', '❤️', '⭐', '🏷️', '🧭', '🎁', '🤝'];

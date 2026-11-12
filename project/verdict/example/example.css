@@ -262,3 +262,11 @@ body { margin: 0; }
 .vd-card__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2); }
 /* the planning */
 .vd-plan__count { margin-inline-start: var(--bui-spacing-2); color: var(--bui-text-and-icon-secondary); font-weight: var(--bui-font-weight-normal); }
+
+/* the emoji of a topic or a hypothesis, and its choice */
+.vd-emoji { display: inline-block; margin-inline-end: var(--bui-spacing-2); font-style: normal; font-weight: var(--bui-font-weight-normal); }
+.vd-emoji__current { font-size: var(--bui-header-xs); line-height: 1; }
+.vd-emoji__panel { padding: var(--bui-spacing-2); }
+.vd-emoji__grid { display: grid; grid-template-columns: repeat(8, 40px); gap: var(--bui-spacing-1); }
+.vd-namerow { display: flex; align-items: flex-start; gap: var(--bui-spacing-2); }
+.vd-namerow > :last-child { flex: 1; min-width: 0; }

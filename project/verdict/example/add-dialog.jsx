@@ -8,8 +8,9 @@ import { Stack } from '../../../src/components/Layout.jsx';
 import { useStore } from './store.jsx';
 import { confidenceLevel, similarTo } from './core.js';
 import { LevelChips, DaysChips, Reveal } from './level-chips.jsx';
+import { EmojiPicker } from './emoji.jsx';
 
-export const EMPTY = { name: '', what: '', days: null, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
+export const EMPTY = { emoji: null, name: '', what: '', days: null, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
 /** The fields of a new hypothesis: the name (filled from the requests when it comes from them), the value, the confidence and the complexity, each with a reason if the team wants to give one. */
 export function NewHypothesisFields({ v, set, selfId }) {
@@ -20,7 +21,10 @@ export function NewHypothesisFields({ v, set, selfId }) {
   return (
     <>
       <Stack relation="related">
-        <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
+        <div className="vd-namerow">
+          <EmojiPicker value={v.emoji} onChange={(e) => set({ emoji: e })} data-test-id="add-emoji" />
+          <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
+        </div>
         {note('Описание', 'what', 'add-what')}
       </Stack>
       <Stack relation="related">
@@ -41,7 +45,7 @@ export function NewHypothesisFields({ v, set, selfId }) {
 
 /** What a new hypothesis is saved with. */
 export const toHypothesis = (v) => ({
-  name: v.name.trim(), what: v.what.trim(), days: v.days > 0 ? Number(v.days) : null,
+  emoji: v.emoji || null, name: v.name.trim(), what: v.what.trim(), days: v.days > 0 ? Number(v.days) : null,
   value: v.value, confidence: v.confidence, why: v.why.trim(), sure: v.sure.trim(), daysWhy: v.daysWhy.trim(),
 });
 

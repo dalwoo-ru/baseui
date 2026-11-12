@@ -8,6 +8,7 @@ import { Stack } from '../../../src/components/Layout.jsx';
 import { useStore } from './store.jsx';
 import { plural } from './core.js';
 import { EMPTY, NewHypothesisFields, toHypothesis } from './add-dialog.jsx';
+import { withEmoji } from './emoji.jsx';
 
 const MODES = [{ value: 'create', label: 'Новая' }, { value: 'attach', label: 'Существующая' }];
 
@@ -20,9 +21,9 @@ export function LinkDialog({ requests, topic, name, onClose, onDone }) {
   const fit = topic?.hypothesis && store.byId(topic.hypothesis) ? topic.hypothesis : null;
   const [mode, setMode] = useState(fit ? 'attach' : 'create');
   const [hid, setHid] = useState(fit || store.hyps[0]?.id);
-  const [v, setV] = useState({ ...EMPTY, name });
+  const [v, setV] = useState({ ...EMPTY, name, emoji: topic?.emoji || null });
   const set = (c) => setV((x) => ({ ...x, ...c }));
-  const options = [...store.hyps].sort((a, b) => Number(b.id === fit) - Number(a.id === fit)).map((h) => ({ value: h.id, label: h.name, details: h.id === fit ? 'Подходит по теме' : undefined }));
+  const options = [...store.hyps].sort((a, b) => Number(b.id === fit) - Number(a.id === fit)).map((h) => ({ value: h.id, label: withEmoji(h.emoji, h.name), details: h.id === fit ? 'Подходит по теме' : undefined }));
   const ids = requests.map((r) => r.id);
   const submit = () => {
     if (mode === 'attach') {

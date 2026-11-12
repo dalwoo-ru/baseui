@@ -10,6 +10,7 @@ import { confidenceName, valueName, daysName, dateRu, VERDICTS, PENDING } from '
 import { agoText } from './requests.jsx';
 import { EditDialog } from './edit-dialog.jsx';
 import { DecisionDialog } from './decision-dialog.jsx';
+import { Emoji } from './emoji.jsx';
 
 const Section = ({ title, children }) => (
   <section className="vd-card__sec">
@@ -49,7 +50,7 @@ export function HypothesisDrawer({ id }) {
       open
       onOpenChange={(o) => !o && close()}
       side={mobile ? 'bottom' : 'right'}
-      title={h.name}
+      title={<><Emoji value={h.emoji} />{h.name}</>}
       subtitle={`${h.by && store.authorOf(h.by) ? `Добавил ${store.authorOf(h.by).name}` : h.kind}${h.at ? `, ${dateRu(h.at)}` : ''}`}
       primaryAction={<Button variant="primary" label={h.verdict ? 'Изменить решение' : 'Принять решение'} icon={<Icon name="Flag01" size={20} />} onClick={() => setDeciding(true)} data-test-id="drawer-decide" />}
       secondaryAction={<Button variant="secondary" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" />}

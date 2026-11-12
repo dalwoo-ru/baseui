@@ -78,8 +78,11 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok(await page.getByText('Назовите гипотезу').count() > 0, `${name}: an empty name is not added`);
   await T('add-name').fill('Экспорт в Word');
   ok(await page.getByText(/Похоже на «Экспорт в PDF»/).count() > 0, `${name}: a similar name is pointed out`);
+  await T('add-emoji').click();
+  await page.getByRole('button', { name: '🚀' }).click();
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(500);
+  ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('🚀'), `${name}: the emoji that was chosen stands before the name`);
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 5, `${name}: the new hypothesis waits for a decision`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 

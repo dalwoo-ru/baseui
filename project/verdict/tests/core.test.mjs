@@ -1,6 +1,7 @@
 // The model of the product (example/core.js): the score, the unrated state, the topics of the requests, their groups and the decisions about a hypothesis.
 import { describe, expect, test } from 'vitest';
 import { scoreAll, rank, days, daysOf, daysName, UNRATED, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions, groupRequests, VERDICTS, VERDICT_OPTIONS } from '../example/core.js';
+import { EMOJIS, TOPICS } from '../example/core.js';
 import { HYPOTHESES, REQUESTS, VERDICTS_SEED, SPRINTS, PLAN_SEED, ACTIVITY_SEED, USERS } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
@@ -144,5 +145,13 @@ describe('the complexity that is not rated', () => {
     expect(daysName(3)).toBe('3 дня');
     const s = scoreAll([h], DEFAULTS).x;
     expect(s.perDay).toBeCloseTo(s.benefit / UNRATED.days);
+  });
+});
+
+describe('the emoji of the hypotheses and of the topics', () => {
+  test('every hypothesis and every topic has one from the list, apart from the topic without a topic', () => {
+    for (const h of HYPOTHESES) expect(EMOJIS).toContain(h.emoji);
+    for (const t of TOPICS) expect(EMOJIS).toContain(t.emoji);
+    for (const t of TOPICS.filter((x) => x.hypothesis)) expect(t.emoji).toBe(HYPOTHESES.find((h) => h.id === t.hypothesis).emoji);
   });
 });

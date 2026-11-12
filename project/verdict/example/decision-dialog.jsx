@@ -7,6 +7,7 @@ import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { useStore } from './store.jsx';
+import { withEmoji } from './emoji.jsx';
 import { VERDICT_OPTIONS } from './core.js';
 
 /** What the team decides about a hypothesis: do it, do not, wait for more signals, put it off; with the reason, if there is one. */
@@ -23,7 +24,7 @@ export function DecisionDialog({ h, onClose }) {
   };
   return (
     <Dialog
-      open onOpenChange={(o) => !o && onClose()} title="Решение" subtitle={h.name}
+      open onOpenChange={(o) => !o && onClose()} title="Решение" subtitle={withEmoji(h.emoji, h.name)}
       primaryAction={<Button variant="primary" type="submit" form="vd-decide" label="Записать" disabled={!decision} data-test-id="decision-save" />}
       secondaryAction={h.verdict ? <Button variant="secondary" label="Снять решение" onClick={() => { store.clearDecision(h.id); onClose(); }} data-test-id="decision-clear" /> : undefined}
     >

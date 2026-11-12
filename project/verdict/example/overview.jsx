@@ -1,7 +1,7 @@
 import { useState } from '../../../src/react.js';
 import { Button } from '../../../src/components/Button.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
-import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
+import { Table, pixel } from '../../../src/components/Table.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
@@ -10,6 +10,7 @@ import { useStore } from './store.jsx';
 import { confidenceName, valueName, isUnrated, NOT_RATED, days, num, VERDICTS, PENDING } from './core.js';
 import { AddDialog } from './add-dialog.jsx';
 import { Panel } from './panel.jsx';
+import { Emoji } from './emoji.jsx';
 
 
 /** The hypotheses as a table: a row each, the facts and the score as columns, the checkbox puts a row in the plan. */
@@ -19,14 +20,14 @@ function HypothesisTable({ pendingOnly }) {
   const data = store.hyps.filter((h) => !pendingOnly || !h.verdict).map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
-    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(4, { minWidth: 160 }), renderCell: (h) => <span className="vd-clamp vd-row__name"><span>{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span></span> },
-    { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
+    { key: 'name', header: 'Гипотеза', sortable: true, renderCell: (h) => <span className="vd-clamp vd-row__name"><span><span><Emoji value={h.emoji} />{h.name}</span>{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span></span> },
+    { key: 'requests', header: 'Запросы', sortable: true, align: 'end', width: pixel(100), sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
     { key: 'days', header: 'Сложность', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => (h.days > 0 ? days(h.days) : <span className="vd-dim">{NOT_RATED}</span>) },
-    { key: 'value', header: 'Ценность', sortable: true, align: 'end', sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
-    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', sortValue: (h) => h.confidence ?? 0, renderCell: (h) => (h.confidence == null ? <span className="vd-dim">{confidenceName(null)}</span> : confidenceName(h.confidence)) },
-    { key: 'by', header: 'Добавил', sortable: true, sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
-    { key: 'decision', header: 'Решение', sortable: true, sortValue: (h) => (h.verdict ? VERDICTS[h.verdict.decision].label : ''), width: pixel(mobile ? 120 : 220), renderCell: (h) => (h.verdict ? <Badge size="sm" variant={VERDICTS[h.verdict.decision].badge} label={VERDICTS[h.verdict.decision].label} /> : <span className="vd-dim">{PENDING}</span>) },
-    { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
+    { key: 'value', header: 'Ценность', sortable: true, align: 'end', width: pixel(130), sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
+    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', width: pixel(150), sortValue: (h) => h.confidence ?? 0, renderCell: (h) => (h.confidence == null ? <span className="vd-dim">{confidenceName(null)}</span> : confidenceName(h.confidence)) },
+    { key: 'by', header: 'Добавил', sortable: true, width: pixel(110), sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
+    { key: 'decision', header: 'Решение', sortable: true, sortValue: (h) => (h.verdict ? VERDICTS[h.verdict.decision].label : ''), width: pixel(mobile ? 120 : 190), renderCell: (h) => (h.verdict ? <Badge size="sm" variant={VERDICTS[h.verdict.decision].badge} label={VERDICTS[h.verdict.decision].label} /> : <span className="vd-dim">{PENDING}</span>) },
+    { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 150), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
   const columns = mobile ? all.filter((c) => ['name', 'decision', 'perDay'].includes(c.key)) : all;
   return (
