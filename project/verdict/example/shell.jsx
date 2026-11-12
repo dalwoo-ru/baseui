@@ -15,9 +15,7 @@ import { useStore } from './store.jsx';
 
 const NAV = [
   { path: '/requests', label: 'Запросы', match: (p) => p.startsWith('/requests') },
-  { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') || p === '/decide' },
-  { path: '/work', label: 'В работе', match: (p) => p === '/work' },
-  { path: '/decisions', label: 'Решения', match: (p) => p.startsWith('/decisions') },
+  { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
 ];
 
 /** The top bar: the name, the places of the product, and the settings of the example. */
@@ -26,7 +24,7 @@ export function Header({ path }) {
   const mobile = useMedia('(max-width: 767px)');
   const { toast } = useToast();
   const [reset, setReset] = useState(false);
-  const counts = { '/decisions': store.decisions.length };
+  const counts = { '/': store.hyps.filter((h) => !h.verdict).length };
   return (
     <header className="vd-top">
       <div className="vd-wrap vd-top__in">

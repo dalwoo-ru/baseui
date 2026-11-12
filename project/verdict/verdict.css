@@ -1,5 +1,4 @@
 /* The theme of the project: no color for now, so that nothing distracts from the decision. The brand and the accent are the text color turned into a fill: black on the light theme, white on the dark one. It answers only to the pages that load this file. */
-@import url("components/components.css");
 :root:not([data-theme="dark"]), [data-theme="light"], [data-theme="dark"] {
   --bui-background-accent: var(--bui-text-and-icon-primary);
   --bui-background-accent-hover: color-mix(in srgb, var(--bui-text-and-icon-primary) 82%, var(--bui-background-primary));

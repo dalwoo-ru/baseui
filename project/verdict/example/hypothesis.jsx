@@ -1,14 +1,16 @@
 import { useState } from '../../../src/react.js';
 import { Drawer } from '../../../src/components/Drawer.jsx';
 import { Button } from '../../../src/components/Button.jsx';
+import { Badge } from '../../../src/components/Badge.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { DEFAULTS, confidenceName, valueName, days, num, dateRu } from './core.js';
+import { DEFAULTS, confidenceName, valueName, days, num, dateRu, VERDICTS, PENDING } from './core.js';
 import { agoText } from './requests.jsx';
 import { EditDialog } from './edit-dialog.jsx';
+import { DecisionDialog } from './decision-dialog.jsx';
 
 const Part = ({ title, children }) => (
   <section className="vd-part">
@@ -30,6 +32,7 @@ export function HypothesisDrawer({ id }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
   const [editing, setEditing] = useState(false);
+  const [deciding, setDeciding] = useState(false);
   const h = store.byId(id);
   // back to the page the card was opened from (the list, the planning, the requests); a card opened by its link goes to the list
   const close = () => (history.length > 1 ? history.back() : go('/'));
@@ -41,7 +44,6 @@ export function HypothesisDrawer({ id }) {
     );
   }
   const s = store.scores[h.id];
-  const inPlan = store.plan.includes(h.id);
   const w = DEFAULTS.demandWeight / 100;
   const linked = store.linkedTo(h.id);
   return (
@@ -51,11 +53,20 @@ export function HypothesisDrawer({ id }) {
       side={mobile ? 'bottom' : 'right'}
       title={h.name}
       subtitle={`${h.by && store.authorOf(h.by) ? `Добавил ${store.authorOf(h.by).name}` : h.kind}${h.at ? `, ${dateRu(h.at)}` : ''}`}
-      primaryAction={<Button variant={inPlan ? 'secondary' : 'primary'} label={inPlan ? 'Убрать из плана' : 'В план'} icon={<Icon name={inPlan ? 'Minus' : 'Plus'} size={20} />} onClick={() => store.togglePlan(h.id)} data-test-id="drawer-plan" />}
+      primaryAction={<Button variant="primary" label={h.verdict ? 'Изменить решение' : 'Принять решение'} icon={<Icon name="Flag01" size={20} />} onClick={() => setDeciding(true)} data-test-id="drawer-decide" />}
       secondaryAction={<Button variant="secondary" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" />}
     >
       <Stack relation="group">
         {h.what && <p className="vd-text">{h.what}</p>}
+        <Part title="Решение">
+          {h.verdict ? (
+            <div className="vd-fact">
+              <Badge size="sm" variant={VERDICTS[h.verdict.decision].badge} label={VERDICTS[h.verdict.decision].label} />
+              {h.verdict.note && <p className="vd-text" data-user-content>{h.verdict.note}</p>}
+              <span className="vd-dim">{store.authorOf(h.verdict.by)?.name || 'Команда'}, {dateRu(h.verdict.at)}</span>
+            </div>
+          ) : <p className="vd-dim">{PENDING}</p>}
+        </Part>
         <Part title="Оценки">
           <dl className="vd-facts vd-facts--rows">
             <Fact label="Ценность для пользователя" value={valueName(h.value)} why={h.why} />
@@ -81,6 +92,7 @@ export function HypothesisDrawer({ id }) {
         </Part>
         {h.risk && <Part title="Главный риск"><p className="vd-text">{h.risk}</p></Part>}
       </Stack>
+      {deciding && <DecisionDialog h={h} onClose={() => setDeciding(false)} />}
       {editing && <EditDialog h={h} onClose={() => setEditing(false)} onRemoved={close} />}
     </Drawer>
   );

@@ -53,8 +53,10 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/`);
   await page.waitForSelector('[data-test-id=list]');
 
-  // 1. look at and compare: the list with the numbers, the map, one hypothesis
-  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in the table`);
+  // 1. the hypotheses that wait for a decision, all of them, one hypothesis
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 4, `${name}: four hypotheses wait for a decision`);
+  await page.getByRole('radio', { name: /^Все/ }).click();
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in all`);
   await page.goto(`${base}#/h/collab`);
   await page.waitForSelector('[role=dialog]');
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
@@ -66,12 +68,10 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   const seen = new Set([await first()]);
   for (let i = 0; i < 3; i += 1) { await head.click(); await page.waitForTimeout(150); seen.add(await first()); }
   ok(seen.size >= 2, `${name}: the sort by the score changes on every click`);
-  await page.getByRole('radio', { name: 'Карта' }).click();
-  await page.waitForSelector('.vd-map');
 
   // 1b. add a hypothesis: the name and the cost are enough, the assumptions stay not rated
   await page.goto(`${base}#/`);
-  await page.getByRole('radio', { name: 'Список' }).click();
+  await page.getByRole('radio', { name: /^Ждут/ }).click();
   await T('add-hypothesis').click();
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(300);
@@ -80,7 +80,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok(await page.getByText(/Похоже на «Экспорт в PDF»/).count() > 0, `${name}: a similar name is pointed out`);
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(500);
-  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 7, `${name}: the new hypothesis is in the table`);
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 5, `${name}: the new hypothesis waits for a decision`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
   // 1c. requests: groups with the new ones first, a group of a hypothesis is named like it; one button "to a hypothesis"; a request can be skipped and taken back
@@ -142,38 +142,25 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.reload();
   await page.waitForSelector('[data-test-id=list]');
 
-  // 1d. the period: the label of the plan opens the days, with quick choices of the period
+  // 2. decide about a hypothesis: do it, do not, wait for more signals; the decision is in the card and in the list
+  await page.goto(`${base}#/h/pdf`);
+  await page.waitForSelector('[role=dialog]');
+  await T('drawer-decide').click();
+  await T('decision-save').waitFor();
+  ok(await T('decision-save').isDisabled(), `${name}: a decision cannot be written before one is chosen`);
+  await page.getByRole('button', { name: 'Делаем', exact: true }).click();
+  await T('decision-note').fill('Нужно часто и делается за день');
+  await T('decision-save').click();
+  await page.waitForTimeout(500);
+  ok(/Делаем/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the decision is in the card`);
   await page.goto(`${base}#/`);
-  await page.waitForSelector('[data-test-id=take-best]');
-  await T('period').click();
-  await page.getByText('Спринт', { exact: true }).click();
-  await page.waitForTimeout(200);
-  ok((await T('period-total').inputValue()).includes('10'), `${name}: a quick choice sets the days of the period`);
-  await page.getByText('Неделя', { exact: true }).click();
-  await page.keyboard.press('Escape');
-
-  // 2. choose for the week
-  await page.goto(`${base}#/`);
-  await T('take-best').click();
-  await page.waitForTimeout(300);
-  ok(/из 5/.test(await T('plan-bar').innerText()) && !/0 из/.test(await T('plan-bar').innerText()), `${name}: the plan takes days of the week`);
-
-  // 3. record the decision
-  await page.goto(`${base}#/decide`);
-  await page.getByRole('button', { name: /Зафиксировать решение/ }).last().click();
-  await page.waitForTimeout(300);
-  ok(page.url().endsWith('#/decide'), `${name}: an empty decision is not saved`);
-  await T('rationale').fill('Экспорт в PDF и подсказки дают больше пользы в день и вместе помещаются в три дня недели');
-  await T('metric').fill('Доля экспортов за неделю и снижение обращений за помощью');
-  await page.getByRole('button', { name: /Зафиксировать решение/ }).last().click();
-  await page.waitForURL(/#\/work/);
-  await page.waitForSelector('[data-test-id=work]');
-  ok((await page.locator('[data-test-id=work] tbody tr').count()) === 4, `${name}: the hypotheses of the new decision are in work beside the ones of the decision that is being carried out`);
-  await page.goto(`${base}#/decisions`);
-  await page.waitForSelector('[data-test-id=decisions]');
-  ok((await page.locator('[data-test-id=decisions] tbody tr').count()) === 3, `${name}: the decision is in the log`);
+  await page.waitForSelector('[data-test-id=list]');
+  await page.getByRole('radio', { name: /^Ждут/ }).click();
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 3, `${name}: a hypothesis that is decided leaves the ones that wait`);
+  await page.getByRole('radio', { name: /^Все/ }).click();
+  ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в PDF' }).innerText()).includes('Делаем'), `${name}: the list of all shows the decision`);
   await page.close();
 }
 await browser.close();
-console.log(fails.length ? fails.map((f) => `✗ ${f}`).join('\n') : 'Flow: the three scenarios work on a desktop and a phone');
+console.log(fails.length ? fails.map((f) => `✗ ${f}`).join('\n') : 'Flow: the requests, the hypotheses and the decisions work on a desktop and a phone');
 process.exit(fails.length ? 1 : 0);

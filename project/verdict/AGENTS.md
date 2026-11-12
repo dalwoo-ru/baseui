@@ -2,17 +2,14 @@
 
 ## The map
 
-- **What:** a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons
+- **What:** a service that collects the requests of people from several sources, sorts them by topic, turns a topic into a hypothesis or adds it to one the team has, and lets the team decide what to do with each hypothesis
 - **Who:** product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not
-- **Business:** a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to
+- **Business:** a team that sees what people ask for and decides about every hypothesis keeps the requests and the reasons in one place
 - **Look at:** Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)
 - **Flows:**
   - Sign in and work as a team: sign in as a person of a team, with the rights of the role, and have what each person does written down (`example/login.jsx`, `example/shell.jsx`, `example/activity.jsx`, `example/store.jsx`, `example/data.js`)
-  - Collect the requests: see what people ask for, from several places, sorted by topic with a title for each, and turn a suggestion into a hypothesis or add it to one the team has (`example/requests.jsx`, `example/add-dialog.jsx`, `example/core.js`, `example/data.js`)
-  - Compare hypotheses: see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`, `example/edit-dialog.jsx`)
-  - Choose for the week: see which set of ideas gives the most within the free days of the period, take it into the plan and fix the decision (`example/core.js`, `example/overview.jsx`, `example/plan-bar.jsx`, `example/store.jsx`)
-  - Record the decision: write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due (`example/decide.jsx`, `example/decisions.jsx`, `example/core.js`)
-  - Carry out: see the hypotheses of the decisions that are being carried out as tasks in work, and open the result of a decision when it is known (`example/work.jsx`, `example/decisions.jsx`, `example/data.js`)
+  - Collect the requests: see what people ask for, from sources the team turns on and off, sorted by topic with a title for each, and turn a topic into a hypothesis or attach it to one the team has (`example/requests.jsx`, `example/link-dialog.jsx`, `example/add-dialog.jsx`, `example/core.js`, `example/data.js`)
+  - Decide about the hypotheses: see the hypotheses that wait for a decision with their cost, demand and assessments, read one, edit it, and decide: do it, do not, wait for more signals, put it off (`example/overview.jsx`, `example/hypothesis.jsx`, `example/edit-dialog.jsx`, `example/decision-dialog.jsx`, `example/core.js`)
 
 ## Working in the project
 

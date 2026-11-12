@@ -20,7 +20,7 @@
   {
     "id": "verdict",
     "name": "Verdict",
-    "description": "A service for small teams that decides which hypotheses to test first: the ideas side by side, the plan that fits the week, and a log of decisions with their reasons. Sample data, no server",
+    "description": "A service for small teams: the requests of people come from several sources and are sorted by topic, a topic becomes a hypothesis or joins one, and the team decides what to do with each hypothesis. Sample data, no server",
     "entries": {
       "showcase": "index.html",
       "example": "example/index.html"

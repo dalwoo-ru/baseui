@@ -1,72 +1,65 @@
 import { useState } from '../../../src/react.js';
 import { Button } from '../../../src/components/Button.jsx';
-import { Card } from '../../../src/components/Card.jsx';
-import { Checkbox } from '../../../src/components/Checkbox.jsx';
+import { Badge } from '../../../src/components/Badge.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { BubbleChart } from '../components/bubblechart.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { confidenceName, valueName, isUnrated, NOT_RATED, days, num } from './core.js';
+import { confidenceName, valueName, isUnrated, NOT_RATED, days, num, VERDICTS, PENDING } from './core.js';
 import { AddDialog } from './add-dialog.jsx';
 import { Panel } from './panel.jsx';
-import { PlanBar } from './plan-bar.jsx';
 
-const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
 /** The hypotheses as a table: a row each, the facts and the score as columns, the checkbox puts a row in the plan. */
-function HypothesisTable() {
+function HypothesisTable({ pendingOnly }) {
   const store = useStore();
   const [sort, setSort] = useState({ key: 'perDay', direction: 'desc' });
-  const data = store.hyps.map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
+  const data = store.hyps.filter((h) => !pendingOnly || !h.verdict).map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
-    { key: 'plan', header: '', width: pixel(40), renderCell: (h) => <span onClick={(e) => e.stopPropagation()} role="presentation"><Checkbox aria-label={`В план: ${h.name}`} checked={store.plan.includes(h.id)} onCheckedChange={() => store.togglePlan(h.id)} data-test-id={`plan-${h.id}`} /></span> },
     { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
     { key: 'days', header: 'Сложность', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
     { key: 'value', header: 'Ценность', sortable: true, align: 'end', sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
     { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', sortValue: (h) => h.confidence ?? 0, renderCell: (h) => (h.confidence == null ? <span className="vd-dim">{confidenceName(null)}</span> : confidenceName(h.confidence)) },
     { key: 'by', header: 'Добавил', sortable: true, sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
+    { key: 'decision', header: 'Решение', sortable: true, sortValue: (h) => (h.verdict ? VERDICTS[h.verdict.decision].label : ''), width: pixel(mobile ? 120 : 220), renderCell: (h) => (h.verdict ? <Badge size="sm" variant={VERDICTS[h.verdict.decision].badge} label={VERDICTS[h.verdict.decision].label} /> : <span className="vd-dim">{PENDING}</span>) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
-  const columns = mobile ? all.filter((c) => ['plan', 'name', 'days', 'perDay'].includes(c.key)) : all;
+  const columns = mobile ? all.filter((c) => ['name', 'decision', 'perDay'].includes(c.key)) : all;
   return (
     <Table
       caption="Гипотезы" data={data} columns={columns} density="balanced" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       onRowClick={(h) => go(`/h/${h.id}`)}
-      framed={false} emptyState="Гипотез нет" data-test-id="list"
+      framed={false} emptyState={pendingOnly ? 'Все гипотезы решены' : 'Гипотез нет'} data-test-id="list"
     />
   );
 }
 
 export function Overview() {
   const store = useStore();
-  const [view, setView] = useState('list');
+  const [scope, setScope] = useState('pending');
   const [adding, setAdding] = useState(false);
   const { toast } = useToast();
   const added = (id, name, unrated) => {
     setAdding(false);
     toast({ message: `Добавлено: ${name}`, status: 'success', ...(unrated ? { action: { label: 'Оценить', onClick: () => go(`/h/${id}`) } } : {}) });
   };
-  const maxBenefit = Math.max(...store.hyps.map((h) => store.scores[h.id].benefit), 1);
-  const maxReq = Math.max(...store.hyps.map((h) => h.requests));
-  const points = store.hyps.map((h) => ({ id: h.id, name: h.name, x: h.days, y: (store.scores[h.id].benefit / maxBenefit) * 100, r: h.requests / maxReq, state: store.plan.includes(h.id) ? 'plan' : undefined }));
+  const waiting = store.hyps.filter((h) => !h.verdict).length;
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
-      <PlanBar />
       <Panel
-        start={<SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />}
+        start={<SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
         end={<>
           {store.removed.length > 0 && <Button variant="ghost" size="sm" label={`Вернуть убранные (${store.removed.length})`} onClick={() => store.restoreHypotheses()} data-test-id="restore" />}
           <Button variant="secondary" size="sm" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
         </>}
       >
-        {view === 'list' ? <HypothesisTable /> : <div><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></div>}
+        <HypothesisTable pendingOnly={scope === 'pending'} />
       </Panel>
       {adding && <AddDialog onClose={() => setAdding(false)} onAdded={added} />}
     </div>

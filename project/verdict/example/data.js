@@ -53,31 +53,10 @@ export const HYPOTHESES = [
 ];
 
 // a decision of the past, so that the log shows what a recorded decision looks like (and the outcome can be marked)
-/** A decision that is being carried out: its hypotheses are the tasks "in work", and the result is not known yet. */
-export const CURRENT_DECISION = {
-  id: 'now-1', by: 'maria', at: '2026-11-09T09:30:00.000Z', title: 'Берём: Экспорт в PDF и Контекстные подсказки', capacity: 5, days: 3, benefit: 100,
-  plan: ['pdf', 'hints'], rationale: 'Два дешёвых результата дают больше пользы, чем одна дорогая гипотеза, и вместе укладываются в неделю.',
-  rejected: { autosave: 'Не помещается рядом с выбранным: польза в день ниже.', history: 'Дорого для недели: нужно 5 дней.' },
-  metric: 'Доля экспортов в PDF и обращения «не понял, как сделать»', review: '2026-11-18', risks: '',
-  snapshot: [
-    { id: 'pdf', name: 'Экспорт в PDF', requests: 35, days: 1, value: 2, confidence: 100, benefit: 66.7, perDay: 66.7 },
-    { id: 'hints', name: 'Контекстные подсказки', requests: 27, days: 2, value: 1, confidence: 75, benefit: 33.5, perDay: 16.7 },
-    { id: 'autosave', name: 'Автосохранение черновиков', requests: 42, days: 3, value: 4, confidence: 75, benefit: 75, perDay: 25 },
-    { id: 'history', name: 'История изменений', requests: 18, days: 5, value: 3, confidence: 50, benefit: 29.5, perDay: 5.9 },
-  ],
-  weights: { demandWeight: 50 }, outcome: 'open', note: '',
-};
-
-export const PAST_DECISION = {
-  id: 'past-1', by: 'anna', at: '2026-10-30T10:00:00.000Z', title: 'Берём: Тёмная тема', capacity: 3, days: 2, benefit: 61,
-  plan: ['dark'], rationale: 'Тема просили 31 раз за месяц, делается за 2 дня. Ценность средняя, но риск минимальный, и она хорошо видна в релизе.',
-  rejected: { notifications: 'Не помещается рядом с выбранным: нужно 3 дня, свободно 1 день.' },
-  metric: 'Доля сессий в тёмной теме и обращения «режет глаза»', review: '2026-11-13', risks: '',
-  snapshot: [
-    { id: 'dark', name: 'Тёмная тема', requests: 31, days: 2, value: 2, confidence: 100, benefit: 61, perDay: 30.5 },
-    { id: 'notifications', name: 'Уведомления в почту', requests: 24, days: 3, value: 2, confidence: 50, benefit: 33, perDay: 11 },
-  ],
-  weights: { demandWeight: 50 }, outcome: 'confirmed', note: 'Доля тёмной темы выросла до 38% сессий, жалоб на яркость нет.',
+/** What the team has decided about some of the hypotheses from the start: { [hypothesis]: { decision, note, by, at } }. The rest wait for a decision. */
+export const VERDICTS_SEED = {
+  history: { decision: 'wait', note: 'Просят редко, а делать дорого: ждём ещё сигналов от команд, которые правят вместе', by: 'ilya', at: '2026-11-05T10:00:00.000Z' },
+  collab: { decision: 'later', note: 'Десять дней разработки, и подготовка к нему идёт отдельно', by: 'anna', at: '2026-11-03T12:00:00.000Z' },
 };
 
 /** What people wrote, from several places, as it arrived. `ago` is days back from today */

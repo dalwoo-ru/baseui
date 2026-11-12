@@ -1,11 +1,11 @@
 {
   "id": "verdict",
   "name": "Verdict",
-  "description": "A service for small teams that decides which hypotheses to test first: the ideas side by side, the plan that fits the week, and a log of decisions with their reasons. Sample data, no server",
+  "description": "A service for small teams: the requests of people come from several sources and are sorted by topic, a topic becomes a hypothesis or joins one, and the team decides what to do with each hypothesis. Sample data, no server",
   "map": {
-    "about": "a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons",
+    "about": "a service that collects the requests of people from several sources, sorts them by topic, turns a topic into a hypothesis or adds it to one the team has, and lets the team decide what to do with each hypothesis",
     "people": "product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not",
-    "business": "a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to",
+    "business": "a team that sees what people ask for and decides about every hypothesis keeps the requests and the reasons in one place",
     "lookAt": "Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)",
     "flows": [
       {
@@ -21,50 +21,24 @@
       },
       {
         "name": "Collect the requests",
-        "job": "see what people ask for, from several places, sorted by topic with a title for each, and turn a suggestion into a hypothesis or add it to one the team has",
+        "job": "see what people ask for, from sources the team turns on and off, sorted by topic with a title for each, and turn a topic into a hypothesis or attach it to one the team has",
         "files": [
           "example/requests.jsx",
+          "example/link-dialog.jsx",
           "example/add-dialog.jsx",
           "example/core.js",
           "example/data.js"
         ]
       },
       {
-        "name": "Compare hypotheses",
-        "job": "see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value",
+        "name": "Decide about the hypotheses",
+        "job": "see the hypotheses that wait for a decision with their cost, demand and assessments, read one, edit it, and decide: do it, do not, wait for more signals, put it off",
         "files": [
-          "example/core.js",
           "example/overview.jsx",
           "example/hypothesis.jsx",
-          "example/edit-dialog.jsx"
-        ]
-      },
-      {
-        "name": "Choose for the week",
-        "job": "see which set of ideas gives the most within the free days of the period, take it into the plan and fix the decision",
-        "files": [
-          "example/core.js",
-          "example/overview.jsx",
-          "example/plan-bar.jsx",
-          "example/store.jsx"
-        ]
-      },
-      {
-        "name": "Record the decision",
-        "job": "write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due",
-        "files": [
-          "example/decide.jsx",
-          "example/decisions.jsx",
+          "example/edit-dialog.jsx",
+          "example/decision-dialog.jsx",
           "example/core.js"
-        ]
-      },
-      {
-        "name": "Carry out",
-        "job": "see the hypotheses of the decisions that are being carried out as tasks in work, and open the result of a decision when it is known",
-        "files": [
-          "example/work.jsx",
-          "example/decisions.jsx",
-          "example/data.js"
         ]
       }
     ]
@@ -87,9 +61,7 @@
     "routes": [
       "#/",
       "#/requests",
-      "#/work",
-      "#/decide",
-      "#/decisions"
+      "#/activity"
     ]
   },
   "tiers": {
@@ -104,7 +76,6 @@
       "tools/check/*.mjs"
     ],
     "shared": [
-      "components/**",
       "*.js",
       "*.jsx",
       "*.css",
@@ -126,7 +97,6 @@
       "script": "tools/check/constitution.mjs",
       "cost": 20,
       "touches": [
-        "components/**",
         "example/**",
         "showcase/**",
         "verdict.css",
@@ -141,7 +111,6 @@
       "script": "tools/check/flow.mjs",
       "cost": 15,
       "touches": [
-        "components/**",
         "example/**",
         "verdict.css",
         "~/src/components.css",
