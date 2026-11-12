@@ -46,7 +46,7 @@ export function LinkDialog({ requests, topic, name, onClose, onDone }) {
           <SegmentedControl label="Что сделать" showLabel={false} fullWidth size="sm" options={MODES} value={mode} onValueChange={setMode} />
           {mode === 'attach'
             ? <SelectInput label="Гипотеза" options={options} value={hid} onValueChange={setHid} data-test-id="link-hypothesis" />
-            : <NewHypothesisFields v={v} set={set} />}
+            : <NewHypothesisFields v={v} set={set} twinAction={{ label: 'Привязать к ней', run: (t) => { setHid(t.id); setMode('attach'); } }} />}
         </Stack>
       </Form>
     </Dialog>

@@ -5,15 +5,17 @@ import { Form } from '../../../src/components/Form.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
+import { Banner } from '../../../src/components/Banner.jsx';
 import { useStore } from './store.jsx';
+import { go } from './util.js';
 import { confidenceLevel, similarTo } from './core.js';
 import { LevelChips, DaysChips, Reveal } from './level-chips.jsx';
-import { EmojiPicker } from './emoji.jsx';
+import { EmojiPicker, withEmoji } from './emoji.jsx';
 
 export const EMPTY = { emoji: null, name: '', what: '', days: null, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
 /** The fields of a new hypothesis: the name (filled from the requests when it comes from them), the value, the confidence and the complexity, each with a reason if the team wants to give one. */
-export function NewHypothesisFields({ v, set, selfId }) {
+export function NewHypothesisFields({ v, set, selfId, twinAction }) {
   const store = useStore();
   const twin = similarTo(v.name, store.hyps.filter((h) => h.id !== selfId));
   // every comment is a field that grows from one row to five
@@ -23,7 +25,7 @@ export function NewHypothesisFields({ v, set, selfId }) {
       <Stack relation="related">
         <div className="vd-namerow">
           <EmojiPicker value={v.emoji} onChange={(e) => set({ emoji: e })} data-test-id="add-emoji" />
-          <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
+          <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} data-test-id="add-name" />
         </div>
         {note('Описание', 'what', 'add-what')}
       </Stack>
@@ -39,6 +41,16 @@ export function NewHypothesisFields({ v, set, selfId }) {
         <DaysChips title="Сложность, дней разработки" value={v.days} onValue={(n) => set({ days: n })} data-test-id="add-days" />
         {v.days != null && <Reveal>{note('Почему такая сложность', 'daysWhy', 'add-days-why')}</Reveal>}
       </Stack>
+      {twin && (
+        <Reveal>
+          <Banner status="info" title="Похоже на уже имеющуюся гипотезу" data-test-id="add-twin">
+            <Stack relation="related">
+              <span data-user-content>{withEmoji(twin.emoji, twin.name)}</span>
+              {twinAction && <span className="vd-hug"><Button variant="ghost" size="sm" label={twinAction.label} onClick={() => twinAction.run(twin)} data-test-id="add-twin-action" /></span>}
+            </Stack>
+          </Banner>
+        </Reveal>
+      )}
     </>
   );
 }
@@ -61,7 +73,7 @@ export function AddDialog({ onClose, onAdded, initial }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" subtitle={`Добавит ${store.user.name}`} primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
       <Form id="vd-add" onSubmit={submit}>
-        <NewHypothesisFields v={v} set={set} />
+        <NewHypothesisFields v={v} set={set} twinAction={{ label: 'Открыть её', run: (t) => { onClose(); go(`/h/${t.id}`); } }} />
       </Form>
     </Dialog>
   );

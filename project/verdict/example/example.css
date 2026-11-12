@@ -270,3 +270,5 @@ body { margin: 0; }
 .vd-emoji__grid { display: grid; grid-template-columns: repeat(8, 40px); gap: var(--bui-spacing-1); }
 .vd-namerow { display: flex; align-items: flex-start; gap: var(--bui-spacing-2); }
 .vd-namerow > :last-child { flex: 1; min-width: 0; }
+
+.vd-hug { display: flex; }

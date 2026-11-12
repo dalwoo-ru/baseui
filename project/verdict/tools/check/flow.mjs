@@ -77,7 +77,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForTimeout(300);
   ok(await page.getByText('Назовите гипотезу').count() > 0, `${name}: an empty name is not added`);
   await T('add-name').fill('Экспорт в Word');
-  ok(await page.getByText(/Похоже на «Экспорт в PDF»/).count() > 0, `${name}: a similar name is pointed out`);
+  ok(await T('add-twin').getByText('Экспорт в PDF').count() > 0, `${name}: a similar name is pointed out`);
   await T('add-emoji').click();
   await page.getByRole('button', { name: '🚀' }).click();
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
