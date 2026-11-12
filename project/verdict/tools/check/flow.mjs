@@ -101,9 +101,11 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.getByText('Пропустить', { exact: true }).last().click();
   await page.waitForTimeout(400);
   ok((await T('group-other').count()) === 0, `${name}: a skipped request leaves the new ones`);
-  await page.getByRole('radio', { name: 'Все' }).click();
+  await page.getByRole('radio', { name: /^Все/ }).click();
+  await page.getByRole('radio', { name: 'Списком' }).click();
   await T('restore-r30').click();
   await page.waitForTimeout(300);
+  await page.getByRole('radio', { name: /^Новые/ }).click();
   await page.getByRole('radio', { name: 'По темам' }).click();
   ok((await T('group-other').count()) === 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);

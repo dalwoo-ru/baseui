@@ -1,5 +1,6 @@
 /* The pages of the example. Gaps are the relation scale of baseui (--bui-rel-*), type and colors are tokens. */
-.vd { min-height: 100vh; background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); font-family: var(--bui-typography-font-family); }
+body { margin: 0; }
+.vd { min-height: 100vh; background: var(--vd-page); color: var(--bui-text-and-icon-primary); font-family: var(--bui-typography-font-family); }
 .vd-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--bui-layout-margin); }
 /* lint-ok raw-size: the room under the page for the pinned tray, whose height is fixed by its content */
 .vd-main { padding-bottom: 120px; }
@@ -23,7 +24,7 @@
 .vd-quote { padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
 
 /* ---- the top bar ---- */
-.vd-top { position: sticky; top: 0; z-index: var(--bui-z-index-10); background: color-mix(in srgb, var(--bui-background-primary) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--bui-border-primary); }
+.vd-top { position: sticky; top: 0; z-index: var(--bui-z-index-10); background: var(--vd-island); box-shadow: var(--bui-shadow-sm); }
 .vd-top__in { display: flex; align-items: center; gap: var(--bui-spacing-6); height: 64px; }
 .vd-brand { display: inline-flex; align-items: center; gap: var(--bui-spacing-3); }
 .vd-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--bui-radius-lg); background: var(--bui-background-brand); color: var(--bui-extensions-text-and-icon-on-brand); }
@@ -52,7 +53,7 @@
 .vd-cols--form { grid-template-columns: minmax(0, 1fr) 400px; }
 .vd-col { display: flex; flex-direction: column; gap: var(--bui-rel-related); min-width: 0; }
 .vd-side { display: flex; flex-direction: column; gap: var(--bui-rel-related); position: sticky; top: calc(64px + var(--bui-spacing-6)); }
-.vd-plan-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bui-spacing-6); padding: var(--bui-spacing-4) var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); border: 1px solid var(--bui-border-primary); background: var(--bui-background-primary); }
+.vd-plan-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bui-spacing-6); padding: var(--bui-spacing-4) var(--bui-spacing-5); }
 .vd-plan-bar__act { display: flex; align-items: center; gap: var(--bui-spacing-2); }
 .vd-method { width: 320px; max-width: 100%; padding: var(--bui-spacing-2); }
 .vd-row__sub { display: block; font-weight: var(--bui-font-weight-normal); font-size: var(--bui-text-xs); }
@@ -197,7 +198,9 @@
   .vd-main { padding-bottom: 148px; }
 }
 
-.vd-inbox { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: var(--bui-spacing-8); align-items: start; }
+.vd-inbox { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); align-items: start; }
+.vd-inbox__list { padding: var(--bui-spacing-3); border-inline-end: 1px solid var(--bui-border-primary); }
+.vd-inbox__detail { padding: var(--bui-spacing-6); min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
 .vd-topic__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
@@ -218,3 +221,11 @@
 .vd-reqs li { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-3); padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
 .vd-reqs li > div { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { flex-wrap: wrap; }
+
+/* the white islands */
+.vd-island { background: var(--vd-island); border-radius: var(--bui-radius-3xl); box-shadow: var(--bui-shadow-sm); }
+.vd-panel { overflow: hidden; }
+.vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; padding: var(--bui-spacing-3) var(--bui-spacing-4); border-bottom: 1px solid var(--bui-border-primary); }
+.vd-panel__group { display: flex; align-items: center; gap: var(--bui-spacing-3); flex-wrap: wrap; }
+.vd-pad { padding: var(--bui-spacing-6); }
+.vd-panel__body { min-width: 0; }

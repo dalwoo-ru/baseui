@@ -1891,6 +1891,7 @@
 .bui-table-wrap--scroll { overflow: auto; }
 .bui-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-primary); }
 .bui-table th { text-align: start; vertical-align: middle; padding: var(--bui-pad-y) var(--bui-spacing-4); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); border-bottom: 1px solid var(--bui-border-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bui-table-wrap--bare { border: 0; border-radius: 0; background: transparent; }
 .bui-table-wrap--sticky th { position: sticky; top: 0; z-index: 1; background: var(--bui-background-primary); }
 .bui-table td { padding: var(--bui-pad-y) var(--bui-spacing-4); vertical-align: middle; overflow-wrap: anywhere; }
 .bui-table--compact { --bui-pad-y: var(--bui-spacing-2); }

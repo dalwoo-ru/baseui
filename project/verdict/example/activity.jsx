@@ -3,6 +3,7 @@ import { Status } from '../../../src/components/Status.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useMedia } from './util.js';
 import { useStore } from './store.jsx';
+import { Panel } from './panel.jsx';
 
 const when = (iso) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
@@ -20,9 +21,11 @@ export function Activity() {
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">История действий</h1></header>
-      {store.activity.length === 0
-        ? <Status status="neutral" icon={<Icon name="Clock" size={28} />} title="Действий пока нет" />
-        : <Table caption="История действий" data={store.activity} columns={columns} defaultSort={{ key: 'at', direction: 'desc' }} data-test-id="activity" />}
+      <Panel>
+        {store.activity.length === 0
+          ? <Status status="neutral" icon={<Icon name="Clock" size={28} />} title="Действий пока нет" />
+          : <Table caption="История действий" data={store.activity} columns={columns} framed={false} defaultSort={{ key: 'at', direction: 'desc' }} data-test-id="activity" />}
+      </Panel>
     </div>
   );
 }

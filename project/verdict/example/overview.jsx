@@ -13,6 +13,7 @@ import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { confidenceName, valueName, isUnrated, NOT_RATED, days, num } from './core.js';
 import { AddDialog } from './add-dialog.jsx';
+import { Panel } from './panel.jsx';
 
 const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
@@ -22,7 +23,7 @@ function PlanBar() {
   const items = store.plan.map((id) => store.byId(id)).filter(Boolean).map((h) => ({ id: h.id, name: h.name, days: h.days }));
   const same = store.best.ids.length === store.plan.length && store.best.ids.every((id) => store.plan.includes(id));
   return (
-    <section className="vd-plan-bar" aria-label="План недели" data-test-id="plan-bar">
+    <section className="vd-island vd-plan-bar" aria-label="План недели" data-test-id="plan-bar">
       <div><CapacityBar capacity={store.capacity} items={items} size="sm" /></div>
       <div className="vd-plan-bar__act">
         <Popover placement="bottom-end" label="Параметры расчёта" trigger={(props) => <Button variant="ghost" size="sm" label="Параметры" icon={<Icon name="Settings01" size={20} />} {...props} />}>
@@ -67,7 +68,7 @@ function HypothesisTable() {
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       selectionMode="multiple" selectedKeys={store.plan} onSelectionChange={(keys) => store.setPlan([...keys])}
       onRowClick={(h) => go(`/h/${h.id}`)}
-      emptyState="Гипотез нет" data-test-id="list"
+      framed={false} emptyState="Гипотез нет" data-test-id="list"
     />
   );
 }
@@ -86,16 +87,17 @@ export function Overview() {
   const points = store.hyps.map((h) => ({ id: h.id, name: h.name, x: h.days, y: (store.scores[h.id].benefit / maxBenefit) * 100, r: h.requests / maxReq, state: store.plan.includes(h.id) ? 'plan' : undefined }));
   return (
     <div className="vd-wrap vd-page">
-      <header className="vd-head">
-        <h1 className="vd-h2">Гипотезы</h1>
-        <div className="vd-tools">
-          <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
+      <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
+      <PlanBar />
+      <Panel
+        start={<SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />}
+        end={<>
           {store.removed.length > 0 && <Button variant="ghost" size="sm" label={`Вернуть убранные (${store.removed.length})`} onClick={() => store.restoreHypotheses()} data-test-id="restore" />}
           <Button variant="secondary" size="sm" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
-        </div>
-      </header>
-      <PlanBar />
-      {view === 'list' ? <HypothesisTable /> : <Card variant="surface" padding={4}><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></Card>}
+        </>}
+      >
+        {view === 'list' ? <HypothesisTable /> : <div className="vd-pad"><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></div>}
+      </Panel>
       {adding && <AddDialog onClose={() => setAdding(false)} onAdded={added} />}
     </div>
   );

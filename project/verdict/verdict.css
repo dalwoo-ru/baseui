@@ -11,3 +11,12 @@
   --bui-extensions-background-light-accent: var(--bui-background-secondary);
   --bui-extensions-background-light-accent-hover: var(--bui-background-tertiary);
 }
+/* The grey page and the white islands on it: one choice for every page of the product. In the dark theme the page is the darkest layer and the islands rise from it. */
+:root:not([data-theme="dark"]), [data-theme="light"] {
+  --vd-page: var(--bui-background-secondary);
+  --vd-island: var(--bui-extensions-background-surface);
+}
+[data-theme="dark"] {
+  --vd-page: var(--bui-background-primary);
+  --vd-island: var(--bui-extensions-background-surface);
+}

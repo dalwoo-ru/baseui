@@ -1,5 +1,9 @@
 # Changelog
 
+## Table: an optional `framed` prop (shared)
+
+`framed={false}` takes off the border, corners and fill of the wrap of a `Table`, for a table inside a card or a panel that has its own. The default is the old look.
+
 ## Audit D15: the page behind an open dialog is not in a row with its fields (shared)
 
 A button inside an `aria-hidden` or `inert` part of the page (what is behind a modal dialog or a drawer) is skipped by the check that a button beside a field has the field's height and text size.

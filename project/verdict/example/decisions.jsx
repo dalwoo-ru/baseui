@@ -9,6 +9,7 @@ import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
+import { Panel } from './panel.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
@@ -104,14 +105,13 @@ export function Decisions({ openId }) {
   const columns = mobile ? all.filter((c) => ['title', 'outcome'].includes(c.key)) : all;
   return (
     <div className="vd-wrap vd-page">
-      <header className="vd-head">
-        <h1 className="vd-h2">Решения</h1>
-        <Switch label="Итог" options={[{ value: 'all', label: 'Все' }, ...OUTCOME_OPTIONS]} value={filter} onValueChange={setFilter} />
-      </header>
+      <header className="vd-head"><h1 className="vd-h2">Решения</h1></header>
       {store.decisions.length === 0 ? (
-        <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="Решений пока нет" actionLabel="К гипотезам" onAction={() => go('/')} />
+        <Panel><Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="Решений пока нет" actionLabel="К гипотезам" onAction={() => go('/')} /></Panel>
       ) : (
-        <Table caption="Решения" data={data} columns={columns} hoverable defaultSort={{ key: 'at', direction: 'desc' }} onRowClick={(d) => go(`/decisions/${d.id}`)} emptyState="Нет решений с таким итогом" data-test-id="decisions" />
+        <Panel start={<Switch label="Итог" options={[{ value: 'all', label: 'Все' }, ...OUTCOME_OPTIONS]} value={filter} onValueChange={setFilter} />}>
+          <Table caption="Решения" data={data} columns={columns} hoverable framed={false} defaultSort={{ key: 'at', direction: 'desc' }} onRowClick={(d) => go(`/decisions/${d.id}`)} emptyState="Нет решений с таким итогом" data-test-id="decisions" />
+        </Panel>
       )}
       {openId && <DecisionDrawer key={openId} id={openId} />}
     </div>

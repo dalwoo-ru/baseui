@@ -57,6 +57,7 @@ export function Table({
   onSelectionChange,
   onRowClick,
   stickyHeader = false,
+  framed = true,
   maxHeight,
   loading = false,
   emptyState = 'No data',
@@ -121,7 +122,7 @@ export function Table({
     className,
   );
   const wrapStyle = maxHeight ? { maxHeight } : undefined;
-  const wrapCls = cx('bui-table-wrap', (stickyHeader || maxHeight) && 'bui-table-wrap--scroll', stickyHeader && 'bui-table-wrap--sticky');
+  const wrapCls = cx('bui-table-wrap', !framed && 'bui-table-wrap--bare', (stickyHeader || maxHeight) && 'bui-table-wrap--scroll', stickyHeader && 'bui-table-wrap--sticky');
 
   // Children mode: TableHeader, TableBody, TableRow, TableHeaderCell, TableCell.
   if (!data) {
@@ -302,6 +303,7 @@ describe(Table, 'Tabular data with sorting, selection and several looks', {
   onSelectionChange: ['(keys, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
   onRowClick: ['(row) => void', null, 'Makes rows clickable'],
   stickyHeader: ['boolean', 'false', 'Keep the header visible while scrolling'],
+  framed: ['boolean', 'true', 'The table has its own border, corners and fill; `false` takes them off for a table that sits inside a card or a panel that already has them'],
   maxHeight: ['number | string', null, 'Scroll the rows inside this height'],
   loading: ['boolean', 'false', 'Show skeleton rows'],
   emptyState: ['ReactNode', "'No data'", 'Shown when there are no rows'],

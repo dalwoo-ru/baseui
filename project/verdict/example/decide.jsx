@@ -89,7 +89,7 @@ export function Decide() {
         </Stack>
       </header>
       <div className="vd-cols vd-cols--form">
-        <div className="vd-col"><DecideForm key={store.plan.join()} /></div>
+        <div className="vd-col"><div className="vd-island vd-pad"><DecideForm key={store.plan.join()} /></div></div>
         <aside className="vd-side">
           <Card variant="surface" padding={5} data-test-id="decide-summary">
             <Stack relation="group">
