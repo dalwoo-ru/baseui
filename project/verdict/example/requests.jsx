@@ -178,7 +178,7 @@ export function Requests() {
         <Button variant="secondary" size="md" look="toggle" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </>
     ),
-    end: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" textSize={16} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
+    end: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" textSize={14} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
   };
   return (
     <div className="vd-wrap vd-page vd-page--fill">

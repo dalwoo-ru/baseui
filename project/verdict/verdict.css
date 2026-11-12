@@ -19,3 +19,21 @@
   --vd-page: var(--bui-background-primary);
   --vd-island: var(--bui-extensions-background-surface);
 }
+
+/* The scale of the type, built around 14px: the text of the page and of the components is 14, the quiet lines are 12, the headings step down with it (18, 20, 24, 28). It answers only to the pages that load this file, and it moves the components with it, the dialogs and the drawers too, because they are drawn outside the page. */
+:root {
+  --bui-text-base: 14px;
+  --bui-text-base--line-height: 20px;
+  --bui-text-xl: 18px;
+  --bui-text-xl--line-height: 24px;
+  --bui-text-2xl: 20px;
+  --bui-text-2xl--line-height: 28px;
+  --bui-header-xs: 18px;
+  --bui-header-xs--line-height: 24px;
+  --bui-header-sm: 20px;
+  --bui-header-sm--line-height: 28px;
+  --bui-header-base: 24px;
+  --bui-header-base--line-height: 32px;
+  --bui-header-lg: 28px;
+  --bui-header-lg--line-height: 36px;
+}

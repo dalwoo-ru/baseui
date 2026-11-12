@@ -53,10 +53,10 @@ export function Overview() {
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
       <Panel
-        start={<SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
+        start={<SegmentedControl label="Какие" showLabel={false} size="lg" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
         end={<>
           {store.removed.length > 0 && <Button variant="ghost" size="sm" label={`Вернуть убранные (${store.removed.length})`} onClick={() => store.restoreHypotheses()} data-test-id="restore" />}
-          <Button variant="secondary" size="sm" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
+          <Button variant="secondary" size="md" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
         </>}
       >
         <HypothesisTable pendingOnly={scope === 'pending'} />

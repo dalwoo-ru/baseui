@@ -30,7 +30,7 @@ export function Login() {
           <Form onSubmit={submit} data-test-id="login-form">
             <TextInput label="Почта" type="text" value={email} onChange={(e) => { setEmail(e.target.value); setError({}); }} status={error.email ? 'error' : undefined} caption={error.email} validate={(v) => (v.trim() ? null : 'Введите почту')} data-test-id="login-email" />
             <PasswordInput label="Пароль" value={password} onChange={(e) => { setPassword(e.target.value); setError({}); }} status={error.password ? 'error' : undefined} caption={error.password} validate={(v) => (v ? null : 'Введите пароль')} data-test-id="login-password" />
-            <Button variant="primary" size="lg" type="submit" label="Войти" data-test-id="login-submit" />
+            <Button variant="primary" type="submit" label="Войти" data-test-id="login-submit" />
           </Form>
         </Stack>
       </div></div>
