@@ -1,7 +1,6 @@
 import { useState } from '../../../src/react.js';
 import { Button } from '../../../src/components/Button.jsx';
 import { Card } from '../../../src/components/Card.jsx';
-import { Link } from '../../../src/components/Link.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
@@ -65,7 +64,7 @@ function HypothesisTable() {
   const data = store.hyps.map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
-    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <Link className="vd-row__name" href={href(`/h/${h.id}`)} onClick={(e) => e.stopPropagation()}>{h.name}</Link> },
+    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}</span> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', renderCell: (h) => h.requests },
     { key: 'days', header: 'Срок', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
     { key: 'value', header: 'Ценность', sortable: true, align: 'end', renderCell: (h) => valueName(h.value) },
@@ -76,7 +75,7 @@ function HypothesisTable() {
   return (
     <Table
       caption="Гипотезы" data={data} columns={columns} density="balanced" hoverable
-      sort={sort} onSortChange={(next) => setSort(next || { key: 'perDay', direction: 'desc' })}
+      sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       selectionMode="multiple" selectedKeys={store.plan} onSelectionChange={(keys) => store.setPlan([...keys])}
       onRowClick={(h) => go(`/h/${h.id}`)}
       emptyState="Гипотез нет" data-test-id="list"

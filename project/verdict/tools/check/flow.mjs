@@ -23,6 +23,12 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
   await page.keyboard.press('Escape');
   await page.goto(base);
+  // the score column sorts both ways, and the cycle never sticks
+  const first = async () => (await page.locator('[data-test-id=list] tbody tr').first().innerText()).split('\n')[0];
+  const head = page.getByRole('columnheader', { name: /Польза/ }).getByRole('button').first();
+  const seen = new Set([await first()]);
+  for (let i = 0; i < 3; i += 1) { await head.click(); await page.waitForTimeout(150); seen.add(await first()); }
+  ok(seen.size >= 2, `${name}: the sort by the score changes on every click`);
   await page.getByRole('radio', { name: 'Карта' }).click();
   await page.waitForSelector('.vd-map');
 
