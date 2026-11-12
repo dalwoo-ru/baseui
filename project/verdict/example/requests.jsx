@@ -58,7 +58,7 @@ function RequestAction({ r, actions }) {
     ? <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />
     : (
       <span className="vd-req-act">
-        <Button variant="secondary" size="sm" label="К гипотезе" onClick={() => actions.link([r], r.topic, r.topic.id === 'other' ? short(r.text) : r.topic.title)} data-test-id="request-link" />
+        <Button variant="secondary" size="sm" label="Прикрепить" onClick={() => actions.link([r], r.topic, r.topic.id === 'other' ? short(r.text) : r.topic.title)} data-test-id="request-link" />
         <RowMenu r={r} />
       </span>
     );
@@ -86,7 +86,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
           <div className="vd-topic__act">
             {isHyp
               ? <Button variant="secondary" size="sm" label="Гипотеза" onClick={() => go(`/h/${group.fit}`)} data-test-id="topic-hypothesis" />
-              : <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
+              : <Button variant="primary" size="sm" label="Прикрепить" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
             {todo && <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />}
           </div>
         )}

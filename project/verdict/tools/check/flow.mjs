@@ -97,8 +97,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=group-notifications]');
   await T('group-notifications').locator('button').dispatchEvent('click');
   await T('topic-primary').click();
-  ok(await page.getByRole('dialog').getByText('К гипотезе').count() > 0, `${name}: one button opens the dialog "to a hypothesis"`);
-  ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: with no hypothesis to fit, the dialog creates a new one and the title of the topic fills the name`);
+  ok(await page.getByRole('dialog').getByText('Прикрепить к гипотезе').count() > 0, `${name}: one button opens the dialog "attach to a hypothesis"`);
+  ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: with no hypothesis to fit, the dialog opens on a new one and the title of the topic fills the name`);
   await T('link-submit').click();
   await page.waitForTimeout(600);
   ok((await T('group-notifications').count()) === 0, `${name}: a group that became a hypothesis is named like it`);

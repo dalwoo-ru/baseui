@@ -39,7 +39,10 @@ export function StoreProvider({ children }) {
   }), [setState]);
   const nameOf = (s, id) => [...HYPOTHESES, ...s.custom].find((h) => h.id === id)?.name || 'гипотезу';
   const api = useMemo(() => {
-    const hyps = [...HYPOTHESES.filter((h) => !state.removed.includes(h.id)), ...state.custom].map((h) => ({ ...h, ...(state.edits[h.id] || {}) }));
+    // the number of requests of a hypothesis the team made is not typed: it is the requests attached to it (the first hypotheses keep their number from the data)
+    const attached = (id) => Object.values(state.linked).filter((x) => x === id).length;
+    const hyps = [...HYPOTHESES.filter((h) => !state.removed.includes(h.id)), ...state.custom].map((h) => ({ ...h, ...(state.edits[h.id] || {}) }))
+      .map((h) => (state.custom.some((c) => c.id === h.id) ? { ...h, requests: attached(h.id) || null } : h));
     const weights = { demandWeight: DEFAULTS.demandWeight };
     const scores = scoreAll(hyps, weights);
     // a plan keeps only what is still on the list

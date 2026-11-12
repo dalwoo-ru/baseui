@@ -22,17 +22,17 @@ body { margin: 0; }
 .vd-quote { padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
 
 /* ---- the top bar ---- */
-.vd-top { position: sticky; top: 0; z-index: var(--bui-z-index-10); background: var(--vd-island); }
+.vd-top { position: relative; z-index: var(--bui-z-index-10); }
 .vd-top__in { display: flex; align-items: center; gap: var(--bui-spacing-6); height: var(--vd-top); }
 .vd-brand { display: inline-flex; align-items: center; gap: var(--bui-spacing-3); }
 .vd-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--bui-radius-lg); background: var(--bui-background-brand); color: var(--bui-extensions-text-and-icon-on-brand); }
 .vd-brand__name { font: var(--bui-font-weight-bold) var(--bui-header-xs) / var(--bui-header-xs--line-height) var(--bui-typography-headline-font-family, var(--bui-typography-font-family)); letter-spacing: -0.02em; }
-.vd-nav { display: flex; gap: var(--bui-spacing-1); flex: 1; min-width: 0; }
+.vd-nav { display: flex; gap: var(--bui-spacing-1); min-width: 0; padding: var(--bui-spacing-1); border-radius: var(--bui-radius-full); background: var(--vd-island); }
 .vd-nav__link { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); height: 40px; padding-inline: var(--bui-spacing-4); border-radius: var(--bui-radius-full); font: var(--bui-font-weight-semibold) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); white-space: nowrap; transition: background-color var(--bui-duration-150) var(--bui-ease-out), color var(--bui-duration-150) var(--bui-ease-out); }
 .vd-nav__link:hover { background: var(--bui-background-secondary); color: var(--bui-text-and-icon-primary); }
 .vd-nav__link[aria-current="page"] { background: var(--bui-extensions-background-light-accent); color: var(--bui-text-and-icon-accent); }
 .vd-nav__link:focus-visible { outline: var(--bui-focus-outline-width) var(--bui-focus-outline-style) var(--bui-focus-outline-color); }
-.vd-top__tools { display: flex; gap: var(--bui-spacing-1); }
+.vd-top__tools { display: flex; align-items: center; gap: var(--bui-spacing-1); margin-inline-start: auto; padding: var(--bui-spacing-1); border-radius: var(--bui-radius-full); background: var(--vd-island); }
 
 /* ---- the first screen ---- */
 .vd-intro { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--bui-spacing-10); align-items: end; }

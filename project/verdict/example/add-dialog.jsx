@@ -9,7 +9,7 @@ import { useStore } from './store.jsx';
 import { confidenceLevel, similarTo } from './core.js';
 import { LevelChips } from './level-chips.jsx';
 
-export const EMPTY = { name: '', days: 2, requests: '', value: null, confidence: null, why: '', sure: '', daysWhy: '' };
+export const EMPTY = { name: '', days: 2, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
 /** The fields of a new hypothesis: the name (filled from the requests when it comes from them), the value, the confidence and the complexity, each with a reason if the team wants to give one. */
 export function NewHypothesisFields({ v, set, selfId }) {
@@ -39,7 +39,7 @@ export function NewHypothesisFields({ v, set, selfId }) {
 
 /** What a new hypothesis is saved with. */
 export const toHypothesis = (v) => ({
-  name: v.name.trim(), days: Number(v.days), requests: v.requests == null || v.requests === '' ? null : Number(v.requests),
+  name: v.name.trim(), days: Number(v.days),
   value: v.value, confidence: v.confidence, why: v.why.trim(), sure: v.sure.trim(), daysWhy: v.daysWhy.trim(),
 });
 
@@ -50,7 +50,7 @@ export function AddDialog({ onClose, onAdded, initial }) {
   const set = (c) => setV((x) => ({ ...x, ...c }));
   const submit = () => {
     const id = store.addHypothesis(toHypothesis(v));
-    onAdded(id, v.name.trim(), v.value == null || v.confidence == null, v.requests);
+    onAdded(id, v.name.trim(), v.value == null || v.confidence == null);
   };
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" subtitle={`Добавит ${store.user.name}`} primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>

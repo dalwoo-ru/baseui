@@ -9,7 +9,7 @@ import { useStore } from './store.jsx';
 import { plural } from './core.js';
 import { EMPTY, NewHypothesisFields, toHypothesis } from './add-dialog.jsx';
 
-const MODES = [{ value: 'attach', label: 'Прикрепить' }, { value: 'create', label: 'Создать новую' }];
+const MODES = [{ value: 'create', label: 'Новая' }, { value: 'attach', label: 'Существующая' }];
 
 /**
  * One way in for requests to a hypothesis, from a topic or from one request: attach them to a hypothesis (the one the topic fits is already chosen)
@@ -20,7 +20,7 @@ export function LinkDialog({ requests, topic, name, onClose, onDone }) {
   const fit = topic?.hypothesis && store.byId(topic.hypothesis) ? topic.hypothesis : null;
   const [mode, setMode] = useState(fit ? 'attach' : 'create');
   const [hid, setHid] = useState(fit || store.hyps[0]?.id);
-  const [v, setV] = useState({ ...EMPTY, name, requests: requests.length });
+  const [v, setV] = useState({ ...EMPTY, name });
   const set = (c) => setV((x) => ({ ...x, ...c }));
   const options = [...store.hyps].sort((a, b) => Number(b.id === fit) - Number(a.id === fit)).map((h) => ({ value: h.id, label: h.name, details: h.id === fit ? 'Подходит по теме' : undefined }));
   const ids = requests.map((r) => r.id);
@@ -37,8 +37,8 @@ export function LinkDialog({ requests, topic, name, onClose, onDone }) {
   const subtitle = plural(requests.length, 'запрос', 'запроса', 'запросов');
   return (
     <Dialog
-      open onOpenChange={(o) => !o && onClose()} title="К гипотезе" subtitle={subtitle}
-      primaryAction={<Button variant="primary" type="submit" form="vd-link" label={mode === 'attach' ? 'Прикрепить' : 'Создать гипотезу'} data-test-id="link-submit" />}
+      open onOpenChange={(o) => !o && onClose()} title="Прикрепить к гипотезе" subtitle={subtitle}
+      primaryAction={<Button variant="primary" type="submit" form="vd-link" label={mode === 'attach' ? 'Прикрепить' : 'Создать и прикрепить'} data-test-id="link-submit" />}
     >
       <Form id="vd-link" onSubmit={submit}>
         <Stack relation="group">

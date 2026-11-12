@@ -14,7 +14,7 @@ import { HYPOTHESES } from './data.js';
 export function EditDialog({ h, onClose, onRemoved }) {
   const store = useStore();
   const { toast } = useToast();
-  const [v, setV] = useState({ name: h.name, days: h.days, requests: h.requests ?? '', value: h.value, confidence: h.confidence, why: h.why || '', sure: h.sure || '', daysWhy: h.daysWhy || '' });
+  const [v, setV] = useState({ name: h.name, days: h.days, value: h.value, confidence: h.confidence, why: h.why || '', sure: h.sure || '', daysWhy: h.daysWhy || '' });
   const [removing, setRemoving] = useState(false);
   const set = (c) => setV((x) => ({ ...x, ...c }));
   const base = HYPOTHESES.find((x) => x.id === h.id);
