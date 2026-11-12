@@ -6,15 +6,15 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
-import { confidenceName, valueName, daysName, dateRu, VERDICTS, PENDING } from './core.js';
+import { confidenceName, valueName, daysName, dateRu, VERDICTS } from './core.js';
 import { agoText } from './requests.jsx';
 import { EditDialog } from './edit-dialog.jsx';
 import { DecisionDialog } from './decision-dialog.jsx';
 import { Emoji } from './emoji.jsx';
 
-const Section = ({ title, action, children }) => (
+const Section = ({ title, children }) => (
   <section className="vd-card__sec">
-    {action ? <div className="vd-card__head"><h3 className="vd-h4">{title}</h3>{action}</div> : <h3 className="vd-h4">{title}</h3>}
+    <h3 className="vd-h3">{title}</h3>
     {children}
   </section>
 );
@@ -57,12 +57,15 @@ export function HypothesisDrawer({ id }) {
           {h.at && <span className="vd-meta__item" title="Дата"><Icon name="Calendar" size={16} />{dateRu(h.at)}</span>}
         </span>
       )}
-      primaryAction={<Button variant="secondary" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" />}
     >
       <div className="vd-card">
-        {h.what && <p className="vd-text" data-user-content>{h.what}</p>}
-        <Section title="Решение" action={<Button variant="secondary" size="sm" label={h.verdict ? 'Изменить решение' : 'Принять решение'} icon={<Icon name="Flag01" size={20} />} onClick={() => setDeciding(true)} data-test-id="drawer-decide" />}>
-          {h.verdict ? (
+        <div className="vd-card__intro">
+          {h.what && <p className="vd-text" data-user-content>{h.what}</p>}
+          <span className="vd-hug"><Button variant="secondary" size="sm" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" /></span>
+        </div>
+        <Section title="Решение">
+          <span className="vd-hug"><Button variant="secondary" size="sm" label={h.verdict ? 'Изменить решение' : 'Принять решение'} onClick={() => setDeciding(true)} data-test-id="drawer-decide" /></span>
+          {h.verdict && (
             <div className="vd-card__list">
               <div className="vd-card__who">
                 <Badge size="sm" variant={VERDICTS[h.verdict.decision].badge} label={VERDICTS[h.verdict.decision].label} />
@@ -71,7 +74,7 @@ export function HypothesisDrawer({ id }) {
               {h.verdict.note && <p className="vd-text" data-user-content>{h.verdict.note}</p>}
               {sprint && <p className="vd-text">В плане: {sprint.name}</p>}
             </div>
-          ) : <p className="vd-dim">{PENDING}</p>}
+          )}
         </Section>
         <Section title="Оценки">
           <ul className="vd-card__list">
