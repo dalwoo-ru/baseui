@@ -1,6 +1,5 @@
 import { useState } from '../../../src/react.js';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
-import { Card } from '../../../src/components/Card.jsx';
 import { Accordion } from '../../../src/components/Accordion.jsx';
 import { Banner } from '../../../src/components/Banner.jsx';
 import { Status } from '../../../src/components/Status.jsx';
@@ -91,7 +90,7 @@ export function Decide() {
       <div className="vd-cols vd-cols--form">
         <div className="vd-col"><div className="vd-island vd-pad"><DecideForm key={store.plan.join()} /></div></div>
         <aside className="vd-side">
-          <Card variant="surface" padding={5} data-test-id="decide-summary">
+          <div className="vd-island vd-pad" data-test-id="decide-summary">
             <Stack relation="group">
               <span className="vd-eyebrow">План недели</span>
               <ul className="vd-plan">
@@ -116,7 +115,7 @@ export function Decide() {
                 </Banner>
               )}
             </Stack>
-          </Card>
+          </div>
         </aside>
       </div>
     </div>

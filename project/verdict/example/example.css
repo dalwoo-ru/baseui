@@ -4,7 +4,7 @@ body { margin: 0; }
 .vd-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--bui-layout-margin); }
 /* lint-ok raw-size: the room under the page for the pinned tray, whose height is fixed by its content */
 .vd-main { padding-bottom: 120px; }
-.vd-page { display: flex; flex-direction: column; gap: var(--bui-rel-section); padding-block: var(--bui-spacing-8) var(--bui-spacing-10); }
+.vd-page { display: flex; flex-direction: column; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-8) var(--bui-spacing-10); }
 :where(.vd) a { color: inherit; text-decoration: none; }
 
 /* ---- type ---- */
@@ -24,7 +24,7 @@ body { margin: 0; }
 .vd-quote { padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
 
 /* ---- the top bar ---- */
-.vd-top { position: sticky; top: 0; z-index: var(--bui-z-index-10); background: var(--vd-island); box-shadow: var(--bui-shadow-sm); }
+.vd-top { position: sticky; top: 0; z-index: var(--bui-z-index-10); background: var(--vd-island); }
 .vd-top__in { display: flex; align-items: center; gap: var(--bui-spacing-6); height: 64px; }
 .vd-brand { display: inline-flex; align-items: center; gap: var(--bui-spacing-3); }
 .vd-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--bui-radius-lg); background: var(--bui-background-brand); color: var(--bui-extensions-text-and-icon-on-brand); }
@@ -223,7 +223,7 @@ body { margin: 0; }
 .vd-topic__act { flex-wrap: wrap; }
 
 /* the white islands */
-.vd-island { background: var(--vd-island); border-radius: var(--bui-radius-3xl); box-shadow: var(--bui-shadow-sm); }
+.vd-island { background: var(--vd-island); border-radius: var(--bui-radius-3xl); }
 .vd-panel { overflow: hidden; }
 .vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; padding: var(--bui-spacing-3) var(--bui-spacing-4); border-bottom: 1px solid var(--bui-border-primary); }
 .vd-panel__group { display: flex; align-items: center; gap: var(--bui-spacing-3); flex-wrap: wrap; }

@@ -1,6 +1,5 @@
 import { useState } from '../../../src/react.js';
 import { Button } from '../../../src/components/Button.jsx';
-import { Card } from '../../../src/components/Card.jsx';
 import { Form } from '../../../src/components/Form.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { PasswordInput } from '../../../src/components/PasswordInput.jsx';
@@ -25,7 +24,7 @@ export function Login() {
   };
   return (
     <main className="vd-login">
-      <div className="vd-login__box"><Card variant="surface" padding={6}>
+      <div className="vd-login__box"><div className="vd-island vd-pad">
         <Stack relation="group">
           <span className="vd-mark" aria-hidden="true"><Icon name="Check" size={20} weight={3} /></span>
           <h1 className="vd-h2">Вход в Вердикт</h1>
@@ -35,7 +34,7 @@ export function Login() {
             <Button variant="primary" size="lg" type="submit" label="Войти" data-test-id="login-submit" />
           </Form>
         </Stack>
-      </Card></div>
+      </div></div>
     </main>
   );
 }
