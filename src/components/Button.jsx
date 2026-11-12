@@ -121,7 +121,7 @@ describe(Button, 'Triggers an action or navigates. A label that does not fit in 
   variant: ["'primary' | 'secondary' | 'ghost' | 'destructive'", "'secondary'", 'Visual style'],
   size: ["'xsm' | 'sm' | 'md' | 'lg'", "'md'", 'Height and padding: 32 / 40 / 48 / 56 px'],
   textSize: ["12 | 14 | 16 | 20", 'the first of the size', 'Text size inside the size: xsm 12; sm 14 or 12; md 16 or 14; lg 16 or 20. Another value falls back to the default of the size. A button in a row with an input takes the input text size and height'],
-  look: ["'button' | 'toggle'", "'button'", 'A button that stands beside a Segmented Control takes its look: the height (36 px), the corners and the regular weight of the text. Use it with `variant="secondary"` in the row of the toggles of a page'],
+  look: ["'button' | 'toggle'", "'button'", 'A button that stands beside a Segmented Control takes its look: the height (36 px, or 48 px at `size="md"`, beside a large Segmented Control and a small Search Input), the corners and the regular weight of the text. Use it with `variant="secondary"` in the row of the toggles of a page'],
   disabled: ['boolean', 'false', 'Disables the button'],
   loading: ['boolean', 'false', 'Shows a spinner and blocks interaction'],
   iconOnly: ['boolean', 'false', 'A square button with only the icon; `label` becomes its accessible name (IconButton sets it)'],

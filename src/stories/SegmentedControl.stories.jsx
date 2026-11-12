@@ -31,7 +31,7 @@ export default meta({
   },
   argTypes: {
     motion: { control: 'inline-radio', options: ['theme', 'off', 'basic', 'enhanced'], mapping: { theme: undefined } },
-    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     fullWidth: { control: 'boolean' },
     shape: { control: 'inline-radio', options: ['rounded', 'full'] },
     showIcon: { control: 'boolean' },

@@ -142,7 +142,7 @@ describe(SegmentedControl, 'A control for switching between a few exclusive opti
   value: ['string', null, 'Selected value'],
   defaultValue: ['string', null, 'Initial value (first enabled)'],
   onValueChange: ['(value: string, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
-  size: ["'sm' | 'md'", "'md'", 'Control height'],
+  size: ["'sm' | 'md' | 'lg'", "'md'", 'Control height: sm is 36px, md 44px, lg 48px (the height of a small Search Input)'],
   fullWidth: ['boolean', 'false', 'Fill the container width; segments are equal'],
   showIcon: ['boolean', 'true', 'Show the item icons'],
   showLabel: ['boolean', 'true', 'Show the item labels; with it off the control is icons only and the label becomes the accessible name'],

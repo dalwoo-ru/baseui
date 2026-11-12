@@ -259,5 +259,3 @@ body { margin: 0; }
 
 /* the title of a topic is a step larger than the other headings of the page, and stands level with the buttons beside it */
 .vd-topic__title .vd-topic__h { font-size: var(--bui-header-sm); line-height: var(--bui-header-sm--line-height); }
-/* the search stands as high as the toggles beside it (36px), the height of the field is its own property */
-.vd-panel__bar .vd-search.vd-search { --fs-height: 36px; }

@@ -177,6 +177,7 @@
 .bui-button[data-hug-icon] { padding-inline-start: calc(var(--btn-px) - var(--btn-pull, 4px)); }
 .bui-button[data-size="sm"] { --btn-pull: 3px; }
 /* the look of a Segmented Control (small), for a button in the row of toggles */
+.bui-button[data-look="toggle"][data-size="md"] { --btn-h: 48px; --btn-radius: var(--bui-radius-2xl); }
 .bui-button[data-look="toggle"] { --btn-h: 36px; --btn-radius: var(--bui-radius-custom-14); font-weight: var(--bui-font-weight-normal); }
 .bui-button[data-size="xsm"] { --btn-pull: 2px; }
 .bui-button:focus-visible { outline: var(--bui-focus-outline-width) solid var(--bui-focus-outline-color); outline-offset: var(--bui-focus-outline-offset); }
@@ -1771,7 +1772,8 @@
 .bui-segmented--sm { --seg-item: 32px; border-radius: var(--bui-radius-custom-14); }
 .bui-segmented--sm .bui-segmented__item { height: var(--seg-item); border-radius: var(--bui-radius-xl); }
 .bui-segmented--sm .bui-segmented__thumb { border-radius: var(--bui-radius-xl); }
-.bui-segmented--md .bui-segmented__item { height: var(--seg-item); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
+.bui-segmented--lg { --seg-item: 44px; }
+.bui-segmented--md .bui-segmented__item, .bui-segmented--lg .bui-segmented__item { height: var(--seg-item); font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); }
 .bui-segmented__icon { display: inline-flex; flex: none; width: 20px; height: 20px; }
 .bui-segmented__icon > * { width: 100%; height: 100%; }
 .bui-segmented__counter { font: inherit; font-weight: 400; color: var(--bui-text-and-icon-secondary); }
