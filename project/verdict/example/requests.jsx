@@ -7,6 +7,7 @@ import { Status } from '../../../src/components/Status.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
+import { SearchInput } from '../../../src/components/SearchInput.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
@@ -155,30 +156,37 @@ export function Requests() {
   const [scope, setScope] = useState('all');
   const [picked, setPicked] = useState(null);
   const [sources, setSources] = useState(false);
+  const [query, setQuery] = useState('');
   const actions = useRequestActions();
-  const pool = scope === 'new' ? store.requests.filter((r) => !handled(r)) : store.requests;
+  const found = (t) => String(t).toLowerCase().includes(query.trim().toLowerCase());
+  const pool = (scope === 'new' ? store.requests.filter((r) => !handled(r)) : store.requests);
   const newCount = store.requests.filter((r) => !handled(r)).length;
-  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null);
+  // in the topics the search looks at the titles of the topics, in the list at the requests: their text, source and topic
+  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null).filter((g) => !query.trim() || found(g.title));
+  const shown = view === 'list' ? pool.filter((r) => !query.trim() || found(r.text) || found(r.source) || found(r.topic.title)) : pool;
   const selected = groups.find((g) => g.id === picked) || (mobile ? null : groups[0]) || null;
   // a group that is gone from the list is not picked any more, so it does not open again when it comes back
   useEffect(() => { if (picked && !groups.some((g) => g.id === picked)) setPicked(null); }, [picked, groups.length]);
   const bar = {
-    start: (
+    start: <SearchInput label={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} placeholder={view === 'list' ? 'Поиск по запросам' : 'Поиск по темам'} labelPlacement="none" size="sm" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} data-test-id="search" />,
+    end: (
       <>
-        <SegmentedControl label="Вид" showLabel={false} size="sm" value={view} onValueChange={setView} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
+        <SegmentedControl label="Вид" showLabel={false} size="sm" value={view} onValueChange={(v) => { setView(v); setQuery(''); }} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
         <SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
+        <Button variant="secondary" size="sm" look="toggle" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </>
     ),
-    end: <Button variant="secondary" size="sm" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />,
   };
   return (
     <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Запросы</h1></header>
-      <Panel className="vd-panel--fill" flush={view === 'topics' && pool.length > 0} {...bar}>
+      <Panel className="vd-panel--fill" flush={view === 'topics' && pool.length > 0 && groups.length > 0} {...bar}>
         {pool.length === 0 ? (
           <Status status="neutral" title="Новых запросов нет" actionLabel="Все запросы" onAction={() => setScope('all')} />
+        ) : (view === 'list' ? shown.length === 0 : groups.length === 0) ? (
+          <Status status="neutral" title="Ничего не найдено" actionLabel="Сбросить поиск" onAction={() => setQuery('')} />
         ) : view === 'list' ? (
-          <RequestsList data={pool} actions={actions} />
+          <RequestsList data={shown} actions={actions} />
         ) : (
           <div className="vd-inbox">
             <List title="Темы" size="md" spacing="md" className="vd-inbox__list">

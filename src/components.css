@@ -176,6 +176,8 @@
 /* a button that hugs its content and starts with an icon: the icon has air inside its box, so the left padding is a little smaller (optical compensation: 4px, 3px for sm, 2px for xsm) */
 .bui-button[data-hug-icon] { padding-inline-start: calc(var(--btn-px) - var(--btn-pull, 4px)); }
 .bui-button[data-size="sm"] { --btn-pull: 3px; }
+/* the look of a Segmented Control (small), for a button in the row of toggles */
+.bui-button[data-look="toggle"] { --btn-h: 36px; --btn-radius: var(--bui-radius-custom-14); font-weight: var(--bui-font-weight-normal); }
 .bui-button[data-size="xsm"] { --btn-pull: 2px; }
 .bui-button:focus-visible { outline: var(--bui-focus-outline-width) solid var(--bui-focus-outline-color); outline-offset: var(--bui-focus-outline-offset); }
 .bui-button__content { display: inline-flex; align-items: center; gap: var(--btn-gap); }

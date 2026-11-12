@@ -1,5 +1,9 @@
 # Changelog
 
+## Button: an optional `look="toggle"` (shared)
+
+A button in a row with a Segmented Control can take its look: 36 px high, the corners of the small control, the regular weight of the text. The default is the old button.
+
 ## Drawer: it slides in when it is mounted already open (shared)
 
 A `Drawer` that a page mounts with `open` from the start (`{show && <Drawer open />}`) opened with no motion, because its slide is a transition from the starting style. It is now closed for the first frame and opens on the next, so it slides in like a drawer that is opened later. A drawer that is opened and closed by its `open` prop is as before.

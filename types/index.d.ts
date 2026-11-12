@@ -576,7 +576,7 @@ export interface BreadcrumbsProps extends Omit<ComponentProps<'nav'>, "items" | 
 /** Links that show where the user is in a hierarchy. A trail longer than its room stays on one line and scrolls sideways, starting at its end */
 export function Breadcrumbs(props: BreadcrumbsProps): ReactElement | null;
 
-export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "children" | "variant" | "size" | "textSize" | "disabled" | "loading" | "iconOnly" | "rel" | "icon" | "endContent" | "shape" | "width" | "tooltip" | "href" | "type" | "target" | "onClick" | "clickAction"> {
+export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label" | "children" | "variant" | "size" | "textSize" | "look" | "disabled" | "loading" | "iconOnly" | "rel" | "icon" | "endContent" | "shape" | "width" | "tooltip" | "href" | "type" | "target" | "onClick" | "clickAction"> {
   /**
    * Visible text and accessible name
    */
@@ -600,6 +600,11 @@ export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label
    * @default the first of the size
    */
   textSize?: 12 | 14 | 16 | 20;
+  /**
+   * A button that stands beside a Segmented Control takes its look: the height (36 px), the corners and the regular weight of the text. Use it with `variant="secondary"` in the row of the toggles of a page
+   * @default 'button'
+   */
+  look?: 'button' | 'toggle';
   /**
    * Disables the button
    * @default false

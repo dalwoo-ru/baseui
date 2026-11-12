@@ -87,6 +87,11 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/requests`);
   await page.waitForSelector('[data-test-id=group-autosave]');
   ok((await page.locator('[data-test-id^=group-]').count()) === 11, `${name}: the requests are in groups at once`);
+  await T('search').fill('pdf');
+  await page.waitForTimeout(300);
+  ok((await page.locator('[data-test-id^=group-]').count()) === 1, `${name}: the search in the topics looks at the titles of the topics`);
+  await T('search').fill('');
+  await page.waitForTimeout(300);
   ok((await T('group-h-history').innerText()).includes('История изменений'), `${name}: a group that is attached to a hypothesis is named like the hypothesis`);
   await T('group-h-history').locator('button').dispatchEvent('click');
   await T('topic-hypothesis').click();
