@@ -130,8 +130,8 @@ export function suggestions(requests, linked, topicOf = (r) => categorize(r.text
 /**
  * The groups of the requests for the inbox. A request that is attached to a hypothesis stands in the group of that hypothesis (the group is named like it);
  * a new request whose topic fits a hypothesis that already has requests joins that group; the rest stand in the group of their topic.
- * The groups with new requests come first, the most new first; the group without a topic is the last.
- * { id, kind: 'hypothesis' | 'topic', topic, title, fit, all, open }
+ * The groups with unread requests come first, the most unread first, then the ones with new (not attached) requests; the group without a topic is the last.
+ * { id, kind: 'hypothesis' | 'topic', topic, title, fit, all, open, unread }
  */
 export function groupRequests(requests, hypothesisName, hypothesisEmoji = (_id) => '') {
   const handled = (r) => !!(r.hypothesis || r.dismissed);
@@ -151,9 +151,9 @@ export function groupRequests(requests, hypothesisName, hypothesisEmoji = (_id) 
     .map(({ id, requests: all }) => {
       const hyp = id.startsWith('h-') ? id.slice(2) : null;
       const topic = all[0].topic;
-      return { id, kind: hyp ? 'hypothesis' : 'topic', emoji: (hyp ? hypothesisEmoji(hyp) : topic.emoji) || '', topic, title: hyp ? hypothesisName(hyp) : topic.title, fit: hyp || topic.hypothesis || null, all, open: all.filter((r) => !handled(r)) };
+      return { id, kind: hyp ? 'hypothesis' : 'topic', unread: all.filter((r) => !r.read).length, emoji: (hyp ? hypothesisEmoji(hyp) : topic.emoji) || '', topic, title: hyp ? hypothesisName(hyp) : topic.title, fit: hyp || topic.hypothesis || null, all, open: all.filter((r) => !handled(r)) };
     })
-    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || Number(b.open.length > 0) - Number(a.open.length > 0) || b.open.length - a.open.length || b.all.length - a.all.length);
+    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || Number(b.unread > 0) - Number(a.unread > 0) || b.unread - a.unread || Number(b.open.length > 0) - Number(a.open.length > 0) || b.open.length - a.open.length || b.all.length - a.all.length);
 }
 
 // ---- what the team decides about a hypothesis

@@ -90,6 +90,12 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/requests`);
   await page.waitForSelector('[data-test-id=group-autosave]');
   ok((await page.locator('[data-test-id^=group-]').count()) === 17, `${name}: the requests are in groups at once`);
+  // the counter of a topic is red while it has unread requests, and grey once they are read; a topic that is attached takes its new requests by itself
+  const badge = (id) => T(id).locator('.bui-badge').first();
+  ok((await badge('group-h-sharing').getAttribute('data-variant')) === 'critical', `${name}: a topic with unread requests has a red counter`);
+  await T('group-h-sharing').locator('button').dispatchEvent('click');
+  await page.waitForTimeout(300);
+  ok((await badge('group-h-sharing').getAttribute('data-variant')) === 'secondary', `${name}: the counter turns grey when the requests are read`);
   await T('search').fill('pdf');
   await page.waitForTimeout(300);
   ok((await page.locator('[data-test-id^=group-]').count()) === 1, `${name}: the search in the topics looks at the titles of the topics`);
@@ -120,7 +126,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.getByText('Пропустить', { exact: true }).last().click();
   await page.waitForTimeout(400);
   await page.keyboard.press('Escape');
-  await page.getByRole('radio', { name: /^Новые/ }).click();
+  await page.getByRole('radio', { name: /^Без гипотезы/ }).click();
   ok((await T('request-r30').count()) === 0, `${name}: a skipped request leaves the new ones`);
   await page.getByRole('radio', { name: 'Списком' }).click();
   await page.getByRole('radio', { name: /^Все/ }).click();
@@ -129,10 +135,15 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.getByText('Вернуть в новые', { exact: true }).dispatchEvent('click');
   await page.waitForTimeout(300);
   await page.getByRole('radio', { name: 'По темам' }).click();
-  await page.getByRole('radio', { name: /^Новые/ }).click();
+  await page.getByRole('radio', { name: /^Без гипотезы/ }).click();
   await T('group-other').locator('button').dispatchEvent('click');
   await page.getByText('Спасибо, всё работает хорошо').first().waitFor();
   ok((await page.getByText('Спасибо, всё работает хорошо').count()) >= 1, `${name}: a request taken back is new again`);
+  // a topic that is attached takes its new requests by itself: three of the nine of "sharing" were never attached by hand
+  await page.goto(`${base}#/h/sharing`);
+  await page.waitForSelector('[role=dialog]');
+  ok(/Запросы · 9/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the requests of an attached topic are attached by themselves`);
+  await page.keyboard.press('Escape');
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
   ok((await page.locator('[role=dialog] .vd-card__quotes li').count()) === 6, `${name}: the requests of the topic are attached to the hypothesis`);

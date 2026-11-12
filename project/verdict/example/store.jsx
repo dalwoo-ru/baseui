@@ -17,6 +17,8 @@ const initial = () => ({
   removed: [],        // the ids of the hypotheses taken off the list
   topics: {},         // request id -> a topic the team moved it to by hand
   dismissed: {},      // request id -> true: the team skipped it
+  detached: {},       // request id -> true: taken off a hypothesis by hand, so it is not attached to it again by its topic
+  read: Object.fromEntries(REQUESTS.filter((r) => r.ago > 1).map((r) => [r.id, true])),   // request id -> true: read; the latest ones are not
   counted: {},        // request id -> true: it was added to the number of requests of its hypothesis
   linked: LINKED_SEED,   // request id -> the id of the hypothesis it was attached to; many are attached from the start, as in a product in use
   session: 'anna',    // who is signed in; null when nobody is
@@ -55,18 +57,23 @@ export function StoreProvider({ children }) {
     const requests = [...REQUESTS, ...state.imported].filter((r) => on.has(r.source));
     const user = USERS.find((u) => u.id === state.session) || null;
     const topicOf = (r) => (state.topics[r.id] ? topicById(state.topics[r.id]) : categorize(r.text).topic);
+    // a topic that is attached to a hypothesis (some request of it is) attaches its new requests to that hypothesis by itself, unless a person took one off by hand or skipped it
+    const alive = new Set(hyps.map((h) => h.id));
+    const attachedHyps = new Set(Object.values(state.linked).filter((id) => alive.has(id)));
+    const hypothesisOf = (r, topic) => state.linked[r.id] || (!state.detached[r.id] && !state.dismissed[r.id] && topic.hypothesis && attachedHyps.has(topic.hypothesis) ? topic.hypothesis : null);
     // the plan: a hypothesis is in a sprint only while the team decides to do it
     const goes = hyps.filter((h) => h.verdict?.decision === 'go');
     const sprints = SPRINTS.map((sp) => {
       const items = goes.filter((h) => state.planned[h.id] === sp.id);
       return { ...sp, items, load: items.reduce((n, h) => n + (h.days || 0), 0) };
     });
+    const shaped = requests.map((r) => { const topic = topicOf(r); return { ...r, topic, hypothesis: hypothesisOf(r, topic), dismissed: !!state.dismissed[r.id], read: !!state.read[r.id] }; });
     return {
       ...state, hyps, weights, scores, sprints,
       unplanned: goes.filter((h) => !SPRINTS.some((sp) => sp.id === state.planned[h.id])),
-      requests: requests.map((r) => ({ ...r, topic: topicOf(r), hypothesis: state.linked[r.id] || null, dismissed: !!state.dismissed[r.id] })),
+      requests: shaped,
       suggestions: suggestions(requests, { ...state.linked, ...state.dismissed }, topicOf),
-      linkedTo: (id) => requests.filter((r) => state.linked[r.id] === id),
+      linkedTo: (id) => shaped.filter((r) => r.hypothesis === id),
       sourceCounts: Object.fromEntries(state.sources.map((x) => [x.name, [...REQUESTS, ...state.imported].filter((r) => r.source === x.name).length])),
       user, team: TEAM, members: USERS, can: (what) => !!user && CAN[user.role].includes(what),
       authorOf: (id) => USERS.find((u) => u.id === id) || null,
@@ -76,11 +83,14 @@ export function StoreProvider({ children }) {
       /** Attach requests to a hypothesis; with `count` the number of its requests grows by them. */
       attachRequests: (ids, hypothesisId, { count = false } = {}) => patchLog(`Добавил запросы (${ids.length}) к «${nameOf(state, hypothesisId)}»`, (s) => {
         const linked = { ...s.linked, ...Object.fromEntries(ids.map((id) => [id, hypothesisId])) };
-        if (!count) return { linked };
+        const detached = Object.fromEntries(Object.entries(s.detached).filter(([k]) => !ids.includes(k)));
+        if (!count) return { linked, detached };
         const base = [...HYPOTHESES, ...s.custom].find((h) => h.id === hypothesisId);
         const now = { ...(base || {}), ...(s.edits[hypothesisId] || {}) };
-        return { linked, counted: { ...s.counted, ...Object.fromEntries(ids.map((id) => [id, true])) }, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
+        return { linked, detached, counted: { ...s.counted, ...Object.fromEntries(ids.map((id) => [id, true])) }, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
       }),
+      /** The requests of a topic that a person has opened are read. */
+      markRead: (ids) => patch((s) => (ids.some((id) => !s.read[id]) ? { read: { ...s.read, ...Object.fromEntries(ids.map((id) => [id, true])) } } : {})),
       dismissRequests: (ids) => patchLog(`Пропустил запросы (${ids.length})`, (s) => ({ dismissed: { ...s.dismissed, ...Object.fromEntries(ids.map((id) => [id, true])) } })),
       /** Back to the new ones: what was added to the number of requests of a hypothesis is taken off it. */
       restoreRequests: (ids) => patchLog(`Вернул запросы в новые (${ids.length})`, (s) => {
@@ -93,7 +103,7 @@ export function StoreProvider({ children }) {
           edits[hid] = { ...(s.edits[hid] || {}), requests: Math.max(0, (now.requests ?? 0) - n) };
         }
         const without = (map) => Object.fromEntries(Object.entries(map).filter(([k]) => !ids.includes(k)));
-        return { edits, linked: without(s.linked), counted: without(s.counted), dismissed: without(s.dismissed) };
+        return { edits, linked: without(s.linked), counted: without(s.counted), dismissed: without(s.dismissed), detached: { ...s.detached, ...Object.fromEntries(ids.map((id) => [id, true])) } };
       }),
       moveRequest: (id, topicId) => patchLog(`Перенёс запрос в тему «${topicById(topicId).title}»`, (s) => ({ topics: { ...s.topics, [id]: topicId } })),
       setAssumption: (id, change) => patchLog(`Изменил «${nameOf(state, id)}»`, (s) => ({ edits: { ...s.edits, [id]: { ...(s.edits[id] || {}), ...change } } })),

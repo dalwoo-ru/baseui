@@ -163,8 +163,10 @@ export function Requests() {
   const [query, setQuery] = useState('');
   const actions = useRequestActions();
   const found = (t) => String(t).toLowerCase().includes(query.trim().toLowerCase());
-  const pool = (scope === 'new' ? store.requests.filter((r) => !handled(r)) : store.requests);
-  const newCount = store.requests.filter((r) => !handled(r)).length;
+  // two sets: all the requests, and the ones that no hypothesis has (not skipped)
+  const free = (r) => !r.hypothesis && !r.dismissed;
+  const pool = (scope === 'free' ? store.requests.filter(free) : store.requests);
+  const freeCount = store.requests.filter(free).length;
   // in the topics the search looks at the titles of the topics, in the list at the requests: their text, source and topic
   const groups = groupRequests(pool, (id) => store.byId(id)?.name || null, (id) => store.byId(id)?.emoji || '').filter((g) => !query.trim() || found(g.title));
   const shown = view === 'list' ? pool.filter((r) => !query.trim() || found(r.text) || found(r.source) || found(r.topic.title)) : pool;
@@ -175,7 +177,7 @@ export function Requests() {
     start: (
       <>
         <SegmentedControl label="Вид" showLabel={false} size="sm" className="vd-ctl" value={view} onValueChange={(v) => { setView(v); setQuery(''); }} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
-        <SegmentedControl label="Какие" showLabel={false} size="sm" className="vd-ctl" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
+        <SegmentedControl label="Какие" showLabel={false} size="sm" className="vd-ctl" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'free', label: 'Без гипотезы', counter: freeCount }]} />
         <Button variant="secondary" size="sm" look="toggle" className="vd-ctl" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </>
     ),
@@ -196,8 +198,8 @@ export function Requests() {
             <List size="md" spacing="md" className="vd-island vd-inbox__list" aria-label="Темы">
               {groups.map((g) => (
                 <ListItem
-                  key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
-                  details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}{g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}</span>}
+                  key={g.id} current={selected?.id === g.id} onClick={() => { setPicked(g.id); store.markRead(g.all.filter((x) => !x.read).map((x) => x.id)); }} data-test-id={`group-${g.id}`}
+                  details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}<Badge size="sm" variant={g.unread > 0 ? 'critical' : 'secondary'} type="counter" label={g.unread > 0 ? g.unread : g.all.length} /></span>}
                 ><Emoji value={g.emoji} />{g.title}</ListItem>
               ))}
             </List>

@@ -89,7 +89,7 @@ describe('the groups of the requests', () => {
     expect(g.find((x) => x.id === 'autosave')).toBeUndefined();
   });
   test('a group that is all attached goes below the ones with new requests', () => {
-    const attached = reqs.map((r) => (r.topic.id === 'pdf' ? { ...r, hypothesis: 'pdf' } : r));
+    const attached = reqs.map((r) => ({ ...r, read: true, ...(r.topic.id === 'pdf' ? { hypothesis: 'pdf' } : {}) }));
     const g = groupRequests(attached, name);
     const i = g.findIndex((x) => x.id === 'h-pdf');
     expect(g[i].open).toHaveLength(0);
@@ -153,5 +153,15 @@ describe('the emoji of the hypotheses and of the topics', () => {
     for (const h of HYPOTHESES) expect(EMOJIS).toContain(h.emoji);
     for (const t of TOPICS) expect(EMOJIS).toContain(t.emoji);
     for (const t of TOPICS.filter((x) => x.hypothesis)) expect(t.emoji).toBe(HYPOTHESES.find((h) => h.id === t.hypothesis).emoji);
+  });
+});
+
+describe('the unread requests of the groups', () => {
+  const rs = REQUESTS.slice(0, 20).map((r) => ({ ...r, topic: categorize(r.text).topic, hypothesis: null, dismissed: false, read: r.ago > 5 }));
+  test('a group counts its unread requests, and the groups with unread requests come first', () => {
+    const g = groupRequests(rs, () => null);
+    for (const x of g) expect(x.unread).toBe(x.all.filter((r) => !r.read).length);
+    const firstRead = g.findIndex((x) => x.unread === 0);
+    if (firstRead >= 0) expect(g.slice(firstRead).filter((x) => x.id !== 'other').every((x) => x.unread === 0)).toBe(true);
   });
 });
