@@ -1,13 +1,13 @@
-/* The theme of the project: the brand and the accent are the success green of baseui, so the product of decisions ("verdict": a decision taken) wears the color of "done". It answers only to the pages that load this file. */
+/* The theme of the project: no color for now, so that nothing distracts from the decision. The brand and the accent are the text color turned into a fill: black on the light theme, white on the dark one. It answers only to the pages that load this file. */
 @import url("components/components.css");
 :root:not([data-theme="dark"]), [data-theme="light"], [data-theme="dark"] {
-  --bui-background-accent: var(--bui-extensions-background-success);
-  --bui-background-accent-hover: var(--bui-extensions-background-success-hover);
-  --bui-text-and-icon-accent: var(--bui-extensions-text-and-icon-success-hover);
-  --bui-extensions-border-accent: var(--bui-extensions-border-success);
-  --bui-background-brand: var(--bui-extensions-background-success);
-  --bui-background-brand-hover: var(--bui-extensions-background-success-hover);
-  --bui-extensions-text-and-icon-on-brand: var(--bui-extensions-text-and-icon-always-dark);
-  --bui-extensions-background-light-accent: var(--bui-extensions-background-light-success);
-  --bui-extensions-background-light-accent-hover: var(--bui-extensions-background-light-success-hover);
+  --bui-background-accent: var(--bui-text-and-icon-primary);
+  --bui-background-accent-hover: color-mix(in srgb, var(--bui-text-and-icon-primary) 82%, var(--bui-background-primary));
+  --bui-text-and-icon-accent: var(--bui-text-and-icon-primary);
+  --bui-extensions-border-accent: var(--bui-text-and-icon-primary);
+  --bui-background-brand: var(--bui-text-and-icon-primary);
+  --bui-background-brand-hover: color-mix(in srgb, var(--bui-text-and-icon-primary) 82%, var(--bui-background-primary));
+  --bui-extensions-text-and-icon-on-brand: var(--bui-background-primary);
+  --bui-extensions-background-light-accent: var(--bui-background-secondary);
+  --bui-extensions-background-light-accent-hover: var(--bui-background-tertiary);
 }
