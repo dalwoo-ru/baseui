@@ -2,14 +2,14 @@ import { useState } from '../../../src/react.js';
 import { Drawer } from '../../../src/components/Drawer.jsx';
 import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Button } from '../../../src/components/Button.jsx';
-import { Slider } from '../../../src/components/Slider.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { VALUE_LABELS, days, num } from './core.js';
+import { LEVEL_OPTIONS, confidenceLevel, confidenceName, days, num } from './core.js';
 import { HYPOTHESES } from './data.js';
 
 const Part = ({ title, children }) => (
@@ -60,11 +60,11 @@ export function HypothesisDrawer({ id }) {
         <Part title="Допущения команды">
           <Stack relation="related">
             <Stack relation="tight">
-              <Slider label={`Ценность для пользователя: ${VALUE_LABELS[h.value]}`} min={1} max={5} step={1} value={h.value} onValueChange={(v) => store.setAssumption(h.id, { value: v })} data-test-id="drawer-value" />
+              <SelectInput label="Ценность для пользователя" options={LEVEL_OPTIONS} value={String(h.value)} onValueChange={(v) => store.setAssumption(h.id, { value: Number(v) })} data-test-id="drawer-value" />
               <p className="vd-note">{h.why}</p>
             </Stack>
             <Stack relation="tight">
-              <Slider label={`Уверенность: ${Math.round(h.confidence)}%`} min={5} max={100} step={5} value={h.confidence} onValueChange={(v) => store.setAssumption(h.id, { confidence: v })} data-test-id="drawer-confidence" />
+              <SelectInput label="Уверенность" options={LEVEL_OPTIONS} value={String(confidenceLevel(h.confidence))} onValueChange={(v) => store.setAssumption(h.id, { confidence: Number(v) * 20 })} data-test-id="drawer-confidence" />
               <p className="vd-note">{h.sure}</p>
             </Stack>
           </Stack>
@@ -74,7 +74,7 @@ export function HypothesisDrawer({ id }) {
           <ul className="vd-calc">
             <li><span>Спрос</span><b>{num(s.demand)}</b><i>× {num(w * 100)}%</i></li>
             <li><span>Ценность</span><b>{num(s.worth)}</b><i>× {num((1 - w) * 100)}%</i></li>
-            <li><span>Уверенность</span><b>{Math.round(h.confidence)}%</b><i>множитель</i></li>
+            <li><span>Уверенность</span><b>{confidenceName(h.confidence)}</b><i>× {h.confidence}%</i></li>
             <li data-total><span>Ожидаемая польза</span><b>{num(s.benefit, 1)}</b><i>из 100</i></li>
             <li data-total><span>Польза в день</span><b>{num(s.perDay, 1)}</b><i>÷ {days(h.days)}</i></li>
           </ul>

@@ -13,7 +13,7 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { OUTCOMES, days, num, plural, dateRu, decisionMarkdown } from './core.js';
+import { OUTCOMES, days, num, plural, dateRu, decisionMarkdown, valueName, confidenceName } from './core.js';
 
 const OUTCOME_OPTIONS = Object.entries(OUTCOMES).map(([value, label]) => ({ value, label }));
 const OUTCOME_BADGE = { open: 'secondary', confirmed: 'success-light', rejected: 'critical-light', revisit: 'warning-light' };
@@ -63,7 +63,7 @@ function DecisionCard({ d, open }) {
               <table className="vd-snap">
                 <caption>Допущения на момент решения (вес спроса {d.weights?.demandWeight ?? 50}%)</caption>
                 <thead><tr><th scope="col">Гипотеза</th><th scope="col">Запросы</th><th scope="col">Дни</th><th scope="col">Ценность</th><th scope="col">Увер.</th><th scope="col">Польза</th></tr></thead>
-                <tbody>{d.snapshot.map((s) => <tr key={s.id} data-chosen={d.plan.includes(s.id) || undefined}><th scope="row">{s.name}</th><td>{s.requests}</td><td>{s.days}</td><td>{s.value}</td><td>{Math.round(s.confidence)}%</td><td>{num(s.benefit)}</td></tr>)}</tbody>
+                <tbody>{d.snapshot.map((s) => <tr key={s.id} data-chosen={d.plan.includes(s.id) || undefined}><th scope="row">{s.name}</th><td>{s.requests}</td><td>{s.days}</td><td>{valueName(s.value)}</td><td>{confidenceName(s.confidence)}</td><td>{num(s.benefit)}</td></tr>)}</tbody>
               </table>
             </Stack>
           </Accordion>

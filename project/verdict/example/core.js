@@ -11,6 +11,12 @@
 // A plan is a set of hypotheses that fits the capacity (days of development); the best plan is the one with the largest total benefit, found exactly (a set of up to 18 hypotheses).
 
 export const DEFAULTS = { capacity: 3, demandWeight: 50 };
+/** The five steps of a rating, for the value and for the confidence alike: 1..5 for the value, 20..100 (%) for the confidence. */
+export const LEVELS = ['Очень низкая', 'Низкая', 'Средняя', 'Высокая', 'Очень высокая'];
+export const LEVEL_OPTIONS = LEVELS.map((label, i) => ({ value: String(i + 1), label }));
+export const valueName = (v) => LEVELS[Math.min(5, Math.max(1, Math.round(v))) - 1];
+export const confidenceLevel = (c) => Math.min(5, Math.max(1, Math.round(c / 20)));
+export const confidenceName = (c) => LEVELS[confidenceLevel(c) - 1];
 export const VALUE_LABELS = { 1: 'почти не заметят', 2: 'небольшой эффект', 3: 'заметный эффект', 4: 'сильный эффект', 5: 'меняет работу с продуктом' };
 const EPS = 1e-9;
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
@@ -127,7 +133,7 @@ export function reasonNotChosen(h, plan, hyps, scores, capacity) {
       ? `Не помещается рядом с выбранным: ${room}. Польза в день ниже (${num(s.perDay, 1)} против ${num(bestPerDay, 1)}).`
       : `Не помещается рядом с выбранным: ${room}.`;
   }
-  if (h.confidence < 50) return `Пока слишком мало уверенности (${h.confidence}%): сначала проверим, что это действительно нужно.`;
+  if (h.confidence < 50) return `Пока слишком мало уверенности (${confidenceName(h.confidence).toLowerCase()}): сначала проверим, что это действительно нужно.`;
   return `Можно взять следующей: польза в день ${num(s.perDay, 1)}, ресурс на неделю уже занят.`;
 }
 

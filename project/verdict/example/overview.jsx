@@ -6,6 +6,7 @@ import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Slider } from '../../../src/components/Slider.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
 import { Stack, Group } from '../../../src/components/Layout.jsx';
 import { Dialog } from '../../../src/components/Dialog.jsx';
@@ -17,7 +18,7 @@ import { CapacityBar } from '../components/capacitybar.jsx';
 import { BubbleChart } from '../components/bubblechart.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { days, num } from './core.js';
+import { LEVEL_OPTIONS, confidenceLevel, confidenceName, valueName, days, num } from './core.js';
 
 const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
@@ -67,8 +68,8 @@ function HypothesisTable() {
     { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <Link className="vd-row__name" href={href(`/h/${h.id}`)} onClick={(e) => e.stopPropagation()}>{h.name}</Link> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', renderCell: (h) => h.requests },
     { key: 'days', header: 'Срок', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
-    { key: 'value', header: 'Ценность', sortable: true, align: 'end', renderCell: (h) => `${h.value} из 5` },
-    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', renderCell: (h) => `${Math.round(h.confidence)}%` },
+    { key: 'value', header: 'Ценность', sortable: true, align: 'end', renderCell: (h) => valueName(h.value) },
+    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', renderCell: (h) => confidenceName(h.confidence) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
   const columns = mobile ? all.filter((c) => ['name', 'days', 'perDay'].includes(c.key)) : all;
@@ -103,8 +104,8 @@ function AddDialog({ open, onClose }) {
           <NumberInput label="Запросов за месяц" min={0} step={1} value={v.requests} onValueChange={(n) => set({ requests: n === '' ? 0 : n })} />
           <NumberInput label="Оценка, дней" min={0.5} step={0.5} value={v.days} onValueChange={(n) => set({ days: n === '' ? 1 : n })} />
         </FormRow>
-        <Slider label="Ценность для пользователя" showValue min={1} max={5} step={1} value={v.value} onValueChange={(n) => set({ value: n })} />
-        <Slider label="Уверенность, %" showValue min={5} max={100} step={5} value={v.confidence} onValueChange={(n) => set({ confidence: n })} />
+        <SelectInput label="Ценность для пользователя" options={LEVEL_OPTIONS} value={String(v.value)} onValueChange={(n) => set({ value: Number(n) })} />
+        <SelectInput label="Уверенность" options={LEVEL_OPTIONS} value={String(confidenceLevel(v.confidence))} onValueChange={(n) => set({ confidence: Number(n) * 20 })} />
       </Form>
     </Dialog>
   );
