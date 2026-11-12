@@ -1,0 +1,121 @@
+{
+  "id": "verdict",
+  "name": "Verdict",
+  "description": "A service for small teams that decides which hypotheses to test first: the ideas side by side, the plan that fits the week, and a log of decisions with their reasons. Sample data, no server",
+  "map": {
+    "about": "a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons",
+    "people": "product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not",
+    "business": "a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to",
+    "lookAt": "tools for prioritization and product discovery (ICE and RICE scoring, opportunity trees, decision logs and ADRs)",
+    "flows": [
+      {
+        "name": "Compare hypotheses",
+        "job": "see the ideas side by side with their cost, demand and the assumptions behind the value, and compare a few of them in detail",
+        "files": [
+          "example/core.js",
+          "example/overview.jsx",
+          "example/hypothesis.jsx",
+          "example/compare.jsx"
+        ]
+      },
+      {
+        "name": "Choose for the week",
+        "job": "fit the ideas into the capacity of the week and see which set gives the most, and how sure that is",
+        "files": [
+          "example/core.js",
+          "example/overview.jsx",
+          "example/store.jsx"
+        ]
+      },
+      {
+        "name": "Record the decision",
+        "job": "write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due",
+        "files": [
+          "example/decide.jsx",
+          "example/log.jsx",
+          "example/core.js"
+        ]
+      }
+    ]
+  },
+  "entries": {
+    "showcase": "index.html",
+    "example": "example/index.html"
+  },
+  "importmapPages": [
+    "index.html",
+    "example/index.html"
+  ],
+  "fixtures": {
+    "sizes": [
+      "example/"
+    ]
+  },
+  "crawl": {
+    "page": "example/index.html",
+    "routes": [
+      "#/",
+      "#/compare",
+      "#/decide",
+      "#/log"
+    ]
+  },
+  "tiers": {
+    "text": [
+      "*.md",
+      "**/*.md"
+    ],
+    "test": [
+      "tests/**"
+    ],
+    "check": [
+      "tools/check/*.mjs"
+    ],
+    "shared": [
+      "components/**",
+      "*.js",
+      "*.jsx",
+      "*.css",
+      "example/core.js",
+      "example/store.jsx",
+      "example/data.js",
+      "example/util.js",
+      "example/shell.jsx",
+      "example/app.jsx"
+    ],
+    "page": [
+      "example/**",
+      "showcase/**"
+    ]
+  },
+  "checks": [
+    {
+      "name": "constitution",
+      "script": "tools/check/constitution.mjs",
+      "cost": 20,
+      "touches": [
+        "components/**",
+        "example/**",
+        "showcase/**",
+        "verdict.css",
+        "~/src/constitution/**",
+        "~/tokens.css",
+        "~/src/components.css",
+        "~/src/components/**"
+      ]
+    },
+    {
+      "name": "flow",
+      "script": "tools/check/flow.mjs",
+      "cost": 15,
+      "touches": [
+        "components/**",
+        "example/**",
+        "verdict.css",
+        "~/src/components.css",
+        "~/src/components/Drawer.jsx",
+        "~/src/components/Form.jsx"
+      ]
+    }
+  ]
+}

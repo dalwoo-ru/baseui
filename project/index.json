@@ -16,5 +16,14 @@
       "showcase": "index.html",
       "example": "example/index.html"
     }
+  },
+  {
+    "id": "verdict",
+    "name": "Verdict",
+    "description": "A service for small teams that decides which hypotheses to test first: the ideas side by side, the plan that fits the week, and a log of decisions with their reasons. Sample data, no server",
+    "entries": {
+      "showcase": "index.html",
+      "example": "example/index.html"
+    }
   }
 ]

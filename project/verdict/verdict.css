@@ -1,0 +1,26 @@
+/* The theme of the project: a calm green accent for a product about decisions ("verdict": a decision taken), over the light and the dark theme of baseui. It answers only to the pages that load this file. */
+@import url("components/components.css");
+:root:not([data-theme="dark"]), [data-theme="light"] {
+  --bui-background-accent: #0f766e;
+  --bui-background-accent-hover: #0b5f58;
+  --bui-text-and-icon-accent: #0f766e;
+  --bui-extensions-border-accent: #0f766e;
+  --bui-background-brand: #0f766e;
+  --bui-background-brand-hover: #0b5f58;
+  --bui-extensions-text-and-icon-on-brand: #ffffff;
+  --bui-extensions-background-light-accent: #d9f2ee;
+  --bui-extensions-background-light-accent-hover: #c8ebe5;
+  --bui-background-secondary: #f3f5f4;
+  --bui-background-tertiary: #e7ebe9;
+}
+[data-theme="dark"] {
+  --bui-background-accent: #2bb5a6;
+  --bui-background-accent-hover: #3dc6b7;
+  --bui-text-and-icon-accent: #4fd1c2;
+  --bui-extensions-border-accent: #2bb5a6;
+  --bui-background-brand: #2bb5a6;
+  --bui-background-brand-hover: #3dc6b7;
+  --bui-extensions-text-and-icon-on-brand: #04201d;
+  --bui-extensions-background-light-accent: #12332f;
+  --bui-extensions-background-light-accent-hover: #17413c;
+}

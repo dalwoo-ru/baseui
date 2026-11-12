@@ -1,0 +1,17 @@
+# Instructions for Verdict
+
+## The map
+
+- **What:** a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons
+- **Who:** product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not
+- **Business:** a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to
+- **Look at:** tools for prioritization and product discovery (ICE and RICE scoring, opportunity trees, decision logs and ADRs)
+- **Flows:**
+  - Compare hypotheses: see the ideas side by side with their cost, demand and the assumptions behind the value, and compare a few of them in detail (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`, `example/compare.jsx`)
+  - Choose for the week: fit the ideas into the capacity of the week and see which set gives the most, and how sure that is (`example/core.js`, `example/overview.jsx`, `example/store.jsx`)
+  - Record the decision: write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due (`example/decide.jsx`, `example/log.jsx`, `example/core.js`)
+
+## Working in the project
+
+- Read the root `AGENTS.md` first: the lenses, the defaults and the checks. This project has no rules of its own yet; its tests are in `project/verdict/tests` and its checks in `project/verdict/tools/check`
+- Generated from `project/verdict/project.json` by `tools/build/projects.mjs`: change the map there

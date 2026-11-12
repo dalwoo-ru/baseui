@@ -1,0 +1,35 @@
+# Verdict
+
+A product for small teams that decide which hypotheses to test first, built on baseui to test a whole product in one folder (`project/README.md`). Sample data, no server: the browser keeps the state (localStorage).
+
+**The problem.** Ideas live in chats, tables and documents. They are hard to compare, nobody agrees on the priorities, and a month later nobody remembers why one hypothesis was taken and another was not.
+
+**The idea.** A decision has three parts, and the product walks the team through them in one place:
+
+1. **See and compare** the hypotheses: the facts (requests, estimate), the assumptions the team makes (value, confidence) with their reasons, the expected benefit and the benefit per day. A list, a map (time against benefit) and a side-by-side comparison of two to four.
+2. **Choose for the week.** The capacity (3 days) is a budget: the product finds the set of hypotheses that gives the most benefit and fits it, shows the plans that were close, and says how stable the advice is when the assumptions move.
+3. **Record the decision.** What was decided, why this and not the rest (a reason for each rejected idea, pre-filled from the numbers and editable), how the team will know it worked and when it will look again. The log keeps the numbers as they were, lets the team mark the outcome, and copies the record as text.
+
+## The model (`example/core.js`, held by `tests/core.test.mjs`)
+
+Requests are not the value: *Collaborative editing* has the fewest requests and may be the most valuable (they come from the biggest teams). So the score has two kinds of input:
+
+- **Facts** the team has: requests per month, the estimate in days.
+- **Assumptions** of the team, each with its reason shown next to it and a slider to disagree: value (1 to 5) and confidence (percent). The values in `example/data.js` are the assumptions of this example, explained there.
+
+`benefit = (demand × w + worth × (1 − w)) × confidence`, where demand is the requests as a share of the largest, worth is the value as a share of 5, `w` is how much the team lets the demand count (a slider). `perDay = benefit ÷ days`. The best plan is exact (every set that fits the capacity is tried), and the **stability** moves the assumptions 240 times (the weight 20 to 80 percent, the value ±1, the confidence ±20 points) and counts how often the advice stays the same.
+
+With the data of the task (3 days) the advice is *Export to PDF* and *Contextual hints*, not *Autosave*, although *Autosave* has the most requests: two cheap ideas give more benefit than one expensive one, and the product says so and shows the close alternative.
+
+## Places
+
+- **Example** (`example/`): `#/` the hypotheses (list or map, sorting, a type filter, the advice, the method), `#/h/:id` one hypothesis in a drawer, `#/compare`, `#/decide`, `#/log`. The plan of the week stays pinned at the bottom.
+- **Showcase** (`index.html`, `showcase/`): the colors and the components of the project.
+- **Theme** (`verdict.css`): a green accent on the light and the dark theme of baseui.
+- **Components** (`components/`): `CapacityBar`, `BubbleChart`, `Dots` and `ShareBar`; they depend on baseui only. Entry: `baseui-kit/project/verdict`.
+
+## Checks
+
+- `tests/core.test.mjs` (vitest): the score, the plan, the stability, the words, the record.
+- `tools/check/flow.mjs` (a browser check, `project.json` → `checks`): the three scenarios end to end, on a desktop and on a phone.
+- `tools/check/constitution.mjs`: the audit of the constitution on every page.
