@@ -5,6 +5,8 @@ import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Avatar } from '../../../src/components/Avatar.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
+import { List, ListItem } from '../../../src/components/List.jsx';
+import { Divider } from '../../../src/components/Divider.jsx';
 import { ROLES } from './data.js';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
@@ -48,13 +50,14 @@ export function Header({ path }) {
         </nav>
         <div className="vd-top__tools">
           <IconButton variant="ghost" size="sm" label={store.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'} icon={<Icon name={store.theme === 'dark' ? 'Sun' : 'Moon01'} size={20} />} onClick={() => store.setTheme(store.theme === 'dark' ? 'light' : 'dark')} />
-          <Popover placement="bottom-end" label="Профиль" trigger={(props) => <Avatar name={store.user.name} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
-            <div className="vd-profile">
-              <div className="vd-profile__who"><strong>{store.user.name}</strong><span className="vd-dim">{ROLES[store.user.role]} · {store.team.name}</span></div>
-              <Button variant="ghost" size="sm" label="История действий" icon={<Icon name="Clock" size={20} />} onClick={() => go('/activity')} />
-              <Button variant="ghost" size="sm" label="Сбросить пример" icon={<Icon name="RefreshCw01" size={20} />} onClick={() => setReset(true)} />
-              <Button variant="ghost" size="sm" label="Выйти" icon={<Icon name="LogOut01" size={20} />} onClick={() => { store.logout(); go('/requests'); }} data-test-id="logout" />
-            </div>
+          <Popover placement="bottom-end" label="Профиль" panelClassName="vd-acc__pop" trigger={(props) => <Avatar name={store.user.name} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
+            <List aria-label="Профиль"><ListItem avatar={<Avatar name={store.user.name} size={48} shape="rounded" tooltip={false} />} subtitle={`${ROLES[store.user.role]} · ${store.team.name}`}>{store.user.name}</ListItem></List>
+            <Divider className="vd-acc__div" />
+            <List aria-label="Меню профиля">
+              <ListItem icon={<Icon name="Clock" size={24} />} onClick={() => go('/activity')}>История действий</ListItem>
+              <ListItem icon={<Icon name="RefreshCw01" size={24} />} onClick={() => setReset(true)}>Сбросить пример</ListItem>
+              <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={() => { store.logout(); go('/requests'); }} data-test-id="logout">Выйти</ListItem>
+            </List>
           </Popover>
         </div>
       </div>
@@ -67,5 +70,7 @@ export function Header({ path }) {
 export function useShellEffects(path) {
   const store = useStore();
   useEffect(() => { document.documentElement.setAttribute('data-theme', store.theme); }, [store.theme]);
+  // the enhanced motion of the design system: the dialogs, the drawers, the menus, the toasts and the switches move more
+  useEffect(() => { document.documentElement.setAttribute('data-motion', 'enhanced'); }, []);
   useEffect(() => { if (!path.startsWith('/h/')) window.scrollTo(0, 0); }, [path]);
 }

@@ -1,6 +1,6 @@
 // The model of the decision (example/core.js): the score, the best plan, its stability, the reasons and the record.
 import { describe, expect, test } from 'vitest';
-import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions } from '../example/core.js';
+import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions, groupRequests } from '../example/core.js';
 import { HYPOTHESES, PAST_DECISION, REQUESTS } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
@@ -137,5 +137,32 @@ describe('the requests and their suggestions', () => {
   test('every hypothesis topic points at a hypothesis of the example', () => {
     const ids = HYPOTHESES.map((h) => h.id);
     for (const s of suggestions(REQUESTS, {})) if (s.topic.hypothesis) expect(ids).toContain(s.topic.hypothesis);
+  });
+});
+
+describe('the groups of the requests', () => {
+  const name = (id) => ({ pdf: 'Экспорт в PDF', autosave: 'Автосохранение черновиков' })[id] || null;
+  const reqs = REQUESTS.map((r) => ({ ...r, topic: categorize(r.text).topic, hypothesis: null, dismissed: false }));
+  test('the groups with new requests come first, and the one without a topic is last', () => {
+    const g = groupRequests(reqs, name);
+    expect(g[0].open.length).toBeGreaterThanOrEqual(g[1].open.length);
+    expect(g.at(-1).id).toBe('other');
+  });
+  test('attached requests stand in a group named like the hypothesis, and a new request of a fitting topic joins it', () => {
+    const attached = reqs.map((r) => (['r1', 'r2'].includes(r.id) ? { ...r, hypothesis: 'autosave' } : r));
+    const g = groupRequests(attached, name);
+    const auto = g.find((x) => x.id === 'h-autosave');
+    expect(auto.kind).toBe('hypothesis');
+    expect(auto.title).toBe('Автосохранение черновиков');
+    expect(auto.all).toHaveLength(5);
+    expect(auto.open).toHaveLength(3);
+    expect(g.find((x) => x.id === 'autosave')).toBeUndefined();
+  });
+  test('a group that is all attached goes below the ones with new requests', () => {
+    const attached = reqs.map((r) => (r.topic.id === 'pdf' ? { ...r, hypothesis: 'pdf' } : r));
+    const g = groupRequests(attached, name);
+    const i = g.findIndex((x) => x.id === 'h-pdf');
+    expect(g[i].open).toHaveLength(0);
+    expect(g.slice(0, i).every((x) => x.open.length > 0)).toBe(true);
   });
 });

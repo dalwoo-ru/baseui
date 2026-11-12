@@ -56,4 +56,5 @@ function Showcase() {
   );
 }
 
+document.documentElement.setAttribute('data-motion', 'enhanced');
 createRoot(document.getElementById('root')).render(<Showcase />);

@@ -16,6 +16,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=take-best]');
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
+  ok((await page.evaluate(() => [document.documentElement.getAttribute('data-motion'), getComputedStyle(document.documentElement).getPropertyValue('--bui-fx').trim()])).join() === 'enhanced,1', `${name}: the enhanced motion of the design system is on`);
+
   // 0. the people: sign out, a wrong password is refused, another person of the team signs in with other rights, the owner turns a source off
   await page.goto(`${base}#/`);
   await T('profile').click();
@@ -81,33 +83,36 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 7, `${name}: the new hypothesis is in the table`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
-  // 1c. requests: topics on one side, the chosen topic with its requests on the other; a topic starts a hypothesis or joins one; a request can be moved or skipped; the list of all takes things back
+  // 1c. requests: groups with the new ones first, a group of a hypothesis is named like it; one button "to a hypothesis"; a request can be skipped and taken back
   await page.goto(`${base}#/requests`);
   await page.waitForSelector('[data-test-id=group-autosave]');
-  ok((await page.locator('[data-test-id^=group-]').count()) === 11, `${name}: the requests are in topics at once`);
-  await T('group-notifications').click();
+  ok((await page.locator('[data-test-id^=group-]').count()) === 11, `${name}: the requests are in groups at once`);
+  ok((await T('group-h-history').innerText()).includes('История изменений'), `${name}: a group that is attached to a hypothesis is named like the hypothesis`);
+  await T('group-notifications').locator('button').dispatchEvent('click');
   await T('topic-primary').click();
   ok(await page.getByRole('dialog').getByText('К гипотезе').count() > 0, `${name}: one button opens the dialog "to a hypothesis"`);
   ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: with no hypothesis to fit, the dialog creates a new one and the title of the topic fills the name`);
   await T('link-submit').click();
   await page.waitForTimeout(600);
-  ok((await T('group-notifications').count()) === 0, `${name}: a topic that became a hypothesis leaves the new ones`);
-  await T('group-autosave').click();
+  ok((await T('group-notifications').count()) === 0, `${name}: a group that became a hypothesis is named like it`);
+  await T('group-autosave').locator('button').dispatchEvent('click');
   await T('topic-primary').click();
   await T('link-submit').click();
   await page.waitForTimeout(500);
-  ok((await T('group-autosave').count()) === 0, `${name}: with a hypothesis to fit, the dialog attaches to it at once`);
+  ok((await T('group-autosave').count()) === 0 && (await T('group-h-autosave').count()) === 1, `${name}: with a hypothesis to fit, the dialog attaches to it at once`);
   await T('group-other').locator('button').dispatchEvent('click');
   await T('request-r30').getByRole('button', { name: 'Ещё про запрос' }).dispatchEvent('click');
   await page.getByText('Пропустить', { exact: true }).last().click();
   await page.waitForTimeout(400);
+  await page.keyboard.press('Escape');
+  await page.getByRole('radio', { name: /^Новые/ }).click();
   ok((await T('group-other').count()) === 0, `${name}: a skipped request leaves the new ones`);
-  await page.getByRole('radio', { name: /^Все/ }).click();
   await page.getByRole('radio', { name: 'Списком' }).click();
+  await page.getByRole('radio', { name: /^Все/ }).click();
   await T('restore-r30').click();
   await page.waitForTimeout(300);
-  await page.getByRole('radio', { name: /^Новые/ }).click();
   await page.getByRole('radio', { name: 'По темам' }).click();
+  await page.getByRole('radio', { name: /^Новые/ }).click();
   ok((await T('group-other').count()) === 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');

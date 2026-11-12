@@ -229,3 +229,32 @@ export function suggestions(requests, linked, topicOf = (r) => categorize(r.text
     .map((g) => ({ ...g, sources: [...new Set(g.requests.map((r) => r.source))] }))
     .sort((a, b) => b.requests.length - a.requests.length);
 }
+
+/**
+ * The groups of the requests for the inbox. A request that is attached to a hypothesis stands in the group of that hypothesis (the group is named like it);
+ * a new request whose topic fits a hypothesis that already has requests joins that group; the rest stand in the group of their topic.
+ * The groups with new requests come first, the most new first; the group without a topic is the last.
+ * { id, kind: 'hypothesis' | 'topic', topic, title, fit, all, open }
+ */
+export function groupRequests(requests, hypothesisName) {
+  const handled = (r) => !!(r.hypothesis || r.dismissed);
+  const attachedTo = new Set(requests.filter((r) => r.hypothesis && hypothesisName(r.hypothesis)).map((r) => r.hypothesis));
+  const keyOf = (r) => {
+    if (r.hypothesis && hypothesisName(r.hypothesis)) return `h-${r.hypothesis}`;
+    if (r.topic.hypothesis && attachedTo.has(r.topic.hypothesis)) return `h-${r.topic.hypothesis}`;
+    return r.topic.id;
+  };
+  const map = new Map();
+  for (const r of requests) {
+    const id = keyOf(r);
+    if (!map.has(id)) map.set(id, { id, requests: [] });
+    map.get(id).requests.push(r);
+  }
+  return [...map.values()]
+    .map(({ id, requests: all }) => {
+      const hyp = id.startsWith('h-') ? id.slice(2) : null;
+      const topic = all[0].topic;
+      return { id, kind: hyp ? 'hypothesis' : 'topic', topic, title: hyp ? hypothesisName(hyp) : topic.title, fit: hyp || topic.hypothesis || null, all, open: all.filter((r) => !handled(r)) };
+    })
+    .sort((a, b) => Number(a.id === 'other') - Number(b.id === 'other') || Number(b.open.length > 0) - Number(a.open.length > 0) || b.open.length - a.open.length || b.all.length - a.all.length);
+}

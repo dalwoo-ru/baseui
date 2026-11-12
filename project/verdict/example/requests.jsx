@@ -1,6 +1,7 @@
 import { useState, useEffect } from '../../../src/react.js';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Drawer } from '../../../src/components/Drawer.jsx';
+import { Badge } from '../../../src/components/Badge.jsx';
 import { Dropdown } from '../../../src/components/Dropdown.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
@@ -11,7 +12,7 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { TOPICS, OTHER, plural } from './core.js';
+import { TOPICS, OTHER, plural, groupRequests } from './core.js';
 import { LinkDialog } from './link-dialog.jsx';
 import { Panel } from './panel.jsx';
 
@@ -63,23 +64,22 @@ function RequestAction({ r, actions }) {
     );
 }
 
-/** One topic: what it is, the one thing to do with its new requests, and the requests of the topic. */
+/** One group: its title, the one thing to do with its new requests, and its requests. A group of a hypothesis is named like the hypothesis. */
 function TopicDetail({ group, actions, inDrawer = false }) {
   const store = useStore();
-  const { topic, open, all } = group;
-  const real = topic.id !== 'other';
+  const { open, all } = group;
   const more = [{ value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> }];
   const pick = () => store.dismissRequests(open.map((r) => r.id));
-  const todo = real && open.length > 0;
+  const todo = group.id !== 'other' && open.length > 0;
   return (
-    <section className="vd-topic" data-test-id={`topic-${topic.id}`} aria-label={topic.title}>
+    <section className="vd-topic" data-test-id={`topic-${group.id}`} aria-label={group.title}>
       <header className="vd-topic__head">
         <div className="vd-topic__title">
-          {!inDrawer && <h2 className="vd-h3">{topic.title}</h2>}
+          {!inDrawer && <h2 className="vd-h3">{group.title}</h2>}
         </div>
         {todo && (
           <div className="vd-topic__act">
-            <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, topic, topic.title)} data-test-id="topic-primary" />
+            <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />
             <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />
           </div>
         )}
@@ -136,25 +136,22 @@ function SourcesDrawer({ onClose }) {
 export function Requests() {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
-  const [scope, setScope] = useState('new');
   const [view, setView] = useState('topics');
+  const [scope, setScope] = useState('all');
   const [picked, setPicked] = useState(null);
   const [sources, setSources] = useState(false);
   const actions = useRequestActions();
   const pool = scope === 'new' ? store.requests.filter((r) => !handled(r)) : store.requests;
   const newCount = store.requests.filter((r) => !handled(r)).length;
-  const groups = [...TOPICS, OTHER]
-    .map((topic) => ({ topic, all: pool.filter((r) => r.topic.id === topic.id), open: pool.filter((r) => r.topic.id === topic.id && !handled(r)) }))
-    .filter((g) => g.all.length)
-    .sort((a, b) => Number(a.topic.id === 'other') - Number(b.topic.id === 'other') || b.open.length - a.open.length || b.all.length - a.all.length);
-  const selected = groups.find((g) => g.topic.id === picked) || (mobile ? null : groups[0]) || null;
-  // a topic that is gone from the list is not picked any more, so it does not open again when it comes back
-  useEffect(() => { if (picked && !groups.some((g) => g.topic.id === picked)) setPicked(null); }, [picked, groups.length]);
+  const groups = groupRequests(pool, (id) => store.byId(id)?.name || null);
+  const selected = groups.find((g) => g.id === picked) || (mobile ? null : groups[0]) || null;
+  // a group that is gone from the list is not picked any more, so it does not open again when it comes back
+  useEffect(() => { if (picked && !groups.some((g) => g.id === picked)) setPicked(null); }, [picked, groups.length]);
   const bar = {
     start: (
       <>
-        <SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'new', label: 'Новые', counter: newCount }, { value: 'all', label: 'Все', counter: store.requests.length }]} />
         <SegmentedControl label="Вид" showLabel={false} size="sm" value={view} onValueChange={setView} options={[{ value: 'topics', label: 'По темам' }, { value: 'list', label: 'Списком' }]} />
+        <SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
       </>
     ),
     end: <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />,
@@ -171,7 +168,11 @@ export function Requests() {
           <div className="vd-inbox">
             <List title="Темы" size="md" spacing="md" className="vd-inbox__list">
               {groups.map((g) => (
-                <ListItem key={g.topic.id} current={selected?.topic.id === g.topic.id} details={g.all.length} onClick={() => setPicked(g.topic.id)} data-test-id={`group-${g.topic.id}`}>{g.topic.title}</ListItem>
+                <ListItem
+                  key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
+                  icon={g.kind === 'hypothesis' ? <Icon name="Paperclip" size={20} /> : undefined}
+                  details={g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}
+                >{g.title}</ListItem>
               ))}
             </List>
             {!mobile && selected && <div className="vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}
@@ -179,7 +180,7 @@ export function Requests() {
         )}
       </Panel>
       {mobile && view === 'topics' && selected && (
-        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={selected.topic.title}>
+        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={selected.title}>
           <TopicDetail group={selected} actions={actions} inDrawer />
         </Drawer>
       )}
