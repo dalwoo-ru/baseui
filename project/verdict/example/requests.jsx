@@ -36,16 +36,19 @@ function useRequestActions() {
   return { link, dialog };
 }
 
-/** The rest for a request: another topic, or skip. */
+/** The rest for a request: for a new one another topic or skip, for one that is attached or skipped the way back. */
 function RowMenu({ r }) {
   const store = useStore();
-  const options = [
-    { value: 'skip', label: 'Пропустить', icon: <Icon name="XClose" size={20} /> },
-    { type: 'group', label: 'Перенести в тему' },
-    ...[...TOPICS, OTHER].filter((t) => t.id !== r.topic.id).map((t) => ({ value: `t:${t.id}`, label: t.id === 'other' ? 'Без темы' : t.title })),
-  ];
-  const pick = (v) => (v === 'skip' ? store.dismissRequests([r.id]) : store.moveRequest(r.id, v.slice(2)));
-  return <Dropdown label="Ещё про запрос" size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Ещё про запрос" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
+  const back = r.hypothesis ? 'Отвязать от гипотезы' : 'Вернуть в новые';
+  const options = r.hypothesis || r.dismissed
+    ? [{ value: 'back', label: back, icon: <Icon name={r.hypothesis ? 'Link01' : 'FlipBackward'} size={20} /> }]
+    : [
+      { value: 'skip', label: 'Пропустить', icon: <Icon name="XClose" size={20} /> },
+      { type: 'group', label: 'Перенести в тему' },
+      ...[...TOPICS, OTHER].filter((t) => t.id !== r.topic.id).map((t) => ({ value: `t:${t.id}`, label: t.id === 'other' ? 'Без темы' : t.title })),
+    ];
+  const pick = (v) => (v === 'back' ? store.restoreRequests([r.id]) : v === 'skip' ? store.dismissRequests([r.id]) : store.moveRequest(r.id, v.slice(2)));
+  return <Dropdown label="Ещё про запрос" size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Ещё про запрос" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id={`request-menu-${r.id}`} />} />;
 }
 
 /** What happened to a request: new, added to a hypothesis, or skipped. */
@@ -56,7 +59,7 @@ const handled = (r) => !!(r.hypothesis || r.dismissed);
 function RequestAction({ r, actions, compact = false }) {
   const store = useStore();
   const name = r.topic.id === 'other' ? short(r.text) : r.topic.title;
-  if (handled(r)) return <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />;
+  if (handled(r)) return <RowMenu r={r} />;
   return (
     <span className="vd-req-act">
       {compact
@@ -116,14 +119,14 @@ function RequestsList({ data, actions }) {
   const topicOf = (r) => {
     const hyp = r.hypothesis && store.byId(r.hypothesis);
     if (hyp) return <span className="vd-topic__h">{hyp.name}<Clip /></span>;
-    if (r.dismissed) return <span className="vd-dim">Пропущено</span>;
-    return <span className="vd-dim">{r.topic.id === 'other' ? 'Без темы' : r.topic.title}</span>;
+    if (r.dismissed) return 'Пропущено';
+    return r.topic.id === 'other' ? 'Без темы' : r.topic.title;
   };
   const topicKey = (r) => (r.hypothesis && store.byId(r.hypothesis)?.name) || (r.dismissed ? 'я' : r.topic.title);
   const all = [
-    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, width: pixel(130), renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
+    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, width: pixel(130), renderCell: (r) => agoText(r.ago) },
     { key: 'text', header: 'Запрос', width: proportional(5, { minWidth: 220 }), renderCell: (r) => <span data-user-content>{r.text}</span> },
-    { key: 'source', header: 'Источник', sortable: true, width: pixel(170), renderCell: (r) => <span className="vd-dim">{r.source}</span> },
+    { key: 'source', header: 'Источник', sortable: true, width: pixel(170), renderCell: (r) => r.source },
     { key: 'topic', header: 'Тема', sortable: true, sortValue: topicKey, width: proportional(3, { minWidth: 180 }), renderCell: topicOf },
     { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 120), renderCell: (r) => <RequestAction r={r} actions={actions} compact /> },
   ];

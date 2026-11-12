@@ -121,7 +121,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await T('request-r30').count()) === 0, `${name}: a skipped request leaves the new ones`);
   await page.getByRole('radio', { name: 'Списком' }).click();
   await page.getByRole('radio', { name: /^Все/ }).click();
-  await T('restore-r30').click();
+  await T('request-menu-r30').dispatchEvent('click');
+  await page.getByText('Вернуть в новые', { exact: true }).click();
   await page.waitForTimeout(300);
   await page.getByRole('radio', { name: 'По темам' }).click();
   await page.getByRole('radio', { name: /^Новые/ }).click();
