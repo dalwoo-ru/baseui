@@ -51,9 +51,10 @@ export function Overview() {
   };
   const waiting = store.hyps.filter((h) => !h.verdict).length;
   return (
-    <div className="vd-wrap vd-page">
+    <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
       <Panel
+        className="vd-panel--fill"
         start={<SegmentedControl label="Какие" showLabel={false} size="sm" className="vd-ctl" value={scope} onValueChange={setScope} showCounter options={[{ value: 'pending', label: 'Ждут решения', counter: waiting }, { value: 'all', label: 'Все', counter: store.hyps.length }]} />}
         end={<>
           {store.removed.length > 0 && <Button variant="ghost" size="sm" label={`Вернуть убранные (${store.removed.length})`} onClick={() => store.restoreHypotheses()} data-test-id="restore" />}

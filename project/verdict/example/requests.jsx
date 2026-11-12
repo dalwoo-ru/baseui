@@ -170,7 +170,10 @@ export function Requests() {
   // in the topics the search looks at the titles of the topics, in the list at the requests: their text, source and topic
   const groups = groupRequests(pool, (id) => store.byId(id)?.name || null, (id) => store.byId(id)?.emoji || '').filter((g) => !query.trim() || found(g.title));
   const shown = view === 'list' ? pool.filter((r) => !query.trim() || found(r.text) || found(r.source) || found(r.topic.title)) : pool;
-  const selected = groups.find((g) => g.id === picked) || (mobile ? null : groups[0]) || null;
+  // the list of topics in three blocks, told apart by dividers only: the topics with no hypothesis, the requests with no topic, the topics with a hypothesis
+  const blocks = [groups.filter((g) => g.kind === 'topic' && g.id !== 'other'), groups.filter((g) => g.id === 'other'), groups.filter((g) => g.kind === 'hypothesis')].filter((b) => b.length > 0);
+  const ordered = blocks.flat();
+  const selected = ordered.find((g) => g.id === picked) || (mobile ? null : ordered[0]) || null;
   // a group that is gone from the list is not picked any more, so it does not open again when it comes back
   useEffect(() => { if (picked && !groups.some((g) => g.id === picked)) setPicked(null); }, [picked, groups.length]);
   const bar = {
@@ -195,14 +198,18 @@ export function Requests() {
           <RequestsList data={shown} actions={actions} />
         ) : (
           <div className="vd-inbox">
-            <List size="md" spacing="md" className="vd-island vd-inbox__list" aria-label="Темы">
-              {groups.map((g) => (
-                <ListItem
-                  key={g.id} current={selected?.id === g.id} onClick={() => { setPicked(g.id); store.markRead(g.all.filter((x) => !x.read).map((x) => x.id)); }} data-test-id={`group-${g.id}`}
-                  details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}<Badge size="sm" variant={g.unread > 0 ? 'critical' : 'secondary'} type="counter" label={g.unread > 0 ? g.unread : g.all.length} /></span>}
-                ><Emoji value={g.emoji} />{g.title}</ListItem>
+            <div className="vd-island vd-inbox__list">
+              {blocks.map((block, i) => (
+                <List key={block[0].id} size="md" spacing="md" divider={i < blocks.length - 1} aria-label="Темы">
+                  {block.map((g) => (
+                    <ListItem
+                      key={g.id} current={selected?.id === g.id} onClick={() => { setPicked(g.id); store.markRead(g.all.filter((x) => !x.read).map((x) => x.id)); }} data-test-id={`group-${g.id}`}
+                      details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}<Badge size="sm" variant={g.unread > 0 ? 'critical' : 'secondary'} type="counter" label={g.unread > 0 ? g.unread : g.all.length} /></span>}
+                    ><Emoji value={g.emoji} />{g.title}</ListItem>
+                  ))}
+                </List>
               ))}
-            </List>
+            </div>
             {!mobile && selected && <div className="vd-island vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}
           </div>
         )}
