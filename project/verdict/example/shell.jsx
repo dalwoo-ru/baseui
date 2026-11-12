@@ -8,6 +8,7 @@ import { Popover } from '../../../src/components/Popover.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { Divider } from '../../../src/components/Divider.jsx';
 import { ROLES } from './data.js';
+import { Logo } from './logo.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
@@ -17,14 +18,6 @@ const NAV = [
   { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
   { path: '/decisions', label: 'Решения', match: (p) => p.startsWith('/decisions') || p === '/decide' },
 ];
-
-function Mark() {
-  return (
-    <span className="vd-mark" aria-hidden="true">
-      <Icon name="Check" size={20} weight={3} />
-    </span>
-  );
-}
 
 /** The top bar: the name, the places of the product, and the settings of the example. */
 export function Header({ path }) {
@@ -36,9 +29,8 @@ export function Header({ path }) {
   return (
     <header className="vd-top">
       <div className="vd-wrap vd-top__in">
-        <a className="vd-brand" href={href('/requests')} aria-label="Вердикт, к запросам">
-          <Mark />
-          <span className="vd-brand__name">Вердикт</span>
+        <a className="vd-brand" href={href('/requests')} aria-label="Verdict, к запросам">
+          <Logo />
         </a>
         <nav className="vd-nav" aria-label="Разделы">
           {NAV.map((n) => (

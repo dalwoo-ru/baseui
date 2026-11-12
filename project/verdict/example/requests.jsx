@@ -174,7 +174,7 @@ export function Requests() {
   return (
     <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Запросы</h1></header>
-      <Panel className="vd-panel--fill" {...bar}>
+      <Panel className="vd-panel--fill" flush={view === 'topics' && pool.length > 0} {...bar}>
         {pool.length === 0 ? (
           <Status status="neutral" title="Новых запросов нет" actionLabel="Все запросы" onAction={() => setScope('all')} />
         ) : view === 'list' ? (
@@ -185,7 +185,7 @@ export function Requests() {
               {groups.map((g) => (
                 <ListItem
                   key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
-                  details={<span className="vd-det">{g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}{g.kind === 'hypothesis' && <Clip />}</span>}
+                  details={<span className="vd-det">{g.kind === 'hypothesis' && <Clip />}{g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}</span>}
                 >{g.title}</ListItem>
               ))}
             </List>

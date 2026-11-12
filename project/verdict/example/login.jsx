@@ -4,7 +4,7 @@ import { Form } from '../../../src/components/Form.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { PasswordInput } from '../../../src/components/PasswordInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
-import { Icon } from '../../../src/components/Icon.jsx';
+import { Logo } from './logo.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
 import { USERS, PASSWORD } from './data.js';
@@ -26,8 +26,7 @@ export function Login() {
     <main className="vd-login">
       <div className="vd-login__box"><div className="vd-island vd-pad">
         <Stack relation="group">
-          <span className="vd-mark" aria-hidden="true"><Icon name="Check" size={20} weight={3} /></span>
-          <h1 className="vd-h2">Вход в Вердикт</h1>
+          <h1 className="vd-h2"><Logo /></h1>
           <Form onSubmit={submit} data-test-id="login-form">
             <TextInput label="Почта" type="text" value={email} onChange={(e) => { setEmail(e.target.value); setError({}); }} status={error.email ? 'error' : undefined} caption={error.email} validate={(v) => (v.trim() ? null : 'Введите почту')} data-test-id="login-email" />
             <PasswordInput label="Пароль" value={password} onChange={(e) => { setPassword(e.target.value); setError({}); }} status={error.password ? 'error' : undefined} caption={error.password} validate={(v) => (v ? null : 'Введите пароль')} data-test-id="login-password" />

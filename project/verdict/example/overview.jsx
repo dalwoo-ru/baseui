@@ -1,6 +1,7 @@
 import { useState } from '../../../src/react.js';
 import { Button } from '../../../src/components/Button.jsx';
 import { Card } from '../../../src/components/Card.jsx';
+import { Checkbox } from '../../../src/components/Checkbox.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
@@ -53,6 +54,7 @@ function HypothesisTable() {
   const data = store.hyps.map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
+    { key: 'plan', header: '', width: pixel(40), renderCell: (h) => <span onClick={(e) => e.stopPropagation()} role="presentation"><Checkbox aria-label={`В план: ${h.name}`} checked={store.plan.includes(h.id)} onCheckedChange={() => store.togglePlan(h.id)} data-test-id={`plan-${h.id}`} /></span> },
     { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
     { key: 'days', header: 'Сложность', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
@@ -61,12 +63,11 @@ function HypothesisTable() {
     { key: 'by', header: 'Добавил', sortable: true, sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
-  const columns = mobile ? all.filter((c) => ['name', 'days', 'perDay'].includes(c.key)) : all;
+  const columns = mobile ? all.filter((c) => ['plan', 'name', 'days', 'perDay'].includes(c.key)) : all;
   return (
     <Table
       caption="Гипотезы" data={data} columns={columns} density="balanced" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
-      selectionMode="multiple" selectedKeys={store.plan} onSelectionChange={(keys) => store.setPlan([...keys])}
       onRowClick={(h) => go(`/h/${h.id}`)}
       framed={false} emptyState="Гипотез нет" data-test-id="list"
     />
@@ -96,7 +97,7 @@ export function Overview() {
           <Button variant="secondary" size="sm" label="Добавить" icon={<Icon name="Plus" size={20} />} onClick={() => setAdding(true)} data-test-id="add-hypothesis" />
         </>}
       >
-        {view === 'list' ? <HypothesisTable /> : <div className="vd-pad"><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></div>}
+        {view === 'list' ? <HypothesisTable /> : <div><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></div>}
       </Panel>
       {adding && <AddDialog onClose={() => setAdding(false)} onAdded={added} />}
     </div>
