@@ -577,6 +577,15 @@
 .bui-token__filled.bui-token__error {
   background-color: var(--bui-extensions-background-light-critical);
 }
+/* a token with a status keeps its color under the pointer (the plain hover above is gray and wins over the status by its :not() selectors) */
+@media (hover), (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .bui-token__filled.bui-token__success:hover:not(:disabled):not([data-disabled]):not([data-pressed]) {
+    background-color: var(--bui-extensions-background-light-success-hover, var(--bui-extensions-background-light-success));
+  }
+  .bui-token__filled.bui-token__error:hover:not(:disabled):not([data-disabled]):not([data-pressed]) {
+    background-color: var(--bui-extensions-background-light-critical-hover, var(--bui-extensions-background-light-critical));
+  }
+}
 .bui-token__filled[data-pressed] {
   background-color: var(--bui-extensions-background-inverse-primary);
   color: var(--bui-extensions-text-and-icon-on-color);

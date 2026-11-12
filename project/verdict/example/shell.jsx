@@ -10,7 +10,7 @@ import { Divider } from '../../../src/components/Divider.jsx';
 import { ROLES } from './data.js';
 import { Logo } from './logo.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { go, href, useMedia } from './util.js';
+import { go, href } from './util.js';
 import { useStore } from './store.jsx';
 
 const NAV = [
@@ -22,7 +22,6 @@ const NAV = [
 /** The top bar: the name, the places of the product, and the settings of the example. */
 export function Header({ path }) {
   const store = useStore();
-  const mobile = useMedia('(max-width: 767px)');
   const { toast } = useToast();
   const [reset, setReset] = useState(false);
   const counts = { '/': store.hyps.filter((h) => !h.verdict).length, '/planning': store.unplanned.length };
@@ -36,7 +35,7 @@ export function Header({ path }) {
           {NAV.map((n) => (
             <a key={n.path} className="vd-nav__link" href={href(n.path)} aria-current={n.match(path) ? 'page' : undefined}>
               {n.label}
-              {!mobile && counts[n.path] > 0 && <Badge size="sm" variant={n.match(path) ? 'accent' : 'secondary'} type="counter" label={counts[n.path]} />}
+              {counts[n.path] > 0 && <Badge size="sm" variant={n.match(path) ? 'accent' : 'secondary'} type="counter" label={counts[n.path]} />}
             </a>
           ))}
         </nav>

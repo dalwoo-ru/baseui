@@ -92,7 +92,6 @@ export function StoreProvider({ children }) {
       }),
       /** The requests of a topic that a person has opened are read. */
       markRead: (ids) => patch((s) => (ids.some((id) => !s.read[id]) ? { read: { ...s.read, ...Object.fromEntries(ids.map((id) => [id, true])) } } : {})),
-      dismissRequests: (ids) => patchLog(`Пропустил запросы (${ids.length})`, (s) => ({ dismissed: { ...s.dismissed, ...Object.fromEntries(ids.map((id) => [id, true])) } })),
       /** Back to the new ones: what was added to the number of requests of a hypothesis is taken off it. */
       restoreRequests: (ids) => patchLog(`Вернул запросы в новые (${ids.length})`, (s) => {
         const edits = { ...s.edits };
@@ -106,7 +105,6 @@ export function StoreProvider({ children }) {
         const without = (map) => Object.fromEntries(Object.entries(map).filter(([k]) => !ids.includes(k)));
         return { edits, linked: without(s.linked), counted: without(s.counted), dismissed: without(s.dismissed), detached: { ...s.detached, ...Object.fromEntries(ids.map((id) => [id, true])) } };
       }),
-      moveRequest: (id, topicId) => patchLog(`Перенёс запрос в тему «${topicById(topicId).title}»`, (s) => ({ topics: { ...s.topics, [id]: topicId } })),
       setAssumption: (id, change) => patchLog(`Изменил «${nameOf(state, id)}»`, (s) => ({ edits: { ...s.edits, [id]: { ...(s.edits[id] || {}), ...change } } })),
       resetAssumptions: (id) => patch((s) => { const edits = { ...s.edits }; delete edits[id]; return { edits }; }),
       addHypothesis: (h) => {

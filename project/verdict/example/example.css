@@ -1,6 +1,6 @@
 /* The pages of the example. Gaps are the relation scale of baseui (--bui-rel-*), type and colors are tokens. */
 body { margin: 0; }
-.vd { --vd-top: 64px; --vd-top-phone: 112px; min-height: 100vh; background: var(--vd-page); color: var(--bui-text-and-icon-primary); font-family: var(--bui-typography-font-family); }
+.vd { --vd-top: 64px; --vd-top-phone: 112px; min-height: calc(100vh / var(--vd-zoom, 1)); background: var(--vd-page); color: var(--bui-text-and-icon-primary); font-family: var(--bui-typography-font-family); }
 .vd-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--bui-layout-margin); }
 .vd-page { display: flex; flex-direction: column; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-8) var(--bui-spacing-10); }
 :where(.vd) a { color: inherit; text-decoration: none; }
@@ -147,51 +147,22 @@ body { margin: 0; }
 @keyframes vd-up { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .vd-tray { animation: none; } }
 
-/* ---- a phone ---- */
-@media (max-width: 1023px) {
-  .vd-intro { grid-template-columns: minmax(0, 1fr); gap: var(--bui-spacing-6); }
-  .vd-cols, .vd-cols--form { grid-template-columns: minmax(0, 1fr); }
-  .vd-side { position: static; }
-  .vd-h1 { font-size: var(--bui-header-xl); line-height: var(--bui-header-xl--line-height); }
-}
-@media (max-width: 767px) {
-  .vd-top__in { flex-wrap: wrap; height: auto; gap: var(--bui-spacing-2) var(--bui-spacing-3); padding-block: var(--bui-spacing-2); }
-  .vd-nav { order: 3; flex: 0 0 100%; justify-content: space-between; }
-  .vd-nav__link { padding-inline: var(--bui-spacing-2); font-size: var(--bui-text-xs); line-height: var(--bui-text-xs--line-height); }
-  .vd-nav { gap: 0; }
-  .vd-top__tools { margin-inline-start: auto; }
-  .vd-page { padding-block: var(--bui-spacing-6) var(--bui-spacing-8); gap: var(--bui-rel-group); }
-  .vd-lead { font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); }
-  .vd-row { grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--bui-spacing-3) var(--bui-spacing-3); padding: var(--bui-spacing-4); }
-  .vd-row__score { grid-column: 3; grid-row: 1; align-items: flex-end; min-width: 0; }
-  .vd-row__act { grid-column: 1 / -1; grid-row: 2; flex-direction: row; justify-content: flex-end; }
-  .vd-tools > :last-child { margin-inline-start: 0; }
-  .vd-plan-bar { grid-template-columns: minmax(0, 1fr); gap: var(--bui-spacing-3); }
-  .vd-plan-bar__act { flex-wrap: wrap; justify-content: space-between; }
-  .vd-kpis { gap: var(--bui-spacing-6); }
-  .vd-table { overflow-x: auto; }
-  .vd-trow { min-width: 560px; grid-template-columns: 120px repeat(var(--cols), minmax(140px, 1fr)); padding: var(--bui-spacing-3) var(--bui-spacing-4); }
-  .vd-tray__in { grid-template-columns: minmax(0, 1fr); gap: var(--bui-spacing-2); }
-  .vd-tray__head { flex-direction: row; justify-content: space-between; align-items: baseline; gap: var(--bui-spacing-3); }
-  .vd-tray__act { justify-content: space-between; }
-  .vd-tray__bar { display: none; }
-}
 
 .vd-inbox { gap: var(--bui-spacing-4); display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
-.vd-inbox__list { padding: var(--bui-spacing-3) var(--bui-spacing-6); }   /* the room above the first row is the room at its sides: the highlight of a row reaches 12px past the text */
+.vd-inbox__list { display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-3) var(--bui-spacing-6); overflow: hidden; }
+.vd-inbox__scroll { flex: 1; min-height: 0; overflow: auto; }   /* the room above the first row is the room at its sides: the highlight of a row reaches 12px past the text */
 .vd-inbox__detail { padding: var(--bui-spacing-6); min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
 .vd-topic__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
 .vd-topic__act { display: flex; align-items: center; gap: var(--bui-spacing-2); }
 
-.vd-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--bui-layout-margin); }
+.vd-login { min-height: calc(100vh / var(--vd-zoom, 1)); display: flex; align-items: center; justify-content: center; padding: var(--bui-layout-margin); }
 .vd-login__box { width: 100%; max-width: 420px; }
 .vd-person { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
 .vd-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .vd-sources li { padding-block: var(--bui-spacing-3); }
 
-@media (max-width: 767px) { .vd-inbox { grid-template-columns: minmax(0, 1fr); } }
 .vd-topic__act { flex-wrap: wrap; }
 
 /* the white islands */
@@ -207,12 +178,10 @@ body { margin: 0; }
 /* the requests fill the screen under the bar of the page, so the island does not shrink and grow with its content */
 .vd-panel--fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .vd-panel--fill > .vd-panel__body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
-/* on a desktop the page is as high as the screen under the bar and the lists scroll inside the island, so the island never grows past the screen or stops short of it */
-@media (min-width: 768px) {
-  .vd-page--fill { height: calc(100dvh - var(--vd-top) - var(--bui-spacing-8) - var(--bui-spacing-6)); padding-block: var(--bui-spacing-8) var(--bui-spacing-6); }
-  .vd-inbox__list, .vd-inbox__detail { overflow: auto; min-height: 0; }
-}
-@media (max-width: 767px) { .vd-page--fill { min-height: calc(100dvh - var(--vd-top-phone)); } }
+/* the page is as high as the screen under the bar and the lists scroll inside the island, so the island never grows past the screen or stops short of it; --vd-zoom is the scale of the site (see app.jsx) */
+.vd-page--fill { height: calc(100dvh / var(--vd-zoom, 1) - var(--vd-top) - var(--bui-spacing-8) - var(--bui-spacing-6)); padding-block: var(--bui-spacing-8) var(--bui-spacing-6); }
+.vd-inbox__detail { overflow: auto; min-height: 0; }
+.vd-inbox__list { min-height: 0; }
 .vd-acc__pop { width: 360px; max-width: calc(100vw - 2 * var(--bui-spacing-3)); padding: var(--bui-spacing-3) var(--bui-spacing-4); }
 .vd-acc__div { margin-block: var(--bui-spacing-3); }
 .vd-det { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
@@ -234,7 +203,6 @@ body { margin: 0; }
 .vd-plan__name { flex: 1; min-width: 0; }
 .vd-plan__row > :last-child { flex: none; }
 .vd-plan__days { white-space: nowrap; }
-@media (max-width: 767px) { .vd-plan { grid-template-columns: minmax(0, 1fr); } .vd-plan__wait { order: -1; } }
 
 /* the title of a topic is a step larger than the other headings of the page, and stands level with the buttons beside it */
 .vd-topic__title .vd-topic__h { font-size: var(--bui-header-sm); line-height: var(--bui-header-sm--line-height); }
@@ -257,7 +225,7 @@ body { margin: 0; }
 .vd-card__list > li + li { border-block-start: 1px solid var(--bui-border-primary); }
 .vd-card__list > li:first-child { padding-block-start: 0; }
 .vd-card__line { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bui-spacing-4); }
-.vd-card__line b { font-weight: var(--bui-font-weight-bold); }
+.vd-card__list > li > b { font-weight: var(--bui-font-weight-bold); }
 .vd-card__quotes { min-width: 0; }
 .vd-card__who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-2); }
 /* the planning */
@@ -272,3 +240,11 @@ body { margin: 0; }
 .vd-namerow > :last-child { flex: 1; min-width: 0; }
 
 .vd-hug { display: flex; }
+
+.vd-card__sec > p { margin: 0; }
+.vd-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-3); }
+.vd-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-1); }
+.vd-meta__item { display: inline-flex; align-items: center; gap: var(--bui-spacing-1); margin-inline-end: var(--bui-spacing-3); }
+
+/* a button on the gray of a banner is white, so that it does not merge with it */
+.vd-onbanner.vd-onbanner { --bui-background-secondary: var(--vd-island); --bui-background-secondary-hover: var(--vd-page); }

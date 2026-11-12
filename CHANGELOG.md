@@ -1,5 +1,9 @@
 # Changelog
 
+## Token: a status keeps its color under the pointer (shared, a bug fix)
+
+A `Token` with `status="success"` or `"error"` turned gray when the pointer was over it, because the plain hover of a filled token won over the status. The status color stays (the hover tint of that color when the theme has one).
+
 ## Table: an optional `inset` prop (shared)
 
 `inset` gives the row under the pointer (or selected) rounded corners, and runs the dividers from the text of the first cell to the text of the last one instead of edge to edge. For a table in a card or a panel. The default is the old look.

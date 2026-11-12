@@ -11,7 +11,23 @@ import { Planning } from './planning.jsx';
 import { Login } from './login.jsx';
 import { Activity } from './activity.jsx';
 
+const WIDTH = 1280;
+/** The site is 1280px wide and only gets smaller: a narrower window shows it in the same layout, scaled down (there is no phone layout). */
+function useScale() {
+  useEffect(() => {
+    const fit = () => {
+      const k = Math.min(1, window.innerWidth / WIDTH);
+      document.documentElement.style.zoom = String(k);
+      document.documentElement.style.setProperty('--vd-zoom', String(k));
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+}
+
 function App() {
+  useScale();
   const store = useStore();
   const { path, parts } = useRoute();
   useShellEffects(path);

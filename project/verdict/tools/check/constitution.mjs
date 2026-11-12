@@ -13,13 +13,13 @@ const SIGNED_OUT = ['project/verdict/example/#/requests'];
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : PAGES;
 
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
-const found = await sweep({ browser, base, paths, widths: [1440, 390], spa: true, audit, key });
+const found = await sweep({ browser, base, paths, widths: [1440], spa: true, audit, key });
 let more = 0;
 if (!process.argv.slice(3).length) {
   const state = JSON.stringify({ plan: ['pdf', 'hints'] });
-  const again = await sweep({ browser, base, paths: WITH_PLAN, widths: [1440, 390], spa: true, audit, key, init: [(s) => { if (!localStorage.getItem('baseui-verdict')) localStorage.setItem('baseui-verdict', s); }, state] });
+  const again = await sweep({ browser, base, paths: WITH_PLAN, widths: [1440], spa: true, audit, key, init: [(s) => { if (!localStorage.getItem('baseui-verdict')) localStorage.setItem('baseui-verdict', s); }, state] });
   for (const [k, where] of again) { if (!found.has(k)) found.set(k, new Set()); for (const w of where) found.get(k).add(`${w} (with a plan)`); }
-  const out = await sweep({ browser, base, paths: SIGNED_OUT, widths: [1440, 390], spa: true, audit, key, init: [(s) => localStorage.setItem('baseui-verdict', s), JSON.stringify({ session: null })] });
+  const out = await sweep({ browser, base, paths: SIGNED_OUT, widths: [1440], spa: true, audit, key, init: [(s) => localStorage.setItem('baseui-verdict', s), JSON.stringify({ session: null })] });
   for (const [k, where] of out) { if (!found.has(k)) found.set(k, new Set()); for (const w of where) found.get(k).add(`${w} (signed out)`); }
   more = WITH_PLAN.length + SIGNED_OUT.length;
 }

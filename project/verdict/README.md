@@ -24,7 +24,7 @@ Requests are not the value. A hypothesis has **facts** (the requests attached to
 
 ## Places
 
-- **Example** (`example/`): `#/requests` the requests (by topic or as a list, all or only the new, with a search and the sources), `#/` the hypotheses (the ones that wait for a decision, or all), `#/h/:id` one hypothesis in a drawer, `#/planning` the sprints, `#/activity` the history of actions. A grey page with white islands, three tabs.
+- **Example** (`example/`): `#/requests` the requests (by topic or as a list, all or only the new, with a search and the sources), `#/` the hypotheses (the ones that wait for a decision, or all), `#/h/:id` one hypothesis in a drawer, `#/planning` the sprints, `#/activity` the history of actions. A grey page with white islands, three tabs. The site is 1280 px wide and has no phone layout: a narrower window shows the same layout scaled down.
 - **Showcase** (`index.html`, `showcase/`): the colors of the project.
 - **Theme** (`verdict.css`): black and white for now, over the light and the dark theme of baseui.
 

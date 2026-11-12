@@ -22,6 +22,16 @@ export function NewHypothesisFields({ v, set, selfId, twinAction }) {
   const note = (label, key, id) => <TextAreaInput label={label} minRows={1} maxRows={5} value={v[key]} onChange={(e) => set({ [key]: e.target.value })} data-test-id={id} />;
   return (
     <>
+      {twin && (
+        <Reveal>
+          <Banner status="info" title="Похоже на уже имеющуюся гипотезу" data-test-id="add-twin">
+            <Stack relation="related">
+              <span data-user-content>{withEmoji(twin.emoji, twin.name)}</span>
+              {twinAction && <span className="vd-hug"><Button variant="secondary" size="sm" className="vd-onbanner" label={twinAction.label} onClick={() => twinAction.run(twin)} data-test-id="add-twin-action" /></span>}
+            </Stack>
+          </Banner>
+        </Reveal>
+      )}
       <Stack relation="related">
         <div className="vd-namerow">
           <EmojiPicker value={v.emoji} onChange={(e) => set({ emoji: e })} data-test-id="add-emoji" />
@@ -41,16 +51,6 @@ export function NewHypothesisFields({ v, set, selfId, twinAction }) {
         <DaysChips title="Сложность, дней разработки" value={v.days} onValue={(n) => set({ days: n })} data-test-id="add-days" />
         {v.days != null && <Reveal>{note('Почему такая сложность', 'daysWhy', 'add-days-why')}</Reveal>}
       </Stack>
-      {twin && (
-        <Reveal>
-          <Banner status="info" title="Похоже на уже имеющуюся гипотезу" data-test-id="add-twin">
-            <Stack relation="related">
-              <span data-user-content>{withEmoji(twin.emoji, twin.name)}</span>
-              {twinAction && <span className="vd-hug"><Button variant="ghost" size="sm" label={twinAction.label} onClick={() => twinAction.run(twin)} data-test-id="add-twin-action" /></span>}
-            </Stack>
-          </Banner>
-        </Reveal>
-      )}
     </>
   );
 }

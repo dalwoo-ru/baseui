@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The three scenarios of Verdict in a browser, on a desktop and on a phone: look at and compare the hypotheses, choose for the week, record the decision and find it in the log.
+// The three scenarios of Verdict in a browser,: look at and compare the hypotheses, choose for the week, record the decision and find it in the log.
 //
 //   node project/verdict/tools/check/flow.mjs http://localhost:8000
 import { chromium } from 'playwright';
@@ -9,7 +9,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || 
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
-for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }]]) {
   const page = await browser.newPage({ viewport });
   page.on('pageerror', (e) => fails.push(`${name}: ${e.message}`));
   await page.goto(`${base}#/`);
@@ -96,7 +96,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 5, `${name}: the new hypothesis waits for a decision`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
-  // 1c. requests: groups with the new ones first, a group of a hypothesis is named like it; one button "to a hypothesis"; a request can be skipped and taken back
+  // 1c. requests: groups with the new ones first, a group of a hypothesis is named like it; one button "to a hypothesis"; a request can be taken off a hypothesis
   await page.goto(`${base}#/requests`);
   await page.waitForSelector('[data-test-id=group-autosave]');
   ok((await page.locator('[data-test-id^=group-]').count()) === 17, `${name}: the requests are in groups at once`);
@@ -106,10 +106,10 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('group-h-sharing').locator('button').dispatchEvent('click');
   await page.waitForTimeout(300);
   ok((await badge('group-h-sharing').getAttribute('data-variant')) === 'secondary', `${name}: the counter turns grey when the requests are read`);
-  await T('search').fill('pdf');
+  await T('search-topics').fill('pdf');
   await page.waitForTimeout(300);
   ok((await page.locator('[data-test-id^=group-]').count()) === 1, `${name}: the search in the topics looks at the titles of the topics`);
-  await T('search').fill('');
+  await T('search-topics').fill('');
   await page.waitForTimeout(300);
   ok((await T('group-h-history').innerText()).includes('История изменений'), `${name}: a group that is attached to a hypothesis is named like the hypothesis`);
   await T('group-h-history').locator('button').dispatchEvent('click');
@@ -131,24 +131,11 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('link-submit').click();
   await page.waitForTimeout(500);
   ok((await T('group-autosave').count()) === 0 && (await T('group-h-autosave').count()) === 1, `${name}: with a hypothesis to fit, the dialog attaches to it at once`);
-  await T('group-other').locator('button').dispatchEvent('click');
-  await T('request-r30').getByRole('button', { name: 'Ещё про запрос' }).dispatchEvent('click');
-  await page.getByText('Пропустить', { exact: true }).last().click();
-  await page.waitForTimeout(400);
-  await page.keyboard.press('Escape');
-  await page.getByRole('radio', { name: /^Без гипотезы/ }).click();
-  ok((await T('request-r30').count()) === 0, `${name}: a skipped request leaves the new ones`);
-  await page.getByRole('radio', { name: 'Списком' }).click();
-  await page.getByRole('radio', { name: /^Все/ }).click();
-  await T('request-menu-r30').scrollIntoViewIfNeeded();
-  await T('request-menu-r30').dispatchEvent('click');
-  await page.getByText('Вернуть в новые', { exact: true }).dispatchEvent('click');
+  // a request can be taken off its hypothesis by the icon of the row, and attached again
+  await T('group-h-history').locator('button').dispatchEvent('click');
+  await T('unlink-r10').dispatchEvent('click');
   await page.waitForTimeout(300);
-  await page.getByRole('radio', { name: 'По темам' }).click();
-  await page.getByRole('radio', { name: /^Без гипотезы/ }).click();
-  await T('group-other').locator('button').dispatchEvent('click');
-  await page.getByText('Спасибо, всё работает хорошо').first().waitFor();
-  ok((await page.getByText('Спасибо, всё работает хорошо').count()) >= 1, `${name}: a request taken back is new again`);
+  ok((await T('request-r10').locator('[data-test-id=request-link]').count()) === 1, `${name}: a request taken off a hypothesis can be attached again`);
   // a topic that is attached takes its new requests by itself: three of the nine of "sharing" were never attached by hand
   await page.goto(`${base}#/h/sharing`);
   await page.waitForSelector('[role=dialog]');
@@ -210,5 +197,5 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.close();
 }
 await browser.close();
-console.log(fails.length ? fails.map((f) => `✗ ${f}`).join('\n') : 'Flow: the requests, the hypotheses and the decisions work on a desktop and a phone');
+console.log(fails.length ? fails.map((f) => `✗ ${f}`).join('\n') : 'Flow: the requests, the hypotheses and the decisions work');
 process.exit(fails.length ? 1 : 0);

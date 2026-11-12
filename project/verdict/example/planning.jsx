@@ -63,15 +63,16 @@ function Sprint({ sp }) {
         <span className="vd-plan__load">
           {over && <Badge size="sm" variant="warning" label="Не помещается" />}
           <span className={over ? 'vd-num' : 'vd-dim'}>{sp.load} из {days(sp.capacity)}</span>
-          {sp.synced
-            ? <Button variant="secondary" size="sm" disabled label="Синхронизировано с таск-менеджером" icon={<Icon name="Check" size={20} />} data-test-id={`plan-sync-${sp.id}`} />
-            : <Button variant="secondary" size="sm" disabled={sp.items.length === 0} label="Отправить в таск-менеджер" icon={<Icon name="Send01" size={20} />} onClick={() => store.syncSprint(sp.id)} data-test-id={`plan-sync-${sp.id}`} />}
         </span>
       </header>
       <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" color={over ? 'warning' : 'brand'} />
       {sp.items.length === 0
         ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка справа</p>
         : <ul className="vd-plan__list">{sp.items.map((h) => <PlanRow key={h.id} h={h} current={sp.id} />)}</ul>}
+      {sp.synced
+            ? <Button variant="secondary" size="md" disabled label="Синхронизировано с таск-менеджером" icon={<Icon name="Check" size={20} />} data-test-id={`plan-sync-${sp.id}`} />
+            : <Button variant="secondary" size="md" disabled={sp.items.length === 0} label="Отправить в таск-менеджер" icon={<Icon name="Send01" size={20} />} onClick={() => store.syncSprint(sp.id)} data-test-id={`plan-sync-${sp.id}`} />}
+
     </section>
   );
 }
@@ -92,11 +93,11 @@ export function Planning() {
         <div className="vd-plan">
           <div className="vd-plan__sprints">{store.sprints.map((sp) => <Sprint key={sp.id} sp={sp} />)}</div>
           <section className="vd-island vd-plan__wait" data-test-id="plan-wait" aria-label="Ждут спринта">
-            <header className="vd-plan__head">
-              <h2 className="vd-h3">Ждут спринта{waiting.length > 0 && <span className="vd-plan__count">{waiting.length}</span>}</h2>
-            </header>
+            {waiting.length > 0 && <header className="vd-plan__head">
+              <h2 className="vd-h3">Ждут спринта<span className="vd-plan__count">{waiting.length}</span></h2>
+            </header>}
             {waiting.length === 0
-              ? <Status status="success" title="Всё, что делаем, уже в спринтах" />
+              ? <Status status="success" title="Все гипотезы распределены" description="Можете добавить новые" />
               : (
                 <>
                   <ul className="vd-plan__list">{waiting.map((h) => <PlanRow key={h.id} h={h} current={null} />)}</ul>
