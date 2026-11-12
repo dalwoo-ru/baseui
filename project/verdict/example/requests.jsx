@@ -5,8 +5,7 @@ import { Drawer } from '../../../src/components/Drawer.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
-import { Stack } from '../../../src/components/Layout.jsx';
-import { Icon } from '../../../src/components/Icon.jsx';
+import { Group } from '../../../src/components/Layout.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
@@ -40,26 +39,29 @@ function useSuggestionActions() {
   return { target, attach, create: setCreating, dialog };
 }
 
-function SuggestionsTable({ actions }) {
+/** A table of suggestions: the ones that fit a hypothesis of the team show it and what its requests become, the new ones show where they came from. */
+function SuggestionsTable({ actions, data, fits, name }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
+  const hypothesis = (s) => actions.target(s);
   const all = [
     { key: 'title', header: 'Предложение', width: proportional(3, { minWidth: 150 }), renderCell: (s) => <span className="vd-row__name">{s.topic.title}</span> },
-    { key: 'category', header: 'Категория', sortValue: (s) => s.topic.category, sortable: true, renderCell: (s) => <Badge size="sm" variant="secondary" label={s.topic.category} /> },
+    fits
+      ? { key: 'hyp', header: 'Гипотеза', renderCell: (s) => { const h = hypothesis(s); return <span>{h.name} <span className="vd-dim">{h.requests ?? 0} → {(h.requests ?? 0) + s.requests.length}</span></span>; } }
+      : { key: 'category', header: 'Категория', sortable: true, sortValue: (s) => s.topic.category, renderCell: (s) => <Badge size="sm" variant="secondary" label={s.topic.category} /> },
     { key: 'count', header: 'Запросов', sortable: true, align: 'end', sortValue: (s) => s.requests.length, width: pixel(mobile ? 80 : 110), renderCell: (s) => s.requests.length },
-    { key: 'sources', header: 'Источники', renderCell: (s) => <span className="vd-dim">{s.sources.join(', ')}</span> },
-    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 120 : 210), renderCell: (s) => {
-      const h = actions.target(s);
-      return <span onClick={(e) => e.stopPropagation()} role="presentation"><Button variant="secondary" size="sm" label={h ? 'Добавить к гипотезе' : 'Создать гипотезу'} onClick={() => (h ? actions.attach(s) : actions.create(s))} /></span>;
-    } },
+    ...(fits ? [] : [{ key: 'sources', header: 'Источники', renderCell: (s) => <span className="vd-dim">{s.sources.join(', ')}</span> }]),
+    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 120 : 210), renderCell: (s) => (
+      <span onClick={(e) => e.stopPropagation()} role="presentation"><Button variant="secondary" size="sm" label={fits ? 'Добавить к гипотезе' : 'Создать гипотезу'} onClick={() => (fits ? actions.attach(s) : actions.create(s))} /></span>
+    ) },
   ];
   const columns = mobile ? all.filter((c) => ['title', 'count'].includes(c.key)) : all;
   return (
     <Table
-      caption="Предложения" data={store.suggestions} columns={columns} rowKey={(s) => s.topic.id} hoverable
-      defaultSort={{ key: 'count', direction: 'desc' }} manualSort={false}
+      caption={name} data={data} columns={columns} rowKey={(s) => s.topic.id} hoverable
+      defaultSort={{ key: 'count', direction: 'desc' }}
       onRowClick={(s) => go(`/requests/${s.topic.id}`)}
-      emptyState="Все запросы разобраны" data-test-id="suggestions"
+      data-test-id={fits ? 'suggestions-fit' : 'suggestions-new'}
     />
   );
 }
@@ -68,12 +70,12 @@ function RequestsTable() {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
   const data = store.requests.map((r) => ({ ...r, topic: categorize(r.text).topic }));
-  const category = (r) => (r.sorted ? <Badge size="sm" variant="secondary" label={r.topic.category} /> : <span className="vd-dim">Не разобрано</span>);
+  const category = (r) => <Badge size="sm" variant="secondary" label={r.topic.category} />;
   const all = [
     { key: 'text', header: 'Запрос', width: proportional(4, { minWidth: 180 }), renderCell: (r) => r.text },
     { key: 'source', header: 'Источник', sortable: true, renderCell: (r) => <span className="vd-dim">{r.source}</span> },
     { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
-    { key: 'category', header: 'Категория', sortable: true, sortValue: (r) => (r.sorted ? r.topic.category : ''), renderCell: category },
+    { key: 'category', header: 'Категория', sortable: true, sortValue: (r) => r.topic.category, renderCell: category },
     { key: 'hyp', header: 'Гипотеза', renderCell: (r) => (r.hypothesis && store.byId(r.hypothesis) ? store.byId(r.hypothesis).name : <span className="vd-dim">—</span>) },
   ];
   const columns = mobile ? [all[0], all[3]] : all;
@@ -116,20 +118,22 @@ function SuggestionDrawer({ id, actions }) {
 export function Requests({ openId }) {
   const store = useStore();
   const [view, setView] = useState('suggestions');
-  const [sorting, setSorting] = useState(false);
   const actions = useSuggestionActions();
-  const fresh = store.requests.filter((r) => !r.sorted).length;
-  const sortNew = () => { setSorting(true); setTimeout(() => { store.sortNew(); setSorting(false); }, 1200); };
+  const fit = store.suggestions.filter((s) => actions.target(s));
+  const fresh = store.suggestions.filter((s) => !actions.target(s));
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <h1 className="vd-h2">Запросы</h1>
-        <div className="vd-tools">
-          <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
-          {fresh > 0 && <Button variant="secondary" size="sm" loading={sorting} icon={<Icon name="Stars01" size={20} />} label={`Разобрать новые (${fresh})`} onClick={sortNew} data-test-id="sort-new" />}
-        </div>
+        <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
       </header>
-      {view === 'suggestions' ? <SuggestionsTable actions={actions} /> : <RequestsTable />}
+      {view === 'all' ? <RequestsTable /> : (
+        <>
+          {fit.length > 0 && <Group title="Подходят к гипотезам" titleAs="h2" titleGap="tight"><SuggestionsTable actions={actions} data={fit} fits name="Подходят к гипотезам" /></Group>}
+          {fresh.length > 0 && <Group title="Можно создать новые" titleAs="h2" titleGap="tight"><SuggestionsTable actions={actions} data={fresh} name="Можно создать новые" /></Group>}
+          {!fit.length && !fresh.length && <Status status="neutral" title="Все запросы использованы" />}
+        </>
+      )}
       {openId && <SuggestionDrawer key={openId} id={openId} actions={actions} />}
       {actions.dialog}
     </div>

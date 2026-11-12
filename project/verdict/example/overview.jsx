@@ -4,9 +4,7 @@ import { Card } from '../../../src/components/Card.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
-import { Slider } from '../../../src/components/Slider.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
-import { Stack, Group } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { CapacityBar } from '../components/capacitybar.jsx';
@@ -37,19 +35,12 @@ function PlanBar() {
   );
 }
 
-/** What the numbers rest on: the capacity and how much the demand counts against the value. */
+/** The capacity of the week, the one thing the team sets. */
 function Method() {
   const store = useStore();
   return (
     <div className="vd-method">
-      <Stack relation="group">
-        <NumberInput label="Ресурс на неделю, дней" size="sm" min={0.5} max={30} step={0.5} value={store.capacity} onValueChange={(v) => v !== '' && v != null && store.setCapacity(v)} />
-        <Stack relation="tight">
-          <Slider label="Спрос или ценность" min={0} max={100} step={5} value={store.demandWeight} onValueChange={store.setDemandWeight} aria-label="Вес спроса" />
-          <div className="vd-split"><span>Спрос {store.demandWeight}%</span><span>Ценность {100 - store.demandWeight}%</span></div>
-        </Stack>
-        <p className="vd-note">Польза = (спрос × вес + ценность × (1 − вес)) × уверенность</p>
-      </Stack>
+      <NumberInput label="Свободно дней на неделе" size="sm" min={0.5} max={30} step={0.5} value={store.capacity} onValueChange={(v) => v !== '' && v != null && store.setCapacity(v)} />
     </div>
   );
 }

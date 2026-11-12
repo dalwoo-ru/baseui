@@ -10,7 +10,7 @@
 //   perDay   = benefit ÷ days                                    "the benefit per day": how fast the idea pays back the time
 // A plan is a set of hypotheses that fits the capacity (days of development); the best plan is the one with the largest total benefit, found exactly (a set of up to 18 hypotheses).
 
-export const DEFAULTS = { capacity: 3, demandWeight: 50 };
+export const DEFAULTS = { capacity: 5, demandWeight: 50 };
 /** The five steps of a rating, for the value and for the confidence alike: 1..5 for the value, 20..100 (%) for the confidence. */
 export const LEVELS = ['Очень низкая', 'Низкая', 'Средняя', 'Высокая', 'Очень высокая'];
 export const LEVEL_OPTIONS = LEVELS.map((label, i) => ({ value: String(i + 1), label }));
@@ -214,11 +214,11 @@ export function categorize(text) {
   return best ? { topic: best.topic, sure: best.hits >= 2 ? 'high' : 'medium' } : { topic: OTHER, sure: 'none' };
 }
 
-/** The suggestions: the sorted requests that are not attached yet, grouped by topic, the most asked first. { topic, requests, sources, hypothesis } */
-export function suggestions(requests, isSorted, linked) {
+/** The suggestions: the requests that are not attached yet, grouped by topic the moment they arrive, the most asked first. { topic, requests, sources } */
+export function suggestions(requests, linked) {
   const groups = new Map();
   for (const r of requests) {
-    if (!isSorted(r) || linked[r.id]) continue;
+    if (linked[r.id]) continue;
     const { topic } = categorize(r.text);
     if (topic.id === 'other') continue;
     if (!groups.has(topic.id)) groups.set(topic.id, { topic, requests: [] });

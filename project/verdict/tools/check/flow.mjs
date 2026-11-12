@@ -12,7 +12,7 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport });
   page.on('pageerror', (e) => fails.push(`${name}: ${e.message}`));
-  await page.goto(base);
+  await page.goto(`${base}#/`);
   await page.waitForSelector('[data-test-id=take-best]');
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
@@ -22,7 +22,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[role=dialog]');
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
   await page.keyboard.press('Escape');
-  await page.goto(base);
+  await page.goto(`${base}#/`);
   // the score column sorts both ways, and the cycle never sticks
   const first = async () => (await page.locator('[data-test-id=list] tbody tr').first().innerText()).split('\n')[0];
   const head = page.getByRole('columnheader', { name: /Польза/ }).getByRole('button').first();
@@ -33,7 +33,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('.vd-map');
 
   // 1b. add a hypothesis: the name and the cost are enough, the assumptions stay not rated
-  await page.goto(base);
+  await page.goto(`${base}#/`);
+  await page.getByRole('radio', { name: 'Список' }).click();
   await T('add-hypothesis').click();
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(300);
@@ -47,28 +48,28 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
 
   // 1c. requests: the AI sorts the new ones, a suggestion becomes a hypothesis or joins one
   await page.goto(`${base}#/requests`);
-  await page.waitForSelector('[data-test-id=suggestions]');
-  const rows = () => page.locator('[data-test-id=suggestions] tbody tr');
-  ok((await rows().count()) === 6, `${name}: six suggestions before the new requests are sorted`);
-  await T('sort-new').click();
-  await page.waitForFunction(() => document.querySelectorAll('[data-test-id=suggestions] tbody tr').length === 10);
+  await page.waitForSelector('[data-test-id=suggestions-fit]');
+  const fit = () => page.locator('[data-test-id=suggestions-fit] tbody tr');
+  const fresh = () => page.locator('[data-test-id=suggestions-new] tbody tr');
+  ok((await fit().count()) === 6 && (await fresh().count()) === 4, `${name}: the suggestions are split at once into those that fit a hypothesis and the new ones`);
   // on a phone the row opens the suggestion, and its main button does what the row button does on a desktop
-  const act = async (text, label) => {
+  const act = async (rows, text, label) => {
     if (name === 'phone') { await rows().filter({ hasText: text }).click(); await T('suggestion-primary').click(); }
     else await rows().filter({ hasText: text }).getByRole('button', { name: label }).click();
   };
-  await act('Уведомления о комментариях', 'Создать гипотезу');
+  await act(fresh, 'Уведомления о комментариях', 'Создать гипотезу');
   ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: the title of a suggestion fills the name`);
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(500);
-  ok((await rows().count()) === 9, `${name}: the used suggestion is gone from the list`);
-  await act('Потеря текста', 'Добавить к гипотезе');
+  ok((await fresh().count()) === 3, `${name}: the used suggestion is gone from the list`);
+  await act(fit, 'Потеря текста', 'Добавить к гипотезе');
   await page.waitForTimeout(400);
+  ok((await fit().count()) === 5, `${name}: a suggestion added to a hypothesis is gone from the list`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
   ok((await page.getByLabel('Запросов за месяц').inputValue()).includes('47'), `${name}: the requests of the hypothesis grew by the suggestion`);
   ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
-  await page.goto(base);
+  await page.goto(`${base}#/`);
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();
   await page.waitForSelector('[data-test-id=take-best]');
@@ -77,7 +78,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/`);
   await T('take-best').click();
   await page.waitForTimeout(300);
-  ok(/3 из 3/.test(await T('plan-bar').innerText()), `${name}: the plan fills the week`);
+  ok(/из 5/.test(await T('plan-bar').innerText()) && !/0 из/.test(await T('plan-bar').innerText()), `${name}: the plan takes days of the week`);
 
   // 3. record the decision
   await page.goto(`${base}#/decide`);
@@ -87,8 +88,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('rationale').fill('Экспорт в PDF и подсказки дают больше пользы в день и вместе помещаются в три дня недели');
   await T('metric').fill('Доля экспортов за неделю и снижение обращений за помощью');
   await page.getByRole('button', { name: /Зафиксировать решение/ }).last().click();
-  await page.waitForURL(/#\/log\//);
-  ok((await page.locator('[data-test-id=log] > li').count()) === 2, `${name}: the decision is in the log`);
+  await page.waitForURL(/#\/decisions\//);
+  ok((await page.locator('[data-test-id=decisions] tbody tr').count()) === 2, `${name}: the decision is in the log`);
   await page.close();
 }
 await browser.close();

@@ -38,7 +38,7 @@ function DecideForm() {
       rationale: rationale.trim(), rejected, metric: metric.trim(), review, risks: chosen.filter((h) => h.risk).map((h) => `${h.name}: ${h.risk}.`).join('\n'), snapshot: store.snapshot(), weights: store.weights, stability: round(store.planStability.share, 2),
     });
     toast({ message: 'Решение зафиксировано', status: 'success' });
-    go(`/log/${record.id}`);
+    go(`/decisions/${record.id}`);
   };
   return (
     <Form onSubmit={submit} data-test-id="decide-form">

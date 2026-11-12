@@ -8,10 +8,9 @@ import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 
 const NAV = [
-  { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
   { path: '/requests', label: 'Запросы', match: (p) => p.startsWith('/requests') },
-  { path: '/decide', label: 'Решение', match: (p) => p === '/decide' },
-  { path: '/log', label: 'Журнал', match: (p) => p.startsWith('/log') },
+  { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
+  { path: '/decisions', label: 'Решения', match: (p) => p.startsWith('/decisions') || p === '/decide' },
 ];
 
 function Mark() {
@@ -28,11 +27,11 @@ export function Header({ path }) {
   const mobile = useMedia('(max-width: 767px)');
   const { toast } = useToast();
   const [reset, setReset] = useState(false);
-  const counts = { '/log': store.decisions.length };
+  const counts = { '/decisions': store.decisions.length };
   return (
     <header className="vd-top">
       <div className="vd-wrap vd-top__in">
-        <a className="vd-brand" href={href('/')} aria-label="Вердикт, к списку гипотез">
+        <a className="vd-brand" href={href('/requests')} aria-label="Вердикт, к запросам">
           <Mark />
           <span className="vd-brand__name">Вердикт</span>
         </a>

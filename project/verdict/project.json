@@ -41,7 +41,7 @@
         "job": "write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due",
         "files": [
           "example/decide.jsx",
-          "example/log.jsx",
+          "example/decisions.jsx",
           "example/core.js"
         ]
       }
@@ -66,7 +66,7 @@
       "#/",
       "#/requests",
       "#/decide",
-      "#/log"
+      "#/decisions"
     ]
   },
   "tiers": {

@@ -11,7 +11,7 @@ import { Status } from '../../../src/components/Status.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { confidenceLevel, confidenceName, days, num } from './core.js';
+import { DEFAULTS, confidenceLevel, confidenceName, days, num } from './core.js';
 import { LevelChips } from './level-chips.jsx';
 import { agoText } from './requests.jsx';
 import { HYPOTHESES } from './data.js';
@@ -42,7 +42,7 @@ export function HypothesisDrawer({ id }) {
   const base = HYPOTHESES.find((x) => x.id === h.id);
   const changed = base && (base.value !== h.value || base.confidence !== h.confidence);
   const inPlan = store.plan.includes(h.id);
-  const w = store.demandWeight / 100;
+  const w = DEFAULTS.demandWeight / 100;
   return (
     <Drawer
       open

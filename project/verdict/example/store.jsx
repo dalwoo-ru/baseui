@@ -12,10 +12,8 @@ const initial = () => ({
   removed: [],        // the ids of the hypotheses taken off the list
   plan: [],           // the ids that are in the plan of the week
   compare: [],        // the ids that are put side by side
-  sortedIds: [],      // the new requests the AI has sorted
   linked: {},         // request id -> the id of the hypothesis it was attached to
   capacity: DEFAULTS.capacity,
-  demandWeight: DEFAULTS.demandWeight,
   decisions: [PAST_DECISION],
   theme: 'light',
 });
@@ -26,7 +24,7 @@ export function StoreProvider({ children }) {
   const patch = useCallback((fn) => setState((s) => ({ ...s, ...fn(s) })), [setState]);
   const api = useMemo(() => {
     const hyps = [...HYPOTHESES.filter((h) => !state.removed.includes(h.id)), ...state.custom].map((h) => ({ ...h, ...(state.edits[h.id] || {}) }));
-    const weights = { demandWeight: state.demandWeight };
+    const weights = { demandWeight: DEFAULTS.demandWeight };
     const scores = scoreAll(hyps, weights);
     // a plan keeps only what is still on the list
     const plan = state.plan.filter((id) => hyps.some((h) => h.id === id));
@@ -35,8 +33,8 @@ export function StoreProvider({ children }) {
       ...state, hyps, weights, scores, plan,
       compare: state.compare.filter((id) => hyps.some((h) => h.id === id)),
       best,
-      requests: REQUESTS.map((r) => ({ ...r, sorted: !r.fresh || state.sortedIds.includes(r.id), hypothesis: state.linked[r.id] || null })),
-      suggestions: suggestions(REQUESTS, (r) => !r.fresh || state.sortedIds.includes(r.id), state.linked),
+      requests: REQUESTS.map((r) => ({ ...r, hypothesis: state.linked[r.id] || null })),
+      suggestions: suggestions(REQUESTS, state.linked),
       linkedTo: (id) => REQUESTS.filter((r) => state.linked[r.id] === id),
       stability: stability(hyps, weights, state.capacity, best.ids),
       planStability: stability(hyps, weights, state.capacity, plan),
@@ -45,7 +43,6 @@ export function StoreProvider({ children }) {
       order: (sort) => rank(hyps, scores, sort),
       snapshot: () => snapshotOf(hyps, scores),
 
-      sortNew: () => patch((s) => ({ sortedIds: REQUESTS.filter((r) => r.fresh).map((r) => r.id) })),
       /** Attach requests to a hypothesis; with `count` the number of its requests grows by them. */
       attachRequests: (ids, hypothesisId, { count = false } = {}) => patch((s) => {
         const linked = { ...s.linked, ...Object.fromEntries(ids.map((id) => [id, hypothesisId])) };
@@ -61,7 +58,6 @@ export function StoreProvider({ children }) {
       setAssumption: (id, change) => patch((s) => ({ edits: { ...s.edits, [id]: { ...(s.edits[id] || {}), ...change } } })),
       resetAssumptions: (id) => patch((s) => { const edits = { ...s.edits }; delete edits[id]; return { edits }; }),
       setCapacity: (capacity) => patch(() => ({ capacity: Math.max(0.5, Math.min(30, Number(capacity) || DEFAULTS.capacity)) })),
-      setDemandWeight: (demandWeight) => patch(() => ({ demandWeight })),
       addHypothesis: (h) => {
         const id = `c${Date.now().toString(36)}`;
         patch((s) => ({ custom: [...s.custom, { id, kind: 'Своя', what: '', evidence: '', why: '', sure: '', risk: '', ...h }] }));

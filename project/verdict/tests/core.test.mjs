@@ -127,16 +127,15 @@ describe('the requests and their suggestions', () => {
     expect(categorize('Хочу импортировать документы из Word').topic.id).toBe('import');
     expect(categorize('Спасибо, всё работает хорошо').topic.id).toBe('other');
   });
-  test('the new requests wait until they are sorted, and the attached ones are not suggested again', () => {
-    const before = suggestions(REQUESTS, (r) => !r.fresh, {});
-    expect(before.map((s) => s.topic.id)).not.toContain('notifications');
-    const after = suggestions(REQUESTS, () => true, {});
-    expect(after.find((s) => s.topic.id === 'notifications').requests).toHaveLength(3);
-    const done = suggestions(REQUESTS, () => true, Object.fromEntries(after[0].requests.map((r) => [r.id, 'x'])));
-    expect(done.map((s) => s.topic.id)).not.toContain(after[0].topic.id);
+  test('every request is in a suggestion at once, and the attached ones are not suggested again', () => {
+    const all = suggestions(REQUESTS, {});
+    expect(all.find((s) => s.topic.id === 'notifications').requests).toHaveLength(3);
+    expect(all.reduce((n, s) => n + s.requests.length, 0)).toBe(REQUESTS.length - 1);
+    const done = suggestions(REQUESTS, Object.fromEntries(all[0].requests.map((r) => [r.id, 'x'])));
+    expect(done.map((s) => s.topic.id)).not.toContain(all[0].topic.id);
   });
   test('every hypothesis topic points at a hypothesis of the example', () => {
     const ids = HYPOTHESES.map((h) => h.id);
-    for (const s of suggestions(REQUESTS, () => true, {})) if (s.topic.hypothesis) expect(ids).toContain(s.topic.hypothesis);
+    for (const s of suggestions(REQUESTS, {})) if (s.topic.hypothesis) expect(ids).toContain(s.topic.hypothesis);
   });
 });
