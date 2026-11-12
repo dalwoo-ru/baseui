@@ -193,9 +193,9 @@ body { margin: 0; }
   .vd-tray__bar { display: none; }
 }
 
-.vd-inbox { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
+.vd-inbox { gap: var(--bui-spacing-4); display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
 .vd-inbox__list { padding: var(--bui-spacing-6); }
-.vd-inbox__detail { padding: var(--bui-spacing-6) var(--bui-spacing-6) var(--bui-spacing-6) 0; min-width: 0; }
+.vd-inbox__detail { padding: var(--bui-spacing-6); min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
 .vd-topic__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
@@ -218,7 +218,8 @@ body { margin: 0; }
 /* the white islands */
 .vd-island { background: var(--vd-island); border-radius: var(--bui-radius-3xl); }
 .vd-panel { display: flex; flex-direction: column; gap: var(--bui-spacing-4); }
-.vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; padding: var(--bui-spacing-4); }
+.vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; /* the controls are white on the grey page; the thumb of a segmented control is grey on its white track */ --bui-background-secondary: var(--vd-island); --bui-extensions-background-surface: var(--vd-page); }
+.vd-panel__split { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 .vd-panel__group { display: flex; align-items: center; gap: var(--bui-spacing-3); flex-wrap: wrap; }
 .vd-pad { padding: var(--bui-spacing-6); }
 .vd-panel__body { min-width: 0; padding: var(--bui-spacing-6); overflow: hidden; }

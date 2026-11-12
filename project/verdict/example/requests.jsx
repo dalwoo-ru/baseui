@@ -180,7 +180,7 @@ export function Requests() {
   return (
     <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Запросы</h1></header>
-      <Panel className="vd-panel--fill" flush={view === 'topics' && pool.length > 0 && groups.length > 0} {...bar}>
+      <Panel className="vd-panel--fill" split={view === 'topics' && pool.length > 0 && groups.length > 0} {...bar}>
         {pool.length === 0 ? (
           <Status status="neutral" title="Новых запросов нет" actionLabel="Все запросы" onAction={() => setScope('all')} />
         ) : (view === 'list' ? shown.length === 0 : groups.length === 0) ? (
@@ -189,7 +189,7 @@ export function Requests() {
           <RequestsList data={shown} actions={actions} />
         ) : (
           <div className="vd-inbox">
-            <List title="Темы" size="md" spacing="md" className="vd-inbox__list">
+            <List size="md" spacing="md" className="vd-island vd-inbox__list" aria-label="Темы">
               {groups.map((g) => (
                 <ListItem
                   key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
@@ -197,7 +197,7 @@ export function Requests() {
                 >{g.title}</ListItem>
               ))}
             </List>
-            {!mobile && selected && <div className="vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}
+            {!mobile && selected && <div className="vd-island vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}
           </div>
         )}
       </Panel>
