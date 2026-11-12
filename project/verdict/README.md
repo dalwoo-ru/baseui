@@ -6,7 +6,7 @@ A product for small teams that decide which hypotheses to test first, built on b
 
 **The idea.** A decision has three parts, and the product walks the team through them in one place:
 
-1. **See and compare** the hypotheses: the facts (requests, estimate), the assumptions the team makes (value, confidence) with their reasons, the expected benefit and the benefit per day. One ranked list that shows every number in its row, and a map (time against benefit): the two views of Jira Product Discovery, nothing more.
+1. **See and compare** the hypotheses: the facts (requests, estimate), the assumptions the team makes (value, confidence) with their reasons, the expected benefit and the benefit per day. A table, as in the list view of Jira Product Discovery and the grid of Productboard: a row for an idea, the facts and the score as sortable columns, a checkbox that puts the row in the plan; and a map (time against benefit), as the matrix of both.
 2. **Choose for the week.** The capacity (3 days) is a budget: the product finds the set of hypotheses that gives the most benefit and fits it, and says in one line how stable the advice is when the assumptions move. The weights stay in a closed "How we count" block, as the formula does in Productboard.
 3. **Record the decision.** What was decided, why this and not the rest (a reason for each rejected idea, pre-filled from the numbers and editable), how the team will know it worked and when it will look again. The log keeps the numbers as they were, lets the team mark the outcome, and copies the record as text.
 
@@ -23,7 +23,7 @@ With the data of the task (3 days) the advice is *Export to PDF* and *Contextual
 
 ## Places
 
-- **Example** (`example/`): `#/` the hypotheses (list or map, the advice, the closed method), `#/h/:id` one hypothesis in a drawer, `#/decide`, `#/log`. The plan of the week stays pinned at the bottom.
+- **Example** (`example/`): `#/` the hypotheses (a table or a map, the plan bar with the capacity, the best set and the parameters), `#/h/:id` one hypothesis in a drawer, `#/decide`, `#/log`. The plan of the week stays pinned at the bottom.
 - **Showcase** (`index.html`, `showcase/`): the colors and the components of the project.
 - **Theme** (`verdict.css`): a green accent on the light and the dark theme of baseui.
 - **Components** (`components/`): `CapacityBar`, `BubbleChart`, `Dots` and `ShareBar`; they depend on baseui only. Entry: `baseui-kit/project/verdict`.

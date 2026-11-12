@@ -4,10 +4,8 @@ import { Badge } from '../../../src/components/Badge.jsx';
 import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { CapacityBar } from '../components/capacitybar.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { days } from './core.js';
 
 const NAV = [
   { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
@@ -50,32 +48,8 @@ export function Header({ path }) {
           <IconButton variant="ghost" size="sm" label="Сбросить пример" icon={<Icon name="RefreshCw01" size={20} />} onClick={() => setReset(true)} />
         </div>
       </div>
-      <AlertDialog open={reset} onOpenChange={setReset} title="Сбросить пример?" description="Допущения, план, сравнение и журнал вернутся к исходным. Это нельзя отменить" confirmLabel="Сбросить" cancelLabel="Отмена" destructive onConfirm={() => { store.reset(); setReset(false); toast({ message: 'Пример сброшен', status: 'success' }); go('/'); }} />
+      <AlertDialog open={reset} onOpenChange={setReset} title="Сбросить пример?" description="Допущения, план и журнал вернутся к исходным" confirmLabel="Сбросить" cancelLabel="Отмена" destructive onConfirm={() => { store.reset(); setReset(false); toast({ message: 'Пример сброшен', status: 'success' }); go('/'); }} />
     </header>
-  );
-}
-
-/** The plan of the week, always at hand: what is in it, how much of the capacity it takes, and the way to the decision. */
-export function PlanTray({ path }) {
-  const store = useStore();
-  const mobile = useMedia('(max-width: 767px)');
-  if (!store.plan.length || path === '/decide') return null;
-  const items = store.plan.map((id) => store.byId(id)).filter(Boolean).map((h) => ({ id: h.id, name: h.name, days: h.days }));
-  const over = store.planTotals.days > store.capacity + 1e-9;
-  return (
-    <aside className="vd-tray" aria-label="План недели" data-over={over || undefined}>
-      <div className="vd-wrap vd-tray__in">
-        <div className="vd-tray__head">
-          <strong>План недели</strong>
-          <span className="vd-tray__count">{items.length === 1 ? '1 гипотеза' : `${items.length} ${items.length < 5 ? 'гипотезы' : 'гипотез'}`}, {days(store.planTotals.days)} из {days(store.capacity)}</span>
-        </div>
-        {!mobile && <CapacityBar className="vd-tray__bar" capacity={store.capacity} items={items} size="sm" />}
-        <div className="vd-tray__act">
-          <Button variant="ghost" size="sm" label="Очистить" onClick={() => store.setPlan([])} />
-          <Button variant="primary" size="md" label={mobile ? 'Зафиксировать' : 'Зафиксировать решение'} endContent={mobile ? undefined : <Icon name="ArrowRight" size={20} />} onClick={() => go('/decide')} />
-        </div>
-      </div>
-    </aside>
   );
 }
 

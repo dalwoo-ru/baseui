@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { ToastProvider } from '../../../src/components/Toast.jsx';
 import { StoreProvider } from './store.jsx';
 import { useRoute } from './util.js';
-import { Header, PlanTray, useShellEffects } from './shell.jsx';
+import { Header, useShellEffects } from './shell.jsx';
 import { Overview } from './overview.jsx';
 import { HypothesisDrawer } from './hypothesis.jsx';
 import { Decide } from './decide.jsx';
@@ -19,7 +19,6 @@ function App() {
         {first === 'decide' ? <Decide /> : first === 'log' ? <Log openId={second} /> : <Overview />}
       </main>
       {first === 'h' && <HypothesisDrawer key={second} id={second} />}
-      <PlanTray path={path} />
     </div>
   );
 }

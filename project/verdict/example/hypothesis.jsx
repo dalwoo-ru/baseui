@@ -30,7 +30,7 @@ export function HypothesisDrawer({ id }) {
   if (!h) {
     return (
       <Drawer open onOpenChange={(o) => !o && close()} side={mobile ? 'bottom' : 'right'} title="Гипотеза не найдена">
-        <Status status="neutral" title="Такой гипотезы нет" description="Возможно, её убрали из списка" actionLabel="К списку" onAction={close} />
+        <Status status="neutral" title="Гипотезы нет" actionLabel="К списку" onAction={close} />
       </Drawer>
     );
   }
@@ -58,7 +58,6 @@ export function HypothesisDrawer({ id }) {
           <p className="vd-note">{h.evidence}</p>
         </Part>
         <Part title="Допущения команды">
-          <p className="vd-note">Это не факты, а мнение команды. С ними можно не согласиться: польза и рекомендация пересчитаются сразу</p>
           <Stack relation="related">
             <Stack relation="tight">
               <Slider label={`Ценность для пользователя: ${VALUE_LABELS[h.value]}`} min={1} max={5} step={1} value={h.value} onValueChange={(v) => store.setAssumption(h.id, { value: v })} data-test-id="drawer-value" />
@@ -83,7 +82,7 @@ export function HypothesisDrawer({ id }) {
         {h.risk && <Part title="Главный риск"><p className="vd-text">{h.risk}</p></Part>}
         <Button variant="ghost" size="sm" label="Убрать гипотезу из списка" icon={<Icon name="Trash01" size={20} />} onClick={() => setRemoving(true)} />
       </Stack>
-      <AlertDialog open={removing} onOpenChange={setRemoving} title="Убрать гипотезу?" description={`«${h.name}» исчезнет из списка, плана и сравнения. Вернуть убранные гипотезы можно в списке`} confirmLabel="Убрать" cancelLabel="Отмена" destructive onConfirm={() => { store.removeHypothesis(h.id); setRemoving(false); toast({ message: `Убрано: ${h.name}` }); close(); }} />
+      <AlertDialog open={removing} onOpenChange={setRemoving} title="Убрать гипотезу?" description={`«${h.name}» исчезнет из списка и плана`} confirmLabel="Убрать" cancelLabel="Отмена" destructive onConfirm={() => { store.removeHypothesis(h.id); setRemoving(false); toast({ message: `Убрано: ${h.name}` }); close(); }} />
     </Drawer>
   );
 }

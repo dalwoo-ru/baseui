@@ -17,7 +17,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
   // 1. look at and compare: the list with the numbers, the map, one hypothesis
-  ok((await page.locator('.vd-row').count()) === 6, `${name}: six hypotheses in the list`);
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in the table`);
   await page.goto(`${base}#/h/collab`);
   await page.waitForSelector('[role=dialog]');
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
@@ -29,8 +29,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   // 2. choose for the week
   await page.goto(`${base}#/`);
   await T('take-best').click();
-  await page.waitForSelector('.vd-tray');
-  ok(/3 дня из 3|3 из 3/.test(await page.locator('.vd-tray').innerText()), `${name}: the plan fills the week`);
+  await page.waitForTimeout(300);
+  ok(/3 из 3/.test(await T('plan-bar').innerText()), `${name}: the plan fills the week`);
 
   // 3. record the decision
   await page.goto(`${base}#/decide`);

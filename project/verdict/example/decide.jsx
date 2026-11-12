@@ -4,7 +4,6 @@ import { Card } from '../../../src/components/Card.jsx';
 import { Accordion } from '../../../src/components/Accordion.jsx';
 import { Banner } from '../../../src/components/Banner.jsx';
 import { Status } from '../../../src/components/Status.jsx';
-import { Token } from '../../../src/components/Token.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { DateInput } from '../../../src/components/Calendar.jsx';
@@ -20,22 +19,6 @@ import { days, num, titleOf, reasonNotChosen, round, stabilityWord } from './cor
 const iso = (d) => d.toISOString().slice(0, 10);
 const inDays = (n) => iso(new Date(Date.now() + n * 864e5));
 
-/** Sentences the team can put into the reason with one press, made from the plan itself. */
-function quickReasons(store) {
-  const plan = store.plan.map((id) => store.byId(id)).filter(Boolean);
-  const out = [];
-  const topReq = store.hyps.reduce((a, b) => (b.requests > a.requests ? b : a));
-  const hasTop = plan.find((h) => h.id === topReq.id);
-  if (hasTop) out.push({ label: 'Самый частый запрос', text: `${hasTop.name} — самый частый запрос (${hasTop.requests} за месяц).` });
-  out.push({ label: 'Укладываемся в ресурс', text: `План укладывается в ресурс: ${days(store.planTotals.days)} из ${days(store.capacity)}.` });
-  out.push({ label: 'Польза и устойчивость', text: `Ожидаемая польза плана ${num(store.planTotals.benefit)}; выбор устойчив в ${Math.round(store.planStability.share * 100)}% проверок допущений.` });
-  const fast = plan.filter((h) => h.days <= 2);
-  if (fast.length && plan.length > 1) out.push({ label: 'Быстрые победы', text: `Берём быстрые гипотезы (${fast.map((h) => h.name).join(', ')}): результат будет в течение недели.` });
-  const doubt = plan.find((h) => h.confidence < 60);
-  if (doubt) out.push({ label: 'Осознанный риск', text: `${doubt.name} берём при невысокой уверенности (${Math.round(doubt.confidence)}%): это проверка гипотезы, а не ставка.` });
-  return out;
-}
-
 function DecideForm() {
   const store = useStore();
   const { toast } = useToast();
@@ -48,7 +31,6 @@ function DecideForm() {
   const [metric, setMetric] = useState('');
   const [review, setReview] = useState(() => inDays(14));
   const over = store.planTotals.days > store.capacity + 1e-9;
-  const append = (text) => setRationale((r) => (r.includes(text) ? r : `${r}${r && !/\s$/.test(r) ? ' ' : ''}${text}`));
   const submit = () => {
     if (over) { toast({ message: 'План не помещается в ресурс: уберите гипотезу или увеличьте ресурс', status: 'error' }); return; }
     const record = store.commitDecision({
@@ -64,20 +46,17 @@ function DecideForm() {
         <TextInput label="Название решения" value={title} onChange={(e) => setTitle(e.target.value)} validate={(v) => (v.trim() ? null : 'Назовите решение, чтобы его можно было найти в журнале')} />
       </FormSection>
       <FormSection title="Почему именно это">
-        <TextAreaInput label="Обоснование" minRows={4} value={rationale} onChange={(e) => setRationale(e.target.value)} caption={{ normal: 'На что опираетесь и от чего отказываетесь', error: 'Опишите причину: хотя бы одно-два предложения' }} validate={(v) => (v.trim().length >= 30 ? null : 'Напишите, почему выбрали именно это: хотя бы одно-два предложения')} data-test-id="rationale" />
-        <div className="vd-quick" role="group" aria-label="Быстрые причины">
-          {quickReasons(store).map((q) => <Token key={q.label} size="sm" icon={<Icon name="Plus" size={16} />} onClick={() => append(q.text)}>{q.label}</Token>)}
-        </div>
+        <TextAreaInput label="Обоснование" minRows={4} value={rationale} onChange={(e) => setRationale(e.target.value)} validate={(v) => (v.trim().length >= 30 ? null : 'Напишите, почему выбрали именно это: хотя бы одно-два предложения')} data-test-id="rationale" />
       </FormSection>
       {rest.length > 0 && (
-        <Accordion title="Почему не остальное: подставили по цифрам" headingLevel={3}>
+        <Accordion title="Почему не остальное" headingLevel={3}>
           <Stack relation="related">
             {rest.map((h) => <TextAreaInput key={h.id} label={h.name} minRows={2} value={rejected[h.id] ?? ''} onChange={(e) => setRejected((r) => ({ ...r, [h.id]: e.target.value }))} />)}
           </Stack>
         </Accordion>
       )}
       <FormSection title="Как поймём, что сработало">
-        <TextInput label="Метрика или признак успеха" value={metric} onChange={(e) => setMetric(e.target.value)} validate={(v) => (v.trim() ? null : 'Без метрики решение нельзя будет проверить')} caption="Например: доля сессий, где человек потерял текст, упала вдвое" data-test-id="metric" />
+        <TextInput label="Метрика или признак успеха" value={metric} onChange={(e) => setMetric(e.target.value)} validate={(v) => (v.trim() ? null : 'Без метрики решение нельзя будет проверить')} data-test-id="metric" />
         <DateInput label="Когда проверим" locale="ru-RU" weekStartsOn={1} value={review} onValueChange={setReview} min={iso(new Date())} validate={(v) => (v ? null : 'Назначьте дату, когда вернётесь к решению')} />
       </FormSection>
       <Stack relation="tight">
@@ -93,7 +72,7 @@ export function Decide() {
   if (!store.plan.length) {
     return (
       <div className="vd-wrap vd-page">
-        <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="План недели пуст" description="Сначала выберите, что берёте в работу: можно начать с рекомендации и поправить её" actionLabel="Взять рекомендацию" onAction={() => store.setPlan(store.best.ids)} />
+        <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="План недели пуст" actionLabel="Лучший набор" onAction={() => store.setPlan(store.best.ids)} />
         <p className="vd-center"><Button variant="ghost" label="К списку гипотез" onClick={() => go('/')} /></p>
       </div>
     );
@@ -106,8 +85,7 @@ export function Decide() {
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <Stack relation="tight">
-          <span className="vd-eyebrow">Фиксация решения</span>
-          <h1 className="vd-h2">Запишите решение, пока причины свежи</h1>
+          <h1 className="vd-h2">Решение</h1>
         </Stack>
       </header>
       <div className="vd-cols vd-cols--form">
@@ -125,7 +103,7 @@ export function Decide() {
                 ))}
               </ul>
               <CapacityBar capacity={store.capacity} items={items.map((h) => ({ id: h.id, name: h.name, days: h.days }))} />
-              {over && <Banner status="error" title="Не помещается в ресурс">Уберите гипотезу из плана или увеличьте ресурс на странице гипотез</Banner>}
+              {over && <Banner status="error" title="Не помещается в ресурс" />}
               <dl className="vd-kpis">
                 <div><dt>Ожидаемая польза</dt><dd><span className="vd-num vd-num--lg">{num(store.planTotals.benefit)}</span></dd></div>
                 <div><dt>Устойчивость</dt><dd><span className="vd-num vd-num--lg">{Math.round(store.planStability.share * 100)}%</span><span className="vd-kpis__note">{stabilityWord(store.planStability.share)}</span></dd></div>

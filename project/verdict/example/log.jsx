@@ -69,7 +69,7 @@ function DecisionCard({ d, open }) {
           </Accordion>
           <Stack relation="related">
             <Switch label="Что вышло" labelPlacement="outside" options={OUTCOME_OPTIONS} value={d.outcome} onValueChange={(v) => store.setOutcome(d.id, v)} />
-            {d.outcome !== 'open' && <TextInput label="Что узнали" labelPlacement="outside" size="sm" value={d.note || ''} onChange={(e) => store.setOutcome(d.id, d.outcome, e.target.value)} caption="Одно-два предложения: это попадёт в разбор решения" />}
+            {d.outcome !== 'open' && <TextInput label="Что узнали" labelPlacement="outside" size="sm" value={d.note || ''} onChange={(e) => store.setOutcome(d.id, d.outcome, e.target.value)} />}
           </Stack>
           <div className="vd-dact">
             <Button variant="secondary" size="sm" label="Скопировать текст" icon={<Icon name="Copy01" size={20} />} onClick={copy} />
@@ -77,7 +77,7 @@ function DecisionCard({ d, open }) {
           </div>
         </Stack>
       </Card>
-      <AlertDialog open={removing} onOpenChange={setRemoving} title="Удалить решение?" description={`«${d.title}» исчезнет из журнала. Это нельзя отменить`} confirmLabel="Удалить" cancelLabel="Отмена" destructive onConfirm={() => { store.removeDecision(d.id); setRemoving(false); toast({ message: 'Решение удалено' }); go('/log'); }} />
+      <AlertDialog open={removing} onOpenChange={setRemoving} title="Удалить решение?" description={`«${d.title}» исчезнет из журнала`} confirmLabel="Удалить" cancelLabel="Отмена" destructive onConfirm={() => { store.removeDecision(d.id); setRemoving(false); toast({ message: 'Решение удалено' }); go('/log'); }} />
     </li>
   );
 }
@@ -110,7 +110,7 @@ function Upcoming() {
               </li>
             ))}
           </ul>
-        ) : <p className="vd-note">Все решения проверены. Новое решение появится здесь с датой проверки</p>}
+        ) : <p className="vd-note">Нет решений на проверку</p>}
         <dl className="vd-outcomes">{counts.map(([k, n]) => <div key={k}><dt>{OUTCOMES[k]}</dt><dd>{n}</dd></div>)}</dl>
       </Stack>
     </Card>
@@ -125,13 +125,12 @@ export function Log({ openId }) {
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <Stack relation="tight">
-          <span className="vd-eyebrow">Журнал решений</span>
-          <h1 className="vd-h2">Почему мы делаем именно это</h1>
+          <h1 className="vd-h2">Журнал решений</h1>
         </Stack>
         <Switch label="Фильтр" options={[{ value: 'all', label: 'Все' }, ...OUTCOME_OPTIONS]} value={filter} onValueChange={setFilter} />
       </header>
       {store.decisions.length === 0 ? (
-        <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="Решений пока нет" description="Выберите гипотезы на неделю и зафиксируйте решение с обоснованием: оно появится здесь" actionLabel="К гипотезам" onAction={() => go('/')} />
+        <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="Решений пока нет" actionLabel="К гипотезам" onAction={() => go('/')} />
       ) : list.length === 0 ? (
         <p className="vd-note">Нет решений с таким итогом</p>
       ) : (
