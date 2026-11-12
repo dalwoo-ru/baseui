@@ -7,16 +7,11 @@ import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
-import { SelectInput } from '../../../src/components/SelectInput.jsx';
-import { TextInput } from '../../../src/components/TextInput.jsx';
-import { Form } from '../../../src/components/Form.jsx';
-import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { TOPICS, OTHER, plural } from './core.js';
-import { SOURCE_KINDS } from './data.js';
 import { LinkDialog } from './link-dialog.jsx';
 import { Panel } from './panel.jsx';
 
@@ -72,7 +67,6 @@ function RequestAction({ r, actions }) {
 function TopicDetail({ group, actions, inDrawer = false }) {
   const store = useStore();
   const { topic, open, all } = group;
-  const fit = topic.hypothesis ? store.byId(topic.hypothesis) : null;
   const real = topic.id !== 'other';
   const more = [{ value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> }];
   const pick = () => store.dismissRequests(open.map((r) => r.id));
@@ -82,7 +76,6 @@ function TopicDetail({ group, actions, inDrawer = false }) {
       <header className="vd-topic__head">
         <div className="vd-topic__title">
           {!inDrawer && <h2 className="vd-h3">{topic.title}</h2>}
-          <span className="vd-dim">{real ? `${topic.category} · ` : ''}{count(all.length)}{open.length !== all.length ? `, новых ${open.length}` : ''}{fit && open.length ? ` · ${fit.name} ${fit.requests ?? 0} → ${(fit.requests ?? 0) + open.length}` : ''}</span>
         </div>
         {todo && (
           <div className="vd-topic__act">
@@ -122,34 +115,19 @@ function RequestsList({ data, actions }) {
   return <Table caption="Запросы" data={data} columns={columns} framed={false} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" emptyState="Запросов нет" data-test-id="list" />;
 }
 
-/** Where the requests come from: each source can be on or off, and the team can add its own. Only the owner of the team changes them. */
+/** Where the requests come from: each source can be turned on or off. Only the owner of the team changes them. */
 function SourcesDrawer({ onClose }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
-  const [name, setName] = useState('');
-  const [kind, setKind] = useState(SOURCE_KINDS[0]);
   const owner = store.can('sources');
-  const taken = (v) => store.sources.some((x) => x.name.toLowerCase() === v.trim().toLowerCase());
-  const add = () => { store.addSource({ name: name.trim(), kind }); setName(''); };
   return (
-    <Drawer open onOpenChange={(o) => !o && onClose()} side={mobile ? 'bottom' : 'right'} title="Источники" subtitle={store.team.name}>
-      <Stack relation="group">
-        <ul className="vd-sources" data-test-id="sources">
-          {store.sources.map((x) => (
-            <li key={x.name}>
-              <Switch label={x.name} checked={x.on} disabled={!owner} onCheckedChange={() => store.toggleSource(x.name)} />
-              <span className="vd-dim">{x.kind} · {count(store.sourceCounts[x.name] || 0)}</span>
-            </li>
-          ))}
-        </ul>
-        {owner ? (
-          <Form onSubmit={add} data-test-id="source-form">
-            <TextInput label="Свой источник" value={name} onChange={(e) => setName(e.target.value)} validate={(v) => (!v.trim() ? 'Назовите источник' : taken(v) ? 'Такой источник уже есть' : null)} data-test-id="source-name" />
-            <SelectInput label="Тип" options={SOURCE_KINDS.map((k) => ({ value: k, label: k }))} value={kind} onValueChange={setKind} />
-            <Button variant="primary" size="lg" type="submit" label="Добавить источник" icon={<Icon name="Plus" size={20} />} data-test-id="source-add" />
-          </Form>
-        ) : <p className="vd-note">Источники настраивает владелец команды</p>}
-      </Stack>
+    <Drawer open onOpenChange={(o) => !o && onClose()} side={mobile ? 'bottom' : 'right'} title="Источники">
+      <ul className="vd-sources" data-test-id="sources">
+        {store.sources.map((x) => (
+          <li key={x.name}><Switch label={x.name} checked={x.on} disabled={!owner} onCheckedChange={() => store.toggleSource(x.name)} /></li>
+        ))}
+      </ul>
+      {!owner && <p className="vd-note">Источники настраивает владелец команды</p>}
     </Drawer>
   );
 }
@@ -172,11 +150,6 @@ export function Requests() {
   const selected = groups.find((g) => g.topic.id === picked) || (mobile ? null : groups[0]) || null;
   // a topic that is gone from the list is not picked any more, so it does not open again when it comes back
   useEffect(() => { if (picked && !groups.some((g) => g.topic.id === picked)) setPicked(null); }, [picked, groups.length]);
-  const hint = (g) => {
-    const fit = g.topic.hypothesis ? store.byId(g.topic.hypothesis) : null;
-    if (!g.open.length) return 'Всё обработано';
-    return fit ? `К гипотезе «${fit.name}»` : g.topic.id === 'other' ? 'Нужна тема' : 'Новая гипотеза';
-  };
   const bar = {
     start: (
       <>
@@ -198,7 +171,7 @@ export function Requests() {
           <div className="vd-inbox">
             <List title="Темы" size="md" spacing="md" className="vd-inbox__list">
               {groups.map((g) => (
-                <ListItem key={g.topic.id} current={selected?.topic.id === g.topic.id} subtitle={hint(g)} details={g.all.length} onClick={() => setPicked(g.topic.id)} data-test-id={`group-${g.topic.id}`}>{g.topic.title}</ListItem>
+                <ListItem key={g.topic.id} current={selected?.topic.id === g.topic.id} details={g.all.length} onClick={() => setPicked(g.topic.id)} data-test-id={`group-${g.topic.id}`}>{g.topic.title}</ListItem>
               ))}
             </List>
             {!mobile && selected && <div className="vd-inbox__detail"><TopicDetail group={selected} actions={actions} /></div>}

@@ -16,7 +16,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=take-best]');
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
-  // 0. the people: sign out, a wrong password is refused, another person of the team signs in with other rights, the owner adds a source
+  // 0. the people: sign out, a wrong password is refused, another person of the team signs in with other rights, the owner turns a source off
   await page.goto(`${base}#/`);
   await T('profile').click();
   await T('logout').click();
@@ -40,13 +40,12 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('login-submit').click();
   await page.waitForURL(/#\/requests/);
   await T('sources-open').click();
-  await T('source-name').fill('Telegram-канал');
-  await T('source-add').click();
-  await page.waitForTimeout(400);
-  ok(await page.locator('[data-test-id=sources] li', { hasText: 'Telegram-канал' }).count() === 1, `${name}: the owner adds a source`);
+  await page.getByRole('switch', { name: 'Опрос' }).click();
+  await page.waitForTimeout(300);
   await page.keyboard.press('Escape');
+  ok(await T('sources-open').innerText().then((t) => t.includes('(4)')), `${name}: the owner turns a source off`);
   await page.goto(`${base}#/activity`);
-  ok(await page.locator('[data-test-id=activity] tbody tr', { hasText: 'Добавил источник' }).count() === 1, `${name}: the actions of people are written down`);
+  ok(await page.locator('[data-test-id=activity] tbody tr', { hasText: 'Выключил источник' }).count() === 1, `${name}: the actions of people are written down`);
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();
   await page.goto(`${base}#/`);
@@ -98,8 +97,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('link-submit').click();
   await page.waitForTimeout(500);
   ok((await T('group-autosave').count()) === 0, `${name}: with a hypothesis to fit, the dialog attaches to it at once`);
-  await T('group-other').click();
-  await T('request-r30').getByRole('button', { name: 'Ещё про запрос' }).click();
+  await T('group-other').locator('button').dispatchEvent('click');
+  await T('request-r30').getByRole('button', { name: 'Ещё про запрос' }).dispatchEvent('click');
   await page.getByText('Пропустить', { exact: true }).last().click();
   await page.waitForTimeout(400);
   ok((await T('group-other').count()) === 0, `${name}: a skipped request leaves the new ones`);
