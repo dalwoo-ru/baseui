@@ -201,7 +201,7 @@ export const TOPICS = [
   { id: 'mobile', hypothesis: null, category: 'Платформы', title: 'Работа с документами на телефоне', words: ['мобильн', 'с телефона', 'приложени'] },
   { id: 'search', hypothesis: null, category: 'Навигация', title: 'Поиск по тексту документов', words: ['поиск', 'найти нужный документ'] },
 ];
-export const OTHER = { id: 'other', hypothesis: null, category: 'Прочее', title: 'Без предложения', words: [] };
+export const OTHER = { id: 'other', hypothesis: null, category: 'Прочее', title: 'Без темы', words: [] };
 
 /** The topic of a text and how sure the AI is: two words or more is high, one is medium, none is "other". */
 export function categorize(text) {

@@ -1,10 +1,11 @@
-import { useState } from '../../../src/react.js';
+import { useState, useEffect } from '../../../src/react.js';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
-import { Badge } from '../../../src/components/Badge.jsx';
 import { Drawer } from '../../../src/components/Drawer.jsx';
 import { Dropdown } from '../../../src/components/Dropdown.jsx';
 import { Status } from '../../../src/components/Status.jsx';
-import { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell } from '../../../src/components/Table.jsx';
+import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
+import { List, ListItem } from '../../../src/components/List.jsx';
+import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
@@ -49,41 +50,12 @@ function hypothesisOptions(store, topic) {
   return list.map((h) => ({ value: h.id, label: h.name, details: h.id === fit ? 'Подходит по теме' : undefined }));
 }
 
-/** The head of a topic: its title, how many requests, the hypothesis it fits, and what to do with the ones not used yet. */
-function GroupRow({ group, actions, span }) {
-  const store = useStore();
-  const { topic, open, all } = group;
-  const fit = topic.hypothesis ? store.byId(topic.hypothesis) : null;
-  return (
-    <TableRow className="vd-group" data-test-id={`group-${topic.id}`}>
-      <TableCell colSpan={span}>
-        <div className="vd-group__in">
-          <div className="vd-group__title">
-            <b>{topic.title}</b>
-            {topic.id !== 'other' && <Badge size="sm" variant="secondary" label={topic.category} />}
-            <span className="vd-dim">{count(all.length)}{fit && open.length ? ` · ${fit.name} ${fit.requests ?? 0} → ${(fit.requests ?? 0) + open.length}` : ''}</span>
-          </div>
-          {open.length > 0 && topic.id !== 'other' && (
-            <div className="vd-group__act">
-              <Button variant="secondary" size="sm" label="Создать гипотезу" onClick={() => actions.create(open, topic.title)} data-test-id="group-create" />
-              <Dropdown
-                label="Добавить к гипотезе" size="sm" selectable={false} options={hypothesisOptions(store, topic)}
-                onValueChange={(id) => actions.attach(open, id)}
-                trigger={<Button variant="secondary" size="sm" label="Добавить к гипотезе" endContent={<Icon name="ChevronDown" size={20} />} data-test-id="group-attach" />}
-              />
-            </div>
-          )}
-        </div>
-      </TableCell>
-    </TableRow>
-  );
-}
-
-/** The menu of one request: a hypothesis from it, an addition to one, or another topic. */
+/** The menu of one request: a hypothesis from it, an addition to one, another topic, or skip. */
 function RowMenu({ r, actions }) {
   const store = useStore();
   const options = [
     { value: 'new', label: 'Создать гипотезу', icon: <Icon name="Plus" size={20} /> },
+    { value: 'skip', label: 'Пропустить', icon: <Icon name="XClose" size={20} /> },
     { type: 'group', label: 'Добавить к гипотезе' },
     ...hypothesisOptions(store, r.topic).map((o) => ({ ...o, value: `h:${o.value}` })),
     { type: 'group', label: 'Перенести в тему' },
@@ -91,10 +63,77 @@ function RowMenu({ r, actions }) {
   ];
   const pick = (v) => {
     if (v === 'new') actions.create([r], short(r.topic.id === 'other' ? r.text : r.topic.title));
+    else if (v === 'skip') store.dismissRequests([r.id]);
     else if (v.startsWith('h:')) actions.attach([r], v.slice(2));
     else store.moveRequest(r.id, v.slice(2));
   };
-  return <Dropdown label={`Действия с запросом`} size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Действия с запросом" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
+  return <Dropdown label="Действия с запросом" size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Действия с запросом" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
+}
+
+/** One topic: what it is, the one thing to do with its new requests, and the requests themselves. */
+function TopicDetail({ group, actions, inDrawer = false }) {
+  const store = useStore();
+  const { topic, open } = group;
+  const fit = topic.hypothesis ? store.byId(topic.hypothesis) : null;
+  const real = topic.id !== 'other';
+  const more = [
+    ...(fit ? [{ value: 'new', label: 'Создать гипотезу', icon: <Icon name="Plus" size={20} /> }] : []),
+    { type: 'group', label: fit ? 'Добавить к другой гипотезе' : 'Добавить к гипотезе' },
+    ...hypothesisOptions(store, topic).filter((o) => o.value !== fit?.id).map((o) => ({ ...o, value: `h:${o.value}` })),
+    { type: 'divider' },
+    { value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> },
+  ];
+  const pick = (v) => {
+    if (v === 'new') actions.create(open, topic.title);
+    else if (v === 'skip') store.dismissRequests(open.map((r) => r.id));
+    else actions.attach(open, v.slice(2));
+  };
+  return (
+    <section className="vd-topic" data-test-id={`topic-${topic.id}`} aria-label={topic.title}>
+      <header className="vd-topic__head">
+        <div className="vd-topic__title">
+          {!inDrawer && <h2 className="vd-h3">{topic.title}</h2>}
+          <span className="vd-dim">{real ? `${topic.category} · ` : ''}{count(open.length)}{fit ? ` · ${fit.name} ${fit.requests ?? 0} → ${(fit.requests ?? 0) + open.length}` : ''}</span>
+        </div>
+        <div className="vd-topic__act">
+          {real && (fit
+            ? <Button variant="primary" size="sm" label={inDrawer ? 'Добавить к гипотезе' : `Добавить к «${fit.name}»`} onClick={() => actions.attach(open, fit.id)} data-test-id="topic-primary" />
+            : <Button variant="primary" size="sm" label="Создать гипотезу" onClick={() => actions.create(open, topic.title)} data-test-id="topic-primary" />)}
+          {real && <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />}
+        </div>
+      </header>
+      <ul className="vd-reqs">
+        {open.map((r) => (
+          <li key={r.id} data-test-id={`request-${r.id}`}>
+            <div>
+              <p className="vd-text" data-user-content>{r.text}</p>
+              <span className="vd-dim">{r.source} · {agoText(r.ago)}</span>
+            </div>
+            <RowMenu r={r} actions={actions} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Every request in one table, new or done: where it came from, what it is about, what was done with it, and the way to act on it or take it back. */
+function AllTable({ actions }) {
+  const store = useStore();
+  const mobile = useMedia('(max-width: 767px)');
+  const status = (r) => (r.dismissed ? 'Пропущено' : r.hypothesis ? store.byId(r.hypothesis)?.name || '—' : 'Новый');
+  const all = [
+    { key: 'text', header: 'Запрос', width: proportional(4, { minWidth: 180 }), renderCell: (r) => <span data-user-content>{r.text}</span> },
+    { key: 'source', header: 'Источник', sortable: true, renderCell: (r) => <span className="vd-dim">{r.source}</span> },
+    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
+    { key: 'topic', header: 'Тема', sortable: true, sortValue: (r) => r.topic.title, renderCell: (r) => <span className="vd-dim">{r.topic.id === 'other' ? 'Без темы' : r.topic.title}</span> },
+    { key: 'status', header: 'Статус', sortable: true, sortValue: status, renderCell: (r) => (r.hypothesis || r.dismissed ? status(r) : <span className="vd-dim">Новый</span>) },
+    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 130), renderCell: (r) => (r.hypothesis || r.dismissed
+      ? <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />
+      : <RowMenu r={r} actions={actions} />) },
+  ];
+  const columns = mobile ? all.filter((c) => c.key === 'text' || c.key === 'act') : all;
+  return <Table caption="Все запросы" data={store.requests} columns={columns} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" data-test-id="all" />;
 }
 
 /** Where the requests come from: each source can be on or off, and the team can add its own. Only the owner of the team changes them. */
@@ -129,54 +168,51 @@ function SourcesDrawer({ onClose }) {
   );
 }
 
-/** All the requests in one table, grouped by topic. The head of a topic acts on its requests, the menu of a row on one request. */
+/** The inbox of requests: the topics on the left, the selected topic with its requests on the right; what is done leaves for the list of all. */
 export function Requests() {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
+  const [tab, setTab] = useState('topics');
+  const [picked, setPicked] = useState(null);
   const [sources, setSources] = useState(false);
   const actions = useRequestActions();
-  const order = [...TOPICS, OTHER];
-  const groups = order
-    .map((topic) => {
-      const all = store.requests.filter((r) => r.topic.id === topic.id);
-      return { topic, all, open: all.filter((r) => !r.hypothesis) };
-    })
-    .filter((g) => g.all.length)
-    .sort((a, b) => Number(a.topic.id === 'other') - Number(b.topic.id === 'other') || b.open.length - a.open.length || b.all.length - a.all.length);
-  const span = mobile ? 2 : 5;
+  const fresh = store.requests.filter((r) => !r.hypothesis && !r.dismissed);
+  const groups = [...TOPICS, OTHER]
+    .map((topic) => ({ topic, open: fresh.filter((r) => r.topic.id === topic.id) }))
+    .filter((g) => g.open.length)
+    .sort((a, b) => Number(a.topic.id === 'other') - Number(b.topic.id === 'other') || b.open.length - a.open.length);
+  const selected = groups.find((g) => g.topic.id === picked) || (mobile ? null : groups[0]) || null;
+  // a topic that has no new requests left is not picked any more, so it does not open again when it comes back
+  useEffect(() => { if (picked && !groups.some((g) => g.topic.id === picked)) setPicked(null); }, [picked, groups.length]);
+  const hint = (g) => {
+    const fit = g.topic.hypothesis ? store.byId(g.topic.hypothesis) : null;
+    return fit ? `К гипотезе «${fit.name}»` : g.topic.id === 'other' ? 'Нужна тема' : 'Новая гипотеза';
+  };
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <h1 className="vd-h2">Запросы</h1>
-        <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
+        <div className="vd-tools">
+          <SegmentedControl label="Вид" showLabel={false} size="sm" value={tab} onValueChange={setTab} options={[{ value: 'topics', label: 'По темам' }, { value: 'all', label: 'Все' }]} />
+          <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
+        </div>
       </header>
-      {groups.length === 0 ? <Status status="neutral" title="Запросов нет" /> : (
-        <Table caption="Запросы по темам" hoverable data-test-id="requests">
-          {mobile ? <colgroup><col className="vd-c-text-m" /><col className="vd-c-act-m" /></colgroup> : <colgroup><col className="vd-c-text" /><col className="vd-c-source" /><col className="vd-c-when" /><col className="vd-c-hyp" /><col className="vd-c-act" /></colgroup>}
-          <TableHeader>
-            <TableRow>
-              <TableHeaderCell>Запрос</TableHeaderCell>
-              {!mobile && <TableHeaderCell>Источник</TableHeaderCell>}
-              {!mobile && <TableHeaderCell>Когда</TableHeaderCell>}
-              {!mobile && <TableHeaderCell>Гипотеза</TableHeaderCell>}
-              <TableHeaderCell align="end"><span className="bui-visually-hidden">Действия</span></TableHeaderCell>
-            </TableRow>
-          </TableHeader>
-          {groups.map((g) => (
-            <TableBody key={g.topic.id}>
-              <GroupRow group={g} actions={actions} span={span} />
-              {g.all.map((r) => (
-                <TableRow key={r.id} data-test-id={`request-${r.id}`}>
-                  <TableCell><span data-user-content>{r.text}</span>{mobile && <span className="vd-dim vd-row__sub">{r.source} · {agoText(r.ago)}</span>}</TableCell>
-                  {!mobile && <TableCell><span className="vd-dim">{r.source}</span></TableCell>}
-                  {!mobile && <TableCell><span className="vd-dim">{agoText(r.ago)}</span></TableCell>}
-                  {!mobile && <TableCell>{r.hypothesis && store.byId(r.hypothesis) ? store.byId(r.hypothesis).name : <span className="vd-dim">—</span>}</TableCell>}
-                  <TableCell align="end"><RowMenu r={r} actions={actions} /></TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          ))}
-        </Table>
+      {tab === 'all' ? <AllTable actions={actions} /> : groups.length === 0 ? (
+        <Status status="neutral" title="Новых запросов нет" actionLabel="Все запросы" onAction={() => setTab('all')} />
+      ) : (
+        <div className="vd-inbox">
+          <List title="Темы" size="md" spacing="md">
+            {groups.map((g) => (
+              <ListItem key={g.topic.id} current={selected?.topic.id === g.topic.id} subtitle={hint(g)} details={g.open.length} onClick={() => setPicked(g.topic.id)} data-test-id={`group-${g.topic.id}`}>{g.topic.title}</ListItem>
+            ))}
+          </List>
+          {!mobile && selected && <TopicDetail group={selected} actions={actions} />}
+        </div>
+      )}
+      {mobile && tab === 'topics' && selected && (
+        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={selected.topic.title}>
+          <TopicDetail group={selected} actions={actions} inDrawer />
+        </Drawer>
       )}
       {sources && <SourcesDrawer onClose={() => setSources(false)} />}
       {actions.dialog}

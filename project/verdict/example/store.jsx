@@ -13,6 +13,8 @@ const initial = () => ({
   plan: [],           // the ids that are in the plan of the week
   compare: [],        // the ids that are put side by side
   topics: {},         // request id -> a topic the team moved it to by hand
+  dismissed: {},      // request id -> true: the team skipped it
+  counted: {},        // request id -> true: it was added to the number of requests of its hypothesis
   linked: {},         // request id -> the id of the hypothesis it was attached to
   capacity: DEFAULTS.capacity,
   session: 'anna',    // who is signed in; null when nobody is
@@ -52,8 +54,8 @@ export function StoreProvider({ children }) {
       ...state, hyps, weights, scores, plan,
       compare: state.compare.filter((id) => hyps.some((h) => h.id === id)),
       best,
-      requests: requests.map((r) => ({ ...r, topic: topicOf(r), hypothesis: state.linked[r.id] || null })),
-      suggestions: suggestions(requests, state.linked, topicOf),
+      requests: requests.map((r) => ({ ...r, topic: topicOf(r), hypothesis: state.linked[r.id] || null, dismissed: !!state.dismissed[r.id] })),
+      suggestions: suggestions(requests, { ...state.linked, ...state.dismissed }, topicOf),
       linkedTo: (id) => requests.filter((r) => state.linked[r.id] === id),
       sourceCounts: Object.fromEntries(state.sources.map((x) => [x.name, [...REQUESTS, ...state.imported].filter((r) => r.source === x.name).length])),
       user, team: TEAM, members: USERS, can: (what) => !!user && CAN[user.role].includes(what),
@@ -71,7 +73,21 @@ export function StoreProvider({ children }) {
         if (!count) return { linked };
         const base = [...HYPOTHESES, ...s.custom].find((h) => h.id === hypothesisId);
         const now = { ...(base || {}), ...(s.edits[hypothesisId] || {}) };
-        return { linked, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
+        return { linked, counted: { ...s.counted, ...Object.fromEntries(ids.map((id) => [id, true])) }, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
+      }),
+      dismissRequests: (ids) => patchLog(`Пропустил запросы (${ids.length})`, (s) => ({ dismissed: { ...s.dismissed, ...Object.fromEntries(ids.map((id) => [id, true])) } })),
+      /** Back to the new ones: what was added to the number of requests of a hypothesis is taken off it. */
+      restoreRequests: (ids) => patchLog(`Вернул запросы в новые (${ids.length})`, (s) => {
+        const edits = { ...s.edits };
+        const take = {};
+        for (const id of ids) if (s.counted[id] && s.linked[id]) take[s.linked[id]] = (take[s.linked[id]] || 0) + 1;
+        for (const [hid, n] of Object.entries(take)) {
+          const base = [...HYPOTHESES, ...s.custom].find((h) => h.id === hid);
+          const now = { ...(base || {}), ...(s.edits[hid] || {}) };
+          edits[hid] = { ...(s.edits[hid] || {}), requests: Math.max(0, (now.requests ?? 0) - n) };
+        }
+        const without = (map) => Object.fromEntries(Object.entries(map).filter(([k]) => !ids.includes(k)));
+        return { edits, linked: without(s.linked), counted: without(s.counted), dismissed: without(s.dismissed) };
       }),
       moveRequest: (id, topicId) => patchLog(`Перенёс запрос в тему «${topicById(topicId).title}»`, (s) => ({ topics: { ...s.topics, [id]: topicId } })),
       togglePlan: (id) => patch((s) => ({ plan: s.plan.includes(id) ? s.plan.filter((x) => x !== id) : [...s.plan, id] })),
