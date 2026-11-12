@@ -1,124 +1,100 @@
 import { useState } from '../../../src/react.js';
-import { Button } from '../../../src/components/Button.jsx';
+import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
 import { Drawer } from '../../../src/components/Drawer.jsx';
+import { Dropdown } from '../../../src/components/Dropdown.jsx';
 import { Status } from '../../../src/components/Status.jsx';
-import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
-import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
+import { Table, TableHeader, TableBody, TableRow, TableHeaderCell, TableCell } from '../../../src/components/Table.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Form } from '../../../src/components/Form.jsx';
+import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
-import { SOURCE_KINDS } from './data.js';
-import { Group, Stack } from '../../../src/components/Layout.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { categorize, plural } from './core.js';
+import { TOPICS, OTHER, plural } from './core.js';
+import { SOURCE_KINDS } from './data.js';
 import { AddDialog } from './add-dialog.jsx';
 
-const VIEWS = [{ value: 'suggestions', label: 'Предложения' }, { value: 'all', label: 'Все запросы' }];
 export const agoText = (n) => (n === 0 ? 'сегодня' : n === 1 ? 'вчера' : `${plural(n, 'день', 'дня', 'дней')} назад`);
 const count = (n) => plural(n, 'запрос', 'запроса', 'запросов');
+const short = (t) => (t.length > 60 ? `${t.slice(0, 57).trim()}…` : t);
 
-/** What the team does with a suggestion: add its requests to the hypothesis it belongs to, or start a new one. */
-function useSuggestionActions() {
+/** What the team does with requests: attach them to a hypothesis, start a hypothesis from them, or move one to another topic. */
+function useRequestActions() {
   const store = useStore();
   const { toast } = useToast();
   const [creating, setCreating] = useState(null);
-  const target = (s) => (s.topic.hypothesis ? store.byId(s.topic.hypothesis) : null);
-  const leave = () => { if (location.hash.startsWith('#/requests/')) go('/requests'); };
-  const attach = (s) => {
-    const h = target(s);
-    store.attachRequests(s.requests.map((r) => r.id), h.id, { count: true });
-    leave();
-    toast({ message: `${h.name}: ещё ${count(s.requests.length)}`, status: 'success', action: { label: 'Открыть', onClick: () => go(`/h/${h.id}`) } });
+  const attach = (requests, hypothesisId) => {
+    const h = store.byId(hypothesisId);
+    store.attachRequests(requests.map((r) => r.id), h.id, { count: true });
+    toast({ message: `${h.name}: ещё ${count(requests.length)}`, status: 'success', action: { label: 'Открыть', onClick: () => go(`/h/${h.id}`) } });
   };
+  const create = (requests, name) => setCreating({ requests, name });
   const created = (id, name, unrated) => {
     store.attachRequests(creating.requests.map((r) => r.id), id);
     setCreating(null);
-    leave();
     toast({ message: `Добавлено: ${name}`, status: 'success', action: { label: unrated ? 'Оценить' : 'Открыть', onClick: () => go(`/h/${id}`) } });
   };
-  const dialog = creating && <AddDialog initial={{ name: creating.topic.title, requests: creating.requests.length }} onClose={() => setCreating(null)} onAdded={created} />;
-  return { target, attach, create: setCreating, dialog };
+  const dialog = creating && <AddDialog initial={{ name: creating.name, requests: creating.requests.length }} onClose={() => setCreating(null)} onAdded={created} />;
+  return { attach, create, dialog };
 }
 
-/** A table of suggestions: the ones that fit a hypothesis of the team show it and what its requests become, the new ones show where they came from. */
-function SuggestionsTable({ actions, data, fits, name }) {
+/** The hypotheses of the team as menu items, the one the topic fits first. */
+function hypothesisOptions(store, topic) {
+  const fit = topic?.hypothesis;
+  const list = [...store.hyps].sort((a, b) => Number(b.id === fit) - Number(a.id === fit));
+  return list.map((h) => ({ value: h.id, label: h.name, details: h.id === fit ? 'Подходит по теме' : undefined }));
+}
+
+/** The head of a topic: its title, how many requests, the hypothesis it fits, and what to do with the ones not used yet. */
+function GroupRow({ group, actions, span }) {
   const store = useStore();
-  const mobile = useMedia('(max-width: 767px)');
-  const hypothesis = (s) => actions.target(s);
-  const all = [
-    { key: 'title', header: 'Предложение', width: proportional(3, { minWidth: 150 }), renderCell: (s) => <span className="vd-row__name">{s.topic.title}</span> },
-    fits
-      ? { key: 'hyp', header: 'Гипотеза', renderCell: (s) => { const h = hypothesis(s); return <span>{h.name} <span className="vd-dim">{h.requests ?? 0} → {(h.requests ?? 0) + s.requests.length}</span></span>; } }
-      : { key: 'category', header: 'Категория', sortable: true, sortValue: (s) => s.topic.category, renderCell: (s) => <Badge size="sm" variant="secondary" label={s.topic.category} /> },
-    { key: 'count', header: 'Запросов', sortable: true, align: 'end', sortValue: (s) => s.requests.length, width: pixel(mobile ? 80 : 110), renderCell: (s) => s.requests.length },
-    ...(fits ? [] : [{ key: 'sources', header: 'Источники', renderCell: (s) => <span className="vd-dim">{s.sources.join(', ')}</span> }]),
-    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 120 : 210), renderCell: (s) => (
-      <span onClick={(e) => e.stopPropagation()} role="presentation"><Button variant="secondary" size="sm" label={fits ? 'Добавить к гипотезе' : 'Создать гипотезу'} onClick={() => (fits ? actions.attach(s) : actions.create(s))} /></span>
-    ) },
-  ];
-  const columns = mobile ? all.filter((c) => ['title', 'count'].includes(c.key)) : all;
+  const { topic, open, all } = group;
+  const fit = topic.hypothesis ? store.byId(topic.hypothesis) : null;
   return (
-    <Table
-      caption={name} data={data} columns={columns} rowKey={(s) => s.topic.id} hoverable
-      defaultSort={{ key: 'count', direction: 'desc' }}
-      onRowClick={(s) => go(`/requests/${s.topic.id}`)}
-      data-test-id={fits ? 'suggestions-fit' : 'suggestions-new'}
-    />
+    <TableRow className="vd-group" data-test-id={`group-${topic.id}`}>
+      <TableCell colSpan={span}>
+        <div className="vd-group__in">
+          <div className="vd-group__title">
+            <b>{topic.title}</b>
+            {topic.id !== 'other' && <Badge size="sm" variant="secondary" label={topic.category} />}
+            <span className="vd-dim">{count(all.length)}{fit && open.length ? ` · ${fit.name} ${fit.requests ?? 0} → ${(fit.requests ?? 0) + open.length}` : ''}</span>
+          </div>
+          {open.length > 0 && topic.id !== 'other' && (
+            <div className="vd-group__act">
+              <Button variant="secondary" size="sm" label="Создать гипотезу" onClick={() => actions.create(open, topic.title)} data-test-id="group-create" />
+              <Dropdown
+                label="Добавить к гипотезе" size="sm" selectable={false} options={hypothesisOptions(store, topic)}
+                onValueChange={(id) => actions.attach(open, id)}
+                trigger={<Button variant="secondary" size="sm" label="Добавить к гипотезе" endContent={<Icon name="ChevronDown" size={20} />} data-test-id="group-attach" />}
+              />
+            </div>
+          )}
+        </div>
+      </TableCell>
+    </TableRow>
   );
 }
 
-function RequestsTable() {
+/** The menu of one request: a hypothesis from it, an addition to one, or another topic. */
+function RowMenu({ r, actions }) {
   const store = useStore();
-  const mobile = useMedia('(max-width: 767px)');
-  const data = store.requests.map((r) => ({ ...r, topic: categorize(r.text).topic }));
-  const category = (r) => <Badge size="sm" variant="secondary" label={r.topic.category} />;
-  const all = [
-    { key: 'text', header: 'Запрос', width: proportional(4, { minWidth: 180 }), renderCell: (r) => r.text },
-    { key: 'source', header: 'Источник', sortable: true, renderCell: (r) => <span className="vd-dim">{r.source}</span> },
-    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
-    { key: 'category', header: 'Категория', sortable: true, sortValue: (r) => r.topic.category, renderCell: category },
-    { key: 'hyp', header: 'Гипотеза', renderCell: (r) => (r.hypothesis && store.byId(r.hypothesis) ? store.byId(r.hypothesis).name : <span className="vd-dim">—</span>) },
+  const options = [
+    { value: 'new', label: 'Создать гипотезу', icon: <Icon name="Plus" size={20} /> },
+    { type: 'group', label: 'Добавить к гипотезе' },
+    ...hypothesisOptions(store, r.topic).map((o) => ({ ...o, value: `h:${o.value}` })),
+    { type: 'group', label: 'Перенести в тему' },
+    ...[...TOPICS, OTHER].filter((t) => t.id !== r.topic.id).map((t) => ({ value: `t:${t.id}`, label: t.id === 'other' ? 'Без темы' : t.title })),
   ];
-  const columns = mobile ? [all[0], all[3]] : all;
-  return <Table caption="Все запросы" data={data} columns={columns} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" data-test-id="requests" />;
-}
-
-/** One suggestion in full: what people wrote, where and when, and the two ways to use it. */
-function SuggestionDrawer({ id, actions }) {
-  const store = useStore();
-  const mobile = useMedia('(max-width: 767px)');
-  const s = store.suggestions.find((x) => x.topic.id === id);
-  const close = () => go('/requests');
-  if (!s) {
-    return (
-      <Drawer open onOpenChange={(o) => !o && close()} side={mobile ? 'bottom' : 'right'} title="Предложения нет">
-        <Status status="neutral" title="Запросы уже разобраны" actionLabel="К запросам" onAction={close} />
-      </Drawer>
-    );
-  }
-  const h = actions.target(s);
-  return (
-    <Drawer
-      open onOpenChange={(o) => !o && close()} side={mobile ? 'bottom' : 'right'}
-      title={s.topic.title} subtitle={`${s.topic.category} · ${count(s.requests.length)}`}
-      primaryAction={<Button variant="primary" label={h ? `Добавить к «${h.name}»` : 'Создать гипотезу'} onClick={() => (h ? actions.attach(s) : actions.create(s))} data-test-id="suggestion-primary" />}
-      secondaryAction={h ? <Button variant="secondary" label="Создать новую гипотезу" onClick={() => actions.create(s)} /> : undefined}
-    >
-      <ul className="vd-quotes">
-        {s.requests.map((r) => (
-          <li key={r.id}>
-            <p className="vd-text" data-user-content>{r.text}</p>
-            <span className="vd-dim">{r.source} · {agoText(r.ago)}</span>
-          </li>
-        ))}
-      </ul>
-    </Drawer>
-  );
+  const pick = (v) => {
+    if (v === 'new') actions.create([r], short(r.topic.id === 'other' ? r.text : r.topic.title));
+    else if (v.startsWith('h:')) actions.attach([r], v.slice(2));
+    else store.moveRequest(r.id, v.slice(2));
+  };
+  return <Dropdown label={`Действия с запросом`} size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Действия с запросом" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
 }
 
 /** Where the requests come from: each source can be on or off, and the team can add its own. Only the owner of the team changes them. */
@@ -153,30 +129,55 @@ function SourcesDrawer({ onClose }) {
   );
 }
 
-export function Requests({ openId }) {
+/** All the requests in one table, grouped by topic. The head of a topic acts on its requests, the menu of a row on one request. */
+export function Requests() {
   const store = useStore();
-  const [view, setView] = useState('suggestions');
+  const mobile = useMedia('(max-width: 767px)');
   const [sources, setSources] = useState(false);
-  const actions = useSuggestionActions();
-  const fit = store.suggestions.filter((s) => actions.target(s));
-  const fresh = store.suggestions.filter((s) => !actions.target(s));
+  const actions = useRequestActions();
+  const order = [...TOPICS, OTHER];
+  const groups = order
+    .map((topic) => {
+      const all = store.requests.filter((r) => r.topic.id === topic.id);
+      return { topic, all, open: all.filter((r) => !r.hypothesis) };
+    })
+    .filter((g) => g.all.length)
+    .sort((a, b) => Number(a.topic.id === 'other') - Number(b.topic.id === 'other') || b.open.length - a.open.length || b.all.length - a.all.length);
+  const span = mobile ? 2 : 5;
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <h1 className="vd-h2">Запросы</h1>
-        <div className="vd-tools">
-          <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
-          <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
-        </div>
+        <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
       </header>
-      {view === 'all' ? <RequestsTable /> : (
-        <>
-          {fit.length > 0 && <Group title="Подходят к гипотезам" titleAs="h2" titleGap="tight"><SuggestionsTable actions={actions} data={fit} fits name="Подходят к гипотезам" /></Group>}
-          {fresh.length > 0 && <Group title="Можно создать новые" titleAs="h2" titleGap="tight"><SuggestionsTable actions={actions} data={fresh} name="Можно создать новые" /></Group>}
-          {!fit.length && !fresh.length && <Status status="neutral" title="Все запросы использованы" />}
-        </>
+      {groups.length === 0 ? <Status status="neutral" title="Запросов нет" /> : (
+        <Table caption="Запросы по темам" hoverable data-test-id="requests">
+          {mobile ? <colgroup><col className="vd-c-text-m" /><col className="vd-c-act-m" /></colgroup> : <colgroup><col className="vd-c-text" /><col className="vd-c-source" /><col className="vd-c-when" /><col className="vd-c-hyp" /><col className="vd-c-act" /></colgroup>}
+          <TableHeader>
+            <TableRow>
+              <TableHeaderCell>Запрос</TableHeaderCell>
+              {!mobile && <TableHeaderCell>Источник</TableHeaderCell>}
+              {!mobile && <TableHeaderCell>Когда</TableHeaderCell>}
+              {!mobile && <TableHeaderCell>Гипотеза</TableHeaderCell>}
+              <TableHeaderCell align="end"><span className="bui-visually-hidden">Действия</span></TableHeaderCell>
+            </TableRow>
+          </TableHeader>
+          {groups.map((g) => (
+            <TableBody key={g.topic.id}>
+              <GroupRow group={g} actions={actions} span={span} />
+              {g.all.map((r) => (
+                <TableRow key={r.id} data-test-id={`request-${r.id}`}>
+                  <TableCell><span data-user-content>{r.text}</span>{mobile && <span className="vd-dim vd-row__sub">{r.source} · {agoText(r.ago)}</span>}</TableCell>
+                  {!mobile && <TableCell><span className="vd-dim">{r.source}</span></TableCell>}
+                  {!mobile && <TableCell><span className="vd-dim">{agoText(r.ago)}</span></TableCell>}
+                  {!mobile && <TableCell>{r.hypothesis && store.byId(r.hypothesis) ? store.byId(r.hypothesis).name : <span className="vd-dim">—</span>}</TableCell>}
+                  <TableCell align="end"><RowMenu r={r} actions={actions} /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          ))}
+        </Table>
       )}
-      {openId && <SuggestionDrawer key={openId} id={openId} actions={actions} />}
       {sources && <SourcesDrawer onClose={() => setSources(false)} />}
       {actions.dialog}
     </div>

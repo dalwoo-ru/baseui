@@ -215,11 +215,12 @@ export function categorize(text) {
 }
 
 /** The suggestions: the requests that are not attached yet, grouped by topic the moment they arrive, the most asked first. { topic, requests, sources } */
-export function suggestions(requests, linked) {
+export const topicById = (id) => TOPICS.find((t) => t.id === id) || OTHER;
+export function suggestions(requests, linked, topicOf = (r) => categorize(r.text).topic) {
   const groups = new Map();
   for (const r of requests) {
     if (linked[r.id]) continue;
-    const { topic } = categorize(r.text);
+    const topic = topicOf(r);
     if (topic.id === 'other') continue;
     if (!groups.has(topic.id)) groups.set(topic.id, { topic, requests: [] });
     groups.get(topic.id).requests.push(r);

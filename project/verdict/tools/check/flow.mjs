@@ -82,25 +82,24 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 7, `${name}: the new hypothesis is in the table`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
-  // 1c. requests: the AI sorts the new ones, a suggestion becomes a hypothesis or joins one
+  // 1c. requests: one table grouped by topic; a topic starts a hypothesis or joins one, a request can be moved to another topic
   await page.goto(`${base}#/requests`);
-  await page.waitForSelector('[data-test-id=suggestions-fit]');
-  const fit = () => page.locator('[data-test-id=suggestions-fit] tbody tr');
-  const fresh = () => page.locator('[data-test-id=suggestions-new] tbody tr');
-  ok((await fit().count()) === 6 && (await fresh().count()) === 4, `${name}: the suggestions are split at once into those that fit a hypothesis and the new ones`);
-  // on a phone the row opens the suggestion, and its main button does what the row button does on a desktop
-  const act = async (rows, text, label) => {
-    if (name === 'phone') { await rows().filter({ hasText: text }).click(); await T('suggestion-primary').click(); }
-    else await rows().filter({ hasText: text }).getByRole('button', { name: label }).click();
-  };
-  await act(fresh, 'Уведомления о комментариях', 'Создать гипотезу');
-  ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: the title of a suggestion fills the name`);
+  await page.waitForSelector('[data-test-id=requests]');
+  const groups = () => page.locator('[data-test-id=requests] tr.vd-group');
+  ok((await groups().count()) === 11, `${name}: the requests are grouped by topic at once`);
+  await T('group-notifications').locator('[data-test-id=group-create]').click();
+  ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: the title of a topic fills the name`);
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
+  await page.waitForTimeout(600);
+  ok((await T('group-notifications').locator('[data-test-id=group-create]').count()) === 0, `${name}: a topic that became a hypothesis has nothing left to add`);
+  await T('group-autosave').locator('[data-test-id=group-attach]').click();
+  await page.getByText('Подходит по теме').click();
   await page.waitForTimeout(500);
-  ok((await fresh().count()) === 3, `${name}: the used suggestion is gone from the list`);
-  await act(fit, 'Потеря текста', 'Добавить к гипотезе');
+  ok((await T('group-autosave').locator('[data-test-id=group-attach]').count()) === 0, `${name}: a topic added to a hypothesis has nothing left to add`);
+  await T('request-r30').getByRole('button', { name: 'Действия с запросом' }).click();
+  await page.getByText('Импорт документов из Word и Google Docs').last().click();
   await page.waitForTimeout(400);
-  ok((await fit().count()) === 5, `${name}: a suggestion added to a hypothesis is gone from the list`);
+  ok((await T('group-other').count()) === 0, `${name}: a request moved to a topic leaves the one without a topic`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
   ok((await page.getByLabel('Запросов за месяц').inputValue()).includes('47'), `${name}: the requests of the hypothesis grew by the suggestion`);

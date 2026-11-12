@@ -24,7 +24,7 @@ function App() {
     <div className="vd">
       <Header path={path} />
       <main className="vd-main">
-        {first === 'decide' ? <Decide /> : first === 'decisions' ? <Decisions openId={second} /> : first === 'requests' ? <Requests openId={second} /> : first === 'activity' ? <Activity /> : <Overview />}
+        {first === 'decide' ? <Decide /> : first === 'decisions' ? <Decisions openId={second} /> : first === 'requests' ? <Requests /> : first === 'activity' ? <Activity /> : <Overview />}
       </main>
       {first === 'h' && <HypothesisDrawer key={second} id={second} />}
     </div>

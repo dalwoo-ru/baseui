@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
 import { HYPOTHESES, PAST_DECISION, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
-import { DEFAULTS, scoreAll, bestPlan, stability, rank, totals, snapshotOf, suggestions } from './core.js';
+import { DEFAULTS, scoreAll, bestPlan, stability, rank, totals, snapshotOf, suggestions, categorize, topicById } from './core.js';
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -12,6 +12,7 @@ const initial = () => ({
   removed: [],        // the ids of the hypotheses taken off the list
   plan: [],           // the ids that are in the plan of the week
   compare: [],        // the ids that are put side by side
+  topics: {},         // request id -> a topic the team moved it to by hand
   linked: {},         // request id -> the id of the hypothesis it was attached to
   capacity: DEFAULTS.capacity,
   session: 'anna',    // who is signed in; null when nobody is
@@ -46,12 +47,13 @@ export function StoreProvider({ children }) {
     const on = new Set(state.sources.filter((x) => x.on).map((x) => x.name));
     const requests = [...REQUESTS, ...state.imported].filter((r) => on.has(r.source));
     const user = USERS.find((u) => u.id === state.session) || null;
+    const topicOf = (r) => (state.topics[r.id] ? topicById(state.topics[r.id]) : categorize(r.text).topic);
     return {
       ...state, hyps, weights, scores, plan,
       compare: state.compare.filter((id) => hyps.some((h) => h.id === id)),
       best,
-      requests: requests.map((r) => ({ ...r, hypothesis: state.linked[r.id] || null })),
-      suggestions: suggestions(requests, state.linked),
+      requests: requests.map((r) => ({ ...r, topic: topicOf(r), hypothesis: state.linked[r.id] || null })),
+      suggestions: suggestions(requests, state.linked, topicOf),
       linkedTo: (id) => requests.filter((r) => state.linked[r.id] === id),
       sourceCounts: Object.fromEntries(state.sources.map((x) => [x.name, [...REQUESTS, ...state.imported].filter((r) => r.source === x.name).length])),
       user, team: TEAM, members: USERS, can: (what) => !!user && CAN[user.role].includes(what),
@@ -71,6 +73,7 @@ export function StoreProvider({ children }) {
         const now = { ...(base || {}), ...(s.edits[hypothesisId] || {}) };
         return { linked, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
       }),
+      moveRequest: (id, topicId) => patchLog(`Перенёс запрос в тему «${topicById(topicId).title}»`, (s) => ({ topics: { ...s.topics, [id]: topicId } })),
       togglePlan: (id) => patch((s) => ({ plan: s.plan.includes(id) ? s.plan.filter((x) => x !== id) : [...s.plan, id] })),
       setPlan: (ids) => patch(() => ({ plan: ids })),
       toggleCompare: (id) => patch((s) => ({ compare: s.compare.includes(id) ? s.compare.filter((x) => x !== id) : s.compare.length >= 4 ? s.compare : [...s.compare, id] })),
