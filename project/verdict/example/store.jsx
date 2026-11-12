@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
 import { HYPOTHESES, VERDICTS_SEED, PLAN_SEED, SPRINTS, ACTIVITY_SEED, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
-import { DEFAULTS, scoreAll, rank, suggestions, categorize, topicById, VERDICTS } from './core.js';
+import { DEFAULTS, daysOf, scoreAll, rank, suggestions, categorize, topicById, VERDICTS } from './core.js';
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -26,6 +26,7 @@ const initial = () => ({
   imported: [],       // the requests that the sources the team added brought
   activity: [...ACTIVITY_SEED].reverse(),   // what the people did: { id, at, by, text }, the newest first
   verdicts: VERDICTS_SEED,   // what the team decided about a hypothesis
+  synced: { s24: 'autosave,sharing' },   // the sprints that were sent to the task manager: the hypotheses that were in them
   planned: PLAN_SEED,        // the sprint of a hypothesis that the team does: { [hypothesis]: sprint }
   theme: 'light',
 });
@@ -65,7 +66,7 @@ export function StoreProvider({ children }) {
     const goes = hyps.filter((h) => h.verdict?.decision === 'go');
     const sprints = SPRINTS.map((sp) => {
       const items = goes.filter((h) => state.planned[h.id] === sp.id);
-      return { ...sp, items, load: items.reduce((n, h) => n + (h.days || 0), 0) };
+      return { ...sp, items, load: items.reduce((n, h) => n + (h.days || 0), 0), synced: items.length > 0 && state.synced[sp.id] === items.map((h) => h.id).sort().join(',') };
     });
     const shaped = requests.map((r) => { const topic = topicOf(r); return { ...r, topic, hypothesis: hypothesisOf(r, topic), dismissed: !!state.dismissed[r.id], read: !!state.read[r.id] }; });
     return {
@@ -122,6 +123,20 @@ export function StoreProvider({ children }) {
       clearDecision: (id) => patchLog(`Снял решение: «${nameOf(state, id)}»`, (s) => { const v = { ...s.verdicts }; delete v[id]; return { verdicts: v }; }),
       /** Put a hypothesis that the team does into a sprint (or move it to another one). */
       plan: (id, sprintId) => patchLog(`Поставил «${nameOf(state, id)}» в «${SPRINTS.find((x) => x.id === sprintId)?.name}»`, (s) => ({ planned: { ...s.planned, [id]: sprintId } })),
+      /** The hypotheses that wait for a sprint go to the sprints by the benefit a day, the best first, into the first sprint that has the days; returns how many were placed. */
+      autoPlan: () => {
+        const loads = Object.fromEntries(sprints.map((sp) => [sp.id, sp.load]));
+        const map = {};
+        for (const h of [...goes.filter((x) => !SPRINTS.some((sp) => sp.id === state.planned[x.id]))].sort((a, b) => scores[b.id].perDay - scores[a.id].perDay)) {
+          const sp = sprints.find((x) => loads[x.id] + daysOf(h) <= x.capacity);
+          if (sp) { map[h.id] = sp.id; loads[sp.id] += daysOf(h); }
+        }
+        const n = Object.keys(map).length;
+        if (n) patchLog(`Распределил автоматически гипотезы (${n})`, (s) => ({ planned: { ...s.planned, ...map } }));
+        return n;
+      },
+      /** The sprint goes to the task manager: what is in it now is what was sent. */
+      syncSprint: (id) => patchLog(`Отправил «${SPRINTS.find((x) => x.id === id)?.name}» в таск-менеджер`, (s) => ({ synced: { ...s.synced, [id]: sprints.find((x) => x.id === id).items.map((h) => h.id).sort().join(',') } })),
       unplan: (id) => patchLog(`Убрал «${nameOf(state, id)}» из спринта`, (s) => { const p = { ...s.planned }; delete p[id]; return { planned: p }; }),
       login: (userId) => patchLog('Вошёл', () => ({ session: userId })),
       logout: () => patchLog('Вышел', () => ({ session: null })),

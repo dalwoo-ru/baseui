@@ -54,9 +54,19 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=list]');
 
   // 1. the hypotheses that wait for a decision, all of them, one hypothesis
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 12, `${name}: the page opens on all twelve hypotheses`);
+  await page.getByRole('radio', { name: /^Ждут/ }).click();
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 4, `${name}: four hypotheses wait for a decision`);
   await page.getByRole('radio', { name: /^Все/ }).click();
-  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 12, `${name}: twelve hypotheses in all`);
+  // the decision is a tag with a menu; the search looks at the names
+  await T('decision-history').locator('button').first().dispatchEvent('click');
+  ok(await page.getByText('Снять решение', { exact: true }).count() > 0, `${name}: the tag of a decision opens the menu of decisions`);
+  await page.keyboard.press('Escape');
+  await T('search').fill('шаблон');
+  await page.waitForTimeout(300);
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 1, `${name}: the search finds a hypothesis by its name`);
+  await T('search').fill('');
+  await page.waitForTimeout(300);
   await page.goto(`${base}#/h/collab`);
   await page.waitForSelector('[role=dialog]');
   ok(/Совместное редактирование/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis opens in a drawer`);
@@ -64,7 +74,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/`);
   // the score column sorts both ways, and the cycle never sticks
   const first = async () => (await page.locator('[data-test-id=list] tbody tr').first().innerText()).split('\n')[0];
-  const head = page.getByRole('columnheader', { name: /Польза/ }).getByRole('button').first();
+  const head = page.getByRole('columnheader', { name: /Оценка/ }).getByRole('button').first();
   const seen = new Set([await first()]);
   for (let i = 0; i < 3; i += 1) { await head.click(); await page.waitForTimeout(150); seen.add(await first()); }
   ok(seen.size >= 2, `${name}: the sort by the score changes on every click`);
@@ -190,6 +200,13 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.getByText('Убрать из спринта', { exact: true }).click();
   await page.waitForTimeout(400);
   ok((await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 3, `${name}: a hypothesis comes out of a sprint and waits again`);
+  // automatic planning places what waits; a sprint is sent to the task manager and says so, disabled, until it changes
+  await T('plan-auto').click();
+  await page.waitForTimeout(400);
+  ok((await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 0, `${name}: the automatic planning places the hypotheses that wait`);
+  await T('plan-sync-s25').click();
+  await page.waitForTimeout(300);
+  ok((await T('plan-sync-s25').isDisabled()) && (await T('plan-sync-s25').innerText()).includes('Синхронизировано с таск-менеджером'), `${name}: a sprint that was sent says it is synchronized`);
   await page.close();
 }
 await browser.close();

@@ -46,7 +46,6 @@ export function Header({ path }) {
             <List aria-label="Профиль"><ListItem avatar={<Avatar name={store.user.name} size={48} shape="rounded" tooltip={false} />} subtitle={`${ROLES[store.user.role]} · ${store.team.name}`}>{store.user.name}</ListItem></List>
             <Divider className="vd-acc__div" />
             <List aria-label="Меню профиля">
-              <ListItem icon={<Icon name="Clock" size={24} />} onClick={() => go('/activity')}>История действий</ListItem>
               <ListItem icon={<Icon name="RefreshCw01" size={24} />} onClick={() => setReset(true)}>Сбросить пример</ListItem>
               <ListItem icon={<Icon name="LogOut01" size={24} />} onClick={() => { store.logout(); go('/requests'); }} data-test-id="logout">Выйти</ListItem>
             </List>

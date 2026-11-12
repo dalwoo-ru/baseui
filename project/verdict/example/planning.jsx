@@ -5,6 +5,7 @@ import { ProgressBar } from '../../../src/components/ProgressBar.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
+import { useToast } from '../../../src/components/Toast.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
 import { days, daysName } from './core.js';
@@ -50,6 +51,7 @@ function PlanRow({ h, current }) {
 }
 
 function Sprint({ sp }) {
+  const store = useStore();
   const over = sp.load > sp.capacity;
   return (
     <section className="vd-island vd-plan__sprint" data-test-id={`plan-sprint-${sp.id}`} aria-label={sp.name}>
@@ -61,6 +63,9 @@ function Sprint({ sp }) {
         <span className="vd-plan__load">
           {over && <Badge size="sm" variant="warning" label="Не помещается" />}
           <span className={over ? 'vd-num' : 'vd-dim'}>{sp.load} из {days(sp.capacity)}</span>
+          {sp.synced
+            ? <Button variant="secondary" size="sm" disabled label="Синхронизировано с таск-менеджером" icon={<Icon name="Check" size={20} />} data-test-id={`plan-sync-${sp.id}`} />
+            : <Button variant="secondary" size="sm" disabled={sp.items.length === 0} label="Отправить в таск-менеджер" icon={<Icon name="Send01" size={20} />} onClick={() => store.syncSprint(sp.id)} data-test-id={`plan-sync-${sp.id}`} />}
         </span>
       </header>
       <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" color={over ? 'warning' : 'brand'} />
@@ -75,6 +80,11 @@ function Sprint({ sp }) {
 export function Planning() {
   const store = useStore();
   const waiting = store.unplanned;
+  const { toast } = useToast();
+  const auto = () => {
+    const n = store.autoPlan();
+    toast({ message: n ? `Распределено: ${n}` : 'Свободных дней в спринтах не хватает', status: n ? 'success' : 'warning' });
+  };
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">Планирование</h1></header>
@@ -87,7 +97,12 @@ export function Planning() {
             </header>
             {waiting.length === 0
               ? <Status status="success" title="Всё, что делаем, уже в спринтах" />
-              : <ul className="vd-plan__list">{waiting.map((h) => <PlanRow key={h.id} h={h} current={null} />)}</ul>}
+              : (
+                <>
+                  <ul className="vd-plan__list">{waiting.map((h) => <PlanRow key={h.id} h={h} current={null} />)}</ul>
+                  <Button variant="secondary" size="md" label="Распределить автоматически" icon={<Icon name="Zap" size={20} />} onClick={auto} data-test-id="plan-auto" />
+                </>
+              )}
           </section>
         </div>
       </Panel>
