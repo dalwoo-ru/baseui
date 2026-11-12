@@ -165,15 +165,15 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   // 3. planning: what the team does waits for a sprint, goes into one, and comes out of it
   await page.goto(`${base}#/planning`);
   await T('plan-wait').waitFor();
-  ok((await T('plan-wait').locator('li').count()) === 3, `${name}: the hypotheses that the team does wait for a sprint`);
+  ok((await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 3, `${name}: the hypotheses that the team does wait for a sprint`);
   await T('plan-add-pdf').click();
   await page.getByText(/^Спринт 26 · свободно/).click();
   await page.waitForTimeout(400);
-  ok((await T('plan-sprint-s26').innerText()).includes('Экспорт в PDF') && (await T('plan-wait').locator('li').count()) === 2, `${name}: a hypothesis goes into a sprint`);
+  ok((await T('plan-sprint-s26').innerText()).includes('Экспорт в PDF') && (await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 2, `${name}: a hypothesis goes into a sprint`);
   await T('plan-menu-pdf').click();
   await page.getByText('Убрать из спринта', { exact: true }).click();
   await page.waitForTimeout(400);
-  ok((await T('plan-wait').locator('li').count()) === 3, `${name}: a hypothesis comes out of a sprint and waits again`);
+  ok((await T('plan-wait').locator('[data-test-id^=plan-row-]').count()) === 3, `${name}: a hypothesis comes out of a sprint and waits again`);
   await page.close();
 }
 await browser.close();
