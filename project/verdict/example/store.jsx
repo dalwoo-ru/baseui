@@ -15,7 +15,7 @@ const initial = () => ({
   topics: {},         // request id -> a topic the team moved it to by hand
   dismissed: {},      // request id -> true: the team skipped it
   counted: {},        // request id -> true: it was added to the number of requests of its hypothesis
-  linked: { r10: 'history', r11: 'history', r12: 'history', r13: 'templates', r14: 'templates', r15: 'templates' },   // a few requests are attached to hypotheses from the start         // request id -> the id of the hypothesis it was attached to
+  linked: { r10: 'history', r11: 'history', r13: 'templates', r14: 'templates', r15: 'templates' },   // a few requests are attached to hypotheses from the start         // request id -> the id of the hypothesis it was attached to
   capacity: DEFAULTS.capacity,
   session: 'anna',    // who is signed in; null when nobody is
   sources: [{ name: 'Чат поддержки', kind: 'Чат', on: true }, { name: 'Почта', kind: 'Почта', on: true }, { name: 'Интервью', kind: 'Другое', on: true }, { name: 'Отзыв в сторе', kind: 'Другое', on: true }, { name: 'Опрос', kind: 'Опрос', on: true }],

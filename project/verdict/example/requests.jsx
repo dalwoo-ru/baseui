@@ -64,10 +64,15 @@ function RequestAction({ r, actions }) {
     );
 }
 
-/** One group: its title, the one thing to do with its new requests, and its requests. A group of a hypothesis is named like the hypothesis. */
+/** The paperclip of a group of a hypothesis, in the secondary color. */
+const Clip = () => <span className="vd-dim vd-clip" title="Прикреплено к гипотезе"><Icon name="Paperclip" size={20} /></span>;
+
+/** One group: its title, what to do with it, and its requests, the new ones marked. A group of a hypothesis is named like the hypothesis and opens it. */
 function TopicDetail({ group, actions, inDrawer = false }) {
   const store = useStore();
   const { open, all } = group;
+  const isHyp = group.kind === 'hypothesis';
+  const mixed = all.some(handled);
   const more = [{ value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> }];
   const pick = () => store.dismissRequests(open.map((r) => r.id));
   const todo = group.id !== 'other' && open.length > 0;
@@ -75,12 +80,14 @@ function TopicDetail({ group, actions, inDrawer = false }) {
     <section className="vd-topic" data-test-id={`topic-${group.id}`} aria-label={group.title}>
       <header className="vd-topic__head">
         <div className="vd-topic__title">
-          {!inDrawer && <h2 className="vd-h3">{group.title}</h2>}
+          {!inDrawer && <h2 className="vd-h3 vd-topic__h">{group.title}{isHyp && <Clip />}</h2>}
         </div>
-        {todo && (
+        {(isHyp || todo) && (
           <div className="vd-topic__act">
-            <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />
-            <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />
+            {isHyp
+              ? <Button variant="secondary" size="sm" label="Гипотеза" onClick={() => go(`/h/${group.fit}`)} data-test-id="topic-hypothesis" />
+              : <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
+            {todo && <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />}
           </div>
         )}
       </header>
@@ -89,7 +96,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
           <li key={r.id} data-test-id={`request-${r.id}`}>
             <div>
               <p className="vd-text" data-user-content>{r.text}</p>
-              <span className="vd-dim">{r.source} · {agoText(r.ago)}{handled(r) ? ` · ${statusOf(store, r)}` : ''}</span>
+              <span className="vd-dim vd-reqs__meta">{mixed && !handled(r) && <Badge size="sm" variant="accent" label="Новый" />}{r.source} · {agoText(r.ago)}{handled(r) ? ` · ${statusOf(store, r)}` : ''}</span>
             </div>
             <RequestAction r={r} actions={actions} />
           </li>
@@ -170,8 +177,7 @@ export function Requests() {
               {groups.map((g) => (
                 <ListItem
                   key={g.id} current={selected?.id === g.id} onClick={() => setPicked(g.id)} data-test-id={`group-${g.id}`}
-                  icon={g.kind === 'hypothesis' ? <Icon name="Paperclip" size={20} /> : undefined}
-                  details={g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}
+                  details={<span className="vd-det">{g.open.length > 0 ? <Badge size="sm" variant="accent" type="counter" label={g.open.length} /> : <span className="vd-dim">{g.all.length}</span>}{g.kind === 'hypothesis' && <Clip />}</span>}
                 >{g.title}</ListItem>
               ))}
             </List>
@@ -180,7 +186,7 @@ export function Requests() {
         )}
       </Panel>
       {mobile && view === 'topics' && selected && (
-        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={selected.title}>
+        <Drawer open onOpenChange={(o) => !o && setPicked(null)} side="bottom" title={<span className="vd-topic__h">{selected.title}{selected.kind === 'hypothesis' && <Clip />}</span>}>
           <TopicDetail group={selected} actions={actions} inDrawer />
         </Drawer>
       )}

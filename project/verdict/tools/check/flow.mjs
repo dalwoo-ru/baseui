@@ -88,6 +88,13 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=group-autosave]');
   ok((await page.locator('[data-test-id^=group-]').count()) === 11, `${name}: the requests are in groups at once`);
   ok((await T('group-h-history').innerText()).includes('История изменений'), `${name}: a group that is attached to a hypothesis is named like the hypothesis`);
+  await T('group-h-history').locator('button').dispatchEvent('click');
+  await T('topic-hypothesis').click();
+  await page.waitForURL(/#\/h\/history/);
+  ok(/История изменений/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the button "Гипотеза" of an attached group opens the hypothesis`);
+  await page.keyboard.press('Escape');
+  await page.goto(`${base}#/requests`);
+  await page.waitForSelector('[data-test-id=group-notifications]');
   await T('group-notifications').locator('button').dispatchEvent('click');
   await T('topic-primary').click();
   ok(await page.getByRole('dialog').getByText('К гипотезе').count() > 0, `${name}: one button opens the dialog "to a hypothesis"`);

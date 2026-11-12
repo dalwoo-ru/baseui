@@ -235,3 +235,7 @@ body { margin: 0; }
 @media (max-width: 767px) { .vd-page--fill { min-height: calc(100dvh - var(--vd-top-phone)); } }
 .vd-acc__pop { width: 360px; max-width: calc(100vw - 2 * var(--bui-spacing-3)); padding: var(--bui-spacing-1) var(--bui-spacing-4); }
 .vd-acc__div { margin-block: var(--bui-spacing-3); }
+.vd-det { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.vd-clip { display: inline-flex; }
+.vd-topic__h { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.vd-reqs__meta { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); flex-wrap: wrap; }
