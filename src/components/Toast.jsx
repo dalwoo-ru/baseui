@@ -1,4 +1,4 @@
-import { cx, createContext, useContext, useState, useRef, useCallback, useEffect, useMemo } from '../react.js';
+import { cx, createContext, useContext, useState, useRef, useCallback, useEffect, useLayoutEffect, useMemo } from '../react.js';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { describe } from '../doc.js';
 import { themeAttrs } from '../theme-flags.js';
@@ -43,6 +43,19 @@ function ToastItem({ item, onDismiss, onGone }) {
   }, [item.leaving, item.id, onGone]);
 
   const { status, icon, action } = item;
+  // One line of text: the icon, the text and the buttons are centered; several lines: they all stand at the top, by the first line.
+  const textRef = useRef(null);
+  const [lines, setLines] = useState('single');
+  useLayoutEffect(() => {
+    const el = textRef.current;
+    if (!el) return undefined;
+    const measure = () => setLines(el.getBoundingClientRect().height > parseFloat(getComputedStyle(el).lineHeight) * 1.5 ? 'multi' : 'single');
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [item.message]);
   return (
     <div
       data-slot="toast-item"
@@ -58,6 +71,7 @@ function ToastItem({ item, onDismiss, onGone }) {
           data-slot="toast"
           data-variant={item.variant}
           data-status={status}
+          data-lines={lines}
           className={cx('bui-toast', `bui-toast--${item.variant}`)}
           {...themeAttrs({ glass: item.glass })}
           onMouseEnter={pause}
@@ -70,7 +84,7 @@ function ToastItem({ item, onDismiss, onGone }) {
               {icon || <BuiltinIcon name={status} size={24} />}
             </span>
           )}
-          <div data-slot="toast-text" className="bui-toast__text">
+          <div ref={textRef} data-slot="toast-text" className="bui-toast__text">
             {item.message}
           </div>
           {action && (

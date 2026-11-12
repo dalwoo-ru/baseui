@@ -2789,6 +2789,7 @@ textarea.bui-input {
   font: var(--bui-font-weight-normal) var(--bui-text-base) / var(--bui-text-base--line-height) var(--bui-typography-font-family); box-shadow: var(--bui-shadow-lg); animation: bui-toast-in var(--bui-duration-300) var(--bui-ease-out);
   position: relative;
 }
+.bui-toast[data-lines="multi"] { align-items: flex-start; }
 .bui-toast__icon { display: inline-flex; flex: none; color: inherit; }
 .bui-toast--inverse { box-shadow: none; background: var(--bui-extensions-background-inverse-primary); color: var(--bui-extensions-text-and-icon-on-color); }
 .bui-toast--inverse .bui-toast__action { color: var(--bui-extensions-text-and-icon-on-color); }

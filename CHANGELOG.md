@@ -1,5 +1,9 @@
 # Changelog
 
+## Toast: centered for one line, at the top for several (shared)
+
+The icon, the text and the buttons of a toast stand in the middle when the text is one line, and at the top (by the first line) when it wraps. The toast measures its text and sets `data-lines="single|multi"`.
+
 ## Table: an optional `framed` prop (shared)
 
 `framed={false}` takes off the border, corners and fill of the wrap of a `Table`, for a table inside a card or a panel that has its own. The default is the old look.
