@@ -195,7 +195,7 @@ export const REQUESTS = [
 ];
 
 /** The team of the demo and the people in it. Nothing here is sent anywhere: the sign-in only checks the list. */
-export const TEAM = { id: 'editor', name: 'Команда «Редактор»' };
+export const TEAM = { id: 'editor', name: 'Команда «Опыт покупателя»' };
 export const PASSWORD = 'demo1234';
 export const USERS = [
   { id: 'anna', name: 'Анна Соколова', email: 'anna@editor.team', role: 'owner' },
