@@ -601,7 +601,7 @@ export interface ButtonProps extends Omit<AllHTMLAttributes<HTMLElement>, "label
    */
   textSize?: 12 | 14 | 16 | 20;
   /**
-   * A button that stands beside a Segmented Control takes its look: the height (36 px), the corners and the regular weight of the text. Use it with `variant="secondary"` in the row of the toggles of a page
+   * A button that stands beside a Segmented Control takes its look: the height (36 px, or 48 px at `size="md"`, beside a large Segmented Control and a small Search Input), the corners and the regular weight of the text. Use it with `variant="secondary"` in the row of the toggles of a page
    * @default 'button'
    */
   look?: 'button' | 'toggle';
@@ -3355,10 +3355,10 @@ export interface SegmentedControlProps extends Omit<ComponentProps<'div'>, "opti
    */
   onValueChange?: (value: string, details: { reason: string; event?: Event }) => void;
   /**
-   * Control height
+   * Control height: sm is 36px, md 44px, lg 48px (the height of a small Search Input)
    * @default 'md'
    */
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   /**
    * Fill the container width; segments are equal
    * @default false
