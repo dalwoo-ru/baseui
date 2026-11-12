@@ -59,7 +59,7 @@ function RequestAction({ r, actions, compact = false }) {
   return (
     <span className="vd-req-act">
       {compact
-        ? <IconButton variant="secondary" size="sm" label="Прикрепить" icon={<Icon name="Paperclip" size={20} />} onClick={() => actions.link([r], r.topic, name)} data-test-id="request-link" />
+        ? <IconButton variant="ghost" size="sm" label="Прикрепить" icon={<Icon name="Paperclip" size={20} />} onClick={() => actions.link([r], r.topic, name)} data-test-id="request-link" />
         : <Button variant="secondary" size="sm" label="Прикрепить" onClick={() => actions.link([r], r.topic, name)} data-test-id="request-link" />}
       <RowMenu r={r} />
     </span>
@@ -88,7 +88,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
           <div className="vd-topic__act">
             {isHyp
               ? <Button variant="secondary" size="sm" label="Гипотеза" onClick={() => go(`/h/${group.fit}`)} data-test-id="topic-hypothesis" />
-              : <Button variant="primary" size="sm" label="Прикрепить" onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
+              : <Button variant="primary" size="sm" label="Прикрепить" icon={<Icon name="Paperclip" size={20} />} onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
             {todo && <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />}
           </div>
         )}
@@ -100,7 +100,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
               <p className="vd-text" data-user-content>{r.text}</p>
               <span className="vd-dim vd-reqs__meta">{mixed && !handled(r) && <Badge size="sm" variant="accent" label="Новый" />}{r.source} · {agoText(r.ago)}{handled(r) ? ` · ${statusOf(store, r)}` : ''}</span>
             </div>
-            <RequestAction r={r} actions={actions} />
+            <RequestAction r={r} actions={actions} compact />
           </li>
         ))}
       </ul>
