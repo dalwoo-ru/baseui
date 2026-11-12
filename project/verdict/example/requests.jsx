@@ -17,70 +17,55 @@ import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { TOPICS, OTHER, plural } from './core.js';
 import { SOURCE_KINDS } from './data.js';
-import { AddDialog } from './add-dialog.jsx';
+import { LinkDialog } from './link-dialog.jsx';
 import { Panel } from './panel.jsx';
 
 export const agoText = (n) => (n === 0 ? 'сегодня' : n === 1 ? 'вчера' : `${plural(n, 'день', 'дня', 'дней')} назад`);
 const count = (n) => plural(n, 'запрос', 'запроса', 'запросов');
 const short = (t) => (t.length > 60 ? `${t.slice(0, 57).trim()}…` : t);
 
-/** What the team does with requests: attach them to a hypothesis, start a hypothesis from them, or move one to another topic. */
+/** What the team does with requests: one button, "to a hypothesis", opens the dialog; a request can also be moved to another topic or skipped. */
 function useRequestActions() {
   const store = useStore();
   const { toast } = useToast();
-  const [creating, setCreating] = useState(null);
-  const attach = (requests, hypothesisId) => {
-    const h = store.byId(hypothesisId);
-    store.attachRequests(requests.map((r) => r.id), h.id, { count: true });
-    toast({ message: `${h.name}: ещё ${count(requests.length)}`, status: 'success', action: { label: 'Открыть', onClick: () => go(`/h/${h.id}`) } });
+  const [linking, setLinking] = useState(null);
+  const link = (requests, topic, name) => setLinking({ requests, topic, name });
+  const done = ({ id, name, attached, unrated }) => {
+    const n = linking.requests.length;
+    setLinking(null);
+    toast({ message: attached ? `${name}: ещё ${count(n)}` : `Добавлено: ${name}`, status: 'success', action: { label: !attached && unrated ? 'Оценить' : 'Открыть', onClick: () => go(`/h/${id}`) } });
   };
-  const create = (requests, name) => setCreating({ requests, name });
-  const created = (id, name, unrated) => {
-    store.attachRequests(creating.requests.map((r) => r.id), id);
-    setCreating(null);
-    toast({ message: `Добавлено: ${name}`, status: 'success', action: { label: unrated ? 'Оценить' : 'Открыть', onClick: () => go(`/h/${id}`) } });
-  };
-  const dialog = creating && <AddDialog initial={{ name: creating.name, requests: creating.requests.length }} onClose={() => setCreating(null)} onAdded={created} />;
-  return { attach, create, dialog };
+  const dialog = linking && <LinkDialog requests={linking.requests} topic={linking.topic} name={linking.name} onClose={() => setLinking(null)} onDone={done} />;
+  return { link, dialog };
 }
 
-/** The hypotheses of the team as menu items, the one the topic fits first. */
-function hypothesisOptions(store, topic) {
-  const fit = topic?.hypothesis;
-  const list = [...store.hyps].sort((a, b) => Number(b.id === fit) - Number(a.id === fit));
-  return list.map((h) => ({ value: h.id, label: h.name, details: h.id === fit ? 'Подходит по теме' : undefined }));
-}
-
-/** The menu of one request: a hypothesis from it, an addition to one, another topic, or skip. */
-function RowMenu({ r, actions }) {
+/** The rest for a request: another topic, or skip. */
+function RowMenu({ r }) {
   const store = useStore();
   const options = [
-    { value: 'new', label: 'Создать гипотезу', icon: <Icon name="Plus" size={20} /> },
     { value: 'skip', label: 'Пропустить', icon: <Icon name="XClose" size={20} /> },
-    { type: 'group', label: 'Добавить к гипотезе' },
-    ...hypothesisOptions(store, r.topic).map((o) => ({ ...o, value: `h:${o.value}` })),
     { type: 'group', label: 'Перенести в тему' },
     ...[...TOPICS, OTHER].filter((t) => t.id !== r.topic.id).map((t) => ({ value: `t:${t.id}`, label: t.id === 'other' ? 'Без темы' : t.title })),
   ];
-  const pick = (v) => {
-    if (v === 'new') actions.create([r], short(r.topic.id === 'other' ? r.text : r.topic.title));
-    else if (v === 'skip') store.dismissRequests([r.id]);
-    else if (v.startsWith('h:')) actions.attach([r], v.slice(2));
-    else store.moveRequest(r.id, v.slice(2));
-  };
-  return <Dropdown label="Действия с запросом" size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Действия с запросом" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
+  const pick = (v) => (v === 'skip' ? store.dismissRequests([r.id]) : store.moveRequest(r.id, v.slice(2)));
+  return <Dropdown label="Ещё про запрос" size="sm" selectable={false} options={options} onValueChange={pick} trigger={<IconButton variant="ghost" size="sm" label="Ещё про запрос" icon={<Icon name="DotsHorizontal" size={20} />} />} />;
 }
 
 /** What happened to a request: new, added to a hypothesis, or skipped. */
 const statusOf = (store, r) => (r.dismissed ? 'Пропущено' : r.hypothesis ? store.byId(r.hypothesis)?.name || '—' : 'Новый');
 const handled = (r) => !!(r.hypothesis || r.dismissed);
 
-/** The action of a request: the menu for a new one, the way back for one that is done. */
+/** The action of a request: "to a hypothesis" and the rest for a new one, the way back for one that is done. */
 function RequestAction({ r, actions }) {
   const store = useStore();
   return handled(r)
     ? <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />
-    : <RowMenu r={r} actions={actions} />;
+    : (
+      <span className="vd-req-act">
+        <Button variant="secondary" size="sm" label="К гипотезе" onClick={() => actions.link([r], r.topic, r.topic.id === 'other' ? short(r.text) : r.topic.title)} data-test-id="request-link" />
+        <RowMenu r={r} />
+      </span>
+    );
 }
 
 /** One topic: what it is, the one thing to do with its new requests, and the requests of the topic. */
@@ -89,18 +74,8 @@ function TopicDetail({ group, actions, inDrawer = false }) {
   const { topic, open, all } = group;
   const fit = topic.hypothesis ? store.byId(topic.hypothesis) : null;
   const real = topic.id !== 'other';
-  const more = [
-    ...(fit ? [{ value: 'new', label: 'Создать гипотезу', icon: <Icon name="Plus" size={20} /> }] : []),
-    { type: 'group', label: fit ? 'Добавить к другой гипотезе' : 'Добавить к гипотезе' },
-    ...hypothesisOptions(store, topic).filter((o) => o.value !== fit?.id).map((o) => ({ ...o, value: `h:${o.value}` })),
-    { type: 'divider' },
-    { value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> },
-  ];
-  const pick = (v) => {
-    if (v === 'new') actions.create(open, topic.title);
-    else if (v === 'skip') store.dismissRequests(open.map((r) => r.id));
-    else actions.attach(open, v.slice(2));
-  };
+  const more = [{ value: 'skip', label: 'Пропустить всё', icon: <Icon name="XClose" size={20} /> }];
+  const pick = () => store.dismissRequests(open.map((r) => r.id));
   const todo = real && open.length > 0;
   return (
     <section className="vd-topic" data-test-id={`topic-${topic.id}`} aria-label={topic.title}>
@@ -111,9 +86,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
         </div>
         {todo && (
           <div className="vd-topic__act">
-            {fit
-              ? <Button variant="primary" size="sm" label={inDrawer ? 'Добавить к гипотезе' : `Добавить к «${fit.name}»`} onClick={() => actions.attach(open, fit.id)} data-test-id="topic-primary" />
-              : <Button variant="primary" size="sm" label="Создать гипотезу" onClick={() => actions.create(open, topic.title)} data-test-id="topic-primary" />}
+            <Button variant="primary" size="sm" label="К гипотезе" onClick={() => actions.link(open, topic, topic.title)} data-test-id="topic-primary" />
             <Dropdown label="Ещё" size="sm" selectable={false} options={more} onValueChange={pick} trigger={<IconButton variant="secondary" size="sm" label="Ещё" icon={<Icon name="DotsHorizontal" size={20} />} data-test-id="topic-more" />} />
           </div>
         )}
@@ -214,9 +187,9 @@ export function Requests() {
     end: <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />,
   };
   return (
-    <div className="vd-wrap vd-page">
+    <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Запросы</h1></header>
-      <Panel {...bar}>
+      <Panel className="vd-panel--fill" {...bar}>
         {pool.length === 0 ? (
           <Status status="neutral" title="Новых запросов нет" actionLabel="Все запросы" onAction={() => setScope('all')} />
         ) : view === 'list' ? (
