@@ -47,3 +47,14 @@ describe('Drawer', () => {
     await vi.waitFor(() => expect(container.querySelector('.bui-drawer__indent')).toHaveAttribute('data-active'));
   });
 });
+
+describe('Drawer mounted open', () => {
+  test('it is closed for the first frame and opens on the next, so that it slides in', async () => {
+    const states = [];
+    const spy = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => { states.push('queued'); return setTimeout(() => cb(0), 0); });
+    render(<Drawer open title="Sources">Content</Drawer>);
+    expect(states).toContain('queued');
+    expect(await screen.findByRole('dialog', { name: 'Sources' })).toBeInTheDocument();
+    spy.mockRestore();
+  });
+});

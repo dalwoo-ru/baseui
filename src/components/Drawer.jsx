@@ -1,4 +1,4 @@
-import { cx, useState } from '../react.js';
+import { cx, useState, useEffect } from '../react.js';
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import { BuiltinIcon } from '../builtin-icons.jsx';
 import { focusOnKeyboard } from './Dialog.jsx';
@@ -47,6 +47,13 @@ export function Drawer({
   const [innerOpen, setInnerOpen] = useState(defaultOpen);
   const [scrolled, setScrolled] = useState(false);
   const isOpen = open ?? innerOpen;
+  // A drawer that is mounted already open (a page that shows it with `{x && <Drawer open />}`) still slides in: it is closed for the first frame and opens on the next,
+  // because the slide is a transition from the starting style and a transition does not run for what is open from the start.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
   const change = (next, details) => {
     if (open === undefined) setInnerOpen(next);
     if (!next) setScrolled(false);
@@ -63,7 +70,7 @@ export function Drawer({
   return (
     <BaseDrawer.Root
       {...rest}
-      open={isOpen}
+      open={isOpen && mounted}
       modal={modal}
       swipeDirection={SWIPE[side]}
       snapPoints={snapPoints}

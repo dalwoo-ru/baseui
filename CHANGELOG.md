@@ -1,5 +1,9 @@
 # Changelog
 
+## Drawer: it slides in when it is mounted already open (shared)
+
+A `Drawer` that a page mounts with `open` from the start (`{show && <Drawer open />}`) opened with no motion, because its slide is a transition from the starting style. It is now closed for the first frame and opens on the next, so it slides in like a drawer that is opened later. A drawer that is opened and closed by its `open` prop is as before.
+
 ## Toast: centered for one line, at the top for several (shared)
 
 The icon, the text and the buttons of a toast stand in the middle when the text is one line, and at the top (by the first line) when it wraps. The toast measures its text and sets `data-lines="single|multi"`.
