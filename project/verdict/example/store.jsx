@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
-import { HYPOTHESES, PAST_DECISION, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
+import { HYPOTHESES, PAST_DECISION, CURRENT_DECISION, REQUESTS, TEAM, USERS, CAN, IMPORT_SAMPLES } from './data.js';
 import { DEFAULTS, scoreAll, bestPlan, stability, rank, totals, snapshotOf, suggestions, categorize, topicById } from './core.js';
 
 const Ctx = createContext(null);
@@ -22,7 +22,7 @@ const initial = () => ({
   sources: [{ name: 'Чат поддержки', kind: 'Чат', on: true }, { name: 'Почта', kind: 'Почта', on: true }, { name: 'Интервью', kind: 'Другое', on: true }, { name: 'Отзыв в сторе', kind: 'Другое', on: true }, { name: 'Опрос', kind: 'Опрос', on: true }],
   imported: [],       // the requests that the sources the team added brought
   activity: [],       // what the people did: { id, at, by, text }
-  decisions: [PAST_DECISION],
+  decisions: [CURRENT_DECISION, PAST_DECISION],
   theme: 'light',
 });
 

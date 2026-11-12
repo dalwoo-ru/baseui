@@ -36,8 +36,8 @@ function DecideForm() {
       title: title.trim() || titleOf(plan, store.hyps), plan: [...plan], capacity: store.capacity, days: store.planTotals.days, benefit: round(store.planTotals.benefit, 1),
       rationale: rationale.trim(), rejected, metric: metric.trim(), review, risks: chosen.filter((h) => h.risk).map((h) => `${h.name}: ${h.risk}.`).join('\n'), snapshot: store.snapshot(), weights: store.weights, stability: round(store.planStability.share, 2),
     });
-    toast({ message: 'Решение зафиксировано', status: 'success' });
-    go(`/decisions/${record.id}`);
+    toast({ message: 'Решение зафиксировано, гипотезы в работе', status: 'success' });
+    go('/work');
   };
   return (
     <Form onSubmit={submit} data-test-id="decide-form">
@@ -60,7 +60,7 @@ function DecideForm() {
       </FormSection>
       <Stack relation="tight">
         <Button variant="primary" size="lg" type="submit" label="Зафиксировать решение" icon={<Icon name="Flag01" size={20} />} data-test-id="commit" />
-        <Button variant="ghost" size="lg" label="К планированию" onClick={() => go('/plan')} />
+        <Button variant="ghost" size="lg" label="К гипотезам" onClick={() => go('/')} />
       </Stack>
     </Form>
   );
@@ -72,7 +72,7 @@ export function Decide() {
     return (
       <div className="vd-wrap vd-page">
         <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="План недели пуст" actionLabel="Лучший набор" onAction={() => store.setPlan(store.best.ids)} />
-        <p className="vd-center"><Button variant="ghost" label="К планированию" onClick={() => go('/plan')} /></p>
+        <p className="vd-center"><Button variant="ghost" label="К гипотезам" onClick={() => go('/')} /></p>
       </div>
     );
   }

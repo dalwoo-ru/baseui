@@ -12,11 +12,12 @@ import { useStore } from './store.jsx';
 import { confidenceName, valueName, isUnrated, NOT_RATED, days, num } from './core.js';
 import { AddDialog } from './add-dialog.jsx';
 import { Panel } from './panel.jsx';
+import { PlanBar } from './plan-bar.jsx';
 
 const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
 /** The hypotheses as a table: a row each, the facts and the score as columns, the checkbox puts a row in the plan. */
-export function HypothesisTable({ planning = false }) {
+function HypothesisTable() {
   const store = useStore();
   const [sort, setSort] = useState({ key: 'perDay', direction: 'desc' });
   const data = store.hyps.map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
@@ -31,15 +32,13 @@ export function HypothesisTable({ planning = false }) {
     { key: 'by', header: 'Добавил', sortable: true, sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
-  const keep = planning ? ['plan', 'name', 'days', 'value', 'confidence', 'perDay'] : ['name', 'requests', 'days', 'value', 'confidence', 'by', 'perDay'];
-  const phone = planning ? ['plan', 'name', 'days', 'perDay'] : ['name', 'days', 'perDay'];
-  const columns = all.filter((c) => (mobile ? phone : keep).includes(c.key));
+  const columns = mobile ? all.filter((c) => ['plan', 'name', 'days', 'perDay'].includes(c.key)) : all;
   return (
     <Table
-      caption={planning ? 'План' : 'Гипотезы'} data={data} columns={columns} density="balanced" hoverable
+      caption="Гипотезы" data={data} columns={columns} density="balanced" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       onRowClick={(h) => go(`/h/${h.id}`)}
-      framed={false} emptyState="Гипотез нет" data-test-id={planning ? 'plan-list' : 'list'}
+      framed={false} emptyState="Гипотез нет" data-test-id="list"
     />
   );
 }
@@ -59,6 +58,7 @@ export function Overview() {
   return (
     <div className="vd-wrap vd-page">
       <header className="vd-head"><h1 className="vd-h2">Гипотезы</h1></header>
+      <PlanBar />
       <Panel
         start={<SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />}
         end={<>

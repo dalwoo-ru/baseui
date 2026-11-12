@@ -41,10 +41,11 @@
       },
       {
         "name": "Choose for the week",
-        "job": "see which set of ideas gives the most within the capacity of the week, and take it into the plan",
+        "job": "see which set of ideas gives the most within the free days of the period, take it into the plan and fix the decision",
         "files": [
           "example/core.js",
-          "example/plan.jsx",
+          "example/overview.jsx",
+          "example/plan-bar.jsx",
           "example/store.jsx"
         ]
       },
@@ -55,6 +56,15 @@
           "example/decide.jsx",
           "example/decisions.jsx",
           "example/core.js"
+        ]
+      },
+      {
+        "name": "Carry out",
+        "job": "see the hypotheses of the decisions that are being carried out as tasks in work, and open the result of a decision when it is known",
+        "files": [
+          "example/work.jsx",
+          "example/decisions.jsx",
+          "example/data.js"
         ]
       }
     ]
@@ -77,7 +87,7 @@
     "routes": [
       "#/",
       "#/requests",
-      "#/plan",
+      "#/work",
       "#/decide",
       "#/decisions"
     ]

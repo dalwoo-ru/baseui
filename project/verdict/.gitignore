@@ -15,9 +15,10 @@ example/login.js
 example/logo.js
 example/overview.js
 example/panel.js
-example/plan.js
+example/plan-bar.js
 example/requests.js
 example/shell.js
 example/store.js
+example/work.js
 index.js
 showcase/app.js

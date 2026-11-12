@@ -143,7 +143,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=list]');
 
   // 1d. the period: the label of the plan opens the days, with quick choices of the period
-  await page.goto(`${base}#/plan`);
+  await page.goto(`${base}#/`);
   await page.waitForSelector('[data-test-id=take-best]');
   await T('period').click();
   await page.getByText('Спринт', { exact: true }).click();
@@ -153,7 +153,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.keyboard.press('Escape');
 
   // 2. choose for the week
-  await page.goto(`${base}#/plan`);
+  await page.goto(`${base}#/`);
   await T('take-best').click();
   await page.waitForTimeout(300);
   ok(/из 5/.test(await T('plan-bar').innerText()) && !/0 из/.test(await T('plan-bar').innerText()), `${name}: the plan takes days of the week`);
@@ -166,8 +166,12 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('rationale').fill('Экспорт в PDF и подсказки дают больше пользы в день и вместе помещаются в три дня недели');
   await T('metric').fill('Доля экспортов за неделю и снижение обращений за помощью');
   await page.getByRole('button', { name: /Зафиксировать решение/ }).last().click();
-  await page.waitForURL(/#\/decisions\//);
-  ok((await page.locator('[data-test-id=decisions] tbody tr').count()) === 2, `${name}: the decision is in the log`);
+  await page.waitForURL(/#\/work/);
+  await page.waitForSelector('[data-test-id=work]');
+  ok((await page.locator('[data-test-id=work] tbody tr').count()) === 4, `${name}: the hypotheses of the new decision are in work beside the ones of the decision that is being carried out`);
+  await page.goto(`${base}#/decisions`);
+  await page.waitForSelector('[data-test-id=decisions]');
+  ok((await page.locator('[data-test-id=decisions] tbody tr').count()) === 3, `${name}: the decision is in the log`);
   await page.close();
 }
 await browser.close();

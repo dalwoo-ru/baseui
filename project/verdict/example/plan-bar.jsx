@@ -7,11 +7,9 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { CapacityBar } from '../components/capacitybar.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
-import { HypothesisTable } from './overview.jsx';
-import { Panel } from './panel.jsx';
 
 /** The plan of the week above the table: how much of the capacity is taken, and the two things to do with it. */
-function PlanBar() {
+export function PlanBar() {
   const store = useStore();
   const items = store.plan.map((id) => store.byId(id)).filter(Boolean).map((h) => ({ id: h.id, name: h.name, days: h.days }));
   const same = store.best.ids.length === store.plan.length && store.best.ids.every((id) => store.plan.includes(id));
@@ -47,13 +45,3 @@ function Period({ text }) {
 }
 
 
-/** Planning: the free days of the period, the hypotheses to take into it, the best set, and the way to the decision. */
-export function Planning() {
-  return (
-    <div className="vd-wrap vd-page">
-      <header className="vd-head"><h1 className="vd-h2">Планирование</h1></header>
-      <PlanBar />
-      <Panel><HypothesisTable planning /></Panel>
-    </div>
-  );
-}

@@ -98,7 +98,7 @@ export function Decisions({ openId }) {
     { key: 'at', header: 'Дата', sortable: true, sortValue: (d) => d.at, width: pixel(150), renderCell: (d) => <span className="vd-dim">{dateRu(d.at)}</span> },
     { key: 'title', header: 'Решение', width: proportional(3, { minWidth: 150 }), renderCell: (d) => <span className="vd-row__name">{d.title}</span> },
     { key: 'taken', header: 'Взяли', renderCell: (d) => <span className="vd-dim">{names(d)}</span> },
-    { key: 'benefit', header: 'Польза', sortable: true, align: 'end', sortValue: (d) => d.benefit, width: pixel(100), renderCell: (d) => num(d.benefit) },
+    { key: 'note', header: 'Что получилось', width: proportional(3, { minWidth: 180 }), renderCell: (d) => (d.note ? <span data-user-content>{d.note}</span> : <span className="vd-dim">Пока неизвестно</span>) },
     { key: 'outcome', header: 'Итог', sortable: true, sortValue: (d) => d.outcome, width: pixel(mobile ? 120 : 160), renderCell: (d) => <Badge size="sm" variant={OUTCOME_BADGE[d.outcome]} label={OUTCOMES[d.outcome]} /> },
     { key: 'review', header: 'Проверка', sortable: true, sortValue: (d) => d.review || '', width: pixel(190), renderCell: (d) => (isDue(d) ? <Badge size="sm" variant="warning-light" icon={<Icon name="Clock" size={14} />} label="Пора проверить" /> : <span className="vd-dim">{d.review ? dateRu(d.review) : '—'}</span>) },
   ];
