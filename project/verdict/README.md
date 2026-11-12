@@ -4,7 +4,9 @@ A product for small teams that decide which hypotheses to test first, built on b
 
 **The problem.** Ideas live in chats, tables and documents. They are hard to compare, nobody agrees on the priorities, and a month later nobody remembers why one hypothesis was taken and another was not.
 
-**The idea.** A decision starts from what people ask for. The **Requests** section collects the requests from several places (chat, mail, interviews, reviews, surveys), the AI sorts them by topic as they arrive and gives each topic a title, in two groups: the ones that fit a hypothesis the team has, and the ones a new hypothesis can be made from, and a suggestion becomes a hypothesis (the title is its name, the number of requests is its demand) or adds its requests to a hypothesis the team already has. The AI here is a fixed set of rules over the words of a request: there is no server.
+**The idea.** The service is for teams: the demo starts signed in as the owner of a team, and a person can sign out and in as another one (a member has fewer rights: the owner manages the sources and deletes). What each person does is written in the history of actions. Hypotheses show who added them.
+
+A decision starts from what people ask for. The **Requests** section collects the requests from sources the team turns on and off or adds (chat, mail, interviews, reviews, surveys), the AI sorts them by topic as they arrive and gives each topic a title, in two groups: the ones that fit a hypothesis the team has, and the ones a new hypothesis can be made from, and a suggestion becomes a hypothesis (the title is its name, the number of requests is its demand) or adds its requests to a hypothesis the team already has. The AI here is a fixed set of rules over the words of a request: there is no server.
 
 A decision has three parts, and the product walks the team through them in one place:
 

@@ -5,13 +5,14 @@ import { Button } from '../../../src/components/Button.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
 import { FormRow } from '../../../src/components/Form.jsx';
+import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { DEFAULTS, confidenceLevel, confidenceName, days, num } from './core.js';
+import { DEFAULTS, confidenceLevel, confidenceName, days, num, dateRu } from './core.js';
 import { LevelChips } from './level-chips.jsx';
 import { agoText } from './requests.jsx';
 import { HYPOTHESES } from './data.js';
@@ -49,7 +50,7 @@ export function HypothesisDrawer({ id }) {
       onOpenChange={(o) => !o && close()}
       side={mobile ? 'bottom' : 'right'}
       title={h.name}
-      subtitle={`${h.kind} · ${days(h.days)}`}
+      subtitle={`${h.by && store.authorOf(h.by) ? `Добавил ${store.authorOf(h.by).name}` : h.kind}${h.at ? `, ${dateRu(h.at)}` : ''}`}
       primaryAction={<Button variant={inPlan ? 'secondary' : 'primary'} label={inPlan ? 'Убрать из плана' : 'В план'} icon={<Icon name={inPlan ? 'Minus' : 'Plus'} size={20} />} onClick={() => store.togglePlan(h.id)} data-test-id="drawer-plan" />}
     >
       <Stack relation="group">
@@ -58,10 +59,11 @@ export function HypothesisDrawer({ id }) {
           <Stack relation="related">
             <TextInput label="Название" value={h.name} onChange={(e) => store.setAssumption(h.id, { name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} />
             <FormRow>
-              <NumberInput label="Срок, дней" min={0.5} step={0.5} value={h.days} onValueChange={(n) => Number(n) > 0 && store.setAssumption(h.id, { days: n })} />
+              <NumberInput label="Сложность, дней разработки" min={0.5} step={0.5} value={h.days} onValueChange={(n) => Number(n) > 0 && store.setAssumption(h.id, { days: n })} />
               <NumberInput label="Запросов за месяц" min={0} step={1} value={h.requests} onValueChange={(n) => store.setAssumption(h.id, { requests: n === '' ? null : n })} />
             </FormRow>
           </Stack>
+          <TextAreaInput label="Почему такая сложность, по желанию" minRows={2} value={h.daysWhy || ''} onChange={(e) => store.setAssumption(h.id, { daysWhy: e.target.value })} />
           {h.requests == null && <p className="vd-note">Нет данных о запросах: спрос считается нулевым</p>}
           {h.evidence && <p className="vd-note">{h.evidence}</p>}
         </Part>
@@ -69,11 +71,11 @@ export function HypothesisDrawer({ id }) {
           <Stack relation="related">
             <Stack relation="tight">
               <LevelChips title="Ценность для пользователя" level={h.value} onLevel={(n) => store.setAssumption(h.id, { value: n })} data-test-id="drawer-value" />
-              {h.why && <p className="vd-note">{h.why}</p>}
+              <TextAreaInput label="Почему такая ценность, по желанию" minRows={2} value={h.why || ''} onChange={(e) => store.setAssumption(h.id, { why: e.target.value })} />
             </Stack>
             <Stack relation="tight">
-              <LevelChips title="Уверенность" level={h.confidence == null ? null : confidenceLevel(h.confidence)} onLevel={(n) => store.setAssumption(h.id, { confidence: n == null ? null : n * 20 })} data-test-id="drawer-confidence" />
-              {h.sure && <p className="vd-note">{h.sure}</p>}
+              <LevelChips title="Уверенность" level={h.confidence == null ? null : confidenceLevel(h.confidence)} onLevel={(n) => store.setAssumption(h.id, { confidence: n == null ? null : n * 25 })} data-test-id="drawer-confidence" />
+              <TextAreaInput label="Почему такая уверенность, по желанию" minRows={2} value={h.sure || ''} onChange={(e) => store.setAssumption(h.id, { sure: e.target.value })} />
             </Stack>
           </Stack>
           {changed && <Button variant="ghost" size="sm" label="Вернуть исходные допущения" onClick={() => store.resetAssumptions(h.id)} />}

@@ -12,15 +12,15 @@ describe('the score', () => {
     expect(scores.pdf.demand).toBeCloseTo(83.33, 1);
   });
   test('the benefit is the mix of the demand and the value, discounted by the confidence', () => {
-    // (100 × 0.5 + 100 × 0.5) × 0.8
-    expect(scores.autosave.benefit).toBeCloseTo(80, 5);
-    expect(scores.pdf.benefit).toBeCloseTo(((83.333 + 60) / 2) * 1, 1);
+    // (100 × 0.5 + 100 × 0.5) × 0.75
+    expect(scores.autosave.benefit).toBeCloseTo(75, 5);
+    expect(scores.pdf.benefit).toBeCloseTo(((83.333 + 50) / 2) * 1, 1);
     expect(scores.pdf.perDay).toBeCloseTo(scores.pdf.benefit / 1, 5);
   });
   test('the weight moves the score: all value, no demand', () => {
     const s = scoreAll(HYPOTHESES, { demandWeight: 0 });
-    expect(s.collab.benefit).toBeCloseTo(100 * 0.2, 5);
-    expect(s.hints.benefit).toBeCloseTo(40 * 0.8, 5);
+    expect(s.collab.benefit).toBeCloseTo(100 * 0.25, 5);
+    expect(s.hints.benefit).toBeCloseTo(25 * 0.75, 5);
   });
   test('the order by the benefit per day puts the cheap strong idea first and the expensive weak one last', () => {
     const order = rank(HYPOTHESES, scores, 'perDay').map((h) => h.id);
@@ -97,7 +97,7 @@ describe('the words', () => {
     expect(text).toContain('Как поймём, что сработало');
     const snap = snapshotOf(HYPOTHESES, scores);
     expect(snap).toHaveLength(6);
-    expect(snap[0]).toMatchObject({ id: 'autosave', benefit: 80 });
+    expect(snap[0]).toMatchObject({ id: 'autosave', benefit: 75 });
   });
 });
 
@@ -106,7 +106,7 @@ describe('a hypothesis that is not rated yet', () => {
   test('the score takes a middle value and a low confidence, and no requests count as no demand', () => {
     const s = scoreAll([...HYPOTHESES, base], { demandWeight: 50 }).x;
     expect(s.demand).toBe(0);
-    expect(s.benefit).toBeCloseTo((0 * 0.5 + 60 * 0.5) * 0.4, 5);
+    expect(s.benefit).toBeCloseTo((0 * 0.5 + 50 * 0.5) * 0.25, 5);
   });
   test('it is named and recognised', () => {
     expect(valueName(null)).toBe('Не оценено');

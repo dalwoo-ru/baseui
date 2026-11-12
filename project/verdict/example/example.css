@@ -199,3 +199,11 @@
 
 .vd-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
 .vd-quotes li { display: flex; flex-direction: column; gap: var(--bui-spacing-1); padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }
+
+.vd-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--bui-layout-margin); }
+.vd-login__box { width: 100%; max-width: 420px; }
+.vd-profile { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 260px; padding: var(--bui-spacing-2); }
+.vd-profile__who { display: flex; flex-direction: column; padding: var(--bui-spacing-2) var(--bui-spacing-3); }
+.vd-person { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.vd-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vd-sources li { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); padding-block: var(--bui-spacing-3); border-bottom: 1px solid var(--bui-border-primary); }

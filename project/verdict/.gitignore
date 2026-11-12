@@ -2,12 +2,14 @@
 components/bubblechart.js
 components/capacitybar.js
 components/meters.js
+example/activity.js
 example/add-dialog.js
 example/app.js
 example/decide.js
 example/decisions.js
 example/hypothesis.js
 example/level-chips.js
+example/login.js
 example/overview.js
 example/requests.js
 example/shell.js

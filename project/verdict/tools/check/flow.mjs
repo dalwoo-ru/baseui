@@ -16,6 +16,42 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.waitForSelector('[data-test-id=take-best]');
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
+  // 0. the people: sign out, a wrong password is refused, another person of the team signs in with other rights, the owner adds a source
+  await page.goto(`${base}#/`);
+  await T('profile').click();
+  await T('logout').click();
+  await T('login-submit').waitFor();
+  await T('login-password').fill('wrong');
+  await T('login-submit').click();
+  await page.waitForTimeout(300);
+  ok(await page.getByText('Пароль не подходит').count() > 0, `${name}: a wrong password is refused`);
+  await T('login-email').fill('ilya@editor.team');
+  await T('login-password').fill('demo1234');
+  await T('login-submit').click();
+  await page.waitForURL(/#\/requests/);
+  await T('sources-open').click();
+  await page.waitForSelector('[data-test-id=sources]');
+  ok(await page.getByText('Источники настраивает владелец команды').count() > 0, `${name}: a member cannot change the sources`);
+  await page.keyboard.press('Escape');
+  await T('profile').click();
+  await T('logout').click();
+  await T('login-submit').waitFor();
+  await T('login-email').fill('anna@editor.team');
+  await T('login-submit').click();
+  await page.waitForURL(/#\/requests/);
+  await T('sources-open').click();
+  await T('source-name').fill('Telegram-канал');
+  await T('source-add').click();
+  await page.waitForTimeout(400);
+  ok(await page.locator('[data-test-id=sources] li', { hasText: 'Telegram-канал' }).count() === 1, `${name}: the owner adds a source`);
+  await page.keyboard.press('Escape');
+  await page.goto(`${base}#/activity`);
+  ok(await page.locator('[data-test-id=activity] tbody tr', { hasText: 'Добавил источник' }).count() === 1, `${name}: the actions of people are written down`);
+  await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
+  await page.reload();
+  await page.goto(`${base}#/`);
+  await page.waitForSelector('[data-test-id=take-best]');
+
   // 1. look at and compare: the list with the numbers, the map, one hypothesis
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in the table`);
   await page.goto(`${base}#/h/collab`);

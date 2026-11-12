@@ -54,9 +54,10 @@ function HypothesisTable() {
   const all = [
     { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span> },
     { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
-    { key: 'days', header: 'Срок', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
+    { key: 'days', header: 'Сложность', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
     { key: 'value', header: 'Ценность', sortable: true, align: 'end', sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
     { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', sortValue: (h) => h.confidence ?? 0, renderCell: (h) => (h.confidence == null ? <span className="vd-dim">{confidenceName(null)}</span> : confidenceName(h.confidence)) },
+    { key: 'by', header: 'Добавил', sortable: true, sortValue: (h) => store.authorOf(h.by)?.name || '', renderCell: (h) => (store.authorOf(h.by) ? store.authorOf(h.by).name.split(' ')[0] : <span className="vd-dim">—</span>) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
   const columns = mobile ? all.filter((c) => ['name', 'days', 'perDay'].includes(c.key)) : all;

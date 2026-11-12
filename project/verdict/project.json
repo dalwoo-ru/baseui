@@ -9,6 +9,17 @@
     "lookAt": "Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)",
     "flows": [
       {
+        "name": "Sign in and work as a team",
+        "job": "sign in as a person of a team, with the rights of the role, and have what each person does written down",
+        "files": [
+          "example/login.jsx",
+          "example/shell.jsx",
+          "example/activity.jsx",
+          "example/store.jsx",
+          "example/data.js"
+        ]
+      },
+      {
         "name": "Collect the requests",
         "job": "see what people ask for, from several places, sorted by topic with a title for each, and turn a suggestion into a hypothesis or add it to one the team has",
         "files": [

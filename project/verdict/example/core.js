@@ -11,12 +11,12 @@
 // A plan is a set of hypotheses that fits the capacity (days of development); the best plan is the one with the largest total benefit, found exactly (a set of up to 18 hypotheses).
 
 export const DEFAULTS = { capacity: 5, demandWeight: 50 };
-/** The five steps of a rating, for the value and for the confidence alike: 1..5 for the value, 20..100 (%) for the confidence. */
-export const LEVELS = ['Очень низкая', 'Низкая', 'Средняя', 'Высокая', 'Очень высокая'];
-export const LEVEL_OPTIONS = LEVELS.map((label, i) => ({ value: String(i + 1), label }));
-/** What the score takes for an assumption nobody has made yet: a middle value and a low confidence, so that an unrated idea neither leads nor vanishes. */
-export const UNRATED = { value: 3, confidence: 40 };
+/** The steps of a rating, for the value and for the confidence alike: 1..4 for the value, 25..100 (%) for the confidence. Nothing chosen is "not rated". */
+export const LEVELS = ['Низкая', 'Средняя', 'Высокая', 'Очень высокая'];
 export const NOT_RATED = 'Не оценено';
+export const LEVEL_OPTIONS = [{ value: '0', label: NOT_RATED }, ...LEVELS.map((label, i) => ({ value: String(i + 1), label }))];
+/** What the score takes for an assumption nobody has made yet: a middle value and a low confidence, so that an unrated idea neither leads nor vanishes. */
+export const UNRATED = { value: 2, confidence: 25 };
 /** The hypothesis on the list whose name shares a word with a new name (words of four letters and more, compared by their first five letters). */
 export function similarTo(name, hyps) {
   const words = (t) => new Set(String(t).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4).map((w) => w.slice(0, 5)));
@@ -25,8 +25,8 @@ export function similarTo(name, hyps) {
   return hyps.find((h) => [...words(h.name)].some((w) => mine.has(w))) || null;
 }
 export const isUnrated = (h) => h.value == null || h.confidence == null;
-export const valueName = (v) => (v == null ? NOT_RATED : LEVELS[Math.min(5, Math.max(1, Math.round(v))) - 1]);
-export const confidenceLevel = (c) => Math.min(5, Math.max(1, Math.round(c / 20)));
+export const valueName = (v) => (v == null ? NOT_RATED : LEVELS[Math.min(4, Math.max(1, Math.round(v))) - 1]);
+export const confidenceLevel = (c) => Math.min(4, Math.max(1, Math.round(c / 25)));
 export const confidenceName = (c) => (c == null ? NOT_RATED : LEVELS[confidenceLevel(c) - 1]);
 export const VALUE_LABELS = { 1: 'почти не заметят', 2: 'небольшой эффект', 3: 'заметный эффект', 4: 'сильный эффект', 5: 'меняет работу с продуктом' };
 const EPS = 1e-9;
@@ -40,7 +40,7 @@ export function scoreAll(hyps, weights = DEFAULTS) {
   const out = {};
   for (const h of hyps) {
     const demand = ((h.requests ?? 0) / top) * 100;
-    const worth = (clamp(h.value ?? UNRATED.value, 1, 5) / 5) * 100;
+    const worth = (clamp(h.value ?? UNRATED.value, 1, 4) / 4) * 100;
     const benefit = (demand * w + worth * (1 - w)) * (clamp(h.confidence ?? UNRATED.confidence, 0, 100) / 100);
     out[h.id] = { demand, worth, benefit, perDay: h.days > 0 ? benefit / h.days : 0 };
   }
@@ -105,7 +105,7 @@ export function stability(hyps, weights, capacity, plan, { runs = 240, seed = 7 
   const seen = Object.fromEntries(hyps.map((h) => [h.id, 0]));
   let same = 0;
   for (let r = 0; r < runs; r += 1) {
-    const moved = hyps.map((h) => ({ ...h, value: clamp((h.value ?? UNRATED.value) + Math.round(rnd() * 2 - 1), 1, 5), confidence: clamp((h.confidence ?? UNRATED.confidence) + (rnd() * 40 - 20), 5, 100) }));
+    const moved = hyps.map((h) => ({ ...h, value: clamp((h.value ?? UNRATED.value) + Math.round(rnd() * 2 - 1), 1, 4), confidence: clamp((h.confidence ?? UNRATED.confidence) + (rnd() * 40 - 20), 5, 100) }));
     const w = { demandWeight: 20 + rnd() * 60 };
     const best = bestPlan(moved, scoreAll(moved, w), capacity);
     if (key(best.ids) === base) same += 1;

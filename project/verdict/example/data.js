@@ -3,7 +3,7 @@
 
 export const HYPOTHESES = [
   {
-    id: 'autosave', name: 'Автосохранение черновиков', requests: 42, days: 3, value: 5, confidence: 80, kind: 'Удержание',
+    id: 'autosave', by: 'maria', at: '2026-10-12', name: 'Автосохранение черновиков', requests: 42, days: 3, value: 4, confidence: 75, kind: 'Удержание',
     what: 'Текст сохраняется сам, пока человек пишет, и возвращается после закрытой вкладки или сбоя',
     evidence: '42 запроса за месяц, больше всех. В запросах повторяется «пропал текст» и «не успел сохранить»',
     why: 'Потерянная работа — самая болезненная проблема: человек не просто раздражён, он может уйти. Ценность 5, а не меньше, потому что эффект не зависит от опыта пользователя',
@@ -11,7 +11,7 @@ export const HYPOTHESES = [
     risk: 'Конфликты версий, если документ открыт в двух вкладках',
   },
   {
-    id: 'pdf', name: 'Экспорт в PDF', requests: 35, days: 1, value: 3, confidence: 100, kind: 'Рост',
+    id: 'pdf', by: 'anna', at: '2026-10-14', name: 'Экспорт в PDF', requests: 35, days: 1, value: 2, confidence: 100, kind: 'Рост',
     what: 'Кнопка «Скачать PDF» у любого документа, с разбивкой на страницы и шрифтами продукта',
     evidence: '35 запросов, второй по спросу результат. Просят в основном те, кому нужно отправить документ человеку без доступа',
     why: 'Средняя ценность: функция нужна часто, но решает разовую задачу, а не меняет привычку. Зато она закрывает барьер отправки наружу',
@@ -19,7 +19,7 @@ export const HYPOTHESES = [
     risk: 'Вёрстка длинных таблиц и кириллических шрифтов',
   },
   {
-    id: 'history', name: 'История изменений', requests: 18, days: 5, value: 4, confidence: 60, kind: 'Удержание',
+    id: 'history', by: 'ilya', at: '2026-10-20', name: 'История изменений', requests: 18, days: 5, value: 3, confidence: 50, kind: 'Удержание',
     what: 'Список версий документа, просмотр каждой и возврат к любой из них',
     evidence: '18 запросов. Просят чаще всего команды, где документ правят несколько человек',
     why: 'Высокая ценность: страховка от чужих и своих ошибок, но пользуются ей редко',
@@ -27,7 +27,7 @@ export const HYPOTHESES = [
     risk: 'Объём хранилища, если сохранять каждое изменение',
   },
   {
-    id: 'templates', name: 'Готовые шаблоны', requests: 22, days: 4, value: 3, confidence: 40, kind: 'Активация',
+    id: 'templates', by: 'maria', at: '2026-10-22', name: 'Готовые шаблоны', requests: 22, days: 4, value: 2, confidence: 25, kind: 'Активация',
     what: 'Набор заготовок документов, с которых можно начать вместо пустого листа',
     evidence: '22 запроса. Чаще просят новые пользователи в первые дни',
     why: 'Средняя ценность: помогает начать, но влияет на активацию новичков, а не на всех',
@@ -35,15 +35,15 @@ export const HYPOTHESES = [
     risk: 'Сделать шаблоны, которыми никто не воспользуется',
   },
   {
-    id: 'collab', name: 'Совместное редактирование', requests: 10, days: 10, value: 5, confidence: 20, kind: 'Рост',
+    id: 'collab', by: 'ilya', at: '2026-10-26', name: 'Совместное редактирование', requests: 10, days: 10, value: 4, confidence: 25, kind: 'Рост',
     what: 'Несколько человек правят один документ одновременно и видят курсоры друг друга',
     evidence: 'Всего 10 запросов, но их часто пишут команды из 5+ человек — то есть самые ценные клиенты',
     why: 'Очень высокая ценность: функция меняет продукт для команд. Поэтому запросы тут не отражают реальную ценность',
-    sure: 'Очень низкая уверенность: 10 дней — оценка с большим разбросом, а чужой опыт показывает, что такие задачи выходят за срок',
+    sure: 'Низкая уверенность: 10 дней — оценка с большим разбросом, а чужой опыт показывает, что такие задачи выходят за срок',
     risk: 'Сложность и срок: возможен «вечный проект». Нужно сначала проверить спрос иначе — разговором с командами',
   },
   {
-    id: 'hints', name: 'Контекстные подсказки', requests: 27, days: 2, value: 2, confidence: 80, kind: 'Активация',
+    id: 'hints', by: 'anna', at: '2026-10-28', name: 'Контекстные подсказки', requests: 27, days: 2, value: 1, confidence: 75, kind: 'Активация',
     what: 'Короткие подсказки на месте, где человек затрудняется: что делает кнопка, как сделать быстрее',
     evidence: '27 запросов, третий по спросу. Просят в основном новички',
     why: 'Низкая ценность: помогает освоиться, но слабо влияет на тех, кто уже работает',
@@ -54,13 +54,13 @@ export const HYPOTHESES = [
 
 // a decision of the past, so that the log shows what a recorded decision looks like (and the outcome can be marked)
 export const PAST_DECISION = {
-  id: 'past-1', at: '2026-10-30T10:00:00.000Z', title: 'Берём: Тёмная тема', capacity: 3, days: 2, benefit: 61,
+  id: 'past-1', by: 'anna', at: '2026-10-30T10:00:00.000Z', title: 'Берём: Тёмная тема', capacity: 3, days: 2, benefit: 61,
   plan: ['dark'], rationale: 'Тема просили 31 раз за месяц, делается за 2 дня. Ценность средняя, но риск минимальный, и она хорошо видна в релизе.',
   rejected: { notifications: 'Не помещается рядом с выбранным: нужно 3 дня, свободно 1 день.' },
   metric: 'Доля сессий в тёмной теме и обращения «режет глаза»', review: '2026-11-13', risks: '',
   snapshot: [
-    { id: 'dark', name: 'Тёмная тема', requests: 31, days: 2, value: 3, confidence: 100, benefit: 61, perDay: 30.5 },
-    { id: 'notifications', name: 'Уведомления в почту', requests: 24, days: 3, value: 3, confidence: 60, benefit: 33, perDay: 11 },
+    { id: 'dark', name: 'Тёмная тема', requests: 31, days: 2, value: 2, confidence: 100, benefit: 61, perDay: 30.5 },
+    { id: 'notifications', name: 'Уведомления в почту', requests: 24, days: 3, value: 2, confidence: 50, benefit: 33, perDay: 11 },
   ],
   weights: { demandWeight: 50 }, outcome: 'confirmed', note: 'Доля тёмной темы выросла до 38% сессий, жалоб на яркость нет.',
 };
@@ -98,4 +98,27 @@ export const REQUESTS = [
   { id: 'r28', source: 'Отзыв в сторе', ago: 0, text: 'Хочу читать и править документы с телефона, нужно приложение' },
   { id: 'r29', source: 'Опрос', ago: 2, text: 'Не могу найти нужный документ, поиск по тексту был бы кстати' },
   { id: 'r30', source: 'Чат поддержки', ago: 1, text: 'Спасибо, всё работает хорошо' },
+];
+
+/** The team of the demo and the people in it. Nothing here is sent anywhere: the sign-in only checks the list. */
+export const TEAM = { id: 'editor', name: 'Команда «Редактор»' };
+export const PASSWORD = 'demo1234';
+export const USERS = [
+  { id: 'anna', name: 'Анна Соколова', email: 'anna@editor.team', role: 'owner' },
+  { id: 'ilya', name: 'Илья Орлов', email: 'ilya@editor.team', role: 'member' },
+  { id: 'maria', name: 'Мария Ким', email: 'maria@editor.team', role: 'member' },
+];
+export const ROLES = { owner: 'Владелец', member: 'Участник' };
+/** What a role can do: the owner manages the sources and deletes; everyone adds hypotheses, decides and comments. */
+export const CAN = { owner: ['sources', 'delete'], member: [] };
+
+/** The sources of requests the team starts with, all on. A source the team adds brings a few requests of its own. */
+export const SOURCE_KINDS = ['Чат', 'Почта', 'Таблица', 'Опрос', 'Другое'];
+export const IMPORT_SAMPLES = [
+  'Хотим импортировать документы из Word, у нас их сотни',
+  'Не вижу уведомлений о новых комментариях, приходится заходить и проверять вручную',
+  'Можно скачать документ в PDF? Нужно отправить партнёру',
+  'Закрыл вкладку, и часть текста пропала, сделайте автосохранение',
+  'Хочется готовые шаблоны, чтобы не начинать с пустого листа',
+  'Нужен поиск по тексту документов, не могу найти нужный',
 ];

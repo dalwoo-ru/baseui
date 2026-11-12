@@ -5,7 +5,13 @@ import { Drawer } from '../../../src/components/Drawer.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
-import { Group } from '../../../src/components/Layout.jsx';
+import { Switch } from '../../../src/components/Switch.jsx';
+import { SelectInput } from '../../../src/components/SelectInput.jsx';
+import { TextInput } from '../../../src/components/TextInput.jsx';
+import { Form } from '../../../src/components/Form.jsx';
+import { Icon } from '../../../src/components/Icon.jsx';
+import { SOURCE_KINDS } from './data.js';
+import { Group, Stack } from '../../../src/components/Layout.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
@@ -115,9 +121,42 @@ function SuggestionDrawer({ id, actions }) {
   );
 }
 
+/** Where the requests come from: each source can be on or off, and the team can add its own. Only the owner of the team changes them. */
+function SourcesDrawer({ onClose }) {
+  const store = useStore();
+  const mobile = useMedia('(max-width: 767px)');
+  const [name, setName] = useState('');
+  const [kind, setKind] = useState(SOURCE_KINDS[0]);
+  const owner = store.can('sources');
+  const taken = (v) => store.sources.some((x) => x.name.toLowerCase() === v.trim().toLowerCase());
+  const add = () => { store.addSource({ name: name.trim(), kind }); setName(''); };
+  return (
+    <Drawer open onOpenChange={(o) => !o && onClose()} side={mobile ? 'bottom' : 'right'} title="Источники" subtitle={store.team.name}>
+      <Stack relation="group">
+        <ul className="vd-sources" data-test-id="sources">
+          {store.sources.map((x) => (
+            <li key={x.name}>
+              <Switch label={x.name} checked={x.on} disabled={!owner} onCheckedChange={() => store.toggleSource(x.name)} />
+              <span className="vd-dim">{x.kind} · {count(store.sourceCounts[x.name] || 0)}</span>
+            </li>
+          ))}
+        </ul>
+        {owner ? (
+          <Form onSubmit={add} data-test-id="source-form">
+            <TextInput label="Свой источник" value={name} onChange={(e) => setName(e.target.value)} validate={(v) => (!v.trim() ? 'Назовите источник' : taken(v) ? 'Такой источник уже есть' : null)} data-test-id="source-name" />
+            <SelectInput label="Тип" options={SOURCE_KINDS.map((k) => ({ value: k, label: k }))} value={kind} onValueChange={setKind} />
+            <Button variant="primary" size="lg" type="submit" label="Добавить источник" icon={<Icon name="Plus" size={20} />} data-test-id="source-add" />
+          </Form>
+        ) : <p className="vd-note">Источники настраивает владелец команды</p>}
+      </Stack>
+    </Drawer>
+  );
+}
+
 export function Requests({ openId }) {
   const store = useStore();
   const [view, setView] = useState('suggestions');
+  const [sources, setSources] = useState(false);
   const actions = useSuggestionActions();
   const fit = store.suggestions.filter((s) => actions.target(s));
   const fresh = store.suggestions.filter((s) => !actions.target(s));
@@ -125,7 +164,10 @@ export function Requests({ openId }) {
     <div className="vd-wrap vd-page">
       <header className="vd-head">
         <h1 className="vd-h2">Запросы</h1>
-        <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
+        <div className="vd-tools">
+          <SegmentedControl label="Вид" options={VIEWS} value={view} onValueChange={setView} size="sm" showLabel={false} />
+          <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />
+        </div>
       </header>
       {view === 'all' ? <RequestsTable /> : (
         <>
@@ -135,6 +177,7 @@ export function Requests({ openId }) {
         </>
       )}
       {openId && <SuggestionDrawer key={openId} id={openId} actions={actions} />}
+      {sources && <SourcesDrawer onClose={() => setSources(false)} />}
       {actions.dialog}
     </div>
   );

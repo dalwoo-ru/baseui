@@ -3,6 +3,9 @@ import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
 import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
+import { Avatar } from '../../../src/components/Avatar.jsx';
+import { Popover } from '../../../src/components/Popover.jsx';
+import { ROLES } from './data.js';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
@@ -45,7 +48,14 @@ export function Header({ path }) {
         </nav>
         <div className="vd-top__tools">
           <IconButton variant="ghost" size="sm" label={store.theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'} icon={<Icon name={store.theme === 'dark' ? 'Sun' : 'Moon01'} size={20} />} onClick={() => store.setTheme(store.theme === 'dark' ? 'light' : 'dark')} />
-          <IconButton variant="ghost" size="sm" label="Сбросить пример" icon={<Icon name="RefreshCw01" size={20} />} onClick={() => setReset(true)} />
+          <Popover placement="bottom-end" label="Профиль" trigger={(props) => <Avatar name={store.user.name} size="md" tooltip={false} aria-label={`Профиль: ${store.user.name}`} data-test-id="profile" {...props} />}>
+            <div className="vd-profile">
+              <div className="vd-profile__who"><strong>{store.user.name}</strong><span className="vd-dim">{ROLES[store.user.role]} · {store.team.name}</span></div>
+              <Button variant="ghost" size="sm" label="История действий" icon={<Icon name="Clock" size={20} />} onClick={() => go('/activity')} />
+              <Button variant="ghost" size="sm" label="Сбросить пример" icon={<Icon name="RefreshCw01" size={20} />} onClick={() => setReset(true)} />
+              <Button variant="ghost" size="sm" label="Выйти" icon={<Icon name="LogOut01" size={20} />} onClick={() => { store.logout(); go('/requests'); }} data-test-id="logout" />
+            </div>
+          </Popover>
         </div>
       </div>
       <AlertDialog open={reset} onOpenChange={setReset} title="Сбросить пример?" description="Допущения, план и журнал вернутся к исходным" confirmLabel="Сбросить" cancelLabel="Отмена" destructive onConfirm={() => { store.reset(); setReset(false); toast({ message: 'Пример сброшен', status: 'success' }); go('/'); }} />
