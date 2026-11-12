@@ -1,15 +1,12 @@
-import { useState } from '../../../src/react.js';
 import { Drawer } from '../../../src/components/Drawer.jsx';
 import { Button } from '../../../src/components/Button.jsx';
 import { Badge } from '../../../src/components/Badge.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
-import { go } from './util.js';
 import { useStore } from './store.jsx';
 import { confidenceName, valueName, daysName, dateRu, VERDICTS } from './core.js';
 import { agoText } from './requests.jsx';
-import { EditDialog } from './edit-dialog.jsx';
-import { DecisionDialog } from './decision-dialog.jsx';
+import { useOverlays } from './overlays.jsx';
 import { Emoji } from './emoji.jsx';
 
 const Section = ({ title, children }) => (
@@ -31,15 +28,13 @@ const Assessment = ({ label, value, why }) => (
 /** One hypothesis to read: what it is, the decision about it, the three assessments with their reasons, the requests attached to it. Editing is the dialog of the button "Редактировать". */
 export function HypothesisDrawer({ id }) {
   const store = useStore();
-  const [editing, setEditing] = useState(false);
-  const [deciding, setDeciding] = useState(false);
+  const overlays = useOverlays();
   const h = store.byId(id);
-  // back to the page the card was opened from (the list, the planning, the requests); a card opened by its link goes to the list
-  const close = () => (history.length > 1 ? history.back() : go('/'));
+  const close = overlays.close;
   if (!h) {
     return (
       <Drawer open onOpenChange={(o) => !o && close()} side="right" title="Гипотеза не найдена">
-        <Status status="neutral" title="Гипотезы нет" description="Возможно, её убрали из списка" actionLabel="К списку" onAction={close} />
+        <Status status="neutral" title="Гипотезы нет" description="Возможно, её убрали из списка" actionLabel="К списку" onAction={overlays.close} />
       </Drawer>
     );
   }
@@ -61,10 +56,10 @@ export function HypothesisDrawer({ id }) {
       <div className="vd-card">
         <div className="vd-card__intro">
           {h.what && <p className="vd-text" data-user-content>{h.what}</p>}
-          <span className="vd-hug"><Button variant="secondary" size="sm" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" /></span>
+          <span className="vd-hug"><Button variant="secondary" size="sm" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => overlays.open('edit', h.id)} data-test-id="drawer-edit" /></span>
         </div>
         <Section title="Решение">
-          <span className="vd-hug"><Button variant="secondary" size="sm" label={h.verdict ? 'Изменить решение' : 'Принять решение'} onClick={() => setDeciding(true)} data-test-id="drawer-decide" /></span>
+          <span className="vd-hug"><Button variant="secondary" size="sm" label={h.verdict ? 'Изменить решение' : 'Принять решение'} onClick={() => overlays.open('decide', h.id)} data-test-id="drawer-decide" /></span>
           {h.verdict && (
             <div className="vd-card__list">
               <div className="vd-card__who">
@@ -93,8 +88,6 @@ export function HypothesisDrawer({ id }) {
             )}
         </Section>
       </div>
-      {deciding && <DecisionDialog h={h} onClose={() => setDeciding(false)} />}
-      {editing && <EditDialog h={h} onClose={() => setEditing(false)} onRemoved={close} />}
     </Drawer>
   );
 }

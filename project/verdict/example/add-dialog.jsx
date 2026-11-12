@@ -7,7 +7,7 @@ import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Banner } from '../../../src/components/Banner.jsx';
 import { useStore } from './store.jsx';
-import { go } from './util.js';
+import { useOverlays } from './overlays.jsx';
 import { confidenceLevel, similarTo } from './core.js';
 import { LevelChips, DaysChips, Reveal } from './level-chips.jsx';
 import { EmojiPicker, withEmoji } from './emoji.jsx';
@@ -64,6 +64,7 @@ export const toHypothesis = (v) => ({
 /** A new hypothesis in a dialog. */
 export function AddDialog({ onClose, onAdded, initial }) {
   const store = useStore();
+  const overlays = useOverlays();
   const [v, setV] = useState({ ...EMPTY, ...initial });
   const set = (c) => setV((x) => ({ ...x, ...c }));
   const submit = () => {
@@ -73,7 +74,7 @@ export function AddDialog({ onClose, onAdded, initial }) {
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
       <Form id="vd-add" onSubmit={submit}>
-        <NewHypothesisFields v={v} set={set} twinAction={{ label: 'Открыть её', run: (t) => { onClose(); go(`/h/${t.id}`); } }} />
+        <NewHypothesisFields v={v} set={set} twinAction={{ label: 'Открыть её', run: (t) => { onClose(); overlays.open('hyp', t.id); } }} />
       </Form>
     </Dialog>
   );

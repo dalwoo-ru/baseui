@@ -62,5 +62,5 @@ export function useShellEffects(path) {
   useEffect(() => { document.documentElement.setAttribute('data-theme', store.theme); }, [store.theme]);
   // the enhanced motion of the design system: the dialogs, the drawers, the menus, the toasts and the switches move more
   useEffect(() => { document.documentElement.setAttribute('data-motion', 'enhanced'); }, []);
-  useEffect(() => { if (!path.startsWith('/h/')) window.scrollTo(0, 0); }, [path]);
+  useEffect(() => { window.scrollTo(0, 0); }, [path]);
 }

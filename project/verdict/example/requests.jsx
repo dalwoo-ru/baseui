@@ -11,7 +11,7 @@ import { SearchInput } from '../../../src/components/SearchInput.jsx';
 import { Switch } from '../../../src/components/Switch.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { go } from './util.js';
+import { useOverlays } from './overlays.jsx';
 import { useStore } from './store.jsx';
 import { TOPICS, OTHER, plural, groupRequests } from './core.js';
 import { LinkDialog } from './link-dialog.jsx';
@@ -25,13 +25,14 @@ const short = (t) => (t.length > 60 ? `${t.slice(0, 57).trim()}…` : t);
 /** What the team does with requests: one button, "to a hypothesis", opens the dialog; a request can also be moved to another topic or skipped. */
 function useRequestActions() {
   const store = useStore();
+  const overlays = useOverlays();
   const { toast } = useToast();
   const [linking, setLinking] = useState(null);
   const link = (requests, topic, name) => setLinking({ requests, topic, name });
   const done = ({ id, name, attached, unrated }) => {
     const n = linking.requests.length;
     setLinking(null);
-    toast({ message: attached ? `${name}: ещё ${count(n)}` : `Добавлено: ${name}`, status: 'success', action: { label: !attached && unrated ? 'Оценить' : 'Открыть', onClick: () => go(`/h/${id}`) } });
+    toast({ message: attached ? `${name}: ещё ${count(n)}` : `Добавлено: ${name}`, status: 'success', action: { label: !attached && unrated ? 'Оценить' : 'Открыть', onClick: () => overlays.open('hyp', id) } });
   };
   const dialog = linking && <LinkDialog requests={linking.requests} topic={linking.topic} name={linking.name} onClose={() => setLinking(null)} onDone={done} />;
   return { link, dialog };
@@ -61,6 +62,7 @@ const Clip = () => <span className="vd-dim vd-clip" title="Прикреплен�
 /** One group: its title, what to do with it, and its requests, the new ones marked. A group of a hypothesis is named like the hypothesis and opens it. */
 function TopicDetail({ group, actions, inDrawer = false }) {
   const store = useStore();
+  const overlays = useOverlays();
   const { open, all } = group;
   const isHyp = group.kind === 'hypothesis';
   const mixed = all.some(handled);
@@ -74,7 +76,7 @@ function TopicDetail({ group, actions, inDrawer = false }) {
         {(isHyp || todo) && (
           <div className="vd-topic__act">
             {isHyp
-              ? <Button variant="secondary" size="sm" label="Гипотеза" onClick={() => go(`/h/${group.fit}`)} data-test-id="topic-hypothesis" />
+              ? <Button variant="secondary" size="sm" label="Гипотеза" onClick={() => overlays.open('hyp', group.fit)} data-test-id="topic-hypothesis" />
               : <Button variant="primary" size="sm" label="Прикрепить" icon={<Icon name="Paperclip" size={20} />} onClick={() => actions.link(open, { hypothesis: group.fit }, group.title)} data-test-id="topic-primary" />}
           </div>
         )}
@@ -168,10 +170,10 @@ export function Requests() {
   return (
     <div className="vd-wrap vd-page vd-page--fill">
       <header className="vd-head"><h1 className="vd-h2">Запросы</h1></header>
-      <Panel className="vd-panel--fill" split={view === 'topics' && pool.length > 0 && groups.length > 0} {...bar}>
+      <Panel className="vd-panel--fill" split={view === 'topics' && pool.length > 0} {...bar}>
         {inScope.length === 0 ? (
           <Status status="neutral" title="Запросов нет" description="Когда они придут, они появятся здесь" actionLabel="Все запросы" onAction={() => setScope('all')} />
-        ) : (view === 'list' ? shown.length === 0 : groups.length === 0) ? (
+        ) : (view === 'list' ? shown.length === 0 : pool.length === 0) ? (
           <Status status="neutral" icon={<Icon name="SearchSm" size={28} />} title="Ничего не найдено" description="Попробуйте изменить запрос" actionLabel="Сбросить поиск" onAction={() => { setQuery(''); setTopicQuery(''); }} />
         ) : view === 'list' ? (
           <RequestsList data={shown} actions={actions} />
@@ -180,6 +182,7 @@ export function Requests() {
             <div className="vd-island vd-inbox__list">
               <SearchInput label="Поиск по темам" placeholder="Поиск по темам" labelPlacement="none" size="sm" textSize={14} className="vd-ctl" value={topicQuery} onChange={(e) => setTopicQuery(e.target.value)} onClear={() => setTopicQuery('')} data-test-id="search-topics" />
               <div className="bui-list-scroll vd-inbox__scroll">
+              {ordered.length === 0 && <Status status="neutral" icon={<Icon name="SearchSm" size={28} />} title="Ничего не найдено" description="Попробуйте изменить запрос" actionLabel="Сбросить поиск" onAction={() => setTopicQuery('')} />}
               {blocks.map((block, i) => (
                 <List key={block[0].id} size="md" spacing="md" divider={i < blocks.length - 1} aria-label="Темы">
                   {block.map((g) => (

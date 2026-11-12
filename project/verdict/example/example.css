@@ -149,7 +149,7 @@ body { margin: 0; }
 
 
 .vd-inbox { gap: var(--bui-spacing-4); display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
-.vd-inbox__list { display: flex; flex-direction: column; gap: var(--bui-spacing-2); padding: var(--bui-spacing-3) var(--bui-spacing-6); overflow: hidden; }
+.vd-inbox__list { display: flex; flex-direction: column; gap: var(--bui-spacing-3); padding: var(--bui-spacing-6); overflow: hidden; }
 .vd-inbox__scroll { flex: 1; min-height: 0; overflow: auto; }   /* the room above the first row is the room at its sides: the highlight of a row reaches 12px past the text */
 .vd-inbox__detail { padding: var(--bui-spacing-6); min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
@@ -232,8 +232,9 @@ body { margin: 0; }
 .vd-plan__count { margin-inline-start: var(--bui-spacing-2); color: var(--bui-text-and-icon-secondary); font-weight: var(--bui-font-weight-normal); }
 
 /* the emoji of a topic or a hypothesis, and its choice */
-.vd-emoji { display: inline-block; margin-inline-end: var(--bui-spacing-2); font-style: normal; font-weight: var(--bui-font-weight-normal); }
-.vd-emoji__current { font-size: var(--bui-header-xs); line-height: 1; }
+.vd-emoji { display: inline-block; width: 20px; height: 20px; margin-inline-end: var(--bui-spacing-2); vertical-align: -4px; }
+.vd-topic__title .vd-emoji { width: 28px; height: 28px; vertical-align: -6px; }
+.vd-emoji__img { display: block; width: 24px; height: 24px; }
 .vd-emoji__panel { padding: var(--bui-spacing-2); }
 .vd-emoji__grid { display: grid; grid-template-columns: repeat(8, 40px); gap: var(--bui-spacing-1); }
 .vd-namerow { display: flex; align-items: flex-start; gap: var(--bui-spacing-2); }

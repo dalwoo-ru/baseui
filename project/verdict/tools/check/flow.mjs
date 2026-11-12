@@ -92,7 +92,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }]]) {
   await page.getByRole('button', { name: '🚀' }).click();
   await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
   await page.waitForTimeout(500);
-  ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('🚀'), `${name}: the emoji that was chosen stands before the name`);
+  ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).locator('img[src$="1f680.png"]').count()) === 1, `${name}: the emoji that was chosen stands before the name`);
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 5, `${name}: the new hypothesis waits for a decision`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
@@ -114,7 +114,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }]]) {
   ok((await T('group-h-history').innerText()).includes('История изменений'), `${name}: a group that is attached to a hypothesis is named like the hypothesis`);
   await T('group-h-history').locator('button').dispatchEvent('click');
   await T('topic-hypothesis').click();
-  await page.waitForURL(/#\/h\/history/);
+  await page.waitForSelector('[role=dialog]');
   ok(/История изменений/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the button "Гипотеза" of an attached group opens the hypothesis`);
   await page.keyboard.press('Escape');
   await page.goto(`${base}#/requests`);
@@ -168,6 +168,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }]]) {
   await T('decision-save').click();
   await page.waitForTimeout(500);
   ok(/Делаем/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the decision is in the card`);
+  await page.keyboard.press('Escape');
   await page.goto(`${base}#/`);
   await page.waitForSelector('[data-test-id=list]');
   await page.getByRole('radio', { name: /^Ждут/ }).click();

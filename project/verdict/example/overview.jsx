@@ -7,7 +7,7 @@ import { Table, pixel } from '../../../src/components/Table.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { go } from './util.js';
+import { useOverlays } from './overlays.jsx';
 import { useStore } from './store.jsx';
 import { confidenceName, valueName, isUnrated, NOT_RATED, days, num, VERDICTS, VERDICT_OPTIONS, PENDING } from './core.js';
 import { AddDialog } from './add-dialog.jsx';
@@ -34,6 +34,7 @@ function DecisionTag({ h }) {
 
 function HypothesisTable({ pendingOnly, query }) {
   const store = useStore();
+  const overlays = useOverlays();
   const [sort, setSort] = useState({ key: 'perDay', direction: 'desc' });
   const q = (query || '').trim().toLowerCase();
   const data = store.hyps.filter((h) => (!pendingOnly || !h.verdict) && (!q || `${h.name} ${h.what || ''}`.toLowerCase().includes(q))).map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
@@ -51,7 +52,7 @@ function HypothesisTable({ pendingOnly, query }) {
     <Table
       caption="Гипотезы" data={data} columns={columns} density="spacious" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
-      onRowClick={(h) => go(`/h/${h.id}`)}
+      onRowClick={(h) => overlays.open('hyp', h.id)}
       framed={false} inset emptyState={pendingOnly ? 'Все гипотезы решены' : 'Гипотез нет'} data-test-id="list"
     />
   );
@@ -59,13 +60,14 @@ function HypothesisTable({ pendingOnly, query }) {
 
 export function Overview() {
   const store = useStore();
+  const overlays = useOverlays();
   const [scope, setScope] = useState('all');
   const [query, setQuery] = useState('');
   const [adding, setAdding] = useState(false);
   const { toast } = useToast();
   const added = (id, name, unrated) => {
     setAdding(false);
-    toast({ message: `Добавлено: ${name}`, status: 'success', ...(unrated ? { action: { label: 'Оценить', onClick: () => go(`/h/${id}`) } } : {}) });
+    toast({ message: `Добавлено: ${name}`, status: 'success', ...(unrated ? { action: { label: 'Оценить', onClick: () => overlays.open('hyp', id) } } : {}) });
   };
   const waiting = store.hyps.filter((h) => !h.verdict).length;
   return (

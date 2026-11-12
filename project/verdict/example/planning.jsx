@@ -6,7 +6,7 @@ import { List, ListItem } from '../../../src/components/List.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
-import { go } from './util.js';
+import { useOverlays } from './overlays.jsx';
 import { useStore } from './store.jsx';
 import { days, daysName } from './core.js';
 import { Panel } from './panel.jsx';
@@ -40,10 +40,11 @@ function PlanMenu({ h, current }) {
 
 /** A hypothesis in the plan: its name opens the card, then its days and what to do with it. */
 function PlanRow({ h, current }) {
+  const overlays = useOverlays();
   return (
     <li className="vd-plan__row" data-test-id={`plan-row-${h.id}`}>
       <List aria-label={h.name} size="md" spacing="md" className="vd-plan__name">
-        <ListItem onClick={() => go(`/h/${h.id}`)} details={<span className="vd-dim vd-plan__days">{daysName(h.days)}</span>} data-test-id={`plan-open-${h.id}`}><Emoji value={h.emoji} />{h.name}</ListItem>
+        <ListItem onClick={() => overlays.open('hyp', h.id)} details={<span className="vd-dim vd-plan__days">{daysName(h.days)}</span>} data-test-id={`plan-open-${h.id}`}><Emoji value={h.emoji} />{h.name}</ListItem>
       </List>
       <PlanMenu h={h} current={current} />
     </li>
@@ -69,9 +70,9 @@ function Sprint({ sp }) {
       {sp.items.length === 0
         ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка справа</p>
         : <ul className="vd-plan__list">{sp.items.map((h) => <PlanRow key={h.id} h={h} current={sp.id} />)}</ul>}
-      {sp.synced
-            ? <Button variant="secondary" size="md" disabled label="Синхронизировано с таск-менеджером" icon={<Icon name="Check" size={20} />} data-test-id={`plan-sync-${sp.id}`} />
-            : <Button variant="secondary" size="md" disabled={sp.items.length === 0} label="Отправить в таск-менеджер" icon={<Icon name="Send01" size={20} />} onClick={() => store.syncSprint(sp.id)} data-test-id={`plan-sync-${sp.id}`} />}
+      {sp.items.length > 0 && (sp.synced
+        ? <Button variant="secondary" size="md" disabled label="Синхронизировано с таск-менеджером" icon={<Icon name="Check" size={20} />} data-test-id={`plan-sync-${sp.id}`} />
+        : <Button variant="secondary" size="md" label="Отправить в таск-менеджер" icon={<Icon name="Send01" size={20} />} onClick={() => store.syncSprint(sp.id)} data-test-id={`plan-sync-${sp.id}`} />)}
 
     </section>
   );
