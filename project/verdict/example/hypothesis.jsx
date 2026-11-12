@@ -13,6 +13,7 @@ import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { confidenceLevel, confidenceName, days, num } from './core.js';
 import { LevelChips } from './level-chips.jsx';
+import { agoText } from './requests.jsx';
 import { HYPOTHESES } from './data.js';
 
 const Part = ({ title, children }) => (
@@ -77,6 +78,13 @@ export function HypothesisDrawer({ id }) {
           </Stack>
           {changed && <Button variant="ghost" size="sm" label="Вернуть исходные допущения" onClick={() => store.resetAssumptions(h.id)} />}
         </Part>
+        {store.linkedTo(h.id).length > 0 && (
+          <Part title="Запросы из раздела">
+            <ul className="vd-quotes">
+              {store.linkedTo(h.id).map((r) => <li key={r.id}><p className="vd-text" data-user-content>{r.text}</p><span className="vd-dim">{r.source} · {agoText(r.ago)}</span></li>)}
+            </ul>
+          </Part>
+        )}
         <Part title="Как получилась польза">
           <ul className="vd-calc">
             <li><span>Спрос</span><b>{num(s.demand)}</b><i>× {num(w * 100)}%</i></li>

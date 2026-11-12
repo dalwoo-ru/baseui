@@ -7,7 +7,7 @@ import { launch, sweep, report, arg } from '../../../../tools/lib/sweep.mjs';
 import { audit, key } from '../../../../tools/lib/constitution-audit.mjs';
 
 const base = arg(2, 'http://localhost:8000');
-const PAGES = ['project/verdict/', 'project/verdict/example/#/', 'project/verdict/example/#/log'];
+const PAGES = ['project/verdict/', 'project/verdict/example/#/', 'project/verdict/example/#/requests', 'project/verdict/example/#/log'];
 const WITH_PLAN = ['project/verdict/example/#/decide', 'project/verdict/example/#/h/pdf'];
 const paths = process.argv.slice(3).length ? process.argv.slice(3) : PAGES;
 

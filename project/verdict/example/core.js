@@ -184,3 +184,47 @@ export function titleOf(plan, hyps) {
   if (!names.length) return 'Решение';
   return `Берём: ${names.length > 2 ? `${names.slice(0, -1).join(', ')} и ${names.at(-1)}` : names.join(' и ')}`;
 }
+
+
+// ---- the requests: what the AI does with them (here a fixed set of rules, no server)
+
+/** The topics the AI knows: a title for a suggestion, a category, the words that give a request away, and the hypothesis it belongs to when the team has one. */
+export const TOPICS = [
+  { id: 'autosave', hypothesis: 'autosave', category: 'Надёжность', title: 'Потеря текста при сбое или закрытой вкладке', words: ['пропал', 'потерял', 'не сохранил', 'автосохран', 'сохранялся сам', 'сохранялось само', 'сохраняйте', 'на лету', 'сбой', 'сохранить вручную'] },
+  { id: 'pdf', hypothesis: 'pdf', category: 'Экспорт', title: 'Скачивание документа в PDF', words: ['pdf', 'выгрузк', 'скачать документ', 'печатать'] },
+  { id: 'history', hypothesis: 'history', category: 'Версии', title: 'История изменений и возврат к версии', words: ['истори', 'старой версии', 'прошлой версии', 'откатить', 'что было в документе', 'удалил'] },
+  { id: 'templates', hypothesis: 'templates', category: 'Старт', title: 'Готовые шаблоны документов', words: ['шаблон', 'заготовк', 'пустого листа'] },
+  { id: 'collab', hypothesis: 'collab', category: 'Команда', title: 'Совместное редактирование в реальном времени', words: ['совместн', 'одновременно', 'курсор коллеги', 'писать вдвоём'] },
+  { id: 'hints', hypothesis: 'hints', category: 'Обучение', title: 'Подсказки в интерфейсе для новичков', words: ['подсказк', 'непонятно', 'не понял', 'без обучения'] },
+  { id: 'notifications', hypothesis: null, category: 'Команда', title: 'Уведомления о комментариях и ответах', words: ['уведомлен', 'письмо, когда', 'упоминают', 'ответил'] },
+  { id: 'import', hypothesis: null, category: 'Интеграции', title: 'Импорт документов из Word и Google Docs', words: ['импорт', 'docx', 'word', 'google docs'] },
+  { id: 'mobile', hypothesis: null, category: 'Платформы', title: 'Работа с документами на телефоне', words: ['мобильн', 'с телефона', 'приложени'] },
+  { id: 'search', hypothesis: null, category: 'Навигация', title: 'Поиск по тексту документов', words: ['поиск', 'найти нужный документ'] },
+];
+export const OTHER = { id: 'other', hypothesis: null, category: 'Прочее', title: 'Без предложения', words: [] };
+
+/** The topic of a text and how sure the AI is: two words or more is high, one is medium, none is "other". */
+export function categorize(text) {
+  const t = String(text).toLowerCase();
+  let best = null;
+  for (const topic of TOPICS) {
+    const hits = topic.words.filter((w) => t.includes(w)).length;
+    if (hits && (!best || hits > best.hits)) best = { topic, hits };
+  }
+  return best ? { topic: best.topic, sure: best.hits >= 2 ? 'high' : 'medium' } : { topic: OTHER, sure: 'none' };
+}
+
+/** The suggestions: the sorted requests that are not attached yet, grouped by topic, the most asked first. { topic, requests, sources, hypothesis } */
+export function suggestions(requests, isSorted, linked) {
+  const groups = new Map();
+  for (const r of requests) {
+    if (!isSorted(r) || linked[r.id]) continue;
+    const { topic } = categorize(r.text);
+    if (topic.id === 'other') continue;
+    if (!groups.has(topic.id)) groups.set(topic.id, { topic, requests: [] });
+    groups.get(topic.id).requests.push(r);
+  }
+  return [...groups.values()]
+    .map((g) => ({ ...g, sources: [...new Set(g.requests.map((r) => r.source))] }))
+    .sort((a, b) => b.requests.length - a.requests.length);
+}

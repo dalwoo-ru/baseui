@@ -9,6 +9,7 @@ import { useStore } from './store.jsx';
 
 const NAV = [
   { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
+  { path: '/requests', label: 'Запросы', match: (p) => p.startsWith('/requests') },
   { path: '/decide', label: 'Решение', match: (p) => p === '/decide' },
   { path: '/log', label: 'Журнал', match: (p) => p.startsWith('/log') },
 ];

@@ -45,6 +45,34 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 7, `${name}: the new hypothesis is in the table`);
   ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
 
+  // 1c. requests: the AI sorts the new ones, a suggestion becomes a hypothesis or joins one
+  await page.goto(`${base}#/requests`);
+  await page.waitForSelector('[data-test-id=suggestions]');
+  const rows = () => page.locator('[data-test-id=suggestions] tbody tr');
+  ok((await rows().count()) === 6, `${name}: six suggestions before the new requests are sorted`);
+  await T('sort-new').click();
+  await page.waitForFunction(() => document.querySelectorAll('[data-test-id=suggestions] tbody tr').length === 10);
+  // on a phone the row opens the suggestion, and its main button does what the row button does on a desktop
+  const act = async (text, label) => {
+    if (name === 'phone') { await rows().filter({ hasText: text }).click(); await T('suggestion-primary').click(); }
+    else await rows().filter({ hasText: text }).getByRole('button', { name: label }).click();
+  };
+  await act('Уведомления о комментариях', 'Создать гипотезу');
+  ok((await T('add-name').inputValue()) === 'Уведомления о комментариях и ответах', `${name}: the title of a suggestion fills the name`);
+  await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
+  await page.waitForTimeout(500);
+  ok((await rows().count()) === 9, `${name}: the used suggestion is gone from the list`);
+  await act('Потеря текста', 'Добавить к гипотезе');
+  await page.waitForTimeout(400);
+  await page.goto(`${base}#/h/autosave`);
+  await page.waitForSelector('[role=dialog]');
+  ok((await page.getByLabel('Запросов за месяц').inputValue()).includes('47'), `${name}: the requests of the hypothesis grew by the suggestion`);
+  ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
+  await page.goto(base);
+  await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
+  await page.reload();
+  await page.waitForSelector('[data-test-id=take-best]');
+
   // 2. choose for the week
   await page.goto(`${base}#/`);
   await T('take-best').click();

@@ -7,17 +7,14 @@ import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Slider } from '../../../src/components/Slider.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
 import { Stack, Group } from '../../../src/components/Layout.jsx';
-import { Dialog } from '../../../src/components/Dialog.jsx';
-import { Form, FormRow } from '../../../src/components/Form.jsx';
-import { TextInput } from '../../../src/components/TextInput.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { CapacityBar } from '../components/capacitybar.jsx';
 import { BubbleChart } from '../components/bubblechart.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { confidenceLevel, confidenceName, valueName, similarTo, isUnrated, NOT_RATED, days, num } from './core.js';
-import { LevelChips } from './level-chips.jsx';
+import { confidenceName, valueName, isUnrated, NOT_RATED, days, num } from './core.js';
+import { AddDialog } from './add-dialog.jsx';
 
 const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
@@ -83,34 +80,6 @@ function HypothesisTable() {
   );
 }
 
-/** A new hypothesis: the name and the cost are enough; the assumptions stay "not rated" until the team makes them. */
-const EMPTY = { name: '', days: 2, requests: '', value: null, confidence: null };
-function AddDialog({ open, onClose, onAdded }) {
-  const store = useStore();
-  const [v, setV] = useState(EMPTY);
-  const set = (c) => setV((x) => ({ ...x, ...c }));
-  const twin = similarTo(v.name, store.hyps);
-  const close = () => { setV(EMPTY); onClose(); };
-  const submit = () => {
-    const id = store.addHypothesis({ name: v.name.trim(), days: Number(v.days), requests: v.requests == null || v.requests === '' ? null : Number(v.requests), value: v.value, confidence: v.confidence });
-    setV(EMPTY);
-    onAdded(id, v.name.trim(), v.value == null || v.confidence == null);
-  };
-  return (
-    <Dialog open={open} onOpenChange={(o) => !o && close()} title="Новая гипотеза" primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
-      <Form id="vd-add" onSubmit={submit}>
-        <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
-        <FormRow>
-          <NumberInput label="Срок, дней" min={0.5} step={0.5} value={v.days} onValueChange={(n) => set({ days: n === '' ? '' : n })} validate={(n) => (Number(n) > 0 ? null : 'Нужен срок больше нуля')} data-test-id="add-days" />
-          <NumberInput label="Запросов за месяц" min={0} step={1} value={v.requests} onValueChange={(n) => set({ requests: n })} data-test-id="add-requests" />
-        </FormRow>
-        <LevelChips title="Ценность для пользователя" level={v.value} onLevel={(n) => set({ value: n })} data-test-id="add-value" />
-        <LevelChips title="Уверенность" level={v.confidence == null ? null : confidenceLevel(v.confidence)} onLevel={(n) => set({ confidence: n == null ? null : n * 20 })} data-test-id="add-confidence" />
-      </Form>
-    </Dialog>
-  );
-}
-
 export function Overview() {
   const store = useStore();
   const [view, setView] = useState('list');
@@ -135,7 +104,7 @@ export function Overview() {
       </header>
       <PlanBar />
       {view === 'list' ? <HypothesisTable /> : <Card variant="surface" padding={4}><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></Card>}
-      <AddDialog open={adding} onClose={() => setAdding(false)} onAdded={added} />
+      {adding && <AddDialog onClose={() => setAdding(false)} onAdded={added} />}
     </div>
   );
 }

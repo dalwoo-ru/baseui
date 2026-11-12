@@ -9,6 +9,16 @@
     "lookAt": "Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)",
     "flows": [
       {
+        "name": "Collect the requests",
+        "job": "see what people ask for, from several places, sorted by topic with a title for each, and turn a suggestion into a hypothesis or add it to one the team has",
+        "files": [
+          "example/requests.jsx",
+          "example/add-dialog.jsx",
+          "example/core.js",
+          "example/data.js"
+        ]
+      },
+      {
         "name": "Compare hypotheses",
         "job": "see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value",
         "files": [
@@ -54,6 +64,7 @@
     "page": "example/index.html",
     "routes": [
       "#/",
+      "#/requests",
       "#/decide",
       "#/log"
     ]

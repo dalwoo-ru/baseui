@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useCallback } from '../../../src/react.js';
 import { useStored } from './util.js';
-import { HYPOTHESES, PAST_DECISION } from './data.js';
-import { DEFAULTS, scoreAll, bestPlan, stability, rank, totals, snapshotOf } from './core.js';
+import { HYPOTHESES, PAST_DECISION, REQUESTS } from './data.js';
+import { DEFAULTS, scoreAll, bestPlan, stability, rank, totals, snapshotOf, suggestions } from './core.js';
 
 const Ctx = createContext(null);
 export const useStore = () => useContext(Ctx);
@@ -12,6 +12,8 @@ const initial = () => ({
   removed: [],        // the ids of the hypotheses taken off the list
   plan: [],           // the ids that are in the plan of the week
   compare: [],        // the ids that are put side by side
+  sortedIds: [],      // the new requests the AI has sorted
+  linked: {},         // request id -> the id of the hypothesis it was attached to
   capacity: DEFAULTS.capacity,
   demandWeight: DEFAULTS.demandWeight,
   decisions: [PAST_DECISION],
@@ -33,6 +35,9 @@ export function StoreProvider({ children }) {
       ...state, hyps, weights, scores, plan,
       compare: state.compare.filter((id) => hyps.some((h) => h.id === id)),
       best,
+      requests: REQUESTS.map((r) => ({ ...r, sorted: !r.fresh || state.sortedIds.includes(r.id), hypothesis: state.linked[r.id] || null })),
+      suggestions: suggestions(REQUESTS, (r) => !r.fresh || state.sortedIds.includes(r.id), state.linked),
+      linkedTo: (id) => REQUESTS.filter((r) => state.linked[r.id] === id),
       stability: stability(hyps, weights, state.capacity, best.ids),
       planStability: stability(hyps, weights, state.capacity, plan),
       planTotals: totals(plan, hyps, scores),
@@ -40,6 +45,15 @@ export function StoreProvider({ children }) {
       order: (sort) => rank(hyps, scores, sort),
       snapshot: () => snapshotOf(hyps, scores),
 
+      sortNew: () => patch((s) => ({ sortedIds: REQUESTS.filter((r) => r.fresh).map((r) => r.id) })),
+      /** Attach requests to a hypothesis; with `count` the number of its requests grows by them. */
+      attachRequests: (ids, hypothesisId, { count = false } = {}) => patch((s) => {
+        const linked = { ...s.linked, ...Object.fromEntries(ids.map((id) => [id, hypothesisId])) };
+        if (!count) return { linked };
+        const base = [...HYPOTHESES, ...s.custom].find((h) => h.id === hypothesisId);
+        const now = { ...(base || {}), ...(s.edits[hypothesisId] || {}) };
+        return { linked, edits: { ...s.edits, [hypothesisId]: { ...(s.edits[hypothesisId] || {}), requests: (now.requests ?? 0) + ids.length } } };
+      }),
       togglePlan: (id) => patch((s) => ({ plan: s.plan.includes(id) ? s.plan.filter((x) => x !== id) : [...s.plan, id] })),
       setPlan: (ids) => patch(() => ({ plan: ids })),
       toggleCompare: (id) => patch((s) => ({ compare: s.compare.includes(id) ? s.compare.filter((x) => x !== id) : s.compare.length >= 4 ? s.compare : [...s.compare, id] })),

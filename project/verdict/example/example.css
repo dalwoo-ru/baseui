@@ -196,3 +196,6 @@
   /* lint-ok raw-size: the room under the page for the pinned tray */
   .vd-main { padding-bottom: 148px; }
 }
+
+.vd-quotes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bui-rel-group); }
+.vd-quotes li { display: flex; flex-direction: column; gap: var(--bui-spacing-1); padding-inline-start: var(--bui-spacing-4); border-inline-start: 3px solid var(--bui-extensions-border-accent); }

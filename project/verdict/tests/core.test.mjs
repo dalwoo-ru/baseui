@@ -1,7 +1,7 @@
 // The model of the decision (example/core.js): the score, the best plan, its stability, the reasons and the record.
 import { describe, expect, test } from 'vitest';
-import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS, valueName, confidenceName, isUnrated, similarTo } from '../example/core.js';
-import { HYPOTHESES, PAST_DECISION } from '../example/data.js';
+import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions } from '../example/core.js';
+import { HYPOTHESES, PAST_DECISION, REQUESTS } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
 const ids = (plan) => [...plan.ids].sort();
@@ -118,5 +118,25 @@ describe('a hypothesis that is not rated yet', () => {
     expect(similarTo('PDF-экспорт документа', HYPOTHESES)?.id).toBe('pdf');
     expect(similarTo('Экспорт в Word', HYPOTHESES)?.id).toBe('pdf');
     expect(similarTo('Тёмная тема', HYPOTHESES)).toBe(null);
+  });
+});
+
+describe('the requests and their suggestions', () => {
+  test('a request goes to its topic, a thank-you to none', () => {
+    expect(categorize(REQUESTS[0].text).topic.id).toBe('autosave');
+    expect(categorize('Хочу импортировать документы из Word').topic.id).toBe('import');
+    expect(categorize('Спасибо, всё работает хорошо').topic.id).toBe('other');
+  });
+  test('the new requests wait until they are sorted, and the attached ones are not suggested again', () => {
+    const before = suggestions(REQUESTS, (r) => !r.fresh, {});
+    expect(before.map((s) => s.topic.id)).not.toContain('notifications');
+    const after = suggestions(REQUESTS, () => true, {});
+    expect(after.find((s) => s.topic.id === 'notifications').requests).toHaveLength(3);
+    const done = suggestions(REQUESTS, () => true, Object.fromEntries(after[0].requests.map((r) => [r.id, 'x'])));
+    expect(done.map((s) => s.topic.id)).not.toContain(after[0].topic.id);
+  });
+  test('every hypothesis topic points at a hypothesis of the example', () => {
+    const ids = HYPOTHESES.map((h) => h.id);
+    for (const s of suggestions(REQUESTS, () => true, {})) if (s.topic.hypothesis) expect(ids).toContain(s.topic.hypothesis);
   });
 });
