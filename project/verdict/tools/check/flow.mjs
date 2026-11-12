@@ -123,8 +123,15 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   ok((await T('group-other').count()) === 1, `${name}: a request taken back is new again`);
   await page.goto(`${base}#/h/autosave`);
   await page.waitForSelector('[role=dialog]');
-  ok((await page.getByLabel('Запросов за месяц').inputValue()).includes('47'), `${name}: the requests of the hypothesis grew by the suggestion`);
+  ok(/Запросов за месяц\s*47/.test((await page.locator('[role=dialog]').first().innerText()).replace(/\n+/g, ' ')), `${name}: the requests of the hypothesis grew by the suggestion`);
   ok(/Запросы из раздела/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the hypothesis lists the requests attached to it`);
+  // editing is its own flow: the card is read-only, the button opens the dialog
+  ok((await T('drawer-edit').count()) === 1 && (await page.locator('[role=dialog] input:not([type=hidden])').count()) === 0, `${name}: the card of a hypothesis is read-only`);
+  await T('drawer-edit').click();
+  await T('add-name').fill('Автосохранение v2');
+  await T('edit-save').click();
+  await page.waitForTimeout(600);
+  ok(/Автосохранение v2/.test(await page.locator('[role=dialog]').first().innerText()), `${name}: the edit dialog saves the changes`);
   await page.goto(`${base}#/`);
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();

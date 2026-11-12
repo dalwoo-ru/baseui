@@ -1,21 +1,14 @@
 import { useState } from '../../../src/react.js';
 import { Drawer } from '../../../src/components/Drawer.jsx';
-import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Button } from '../../../src/components/Button.jsx';
-import { TextInput } from '../../../src/components/TextInput.jsx';
-import { NumberInput } from '../../../src/components/NumberInput.jsx';
-import { FormRow } from '../../../src/components/Form.jsx';
-import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
-import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { DEFAULTS, confidenceLevel, confidenceName, days, num, dateRu } from './core.js';
-import { LevelChips } from './level-chips.jsx';
+import { DEFAULTS, confidenceName, valueName, days, num, dateRu } from './core.js';
 import { agoText } from './requests.jsx';
-import { HYPOTHESES } from './data.js';
+import { EditDialog } from './edit-dialog.jsx';
 
 const Part = ({ title, children }) => (
   <section className="vd-part">
@@ -24,12 +17,19 @@ const Part = ({ title, children }) => (
   </section>
 );
 
-/** One hypothesis in full: the facts, the assumptions with their reasons (and the sliders to disagree with them), and how the benefit is made. */
+/** One value with what it rests on. */
+const Fact = ({ label, value, why }) => (
+  <div className="vd-fact">
+    <dt>{label}</dt>
+    <dd><b>{value}</b>{why ? <span className="vd-note">{why}</span> : null}</dd>
+  </div>
+);
+
+/** One hypothesis to read: the facts, the assessments with their reasons, how the benefit is made, the requests attached to it. Editing is the dialog of the button "Редактировать". */
 export function HypothesisDrawer({ id }) {
   const store = useStore();
-  const { toast } = useToast();
   const mobile = useMedia('(max-width: 767px)');
-  const [removing, setRemoving] = useState(false);
+  const [editing, setEditing] = useState(false);
   const h = store.byId(id);
   const close = () => go('/');
   if (!h) {
@@ -40,10 +40,9 @@ export function HypothesisDrawer({ id }) {
     );
   }
   const s = store.scores[h.id];
-  const base = HYPOTHESES.find((x) => x.id === h.id);
-  const changed = base && (base.value !== h.value || base.confidence !== h.confidence);
   const inPlan = store.plan.includes(h.id);
   const w = DEFAULTS.demandWeight / 100;
+  const linked = store.linkedTo(h.id);
   return (
     <Drawer
       open
@@ -52,38 +51,22 @@ export function HypothesisDrawer({ id }) {
       title={h.name}
       subtitle={`${h.by && store.authorOf(h.by) ? `Добавил ${store.authorOf(h.by).name}` : h.kind}${h.at ? `, ${dateRu(h.at)}` : ''}`}
       primaryAction={<Button variant={inPlan ? 'secondary' : 'primary'} label={inPlan ? 'Убрать из плана' : 'В план'} icon={<Icon name={inPlan ? 'Minus' : 'Plus'} size={20} />} onClick={() => store.togglePlan(h.id)} data-test-id="drawer-plan" />}
+      secondaryAction={<Button variant="secondary" label="Редактировать" icon={<Icon name="Edit01" size={20} />} onClick={() => setEditing(true)} data-test-id="drawer-edit" />}
     >
       <Stack relation="group">
         {h.what && <p className="vd-text">{h.what}</p>}
-        <Part title="Что известно">
-          <Stack relation="related">
-            <TextInput label="Название" value={h.name} onChange={(e) => store.setAssumption(h.id, { name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} />
-            <FormRow>
-              <NumberInput label="Сложность, дней разработки" min={0.5} step={0.5} value={h.days} onValueChange={(n) => Number(n) > 0 && store.setAssumption(h.id, { days: n })} />
-              <NumberInput label="Запросов за месяц" min={0} step={1} value={h.requests} onValueChange={(n) => store.setAssumption(h.id, { requests: n === '' ? null : n })} />
-            </FormRow>
-          </Stack>
-          <TextAreaInput label="Почему такая сложность, по желанию" minRows={2} value={h.daysWhy || ''} onChange={(e) => store.setAssumption(h.id, { daysWhy: e.target.value })} />
-          {h.requests == null && <p className="vd-note">Нет данных о запросах: спрос считается нулевым</p>}
-          {h.evidence && <p className="vd-note">{h.evidence}</p>}
+        <Part title="Оценки">
+          <dl className="vd-facts vd-facts--rows">
+            <Fact label="Ценность для пользователя" value={valueName(h.value)} why={h.why} />
+            <Fact label="Уверенность" value={confidenceName(h.confidence)} why={h.sure} />
+            <Fact label="Сложность" value={days(h.days)} why={h.daysWhy} />
+            <Fact label="Запросов за месяц" value={h.requests == null ? 'Нет данных' : h.requests} why={h.evidence} />
+          </dl>
         </Part>
-        <Part title="Допущения команды">
-          <Stack relation="related">
-            <Stack relation="tight">
-              <LevelChips title="Ценность для пользователя" level={h.value} onLevel={(n) => store.setAssumption(h.id, { value: n })} data-test-id="drawer-value" />
-              <TextAreaInput label="Почему такая ценность, по желанию" minRows={2} value={h.why || ''} onChange={(e) => store.setAssumption(h.id, { why: e.target.value })} />
-            </Stack>
-            <Stack relation="tight">
-              <LevelChips title="Уверенность" level={h.confidence == null ? null : confidenceLevel(h.confidence)} onLevel={(n) => store.setAssumption(h.id, { confidence: n == null ? null : n * 25 })} data-test-id="drawer-confidence" />
-              <TextAreaInput label="Почему такая уверенность, по желанию" minRows={2} value={h.sure || ''} onChange={(e) => store.setAssumption(h.id, { sure: e.target.value })} />
-            </Stack>
-          </Stack>
-          {changed && <Button variant="ghost" size="sm" label="Вернуть исходные допущения" onClick={() => store.resetAssumptions(h.id)} />}
-        </Part>
-        {store.linkedTo(h.id).length > 0 && (
+        {linked.length > 0 && (
           <Part title="Запросы из раздела">
             <ul className="vd-quotes">
-              {store.linkedTo(h.id).map((r) => <li key={r.id}><p className="vd-text" data-user-content>{r.text}</p><span className="vd-dim">{r.source} · {agoText(r.ago)}</span></li>)}
+              {linked.map((r) => <li key={r.id}><p className="vd-text" data-user-content>{r.text}</p><span className="vd-dim">{r.source} · {agoText(r.ago)}</span></li>)}
             </ul>
           </Part>
         )}
@@ -97,9 +80,8 @@ export function HypothesisDrawer({ id }) {
           </ul>
         </Part>
         {h.risk && <Part title="Главный риск"><p className="vd-text">{h.risk}</p></Part>}
-        <Button variant="ghost" size="sm" label="Убрать гипотезу из списка" icon={<Icon name="Trash01" size={20} />} onClick={() => setRemoving(true)} />
       </Stack>
-      <AlertDialog open={removing} onOpenChange={setRemoving} title="Убрать гипотезу?" description={`«${h.name}» исчезнет из списка и плана`} confirmLabel="Убрать" cancelLabel="Отмена" destructive onConfirm={() => { store.removeHypothesis(h.id); setRemoving(false); toast({ message: `Убрано: ${h.name}` }); close(); }} />
+      {editing && <EditDialog h={h} onClose={() => setEditing(false)} onRemoved={close} />}
     </Drawer>
   );
 }

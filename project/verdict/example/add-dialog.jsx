@@ -12,9 +12,9 @@ import { LevelChips } from './level-chips.jsx';
 export const EMPTY = { name: '', days: 2, requests: '', value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
 /** The fields of a new hypothesis: the name (filled from the requests when it comes from them), the value, the confidence and the complexity, each with a reason if the team wants to give one. */
-export function NewHypothesisFields({ v, set }) {
+export function NewHypothesisFields({ v, set, selfId }) {
   const store = useStore();
-  const twin = similarTo(v.name, store.hyps);
+  const twin = similarTo(v.name, store.hyps.filter((h) => h.id !== selfId));
   return (
     <>
       <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
