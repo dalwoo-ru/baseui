@@ -38,7 +38,6 @@ export function HypothesisDrawer({ id }) {
   const base = HYPOTHESES.find((x) => x.id === h.id);
   const changed = base && (base.value !== h.value || base.confidence !== h.confidence);
   const inPlan = store.plan.includes(h.id);
-  const comparing = store.compare.includes(h.id);
   const w = store.demandWeight / 100;
   return (
     <Drawer
@@ -48,7 +47,6 @@ export function HypothesisDrawer({ id }) {
       title={h.name}
       subtitle={`${h.kind} · ${h.requests} запросов · ${days(h.days)}`}
       primaryAction={<Button variant={inPlan ? 'secondary' : 'primary'} label={inPlan ? 'Убрать из плана' : 'В план'} icon={<Icon name={inPlan ? 'Minus' : 'Plus'} size={20} />} onClick={() => store.togglePlan(h.id)} data-test-id="drawer-plan" />}
-      secondaryAction={<Button variant="secondary" label={comparing ? 'Убрать из сравнения' : 'Добавить к сравнению'} onClick={() => store.toggleCompare(h.id)} />}
     >
       <Stack relation="group">
         {h.what && <p className="vd-text">{h.what}</p>}

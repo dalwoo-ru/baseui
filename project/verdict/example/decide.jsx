@@ -1,6 +1,7 @@
 import { useState } from '../../../src/react.js';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { Card } from '../../../src/components/Card.jsx';
+import { Accordion } from '../../../src/components/Accordion.jsx';
 import { Banner } from '../../../src/components/Banner.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Token } from '../../../src/components/Token.jsx';
@@ -46,14 +47,13 @@ function DecideForm() {
   const [rejected, setRejected] = useState(() => Object.fromEntries(rest.map((h) => [h.id, reasonNotChosen(h, plan, store.hyps, store.scores, store.capacity)])));
   const [metric, setMetric] = useState('');
   const [review, setReview] = useState(() => inDays(14));
-  const [risks, setRisks] = useState(() => chosen.filter((h) => h.risk).map((h) => `${h.name}: ${h.risk}.`).join('\n'));
   const over = store.planTotals.days > store.capacity + 1e-9;
   const append = (text) => setRationale((r) => (r.includes(text) ? r : `${r}${r && !/\s$/.test(r) ? ' ' : ''}${text}`));
   const submit = () => {
     if (over) { toast({ message: 'План не помещается в ресурс: уберите гипотезу или увеличьте ресурс', status: 'error' }); return; }
     const record = store.commitDecision({
       title: title.trim() || titleOf(plan, store.hyps), plan: [...plan], capacity: store.capacity, days: store.planTotals.days, benefit: round(store.planTotals.benefit, 1),
-      rationale: rationale.trim(), rejected, metric: metric.trim(), review, risks: risks.trim(), snapshot: store.snapshot(), weights: store.weights, stability: round(store.planStability.share, 2),
+      rationale: rationale.trim(), rejected, metric: metric.trim(), review, risks: chosen.filter((h) => h.risk).map((h) => `${h.name}: ${h.risk}.`).join('\n'), snapshot: store.snapshot(), weights: store.weights, stability: round(store.planStability.share, 2),
     });
     toast({ message: 'Решение зафиксировано', status: 'success' });
     go(`/log/${record.id}`);
@@ -70,17 +70,15 @@ function DecideForm() {
         </div>
       </FormSection>
       {rest.length > 0 && (
-        <FormSection title="Почему не остальное">
-          <p className="vd-note">Подставили причину по цифрам: измените её на то, что действительно думает команда</p>
-          {rest.map((h) => <TextAreaInput key={h.id} label={h.name} minRows={2} value={rejected[h.id] ?? ''} onChange={(e) => setRejected((r) => ({ ...r, [h.id]: e.target.value }))} />)}
-        </FormSection>
+        <Accordion title="Почему не остальное: подставили по цифрам" headingLevel={3}>
+          <Stack relation="related">
+            {rest.map((h) => <TextAreaInput key={h.id} label={h.name} minRows={2} value={rejected[h.id] ?? ''} onChange={(e) => setRejected((r) => ({ ...r, [h.id]: e.target.value }))} />)}
+          </Stack>
+        </Accordion>
       )}
       <FormSection title="Как поймём, что сработало">
         <TextInput label="Метрика или признак успеха" value={metric} onChange={(e) => setMetric(e.target.value)} validate={(v) => (v.trim() ? null : 'Без метрики решение нельзя будет проверить')} caption="Например: доля сессий, где человек потерял текст, упала вдвое" data-test-id="metric" />
         <DateInput label="Когда проверим" locale="ru-RU" weekStartsOn={1} value={review} onValueChange={setReview} min={iso(new Date())} validate={(v) => (v ? null : 'Назначьте дату, когда вернётесь к решению')} />
-      </FormSection>
-      <FormSection title="Риски и допущения">
-        <TextAreaInput label="Что может пойти не так" minRows={3} value={risks} onChange={(e) => setRisks(e.target.value)} />
       </FormSection>
       <Stack relation="tight">
         <Button variant="primary" size="lg" type="submit" label="Зафиксировать решение" icon={<Icon name="Flag01" size={20} />} data-test-id="commit" />

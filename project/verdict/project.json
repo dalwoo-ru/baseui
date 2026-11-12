@@ -6,21 +6,20 @@
     "about": "a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons",
     "people": "product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not",
     "business": "a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to",
-    "lookAt": "tools for prioritization and product discovery (ICE and RICE scoring, opportunity trees, decision logs and ADRs)",
+    "lookAt": "Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)",
     "flows": [
       {
         "name": "Compare hypotheses",
-        "job": "see the ideas side by side with their cost, demand and the assumptions behind the value, and compare a few of them in detail",
+        "job": "see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value",
         "files": [
           "example/core.js",
           "example/overview.jsx",
-          "example/hypothesis.jsx",
-          "example/compare.jsx"
+          "example/hypothesis.jsx"
         ]
       },
       {
         "name": "Choose for the week",
-        "job": "fit the ideas into the capacity of the week and see which set gives the most, and how sure that is",
+        "job": "see which set of ideas gives the most within the capacity of the week, and take it into the plan",
         "files": [
           "example/core.js",
           "example/overview.jsx",
@@ -55,7 +54,6 @@
     "page": "example/index.html",
     "routes": [
       "#/",
-      "#/compare",
       "#/decide",
       "#/log"
     ]

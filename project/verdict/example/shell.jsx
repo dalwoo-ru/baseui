@@ -11,7 +11,6 @@ import { days } from './core.js';
 
 const NAV = [
   { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
-  { path: '/compare', label: 'Сравнение', match: (p) => p === '/compare' },
   { path: '/decide', label: 'Решение', match: (p) => p === '/decide' },
   { path: '/log', label: 'Журнал', match: (p) => p.startsWith('/log') },
 ];
@@ -24,13 +23,13 @@ function Mark() {
   );
 }
 
-/** The top bar: the name, the four places of the product, and the settings of the example. */
+/** The top bar: the name, the places of the product, and the settings of the example. */
 export function Header({ path }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
   const { toast } = useToast();
   const [reset, setReset] = useState(false);
-  const counts = { '/compare': store.compare.length, '/log': store.decisions.length };
+  const counts = { '/log': store.decisions.length };
   return (
     <header className="vd-top">
       <div className="vd-wrap vd-top__in">

@@ -5,10 +5,10 @@
 - **What:** a service that helps a small team decide which hypotheses to test first: it compares ideas by expected benefit and cost, fits them into the capacity of the week and keeps the decision with its reasons
 - **Who:** product teams of a few people who collect ideas in chats, tables and documents; they fear that the loudest request wins, and that nobody will remember why one idea was taken and another was not
 - **Business:** a team that decides faster and can explain a decision keeps using the product; the log of decisions is what a team returns to
-- **Look at:** tools for prioritization and product discovery (ICE and RICE scoring, opportunity trees, decision logs and ADRs)
+- **Look at:** Jira Product Discovery (a ranked list with a score and a matrix of two fields), Productboard and ICE scoring (one simple score, the formula out of sight), Canny and decision logs (a vote is one signal; keep the reasoning beside the number)
 - **Flows:**
-  - Compare hypotheses: see the ideas side by side with their cost, demand and the assumptions behind the value, and compare a few of them in detail (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`, `example/compare.jsx`)
-  - Choose for the week: fit the ideas into the capacity of the week and see which set gives the most, and how sure that is (`example/core.js`, `example/overview.jsx`, `example/store.jsx`)
+  - Compare hypotheses: see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`)
+  - Choose for the week: see which set of ideas gives the most within the capacity of the week, and take it into the plan (`example/core.js`, `example/overview.jsx`, `example/store.jsx`)
   - Record the decision: write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due (`example/decide.jsx`, `example/log.jsx`, `example/core.js`)
 
 ## Working in the project

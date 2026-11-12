@@ -3,7 +3,6 @@ components/bubblechart.js
 components/capacitybar.js
 components/meters.js
 example/app.js
-example/compare.js
 example/decide.js
 example/hypothesis.js
 example/log.js
