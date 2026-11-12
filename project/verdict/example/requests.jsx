@@ -169,7 +169,7 @@ export function Requests() {
         <SegmentedControl label="Какие" showLabel={false} size="sm" value={scope} onValueChange={setScope} showCounter options={[{ value: 'all', label: 'Все', counter: store.requests.length }, { value: 'new', label: 'Новые', counter: newCount }]} />
       </>
     ),
-    end: <Button variant="secondary" size="sm" label={`Источники (${store.sources.filter((x) => x.on).length})`} icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />,
+    end: <Button variant="secondary" size="sm" label="Источники" icon={<Icon name="Link01" size={20} />} onClick={() => setSources(true)} data-test-id="sources-open" />,
   };
   return (
     <div className="vd-wrap vd-page vd-page--fill">

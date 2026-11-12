@@ -10,8 +10,8 @@ const unit = (n) => {
   return `${dayText(r)} ${word}`;
 };
 
-/** `items`: the ideas of the plan, { id, name, days }. `capacity`: days. Parts are named by `labelOf` (a hint on the part, and the text of the legend). */
-export function CapacityBar({ capacity, items, size = 'md', className, ...rest }) {
+/** `items`: the ideas of the plan, { id, name, days }. `capacity`: days. `renderUsed(text)` draws the text "used of capacity" (a page can make it a control). */
+export function CapacityBar({ capacity, items, size = 'md', renderUsed, className, ...rest }) {
   const used = items.reduce((n, i) => n + i.days, 0);
   const over = used > capacity + 1e-9;
   const total = Math.max(capacity, used);
@@ -26,7 +26,7 @@ export function CapacityBar({ capacity, items, size = 'md', className, ...rest }
         {!over && capacity - used > 1e-9 && <span className="vd-cap__free" style={{ flexGrow: (capacity - used) / total }} />}
       </div>
       <div className="vd-cap__scale">
-        <span>{dayText(used)} из {unit(capacity)}</span>
+        {renderUsed ? renderUsed(`${dayText(used)} из ${unit(capacity)}`) : <span>{dayText(used)} из {unit(capacity)}</span>}
         <span className="vd-cap__left">{over ? `Не хватает ${unit(used - capacity)}` : capacity - used > 1e-9 ? `Свободно ${unit(capacity - used)}` : 'Ресурс занят полностью'}</span>
       </div>
     </div>

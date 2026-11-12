@@ -193,8 +193,8 @@ body { margin: 0; }
 }
 
 .vd-inbox { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; flex: 1; min-height: 0; }
-.vd-inbox__list { padding: 0 var(--bui-spacing-6) var(--bui-spacing-6); }
-.vd-inbox__detail { padding: 0 var(--bui-spacing-6) var(--bui-spacing-6) 0; min-width: 0; }
+.vd-inbox__list { padding: var(--bui-spacing-6); }
+.vd-inbox__detail { padding: var(--bui-spacing-6) var(--bui-spacing-6) var(--bui-spacing-6) 0; min-width: 0; }
 .vd-topic { display: flex; flex-direction: column; gap: var(--bui-rel-group); min-width: 0; }
 .vd-topic__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; }
 .vd-topic__title { display: flex; flex-direction: column; gap: var(--bui-spacing-1); min-width: 0; }
@@ -216,14 +216,13 @@ body { margin: 0; }
 
 /* the white islands */
 .vd-island { background: var(--vd-island); border-radius: var(--bui-radius-3xl); }
-.vd-panel { overflow: hidden; }
-.vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; padding: var(--bui-spacing-6); }
+.vd-panel { display: flex; flex-direction: column; gap: var(--bui-spacing-4); }
+.vd-panel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); flex-wrap: wrap; padding: var(--bui-spacing-4); }
 .vd-panel__group { display: flex; align-items: center; gap: var(--bui-spacing-3); flex-wrap: wrap; }
 .vd-pad { padding: var(--bui-spacing-6); }
-.vd-panel__body { min-width: 0; padding: var(--bui-spacing-6); }
-.vd-panel__bar + .vd-panel__body { padding-top: 0; }
+.vd-panel__body { min-width: 0; padding: var(--bui-spacing-6); overflow: hidden; }
 .vd-panel__body--flush { padding: 0; }
-/* the table runs between the edges of the controls: its first and last cells have no room of their own */
+/* a table runs between the edges of the content of its island: its first and last cells have no room of their own */
 .vd-panel__body tr > :first-child { padding-inline-start: 0; }
 .vd-panel__body tr > :last-child { padding-inline-end: 0; }
 .vd-req-act { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
@@ -246,4 +245,4 @@ body { margin: 0; }
 .vd-fact { display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
 .vd-fact dt { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); }
 .vd-fact dd { margin: 0; display: flex; flex-direction: column; gap: var(--bui-spacing-1); }
-.vd-logo { display: block; height: 20px; width: auto; }
+.vd-logo { display: block; height: 24px; width: auto; }

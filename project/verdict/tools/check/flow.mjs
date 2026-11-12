@@ -44,8 +44,8 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await T('sources-open').click();
   await page.getByRole('switch', { name: 'Опрос' }).click();
   await page.waitForTimeout(300);
+  ok((await page.getByRole('switch', { name: 'Опрос' }).getAttribute('aria-checked')) === 'false', `${name}: the owner turns a source off`);
   await page.keyboard.press('Escape');
-  ok(await T('sources-open').innerText().then((t) => t.includes('(4)')), `${name}: the owner turns a source off`);
   await page.goto(`${base}#/activity`);
   ok(await page.locator('[data-test-id=activity] tbody tr', { hasText: 'Выключил источник' }).count() === 1, `${name}: the actions of people are written down`);
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
@@ -136,6 +136,15 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();
   await page.waitForSelector('[data-test-id=take-best]');
+
+  // 1d. the period: the label of the plan opens the days, with quick choices of the period
+  await page.goto(`${base}#/`);
+  await T('period').click();
+  await page.getByText('Спринт', { exact: true }).click();
+  await page.waitForTimeout(200);
+  ok((await T('period-total').inputValue()).includes('10'), `${name}: a quick choice sets the days of the period`);
+  await page.getByText('Неделя', { exact: true }).click();
+  await page.keyboard.press('Escape');
 
   // 2. choose for the week
   await page.goto(`${base}#/`);

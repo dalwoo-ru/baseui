@@ -16,6 +16,7 @@ const initial = () => ({
   dismissed: {},      // request id -> true: the team skipped it
   counted: {},        // request id -> true: it was added to the number of requests of its hypothesis
   linked: { r10: 'history', r11: 'history', r13: 'templates', r14: 'templates', r15: 'templates' },   // a few requests are attached to hypotheses from the start         // request id -> the id of the hypothesis it was attached to
+  total: DEFAULTS.capacity,   // the days of the period (a week, a sprint, a month, a quarter); the capacity is the free days in it
   capacity: DEFAULTS.capacity,
   session: 'anna',    // who is signed in; null when nobody is
   sources: [{ name: 'Чат поддержки', kind: 'Чат', on: true }, { name: 'Почта', kind: 'Почта', on: true }, { name: 'Интервью', kind: 'Другое', on: true }, { name: 'Отзыв в сторе', kind: 'Другое', on: true }, { name: 'Опрос', kind: 'Опрос', on: true }],
@@ -99,7 +100,8 @@ export function StoreProvider({ children }) {
       setCompare: (ids) => patch(() => ({ compare: ids })),
       setAssumption: (id, change) => patchLog(`Изменил «${nameOf(state, id)}»`, (s) => ({ edits: { ...s.edits, [id]: { ...(s.edits[id] || {}), ...change } } })),
       resetAssumptions: (id) => patch((s) => { const edits = { ...s.edits }; delete edits[id]; return { edits }; }),
-      setCapacity: (capacity) => patch(() => ({ capacity: Math.max(0.5, Math.min(30, Number(capacity) || DEFAULTS.capacity)) })),
+      setCapacity: (capacity) => patch((s) => ({ capacity: Math.max(0.5, Math.min(s.total, Number(capacity) || DEFAULTS.capacity)) })),
+      setTotal: (total) => patch((s) => { const t = Math.max(1, Math.min(365, Number(total) || s.total)); return { total: t, capacity: Math.min(s.capacity, t) }; }),
       addHypothesis: (h) => {
         const id = `c${Date.now().toString(36)}`;
         patchLog(`Добавил гипотезу «${h.name}»`, (s) => ({ custom: [...s.custom, { id, by: s.session, at: new Date().toISOString().slice(0, 10), kind: 'Своя', what: '', evidence: '', why: '', sure: '', daysWhy: '', risk: '', ...h }] }));
