@@ -16,7 +16,8 @@ import { useStore } from './store.jsx';
 const NAV = [
   { path: '/requests', label: 'Запросы', match: (p) => p.startsWith('/requests') },
   { path: '/', label: 'Гипотезы', match: (p) => p === '/' || p.startsWith('/h/') },
-  { path: '/decisions', label: 'Решения', match: (p) => p.startsWith('/decisions') || p === '/decide' },
+  { path: '/plan', label: 'Планирование', match: (p) => p === '/plan' || p === '/decide' },
+  { path: '/decisions', label: 'Решения', match: (p) => p.startsWith('/decisions') },
 ];
 
 /** The top bar: the name, the places of the product, and the settings of the example. */

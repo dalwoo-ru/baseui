@@ -35,7 +35,8 @@
         "files": [
           "example/core.js",
           "example/overview.jsx",
-          "example/hypothesis.jsx"
+          "example/hypothesis.jsx",
+          "example/edit-dialog.jsx"
         ]
       },
       {
@@ -43,7 +44,7 @@
         "job": "see which set of ideas gives the most within the capacity of the week, and take it into the plan",
         "files": [
           "example/core.js",
-          "example/overview.jsx",
+          "example/plan.jsx",
           "example/store.jsx"
         ]
       },
@@ -76,6 +77,7 @@
     "routes": [
       "#/",
       "#/requests",
+      "#/plan",
       "#/decide",
       "#/decisions"
     ]

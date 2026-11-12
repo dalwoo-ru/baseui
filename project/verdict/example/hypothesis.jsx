@@ -31,7 +31,8 @@ export function HypothesisDrawer({ id }) {
   const mobile = useMedia('(max-width: 767px)');
   const [editing, setEditing] = useState(false);
   const h = store.byId(id);
-  const close = () => go('/');
+  // back to the page the card was opened from (the list, the planning, the requests); a card opened by its link goes to the list
+  const close = () => (history.length > 1 ? history.back() : go('/'));
   if (!h) {
     return (
       <Drawer open onOpenChange={(o) => !o && close()} side={mobile ? 'bottom' : 'right'} title="Гипотеза не найдена">

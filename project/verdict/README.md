@@ -27,7 +27,7 @@ With the data of the task (3 days) the advice is *Export to PDF* and *Contextual
 
 ## Places
 
-- **Example** (`example/`): `#/` the hypotheses (a table or a map, the plan bar with the capacity, the best set and the parameters), `#/h/:id` one hypothesis in a drawer, `#/requests[/:topic]` the requests and their suggestions (the first tab, the home), `#/decide`, `#/decisions[/:id]` the decisions as a table. 
+- **Example** (`example/`): `#/` the hypotheses (a table or a map), `#/plan` the planning (the free days of the period, the hypotheses to take, the best set), `#/h/:id` one hypothesis in a drawer, `#/requests[/:topic]` the requests and their suggestions (the first tab, the home), `#/decide`, `#/decisions[/:id]` the decisions as a table. 
 - **Showcase** (`index.html`, `showcase/`): the colors and the components of the project.
 - **Theme** (`verdict.css`): a green accent on the light and the dark theme of baseui.
 - **Components** (`components/`): `CapacityBar`, `BubbleChart`, `Dots` and `ShareBar`; they depend on baseui only. Entry: `baseui-kit/project/verdict`.

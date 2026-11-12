@@ -60,7 +60,7 @@ function DecideForm() {
       </FormSection>
       <Stack relation="tight">
         <Button variant="primary" size="lg" type="submit" label="Зафиксировать решение" icon={<Icon name="Flag01" size={20} />} data-test-id="commit" />
-        <Button variant="ghost" size="lg" label="Вернуться к гипотезам" onClick={() => go('/')} />
+        <Button variant="ghost" size="lg" label="К планированию" onClick={() => go('/plan')} />
       </Stack>
     </Form>
   );
@@ -72,7 +72,7 @@ export function Decide() {
     return (
       <div className="vd-wrap vd-page">
         <Status status="neutral" icon={<Icon name="Flag01" size={28} />} title="План недели пуст" actionLabel="Лучший набор" onAction={() => store.setPlan(store.best.ids)} />
-        <p className="vd-center"><Button variant="ghost" label="К списку гипотез" onClick={() => go('/')} /></p>
+        <p className="vd-center"><Button variant="ghost" label="К планированию" onClick={() => go('/plan')} /></p>
       </div>
     );
   }

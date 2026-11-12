@@ -5,6 +5,7 @@ import { StoreProvider, useStore } from './store.jsx';
 import { useRoute } from './util.js';
 import { Header, useShellEffects } from './shell.jsx';
 import { Overview } from './overview.jsx';
+import { Planning } from './plan.jsx';
 import { HypothesisDrawer } from './hypothesis.jsx';
 import { Decide } from './decide.jsx';
 import { Decisions } from './decisions.jsx';
@@ -24,7 +25,7 @@ function App() {
     <div className="vd">
       <Header path={path} />
       <main>
-        {first === 'decide' ? <Decide /> : first === 'decisions' ? <Decisions openId={second} /> : first === 'requests' ? <Requests /> : first === 'activity' ? <Activity /> : <Overview />}
+        {first === 'decide' ? <Decide /> : first === 'decisions' ? <Decisions openId={second} /> : first === 'requests' ? <Requests /> : first === 'activity' ? <Activity /> : first === 'plan' ? <Planning /> : <Overview />}
       </main>
       {first === 'h' && <HypothesisDrawer key={second} id={second} />}
     </div>

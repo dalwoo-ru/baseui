@@ -173,7 +173,8 @@ body { margin: 0; }
 @media (max-width: 767px) {
   .vd-top__in { flex-wrap: wrap; height: auto; gap: var(--bui-spacing-2) var(--bui-spacing-3); padding-block: var(--bui-spacing-2); }
   .vd-nav { order: 3; flex: 0 0 100%; justify-content: space-between; }
-  .vd-nav__link { padding-inline: var(--bui-spacing-2); }
+  .vd-nav__link { padding-inline: var(--bui-spacing-2); font-size: var(--bui-text-xs); line-height: var(--bui-text-xs--line-height); }
+  .vd-nav { gap: 0; }
   .vd-top__tools { margin-inline-start: auto; }
   .vd-page { padding-block: var(--bui-spacing-6) var(--bui-spacing-8); gap: var(--bui-rel-group); }
   .vd-lead { font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); }

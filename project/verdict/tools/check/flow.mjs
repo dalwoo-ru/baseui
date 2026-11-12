@@ -13,7 +13,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   const page = await browser.newPage({ viewport });
   page.on('pageerror', (e) => fails.push(`${name}: ${e.message}`));
   await page.goto(`${base}#/`);
-  await page.waitForSelector('[data-test-id=take-best]');
+  await page.waitForSelector('[data-test-id=list]');
   const T = (id) => page.locator(`[data-test-id=${id}]`);
 
   ok((await page.evaluate(() => [document.documentElement.getAttribute('data-motion'), getComputedStyle(document.documentElement).getPropertyValue('--bui-fx').trim()])).join() === 'enhanced,1', `${name}: the enhanced motion of the design system is on`);
@@ -51,7 +51,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();
   await page.goto(`${base}#/`);
-  await page.waitForSelector('[data-test-id=take-best]');
+  await page.waitForSelector('[data-test-id=list]');
 
   // 1. look at and compare: the list with the numbers, the map, one hypothesis
   ok((await page.locator('[data-test-id=list] tbody tr').count()) === 6, `${name}: six hypotheses in the table`);
@@ -140,10 +140,11 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.goto(`${base}#/`);
   await page.evaluate(() => localStorage.removeItem('baseui-verdict'));
   await page.reload();
-  await page.waitForSelector('[data-test-id=take-best]');
+  await page.waitForSelector('[data-test-id=list]');
 
   // 1d. the period: the label of the plan opens the days, with quick choices of the period
-  await page.goto(`${base}#/`);
+  await page.goto(`${base}#/plan`);
+  await page.waitForSelector('[data-test-id=take-best]');
   await T('period').click();
   await page.getByText('Спринт', { exact: true }).click();
   await page.waitForTimeout(200);
@@ -152,7 +153,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.keyboard.press('Escape');
 
   // 2. choose for the week
-  await page.goto(`${base}#/`);
+  await page.goto(`${base}#/plan`);
   await T('take-best').click();
   await page.waitForTimeout(300);
   ok(/из 5/.test(await T('plan-bar').innerText()) && !/0 из/.test(await T('plan-bar').innerText()), `${name}: the plan takes days of the week`);

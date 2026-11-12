@@ -9,8 +9,8 @@
 - **Flows:**
   - Sign in and work as a team: sign in as a person of a team, with the rights of the role, and have what each person does written down (`example/login.jsx`, `example/shell.jsx`, `example/activity.jsx`, `example/store.jsx`, `example/data.js`)
   - Collect the requests: see what people ask for, from several places, sorted by topic with a title for each, and turn a suggestion into a hypothesis or add it to one the team has (`example/requests.jsx`, `example/add-dialog.jsx`, `example/core.js`, `example/data.js`)
-  - Compare hypotheses: see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`)
-  - Choose for the week: see which set of ideas gives the most within the capacity of the week, and take it into the plan (`example/core.js`, `example/overview.jsx`, `example/store.jsx`)
+  - Compare hypotheses: see the ideas side by side on one list and on a map, with their cost, demand and the assumptions behind the value (`example/core.js`, `example/overview.jsx`, `example/hypothesis.jsx`, `example/edit-dialog.jsx`)
+  - Choose for the week: see which set of ideas gives the most within the capacity of the week, and take it into the plan (`example/core.js`, `example/plan.jsx`, `example/store.jsx`)
   - Record the decision: write down what was decided, why this and not the rest, and how the team will know it worked; come back when the review is due (`example/decide.jsx`, `example/decisions.jsx`, `example/core.js`)
 
 ## Working in the project
