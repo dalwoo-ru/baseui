@@ -5,6 +5,7 @@ components/meters.js
 example/app.js
 example/decide.js
 example/hypothesis.js
+example/level-chips.js
 example/log.js
 example/overview.js
 example/shell.js

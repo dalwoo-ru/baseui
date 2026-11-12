@@ -5,7 +5,6 @@ import { Table, proportional, pixel } from '../../../src/components/Table.jsx';
 import { Popover } from '../../../src/components/Popover.jsx';
 import { SegmentedControl } from '../../../src/components/SegmentedControl.jsx';
 import { Slider } from '../../../src/components/Slider.jsx';
-import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
 import { Stack, Group } from '../../../src/components/Layout.jsx';
 import { Dialog } from '../../../src/components/Dialog.jsx';
@@ -17,7 +16,8 @@ import { CapacityBar } from '../components/capacitybar.jsx';
 import { BubbleChart } from '../components/bubblechart.jsx';
 import { go, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { LEVEL_OPTIONS, confidenceLevel, confidenceName, valueName, days, num } from './core.js';
+import { confidenceLevel, confidenceName, valueName, similarTo, isUnrated, NOT_RATED, days, num } from './core.js';
+import { LevelChips } from './level-chips.jsx';
 
 const VIEWS = [{ value: 'list', label: 'Список', icon: <Icon name="List" size={20} /> }, { value: 'map', label: 'Карта', icon: <Icon name="BarChart01" size={20} /> }];
 
@@ -64,11 +64,11 @@ function HypothesisTable() {
   const data = store.hyps.map((h) => ({ ...h, perDay: store.scores[h.id].perDay }));
   const mobile = useMedia('(max-width: 767px)');
   const all = [
-    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}</span> },
-    { key: 'requests', header: 'Запросы', sortable: true, align: 'end', renderCell: (h) => h.requests },
+    { key: 'name', header: 'Гипотеза', sortable: true, width: proportional(3, { minWidth: 150 }), renderCell: (h) => <span className="vd-row__name">{h.name}{mobile && isUnrated(h) && <span className="vd-dim vd-row__sub">{NOT_RATED}</span>}</span> },
+    { key: 'requests', header: 'Запросы', sortable: true, align: 'end', sortValue: (h) => h.requests ?? -1, renderCell: (h) => (h.requests == null ? <span className="vd-dim">Нет данных</span> : h.requests) },
     { key: 'days', header: 'Срок', sortable: true, align: 'end', width: pixel(mobile ? 76 : 110), renderCell: (h) => days(h.days) },
-    { key: 'value', header: 'Ценность', sortable: true, align: 'end', renderCell: (h) => valueName(h.value) },
-    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', renderCell: (h) => confidenceName(h.confidence) },
+    { key: 'value', header: 'Ценность', sortable: true, align: 'end', sortValue: (h) => h.value ?? 0, renderCell: (h) => (h.value == null ? <span className="vd-dim">{valueName(null)}</span> : valueName(h.value)) },
+    { key: 'confidence', header: 'Уверенность', sortable: true, align: 'end', sortValue: (h) => h.confidence ?? 0, renderCell: (h) => (h.confidence == null ? <span className="vd-dim">{confidenceName(null)}</span> : confidenceName(h.confidence)) },
     { key: 'perDay', header: mobile ? 'Польза' : 'Польза в день', sortable: true, align: 'end', width: pixel(mobile ? 80 : 140), renderCell: (h) => <span className="vd-num vd-num--cell">{num(h.perDay, 1)}</span> },
   ];
   const columns = mobile ? all.filter((c) => ['name', 'days', 'perDay'].includes(c.key)) : all;
@@ -83,28 +83,29 @@ function HypothesisTable() {
   );
 }
 
-/** A new hypothesis: the facts, then the two assumptions. */
-function AddDialog({ open, onClose }) {
+/** A new hypothesis: the name and the cost are enough; the assumptions stay "not rated" until the team makes them. */
+const EMPTY = { name: '', days: 2, requests: '', value: null, confidence: null };
+function AddDialog({ open, onClose, onAdded }) {
   const store = useStore();
-  const { toast } = useToast();
-  const [v, setV] = useState({ name: '', requests: 10, days: 2, value: 3, confidence: 60 });
+  const [v, setV] = useState(EMPTY);
   const set = (c) => setV((x) => ({ ...x, ...c }));
+  const twin = similarTo(v.name, store.hyps);
+  const close = () => { setV(EMPTY); onClose(); };
   const submit = () => {
-    store.addHypothesis({ name: v.name.trim(), requests: Number(v.requests), days: Number(v.days), value: v.value, confidence: v.confidence });
-    toast({ message: `Добавлено: ${v.name.trim()}`, status: 'success' });
-    setV({ name: '', requests: 10, days: 2, value: 3, confidence: 60 });
-    onClose();
+    const id = store.addHypothesis({ name: v.name.trim(), days: Number(v.days), requests: v.requests == null || v.requests === '' ? null : Number(v.requests), value: v.value, confidence: v.confidence });
+    setV(EMPTY);
+    onAdded(id, v.name.trim(), v.value == null || v.confidence == null);
   };
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" subtitle="Факты и допущения можно изменить потом" primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
+    <Dialog open={open} onOpenChange={(o) => !o && close()} title="Новая гипотеза" primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>
       <Form id="vd-add" onSubmit={submit}>
-        <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} />
+        <TextInput label="Название" value={v.name} onChange={(e) => set({ name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} status={twin ? 'warning' : undefined} caption={twin ? `Похоже на «${twin.name}», она уже в списке` : undefined} data-test-id="add-name" />
         <FormRow>
-          <NumberInput label="Запросов за месяц" min={0} step={1} value={v.requests} onValueChange={(n) => set({ requests: n === '' ? 0 : n })} />
-          <NumberInput label="Оценка, дней" min={0.5} step={0.5} value={v.days} onValueChange={(n) => set({ days: n === '' ? 1 : n })} />
+          <NumberInput label="Срок, дней" min={0.5} step={0.5} value={v.days} onValueChange={(n) => set({ days: n === '' ? '' : n })} validate={(n) => (Number(n) > 0 ? null : 'Нужен срок больше нуля')} data-test-id="add-days" />
+          <NumberInput label="Запросов за месяц" min={0} step={1} value={v.requests} onValueChange={(n) => set({ requests: n })} data-test-id="add-requests" />
         </FormRow>
-        <SelectInput label="Ценность для пользователя" options={LEVEL_OPTIONS} value={String(v.value)} onValueChange={(n) => set({ value: Number(n) })} />
-        <SelectInput label="Уверенность" options={LEVEL_OPTIONS} value={String(confidenceLevel(v.confidence))} onValueChange={(n) => set({ confidence: Number(n) * 20 })} />
+        <LevelChips title="Ценность для пользователя" level={v.value} onLevel={(n) => set({ value: n })} data-test-id="add-value" />
+        <LevelChips title="Уверенность" level={v.confidence == null ? null : confidenceLevel(v.confidence)} onLevel={(n) => set({ confidence: n == null ? null : n * 20 })} data-test-id="add-confidence" />
       </Form>
     </Dialog>
   );
@@ -114,6 +115,11 @@ export function Overview() {
   const store = useStore();
   const [view, setView] = useState('list');
   const [adding, setAdding] = useState(false);
+  const { toast } = useToast();
+  const added = (id, name, unrated) => {
+    setAdding(false);
+    toast({ message: `Добавлено: ${name}`, status: 'success', ...(unrated ? { action: { label: 'Оценить', onClick: () => go(`/h/${id}`) } } : {}) });
+  };
   const maxBenefit = Math.max(...store.hyps.map((h) => store.scores[h.id].benefit), 1);
   const maxReq = Math.max(...store.hyps.map((h) => h.requests));
   const points = store.hyps.map((h) => ({ id: h.id, name: h.name, x: h.days, y: (store.scores[h.id].benefit / maxBenefit) * 100, r: h.requests / maxReq, state: store.plan.includes(h.id) ? 'plan' : undefined }));
@@ -129,7 +135,7 @@ export function Overview() {
       </header>
       <PlanBar />
       {view === 'list' ? <HypothesisTable /> : <Card variant="surface" padding={4}><BubbleChart points={points} capacity={store.capacity} onPick={(id) => go(`/h/${id}`)} /></Card>}
-      <AddDialog open={adding} onClose={() => setAdding(false)} />
+      <AddDialog open={adding} onClose={() => setAdding(false)} onAdded={added} />
     </div>
   );
 }

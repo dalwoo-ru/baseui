@@ -1,6 +1,6 @@
 // The model of the decision (example/core.js): the score, the best plan, its stability, the reasons and the record.
 import { describe, expect, test } from 'vitest';
-import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS } from '../example/core.js';
+import { scoreAll, rank, totals, bestPlans, bestPlan, stability, days, reasonNotChosen, decisionMarkdown, titleOf, snapshotOf, DEFAULTS, valueName, confidenceName, isUnrated, similarTo } from '../example/core.js';
 import { HYPOTHESES, PAST_DECISION } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
@@ -98,5 +98,25 @@ describe('the words', () => {
     const snap = snapshotOf(HYPOTHESES, scores);
     expect(snap).toHaveLength(6);
     expect(snap[0]).toMatchObject({ id: 'autosave', benefit: 80 });
+  });
+});
+
+describe('a hypothesis that is not rated yet', () => {
+  const base = { id: 'x', name: 'Новая', requests: null, days: 2, value: null, confidence: null };
+  test('the score takes a middle value and a low confidence, and no requests count as no demand', () => {
+    const s = scoreAll([...HYPOTHESES, base], { demandWeight: 50 }).x;
+    expect(s.demand).toBe(0);
+    expect(s.benefit).toBeCloseTo((0 * 0.5 + 60 * 0.5) * 0.4, 5);
+  });
+  test('it is named and recognised', () => {
+    expect(valueName(null)).toBe('Не оценено');
+    expect(confidenceName(null)).toBe('Не оценено');
+    expect(isUnrated(base)).toBe(true);
+    expect(isUnrated(HYPOTHESES[0])).toBe(false);
+  });
+  test('a new name that shares a word with one on the list is found, a different one is not', () => {
+    expect(similarTo('PDF-экспорт документа', HYPOTHESES)?.id).toBe('pdf');
+    expect(similarTo('Экспорт в Word', HYPOTHESES)?.id).toBe('pdf');
+    expect(similarTo('Тёмная тема', HYPOTHESES)).toBe(null);
   });
 });

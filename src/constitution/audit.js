@@ -203,7 +203,8 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
   // D15: a button in one row with an input has the height, the text size and the icon size of the input
   const fields = [...root.querySelectorAll('.bui-field')].filter((f) => visible(f, win));
   for (const btn of /** @type {any[]} */ ([...root.querySelectorAll('.bui-button')])) {
-    if (!visible(btn, win) || btn.closest('.bui-field') || btn.closest('[data-constitution-example]')) continue;
+    // a button under an open dialog or drawer (the page behind it is aria-hidden) is not in a row with the fields of the dialog
+    if (!visible(btn, win) || btn.closest('.bui-field') || btn.closest('[data-constitution-example]') || btn.closest('[aria-hidden="true"], [inert]')) continue;
     const b = btn.getBoundingClientRect();
     if (!(b.width > 0)) continue;
     for (const f of fields) {

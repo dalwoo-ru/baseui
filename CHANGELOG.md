@@ -1,5 +1,9 @@
 # Changelog
 
+## Audit D15: the page behind an open dialog is not in a row with its fields (shared)
+
+A button inside an `aria-hidden` or `inert` part of the page (what is behind a modal dialog or a drawer) is skipped by the check that a button beside a field has the field's height and text size.
+
 ## Table: the header has no grey fill (shared)
 
 The header cells of a `Table` are on the page background with a line under them instead of a `background-secondary` fill; a sticky header keeps a `background-primary` fill so the rows do not show through. It changes every table.

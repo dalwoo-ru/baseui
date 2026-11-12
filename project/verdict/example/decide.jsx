@@ -14,7 +14,7 @@ import { useToast } from '../../../src/components/Toast.jsx';
 import { CapacityBar } from '../components/capacitybar.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
-import { days, num, titleOf, reasonNotChosen, round, stabilityWord } from './core.js';
+import { days, num, titleOf, reasonNotChosen, round, stabilityWord, isUnrated } from './core.js';
 
 const iso = (d) => d.toISOString().slice(0, 10);
 const inDays = (n) => iso(new Date(Date.now() + n * 864e5));
@@ -104,6 +104,7 @@ export function Decide() {
               </ul>
               <CapacityBar capacity={store.capacity} items={items.map((h) => ({ id: h.id, name: h.name, days: h.days }))} />
               {over && <Banner status="error" title="Не помещается в ресурс" />}
+              {items.some(isUnrated) && <Banner status="warning" title="Не всё оценено">{items.filter(isUnrated).map((h) => h.name).join(', ')}</Banner>}
               <dl className="vd-kpis">
                 <div><dt>Ожидаемая польза</dt><dd><span className="vd-num vd-num--lg">{num(store.planTotals.benefit)}</span></dd></div>
                 <div><dt>Устойчивость</dt><dd><span className="vd-num vd-num--lg">{Math.round(store.planStability.share * 100)}%</span><span className="vd-kpis__note">{stabilityWord(store.planStability.share)}</span></dd></div>

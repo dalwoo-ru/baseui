@@ -32,6 +32,19 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['pho
   await page.getByRole('radio', { name: 'Карта' }).click();
   await page.waitForSelector('.vd-map');
 
+  // 1b. add a hypothesis: the name and the cost are enough, the assumptions stay not rated
+  await page.goto(base);
+  await T('add-hypothesis').click();
+  await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
+  await page.waitForTimeout(300);
+  ok(await page.getByText('Назовите гипотезу').count() > 0, `${name}: an empty name is not added`);
+  await T('add-name').fill('Экспорт в Word');
+  ok(await page.getByText(/Похоже на «Экспорт в PDF»/).count() > 0, `${name}: a similar name is pointed out`);
+  await page.getByRole('button', { name: 'Добавить', exact: true }).last().click();
+  await page.waitForTimeout(500);
+  ok((await page.locator('[data-test-id=list] tbody tr').count()) === 7, `${name}: the new hypothesis is in the table`);
+  ok((await page.locator('[data-test-id=list] tbody tr', { hasText: 'Экспорт в Word' }).innerText()).includes('Не оценено'), `${name}: it is marked as not rated`);
+
   // 2. choose for the week
   await page.goto(`${base}#/`);
   await T('take-best').click();

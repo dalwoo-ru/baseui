@@ -55,6 +55,8 @@
 .vd-plan-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--bui-spacing-6); padding: var(--bui-spacing-4) var(--bui-spacing-5); border-radius: var(--bui-radius-2xl); border: 1px solid var(--bui-border-primary); background: var(--bui-background-primary); }
 .vd-plan-bar__act { display: flex; align-items: center; gap: var(--bui-spacing-2); }
 .vd-method { width: 320px; max-width: 100%; padding: var(--bui-spacing-2); }
+.vd-row__sub { display: block; font-weight: var(--bui-font-weight-normal); font-size: var(--bui-text-xs); }
+.vd-dim { color: var(--bui-text-and-icon-secondary); }
 .vd-num--cell { font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); white-space: nowrap; }
 .vd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bui-spacing-3); }
 .vd-tools > :last-child { margin-inline-start: auto; }

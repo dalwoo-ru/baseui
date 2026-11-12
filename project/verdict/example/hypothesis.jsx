@@ -2,14 +2,17 @@ import { useState } from '../../../src/react.js';
 import { Drawer } from '../../../src/components/Drawer.jsx';
 import { AlertDialog } from '../../../src/components/AlertDialog.jsx';
 import { Button } from '../../../src/components/Button.jsx';
-import { SelectInput } from '../../../src/components/SelectInput.jsx';
+import { TextInput } from '../../../src/components/TextInput.jsx';
+import { NumberInput } from '../../../src/components/NumberInput.jsx';
+import { FormRow } from '../../../src/components/Form.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { useToast } from '../../../src/components/Toast.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { LEVEL_OPTIONS, confidenceLevel, confidenceName, days, num } from './core.js';
+import { confidenceLevel, confidenceName, days, num } from './core.js';
+import { LevelChips } from './level-chips.jsx';
 import { HYPOTHESES } from './data.js';
 
 const Part = ({ title, children }) => (
@@ -45,27 +48,31 @@ export function HypothesisDrawer({ id }) {
       onOpenChange={(o) => !o && close()}
       side={mobile ? 'bottom' : 'right'}
       title={h.name}
-      subtitle={`${h.kind} · ${h.requests} запросов · ${days(h.days)}`}
+      subtitle={`${h.kind} · ${days(h.days)}`}
       primaryAction={<Button variant={inPlan ? 'secondary' : 'primary'} label={inPlan ? 'Убрать из плана' : 'В план'} icon={<Icon name={inPlan ? 'Minus' : 'Plus'} size={20} />} onClick={() => store.togglePlan(h.id)} data-test-id="drawer-plan" />}
     >
       <Stack relation="group">
         {h.what && <p className="vd-text">{h.what}</p>}
         <Part title="Что известно">
-          <dl className="vd-facts">
-            <div><dt>Запросы за месяц</dt><dd>{h.requests}</dd></div>
-            <div><dt>Оценка разработки</dt><dd>{days(h.days)}</dd></div>
-          </dl>
-          <p className="vd-note">{h.evidence}</p>
+          <Stack relation="related">
+            <TextInput label="Название" value={h.name} onChange={(e) => store.setAssumption(h.id, { name: e.target.value })} validate={(t) => (t.trim() ? null : 'Назовите гипотезу')} />
+            <FormRow>
+              <NumberInput label="Срок, дней" min={0.5} step={0.5} value={h.days} onValueChange={(n) => Number(n) > 0 && store.setAssumption(h.id, { days: n })} />
+              <NumberInput label="Запросов за месяц" min={0} step={1} value={h.requests} onValueChange={(n) => store.setAssumption(h.id, { requests: n === '' ? null : n })} />
+            </FormRow>
+          </Stack>
+          {h.requests == null && <p className="vd-note">Нет данных о запросах: спрос считается нулевым</p>}
+          {h.evidence && <p className="vd-note">{h.evidence}</p>}
         </Part>
         <Part title="Допущения команды">
           <Stack relation="related">
             <Stack relation="tight">
-              <SelectInput label="Ценность для пользователя" options={LEVEL_OPTIONS} value={String(h.value)} onValueChange={(v) => store.setAssumption(h.id, { value: Number(v) })} data-test-id="drawer-value" />
-              <p className="vd-note">{h.why}</p>
+              <LevelChips title="Ценность для пользователя" level={h.value} onLevel={(n) => store.setAssumption(h.id, { value: n })} data-test-id="drawer-value" />
+              {h.why && <p className="vd-note">{h.why}</p>}
             </Stack>
             <Stack relation="tight">
-              <SelectInput label="Уверенность" options={LEVEL_OPTIONS} value={String(confidenceLevel(h.confidence))} onValueChange={(v) => store.setAssumption(h.id, { confidence: Number(v) * 20 })} data-test-id="drawer-confidence" />
-              <p className="vd-note">{h.sure}</p>
+              <LevelChips title="Уверенность" level={h.confidence == null ? null : confidenceLevel(h.confidence)} onLevel={(n) => store.setAssumption(h.id, { confidence: n == null ? null : n * 20 })} data-test-id="drawer-confidence" />
+              {h.sure && <p className="vd-note">{h.sure}</p>}
             </Stack>
           </Stack>
           {changed && <Button variant="ghost" size="sm" label="Вернуть исходные допущения" onClick={() => store.resetAssumptions(h.id)} />}
@@ -74,7 +81,7 @@ export function HypothesisDrawer({ id }) {
           <ul className="vd-calc">
             <li><span>Спрос</span><b>{num(s.demand)}</b><i>× {num(w * 100)}%</i></li>
             <li><span>Ценность</span><b>{num(s.worth)}</b><i>× {num((1 - w) * 100)}%</i></li>
-            <li><span>Уверенность</span><b>{confidenceName(h.confidence)}</b><i>× {h.confidence}%</i></li>
+            <li><span>Уверенность</span><b>{confidenceName(h.confidence)}</b><i>{h.confidence == null ? 'как низкая' : `× ${h.confidence}%`}</i></li>
             <li data-total><span>Ожидаемая польза</span><b>{num(s.benefit, 1)}</b><i>из 100</i></li>
             <li data-total><span>Польза в день</span><b>{num(s.perDay, 1)}</b><i>÷ {days(h.days)}</i></li>
           </ul>

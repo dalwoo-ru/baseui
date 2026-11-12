@@ -48,7 +48,11 @@ export function StoreProvider({ children }) {
       resetAssumptions: (id) => patch((s) => { const edits = { ...s.edits }; delete edits[id]; return { edits }; }),
       setCapacity: (capacity) => patch(() => ({ capacity: Math.max(0.5, Math.min(30, Number(capacity) || DEFAULTS.capacity)) })),
       setDemandWeight: (demandWeight) => patch(() => ({ demandWeight })),
-      addHypothesis: (h) => patch((s) => ({ custom: [...s.custom, { id: `c${Date.now().toString(36)}`, kind: 'Своя', what: '', evidence: 'Добавлено командой', why: 'Допущение команды', sure: 'Допущение команды', risk: '', ...h }] })),
+      addHypothesis: (h) => {
+        const id = `c${Date.now().toString(36)}`;
+        patch((s) => ({ custom: [...s.custom, { id, kind: 'Своя', what: '', evidence: '', why: '', sure: '', risk: '', ...h }] }));
+        return id;
+      },
       removeHypothesis: (id) => patch((s) => (s.custom.some((h) => h.id === id)
         ? { custom: s.custom.filter((h) => h.id !== id), plan: s.plan.filter((x) => x !== id), compare: s.compare.filter((x) => x !== id) }
         : { removed: [...s.removed, id], plan: s.plan.filter((x) => x !== id), compare: s.compare.filter((x) => x !== id) })),
