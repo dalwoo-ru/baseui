@@ -34,7 +34,7 @@ function HypothesisTable({ pendingOnly }) {
       caption="Гипотезы" data={data} columns={columns} density="spacious" hoverable
       sort={sort} onSortChange={(next) => setSort((prev) => next || { key: prev.key, direction: prev.direction === 'asc' ? 'desc' : 'asc' })}
       onRowClick={(h) => go(`/h/${h.id}`)}
-      framed={false} emptyState={pendingOnly ? 'Все гипотезы решены' : 'Гипотез нет'} data-test-id="list"
+      framed={false} inset emptyState={pendingOnly ? 'Все гипотезы решены' : 'Гипотез нет'} data-test-id="list"
     />
   );
 }

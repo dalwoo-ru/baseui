@@ -131,7 +131,7 @@ function RequestsList({ data, actions }) {
     { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 120), renderCell: (r) => <RequestAction r={r} actions={actions} compact /> },
   ];
   const columns = mobile ? all.filter((c) => c.key === 'text' || c.key === 'act') : all;
-  return <Table caption="Запросы" data={data} columns={columns} framed={false} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" density="spacious" emptyState="Запросов нет" data-test-id="list" />;
+  return <Table caption="Запросы" data={data} columns={columns} framed={false} inset defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" density="spacious" emptyState="Запросов нет" data-test-id="list" />;
 }
 
 /** Where the requests come from: each source can be turned on or off. Only the owner of the team changes them. */

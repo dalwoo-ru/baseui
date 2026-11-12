@@ -1,5 +1,9 @@
 # Changelog
 
+## Table: an optional `inset` prop (shared)
+
+`inset` gives the row under the pointer (or selected) rounded corners, and runs the dividers from the text of the first cell to the text of the last one instead of edge to edge. For a table in a card or a panel. The default is the old look.
+
 ## Number Input: the plus and minus work with no `onValueCommitted` (shared, a bug fix)
 
 The buttons computed the next value inside the call of `onValueCommitted?.(…)`, so a page that gave no such handler got no change at all. The step is now taken first and then reported.

@@ -58,6 +58,7 @@ export function Table({
   onRowClick,
   stickyHeader = false,
   framed = true,
+  inset = false,
   maxHeight,
   loading = false,
   emptyState = 'No data',
@@ -119,6 +120,7 @@ export function Table({
     (hoverable || clickable) && 'bui-table--hover',
     `bui-table--v-${verticalAlign}`,
     textOverflow === 'truncate' && 'bui-table--truncate',
+    inset && 'bui-table--inset',
     className,
   );
   const wrapStyle = maxHeight ? { maxHeight } : undefined;
@@ -303,6 +305,7 @@ describe(Table, 'Tabular data with sorting, selection and several looks', {
   onSelectionChange: ['(keys, details: { reason: string; event?: Event }) => void', null, 'Called when the selection changes'],
   onRowClick: ['(row) => void', null, 'Makes rows clickable'],
   stickyHeader: ['boolean', 'false', 'Keep the header visible while scrolling'],
+  inset: ['boolean', 'false', 'The row under the pointer or selected has rounded corners, and the dividers run from the text of the first cell to the text of the last one instead of edge to edge. For a table in a card or a panel (with `framed={false}`)'],
   framed: ['boolean', 'true', 'The table has its own border, corners and fill; `false` takes them off for a table that sits inside a card or a panel that already has them'],
   maxHeight: ['number | string', null, 'Scroll the rows inside this height'],
   loading: ['boolean', 'false', 'Show skeleton rows'],

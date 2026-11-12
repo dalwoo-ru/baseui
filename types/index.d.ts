@@ -3980,7 +3980,7 @@ export interface SwitchProps extends Omit<AllHTMLAttributes<HTMLElement>, "label
 /** An instant on/off of an independent setting: a track, a thumb and an optional label. Several switches are independent boolean fields; to choose N of M use a Checkbox Group */
 export function Switch(props: SwitchProps): ReactElement | null;
 
-export interface TableProps extends Omit<ComponentProps<'table'>, "data" | "columns" | "rowKey" | "caption" | "density" | "dividers" | "striped" | "hoverable" | "verticalAlign" | "textOverflow" | "sort" | "defaultSort" | "onSortChange" | "manualSort" | "selectionMode" | "selectedKeys" | "defaultSelectedKeys" | "onSelectionChange" | "onRowClick" | "stickyHeader" | "framed" | "maxHeight" | "loading" | "emptyState" | "children"> {
+export interface TableProps extends Omit<ComponentProps<'table'>, "data" | "columns" | "rowKey" | "caption" | "density" | "dividers" | "striped" | "hoverable" | "verticalAlign" | "textOverflow" | "sort" | "defaultSort" | "onSortChange" | "manualSort" | "selectionMode" | "selectedKeys" | "defaultSelectedKeys" | "onSelectionChange" | "onRowClick" | "stickyHeader" | "inset" | "framed" | "maxHeight" | "loading" | "emptyState" | "children"> {
   /**
    * Row data; without it the table renders its children
    */
@@ -4072,6 +4072,11 @@ export interface TableProps extends Omit<ComponentProps<'table'>, "data" | "colu
    * @default false
    */
   stickyHeader?: boolean;
+  /**
+   * The row under the pointer or selected has rounded corners, and the dividers run from the text of the first cell to the text of the last one instead of edge to edge. For a table in a card or a panel (with `framed={false}`)
+   * @default false
+   */
+  inset?: boolean;
   /**
    * The table has its own border, corners and fill; `false` takes them off for a table that sits inside a card or a panel that already has them
    * @default true
