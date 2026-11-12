@@ -1,6 +1,6 @@
 // The model of the product (example/core.js): the score, the unrated state, the topics of the requests, their groups and the decisions about a hypothesis.
 import { describe, expect, test } from 'vitest';
-import { scoreAll, rank, days, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions, groupRequests, VERDICTS, VERDICT_OPTIONS } from '../example/core.js';
+import { scoreAll, rank, days, daysOf, daysName, UNRATED, DEFAULTS, valueName, confidenceName, isUnrated, similarTo, categorize, suggestions, groupRequests, VERDICTS, VERDICT_OPTIONS } from '../example/core.js';
 import { HYPOTHESES, REQUESTS, VERDICTS_SEED, SPRINTS, PLAN_SEED, ACTIVITY_SEED, USERS } from '../example/data.js';
 
 const scores = scoreAll(HYPOTHESES, DEFAULTS);
@@ -132,5 +132,17 @@ describe('the product in use at the start', () => {
   test('every request has a topic of its own except the thanks, and the ids are unique', () => {
     expect(new Set(REQUESTS.map((r) => r.id)).size).toBe(REQUESTS.length);
     expect(REQUESTS.filter((r) => categorize(r.text).topic.id === 'other').length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('the complexity that is not rated', () => {
+  test('it is not rated by default, the score divides by a middle guess and the hypothesis counts as not rated', () => {
+    const h = { id: 'x', requests: 10, days: null, value: 3, confidence: 75 };
+    expect(isUnrated(h)).toBe(true);
+    expect(daysOf(h)).toBe(UNRATED.days);
+    expect(daysName(null)).toBe('Не оценено');
+    expect(daysName(3)).toBe('3 дня');
+    const s = scoreAll([h], DEFAULTS).x;
+    expect(s.perDay).toBeCloseTo(s.benefit / UNRATED.days);
   });
 });

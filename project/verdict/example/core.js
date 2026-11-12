@@ -14,7 +14,9 @@ export const LEVELS = ['Низкая', 'Средняя', 'Высокая', 'Оч
 export const NOT_RATED = 'Не оценено';
 export const LEVEL_OPTIONS = [{ value: '0', label: NOT_RATED }, ...LEVELS.map((label, i) => ({ value: String(i + 1), label }))];
 /** What the score takes for an assumption nobody has made yet: a middle value and a low confidence, so that an unrated idea neither leads nor vanishes. */
-export const UNRATED = { value: 2, confidence: 25 };
+export const UNRATED = { value: 2, confidence: 25, days: 3 };
+/** The steps of the complexity to choose from, in days of development. A hypothesis can have another number (the data of the first ones): it is added to the steps. */
+export const DAY_STEPS = [1, 2, 3, 5, 8, 13];
 /** The hypothesis on the list whose name shares a word with a new name (words of four letters and more, compared by their first five letters). */
 export function similarTo(name, hyps) {
   const words = (t) => new Set(String(t).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4).map((w) => w.slice(0, 5)));
@@ -22,7 +24,10 @@ export function similarTo(name, hyps) {
   if (!mine.size) return null;
   return hyps.find((h) => [...words(h.name)].some((w) => mine.has(w))) || null;
 }
-export const isUnrated = (h) => h.value == null || h.confidence == null;
+export const isUnrated = (h) => h.value == null || h.confidence == null || h.days == null;
+/** The days the score divides by: the real ones, or a middle guess for a hypothesis whose complexity is not rated. */
+export const daysOf = (h) => (h.days > 0 ? h.days : UNRATED.days);
+export const daysName = (d) => (d == null || !(d > 0) ? NOT_RATED : days(d));
 export const valueName = (v) => (v == null ? NOT_RATED : LEVELS[Math.min(4, Math.max(1, Math.round(v))) - 1]);
 export const confidenceLevel = (c) => Math.min(4, Math.max(1, Math.round(c / 25)));
 export const confidenceName = (c) => (c == null ? NOT_RATED : LEVELS[confidenceLevel(c) - 1]);
@@ -38,7 +43,7 @@ export function scoreAll(hyps, weights = DEFAULTS) {
     const demand = ((h.requests ?? 0) / top) * 100;
     const worth = (clamp(h.value ?? UNRATED.value, 1, 4) / 4) * 100;
     const benefit = (demand * w + worth * (1 - w)) * (clamp(h.confidence ?? UNRATED.confidence, 0, 100) / 100);
-    out[h.id] = { demand, worth, benefit, perDay: h.days > 0 ? benefit / h.days : 0 };
+    out[h.id] = { demand, worth, benefit, perDay: benefit / daysOf(h) };
   }
   return out;
 }
@@ -47,7 +52,7 @@ export const SORTS = {
   perDay: { label: 'Польза в день', by: (s) => s.perDay },
   benefit: { label: 'Польза', by: (s) => s.benefit },
   demand: { label: 'Спрос', by: (s) => s.demand },
-  fast: { label: 'Быстрее', by: (s, h) => -h.days },
+  fast: { label: 'Быстрее', by: (s, h) => -daysOf(h) },
 };
 /** The hypotheses in the order of a sort (the best first); ties keep the order of the list. */
 export function rank(hyps, scores, sort = 'perDay') {

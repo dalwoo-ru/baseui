@@ -7,7 +7,7 @@ import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { go, useMedia } from './util.js';
 import { useStore } from './store.jsx';
-import { DEFAULTS, confidenceName, valueName, days, num, dateRu, VERDICTS, PENDING } from './core.js';
+import { DEFAULTS, confidenceName, valueName, days, daysName, daysOf, num, dateRu, VERDICTS, PENDING } from './core.js';
 import { agoText } from './requests.jsx';
 import { EditDialog } from './edit-dialog.jsx';
 import { DecisionDialog } from './decision-dialog.jsx';
@@ -71,7 +71,7 @@ export function HypothesisDrawer({ id }) {
           <dl className="vd-facts vd-facts--rows">
             <Fact label="Ценность для пользователя" value={valueName(h.value)} why={h.why} />
             <Fact label="Уверенность" value={confidenceName(h.confidence)} why={h.sure} />
-            <Fact label="Сложность" value={days(h.days)} why={h.daysWhy} />
+            <Fact label="Сложность" value={daysName(h.days)} why={h.daysWhy} />
           </dl>
         </Part>
         {linked.length > 0 && (
@@ -87,7 +87,7 @@ export function HypothesisDrawer({ id }) {
             <li><span>Ценность</span><b>{num(s.worth)}</b><i>× {num((1 - w) * 100)}%</i></li>
             <li><span>Уверенность</span><b>{confidenceName(h.confidence)}</b><i>{h.confidence == null ? 'как низкая' : `× ${h.confidence}%`}</i></li>
             <li data-total><span>Ожидаемая польза</span><b>{num(s.benefit, 1)}</b><i>из 100</i></li>
-            <li data-total><span>Польза в день</span><b>{num(s.perDay, 1)}</b><i>÷ {days(h.days)}</i></li>
+            <li data-total><span>Польза в день</span><b>{num(s.perDay, 1)}</b><i>÷ {days(daysOf(h))}{h.days == null ? ' (как средняя)' : ''}</i></li>
           </ul>
         </Part>
         {h.risk && <Part title="Главный риск"><p className="vd-text">{h.risk}</p></Part>}

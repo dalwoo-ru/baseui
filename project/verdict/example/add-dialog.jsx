@@ -4,13 +4,12 @@ import { Dialog } from '../../../src/components/Dialog.jsx';
 import { Form } from '../../../src/components/Form.jsx';
 import { TextInput } from '../../../src/components/TextInput.jsx';
 import { TextAreaInput } from '../../../src/components/TextAreaInput.jsx';
-import { NumberInput } from '../../../src/components/NumberInput.jsx';
 import { Stack } from '../../../src/components/Layout.jsx';
 import { useStore } from './store.jsx';
 import { confidenceLevel, similarTo } from './core.js';
-import { LevelChips } from './level-chips.jsx';
+import { LevelChips, DaysChips } from './level-chips.jsx';
 
-export const EMPTY = { name: '', what: '', days: 2, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
+export const EMPTY = { name: '', what: '', days: null, value: null, confidence: null, why: '', sure: '', daysWhy: '' };
 
 /** The fields of a new hypothesis: the name (filled from the requests when it comes from them), the value, the confidence and the complexity, each with a reason if the team wants to give one. */
 export function NewHypothesisFields({ v, set, selfId }) {
@@ -33,8 +32,8 @@ export function NewHypothesisFields({ v, set, selfId }) {
         {v.confidence != null && note('Почему такая уверенность', 'sure', 'add-sure')}
       </Stack>
       <Stack relation="related">
-        <NumberInput label="Сложность, дней разработки" min={0.5} step={0.5} value={v.days} onValueChange={(n) => set({ days: n === '' ? '' : n })} validate={(n) => (Number(n) > 0 ? null : 'Нужно больше нуля дней')} data-test-id="add-days" />
-        {note('Почему такая сложность', 'daysWhy', 'add-days-why')}
+        <DaysChips title="Сложность, дней разработки" value={v.days} onValue={(n) => set({ days: n })} data-test-id="add-days" />
+        {v.days != null && note('Почему такая сложность', 'daysWhy', 'add-days-why')}
       </Stack>
     </>
   );
@@ -42,7 +41,7 @@ export function NewHypothesisFields({ v, set, selfId }) {
 
 /** What a new hypothesis is saved with. */
 export const toHypothesis = (v) => ({
-  name: v.name.trim(), what: v.what.trim(), days: Number(v.days),
+  name: v.name.trim(), what: v.what.trim(), days: v.days > 0 ? Number(v.days) : null,
   value: v.value, confidence: v.confidence, why: v.why.trim(), sure: v.sure.trim(), daysWhy: v.daysWhy.trim(),
 });
 
@@ -53,7 +52,7 @@ export function AddDialog({ onClose, onAdded, initial }) {
   const set = (c) => setV((x) => ({ ...x, ...c }));
   const submit = () => {
     const id = store.addHypothesis(toHypothesis(v));
-    onAdded(id, v.name.trim(), v.value == null || v.confidence == null);
+    onAdded(id, v.name.trim(), v.value == null || v.confidence == null || !(v.days > 0));
   };
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title="Новая гипотеза" subtitle={`Добавит ${store.user.name}`} primaryAction={<Button variant="primary" type="submit" form="vd-add" label="Добавить" />}>

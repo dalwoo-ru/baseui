@@ -7,7 +7,7 @@ import { Status } from '../../../src/components/Status.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { go } from './util.js';
 import { useStore } from './store.jsx';
-import { days } from './core.js';
+import { days, daysName } from './core.js';
 import { Panel } from './panel.jsx';
 
 const dayMonth = (iso, withMonth = true) => new Date(iso).toLocaleDateString('ru-RU', withMonth ? { day: 'numeric', month: 'long' } : { day: 'numeric' });
@@ -41,7 +41,7 @@ function PlanRow({ h, current }) {
   return (
     <li className="vd-plan__row" data-test-id={`plan-row-${h.id}`}>
       <List aria-label={h.name} size="md" spacing="md" className="vd-plan__name">
-        <ListItem onClick={() => go(`/h/${h.id}`)} details={<span className="vd-dim vd-plan__days">{days(h.days || 0)}</span>} data-test-id={`plan-open-${h.id}`}>{h.name}</ListItem>
+        <ListItem onClick={() => go(`/h/${h.id}`)} details={<span className="vd-dim vd-plan__days">{daysName(h.days)}</span>} data-test-id={`plan-open-${h.id}`}>{h.name}</ListItem>
       </List>
       <PlanMenu h={h} current={current} />
     </li>
