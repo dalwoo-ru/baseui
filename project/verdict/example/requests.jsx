@@ -51,17 +51,19 @@ function RowMenu({ r }) {
 const statusOf = (store, r) => (r.dismissed ? 'Пропущено' : r.hypothesis ? store.byId(r.hypothesis)?.name || '—' : 'Новый');
 const handled = (r) => !!(r.hypothesis || r.dismissed);
 
-/** The action of a request: "to a hypothesis" and the rest for a new one, the way back for one that is done. */
-function RequestAction({ r, actions }) {
+/** The action of a request: "attach" and the rest for a new one (as an icon with `compact`), the way back for one that is done. */
+function RequestAction({ r, actions, compact = false }) {
   const store = useStore();
-  return handled(r)
-    ? <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />
-    : (
-      <span className="vd-req-act">
-        <Button variant="secondary" size="sm" label="Прикрепить" onClick={() => actions.link([r], r.topic, r.topic.id === 'other' ? short(r.text) : r.topic.title)} data-test-id="request-link" />
-        <RowMenu r={r} />
-      </span>
-    );
+  const name = r.topic.id === 'other' ? short(r.text) : r.topic.title;
+  if (handled(r)) return <Button variant="ghost" size="sm" label="Вернуть" onClick={() => store.restoreRequests([r.id])} data-test-id={`restore-${r.id}`} />;
+  return (
+    <span className="vd-req-act">
+      {compact
+        ? <IconButton variant="secondary" size="sm" label="Прикрепить" icon={<Icon name="Paperclip" size={20} />} onClick={() => actions.link([r], r.topic, name)} data-test-id="request-link" />
+        : <Button variant="secondary" size="sm" label="Прикрепить" onClick={() => actions.link([r], r.topic, name)} data-test-id="request-link" />}
+      <RowMenu r={r} />
+    </span>
+  );
 }
 
 /** The paperclip of a group of a hypothesis, in the secondary color. */
@@ -106,17 +108,23 @@ function TopicDetail({ group, actions, inDrawer = false }) {
   );
 }
 
-/** The requests as a list: where from, when, what about, what was done, and the action. */
+/** The requests as a list: when, what, where from, which topic (the hypothesis, with the paperclip, when it is attached), and the action. */
 function RequestsList({ data, actions }) {
   const store = useStore();
   const mobile = useMedia('(max-width: 767px)');
+  const topicOf = (r) => {
+    const hyp = r.hypothesis && store.byId(r.hypothesis);
+    if (hyp) return <span className="vd-topic__h">{hyp.name}<Clip /></span>;
+    if (r.dismissed) return <span className="vd-dim">Пропущено</span>;
+    return <span className="vd-dim">{r.topic.id === 'other' ? 'Без темы' : r.topic.title}</span>;
+  };
+  const topicKey = (r) => (r.hypothesis && store.byId(r.hypothesis)?.name) || (r.dismissed ? 'я' : r.topic.title);
   const all = [
-    { key: 'text', header: 'Запрос', width: proportional(4, { minWidth: 180 }), renderCell: (r) => <span data-user-content>{r.text}</span> },
-    { key: 'source', header: 'Источник', sortable: true, renderCell: (r) => <span className="vd-dim">{r.source}</span> },
-    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
-    { key: 'topic', header: 'Тема', sortable: true, sortValue: (r) => r.topic.title, renderCell: (r) => <span className="vd-dim">{r.topic.id === 'other' ? 'Без темы' : r.topic.title}</span> },
-    { key: 'status', header: 'Статус', sortable: true, sortValue: (r) => statusOf(store, r), renderCell: (r) => (handled(r) ? statusOf(store, r) : <span className="vd-dim">Новый</span>) },
-    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 130), renderCell: (r) => <RequestAction r={r} actions={actions} /> },
+    { key: 'ago', header: 'Когда', sortable: true, sortValue: (r) => -r.ago, width: pixel(130), renderCell: (r) => <span className="vd-dim">{agoText(r.ago)}</span> },
+    { key: 'text', header: 'Запрос', width: proportional(5, { minWidth: 220 }), renderCell: (r) => <span data-user-content>{r.text}</span> },
+    { key: 'source', header: 'Источник', sortable: true, width: pixel(170), renderCell: (r) => <span className="vd-dim">{r.source}</span> },
+    { key: 'topic', header: 'Тема', sortable: true, sortValue: topicKey, width: proportional(3, { minWidth: 180 }), renderCell: topicOf },
+    { key: 'act', header: '', align: 'end', width: pixel(mobile ? 110 : 120), renderCell: (r) => <RequestAction r={r} actions={actions} compact /> },
   ];
   const columns = mobile ? all.filter((c) => c.key === 'text' || c.key === 'act') : all;
   return <Table caption="Запросы" data={data} columns={columns} framed={false} defaultSort={{ key: 'ago', direction: 'desc' }} verticalAlign="top" emptyState="Запросов нет" data-test-id="list" />;
