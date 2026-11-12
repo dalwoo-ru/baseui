@@ -64,7 +64,7 @@ function Sprint({ sp }) {
       </header>
       <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" color={over ? 'warning' : 'brand'} />
       {sp.items.length === 0
-        ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка слева</p>
+        ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка справа</p>
         : <ul className="vd-plan__list">{sp.items.map((h) => <PlanRow key={h.id} h={h} current={sp.id} />)}</ul>}
     </section>
   );
@@ -79,6 +79,7 @@ export function Planning() {
       <header className="vd-head"><h1 className="vd-h2">Планирование</h1></header>
       <Panel split>
         <div className="vd-plan">
+          <div className="vd-plan__sprints">{store.sprints.map((sp) => <Sprint key={sp.id} sp={sp} />)}</div>
           <section className="vd-island vd-plan__wait" data-test-id="plan-wait" aria-label="Ждут спринта">
             <header className="vd-plan__head">
               <h2 className="vd-h3">Ждут спринта</h2>
@@ -88,7 +89,6 @@ export function Planning() {
               ? <Status status="success" title="Всё, что делаем, уже в спринтах" />
               : <ul className="vd-plan__list">{waiting.map((h) => <PlanRow key={h.id} h={h} current={null} />)}</ul>}
           </section>
-          <div className="vd-plan__sprints">{store.sprints.map((sp) => <Sprint key={sp.id} sp={sp} />)}</div>
         </div>
       </Panel>
     </div>

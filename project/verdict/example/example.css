@@ -243,7 +243,7 @@ body { margin: 0; }
 .vd-logo { display: block; height: 24px; width: auto; }
 
 /* the planning: the hypotheses that wait for a sprint beside the sprints */
-.vd-plan { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: var(--bui-spacing-4); align-items: start; }
+.vd-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: var(--bui-spacing-4); align-items: start; }
 .vd-plan__wait, .vd-plan__sprint { display: flex; flex-direction: column; gap: var(--bui-rel-group); padding: var(--bui-spacing-6); min-width: 0; }
 .vd-plan__sprints { display: flex; flex-direction: column; gap: var(--bui-spacing-4); min-width: 0; }
 .vd-plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--bui-spacing-4); }
@@ -255,7 +255,7 @@ body { margin: 0; }
 .vd-plan__name { flex: 1; min-width: 0; }
 .vd-plan__row > :last-child { flex: none; }
 .vd-plan__days { white-space: nowrap; }
-@media (max-width: 767px) { .vd-plan { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .vd-plan { grid-template-columns: minmax(0, 1fr); } .vd-plan__wait { order: -1; } }
 
 /* the title of a topic is a step larger than the other headings of the page, and stands level with the buttons beside it */
 .vd-topic__title .vd-topic__h { font-size: var(--bui-header-sm); line-height: var(--bui-header-sm--line-height); }
