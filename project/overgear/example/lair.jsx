@@ -9,6 +9,7 @@ import { Breadcrumbs } from '../../../src/components/Breadcrumbs.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { CountSwitch, RegionSelect, AddonTile, HowItWorks } from '../components/configurator.jsx';
+import { Callout, Mark } from '../components/kit.jsx';
 import { useStore } from './store.jsx';
 import { useAddedToCart, Page, CashbackTag, cashbackOf, PaymentLogos, PAY_OFFER } from './ui.jsx';
 import { go } from './util.js';
@@ -107,7 +108,7 @@ function BuyCard({ c, q, onChange, onBuy }) {
   const extras = q.lines.slice(1).filter((l) => l.amount !== 0);
   return (
     <div className="lair-buy" data-test-id="lair-buy">
-      <div className="lair-buy__head"><h2>Onyxia’s Lair</h2><Badge variant="critical-light" size="md" label="Pre-order" /></div>
+      <div className="lair-buy__head"><h2>Onyxia’s Lair</h2><Mark tone="preorder">Pre-order</Mark></div>
       <RegionSelect
         legend="Region" value={c.region} onChange={(v) => onChange(select(c, REGION, v))}
         options={REGION.options.map((o) => ({ value: o.value, label: o.label, price: usd(quote({ ...c, region: o.value }).total, true) }))}
@@ -188,7 +189,7 @@ export function Lair() {
                     />
                   ))}
                 </div>
-                {note && <p role="status" className="lair__note">{note}</p>}
+                {note && <Callout tone="info" className="lair__note">{note}</Callout>}
               </fieldset>
             </div>
           </div>

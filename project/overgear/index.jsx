@@ -8,3 +8,5 @@ export { PayBar, PayBarContent } from './components/paybar.jsx';
 export { CategoryBar } from './components/categorybar.jsx';
 export { money } from './components/money.js';
 export { CountSwitch, RegionSelect, AddonTile, HowItWorks, ItemTooltip, QUALITY } from './components/configurator.jsx';
+export { Callout, Mark, Quantity, RangeField, SellerBlock, OfferCard, CountdownTimer, PromoBanner, TrustFactorBlock, CALLOUT_TONES, MARK_TONES } from './components/kit.jsx';
+export { discountFor, nextTier, priceOf, clampQuantity, countdown, countdownText, normalizeRange } from './components/kit-core.js';

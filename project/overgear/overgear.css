@@ -1,6 +1,7 @@
 @import url("fonts/catalogue/catalogue.css");
 @import url("components/components.css");
-@import url("components/configurator.css");   /* the blocks of the configurator pages */   /* the components of the sublibrary: project/overgear/components */   /* the fonts of the catalogue uncut.wtf that are in this repository: a file is fetched only when its family is used */
+@import url("components/configurator.css");
+@import url("components/kit.css");   /* the blocks of the configurator pages */   /* the components of the sublibrary: project/overgear/components */   /* the fonts of the catalogue uncut.wtf that are in this repository: a file is fetched only when its family is used */
 /* The font of Overgear: Apfel Grotezk by Collletttivo (SIL Open Font License 1.1, see fonts/LICENSE.txt). It is the heading font and the text font of the pages that load this file. */
 /* The three weights of the family: Regular 400, Mittel 500 (Semi-Bold, 500 to 600), Fett 700 (Bold). Satt is not used. */
 @font-face { font-family: "Apfel Grotezk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); }
@@ -106,6 +107,7 @@ html[data-og-fonts="site"] :is(h1, h2, h3, h4, h5, h6) { letter-spacing: -0.4px;
   --og-gold: #e3b85f;
   --og-warning: #ffd748;
   --og-preorder: #ff5a72;
+  --og-preorder-ink: color-mix(in srgb, var(--og-preorder), white 60%);
   --og-trustpilot: #00b67a;
   --og-proof: #e9e9f4;
   --og-goal-row: #0d102840;
