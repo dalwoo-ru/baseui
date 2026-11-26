@@ -8,9 +8,6 @@ import iconMap from './icons.map.js';
 registerIconMap(iconMap);   // the icons of the project in the icon sets of the theme (node tools/icons/switch.mjs overgear --write)
 
 export const COOKIE = 'baseui-overgear-theme';
-/** The five steps of the blue cast of the dark theme: the share of the chroma of its grays that stays. The last one is the full cast of Overgear. */
-export const TINT_STEPS = [0, 0.25, 0.5, 0.75, 1];
-export const TINT_DEFAULT = TINT_STEPS.length - 1;
 /**
  * The sans-serif fonts of the catalogue uncut.wtf (a free typeface catalogue) that are served from a CDN under an open license (SIL OFL 1.1): the fonts of Fontsource, linked from jsdelivr,
  * loaded when chosen and not before. Only fonts with a bold are listed (Hedvig Letters Sans has a regular only). [key (the id at Fontsource), name, weights]. The others of the catalogue that we may ship and that have a bold are in this repository (project/overgear/fonts/catalogue,
@@ -29,14 +26,14 @@ export const UNCUT_FONTS = [
 const byName = ([, a], [, b]) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 export const FONTS = [['site', 'TT Interphases Pro'], ...[['apfel', 'Apfel Grotezk'], ...UNCUT_FONTS.map(([key, name]) => [key, name]), ...CATALOGUE_FONTS].sort(byName)];
 export const FONTS_DEFAULT = 'apfel';
-/** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue cast 3 of 5, the blue brand and World of Warcraft as the audience. */
-export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', tint: 2, fonts: 'site', audience: 'wow' };
+/** What a browser with no cookie starts with: the font of the live site, the rounded shape, radius 12, enhanced animation, the blue brand and World of Warcraft as the audience. */
+export const START = { ...DEFAULT, brand: 'blue', shape: 'rounded', radius: 12, motion: 'enhanced', fonts: 'site', audience: 'wow' };
 setThemeStart(COOKIE, START);
 /**
  * Every setting of START has a place: a row on the Theme page (SHOWN), a value the product fixes (FIXED: `resolveTheme`), or it is left to the documentation site (UNUSED).
  * project/overgear/tests/theme-settings.test.js holds the page and the lists to START, so a new setting cannot be forgotten and a stale row cannot stay.
  */
-export const SHOWN = ['fonts', 'shape', 'radius', 'motion', 'iconSet', 'tint', 'brand', 'brandColor', 'audience'];
+export const SHOWN = ['fonts', 'shape', 'radius', 'motion', 'iconSet', 'brand', 'brandColor', 'audience'];
 export const FIXED = { floating: false, glass: false };
 export const UNUSED = ['preset', 'headingFont', 'textFont'];
 const fontOf = (t) => (FONTS.some(([key]) => key === t.fonts) ? t.fonts : FONTS_DEFAULT);
@@ -64,7 +61,6 @@ export function applyOvergearTheme(t) {
   const named = FONTS.find(([key]) => key === fonts);
   if (fonts !== 'site' && fonts !== FONTS_DEFAULT && named) document.documentElement.style.setProperty('--og-font', `"${named[1]}"`);
   else document.documentElement.style.removeProperty('--og-font');
-  document.documentElement.style.setProperty('--og-tint', String(TINT_STEPS[t.tint ?? TINT_DEFAULT] ?? 1));
 }
 
 /** Applies the stored theme now and again when the light/dark theme changes (the brand text color depends on it). */

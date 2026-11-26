@@ -2,6 +2,11 @@
 
 The changes of this project, newest first. The changes of baseui itself are in the `CHANGELOG.md` of the repository root; where a change here needed a change of baseui, the entry says so.
 
+## The colors of the UI factory are the only colors
+
+- The **Blue cast** setting of the Theme page is removed, with `--og-tint`, `TINT_STEPS`, `TINT_DEFAULT` and the `tint` field of the theme (a stored cookie that has it is ignored). The dark theme is the navy of overgear.com and the UI factory (#050622, #131632, #1e2242, #293054; text #ededf5 and #a7a7c8), the same everywhere, with no mixing toward gray. The browsers that have no relative colors no longer matter: the colors are plain values
+- The new parts of the kit (`Callout`, `Mark`) stand in the place of the banner and the badges of the order result, the seller table, the sale line of the offer and the reward of the wallet, so the pages carry the marks of the factory
+
 ## The purchase in three steps: Buy now, the details, the payment
 
 - The offer has **Buy now** as its primary button and the cart as a small icon button beside it (a phone: in the pay bar, `PayBar` takes an optional `extra`). The offer keeps the options that change the price or already have a value (region, bosses, method, additional options); the loot rule, the raid slot and the note moved to the next step

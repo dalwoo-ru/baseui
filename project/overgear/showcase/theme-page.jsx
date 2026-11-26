@@ -14,7 +14,7 @@ import { SelectInput } from '../../../src/components/SelectInput.jsx';
 import { saveTheme, loadTheme, DEFAULT, MOTION_OPTIONS, BRAND_OPTIONS, SHAPE_OPTIONS, optionLabel } from '../../../site/theme.js';
 import { ICON_SETS } from '../../../src/icon-sets.js';
 import { AUDIENCES, AUDIENCE_DEFAULT, audienceOf } from '../audience.js';
-import { COOKIE, START, TINT_DEFAULT, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
+import { COOKIE, START, FONTS, FONTS_DEFAULT, applyOvergearTheme } from '../theme.js';
 
 // Overgear starts from the default of the system with the enhanced animations; the brand stays the default one (white in the dark theme)
 const RESET = { ...START };
@@ -62,9 +62,6 @@ export function Theme() {
           </Row>
           <Row title="Icons" hint="The icon set of the icons of the example: Base is the catalog of the components; the others are open-source libraries. A name is looked for in the set, else the nearest name by its words is taken, else the icon of Base">
             <SelectInput label="Icons" options={ICON_SETS.map(({ id, label }) => ({ value: id, label }))} value={theme.iconSet || 'base'} onValueChange={(iconSet) => set({ iconSet })} />
-          </Row>
-          <Row title="Blue cast" hint="How much blue the grays of the dark theme carry, in five steps: 1 is neutral gray, 5 is the deep navy of overgear.com. The accent blue does not change">
-            <SegmentedControl label="Blue cast" options={['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))} value={String((theme.tint ?? TINT_DEFAULT) + 1)} onValueChange={(v) => set({ tint: Number(v) - 1 })} />
           </Row>
           <Row title="Brand" hint="The color of primary buttons and of the current step; the default is white in the dark theme. Custom takes any color">
             <TokenGroup aria-label="Brand" options={seg(BRAND_OPTIONS)} value={[BRAND_OPTIONS.includes(theme.brand) ? theme.brand : 'default']} onValueChange={(v) => v[0] && set({ brand: v[0] })} />

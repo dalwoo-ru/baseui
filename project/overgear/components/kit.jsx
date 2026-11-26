@@ -14,9 +14,9 @@ export const CALLOUT_TONES = ['info', 'warning', 'success', 'error', 'preorder',
 const CALLOUT_ICON = { info: 'InfoCircle', warning: 'AlertTriangle', success: 'CheckCircle', error: 'AlertCircle', preorder: 'Clock', gold: 'Star01', blue: 'InfoCircle' };
 
 /** A note with a bar of its tone on the left and a tone that fades to the right. `tone`: info, warning, success, error, preorder, gold, blue. */
-export function Callout({ tone = 'info', title, children, icon, className }) {
+export function Callout({ tone = 'info', title, children, icon, className, ...rest }) {
   return (
-    <div role="note" className={cx('og-callout', className)} data-tone={tone}>
+    <div role="note" className={cx('og-callout', className)} data-tone={tone} {...rest}>
       <Icon name={icon || CALLOUT_ICON[tone]} size={20} className="og-callout__icon" />
       <div className="og-callout__body">
         {title && <p className="og-callout__title">{title}</p>}
@@ -29,8 +29,8 @@ export function Callout({ tone = 'info', title, children, icon, className }) {
 export const MARK_TONES = ['offer', 'preorder', 'cashback', 'free', 'brand', 'success', 'warning', 'info', 'neutral'];
 
 /** A mark of the factory: a short plate of a tone (offer, preorder, cashback, free, brand, success, warning, info, neutral). Not interactive. */
-export function Mark({ tone = 'brand', icon, children, className }) {
-  return <span className={cx('og-mark', className)} data-tone={tone}>{icon && <Icon name={icon} size={14} />}{children}</span>;
+export function Mark({ tone = 'brand', icon, children, className, ...rest }) {
+  return <span className={cx('og-mark', className)} data-tone={tone} {...rest}>{icon && <Icon name={icon} size={14} />}{children}</span>;
 }
 
 /** An amount with presets and the tiers of its discount: the number input, the preset buttons, and a line that says the discount it has and what the next tier gives. `tiers`: [{ quantity, rate }]. */

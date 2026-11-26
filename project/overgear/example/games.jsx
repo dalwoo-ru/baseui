@@ -10,7 +10,6 @@ import { Table, proportional } from '../../../src/components/Table.jsx';
 import { Accordion } from '../../../src/components/Accordion.jsx';
 import { List, ListItem } from '../../../src/components/List.jsx';
 import { Card } from '../../../src/components/Card.jsx';
-import { Badge } from '../../../src/components/Badge.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Pagination } from '../../../src/components/Pagination.jsx';
 import { NumberInput } from '../../../src/components/NumberInput.jsx';
@@ -25,6 +24,7 @@ import { GAMES, CATEGORIES, OFFERS, SERVICES, SELLERS, REGIONS, REALMS, FACTIONS
 import { matchGames, matchOffers } from './suggest.js';
 import { useAddedToCart, Page, PageHead, Section, GameTile, OfferListing, Stars, SortChip, CARD_X } from './ui.jsx';
 import { useStore } from './store.jsx';
+import { Callout, Mark } from '../components/kit.jsx';
 
 /** The offers of all the games: a listing like the page of a game, filtered by the group of games and sorted. */
 export function Offers({ category = 'All games' }) {
@@ -152,7 +152,7 @@ export function Gold() {
               selectedKeys={[pick]}
               onSelectionChange={(k) => k[0] && setPick(k[0])}
               columns={[
-                { key: 'name', header: 'Seller', width: proportional(2, { minWidth: 160 }), renderCell: (s) => <span className="og-row">{s.name}{s.online && <Badge variant="success" size="sm" label="Online" />}</span> },
+                { key: 'name', header: 'Seller', width: proportional(2, { minWidth: 160 }), renderCell: (s) => <span className="og-row">{s.name}{s.online && <Mark tone="success">Online</Mark>}</span> },
                 { key: 'rating', header: 'Reliability', width: proportional(2, { minWidth: 150 }), renderCell: (s) => <Stars value={s.rating} reviews={s.orders} /> },
                 { key: 'stock', header: 'In stock', width: proportional(1, { minWidth: 90 }), renderCell: (s) => `${s.stock}K` },
                 { key: 'per', header: 'Per 1K', width: proportional(1, { minWidth: 80 }), renderCell: (s) => money(s.per) },

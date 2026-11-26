@@ -6,7 +6,6 @@
 import { useEffect, useRef } from '../../../src/react.js';
 import { Button, IconButton } from '../../../src/components/Button.jsx';
 import { ButtonGroup } from '../../../src/components/ButtonGroup.jsx';
-import { Banner } from '../../../src/components/Banner.jsx';
 import { Spinner } from '../../../src/components/Spinner.jsx';
 import { Status } from '../../../src/components/Status.jsx';
 import { Icon } from '../../../src/components/Icon.jsx';
@@ -17,6 +16,7 @@ import { go, goReplace, href, useMedia } from './util.js';
 import { useStore } from './store.jsx';
 import { SupportButton, useSupportAction } from './order.jsx';
 import { resultView, POLL_MS } from './order-core.js';
+import { Callout, Mark } from '../components/kit.jsx';
 
 const LOGO_FULL = 'https://overgear.com/images/overgear-logo-full.svg';
 const ICONS = { success: 'CheckCircle', error: 'XCircle', warning: 'AlertTriangle', check: 'Clock' };
@@ -79,7 +79,7 @@ export function CheckoutResult({ result, orderLink, transaction }) {
           description={view.text}
           action={buttons}
         />
-        {view.note && <Banner status="success">{view.note}</Banner>}
+        {view.note && <Callout tone="success">{view.note}</Callout>}
       </div>
     </ResultShell>
   );

@@ -23,6 +23,7 @@ import { useAddedToCart, Page, PageHead, Section, OfferListing, BADGE_VARIANT, b
 import { useStore } from './store.jsx';
 import { Faq } from './games.jsx';
 import { klarnaMonthly } from './details.jsx';
+import { Callout, Mark } from '../components/kit.jsx';
 
 const REGIONS = [{ value: 'eu', label: 'EU' }, { value: 'us', label: 'US' }];
 // the way it is played: the price of a way is a share of the price of the offer
@@ -120,7 +121,7 @@ export function Offer({ id }) {
             </div>
             {sale && (
               <p className="og-sale" data-test-id="offer-sale">
-                <Badge size="md" variant="success-light" label={`−${sale.percent}%`} />
+                <Mark tone="offer">{`−${sale.percent}%`}</Mark>
                 <s className="bui-strike">{money(wasPrice(unit, sale.percent))}</s>
                 <span aria-hidden="true">·</span>
                 <span className="og-sale__save">{`You save ${money(wasPrice(unit, sale.percent) - unit)}`}</span>
