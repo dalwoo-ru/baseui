@@ -1,0 +1,88 @@
+/* The blocks of the configurator pages (components/configurator.jsx), from the Overgear UI factory. The colors are the --og-* tokens of overgear.css. */
+
+/* the switch with the price pills: equal outline buttons, the chosen one an indigo fill with the primary border */
+.og-count, .og-region { min-width: 0; margin: 0; padding: 0; border: 0; }
+.og-count__legend { padding: 0; margin-bottom: var(--bui-spacing-1-5); font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); font-weight: var(--bui-font-weight-bold); }
+.og-count__list { display: grid; grid-template-columns: repeat(var(--og-count-n, 3), minmax(0, 1fr)); gap: var(--bui-spacing-2); }
+.og-count__item { position: relative; height: 40px; justify-content: center; overflow: visible; border: 2px solid var(--og-control-border); border-radius: var(--bui-radius-lg); background: var(--og-control); color: var(--og-text); font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); font-weight: var(--bui-font-weight-bold); }
+.og-count--pills .og-count__item { padding-top: var(--bui-spacing-1-5); }
+.og-count__item:hover:not([data-on]) { border-color: var(--og-control-hover); background: var(--og-control-hover); }
+.og-count__item[data-on] { border-color: var(--og-primary); background: var(--og-selected); color: var(--og-text); }
+.og-count__pill { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 0 var(--bui-spacing-1-5); border-radius: var(--bui-radius-sm); background: linear-gradient(90deg, var(--og-offer-from), var(--og-offer-to)); color: var(--og-offer-ink); font-size: var(--bui-text-xs); line-height: var(--bui-text-xs--line-height); font-weight: var(--bui-font-weight-bold); pointer-events: none; white-space: nowrap; }
+.og-count__note { margin: var(--bui-spacing-2) 0 0; font-size: var(--bui-text-sm); line-height: var(--bui-text-sm--line-height); color: var(--og-muted); }
+
+/* the region: the legend beside two flag buttons */
+.og-region { display: flex; align-items: center; gap: var(--bui-spacing-3); }
+.og-region__legend { float: left; padding: 0; font-size: var(--bui-text-base); font-weight: var(--bui-font-weight-bold); color: var(--og-field-label); }
+.og-region__list { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--bui-spacing-2); }
+.og-region__item { height: 40px; justify-content: center; gap: var(--bui-spacing-2); border: 2px solid var(--og-control-border); border-radius: var(--bui-radius-lg); background: var(--og-control); color: var(--og-text); font-weight: var(--bui-font-weight-bold); }
+.og-region__item:hover:not([data-on]) { border-color: var(--og-control-hover); background: var(--og-control-hover); }
+.og-region__item[data-on] { border-color: var(--og-primary); background: var(--og-region-selected); color: var(--og-text); }
+.og-region__label { display: inline-flex; align-items: center; gap: var(--bui-spacing-2); }
+.og-region__price { font-weight: var(--bui-font-weight-normal); color: var(--og-muted); }
+
+/* an add-on: a row card, the chosen one with a primary border and a deep indigo fill */
+.og-addon { border: 2px solid transparent; border-radius: var(--bui-radius-xl); background: var(--og-control); box-shadow: none; }
+.og-addon:hover { background: var(--og-card); }
+.og-addon[data-checked] { border-color: var(--og-primary); background: var(--og-picker-checked); }
+.og-addon--off { opacity: 0.5; }
+.og-addon__row { display: flex; align-items: center; gap: var(--bui-spacing-3); min-height: 56px; padding: var(--bui-spacing-2) var(--bui-spacing-3) var(--bui-spacing-2) var(--bui-spacing-3); text-align: start; }
+.og-addon__icon { position: relative; flex: none; display: block; width: 36px; height: 36px; }
+.og-addon__icon img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.og-addon__mark { position: absolute; right: -4px; bottom: -4px; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 2px solid var(--og-control); border-radius: var(--bui-radius-full); background: var(--og-muted); color: var(--og-control); }
+.og-addon[data-checked] .og-addon__mark { background: var(--og-primary); color: var(--og-text); }
+.og-addon__text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--bui-spacing-0-5); }
+.og-addon__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--bui-spacing-2); }
+.og-addon__head strong { font-size: var(--bui-text-sm); line-height: var(--bui-text-sm--line-height); font-weight: var(--bui-font-weight-bold); }
+.og-addon__price { flex: none; font-size: var(--bui-text-sm); color: var(--og-picker-price); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.og-addon[data-checked] .og-addon__price { color: var(--og-picker-price-checked); }
+.og-addon__text small { font-size: var(--bui-text-xs); line-height: var(--bui-text-xs--line-height); color: var(--og-muted); }
+
+/* how it works: a route of numbered pins on a winding dotted line, the result gold at the end */
+.og-how { min-width: 0; }
+.og-how__promise { margin: 0 0 var(--bui-spacing-6); max-width: 640px; font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); color: var(--og-muted); }
+.og-how__card { container-type: inline-size; border: 1px solid var(--og-story-border); border-radius: var(--bui-radius-xl); background: var(--og-card); padding: var(--bui-spacing-4) var(--bui-spacing-6) var(--bui-spacing-8); }
+.og-how__route { position: relative; }
+.og-how__line { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 184px; overflow: visible; pointer-events: none; }
+.og-how__path { fill: none; stroke: var(--og-quest-route); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.og-how__path--gold { stroke: var(--og-how-gold-ring); }
+.og-how__steps { position: relative; display: grid; grid-template-columns: repeat(var(--og-how-n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.og-how__step { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding-inline: var(--bui-spacing-3); text-align: center; }
+.og-how__step--low { padding-top: var(--bui-spacing-16, 64px); }
+.og-how__pin { position: relative; display: grid; place-items: center; width: 80px; height: 80px; margin-top: var(--bui-spacing-4); flex: none; }
+.og-how__drop { position: absolute; inset: 0; transform: rotate(-45deg); border-radius: 50% 50% 50% 0; background: linear-gradient(135deg, var(--og-how-pin-from), var(--og-how-pin-to)); box-shadow: 0 0 0 3px var(--og-how-gap), 0 0 0 4px var(--og-how-pin-ring), 0 10px 20px var(--og-how-shadow); }
+.og-how__step[data-tone="gold"] .og-how__drop { background: linear-gradient(135deg, var(--og-how-gold-from), var(--og-how-gold-to)); box-shadow: 0 0 0 3px var(--og-how-gap), 0 0 0 4px var(--og-how-gold-ring), 0 0 30px var(--og-how-gold-glow); }
+.og-how__step[data-tone="chance"] .og-how__drop { background: var(--og-how-chance-fill); box-shadow: none; outline: 2px dashed var(--og-how-chance); outline-offset: 2px; }
+.og-how__art { position: relative; width: 52px; height: 52px; object-fit: contain; border-radius: var(--bui-radius-xl); }
+.og-how__art--cover { object-fit: cover; border-radius: var(--bui-radius-full); }
+.og-how__copy { min-width: 0; margin-top: var(--bui-spacing-8); }
+.og-how__title { margin: 0; font-size: var(--bui-text-base); line-height: var(--bui-text-base--line-height); font-weight: var(--bui-font-weight-bold); text-wrap: balance; }
+.og-how__step[data-tone="gold"] .og-how__title { color: var(--og-quest-goal); }
+.og-how__n { margin-inline-end: var(--bui-spacing-1); font-size: var(--bui-text-2xl); line-height: 1; font-weight: var(--bui-font-weight-bold); font-variant-numeric: tabular-nums; color: var(--og-how-number); }
+.og-how__step[data-tone="gold"] .og-how__n { color: var(--og-how-gold-ring); }
+.og-how__step[data-tone="chance"] .og-how__n { color: var(--og-how-chance); }
+.og-how__say { margin: var(--bui-spacing-2) 0 0; font-size: var(--bui-text-sm); line-height: 1.55; color: var(--og-quest-text); }
+.og-how__say strong { font-weight: var(--bui-font-weight-bold); color: var(--og-quest-strong); }
+@container (max-width: 639px) {
+  .og-how__line { display: none; }
+  .og-how__steps { grid-template-columns: 1fr; }
+  .og-how__step, .og-how__step--low { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: start; gap: var(--bui-spacing-3); padding: 0 0 var(--bui-spacing-6); text-align: start; }
+  .og-how__pin { width: 56px; height: 56px; margin-top: var(--bui-spacing-1); }
+  .og-how__art { width: 36px; height: 36px; }
+  .og-how__copy { margin-top: 0; }
+}
+
+/* the tooltip of an item, as the game draws it */
+.og-tip { width: max-content; max-width: 300px; padding: var(--bui-spacing-2) var(--bui-spacing-3); border: 1px solid var(--og-wow-tooltip-border); border-radius: var(--bui-radius-sm); background: var(--og-wow-tooltip); color: var(--og-text); text-align: start; font-size: var(--bui-text-sm); line-height: 1.45; box-shadow: 0 6px 18px var(--og-shadow); }
+.og-tip p { margin: 0; }
+.og-tip__name { font-size: var(--bui-text-base); line-height: 1.35; font-weight: var(--bui-font-weight-bold); }
+.og-tip__split { display: flex; justify-content: space-between; gap: var(--bui-spacing-6); }
+.og-tip__green { color: var(--og-wow-green); }
+.og-tip__yellow { color: var(--og-gold); }
+.og-tip__grey { color: var(--og-muted); }
+.og-q--poor { color: var(--og-muted); }
+.og-q--common { color: var(--og-text); }
+.og-q--uncommon { color: var(--og-wow-green); }
+.og-q--rare { color: var(--og-quality-rare); }
+.og-q--epic { color: var(--og-quality-epic); }
+.og-q--legendary { color: var(--og-quality-legendary); }

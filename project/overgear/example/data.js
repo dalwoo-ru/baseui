@@ -235,6 +235,8 @@ export const MORE_OFFERS = [
 ];
 
 OFFERS.push(...MORE_OFFERS);
+// the product page of the factory (lair.jsx): an offer of the store too, so the cart, the listings and the search know it
+OFFERS.push({ id: 'onyxias-lair', game: 'wow-forever', service: 'raids', title: 'Onyxia’s Lair', price: 377.99, eta: '7 days', bullets: ['Onyxia defeated on your character', 'Every drop for your spec is yours', 'Piloted, self-play or remote'], badge: undefined, rating: 4.9, reviews: 283, image: './assets/lair/onyxia-head.webp' });
 OFFERS.forEach((o) => { o.image = o.image || EXTRA_IMAGES[o.id]; });
 // how many times an offer was bought (invented, grows with its reviews)
 OFFERS.forEach((o, i) => { o.sold = Math.round(o.reviews * (5 + (i % 4) * 1.5)) + 40; });

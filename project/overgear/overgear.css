@@ -1,5 +1,6 @@
 @import url("fonts/catalogue/catalogue.css");
-@import url("components/components.css");   /* the components of the sublibrary: project/overgear/components */   /* the fonts of the catalogue uncut.wtf that are in this repository: a file is fetched only when its family is used */
+@import url("components/components.css");
+@import url("components/configurator.css");   /* the blocks of the configurator pages */   /* the components of the sublibrary: project/overgear/components */   /* the fonts of the catalogue uncut.wtf that are in this repository: a file is fetched only when its family is used */
 /* The font of Overgear: Apfel Grotezk by Collletttivo (SIL Open Font License 1.1, see fonts/LICENSE.txt). It is the heading font and the text font of the pages that load this file. */
 /* The three weights of the family: Regular 400, Mittel 500 (Semi-Bold, 500 to 600), Fett 700 (Bold). Satt is not used. */
 @font-face { font-family: "Apfel Grotezk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ApfelGrotezk-Regular.woff2") format("woff2"); }
@@ -76,3 +77,76 @@ html[data-og-fonts]:not([data-og-fonts="apfel"], [data-og-fonts="site"]) {
 }
 html[data-og-fonts="site"] body { letter-spacing: -0.2px; }
 html[data-og-fonts="site"] :is(h1, h2, h3, h4, h5, h6) { letter-spacing: -0.4px; }
+
+/* The colors of the configurator pages (the product page, the category page), taken from the Overgear UI factory (engine/src/index.css, Overgear 4.0). Their job is named, never their hue;
+   the hex values live here and nowhere else, the components and the pages use the variables. They are the dark theme of the store. */
+:root {
+  --og-control: #050622;
+  --og-control-border: #30355a;
+  --og-control-hover: #293054;
+  --og-outline-border: #3b4062;
+  --og-selected: #202167;
+  --og-selected-edge: #8f88ff;
+  --og-primary: #564fff;
+  --og-card: #0d1028;
+  --og-secondary: #1e2242;
+  --og-divider: #262d4b;
+  --og-text: #ffffff;
+  --og-text-secondary: #c0c0d6;
+  --og-muted: #a7a7c8;
+  --og-surface-raised: #24294b;
+  --og-booking-from: #181b38cc;
+  --og-booking-to: #0a0d26;
+  --og-offer-from: #20402e;
+  --og-offer-to: #152331;
+  --og-offer-ink: #c7edb3;
+  --og-shadow: #0009;
+  --og-success: #96d473;
+  --og-orange: #ff9548;
+  --og-gold: #e3b85f;
+  --og-warning: #ffd748;
+  --og-preorder: #ff5a72;
+  --og-trustpilot: #00b67a;
+  --og-proof: #e9e9f4;
+  --og-goal-row: #0d102840;
+  --og-goal-row-border: #7a7fc030;
+  --og-region-selected: #272453;
+  --og-story-border: #2c3150;
+  --og-picker-checked: #14154a;
+  --og-picker-price: #8d8fb0;
+  --og-picker-price-checked: #c3c0ff;
+  --og-field-label: #e6e6f3;
+  --og-link-hover: #c7c0ff;
+  --og-ring: #b2aaff;
+  --og-scene-base: #1e2242;
+  --og-scene-shade: linear-gradient(0deg, #050622 6%, #05062285 62%, #050622b3);
+  --og-character-panel: radial-gradient(ellipse at 66% 53%, #2f3478a0, transparent 64%), linear-gradient(115deg, #070a2b, #0d1235 66%, #080b28);
+  --og-scene-chevron: #7a77ff30;
+  --og-scene-chevron-glow: #7a77ff06;
+  --og-character-shadow: #02031a55;
+  --og-hero-art-fade: linear-gradient(transparent 0, #000 12%, #000 76%, transparent 100%), linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%);
+  /* how it works: violet steps warming to the gold result */
+  --og-how-gap: var(--og-card);
+  --og-how-shadow: #00000099;
+  --og-how-number: #8a83ff;
+  --og-how-pin-from: #5a52ea;
+  --og-how-pin-to: #2c2790;
+  --og-how-pin-ring: #8d84ff88;
+  --og-how-gold-from: #ffe0a0;
+  --og-how-gold-to: #b48632;
+  --og-how-gold-ring: #e6c37a;
+  --og-how-gold-glow: #e6c37a4d;
+  --og-how-chance: #b5afe0;
+  --og-how-chance-fill: #16163c;
+  --og-quest-route: #b2a0d9;
+  --og-quest-text: #a9acc9;
+  --og-quest-strong: #e5e3f5;
+  --og-quest-goal: #f0dcae;
+  /* the in-game tooltip and the colors of the quality of an item */
+  --og-wow-tooltip: #050a1cf0;
+  --og-wow-tooltip-border: #8d93ad;
+  --og-wow-green: #1eff00;
+  --og-quality-rare: #4da3ff;
+  --og-quality-epic: #c58cff;
+  --og-quality-legendary: #ffa64d;
+}

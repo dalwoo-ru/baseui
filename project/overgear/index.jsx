@@ -7,3 +7,4 @@ export { CashbackMark, CashbackTag, CASHBACK, CASHBACK_HINT, cashbackOf } from '
 export { PayBar, PayBarContent } from './components/paybar.jsx';
 export { CategoryBar } from './components/categorybar.jsx';
 export { money } from './components/money.js';
+export { CountSwitch, RegionSelect, AddonTile, HowItWorks, ItemTooltip, QUALITY } from './components/configurator.jsx';

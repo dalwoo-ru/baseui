@@ -12,6 +12,8 @@ import { Home } from './home.jsx';
 import { Offers, Game, Gold, SearchResults } from './games.jsx';
 import { Catalog, CatalogDesktop, CatalogGame, CatalogGroup, CatalogBar } from './catalog.jsx';
 import { Offer } from './offer.jsx';
+import { Lair } from './lair.jsx';
+import { Dungeons } from './dungeons.jsx';
 import { Cart, CartDrawer, Checkout } from './cart.jsx';
 import { Details } from './details.jsx';
 import { Orders, OrdersBar } from './orders.jsx';
@@ -37,8 +39,9 @@ function Body({ route, onLogin, mobile }) {
     if (third === 'gold') return <Gold />;
     return <Game slug={second} service={route.query.s || 'hot'} />;
   }
+  if (first === 'dungeons') return <Dungeons />;
   if (first === 'search') return <SearchResults q={route.query.q} />;
-  if (first === 'offer') return <Offer id={second} />;
+  if (first === 'offer') return second === 'onyxias-lair' ? <Lair /> : <Offer id={second} />;
   if (first === 'cart') return <Cart />;
   if (first === 'checkout') return second === 'result' ? <CheckoutResult result={third} orderLink={route.query.orderLink} transaction={route.query.transaction} /> : second === 'details' ? <Details /> : <Checkout />;
   if (first === 'rank') return <RankPage onLogin={onLogin} />;

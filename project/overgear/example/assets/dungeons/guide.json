@@ -1,0 +1,27 @@
+{
+  "guides": {
+    "scarlet-monastery": {
+      "title": "Four wings. One monastery.",
+      "intro": "Plan the entrance, unlock the doors and collect your faction’s quests.",
+      "access": [
+        { "title": "Entrance / Tirisfal Glades", "text": "Northeast Tirisfal, at 84.8, 30.3. All four wings share the entrance hall." },
+        { "title": "Entry / level 20", "text": "Group Finder lists the dungeon from level 30. These are different requirements." },
+        { "title": "Start with Graveyard and Library", "text": "Both wings are open. Take the Scarlet Key from Doan’s Strongbox in the Library." },
+        { "title": "Then Armory and Cathedral", "text": "The Scarlet Key opens both doors. A rogue with 175 Lockpicking can also open them." }
+      ],
+      "quests": [
+        { "title": "Horde / 5 dungeon quests", "text": "Into The Scarlet Monastery, Compendium of the Fallen, Vorrel’s Revenge, Hearts of Zeal and Test of Lore." },
+        { "title": "Alliance / 3 dungeon quests", "text": "Mythology of the Titans, In the Name of the Light and Past Due." },
+        { "title": "Mage / Rituals of Power", "text": "Pick up from Magus Tirth in Thousand Needles. Find the book in the Library, then return it to Tabetha in Dustwallow Marsh." }
+      ],
+      "note": "Into The Scarlet Monastery and In the Name of the Light need targets in the Library, Armory and Cathedral."
+    }
+  },
+  "setScope": {
+    "scarlet-monastery": "All four Scarlet Monastery wings.",
+    "blackrock-depths": "Lower City in the 46–52 set; Emperor Run in the 54–58 set.",
+    "dire-maul": "Dire Maul East is included in the 54–58 set.",
+    "lower-blackrock-spire": "Lower Blackrock Spire is included in the 54–58 set.",
+    "stratholme": "Both Stratholme sides are included in the 58–60 set."
+  }
+}

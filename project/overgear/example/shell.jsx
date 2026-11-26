@@ -247,7 +247,7 @@ export function Footer() {
         <div className="og-footer__cols">
           {col('Overgear', [['About us', '/info/about'], ['Work with us', '/info/careers'], ['Guides', '/info/guides'], ['Contact us', '/info/contact'], ['Get help', '/info/help'], ['Guarantees', '/info/guarantees']])}
           {col('Legal', [['Terms and conditions', '/info/terms'], ['Privacy policy', '/info/privacy'], ['Refund policy', '/info/refund'], ['Cookies policy', '/info/cookies'], ['Consent Preferences', '/info/consent'], ['Credential on File Agreement', '/info/credential']])}
-          {col('World of Warcraft', [['WoW Boosting', '/games/wow'], ['WoW Gold', '/games/wow/gold'], ['Mythic+ Dungeon boost', '/games/wow?s=mythic'], ['WoW Raid Boost', '/games/wow?s=raids'], ['PvP Boosting', '/games/wow?s=pvp'], ['WoW Power Leveling', '/games/wow']])}
+          {col('World of Warcraft', [['WoW Boosting', '/games/wow'], ['WoW Gold', '/games/wow/gold'], ['Mythic+ Dungeon boost', '/games/wow?s=mythic'], ['WoW Raid Boost', '/games/wow?s=raids'], ['PvP Boosting', '/games/wow?s=pvp'], ['WoW Power Leveling', '/games/wow'], ['WoW Forever Dungeons', '/dungeons'], ['Onyxia’s Lair', '/offer/onyxias-lair']])}
           {col('WoW Mists of Pandaria', [['Mists of Pandaria Boosting', '/games/wow'], ['Mists of Pandaria Gold', '/games/wow/gold'], ['Mists of Pandaria Power Leveling', '/games/wow'], ['Mists of Pandaria Raids', '/games/wow?s=raids'], ['Mists of Pandaria PvP Boosting', '/games/wow?s=pvp']])}
         </div>
         <div className="og-stack og-stack--related">

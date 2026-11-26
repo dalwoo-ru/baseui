@@ -2,6 +2,7 @@
 ConstitutionBanner.js
 components/cashback.js
 components/categorybar.js
+components/configurator.js
 components/paybar.js
 components/trustpilot.js
 example/account.js
@@ -10,9 +11,11 @@ example/bonuses.js
 example/cart.js
 example/catalog.js
 example/details.js
+example/dungeons.js
 example/games.js
 example/home.js
 example/info.js
+example/lair.js
 example/offer.js
 example/order-page.js
 example/order-result.js
