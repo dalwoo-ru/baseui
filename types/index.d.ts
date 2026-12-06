@@ -4096,8 +4096,8 @@ export interface TableProps extends Omit<ComponentProps<'table'>, "data" | "colu
    */
   loading?: boolean;
   /**
-   * Shown when there are no rows
-   * @default 'No data'
+   * Shown when there are no rows. Give your own: a `Status` that says what the rows are, why there are none and how to add the first one (rule C3)
+   * @default 'Nothing here yet'
    */
   emptyState?: ReactNode;
   children?: ReactNode;

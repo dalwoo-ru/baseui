@@ -18,6 +18,7 @@ python3 -m http.server 8000   # any static server
 | --- | --- |
 | `npm test` | vitest on jsdom: a render snapshot of every story and behaviour tests of the main components |
 | `npm run find -- "<task>"` | what the system has for a task: components, rules, defaults, templates and the flows of the projects; `component <Name>`, `rule <id>`, `template <id>` read one in full (`--json` for a tool) |
+| `npm run decide` | the decisions of the person by class, how often the agent chose the same, and the rung that gives (`ask`, `propose`, `act`); `-- <class>` prints the lessons, `-- add …` writes one (`decisions.jsonl`) |
 | `npm run typecheck` | `tsc` with `checkJs` over the sources: unknown names, wrong imports, arity, missing members |
 | `npm run types` | `types/index.d.ts` from `describe()` |
 | `npm run registry` | `registry.json` and `r/*.json` (shadcn registry) |

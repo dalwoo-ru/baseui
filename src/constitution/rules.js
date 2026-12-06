@@ -101,7 +101,7 @@ export const RULES = [
     do: 'Start media only on request, give it controls, and let people extend or switch off any time limit',
     dont: 'Do not autoplay sound or video, and do not move a carousel on a timer without a pause',
     why: 'Moving or timed content cannot be read at one’s own pace',
-    source: 'WCAG 1.4.2, 2.2.1, 2.2.2', check: 'review',
+    source: 'WCAG 1.4.2, 2.2.1, 2.2.2', check: 'partial',
     signals: ['autoplay', 'auto-advancing carousel', 'countdown that cannot be extended'],
   },
   {
@@ -109,7 +109,7 @@ export const RULES = [
     do: 'Let the layout survive 200% zoom and a 320px width: text reflows, nothing is cut off',
     dont: 'Do not lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text',
     why: 'Low-vision users magnify the page',
-    source: 'WCAG 1.4.4, 1.4.10', check: 'review',
+    source: 'WCAG 1.4.4, 1.4.10', check: 'partial',
     signals: ['disable zoom', 'fixed height text box', 'pixel-perfect only at one size'],
   },
 
@@ -184,7 +184,7 @@ export const RULES = [
     do: 'Put a message where it belongs: validation next to the field, a short outcome in a Toast, a problem that needs action in a Banner, the state of a whole view in Status. Show Skeleton when the layout of what loads is known and Spinner when it is not',
     dont: 'Do not show form errors as toasts, block a person with a toast, stack banners of one status, or show a skeleton and a spinner on the same area',
     why: 'A toast disappears before it is read; a banner that stays is for what has to be dealt with',
-    source: 'UX writing: error messages; Astryx guidelines (adapted)', check: 'review',
+    source: 'UX writing: error messages; Astryx guidelines (adapted)', check: 'partial',
     signals: ['show a toast for form errors', 'toast for a critical error', 'several banners at once', 'spinner on top of skeleton'],
   },
   {
@@ -341,7 +341,7 @@ export const RULES = [
     do: 'Take icons from the catalog, in one style (outline) with the standard stroke, the same everywhere. Use filled for the active or selected state',
     dont: 'Do not mix icon libraries, emoji as icons, or outline and filled icons at random',
     why: 'Mixed icon styles look like a collage',
-    source: 'baseui Icons', check: 'review',
+    source: 'baseui Icons', check: 'partial',
     signals: ['use emoji as icons', 'icons from another library', 'mix icon styles'],
   },
   {
@@ -366,7 +366,7 @@ export const RULES = [
     do: 'Badge only what a person must notice or act on. Use the success, warning and error variants for system status, and the color variants to categorize. Keep a label to one or two words',
     dont: 'Do not badge every healthy item, use a badge for metadata such as a date or a duration, repeat one badge in every row, or make a badge clickable',
     why: 'When every row has a badge, none of them is seen',
-    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'review',
+    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'partial',
     signals: ['add an Active badge to every row', 'badge everything', 'a clickable badge', 'a status badge on each item'],
   },
   {
@@ -460,7 +460,7 @@ export const RULES = [
     do: 'Start a button label with a verb and name the outcome: "Save changes", "Create account", "Download report"',
     dont: 'Do not label buttons "Submit", "OK", "Click here" or "Yes"',
     why: 'A person should know what will happen before they press',
-    source: 'UX writing: CTAs', check: 'review',
+    source: 'UX writing: CTAs', check: 'partial',
     signals: ['button says Submit', 'OK button', 'click here', 'Yes and No buttons'],
   },
   {
@@ -468,7 +468,7 @@ export const RULES = [
     do: 'Write an error as what happened, why, and what to do: "Payment declined. Your bank declined the card. Try another card or contact your bank."',
     dont: 'Do not write "Error", "Invalid input", an error code alone, or blame the person',
     why: 'An error that gives no way forward is a dead end',
-    source: 'UX writing: error messages', check: 'review',
+    source: 'UX writing: error messages', check: 'partial',
     signals: ['just say error', 'invalid input', 'show the error code', 'Something went wrong'],
   },
   {
@@ -476,7 +476,7 @@ export const RULES = [
     do: 'Say what the place is for, why it is empty and how to start: "No projects yet. Create your first project to invite your team."',
     dont: 'Do not leave it blank, or write "No data"',
     why: 'An empty screen is the best moment to explain',
-    source: 'UX writing: empty states', check: 'review',
+    source: 'UX writing: empty states', check: 'partial',
     signals: ['no data', 'leave it empty', 'blank state'],
   },
   {
@@ -484,7 +484,7 @@ export const RULES = [
     do: 'Write the way a helpful person talks, with the fewest words that carry the meaning, and the same term for the same thing. Use sentence case',
     dont: 'Do not use jargon, internal names, lorem ipsum or filler like "Welcome to our amazing platform"',
     why: 'Every extra word is one more to read',
-    source: 'UX writing: principles', check: 'review',
+    source: 'UX writing: principles', check: 'partial',
     signals: ['lorem ipsum', 'marketing fluff', 'technical jargon in the UI', 'TITLE CASE EVERYWHERE'],
   },
 

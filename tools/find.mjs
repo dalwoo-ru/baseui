@@ -11,6 +11,7 @@
 //
 // Ask in English: the texts of the system are English. The data is tools/lib/catalog.mjs (nothing is typed there again).
 import { KINDS, entry, loadCatalog, search, suggest } from './lib/catalog.mjs';
+import { heldBy, holders } from './lib/rule-holders.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (name) => { const i = argv.indexOf(name); if (i < 0) return false; argv.splice(i, 1); return true; };
@@ -45,7 +46,7 @@ const print = {
     if (!full) lines.push('', `The description of every prop: ${RUN} component ${c.name} --full`);
     return lines;
   },
-  rule: (r) => [`# ${r.id} ${r.title} (${r.level})`, '', `Do: ${r.do}`, `Don't: ${r.dont.replace(/^Do not /, '')}`, `Why: ${r.why}`, `Check: ${r.check}${r.tool ? ` (${r.tool})` : ''} · Source: ${r.source}`, ...(r.signals?.length ? [`A request breaks it when it asks for: ${r.signals.join('; ')}`] : [])],
+  rule: (r) => [`# ${r.id} ${r.title} (${r.level})`, '', `Do: ${r.do}`, `Don't: ${r.dont.replace(/^Do not /, '')}`, `Why: ${r.why}`, `Held by: ${heldBy(holders()[r.id])} · Source: ${r.source}`, ...(r.signals?.length ? [`A request breaks it when it asks for: ${r.signals.join('; ')}`] : [])],
   default: (d) => [`# ${d.title}`, '', ...d.text.map((x) => `- ${x}`), '', `Serves: ${d.rules.map((id) => `${id} ${rule(id)?.title || ''}`.trim()).join(', ')}`],
   term: (t) => [`# ${t.term}`, '', t.means, ...(t.not ? [`Not: ${t.not}`] : [])],
   template: (t) => [

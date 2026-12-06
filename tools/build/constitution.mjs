@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RETIRED, RULES } from '../../src/constitution/rules.js';
 import { ruleMarkdown } from './constitution-markdown.mjs';
 import { PRODUCT_LADDER, VOCABULARY_LINES } from '../../src/constitution/vocabulary.js';
-import { ontologyLines, WHERE } from '../../src/constitution/ontology.js';
+import { ontologyLines, WHERE, DECISIONS } from '../../src/constitution/ontology.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const musts = RULES.filter((r) => r.level === 'must').length;
@@ -102,6 +102,10 @@ const agents = [
   '',
   '- When a person reverses a decision that a rule or a check holds, change the rule and the check in the same commit: retire the id (an id is never reused) and write the new decision, instead of leaving a check that fails or a rule that says the opposite',
   '- When the same property of the same kind of thing is changed a third time (a gap, a padding, a radius, a color), stop and say that it should be a rule, a default or a token; add it to the constitution, to `AGENT_DEFAULTS` or to the sublibrary, with a check where one can be written',
+  '',
+  '## The decisions of the person',
+  '',
+  ...DECISIONS.map((l) => `- ${l}`),
   '',
   '## Vocabulary',
   '',

@@ -126,6 +126,38 @@ describe('constitution', () => {
       expect(audit('<div role="tooltip">Pay now <button>Pay</button></div>').U10).toBeTruthy();
       expect(audit('<div role="tooltip">Copies the link</div>').U10).toBeUndefined();
     });
+    test('C1: a button that does not say what it does', () => {
+      expect(audit('<button>OK</button>').C1).toBeTruthy();
+      expect(audit('<button>Submit</button><a data-variant="primary" href="/x">Click here</a>').C1.count).toBe(2);
+      expect(audit('<button>Save changes</button><button>Cancel</button><p>OK</p>').C1).toBeUndefined();
+    });
+    test('C2: an error that says nothing; a sentence with the word in it is not found', () => {
+      expect(audit('<div role="alert">Something went wrong.</div>').C2).toBeTruthy();
+      expect(audit('<label>Email <input aria-invalid="true" aria-describedby="e"></label><p id="e">Invalid input</p>').C2).toBeTruthy();
+      expect(audit('<div role="alert">Payment declined. Try another card</div><p>Error</p>').C2).toBeUndefined();
+    });
+    test('C3 and C5: an empty state that says nothing, and a filler text', () => {
+      expect(audit('<table><tbody><tr><td>No data</td></tr></tbody></table>').C3).toBeTruthy();
+      expect(audit('<p>No projects yet. Create the first one to invite your team</p>').C3).toBeUndefined();
+      expect(audit('<p>Lorem ipsum dolor sit amet</p>').C5).toBeTruthy();
+    });
+    test('D6, D9: an emoji for an icon, a badge that is pressed', () => {
+      expect(audit('<button aria-label="Like">❤️</button>').D6).toBeTruthy();
+      expect(audit('<button>Like ❤️</button>').D6).toBeUndefined();
+      expect(audit('<button class="bui-badge">New</button>').D9).toBeTruthy();
+      expect(audit('<button>Inbox <span data-slot="badge">3</span></button>').D9).toBeUndefined();
+    });
+    test('A12, U9: media that starts by itself, banners of one status stacked', () => {
+      expect(audit('<video autoplay src="a.mp4"></video>').A12).toBeTruthy();
+      expect(audit('<video autoplay muted src="a.mp4"></video><video controls src="a.mp4"></video>').A12).toBeUndefined();
+      expect(audit('<div><div data-slot="banner" data-status="error">Card declined</div><div data-slot="banner" data-status="error">Address missing</div></div>').U9).toBeTruthy();
+      expect(audit('<div><div data-slot="banner" data-status="error">Card declined</div><div data-slot="banner" data-status="info">Shipping is free</div></div>').U9).toBeUndefined();
+    });
+    test('the empty state of a Table with no text of its own does not break C3', async () => {
+      const { Table } = await import('../src/components/Table.jsx');
+      const { container } = render(<Table data={[]} columns={[{ key: 'a', header: 'A' }]} caption="Things" />);
+      expect(auditConstitution(container).find((v) => v.id === 'C3')).toBeUndefined();
+    });
     test('the system fields, dialogs and links pass them', async () => {
       const { TextInput, Dialog, Link } = await import('../src/index.jsx');
       const { container } = render(

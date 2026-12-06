@@ -61,7 +61,7 @@ export function Table({
   inset = false,
   maxHeight,
   loading = false,
-  emptyState = 'No data',
+  emptyState = 'Nothing here yet',
   children,
   className,
   ...rest
@@ -309,7 +309,7 @@ describe(Table, 'Tabular data with sorting, selection and several looks', {
   framed: ['boolean', 'true', 'The table has its own border, corners and fill; `false` takes them off for a table that sits inside a card or a panel that already has them'],
   maxHeight: ['number | string', null, 'Scroll the rows inside this height'],
   loading: ['boolean', 'false', 'Show skeleton rows'],
-  emptyState: ['ReactNode', "'No data'", 'Shown when there are no rows'],
+  emptyState: ['ReactNode', "'Nothing here yet'", 'Shown when there are no rows. Give your own: a `Status` that says what the rows are, why there are none and how to add the first one (rule C3)'],
 });
 describe(TableHeader, 'The head of a table that is written by hand (`<Table>` with children): a `thead`', { children: ['ReactNode', null, 'Table Row with Table Header Cell'] });
 describe(TableBody, 'The body of a table that is written by hand: a `tbody`', { children: ['ReactNode', null, 'The rows'] });

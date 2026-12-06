@@ -255,6 +255,11 @@
           "path": "src/constitution/vocabulary.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/vocabulary.js"
+        },
+        {
+          "path": "src/constitution/words.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/words.js"
         }
       ]
     },

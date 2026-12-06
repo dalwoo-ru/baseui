@@ -10,6 +10,7 @@ import ts from 'typescript';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, projects } from './projects.mjs';
+import { VAGUE_LABELS } from '../../src/constitution/words.js';
 
 /** The findings: the rule of the constitution each one holds, and what to write instead. */
 export const LINT = {
@@ -26,6 +27,7 @@ export const LINT = {
   'search-field': { rule: 'D14', fix: 'A search is a `SearchInput` (no visible label, the search icon, the clear button), not a Text Input' },
   'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
   'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
+  'no-outline': { rule: 'A5', fix: 'Leave the focus ring of the system: remove `outline: none`. When the ring is drawn another way in that place, keep the line with `lint-ok no-outline: <how the focus is seen there>`' },
   important: { rule: 'D2', fix: 'Remove `!important`: make the selector as specific as it needs, or use a prop or a class hook of the component' },
 };
 
@@ -70,7 +72,7 @@ const NATIVE = {
   dialog: 'Use `Dialog` (`AlertDialog` to confirm)',
 };
 const NATIVE_INPUT = { checkbox: 'Use `Checkbox` (`Switch` for a setting that applies at once)', radio: 'Use `RadioGroup`, or `SelectableCard` for a choice drawn as cards', range: 'Use `Slider`', search: 'Use `SearchInput`', number: 'Use `NumberInput`', date: 'Use `DateInput`' };
-const BAD_LABELS = new Set(['ok', 'okay', 'submit', 'click here', 'yes']);
+const BAD_LABELS = VAGUE_LABELS;   // the same words the audit finds on a rendered page
 const STYLE_SPACING = /^(margin|padding)(Top|Right|Bottom|Left|Block|Inline|BlockStart|BlockEnd|InlineStart|InlineEnd)?$|^(gap|rowGap|columnGap)$/;
 const STYLE_COLOR = /^(color|background|backgroundColor|borderColor|border(Top|Right|Bottom|Left)?Color|fill|stroke|outlineColor|boxShadow|border|outline)$/;
 
@@ -198,6 +200,7 @@ export function lintCss(file, text) {
       const rest = withoutVars(value);
       if (prop.startsWith('--')) continue;   // the value of a custom property is the definition of a token of the project
       if (/!important/.test(value)) add(at, 'important', where, `\`${prop}: ${value}\` forces its way`);
+      if ((prop === 'outline' && /^(none|0(px)?)\b/.test(value)) || (prop === 'outline-width' && /^0(px)?$/.test(value)) || (prop === 'outline-style' && value === 'none')) add(at, 'no-outline', where, `\`${prop}: ${value}\` takes the focus ring away`);
       if (/radius-custom-/.test(value)) add(at, 'custom-radius', where, `\`${prop}: ${value}\` is a custom radius`);
       if (/^margin/.test(prop) && value.split(/\s+(?![^()]*\))/).some((part) => isNegative(part))) { add(at, 'negative-margin', where, `\`${prop}: ${value}\` pulls a block with a negative margin`); continue; }
       const sized = /(?<![\w.-])\d*\.?\d+(px|rem)\b/.test(rest) && !/^(0(px)?\s*)+$/.test(rest.trim());

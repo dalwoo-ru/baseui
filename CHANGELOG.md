@@ -1,5 +1,15 @@
 # Changelog
 
+## Fewer rules held by a reader alone, and the decisions of the person kept (shared)
+
+**Who holds a rule is read from the code.** `tools/lib/rule-holders.mjs` says for every rule whether the audit reports it, which findings of the lint name it, which script and whether the contract of a page does; `npm run find -- rule <id>` prints it and `/improve system` lists the rules held by a reader alone. By their labels 30 rules of 60 needed a review; six of them the lint already held (D1, D2, D14, H8, H9, C1) and the label did not say so.
+
+**Nine rules are now found by the audit** in their clear cases (`check: 'partial'`): C1 a button named "OK" or "Submit", C2 an error that is "Something went wrong" or "Invalid input", C3 an empty state that is "No data", C5 a lorem ipsum, D6 an emoji for the icon of a button, D9 a badge that is pressed, A12 media that starts by itself, A13 a viewport that locks the zoom, U9 banners of one status stacked. The words are one list for the audit and the lint (`src/constitution/words.js`). **The lint finds `outline: none`** (A5, `no-outline`). A reader alone holds 14 rules now: A2, A8, U2, U3, U5, U6, U8, H1, H4, D7, D8, D10, D21, M3.
+
+**This changes baseui:** the empty state of a `Table` with none of its own is "Nothing here yet", not "No data", which rule C3 names as wrong.
+
+**The decisions of the person** are written to `decisions.jsonl` (`npm run decide -- add …`): what the agent recommended, what the person chose, whether it was the same, and why not. A class of decisions has a rung by the share of the last 20 in which the agent chose the same: `ask`, `propose` from 10 decisions and 80%, `act` from 20 and 95%; what cannot be taken back (`delivery`) is always asked. `npm run decide -- <class>` prints the lessons of a class, which the agent reads before it recommends. The log starts with the five decisions of the work that made it: `next-step` stands at 2 of 4, `level` at 0 of 1.
+
 ## Token Group: one line that scrolls (shared; this changes baseui)
 
 The default "Hug and fill" asks that a row which does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content, and a Token Group could not do it: it always wrapped, so a page had to restyle its list and its tokens from outside. A Token Group has an optional `wrap` (default `true`, the old look); with `wrap={false}` the tokens stand in one line and each one is as wide as its text. In a `Bleed scroll` the group is one line by itself: this is a change of behavior there, and a group that wrapped in a Bleed that scrolls never scrolled. The group has `data-slot="token-group"`. The three rules that restyled it in a project are gone, and its lint baseline is three findings shorter.

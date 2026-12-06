@@ -90,6 +90,13 @@ This repository is the baseui design system. When you build an interface or a pr
 - When a person reverses a decision that a rule or a check holds, change the rule and the check in the same commit: retire the id (an id is never reused) and write the new decision, instead of leaving a check that fails or a rule that says the opposite
 - When the same property of the same kind of thing is changed a third time (a gap, a padding, a radius, a color), stop and say that it should be a rule, a default or a token; add it to the constitution, to `AGENT_DEFAULTS` or to the sublibrary, with a check where one can be written
 
+## The decisions of the person
+
+- When the person chooses among options, or takes or changes what you recommended, write it down in the same turn: `npm run decide -- add --class <class> --question … --agent "what you recommended" --person "what was chosen" --agree` (or `--disagree --why "the reason"`). A choice that changes your recommendation is a disagreement, and its `why` is the lesson
+- Before you recommend in a class, read its lessons: `npm run decide -- <class>`. Do not recommend again what a lesson says the person does not want
+- A class has a rung, set by how often you chose what the person chose (`npm run decide`): at `ask` you recommend and the person chooses; at `propose` you choose and say so in your answer; at `act` you choose and say so only when unsure. A class that cannot be taken back (a push, a release, a message to someone) is always asked
+- The rules a reader alone holds are the ones to turn into a check, a behavior of a component or nothing: `npm run find -- rule <id>` says who holds a rule, `/improve system` lists the ones held by a reader alone
+
 ## Vocabulary
 
 - **pressed**: the state of a toggle (`Token pressed`, `aria-pressed`): it is on or off, in the dark theme a white fill; not selected

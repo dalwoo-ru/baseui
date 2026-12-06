@@ -2,6 +2,7 @@
 // (the rules with check: 'auto' in rules.js). It reads computed styles and geometry, so run it in a browser,
 // or in jsdom for the rules that do not need layout. It is a floor, not a review: a clean audit does not mean a good interface.
 import { RULES_BY_ID } from './rules.js';
+import { FILLER, VAGUE_EMPTY, VAGUE_ERRORS, VAGUE_LABELS, said } from './words.js';
 
 const MIN_FONT = 12;
 
@@ -324,6 +325,45 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (el.tagName === 'A' && !role && (!el.hasAttribute('href') || el.getAttribute('href') === '#' || /^javascript:/i.test(el.getAttribute('href')))) add('U7', el, `${describeEl(el)} is a link that goes nowhere; use a button for an action`);
     // U10 tooltips are hints: nothing to press inside
     if (role === 'tooltip' && el.querySelector('a, button, input, select, textarea, [tabindex]')) add('U10', el, `${describeEl(el)} is a tooltip with something to press inside it; a tooltip is a hint, put the control in the interface`);
+  }
+
+  // The words and the markup that a rule names as wrong, word for word (src/constitution/words.js): the clear cases of rules that are otherwise read by a person.
+  // An element is judged by its whole text, so a sentence that merely contains "error" is not found.
+  const errorIds = new Set(live.filter((el) => el.getAttribute('aria-invalid') === 'true').flatMap((el) => `${el.getAttribute('aria-describedby') || ''} ${el.getAttribute('aria-errormessage') || ''}`.split(/\s+/)).filter(Boolean));
+  for (const el of live) {
+    const role = el.getAttribute('role') || '';
+    const text = said(el.tagName === 'INPUT' ? el.getAttribute('value') : el.textContent);
+    const pressed = el.tagName === 'BUTTON' || /^(button|tab|menuitem)$/.test(role) || (el.tagName === 'A' && el.hasAttribute('data-variant')) || (el.tagName === 'INPUT' && /^(submit|button)$/.test(el.getAttribute('type') || ''));
+    // C1 buttons say the action
+    if (pressed && VAGUE_LABELS.has(text)) add('C1', el, `the button "${(el.textContent || el.getAttribute('value') || '').trim()}" does not say what it does; start with a verb and name the outcome ("Save changes")`);
+    // D6 icons: an emoji is not an icon of the catalog
+    if (pressed && text && /^(\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+$/u.test(el.textContent.trim())) add('D6', el, `${describeEl(el)} has an emoji for an icon; take the icon from the catalog (\`Icon\`)`);
+    // C2 errors: what, why, how to fix
+    if ((role === 'alert' || errorIds.has(el.id) || el.matches('[data-test="inputError"], [data-slot$="-error"]')) && VAGUE_ERRORS.has(text)) add('C2', el, `the error "${el.textContent.trim()}" does not say what happened or what to do`);
+    if (!el.children.length) {
+      // C3 empty states, C5 plain language
+      if (VAGUE_EMPTY.has(text)) add('C3', el, `"${el.textContent.trim()}" is an empty state that says nothing; say what the place is for and how to start`);
+      if (FILLER.test(el.textContent)) add('C5', el, `${describeEl(el)} has a filler text (lorem ipsum) where the words of the product should be`);
+    }
+    // D9 badges mark exceptions: a badge is a label, it is not pressed
+    if (el.matches('[data-slot="badge"], .bui-badge') && (/^(BUTTON|A)$/.test(el.tagName) || /^(button|link)$/.test(role) || el.hasAttribute('tabindex') || el.hasAttribute('onclick'))) add('D9', el, `${describeEl(el)} is a badge that can be pressed; a badge is a label, a thing to press is a \`Token\` or a \`Button\``);
+    // A12 media and time: nothing plays by itself with sound, nothing scrolls by itself
+    if ((el.tagName === 'VIDEO' && el.hasAttribute('autoplay') && !el.hasAttribute('muted')) || (el.tagName === 'AUDIO' && el.hasAttribute('autoplay')) || el.tagName === 'MARQUEE') add('A12', el, `${describeEl(el)} starts by itself; start media on request and give it controls`);
+  }
+  // U9 feedback in the right place: banners of one status are not stacked
+  const banners = new Map();
+  for (const b of live.filter((el) => el.matches('[data-slot="banner"]'))) {
+    const key = b.getAttribute('data-status');
+    const at = banners.get(b.parentElement) || {};
+    at[key] = [...(at[key] || []), b];
+    banners.set(b.parentElement, at);
+  }
+  for (const at of banners.values()) for (const [status, list] of Object.entries(at)) if (list.length > 1) add('U9', list[1], `${list.length} banners of the status ${status} are stacked; say it in one banner`);
+  // A13 zoom and reflow: the page does not lock the scale
+  if (root === doc.body) {
+    const viewport = doc.querySelector('meta[name="viewport"]')?.getAttribute('content') || '';
+    const max = Number((viewport.match(/maximum-scale\s*=\s*([\d.]+)/i) || [])[1] || 10);
+    if (/user-scalable\s*=\s*(no|0)/i.test(viewport) || max < 2) add('A13', doc.documentElement, `the viewport locks the zoom (${viewport}); let people zoom to 200%`);
   }
 
   // M4 a list of options is a sheet on a phone: no menu of options floats over the page while the window is narrower than 768px
