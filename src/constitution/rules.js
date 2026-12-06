@@ -674,6 +674,7 @@ export const AGENT_DEFAULTS = [
     title: 'Product screens',
     text: [
       'A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page',
+      'A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `loading`, `empty` and `error`; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: \'Send\' }`, `{ see: \'Message sent\' }`), and `play()` runs it in a test',
     ],
   },
   {

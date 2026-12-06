@@ -12,6 +12,7 @@ import { projects, root } from '../lib/projects.mjs';
 import { CHECKS } from '../check/manifest.mjs';
 import { RULES } from '../../src/constitution/rules.js';
 import { rowsOf, findings } from '../lib/prop-names.mjs';
+import { TEMPLATES } from '../../src/templates/registry.js';
 import { pathToFileURL } from 'node:url';
 
 const [what = 'system', ...flags] = process.argv.slice(2);
@@ -45,11 +46,15 @@ function components() {
 function cssOf(dir) {
   const decls = { spacing: [0, 0], radius: [0, 0], color: [0, 0], type: [0, 0] };   // [from tokens, raw]
   const overrides = {};
+  const overrideProps = {};   // what the overrides set, by component: the prop or the hook the component has not got
   let numbersInSpacing = 0;
   for (const f of files(dir, (p) => extname(p) === '.css')) {
     const css = read(f).replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-      for (const [, c] of m[1].matchAll(/\.bui-([a-z0-9]+(?:-[a-z0-9]+)*?)(?=__|--|[^a-z0-9-]|$)/g)) overrides[c] = (overrides[c] || 0) + 1;
+      for (const [, c] of m[1].matchAll(/\.bui-([a-z0-9]+(?:-[a-z0-9]+)*?)(?=__|--|[^a-z0-9-]|$)/g)) {
+        overrides[c] = (overrides[c] || 0) + 1;
+        for (const d of m[2].matchAll(/([\w-]+)\s*:/g)) (overrideProps[c] ||= new Set()).add(d[1]);
+      }
       for (const d of m[2].matchAll(/([\w-]+)\s*:\s*([^;]+)/g)) {
         const [prop, value] = [d[1], d[2].trim()];
         const kind = /^(gap|row-gap|column-gap|padding|margin)/.test(prop) ? 'spacing' : /radius/.test(prop) ? 'radius' : /^(color|background|border-color|fill|stroke)/.test(prop) ? 'color' : /^font(-size)?$/.test(prop) ? 'type' : null;
@@ -66,6 +71,7 @@ function cssOf(dir) {
     rawValues: Object.fromEntries(Object.keys(decls).map((k) => [k, decls[k][1]])),
     spacingStepsNotRelations: numbersInSpacing,
     overridesOfSystem: Object.fromEntries(Object.entries(overrides).sort((a, b) => b[1] - a[1])),
+    overrideProps: Object.fromEntries(Object.entries(overrideProps).map(([c, set]) => [c, [...set].sort()])),
   };
 }
 
@@ -138,9 +144,25 @@ if (what === 'system') {
     propsMost: Object.entries(props).sort((a, b) => b[1] - a[1]).slice(0, 8),
     componentsNoProjectUses: Object.keys(props).filter((c) => !used.has(c)).sort(),
     rules: { all: RULES.length, must: RULES.filter((r) => r.level === 'must').length, checkedByTool: RULES.filter((r) => r.check && r.check !== 'review').length },
+    // how many of the templates can be opened in a state and are played as a scenario (src/scenario.js): the rest show the filled page only
+    templates: { all: TEMPLATES.length, withStates: TEMPLATES.filter((t) => Object.keys(t.states).length).length, withScenarios: TEMPLATES.filter((t) => t.scenarios.length).length, scenarios: TEMPLATES.reduce((n, t) => n + t.scenarios.length, 0) },
     instructions: { agentsLines: agents, constitutionLines: read('CONSTITUTION.md').split('\n').length },
     weight: { iconSetsKB: files('lib/icons', () => true).reduce((s, f) => s + kb(f), 0), libKB: files('lib', (f) => !f.startsWith('lib/icons')).reduce((s, f) => s + kb(f), 0), componentsCssKB: kb('src/components.css') },
     checks: { count: CHECKS.length, seconds: CHECKS.reduce((s, c) => s + (c.cost || 0), 0) },
+    // where the system is fought: the components that are restyled from outside, in how many projects, and what is set on them.
+    // A component at the top with the same properties in two places lacks a prop; `flex`, `display` and `position` alone are a component placed with no class of its own
+    gaps: (() => {
+      const by = {};
+      for (const p of all) {
+        const css = cssOf(p.dir);
+        for (const [c, n] of Object.entries(css.overridesOfSystem)) {
+          by[c] ||= { component: c, rules: 0, projects: 0, sets: new Set() };
+          by[c].rules += n; by[c].projects += 1;
+          for (const x of css.overrideProps[c] || []) by[c].sets.add(x);
+        }
+      }
+      return Object.values(by).sort((a, b) => b.projects - a.projects || b.rules - a.rules).map((g) => ({ ...g, sets: [...g.sets].sort() }));
+    })(),
     projects: all.map((p) => { const x = project(p); return { id: x.id, systemComponentsUsed: x.systemComponentsUsed, ownComponents: x.ownComponents, ownRules: x.ownRules, tokenShare: x.css.tokenShare, overridesOfSystem: Object.values(x.css.overridesOfSystem).reduce((a, b) => a + b, 0), topOverrides: Object.entries(x.css.overridesOfSystem).slice(0, 5) }; }),
   }, null, 2));
 } else {

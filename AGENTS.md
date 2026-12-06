@@ -19,6 +19,8 @@ When a choice is new or shapes more than one place, say in one line where it wou
 - The system: `src/` (components, the rules in `src/constitution/`), `tokens.css`, the docs site; a change is T3
 - A project: `project/<id>/` and its `project.json`; the map at the top of its `AGENTS.md` says what it is and lists its flows; a shared part of it is T2, one page T1
 - A flow: a line of the map of its project (the job of the person, its core and its pages); it has no folder of its own
+- What the system has for a task: ask it instead of reading it. `npm run find -- "<the task, in English>"` answers with the components, the rules, the defaults, the templates and the flows of the projects that fit; `npm run find -- component <Name>` gives one component with its usage, the rules that touch it and its props (`rule <id>`, `default <id>`, `template <id>`, `flow`, `term`; `--json`)
+- The states and the scenarios of a page: `src/scenario.js` (`states`, `scenarios`, `play()`); the templates that have them are the examples (`npm run find -- template searchable-table`), `tests/scenarios.test.jsx` renders every state and plays every scenario
 - What to improve, on request: `/improve system` or `/improve <project>` (`.claude/skills/improve`, signals by `tools/improve/signals.mjs`) gives problems and solutions by priority, and the person chooses
 - The full text of the rules is `CONSTITUTION.md` (and `project/<id>/CONSTITUTION.md`): read a rule when you need it; the defaults and the protocol below are the part to keep in mind
 
@@ -61,6 +63,7 @@ This repository is the baseui design system. When you build an interface or a pr
    - **Hug and fill.** A row that does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content. Never scroll the content inside one long shape
    - **Status colors.** A state has one color everywhere: success is green, a problem or a warning is yellow, an error is red, a passed step is neutral with a check, the current one is the accent. Do not take the brand color for a status
    - **Product screens.** A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page
+   - **Product screens.** A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `loading`, `empty` and `error`; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: 'Send' }`, `{ see: 'Message sent' }`), and `play()` runs it in a test
    - **Under a navbar.** On a phone, the content of a page that starts under a navbar (the bar with back) starts right under it, 0 from the bar: the title of the page is the first thing under the bar, and the bar shows the title once the heading scrolls away. Do not add a top padding to such a page
 
 ## Verify: few rules, kept

@@ -170,11 +170,6 @@ a { color: inherit; }
 /* the pictures of the tiles line up with the page edge (and the tags), the card background reaches out by its padding; the tiles are 4px apart */
 
 
-/* the tags scroll sideways in one row, out to the edges of the screen */
-.og-chips .bui-token-group__field { display: flex; width: max-content; }
-.og-chips .bui-token-group__list { flex-wrap: nowrap; }
-.og-chips .bui-token { flex: none; }
-
 .og-hero__stats { align-items: center; }
 
 /* a light blue glow behind the headline and the lines under it: a radial gradient that fades out before the edges */

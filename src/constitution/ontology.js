@@ -43,6 +43,8 @@ export const WHERE = [
   'The system: `src/` (components, the rules in `src/constitution/`), `tokens.css`, the docs site; a change is T3',
   'A project: `project/<id>/` and its `project.json`; the map at the top of its `AGENTS.md` says what it is and lists its flows; a shared part of it is T2, one page T1',
   'A flow: a line of the map of its project (the job of the person, its core and its pages); it has no folder of its own',
+  'What the system has for a task: ask it instead of reading it. `npm run find -- "<the task, in English>"` answers with the components, the rules, the defaults, the templates and the flows of the projects that fit; `npm run find -- component <Name>` gives one component with its usage, the rules that touch it and its props (`rule <id>`, `default <id>`, `template <id>`, `flow`, `term`; `--json`)',
+  'The states and the scenarios of a page: `src/scenario.js` (`states`, `scenarios`, `play()`); the templates that have them are the examples (`npm run find -- template searchable-table`), `tests/scenarios.test.jsx` renders every state and plays every scenario',
   'What to improve, on request: `/improve system` or `/improve <project>` (`.claude/skills/improve`, signals by `tools/improve/signals.mjs`) gives problems and solutions by priority, and the person chooses',
   'The full text of the rules is `CONSTITUTION.md` (and `project/<id>/CONSTITUTION.md`): read a rule when you need it; the defaults and the protocol below are the part to keep in mind',
 ];

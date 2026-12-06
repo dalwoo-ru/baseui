@@ -206,7 +206,7 @@ export function Home() {
         </section>
         <Section title="Popular products" close>
           <div className="og-stack og-stack--tight">
-            <Bleed scroll className="og-chips">
+            <Bleed scroll>
               <TokenGroup
                 size="sm"
                 aria-label="Game"
@@ -216,7 +216,7 @@ export function Home() {
               />
             </Bleed>
             {kinds.length > 1 && (
-              <Bleed scroll className="og-chips">
+              <Bleed scroll>
                 <TokenGroup
                   size="sm"
                   aria-label="Kind of offer"

@@ -1,5 +1,27 @@
 # Changelog
 
+## Token Group: one line that scrolls (shared; this changes baseui)
+
+The default "Hug and fill" asks that a row which does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content, and a Token Group could not do it: it always wrapped, so a page had to restyle its list and its tokens from outside. A Token Group has an optional `wrap` (default `true`, the old look); with `wrap={false}` the tokens stand in one line and each one is as wide as its text. In a `Bleed scroll` the group is one line by itself: this is a change of behavior there, and a group that wrapped in a Bleed that scrolls never scrolled. The group has `data-slot="token-group"`. The three rules that restyled it in a project are gone, and its lint baseline is three findings shorter.
+
+`/improve system` has a new signal, `gaps`: the components of the system that are restyled from outside, in how many projects, and which properties are set on them. It is how this one was found.
+
+## The states and the scenarios of a page (shared)
+
+A page says, as data beside it, what it can look like and what a person does on it (`src/scenario.js`). A **state** is the page with other props (`states: { empty: { people: [] } }`), opened from outside the page: the frame of a template takes `&state=<id>`, and the page of a template on the site has a switch of states in its toolbar, so the page itself has none. `loading`, `empty` and `error` are the states of the data: a template marked `data: true` has all three (rule U4, which a test now holds for it). A **scenario** is a job from a state to a result that can be seen, as steps in the words on the page: `{ type, into }`, `{ click }`, `{ see }`, `{ gone }`. `play(steps)` runs it with the DOM alone (a test, a browser), and answers with the first step that did not work and why. `scenarioProblems()` says what is wrong with a declaration. New exports: `play`, `scenarioOf`, `scenarioProblems`, `stateProps`.
+
+Two templates are the examples. Searchable Table takes `people`, `loading`, `error` and `onRetry`, and has the three states of the data and three scenarios; Contact Form takes `sent` and has two scenarios. `tests/scenarios.test.jsx` renders every state and plays every scenario; `npm run find -- template <id>` prints them; `/improve system` counts the templates that have them.
+
+Found by the scenarios, and fixed: the button of Contact Form did not send the form (it was not `type="submit"`), the form was sent empty (the name, the email and the message are now checked by the fields), and a Searchable Table with no people had two primary buttons.
+
+## Ask the system: `npm run find` (shared, a tool)
+
+An agent asks what the system has for a task instead of reading every file: `npm run find -- "confirm before deleting an account"` answers with the components, the rules, the defaults, the templates and the flows of the projects that fit, and `npm run find -- component Switch` gives one component with its usage, the rules that touch it and its props (`rule`, `default`, `template`, `flow`, `term`; `--json` answers as `{ type, data }`, an unknown name as `{ error, code, suggestions }`). Nothing is typed again: the catalog (`tools/lib/catalog.mjs`) is built from `describe()`, `src/usage.js`, the rules, the vocabulary, the template registry and the `project.json` of every project, and a rule is tied to a component by what their texts already say. `tests/find.test.js` holds eighteen briefs from products the repository does not have, in the words of a person.
+
+## Templates: the components a template is made of are real names (shared, a bug fix)
+
+43 entries of `uses` in the template registry were names the system no longer has (`TextField`, `Select`, `Chip`, `ChipGroup`, `Modal`, `Collapsible`), so the shadcn item of a template did not bring those components along. They are `TextInput`, `SelectInput`, `Token`, `TokenGroup`, `Dialog` and `Accordion` now (two templates that named `Collapsible` and do not use an accordion lost it), and a test fails when a template names a component that does not exist.
+
 ## Token: a status keeps its color under the pointer (shared, a bug fix)
 
 A `Token` with `status="success"` or `"error"` turned gray when the pointer was over it, because the plain hover of a filled token won over the status. The status color stays (the hover tint of that color when the theme has one).

@@ -614,6 +614,14 @@
   flex-wrap: wrap;
   display: flex;
 }
+/* One line: the group is as wide as its tokens and each token hugs its text, so the line scrolls as a whole (the default "Hug and fill").
+   A group in a Bleed that scrolls is one line by itself: a group that wraps there would never scroll. */
+.bui-token-group__field[data-wrap="false"],
+.bui-bleed[data-scroll] > .bui-token-group__field { display: flex; width: max-content; }
+.bui-token-group__field[data-wrap="false"] > .bui-token-group__list,
+.bui-bleed[data-scroll] > .bui-token-group__field > .bui-token-group__list { flex-wrap: nowrap; }
+.bui-token-group__field[data-wrap="false"] > .bui-token-group__list > *,
+.bui-bleed[data-scroll] > .bui-token-group__field > .bui-token-group__list > * { flex: none; }
 
 
 /* ---------- Accordion ---------- */
