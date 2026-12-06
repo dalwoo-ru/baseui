@@ -273,94 +273,94 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "lib/ArrowLeft-B7XqU14o.js",
+          "path": "lib/ArrowLeft.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/ArrowLeft-B7XqU14o.js"
+          "target": "~/baseui/lib/ArrowLeft.js"
         },
         {
-          "path": "lib/Check-C6Isogov.js",
+          "path": "lib/Check.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Check-C6Isogov.js"
+          "target": "~/baseui/lib/Check.js"
         },
         {
-          "path": "lib/ChevronDown-CsoSvrmv.js",
+          "path": "lib/ChevronDown.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/ChevronDown-CsoSvrmv.js"
+          "target": "~/baseui/lib/ChevronDown.js"
         },
         {
-          "path": "lib/Eye-DxPYJkJm.js",
+          "path": "lib/Eye.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Eye-DxPYJkJm.js"
+          "target": "~/baseui/lib/Eye.js"
         },
         {
-          "path": "lib/Heart-BORkdOe6.js",
+          "path": "lib/Heart-solid.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Heart-BORkdOe6.js"
+          "target": "~/baseui/lib/Heart-solid.js"
         },
         {
-          "path": "lib/Heart-U_NNoxhN.js",
+          "path": "lib/Heart.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Heart-U_NNoxhN.js"
+          "target": "~/baseui/lib/Heart.js"
         },
         {
-          "path": "lib/Image01-YDzYIzmq.js",
+          "path": "lib/Image01.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Image01-YDzYIzmq.js"
+          "target": "~/baseui/lib/Image01.js"
         },
         {
-          "path": "lib/InfoCircle-D0kJp3Py.js",
+          "path": "lib/InfoCircle.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/InfoCircle-D0kJp3Py.js"
+          "target": "~/baseui/lib/InfoCircle.js"
         },
         {
-          "path": "lib/Minus-B7gq3V7m.js",
+          "path": "lib/Minus.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Minus-B7gq3V7m.js"
+          "target": "~/baseui/lib/Minus.js"
         },
         {
-          "path": "lib/SearchLg-BL46VJpk.js",
+          "path": "lib/SearchLg.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/SearchLg-BL46VJpk.js"
+          "target": "~/baseui/lib/SearchLg.js"
         },
         {
-          "path": "lib/Settings02-DkQkzz9X.js",
+          "path": "lib/Settings02.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Settings02-DkQkzz9X.js"
+          "target": "~/baseui/lib/Settings02.js"
         },
         {
-          "path": "lib/Star01-DjlfnUbY.js",
+          "path": "lib/Star01-solid.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Star01-DjlfnUbY.js"
+          "target": "~/baseui/lib/Star01-solid.js"
         },
         {
-          "path": "lib/Tag01-kYA9H03z.js",
+          "path": "lib/Tag01.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/Tag01-kYA9H03z.js"
+          "target": "~/baseui/lib/Tag01.js"
         },
         {
-          "path": "lib/XClose-CNl-BV31.js",
+          "path": "lib/XClose.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/XClose-CNl-BV31.js"
+          "target": "~/baseui/lib/XClose.js"
         },
         {
-          "path": "lib/line-HpXc8B8J.js",
+          "path": "lib/line.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/line-HpXc8B8J.js"
+          "target": "~/baseui/lib/line.js"
         },
         {
-          "path": "lib/react-BZJXY1be.js",
+          "path": "lib/react.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/react-BZJXY1be.js"
+          "target": "~/baseui/lib/react.js"
         },
         {
-          "path": "lib/rolldown-runtime-DkW27tQK.js",
+          "path": "lib/rolldown-runtime.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/rolldown-runtime-DkW27tQK.js"
+          "target": "~/baseui/lib/rolldown-runtime.js"
         },
         {
-          "path": "lib/solid-BKvSM0yD.js",
+          "path": "lib/solid.js",
           "type": "registry:lib",
-          "target": "~/baseui/lib/solid-BKvSM0yD.js"
+          "target": "~/baseui/lib/solid.js"
         }
       ]
     },

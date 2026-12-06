@@ -35,8 +35,8 @@
       "default": "./src/index.js"
     },
     "./components/*": "./src/components/*.js",
-    "./icons/line": "./lib/line-HpXc8B8J.js",
-    "./icons/solid": "./lib/solid-BKvSM0yD.js",
+    "./icons/line": "./lib/line.js",
+    "./icons/solid": "./lib/solid.js",
     "./tokens.css": "./tokens.css",
     "./components.css": "./src/components.css",
     "./styles.css": "./styles.css",

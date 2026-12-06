@@ -10,7 +10,7 @@ import { applyTheme, loadTheme, saveTheme } from '../../site/theme.js';
 
 const PAGE = 600;   // the icons a set shows at first: a set has up to six thousand
 
-const SOURCES = { outline: () => import('../../lib/line-HpXc8B8J.js'), filled: () => import('../../lib/solid-BKvSM0yD.js') };
+const SOURCES = { outline: () => import('../../lib/line.js'), filled: () => import('../../lib/solid.js') };
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 function useIcons(variant, set) {
