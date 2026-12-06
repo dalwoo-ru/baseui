@@ -22,7 +22,7 @@ import { startTheme } from './theme.js';
 import { AppContext, TemplatesGallery, TemplatePage } from './templates-ui.jsx';
 
 startTheme();
-const icons = await import('../lib/line-HpXc8B8J.js');
+const icons = await import('../lib/line.js');
 
 const { createElement: h, useState, useEffect, useMemo, useContext, createContext, Fragment } = React;
 const SettingsContext = createContext(() => {});

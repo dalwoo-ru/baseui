@@ -36,7 +36,7 @@ const sourceFiles = async (dir) => {
 const components = await sourceFiles('src/components');
 const shared = [...(await sourceFiles('src')), ...(await sourceFiles('src/constitution'))].filter((f) => !['src/index.js', 'src/index.jsx'].includes(f));
 const iconChunks = new Set();
-for (const entry of ['lib/line-HpXc8B8J.js', 'lib/solid-BKvSM0yD.js']) {
+for (const entry of ['lib/line.js', 'lib/solid.js']) {
   const stack = [entry];
   while (stack.length) {
     const f = stack.pop();

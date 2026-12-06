@@ -1,5 +1,9 @@
 # Changelog
 
+## The files of `lib/` have plain names (shared)
+
+The bundle of the icons in `lib/` had a hash in every file name (`line-HpXc8B8J.js`, `Check-C6Isogov.js`): eighteen files. They are `line.js`, `solid.js`, `Check.js` and so on; the two that shared a name are `Heart.js` (the outline) and `Heart-solid.js`, and the filled star is `Star01-solid.js`. Nothing builds these files again, so the names stay. The entries of the package are `./lib/line.js` and `./lib/solid.js` (`baseui-kit/icons/line` and `/icons/solid` are the same).
+
 ## Progress Bar: `color` is `status` (shared; this changes baseui)
 
 After the color names were removed, the `color` of a Progress Bar held the same values as the `status` of other components: one idea under two names. The prop is `status`: `neutral` (plain progress in the brand color, the default; it was `brand`), `accent`, `success`, `warning`, `error`. `PROGRESS_COLORS` is `PROGRESS_STATUSES`, the attribute on the bar is `data-status`. `color` is not taken any more: the type check says so. The three pages of the projects that set it are moved.

@@ -1,6 +1,6 @@
 import { describe } from '../doc.js';
-import * as line from '../../lib/line-HpXc8B8J.js';
-import * as solid from '../../lib/solid-BKvSM0yD.js';
+import * as line from '../../lib/line.js';
+import * as solid from '../../lib/solid.js';
 import { useIconWeight, DEFAULT_STROKE, MIN_STROKE, MAX_STROKE } from '../icon-weight.js';
 import { useState, useEffect } from '../react.js';
 import { useRootAttr } from '../theme-flags.js';
