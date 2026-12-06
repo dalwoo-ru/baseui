@@ -1,5 +1,9 @@
 # Changelog
 
+## One narrowest width: 360px (shared)
+
+Rule A13 asked for a width of 320px and rule M2 for 360px. The narrowest width of the system is 360px in both, and the check of the breadcrumbs measures at 360 instead of 320. The line height of a paragraph stays 1.4 (H4). These are the numbers of the system: A13 no longer names an outside standard as its source.
+
 ## Ten rules rewritten so that a check can hold them (shared)
 
 The rules that a reader alone held are written as what can be tested, the aim stays in `why`, every Don't names what to use instead, and each has a new line, `verify`: what a check reads and the question a reader asks of the screen (printed in `CONSTITUTION.md` and by `npm run find -- rule <id>`). The ids are the same: no rule says the opposite of what it said.

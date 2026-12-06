@@ -108,10 +108,10 @@ export const RULES = [
   },
   {
     id: 'A13', category: 'A', level: 'should', title: 'Zoom and reflow',
-    do: 'Let the layout survive 200% zoom and a 320px width: text reflows, nothing is cut off',
+    do: 'Let the layout survive 200% zoom and the narrowest width of the system, 360px (M2): text reflows, nothing is cut off',
     dont: 'Do not lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text',
     why: 'Low-vision users magnify the page',
-    source: 'WCAG 1.4.4, 1.4.10', check: 'partial',
+    source: 'baseui Layout: the narrowest width is one number, 360px, here and in M2', check: 'partial',
     signals: ['disable zoom', 'fixed height text box', 'pixel-perfect only at one size'],
   },
 

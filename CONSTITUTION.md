@@ -181,10 +181,10 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 
 ### A13 Zoom and reflow (should)
 
-- **Do:** Let the layout survive 200% zoom and a 320px width: text reflows, nothing is cut off
+- **Do:** Let the layout survive 200% zoom and the narrowest width of the system, 360px (M2): text reflows, nothing is cut off
 - **Don't:** lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text
 - **Why:** Low-vision users magnify the page
-- **Source:** WCAG 1.4.4, 1.4.10; the clear cases are found by `auditConstitution()`, the rest needs a review
+- **Source:** baseui Layout: the narrowest width is one number, 360px, here and in M2; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** disable zoom; fixed height text box; pixel-perfect only at one size
 
 ## Usability
