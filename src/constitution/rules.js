@@ -8,6 +8,7 @@
 //         'tool'   found by a script in tools/ (named in `tool`)
 //         'review' needs a person or an agent to look at the screen
 // tools   extra scripts that also look at the rule (the row heights of D15 are measured by tools/check/sizes.mjs); `tool` and `tools` are run by tools/check/all.mjs
+// verify  how the rule is tested, in one line: what a check reads, and the question a reader asks of the screen. A rule that was read by eye alone has one.
 // signals phrases in a request that lead to a violation; an agent matches them in any language.
 // source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
 
@@ -66,10 +67,11 @@ export const RULES = [
   },
   {
     id: 'A8', category: 'A', level: 'must', title: 'Not by color alone',
-    do: 'Pair color with text, an icon or a shape: an error has a message, a status has a word, a chart series has a label',
-    dont: 'Do not tell success from failure, or one chart series from another, by hue alone',
-    why: 'About one in twelve men cannot tell some hues apart',
-    source: 'WCAG 1.4.1', check: 'review',
+    do: 'Say every status in words: an element that carries a status (`status`, `data-status`, an invalid field) has a text, a named icon, or stands beside the text that names it; a field with an error has its message; a chart of two or more series has a legend or labels on the series',
+    dont: 'Do not show a status by a colored dot, border or fill alone: add the word ("Paid", "Failed"), or use `Badge`, `Status` or the caption of the field',
+    why: 'About one in twelve men cannot tell some hues apart: a color with no word is no message for them',
+    verify: 'Take the color away (a grayscale screenshot): every status can still be told. The audit finds an element marked with a status that has no text, no name and no text beside it',
+    source: 'WCAG 1.4.1', check: 'partial',
     signals: ['red and green only', 'color-coded without labels', 'status shown only by color'],
   },
   {
@@ -124,17 +126,19 @@ export const RULES = [
   },
   {
     id: 'U2', category: 'U', level: 'must', title: 'Interactive things look interactive',
-    do: 'Make buttons, links and controls recognizable by shape, color or underline, and give them hover, pressed, disabled and focus states',
-    dont: 'Do not style a link as plain text, or make plain text look like a button',
-    why: 'People should not have to hover to find out what can be clicked',
+    do: 'Make what can be pressed from the components of the system (`Button`, `Link`, `ClickableCard`, `Token`): they carry the hover, pressed, focus and disabled states. A class of a page that sets `cursor: pointer` has a `:hover` and a `:focus-visible` style of its own',
+    dont: 'Do not put a click on a `div` or a text that has no states, style a link as plain text, or give plain text the look of a button: use `Button` (`variant="ghost"` for a quiet one) or `Link`',
+    why: 'People should not have to hover to find out what can be clicked, and a person with a keyboard must see where they are',
+    verify: 'Every class with `cursor: pointer` answers to `:hover` and to `:focus-visible` in the same stylesheet (the lint: `no-states`); a control drawn by hand is found by `native-control`',
     source: 'Design critique: usability', check: 'review',
     signals: ['links that look like text', 'flat text buttons everywhere', 'hidden controls'],
   },
   {
     id: 'U3', category: 'U', level: 'should', title: 'No needless steps',
-    do: 'Ask only for what the task needs, in the fewest steps and screens, with sensible defaults',
-    dont: 'Do not add a step, a field or a confirmation that nothing depends on',
-    why: 'Every extra step loses people',
+    do: 'Give every scenario of a page a budget: the number of things a person types or presses to reach the result (`budget` of a scenario, `src/scenario.js`). Ask only for what the result needs, fill what is known, and mark a field that may be left empty as optional',
+    dont: 'Do not add a step, a field or a confirmation that nothing depends on: a step that is added raises the budget of its scenario in the open, and a confirmation is for what cannot be undone (U5)',
+    why: 'Every extra step loses people; a number that has to be raised shows the cost of a step at the moment it is added',
+    verify: 'Count what the person does in the scenario: it is no more than its budget (`scenarioProblems()` fails above it). For each field ask: what breaks if it is not asked?',
     source: 'Design critique: usability', check: 'review',
     signals: ['ask for everything up front', 'ten-field sign-up', 'extra confirmation step'],
   },
@@ -173,9 +177,10 @@ export const RULES = [
   },
   {
     id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
-    do: 'Match the control to the choice: Switch for an on or off that applies at once, Checkbox for an option in a form, Radio for one of 2–7, SegmentedControl for 2–5 views, Select Input for one of many, Combobox Input for a long or remote list, Dropdown for actions',
-    dont: 'Do not use a Select Input for two options or for yes and no, a Switch in a form that needs a save, or radio buttons for a long list',
+    do: 'Match the control to the number of options and to when the choice takes effect: `Switch` for an on or off that applies at once; `Checkbox` for an option of a form that is submitted; `RadioGroup` for one of 2–7; `SegmentedControl` for 2–5 views; `SelectInput` for one of 3 or more; `ComboboxInput` for 6 or more that are found by typing; `Dropdown` for actions',
+    dont: 'Do not use a `SelectInput` for two options (use `SegmentedControl`, `RadioGroup` or a `Switch`), a `RadioGroup` for 8 or more (use `SelectInput`), a `SegmentedControl` for 6 or more (use `Tabs` or `SelectInput`), or a `Switch` in a form that needs a save (use `Checkbox`)',
     why: 'The shape of the control tells people how many choices there are and when the choice takes effect',
+    verify: 'Count the options: the lint does it where the source spells the list (`control-for-choice`). For a list that comes from data, count the most it can hold',
     source: 'Astryx guidelines (adapted); design critique: usability', check: 'review',
     signals: ['a dropdown for yes or no', 'a toggle in a form with a save button', 'radio buttons for twenty countries', 'a select with two options'],
   },
@@ -231,10 +236,11 @@ export const RULES = [
   },
   {
     id: 'H1', category: 'H', level: 'should', title: 'One focal point',
-    do: 'Make the most important thing the first one the eye lands on: the largest, the darkest or the one with the most space around it. Reading order follows importance',
-    dont: 'Do not give several blocks the same weight, or let decoration outshine the content',
-    why: 'Hierarchy tells people where to start',
-    source: 'Design critique: visual hierarchy', check: 'review',
+    do: 'Set one thing of a screen in its largest words: the title, or the items of one set (the titles of a row of tiles). A figure (a price, a total, a count) may stand as large as the title of what it measures. Everything else is a step smaller, and the reading order follows importance',
+    dont: 'Do not set two different things in the same largest size (a title and a promo line, two headings with different jobs side by side): make one a step smaller, or lower its weight or its color',
+    why: 'Hierarchy tells people where to start; two starts are none',
+    verify: 'Squint at the first screen: one thing reads first. The audit finds two different kinds of element set in the largest size of the screen (words, not figures; the bar of the site aside)',
+    source: 'Design critique: visual hierarchy', check: 'partial',
     signals: ['make everything big', 'everything bold', 'loud decorative elements'],
   },
   {
@@ -255,10 +261,11 @@ export const RULES = [
   },
   {
     id: 'H4', category: 'H', level: 'should', title: 'Line length and leading',
-    do: 'Keep a paragraph to 45–75 characters per line and a line height of 1.4 or more',
-    dont: 'Do not stretch text across a wide screen in one line, or tighten the line height to fit more',
+    do: 'Keep a paragraph of several lines to 75 characters a line at most (a max width of about 65ch) and to a line height of 1.4 or more',
+    dont: 'Do not let a paragraph run the whole width of a wide screen, or tighten its line height to fit more: give it a max width, or lay the text out in a column',
     why: 'Long or tight lines are tiring to follow',
-    source: 'Design critique: accessibility', check: 'review',
+    verify: 'The audit measures every `p` of two lines or more: over 90 characters a line, or a line height under 1.4 on three lines or more, is found (the slack over 75 is for a short last line)',
+    source: 'Design critique: accessibility', check: 'partial',
     signals: ['full-width paragraph', 'tight line height', 'wall of text'],
   },
 
@@ -346,19 +353,21 @@ export const RULES = [
   },
   {
     id: 'D7', category: 'D', level: 'should', title: 'Color has a job',
-    do: 'Use the brand and accent colors for the main action and the current item, and the status colors only for status (success, warning, error). Keep most of the screen neutral',
-    dont: 'Do not decorate with status colors, or give every element its own accent',
+    do: 'Use a color of a status (success, warning, error) only where the status is named: in a component with a `status` or a status `variant` (`Badge`, `Banner`, `Status`, a field), or in a rule of a stylesheet whose selector names the status (`[data-status="error"]`, `.row--success`). Use the accent for the main action and the current item. Everything else is neutral',
+    dont: 'Do not take a token of a status to decorate (a green price, a red headline, a yellow tag of a category): take a neutral or the accent, or a color variant of `Badge` for a category',
     why: 'When color means something, people can read it',
+    verify: 'Every use of a `success`, `warning` or `error` token stands under a selector that names the status (the lint: `status-color`). Ask of each colored thing: which state would change this color?',
     source: 'Design system: tokens', check: 'review',
     signals: ['make it colorful', 'rainbow', 'red for emphasis', 'a different color for each card'],
   },
 
   {
     id: 'D8', category: 'D', level: 'should', title: 'Cards are for discrete things',
-    do: 'Use a Card for one thing you could reorder or remove on its own: a profile, a notification, a metric. Group everything else with spacing, a heading and a Section, and show dense data as rows (Table, List) edge to edge',
-    dont: 'Do not wrap page sections or form groups in cards, nest cards, or repeat identical cards of icon, heading and text',
+    do: 'Use a `Card` for one thing you could reorder or remove on its own: a profile, a notification, a metric. Group everything else with the weakest thing that reads as a group: spacing, then a heading, then a `Section`; show dense data as rows (`Table`, `List`) edge to edge',
+    dont: 'Do not put a card in a card (group the inner things with spacing or rows), wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)',
     why: 'A border around everything flattens the hierarchy; whitespace and type group better',
-    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'review',
+    verify: 'Ask of each card: could I reorder or remove this on its own? The audit finds a card that stands in a card',
+    source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'partial',
     signals: ['put everything in cards', 'a card for each section', 'nested cards', 'a grid of identical feature cards'],
   },
   {
@@ -447,9 +456,10 @@ export const RULES = [
 
   {
     id: 'D21', category: 'D', level: 'should', title: 'A corner follows the size of the object',
-    do: 'Round an object by its mass: the smaller side of a big surface gives a bigger corner than a small one (a card of 100px is rounder than one of 20px, and a row of five cards has smaller corners than a row of two). A `Card` does it by itself (`radius="fit"`: a curve of the smaller side, rounder in proportion on small sizes, an even number from 12 to 32px); what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For something that is not a card, take the named step whose size is near',
-    dont: 'Do not give every background of a kind one fixed radius whatever its size, and do not round a big surface and a small one the same',
+    do: 'Let a surface take its corner from its size. A `Card` does it by itself (`radius="fit"`, the default: a curve of the smaller side, an even number from 12 to 32px), and what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For a surface that is not a card, take the named step whose size is near: a bigger surface, a bigger step',
+    dont: 'Do not give a `Card` a `radius` of its own, or every background of a kind one fixed radius whatever its size: leave the prop out',
     why: 'A corner is judged against the size of the shape: a radius that is right on a 100px card looks sharp on a page-wide one and swollen on a small one',
+    verify: 'No `Card` has a `radius` other than `fit` (the lint: `fixed-radius`). Of two surfaces on a screen, the bigger one has the bigger corner or the same',
     source: 'baseui Card, src/fit-radius.js', check: 'review',
     signals: ['the cards are not round enough', 'round the backgrounds more', 'the corners do not fit the size', 'the radius of the cards in the listing'],
   },
@@ -508,9 +518,10 @@ export const RULES = [
   },
   {
     id: 'M3', category: 'M', level: 'must', title: 'Motion explains, never delays',
-    do: 'Use the motion tokens (150, 300, 500ms) and let prefers-reduced-motion and the Animations setting switch them off. Animate changes that move or rearrange things: a panel opening, content expanding. Keep hover and other frequent feedback instant, let a closing panel leave the way it came, and let tooltips and menus disappear at once',
-    dont: 'Do not flash more than three times a second, loop decorative animation, delay a hover or a click with an animation, make a person wait for an animation to end before they can act, or move things against where they came from or where they go',
+    do: 'Take every time from the motion tokens (`--bui-duration-150` for a hover or a press, `-300` for a panel, `-500` for a page): the system switches them off for prefers-reduced-motion and the Animations setting. Animate what moves or rearranges: a panel opening, content expanding. A hover, a press and a focus answer at once, a closing panel leaves the way it came, tooltips and menus disappear at once',
+    dont: 'Do not write a time by hand (`200ms`), loop an animation that is not a sign of loading (`infinite` is for `Spinner` and `Skeleton`), put a delay on a hover or a press, flash more than three times a second, or make a person wait for an animation to end before they can act',
     why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures',
+    verify: 'No `transition` or `animation` has a time that is not a token, an `infinite` outside of loading, or a delay (the lint: `raw-motion`, `endless-motion`, `delayed-feedback`). Press twice quickly: the second press works',
     source: 'Astryx motion guidelines (adapted); WCAG 2.3.1, 2.3.3', check: 'review',
     signals: ['slow hover animations', 'animate everything', 'wait for the intro', 'a delay on every transition', 'flashing', 'bouncing', 'looping background'],
   },

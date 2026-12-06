@@ -7,7 +7,7 @@
 //
 // Each page is checked on a wide and a narrow screen. The exit code is 1 when something is found, so it can run in CI. A project audits its own pages with its own check.
 import { launch, sweep, report, arg } from '../lib/sweep.mjs';
-import { audit, key } from '../lib/constitution-audit.mjs';
+import { audit, key, known } from '../lib/constitution-audit.mjs';
 
 const base = arg(2, 'http://localhost:8000');
 const PAGES = ['templates/frame/?t=contact-form', 'templates/frame/?t=two-column-form', 'templates/frame/?t=checkout-form', 'templates/frame/?t=checkout-wizard', 'templates/frame/?t=settings-form', 'templates/frame/?t=login-simple'];
@@ -16,4 +16,4 @@ const paths = process.argv.slice(3).length ? process.argv.slice(3) : PAGES;
 const browser = await launch().catch((e) => { console.error(e.message); process.exit(2); });
 const found = await sweep({ browser, base, paths, widths: [1500, 390], spa: true, audit, key });
 await browser.close();
-process.exit(report(found, { name: 'Constitution audit', pages: paths.length, clean: 'nothing found', noun: 'finding' }));
+process.exit(report(known(found, new URL('./audit-baseline.json', import.meta.url), { full: process.argv.length <= 3 }), { name: 'Constitution audit', pages: paths.length, clean: 'nothing found', noun: 'finding' }));

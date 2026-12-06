@@ -1,5 +1,24 @@
 # Changelog
 
+## Ten rules rewritten so that a check can hold them (shared)
+
+The rules that a reader alone held are written as what can be tested, the aim stays in `why`, every Don't names what to use instead, and each has a new line, `verify`: what a check reads and the question a reader asks of the screen (printed in `CONSTITUTION.md` and by `npm run find -- rule <id>`). The ids are the same: no rule says the opposite of what it said.
+
+- **D7 Color has a job**: a color of a status stands only where the status is named, in a component with a `status` or in a rule whose selector names it. The lint: `status-color`
+- **M3 Motion**: every time is a motion token, `infinite` is for loading, a hover and a press have no delay. The lint: `raw-motion`, `endless-motion`, `delayed-feedback`. A time written by hand was let through before: this is a new decision
+- **U2 Interactive things look interactive**: a class of a page with `cursor: pointer` has `:hover` and `:focus-visible`. The lint: `no-states`
+- **U8 The right control**: the numbers are in the rule (a Select Input from 3 options, a Radio Group to 7, a Segmented Control to 5). The lint: `control-for-choice`, where the source spells the list
+- **D21 A corner follows the size**: a `Card` has no `radius` of its own. The lint: `fixed-radius`
+- **U3 No needless steps**: a scenario has a `budget`, the number of things a person types or presses; `scenarioProblems()` fails above it, so a step that is added raises the number in the open
+- **A8 Not by color alone**: the audit finds an element marked with a status that has no text, no name and no text beside it
+- **H1 One focal point**: the largest words of a screen are one thing or the items of one set; a figure may stand as large. The audit measures the first screen
+- **H4 Line length**: the audit measures every paragraph of two lines or more (over 90 characters a line, or a line height under 1.4)
+- **D8 Cards**: the audit finds a card in a card
+
+A reader alone holds four rules of 60: A2, U5, U6, D10.
+
+**What a new check finds on pages made before it is known, not a failure.** The audit has a baseline as the lint has (`audit-baseline.json` beside the script that sweeps the pages, `tools/lib/constitution-audit.mjs`): 26 places of H4 in two projects. The baselines of the lint took 17 findings of the new kinds (`status-color` 6, `raw-motion` 5, `no-states` 3, and one each of `endless-motion`, `control-for-choice`, `fixed-radius`). Both only shrink.
+
 ## Fewer rules held by a reader alone, and the decisions of the person kept (shared)
 
 **Who holds a rule is read from the code.** `tools/lib/rule-holders.mjs` says for every rule whether the audit reports it, which findings of the lint name it, which script and whether the contract of a page does; `npm run find -- rule <id>` prints it and `/improve system` lists the rules held by a reader alone. By their labels 30 rules of 60 needed a review; six of them the lint already held (D1, D2, D14, H8, H9, C1) and the label did not say so.

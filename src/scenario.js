@@ -5,6 +5,8 @@
 //              `loading`, `empty` and `error` are the states of the data (rule U4): a page that shows data (`data: true`) has all three.
 //   scenarios  [{ id, title, state?, steps }]: a job a person does on the page, from a state to a result that can be seen. The steps are data, not code,
 //              so one scenario is played in a test (jsdom), in a browser and read by a person or an agent as the description of what the page must do.
+//              `budget` is how many things a person may have to do in it (the steps that type or press), rule U3: a step that is added later has to
+//              raise the number, in the open, and a scenario that needs fewer lowers it.
 //
 // A step is one of: { type: 'text', into: 'the label of a field' } · { click: 'the name of a button, a link, a tab or an option' } ·
 // { see: 'a text that is on the page now' } · { gone: 'a text that is not on the page any more' }
@@ -24,6 +26,9 @@ export function scenarioOf(meta = {}) {
   };
 }
 
+/** How many things a person does in the steps: the ones that type or press; what the person only sees is not an action. */
+export const actionsOf = (steps = []) => steps.filter((s) => 'type' in s || 'click' in s).length;
+
 /** The props of a state of a page; no state, or one the page does not have, is the page as it is. */
 export const stateProps = (meta, id) => (meta?.states && id && meta.states[id]) || {};
 
@@ -41,6 +46,9 @@ export function scenarioProblems(meta = {}) {
     if (s.state && !ids.includes(s.state)) out.push(`the scenario \`${s.id}\` starts from the state \`${s.state}\`, which the page has not got`);
     if (!s.steps?.length) out.push(`the scenario \`${s.id}\` has no steps`);
     for (const step of s.steps || []) if (STEP_KINDS.filter((k) => k in step).length !== 1) out.push(`the scenario \`${s.id}\` has a step that is not one of ${STEP_KINDS.join(', ')}: ${JSON.stringify(step)}`);
+    const acts = actionsOf(s.steps);
+    if (!Number.isInteger(s.budget)) out.push(`the scenario \`${s.id}\` does not say how many actions it may take: \`budget: ${acts}\` is what it takes now (U3)`);
+    else if (acts > s.budget) out.push(`the scenario \`${s.id}\` takes ${acts} actions and its budget is ${s.budget}: take a step out or raise the budget in the open (U3)`);
     const last = s.steps?.[s.steps.length - 1];
     if (last && !('see' in last) && !('gone' in last)) out.push(`the scenario \`${s.id}\` does not end with what a person sees (\`see\` or \`gone\`)`);
   }

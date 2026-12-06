@@ -350,6 +350,53 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     // A12 media and time: nothing plays by itself with sound, nothing scrolls by itself
     if ((el.tagName === 'VIDEO' && el.hasAttribute('autoplay') && !el.hasAttribute('muted')) || (el.tagName === 'AUDIO' && el.hasAttribute('autoplay')) || el.tagName === 'MARQUEE') add('A12', el, `${describeEl(el)} starts by itself; start media on request and give it controls`);
   }
+  // A8 not by color alone: what is marked with a status says it in words too, by its own text or name, or by the text it stands beside
+  for (const el of live) {
+    if (!el.matches('[data-status]:not([data-status=""]):not([data-status="neutral"]):not([data-status="info"]), [aria-invalid="true"]') || el.matches('input, textarea, select')) continue;
+    const words = (node) => (node.textContent || '').trim() || node.getAttribute('aria-label') || node.getAttribute('title') || [...node.querySelectorAll('[aria-label], [title], img[alt]')].some((x) => (x.getAttribute('aria-label') || x.getAttribute('title') || x.getAttribute('alt') || '').trim());
+    if (!words(el) && !(el.parentElement && (el.parentElement.textContent || '').trim())) add('A8', el, `${describeEl(el)} shows the status ${el.getAttribute('data-status') || 'error'} by its color alone; say it in a word or a named icon`);
+  }
+  // H1 one focal point: the largest words of a screen are one thing, or the items of one set (the titles of a row of tiles). Two different things set
+  // equally large are two starts. Measured, so only where the styles are loaded
+  if (secondaryColor) {
+    /** @type {Array<{ size: number, el: Element }>} */
+    const sized = [];
+    for (const el of live) {
+      // the content of the screen: the bar of the site (its mark, its menu) and what is drawn, not written, do not compete with it
+      if (el.closest('[aria-hidden="true"], svg, [data-slot="avatar"], input, textarea, select, nav, footer, [role="banner"], [role="navigation"], body > header, #root > header, #root > * > header')) continue;
+      // words, not figures: a price, a total or a count may stand as large as the title of what it is the price of
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && /\p{L}{3,}/u.test(n.textContent))) continue;
+      const size = parseFloat(win.getComputedStyle(el).fontSize) || 0;
+      const box = el.getBoundingClientRect();
+      if (size && box.width > 0 && (root !== doc.body || box.top < win.innerHeight)) sized.push({ size, el });   // of a page, the first screen: what a person sees at once
+    }
+    const top = Math.max(0, ...sized.map((x) => x.size));
+    const kinds = new Map();
+    const largest = sized.filter((x) => x.size > top - 0.5).map((x) => x.el);
+    for (const el of largest.filter((x) => !largest.some((y) => y !== x && y.contains(x)))) kinds.set(`${el.tagName} ${typeof el.className === 'string' ? el.className : ''}`, el);
+    if (top >= 20 && kinds.size > 1) add('H1', [...kinds.values()][1], `${kinds.size} different things are set in the largest size of the screen (${top}px): ${[...kinds.values()].slice(0, 3).map(describeEl).join(', ')}; one of them leads`);
+  }
+  // H4 line length and leading: a paragraph of several lines has no more than 90 characters a line (the rule asks for 45 to 75, the rest is slack for
+  // a short last line) and a line height of 1.4 or more. Measured, so only where the styles are loaded
+  if (secondaryColor) {
+    for (const el of live) {
+      if (el.tagName !== 'P' || el.closest('[aria-hidden="true"]')) continue;
+      const text = (el.textContent || '').trim();
+      const cs = win.getComputedStyle(el);
+      const size = parseFloat(cs.fontSize);
+      const leading = parseFloat(cs.lineHeight);
+      const height = el.getBoundingClientRect().height;
+      if (!size || !leading || !height) continue;
+      const lines = Math.round(height / leading);
+      if (lines < 2) continue;
+      if (text.length / lines > 90) add('H4', el, `${describeEl(el)} runs to ${Math.round(text.length / lines)} characters a line; keep a paragraph to 45–75 (give it a max width of about 65ch)`);
+      else if (lines >= 3 && leading / size < 1.39) add('H4', el, `${describeEl(el)} has a line height of ${(leading / size).toFixed(2)}; a paragraph needs 1.4 or more`);
+    }
+  }
+  // D8 cards are for discrete things: a card does not stand in a card
+  for (const el of live) {
+    if (el.matches('[data-slot="card"], .bui-card') && el.parentElement?.closest('[data-slot="card"], .bui-card')) add('D8', el, `${describeEl(el)} is a card in a card; group the inner things with spacing, a heading or rows`);
+  }
   // U9 feedback in the right place: banners of one status are not stacked
   const banners = new Map();
   for (const b of live.filter((el) => el.matches('[data-slot="banner"]'))) {

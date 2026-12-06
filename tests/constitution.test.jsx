@@ -153,6 +153,11 @@ describe('constitution', () => {
       expect(audit('<div><div data-slot="banner" data-status="error">Card declined</div><div data-slot="banner" data-status="error">Address missing</div></div>').U9).toBeTruthy();
       expect(audit('<div><div data-slot="banner" data-status="error">Card declined</div><div data-slot="banner" data-status="info">Shipping is free</div></div>').U9).toBeUndefined();
     });
+    test('A8: a status shown by its color alone; a word, a name or a text beside it is enough', () => {
+      expect(audit('<div><span data-status="error"></span></div>').A8).toBeTruthy();
+      expect(audit('<div><span data-status="error"></span> Payment failed</div>').A8).toBeUndefined();
+      expect(audit('<div><span data-status="success" aria-label="Paid"></span></div><div data-status="warning">Low stock</div>').A8).toBeUndefined();
+    });
     test('the empty state of a Table with no text of its own does not break C3', async () => {
       const { Table } = await import('../src/components/Table.jsx');
       const { container } = render(<Table data={[]} columns={[{ key: 'a', header: 'A' }]} caption="Things" />);

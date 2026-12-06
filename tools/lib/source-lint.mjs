@@ -27,6 +27,13 @@ export const LINT = {
   'search-field': { rule: 'D14', fix: 'A search is a `SearchInput` (no visible label, the search icon, the clear button), not a Text Input' },
   'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
   'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
+  'status-color': { rule: 'D7', fix: 'A color of a status (success, warning, error) stands only where the selector says which status it is (`[data-status="error"]`, `.x--success`, `[aria-invalid]`): name the status in the selector, or take a neutral or an accent token. A status that is one by its meaning keeps the line with `lint-ok status-color: <which status it shows>`' },
+  'raw-motion': { rule: 'M3', fix: 'Take the time from the motion tokens: `var(--bui-duration-150)` for a hover or a press, `var(--bui-duration-300)` for a panel, `var(--bui-duration-500)` for a page' },
+  'endless-motion': { rule: 'M3', fix: 'Nothing moves without end but a sign that something loads (`Spinner`, `Skeleton`). Remove `infinite`, or keep the line with `lint-ok endless-motion: <what is loading>`' },
+  'delayed-feedback': { rule: 'M3', fix: 'A hover, a press and a focus answer at once: remove the delay' },
+  'no-states': { rule: 'U2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
+  'control-for-choice': { rule: 'U8', fix: 'Match the control to the number of options: two are a `Switch`, a `Checkbox` or a `SegmentedControl`; 2 to 7 a `RadioGroup`; 2 to 5 views a `SegmentedControl`; more a `SelectInput`, a long list a `ComboboxInput`' },
+  'fixed-radius': { rule: 'D21', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
   'no-outline': { rule: 'A5', fix: 'Leave the focus ring of the system: remove `outline: none`. When the ring is drawn another way in that place, keep the line with `lint-ok no-outline: <how the focus is seen there>`' },
   important: { rule: 'D2', fix: 'Remove `!important`: make the selector as specific as it needs, or use a prop or a class hook of the component' },
 };
@@ -48,6 +55,8 @@ function sizeHint(kind, value) {
   return [rel, step].filter(Boolean).join(' or ') || 'a relation (`Stack relation="tight|item|related|group|section"`) or a step of the scale (`var(--bui-spacing-3)` is 12px, a step is a number of 4px)';
 }
 
+/** A selector that says which status it styles: an attribute or a word of the status in a class. */
+const STATUS_NAMED = /\[data-status|\[aria-invalid|\[data-invalid|:invalid|:user-invalid|(success|warning|error|danger|invalid|valid|alert|status|positive|negative|done|complete|problem|fail)/i;
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\(/i;
 const NAMED_COLOR = /^(white|black|red|green|blue|gray|grey|yellow|orange|purple|pink|silver|navy|teal)$/i;
 const SEMI = /^(500|600)$|font-weight-(medium|semibold)/;
@@ -73,6 +82,13 @@ const NATIVE = {
 };
 const NATIVE_INPUT = { checkbox: 'Use `Checkbox` (`Switch` for a setting that applies at once)', radio: 'Use `RadioGroup`, or `SelectableCard` for a choice drawn as cards', range: 'Use `Slider`', search: 'Use `SearchInput`', number: 'Use `NumberInput`', date: 'Use `DateInput`' };
 const BAD_LABELS = VAGUE_LABELS;   // the same words the audit finds on a rendered page
+/** U8: how many options a control is for, [from, to, what to say]. */
+const CHOICE = {
+  SelectInput: [3, Infinity, 'a list that opens is for one of many'],
+  ComboboxInput: [6, Infinity, 'a list that is filtered by typing is for a long list'],
+  RadioGroup: [2, 7, 'radio buttons are for one of 2 to 7'],
+  SegmentedControl: [2, 5, 'a segmented control is for 2 to 5 views'],
+};
 const STYLE_SPACING = /^(margin|padding)(Top|Right|Bottom|Left|Block|Inline|BlockStart|BlockEnd|InlineStart|InlineEnd)?$|^(gap|rowGap|columnGap)$/;
 const STYLE_COLOR = /^(color|background|backgroundColor|borderColor|border(Top|Right|Bottom|Left)?Color|fill|stroke|outlineColor|boxShadow|border|outline)$/;
 
@@ -116,6 +132,8 @@ export function lintJsx(file, text, { classes } = {}) {
     }
   };
   const styleConstants = new Map();   // the object constants of the file, by name
+  const arrayConstants = new Map();   // the array constants of the file, by name: the options of a control are often one
+  const choices = [];                 // [attribute, tag, expression of its options], judged when the whole file is read
   const usedAsStyle = new Set();
 
   /** The class names written in a `className`: whole words of its strings (a word that touches a `${}` is a part of a name, not a name). */
@@ -134,9 +152,12 @@ export function lintJsx(file, text, { classes } = {}) {
 
   const visit = (node) => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isObjectLiteralExpression(node.initializer)) styleConstants.set(node.name.text, node.initializer);
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isArrayLiteralExpression(node.initializer)) arrayConstants.set(node.name.text, node.initializer);
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText(sf);
       const attrs = attrsOf(node);
+      if (CHOICE[tag] && attrs.options?.initializer && ts.isJsxExpression(attrs.options.initializer) && attrs.options.initializer.expression) choices.push([attrs.options, tag, attrs.options.initializer.expression]);
+      if (/^(Card|ClickableCard|SelectableCard)$/.test(tag) && attrs.radius && valueOf(attrs.radius) !== 'fit') add(attrs.radius, 'fixed-radius', `\`${tag}\` has a corner of its own (${attrs.radius.getText(sf)}) whatever its size`);
       if (attrs.style?.initializer && ts.isJsxExpression(attrs.style.initializer) && attrs.style.initializer.expression) {
         const e = attrs.style.initializer.expression;
         if (ts.isObjectLiteralExpression(e)) style(e);
@@ -165,6 +186,14 @@ export function lintJsx(file, text, { classes } = {}) {
   };
   visit(sf);
   for (const name of usedAsStyle) if (styleConstants.has(name)) style(styleConstants.get(name));
+  // U8: the number of options a control is given, where the source says it (an array written in place, or a constant of the file with no spread in it)
+  for (const [attr, tag, expression] of choices) {
+    const list = ts.isArrayLiteralExpression(expression) ? expression : ts.isIdentifier(expression) ? arrayConstants.get(expression.text) : null;
+    if (!list || list.elements.some((e) => ts.isSpreadElement(e))) continue;
+    const n = list.elements.length;
+    const [min, max, say] = CHOICE[tag];
+    if (n < min || n > max) add(attr, 'control-for-choice', `\`${tag}\` has ${n} option${n === 1 ? '' : 's'}: ${say}`);
+  }
   return { findings: out, kept: ok };
 }
 
@@ -187,6 +216,7 @@ export function lintCss(file, text) {
     if (kept(line, id)) { ok += 1; return; }
     out.push({ id, rule: LINT[id].rule, line, col: 1, snippet: snippet.replace(/\s+/g, ' ').trim().slice(0, 120), message: `${what}. ${hint || LINT[id].fix}` });
   };
+  const pointers = [];   // [class, place, rule]: what the stylesheet makes pressable with a class of its own
   for (const m of bare.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
     const selector = m[1].trim();
     const selectorAt = m.index + m[1].length - m[1].trimStart().length;
@@ -199,6 +229,11 @@ export function lintCss(file, text) {
       const where = `${selector.replace(/\s+/g, ' ')} { ${prop}: ${value} }`;
       const rest = withoutVars(value);
       if (prop.startsWith('--')) continue;   // the value of a custom property is the definition of a token of the project
+      if (/var\(--bui-[a-z-]*(success|warning|error)[a-z-]*\)/.test(value) && !STATUS_NAMED.test(selector) && !/^(\d+%|from|to)\b/.test(selector)) add(at, 'status-color', where, `\`${prop}: ${value}\` is the color of a status where the selector names no status`);
+      if (/^(transition|animation)(-duration)?$/.test(prop) && /(?<![\w.-])(?!0m?s\b)\d*\.?\d+m?s\b/.test(rest)) add(at, 'raw-motion', where, `\`${prop}: ${value}\` has a time written by hand`);
+      if (/^animation(-iteration-count)?$/.test(prop) && /\binfinite\b/.test(value)) add(at, 'endless-motion', where, `\`${prop}: ${value}\` never ends`);
+      if (/^(transition|animation)-delay$/.test(prop) && !/^0m?s?$/.test(value)) add(at, 'delayed-feedback', where, `\`${prop}: ${value}\` makes a person wait`);
+      if (prop === 'cursor' && value === 'pointer') for (const sub of subjects(selector)) { const cls = (sub.match(/^\.([\w-]+)$/) || [])[1]; if (cls && !cls.startsWith('bui-')) pointers.push([cls, at, where]); }
       if (/!important/.test(value)) add(at, 'important', where, `\`${prop}: ${value}\` forces its way`);
       if ((prop === 'outline' && /^(none|0(px)?)\b/.test(value)) || (prop === 'outline-width' && /^0(px)?$/.test(value)) || (prop === 'outline-style' && value === 'none')) add(at, 'no-outline', where, `\`${prop}: ${value}\` takes the focus ring away`);
       if (/radius-custom-/.test(value)) add(at, 'custom-radius', where, `\`${prop}: ${value}\` is a custom radius`);
@@ -211,6 +246,12 @@ export function lintCss(file, text) {
       if (/^(color|background|background-color|border|border-[a-z-]*color|border-(top|right|bottom|left)|outline|outline-color|fill|stroke|box-shadow|text-shadow|caret-color)$/.test(prop)
         && (COLOR.test(rest) || rest.trim().split(/\s+/).some((w) => NAMED_COLOR.test(w)))) add(at, 'raw-color', where, `\`${prop}: ${value}\` is a color written by hand`);
     }
+  }
+  // U2: a class that is made pressable answers to the pointer and to the keyboard somewhere in the stylesheet
+  const answers = (cls, state) => new RegExp(`\\.${cls}(?![\\w-])[^,{]*:${state}|:${state}[^,{]*\\.${cls}(?![\\w-])`).test(bare);
+  for (const [cls, at, where] of pointers) {
+    const missing = ['hover', 'focus-visible'].filter((s) => !answers(cls, s));
+    if (missing.length) add(at, 'no-states', where, `\`.${cls}\` is pressable and has no \`:${missing.join('` and no `:')}\` style`);
   }
   return { findings: out, kept: ok };
 }

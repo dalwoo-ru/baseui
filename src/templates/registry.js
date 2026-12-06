@@ -22,9 +22,9 @@ export const TEMPLATES = [
     data: true,
     states: { loading: { loading: true }, empty: { people: [] }, error: { error: true } },
     scenarios: [
-      { id: 'search-finds', title: 'A search narrows the list', steps: [{ see: 'Amelia Brooks' }, { type: 'tokyo', into: 'Search people' }, { see: 'Noah Ito' }, { gone: 'Amelia Brooks' }] },
-      { id: 'search-finds-nothing', title: 'A search that finds no one says so and is cleared in one press', steps: [{ type: 'zzzz', into: 'Search people' }, { see: 'No one found' }, { click: 'Clear search' }, { gone: 'No one found' }] },
-      { id: 'error-offers-retry', title: 'A list that did not load says so and offers to try again', state: 'error', steps: [{ see: 'People did not load' }, { see: 'Try again' }] },
+      { id: 'search-finds', budget: 1, title: 'A search narrows the list', steps: [{ see: 'Amelia Brooks' }, { type: 'tokyo', into: 'Search people' }, { see: 'Noah Ito' }, { gone: 'Amelia Brooks' }] },
+      { id: 'search-finds-nothing', budget: 2, title: 'A search that finds no one says so and is cleared in one press', steps: [{ type: 'zzzz', into: 'Search people' }, { see: 'No one found' }, { click: 'Clear search' }, { gone: 'No one found' }] },
+      { id: 'error-offers-retry', budget: 0, title: 'A list that did not load says so and offers to try again', state: 'error', steps: [{ see: 'People did not load' }, { see: 'Try again' }] },
     ],
   }),
   t('filterable-table', 'Filterable Table', 'Table', 'Progressive filtering over a flat collection: filter chips that stack, a saved view and a detail panel for the selected row', ['Table', 'Token', 'SelectInput', 'Tabs']),
@@ -36,8 +36,8 @@ export const TEMPLATES = [
   t('contact-form', 'Contact Form', 'Form', 'A flat single-column form that mixes control types and ends on one full-width submit: no steps, no branching', ['TextInput', 'SelectInput', 'TokenGroup', 'Checkbox', 'Button'], {
     states: { sent: { sent: true } },
     scenarios: [
-      { id: 'send', title: 'A message with a name, an email and a text is sent', steps: [{ type: 'Ann Lee', into: 'Name' }, { type: 'ann@example.com', into: 'Email' }, { type: 'Do you ship to Norway?', into: 'Message' }, { click: 'Send message' }, { see: 'Message sent' }] },
-      { id: 'send-empty', title: 'An empty form is not sent: the fields say what is missing', steps: [{ click: 'Send message' }, { see: 'Enter your name' }, { see: 'Write your message' }, { gone: 'Message sent' }] },
+      { id: 'send', budget: 4, title: 'A message with a name, an email and a text is sent', steps: [{ type: 'Ann Lee', into: 'Name' }, { type: 'ann@example.com', into: 'Email' }, { type: 'Do you ship to Norway?', into: 'Message' }, { click: 'Send message' }, { see: 'Message sent' }] },
+      { id: 'send-empty', budget: 1, title: 'An empty form is not sent: the fields say what is missing', steps: [{ click: 'Send message' }, { see: 'Enter your name' }, { see: 'Write your message' }, { gone: 'Message sent' }] },
     ],
   }),
   t('two-column-form', 'Two-column Form', 'Form', 'Fields that belong together sit side by side, with a section title for each group and one action row at the end', ['TextInput', 'SelectInput', 'Switch', 'Button']),

@@ -46,8 +46,11 @@ describe('who holds a rule', () => {
       if (r.check === 'review') expect([r.id, held[r.id].audit]).toEqual([r.id, false]);
     }
   });
+  test('a rule that was read by eye alone says how it is tested', () => {
+    for (const id of ['A8', 'U2', 'U3', 'U8', 'H1', 'H4', 'D7', 'D8', 'D21', 'M3']) expect([id, typeof RULES.find((r) => r.id === id).verify]).toEqual([id, 'string']);
+  });
   test('the rules a reader alone holds only get fewer', () => {
     // When one of them gets a check, take it out of this list. A new rule comes with its check, or is added here with a reason in the changelog.
-    expect(unheld()).toEqual(['A2', 'A8', 'U2', 'U3', 'U5', 'U6', 'U8', 'H1', 'H4', 'D7', 'D8', 'D10', 'D21', 'M3']);
+    expect(unheld()).toEqual(['A2', 'U5', 'U6', 'D10']);
   });
 });
