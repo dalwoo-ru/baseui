@@ -259,11 +259,6 @@
 .bui-card--surface { background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-sm); }
 [data-theme="dark"] .bui-card--surface { box-shadow: none; }
 .bui-card--muted { background: color-mix(in srgb, var(--bui-background-secondary) 50%, var(--bui-background-primary)); }
-.bui-card--blue { background: var(--bui-extensions-background-light-accent); }
-.bui-card--green { background: var(--bui-extensions-background-light-success); }
-.bui-card--orange { background: var(--bui-extensions-background-light-warning); }
-.bui-card--pink { background: var(--bui-extensions-background-light-critical); }
-.bui-card--red { background: var(--bui-extensions-background-light-critical); }
 .bui-card__content { position: relative; z-index: 1; pointer-events: none; display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .bui-card__content a, .bui-card__content button, .bui-card__content input, .bui-card__content select, .bui-card__content textarea, .bui-card__content [role="button"] { pointer-events: auto; }
 .bui-card__hit { all: unset; position: absolute; inset: 0; z-index: 0; border-radius: inherit; cursor: pointer; }
@@ -1611,17 +1606,12 @@
 .bui-progress--sm .bui-progress__track { height: 4px; }
 .bui-progress--md .bui-progress__track { height: 8px; }
 .bui-progress { --bui-progress-color: var(--bui-background-brand); }
-.bui-progress[data-color="accent"] { --bui-progress-color: var(--bui-background-accent); }
-.bui-progress[data-color="success"] { --bui-progress-color: var(--bui-extensions-background-success); }
-.bui-progress[data-color="warning"] { --bui-progress-color: var(--bui-extensions-background-warning); }
-.bui-progress[data-color="error"] { --bui-progress-color: var(--bui-extensions-background-critical); }
-.bui-progress[data-color="blue"] { --bui-progress-color: var(--bui-background-accent); }
-.bui-progress[data-color="blue-light"] { --bui-progress-color: var(--bui-extensions-background-light-accent); }
-.bui-progress[data-color="green"] { --bui-progress-color: var(--bui-extensions-background-success); }
-.bui-progress[data-color="green-light"] { --bui-progress-color: var(--bui-extensions-background-light-success); }
-.bui-progress[data-color="orange"] { --bui-progress-color: var(--bui-extensions-background-warning); }
-.bui-progress[data-color="pink"] { --bui-progress-color: var(--bui-extensions-background-light-critical); }
-.bui-progress[data-color="red"] { --bui-progress-color: var(--bui-extensions-background-critical); }
+/* A bar has no width of its own: beside a text in a row it would collapse to nothing, so it takes the room there is and never less than a visible stub */
+.bui-progress { width: 100%; min-width: var(--bui-spacing-16); box-sizing: border-box; }
+.bui-progress[data-status="accent"] { --bui-progress-color: var(--bui-background-accent); }
+.bui-progress[data-status="success"] { --bui-progress-color: var(--bui-extensions-background-success); }
+.bui-progress[data-status="warning"] { --bui-progress-color: var(--bui-extensions-background-warning); }
+.bui-progress[data-status="error"] { --bui-progress-color: var(--bui-extensions-background-critical); }
 /* sections: equal parts with a gap, each its own small track */
 .bui-progress__section .bui-progress__fill { display: block; }
 .bui-progress__track--sections { display: flex; gap: var(--bui-spacing-1); overflow: visible; background: none; }

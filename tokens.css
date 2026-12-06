@@ -112,10 +112,24 @@
   --bui-extensions-border-warning-hover: #dea425;
   --bui-extensions-border-success-hover: #23b847;
 
+  /* Chart: the colors of the series of a chart, taken in order (the first is the accent of the theme). They are categories, not statuses:
+     a status keeps its own color (rule D7), and every series has its name beside it (rule A8) */
+  --bui-chart-1: var(--bui-background-accent);
+  --bui-chart-2: #0e9aa7;
+  --bui-chart-3: #f2994a;
+  --bui-chart-4: #d6409f;
+  --bui-chart-5: #6b7a90;
+  --bui-chart-6: #8bc34a;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
+
+  --bui-chart-2: #3cc8d4;
+  --bui-chart-3: #f5b06b;
+  --bui-chart-4: #ee6fc0;
+  --bui-chart-5: #9aa7ba;
+  --bui-chart-6: #a8d672;
 
   /* Text and Icon */
   --bui-text-and-icon-primary: #ffffff;
@@ -417,4 +431,24 @@
 
   --bui-typography-font-family:var(--font-geist,"Geist"), system-ui, -apple-system, "Segoe UI", sans-serif;
   --bui-typography-font-family-mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* The size of the text of a product, one setting on <html>: 16px by default, `data-text-base="14"` for a tool with dense data (tables, boards, builders).
+   The whole scale steps down with it: the text of the page and of the components is 14, the headings are 18, 20, 24 and 28. The quiet lines stay 12 and 14.
+   A product chooses one of the two and does not write a scale of its own */
+[data-text-base="14"] {
+  --bui-text-base: 14px;
+  --bui-text-base--line-height: 20px;
+  --bui-text-xl: 18px;
+  --bui-text-xl--line-height: 24px;
+  --bui-text-2xl: 20px;
+  --bui-text-2xl--line-height: 28px;
+  --bui-header-xs: 18px;
+  --bui-header-xs--line-height: 24px;
+  --bui-header-sm: 20px;
+  --bui-header-sm--line-height: 28px;
+  --bui-header-base: 24px;
+  --bui-header-base--line-height: 32px;
+  --bui-header-lg: 28px;
+  --bui-header-lg--line-height: 36px;
 }

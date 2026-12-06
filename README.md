@@ -18,7 +18,8 @@ python3 -m http.server 8000   # any static server
 | --- | --- |
 | `npm test` | vitest on jsdom: a render snapshot of every story and behaviour tests of the main components |
 | `npm run find -- "<task>"` | what the system has for a task: components, rules, defaults, templates and the flows of the projects; `component <Name>`, `rule <id>`, `template <id>` read one in full (`--json` for a tool) |
-| `npm run decide` | the decisions of the person by class, how often the agent chose the same, and the rung that gives (`ask`, `propose`, `act`); `-- <class>` prints the lessons, `-- add …` writes one (`decisions.jsonl`) |
+| `npm run new -- <id> --name … --about … --people … --job …` | the frame of a new project in `project/<id>/`: its map, one page with its states and scenarios, a pure core with its test, an empty theme, the audit of its pages (`--dense` for text of 14px, `--lang`, `--prefix`) |
+| `npm run decide` | the lessons: what the person chose otherwise than the agent recommended, and why (`decisions.jsonl`); `-- <class>` one class, `-- add …` writes one |
 | `npm run typecheck` | `tsc` with `checkJs` over the sources: unknown names, wrong imports, arity, missing members |
 | `npm run types` | `types/index.d.ts` from `describe()` |
 | `npm run registry` | `registry.json` and `r/*.json` (shadcn registry) |
@@ -83,7 +84,7 @@ npx shadcn@latest add @baseui/select @baseui/modal
 
 ## Constitution
 
-`CONSTITUTION.md` and the Foundations / Constitution page hold the design rules an interface built with baseui must follow to be at least acceptable: 63 shared rules in six groups (accessibility, usability, hierarchy and layout, design system, copy, motion and responsiveness), each with what to do and what not to do. They come from WCAG 2.1 AA, from the tokens and components of the system, and from the usability, hierarchy, consistency and UX writing principles it follows. The source is `src/constitution/rules.js`. Inside it, every component page has a **Usage** block, what to do and what not to do with that component (`src/usage.js`, also in `docs/components/*.md`), so that an agent knows when to reach for a Card or a Badge and when not to.
+`CONSTITUTION.md` and the Foundations / Constitution page hold the design rules an interface built with baseui must follow to be at least acceptable: 57 shared rules in six groups (accessibility, usability, hierarchy and layout, design system, copy, motion and responsiveness), each with what to do and what not to do. They come from WCAG 2.1 AA, from the tokens and components of the system, and from the usability, hierarchy, consistency and UX writing principles it follows. The source is `src/constitution/rules.js`. Inside it, every component page has a **Usage** block, what to do and what not to do with that component (`src/usage.js`, also in `docs/components/*.md`), so that an agent knows when to reach for a Card or a Badge and when not to.
 
 **For agents that build prototypes.** If a request breaks a rule, the agent builds what was asked, begins its answer with a warning that quotes the broken rules (id, Do, Don't), and puts a `ConstitutionBanner` across the top of the prototype:
 

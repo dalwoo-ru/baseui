@@ -316,10 +316,10 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (el.hasAttribute('tabindex') && Number(el.getAttribute('tabindex')) > 0) add('A4', el, `${describeEl(el)} has tabindex ${el.getAttribute('tabindex')}, which breaks the reading order`);
     // A10 dialogs: a dialog has a name
     if ((role === 'dialog' || role === 'alertdialog') && !nameOf(el)) add('A10', el, `${describeEl(el)} is a dialog without a name (aria-labelledby or aria-label)`);
-    // A11 errors are described: a field marked invalid points to its message
+    // U16.2 errors are described: a field marked invalid points to its message
     if (el.getAttribute('aria-invalid') === 'true' && (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) || /^(combobox|textbox)$/.test(role || ''))) {
       const ids = `${el.getAttribute('aria-describedby') || ''} ${el.getAttribute('aria-errormessage') || ''}`.split(/\s+/).filter(Boolean);
-      if (!ids.some((id) => doc.getElementById(id)?.textContent.trim())) add('A11', el, `${describeEl(el)} is invalid but no message describes it (aria-describedby)`);
+      if (!ids.some((id) => doc.getElementById(id)?.textContent.trim())) add('U16', el, `${describeEl(el)} is invalid but no message describes it (aria-describedby)`);
     }
     // U7 links navigate: a link that goes nowhere is a button
     if (el.tagName === 'A' && !role && (!el.hasAttribute('href') || el.getAttribute('href') === '#' || /^javascript:/i.test(el.getAttribute('href')))) add('U7', el, `${describeEl(el)} is a link that goes nowhere; use a button for an action`);
@@ -334,6 +334,10 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     const role = el.getAttribute('role') || '';
     const text = said(el.tagName === 'INPUT' ? el.getAttribute('value') : el.textContent);
     const pressed = el.tagName === 'BUTTON' || /^(button|tab|menuitem)$/.test(role) || (el.tagName === 'A' && el.hasAttribute('data-variant')) || (el.tagName === 'INPUT' && /^(submit|button)$/.test(el.getAttribute('type') || ''));
+    // A6 the name of a control has the words on it (a control that opens a list shows its value, not its name, and is left out): a person who speaks to the screen says what they see, and a reader hears what a sighted person reads
+    const spoken = el.getAttribute('aria-label');
+    const shown = said((el.textContent || '').replace(/[\d\s·•+%]+$/, ''));
+    if (pressed && spoken && !el.hasAttribute('aria-haspopup') && role !== 'combobox' && /\p{L}{3,}/u.test(shown) && !said(spoken).includes(shown)) add('A6', el, `${describeEl(el)} reads "${el.textContent.trim()}" and is named "${spoken}"; the name starts with the words a person sees`);
     // C1 buttons say the action
     if (pressed && VAGUE_LABELS.has(text)) add('C1', el, `the button "${(el.textContent || el.getAttribute('value') || '').trim()}" does not say what it does; start with a verb and name the outcome ("Save changes")`);
     // D6 icons: an emoji is not an icon of the catalog
@@ -425,11 +429,11 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     banners.set(b.parentElement, at);
   }
   for (const at of banners.values()) for (const [status, list] of Object.entries(at)) if (list.length > 1) add('U9', list[1], `${list.length} banners of the status ${status} are stacked; say it in one banner`);
-  // A13 zoom and reflow: the page does not lock the scale
+  // M2.2 zoom: the page does not lock the scale
   if (root === doc.body) {
     const viewport = doc.querySelector('meta[name="viewport"]')?.getAttribute('content') || '';
     const max = Number((viewport.match(/maximum-scale\s*=\s*([\d.]+)/i) || [])[1] || 10);
-    if (/user-scalable\s*=\s*(no|0)/i.test(viewport) || max < 2) add('A13', doc.documentElement, `the viewport locks the zoom (${viewport}); let people zoom to 200%`);
+    if (/user-scalable\s*=\s*(no|0)/i.test(viewport) || max < 2) add('M2', doc.documentElement, `the viewport locks the zoom (${viewport}); let people zoom to 200%`);
   }
 
   // M4 a list of options is a sheet on a phone: no menu of options floats over the page while the window is narrower than 768px

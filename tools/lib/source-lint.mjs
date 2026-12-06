@@ -27,13 +27,15 @@ export const LINT = {
   'search-field': { rule: 'D14', fix: 'A search is a `SearchInput` (no visible label, the search icon, the clear button), not a Text Input' },
   'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
   'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
+  'own-scale': { rule: 'H2', fix: 'The type scale is the one of the system. For a product with dense data set `data-text-base="14"` on `<html>`: the whole scale steps down with it. For one bigger line take a bigger step (`var(--bui-text-xl)`, a header)' },
   'status-color': { rule: 'D7', fix: 'A color of a status (success, warning, error) stands only where the selector says which status it is (`[data-status="error"]`, `.x--success`, `[aria-invalid]`): name the status in the selector, or take a neutral or an accent token. A status that is one by its meaning keeps the line with `lint-ok status-color: <which status it shows>`' },
   'raw-motion': { rule: 'M3', part: 'M3.1', fix: 'Take the time from the motion tokens: `var(--bui-duration-150)` for a hover or a press, `var(--bui-duration-300)` for a panel, `var(--bui-duration-500)` for a page' },
   'endless-motion': { rule: 'M3', part: 'M3.7', fix: 'Nothing moves without end but a sign that something loads (`Spinner`, `Skeleton`). Remove `infinite`, or keep the line with `lint-ok endless-motion: <what is loading>`' },
   'delayed-feedback': { rule: 'M3', part: 'M3.4', fix: 'A hover, a press and a focus answer at once: remove the delay' },
-  'no-states': { rule: 'U2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
+  'no-states': { rule: 'D2', part: 'D2.2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
   'control-for-choice': { rule: 'U8', fix: 'Match the control to the number of options: two are a `Switch`, a `Checkbox` or a `SegmentedControl`; 2 to 7 a `RadioGroup`; 2 to 5 views a `SegmentedControl`; more a `SelectInput`, a long list a `ComboboxInput`' },
-  'fixed-radius': { rule: 'D21', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
+  'fixed-radius': { rule: 'D4', part: 'D4.2', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
+  'disabled-until-valid': { rule: 'U11', fix: 'Keep the button active. On press, show what is missing next to the fields (`validate` on a field, `useFieldErrors`), or list it beside the button, and move the focus to the first of them' },
   'busy-disabled': { rule: 'U17', part: 'U17.1', fix: 'A button that works shows it: `loading={…}` instead of `disabled={…}` (it keeps its label and its width, and cannot be pressed twice), or give the request to `clickAction` and the button shows it by itself' },
   'field-type': { rule: 'U18', part: 'U18.1', fix: 'Say what the field takes: `type="email"` for an email, `type="tel"` for a phone (a phone shows the right keyboard; the `Form` is `novalidate`, so no bubble of the browser appears)' },
   'no-outline': { rule: 'A5', fix: 'Leave the focus ring of the system: remove `outline: none`. When the ring is drawn another way in that place, keep the line with `lint-ok no-outline: <how the focus is seen there>`' },
@@ -84,6 +86,8 @@ const NATIVE = {
 };
 const NATIVE_INPUT = { checkbox: 'Use `Checkbox` (`Switch` for a setting that applies at once)', radio: 'Use `RadioGroup`, or `SelectableCard` for a choice drawn as cards', range: 'Use `Slider`', search: 'Use `SearchInput`', number: 'Use `NumberInput`', date: 'Use `DateInput`' };
 const BAD_LABELS = VAGUE_LABELS;   // the same words the audit finds on a rendered page
+/** U11: a name that says the form is not right yet. */
+const NOT_READY = /\b(is)?(in)?valid\b|\b(has)?(errors?|issues?|problems?)\b|\b(can|is)(not)?(submit|save|publish|send|continue|ready|complete|filled)\w*|\b(ready|filled|complete|empty|missing)\b|\.trim\(\)/i;
 /** U17: a name that says work is in flight. */
 const BUSY = /\b(is)?(loading|saving|pending|submitting|sending|busy|fetching|paying|processing)\b/i;
 /** U8: how many options a control is for, [from, to, what to say]. */
@@ -162,6 +166,7 @@ export function lintJsx(file, text, { classes } = {}) {
       const attrs = attrsOf(node);
       if (CHOICE[tag] && attrs.options?.initializer && ts.isJsxExpression(attrs.options.initializer) && attrs.options.initializer.expression) choices.push([attrs.options, tag, attrs.options.initializer.expression]);
       if ((tag === 'Button' || tag === 'IconButton') && !attrs.loading && attrs.disabled?.initializer && ts.isJsxExpression(attrs.disabled.initializer) && BUSY.test(attrs.disabled.initializer.getText(sf))) add(attrs.disabled, 'busy-disabled', `\`${tag}\` is disabled while it works (${attrs.disabled.getText(sf)}) and shows nothing`);
+      else if ((tag === 'Button' || tag === 'IconButton') && attrs.disabled?.initializer && ts.isJsxExpression(attrs.disabled.initializer) && NOT_READY.test(attrs.disabled.initializer.getText(sf))) add(attrs.disabled, 'disabled-until-valid', `\`${tag}\` is disabled until the form is right (${attrs.disabled.getText(sf)}) and does not say what is wrong`);
       if (tag === 'TextInput' && typeof valueOf(attrs.label) === 'string') {
         const want = /e-?mail|почт/i.test(valueOf(attrs.label)) ? 'email' : /\b(phone|mobile|telephone)\b|телефон/i.test(valueOf(attrs.label)) ? 'tel' : null;
         if (want && valueOf(attrs.type) !== want && !attrs.type?.initializer?.expression) add(attrs.label, 'field-type', `The field "${valueOf(attrs.label)}" is a plain text field`, `Give it \`type="${want}"\``);
@@ -215,6 +220,8 @@ function subjects(selector) {
 }
 /** The findings of a stylesheet of a project (or of the templates). */
 export function lintCss(file, text) {
+  // the theme of a project: a stylesheet at its root (project/<id>/<id>.css), the one place where its colors are written as values
+  const isTheme = /^project\/[^/]+\/[^/]+\.css$/.test(file);
   const kept = exceptions(text);
   const bare = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));   // the comments out, the places kept
   const lineAt = (i) => bare.slice(0, i).split('\n').length;
@@ -237,7 +244,13 @@ export function lintCss(file, text) {
       const at = bodyAt + d.index;
       const where = `${selector.replace(/\s+/g, ' ')} { ${prop}: ${value} }`;
       const rest = withoutVars(value);
-      if (prop.startsWith('--')) continue;   // the value of a custom property is the definition of a token of the project
+      if (/^--bui-(text|header)-(xs|sm|base|lg|xl|\dxl)(--line-height)?$/.test(prop)) add(at, 'own-scale', where, `\`${prop}: ${value}\` redefines the type scale of the system`);
+      if (prop.startsWith('--') && !prop.startsWith('--bui-') && /var\(--bui-[a-z-]*(success|warning|error|critical)[a-z-]*\)/.test(value) && !STATUS_NAMED.test(prop) && !STATUS_NAMED.test(selector)) add(at, 'status-color', where, `\`${prop}: ${value}\` gives the color of a status another name`, 'A variable that takes the color of a status says the status in its name (`--x-error-line`), and is used only for that status. For a series of a chart take `var(--bui-chart-1)` to `-6`; for a quiet highlight a neutral (`var(--bui-background-secondary)`) or the tint of the accent (`var(--bui-extensions-background-light-accent)`)');
+      if (prop.startsWith('--')) {
+        // the value of a custom property is the definition of a token of the project: its colors are written in the theme of the project (the stylesheet at its root), nowhere else
+        if (!isTheme && !prop.startsWith('--bui-') && (COLOR.test(rest) || NAMED_COLOR.test(rest.trim()))) add(at, 'raw-color', where, `\`${prop}: ${value}\` is a color written by hand in a variable of a page`, 'A color of the product is defined once, in its theme (the stylesheet at the root of the project); a page takes it from there or from a token of the system. The colors of the series of a chart are `var(--bui-chart-1)` to `var(--bui-chart-6)`');
+        continue;
+      }
       if (/var\(--bui-[a-z-]*(success|warning|error)[a-z-]*\)/.test(value) && !STATUS_NAMED.test(selector) && !/^(\d+%|from|to)\b/.test(selector)) add(at, 'status-color', where, `\`${prop}: ${value}\` is the color of a status where the selector names no status`);
       if (/^(transition|animation)(-duration)?$/.test(prop) && /(?<![\w.-])(?!0m?s\b)\d*\.?\d+m?s\b/.test(rest)) add(at, 'raw-motion', where, `\`${prop}: ${value}\` has a time written by hand`);
       if (/^animation(-iteration-count)?$/.test(prop) && /\binfinite\b/.test(value)) add(at, 'endless-motion', where, `\`${prop}: ${value}\` never ends`);
@@ -256,7 +269,7 @@ export function lintCss(file, text) {
         && (COLOR.test(rest) || rest.trim().split(/\s+/).some((w) => NAMED_COLOR.test(w)))) add(at, 'raw-color', where, `\`${prop}: ${value}\` is a color written by hand`);
     }
   }
-  // U2: a class that is made pressable answers to the pointer and to the keyboard somewhere in the stylesheet
+  // D2.2: a class that is made pressable answers to the pointer and to the keyboard somewhere in the stylesheet
   const answers = (cls, state) => new RegExp(`\\.${cls}(?![\\w-])[^,{]*:${state}|:${state}[^,{]*\\.${cls}(?![\\w-])`).test(bare);
   for (const [cls, at, where] of pointers) {
     const missing = ['hover', 'focus-visible'].filter((s) => !answers(cls, s));

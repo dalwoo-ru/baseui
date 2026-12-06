@@ -1,6 +1,6 @@
 # baseui design constitution
 
-Version 1.3. 63 rules in 6 groups (38 must, 25 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
+Version 1.4. 57 rules in 6 groups (35 must, 22 should): what to do and what not to do so that an interface is at least acceptable. Generated from `src/constitution/rules.js`; the same rules are on the Foundations / Constitution page.
 
 A **must** protects people and is always reported. A **should** is a strong default: keep it, or say why not.
 
@@ -69,10 +69,22 @@ A **must** protects people and is always reported. A **should** is a strong defa
 
 - A state has one color everywhere: success is green, a problem or a warning is yellow, an error is red, a passed step is neutral with a check, the current one is the accent. Do not take the brand color for a status
 
+### Charts
+
+- The series of a chart take `var(--bui-chart-1)` to `var(--bui-chart-6)` in order (the first is the accent of the theme). Do not invent a palette for a chart, and do not take the color of a status for a series: a share that is good or bad by its meaning (the detractors of an NPS) is still a series
+- Every series has its name beside it (a legend or a label on the series), and a value has its number: a chart is never read by color alone
+- A bar is as long as the number beside it says: a share of 100% is drawn against the whole width, not against the longest bar. A `ProgressBar` draws one share
+
+### Text size
+
+- The text of a product is 16px. A tool with dense data (tables, boards, builders) sets `data-text-base="14"` on `<html>`, and the whole scale steps down with it. Choose one of the two for the product; do not redefine `--bui-text-*` or `--bui-header-*` in a project
+- A screen that a person reads rather than works in (a question to answer, an article) keeps its text large inside a dense product by taking a bigger step of the scale (`--bui-text-xl`, a header), not another base
+
 ### Product screens
 
 - A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page
-- A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `loading`, `empty` and `error`; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: 'Send' }`, `{ see: 'Message sent' }`), and `play()` runs it in a test
+- Sample data is small and written by hand: three to seven items of a kind, each one different. Do not write a generator of data or a classifier for a prototype: it becomes the largest and the weakest part of it
+- A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `empty` and `error`, and `loading` when its data is on its way; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: 'Send' }`, `{ see: 'Message sent' }`), and `play()` runs it in a test
 
 ### Under a navbar
 
@@ -101,7 +113,7 @@ What the rules are for. A principle is an aim: nothing checks it, it is kept thr
 - **P1 The fewest steps to the result.** A person came for a result. Every step, field and confirmation between them and it has to earn its place: ask what breaks if it is not there. Kept through U3, U5, U11, U18
 - **P2 One thing leads.** A screen has one start: one title, one main action, one thing set largest. What does not lead is quieter by a step of size, weight or color, not by a little. Kept through H1, U1, H9
 - **P3 Color is scarce.** Most of a screen is neutral. Color is spent where it means something: the main action, the current place, a status. A color that means nothing takes the meaning from the ones that do. Kept through D7, A8, D9
-- **P4 The system draws it.** What the system has, the system draws: a page is made of its components and tokens, and says what it needs with a prop. A thing drawn beside the system has to be kept right by hand, for ever. Kept through D1, D2, U2, D21
+- **P4 The system draws it.** What the system has, the system draws: a page is made of its components and tokens, and says what it needs with a prop. A thing drawn beside the system has to be kept right by hand, for ever. Kept through D1, D2, D4
 
 ## Accessibility
 
@@ -172,14 +184,6 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Source:** WCAG 2.4.3, 3.2.1; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** custom modal; popup on page load; modal that cannot be closed; fullscreen overlay with no close
 
-### A11 Errors are described (must)
-
-- **Do:** Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field)
-- **Don't:** show only a red border, or one generic "Something went wrong" at the top
-- **Why:** A person has to know what to fix
-- **Source:** WCAG 3.3.1; the clear cases are found by `auditConstitution()`, the rest needs a review
-- **Requests that lead here:** only a red outline for errors; generic error banner for a form; no error text
-
 ### A12 Media and time (should)
 
 - **Do:** Start media only on request, give it controls, and let people extend or switch off any time limit
@@ -187,14 +191,6 @@ Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA
 - **Why:** Moving or timed content cannot be read at one’s own pace
 - **Source:** WCAG 1.4.2, 2.2.1, 2.2.2; the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** autoplay; auto-advancing carousel; countdown that cannot be extended
-
-### A13 Zoom and reflow (should)
-
-- **Do:** Let the layout survive 200% zoom and the narrowest width of the system, 360px (M2): text reflows, nothing is cut off
-- **Don't:** lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text
-- **Why:** Low-vision users magnify the page
-- **Source:** baseui Layout: the narrowest width is one number, 360px, here and in M2; the clear cases are found by `auditConstitution()`, the rest needs a review
-- **Requests that lead here:** disable zoom; fixed height text box; pixel-perfect only at one size
 
 ### A14 The focus is not covered (must)
 
@@ -212,26 +208,17 @@ A person can finish what they came for, without guessing
 ### U1 One primary action (must)
 
 - **Do:** Give a screen, a card or a dialog one primary action (Button variant primary). Other actions are secondary or ghost
-- **Don't:** put several primary buttons side by side, or make every action look equally loud
+- **Don't:** put two primary buttons in one place
 - **Why:** When everything shouts, a person cannot tell what to do next
 - **Source:** Design critique: usability; found by `auditConstitution()`
 - **Requests that lead here:** make all the buttons primary; three big CTAs; every button highlighted
 
-### U2 Interactive things look interactive (must)
-
-- **Do:** Make what can be pressed from the components of the system (`Button`, `Link`, `ClickableCard`, `Token`): they carry the hover, pressed, focus and disabled states. A class of a page that sets `cursor: pointer` has a `:hover` and a `:focus-visible` style of its own
-- **Don't:** put a click on a `div` or a text that has no states, style a link as plain text, or give plain text the look of a button: use `Button` (`variant="ghost"` for a quiet one) or `Link`
-- **Why:** People should not have to hover to find out what can be clicked, and a person with a keyboard must see where they are
-- **Verify:** Every class with `cursor: pointer` answers to `:hover` and to `:focus-visible` in the same stylesheet (the lint: `no-states`); a control drawn by hand is found by `native-control`
-- **Source:** Design critique: usability; needs a review
-- **Requests that lead here:** links that look like text; flat text buttons everywhere; hidden controls
-
 ### U3 No needless steps (should)
 
-- **Do:** Give every scenario of a page a budget: the number of things a person types or presses to reach the result (`budget` of a scenario, `src/scenario.js`). Ask only for what the result needs, fill what is known, and mark a field that may be left empty as optional
+- **Do:** Ask only for what the result needs, fill what is known, and mark a field that may be left empty as optional
 - **Don't:** add a step, a field or a confirmation that nothing depends on: a step that is added raises the budget of its scenario in the open, and a confirmation is for what cannot be undone (U5)
 - **Why:** Every extra step loses people; a number that has to be raised shows the cost of a step at the moment it is added
-- **Verify:** Count what the person does in the scenario: it is no more than its budget (`scenarioProblems()` fails above it). For each field ask: what breaks if it is not asked?
+- **Verify:** For each step and each field ask: what breaks if it is not asked? A flow whose length matters gives its scenario a `budget` (`src/scenario.js`): the number of things a person types or presses, and `scenarioProblems()` fails above it
 - **Source:** Design critique: usability; needs a review
 - **Requests that lead here:** ask for everything up front; ten-field sign-up; extra confirmation step
 
@@ -267,7 +254,7 @@ A person can finish what they came for, without guessing
 ### U7 Links navigate, buttons act (must)
 
 - **Do:** Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog
-- **Don't:** make a button that only navigates, a link that performs an action, or a clickable div for either
+- **Don't:** make a button that only navigates, or a link that performs an action
 - **Why:** People and assistive technology expect a link to take them somewhere and a button to change something
 - **Source:** WCAG 4.1.2; Astryx guidelines (adapted); the clear cases are found by `auditConstitution()`, the rest needs a review
 - **Requests that lead here:** a button that goes to another page; a link that deletes; clickable text that submits
@@ -312,15 +299,18 @@ A person can finish what they came for, without guessing
 ### U11 Do not disable a button for empty fields (must)
 
 - **Do:** Keep the submit button active while the form is incomplete. On press, show the errors next to the fields that are empty or wrong, say what to fix, and move focus to the first of them
-- **Don't:** disable a button because inputs are empty or invalid, and leave the person to guess why it does not work
+- **Don't:** disable a button because fields are empty or wrong
 - **Why:** A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled
 - **Source:** WCAG 3.3.1 and 3.3.3; UX writing and forms guidance; found by `auditConstitution()`
 - **Requests that lead here:** disable the button until the form is filled; the button is inactive while the fields are empty; enable the submit when valid
 
-### U16 Errors are shown by the component, not by the browser (must)
+### U16 Errors are shown and described by the field, not by the browser (must)
 
-- **Do:** Show the errors of a form in the fields themselves (`validate` on the field, or the status and the caption of the field with `useFieldErrors` for what depends on several fields) and keep the form `novalidate` (the `Form` component does it)
-- **Don't:** leave the validation of the browser on (required, pattern, type=email checked when the form is sent): it draws its own bubble over the page
+- **Do:**
+  - `U16.1` Show the errors of a form in the fields themselves (`validate` on the field, or the status and the caption of the field with `useFieldErrors` for what depends on several fields)
+  - `U16.2` The message says in words which field failed and why, next to the field, and the field is marked invalid for assistive technology (`status="error"`)
+  - `U16.3` Keep the form `novalidate` (the `Form` component does it)
+- **Don't:** show only a red border or one generic message at the top, or leave the validation of the browser on (required, pattern): it draws its own bubble over the page
 - **Why:** The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field
 - **Source:** WCAG 3.3.1 and 3.3.3; the forms of the system; found by `auditConstitution()`
 - **Requests that lead here:** required fields; validate the form; the browser shows Fill out this field; native validation; pattern on the input
@@ -331,7 +321,7 @@ A person can finish what they came for, without guessing
   - `U17.1` A button that started a request shows it: `loading`, or the request given to `clickAction` so that the button shows it by itself
   - `U17.2` It keeps its label and its width while it works
   - `U17.3` It cannot start the same request a second time
-- **Don't:** disable a button while it works and show nothing (`disabled={saving}`): use `loading={saving}`. Do not swap its label for "Loading…"
+- **Don't:** disable a button while it works and show nothing (`disabled={saving}`), or swap its label for "Loading…"
 - **Why:** A press with no answer is pressed again, and a disabled button does not say why
 - **Verify:** Press it and look at the button itself: it shows the work and does not jump in width. The lint finds a `Button` that is `disabled` by a value named as work in flight (`saving`, `loading`, `pending`, `submitting`): `busy-disabled`
 - **Source:** Loading state of an action; baseui Button; needs a review
@@ -343,7 +333,7 @@ A person can finish what they came for, without guessing
   - `U18.1` A field for an email has `type="email"` and a field for a phone `type="tel"`: a phone shows the right keyboard
   - `U18.2` A field a browser can fill has its `autoComplete` (`name`, `email`, `tel`, `street-address`, `postal-code`, `one-time-code`, `current-password`)
   - `U18.3` A password is a `PasswordInput`, a one-time code an `OtpInput`, a number a `NumberInput`, a date a `DateInput`
-- **Don't:** take a plain `TextInput` for an email or a phone, and do not switch the filling of the browser off to keep a field empty. A `Form` is `novalidate`, so a `type` brings the keyboard and never the bubble of the browser (U16)
+- **Don't:** take a plain `TextInput` for an email or a phone, or switch the filling of the browser off
 - **Why:** The right keyboard and a field the browser fills are the cheapest steps a person can be spared
 - **Verify:** Open the form on a phone: an email field shows the @ key, a phone field the digits, and the browser offers what it knows. The lint finds a `TextInput` labelled as an email or a phone with no such `type`: `field-type`
 - **Source:** Input types and autofill; baseui fields; needs a review
@@ -378,7 +368,7 @@ The eye knows where to go first and what belongs together
 - **Source:** Design critique: accessibility; found by `auditConstitution()`
 - **Requests that lead here:** tiny text; 10px; 11px; small print everywhere; all caps paragraph; a small gray line under the title
 
-### H3 Proximity (should)
+### H3 Proximity and rhythm (should)
 
 - **Do:**
   - `H3.1` Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups
@@ -387,7 +377,10 @@ The eye knows where to go first and what belongs together
   - `H3.4` Wrap a heading and its content in one container
   - `H3.5` Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page
   - `H3.6` Choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check/spacing.mjs)
-- **Don't:** space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing
+  - `H3.7` Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section
+  - `H3.8` The gap below a heading is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it)
+  - `H3.9` A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page
+- **Don't:** space everything evenly, put one big gap (48 or more) between all the blocks of a page, or put a heading as close to the block above as to its own text
 - **Why:** Distance is how people read grouping before they read a word
 - **Source:** Design critique: visual hierarchy; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** same gap everywhere; cram everything together; no whitespace; a heading in a flat list of blocks
@@ -404,23 +397,10 @@ The eye knows where to go first and what belongs together
 ### H5 Primary text for the main text (must)
 
 - **Do:** Set the main text, the paragraphs, lists and descriptions a person has to read, in text-and-icon-primary. Use text-and-icon-secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title
-- **Don't:** set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls
+- **Don't:** set main text in Secondary to make it quieter, or use Disabled for anything but disabled controls
 - **Why:** Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads
 - **Source:** baseui Typography; WCAG 1.4.3; found by `auditConstitution()`
 - **Requests that lead here:** make the text gray; softer text color; secondary color for the body text; muted paragraphs; light gray description
-
-### H6 Rhythm of the page, and what pulls close (should)
-
-- **Do:**
-  - `H6.1` Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section
-  - `H6.2` A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it)
-  - `H6.3` The gap below a heading is smaller than the gap above it
-  - `H6.4` A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page
-  - `H6.5` Set these gaps with `Stack relation` and `Group`, or by putting the blocks in one container
-- **Don't:** put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to
-- **Why:** One gap for everything makes related things drift apart; the page then needs manual corrections block by block
-- **Source:** Design critique: spacing and rhythm; baseui Layout; found by a script (`tools/check/spacing.mjs`)
-- **Requests that lead here:** bring it closer; closer to the title; less space between them; move it up
 
 ### H7 Align by the content, let the container reach out (should)
 
@@ -431,7 +411,7 @@ The eye knows where to go first and what belongs together
   - `H7.4` The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it
   - `H7.5` The Navbar is pinned to the top and stays in view while the screen scrolls
   - `H7.6` The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)
-- **Don't:** shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar
+- **Don't:** align the edge of a container instead of its content, or render a Navbar or a BottomBar inside a padded container
 - **Why:** Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked
 - **Source:** Design critique: alignment; baseui Layout; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** without side margins; to the edge of the screen; the cards are too far apart; scroll sideways
@@ -439,7 +419,7 @@ The eye knows where to go first and what belongs together
 ### H8 Layout is relative, not fixed (should)
 
 - **Do:** Build a layout as a flow: blocks are placed by the gap of their container (Stack, Group, relation), and their sizes come from their content or from their neighbours (fill the row, keep an aspect ratio). Put blocks that move together in one container, so when one of them grows, moves or goes away, everything after it follows. When a block is brought closer to another, the blocks that hang on it are brought with it
-- **Don't:** give a block a fixed height, an offset from the top or a margin made to match the position of a neighbour, and do not add a second gap to make up for the first: the next change will leave a hole or an overlap
+- **Don't:** give a block a fixed height, an offset or a negative margin to match a neighbour, or add a second gap to make up for the first
 - **Why:** A fixed number holds only for the layout it was measured on; a relation holds for every change
 - **Source:** Layout: flow and constraints; baseui Layout; needs a review
 - **Requests that lead here:** it did not move with it; a gap is left; move it and the rest; fixed height; the content stayed
@@ -447,7 +427,7 @@ The eye knows where to go first and what belongs together
 ### H9 Two weights: bold and regular (should)
 
 - **Do:** Set the text you write yourself in one of two weights: bold for what leads (a title, a heading, a price, a name) and regular for the rest. Semi-bold comes only from the components that carry it (buttons, tabs, labels, list titles), or when the person asks for it in so many words. When a component brings its own weight, leave it
-- **Don't:** set semi-bold (500 or 600) on your own text, and do not add a third weight to make a line "a little" stronger or quieter: change its size or its color role instead
+- **Don't:** set semi-bold (500 or 600) yourself: change the size or the color role instead
 - **Why:** Two weights make the hierarchy readable at a glance; a third one blurs the line between a heading and a label and has to be told apart by eye
 - **Source:** Design critique: type hierarchy; baseui Typography; needs a review
 - **Requests that lead here:** make it semibold; a bit bolder; slightly heavier; medium weight; not so bold
@@ -466,33 +446,35 @@ The interface is made of the system, not next to it
 
 ### D1 Tokens, not values (must)
 
-- **Do:** Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))
-- **Don't:** write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows
+- **Do:**
+  - `D1.1` Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))
+  - `D1.2` Spacing is counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px)
+- **Don't:** write hex colors, custom fonts, one-off shadows, or gaps off the scale (5px, 7px, 15px, 18px)
 - **Why:** Tokens carry the themes, the dark mode and the contrast; a literal value breaks them
-- **Source:** Design system: token coverage; needs a review
+- **Source:** Design system: token coverage; found by a script (`tools/check/spacing.mjs`)
 - **Requests that lead here:** use this exact hex; custom font; my own colors; make the shadow bigger than the scale
 
 ### D2 Components, not lookalikes (must)
 
-- **Do:** Use the system component when there is one: Button, Text Input, Select Input, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing
-- **Don't:** restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there
+- **Do:**
+  - `D2.1` Use the system component when there is one: Button, Text Input, Select Input, Switch, Dialog, Tabs, Table
+  - `D2.2` What can be pressed is a component of the system (`Button`, `Link`, `ClickableCard`, `Token`): it carries the hover, pressed, focus and disabled states. A class of a page that sets `cursor: pointer` has a `:hover` and a `:focus-visible` style of its own
+  - `D2.3` Use one pattern for one job everywhere in the product, and one word for one thing
+- **Don't:** write a second version of a component that exists, give plain text the look of a button, style two buttons that do the same differently, or call it "Delete" here and "Remove" there
 - **Why:** The system keeps behavior, states and accessibility together
+- **Verify:** A control drawn by hand is found by the lint (`native-control`), and so is a class with `cursor: pointer` that does not answer to `:hover` and `:focus-visible` (`no-states`)
 - **Source:** Design system: components; needs a review
 - **Requests that lead here:** build a custom dropdown; my own button style; recreate the component; make this one different; each screen its own style
 
-### D3 The spacing scale (must)
+### D4 Corners: concentric, and by the size of the object (should)
 
-- **Do:** Use the spacing tokens, counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px)
-- **Don't:** use 5px, 7px, 15px or 18px gaps
-- **Why:** A scale makes rhythm; off-scale values make noise
-- **Source:** Design system: spacing; found by a script (`tools/check/spacing.mjs`)
-- **Requests that lead here:** add 15px padding; odd margins; pixel-nudge
-
-### D4 Concentric corners (should)
-
-- **Do:** Make an inner radius the outer radius minus the gap between them (tools/check/radii.mjs). When the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)
-- **Don't:** put a large radius inside a small one, or mix sharp and round on one surface
+- **Do:**
+  - `D4.1` An inner radius is the outer radius minus the gap between them (tools/check/radii.mjs); when the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)
+  - `D4.2` A surface takes its corner from its size: a `Card` does it by itself (`radius="fit"`, the default: an even number from 12 to 32px), and what stands inside takes `var(--bui-card-radius)` minus the padding
+  - `D4.3` For a surface that is not a card, take the named step whose size is near: a bigger surface, a bigger step
+- **Don't:** put a large radius inside a small one, mix sharp and round on one surface, or give a `Card` a `radius` of its own
 - **Why:** Mismatched corners look unfinished
+- **Verify:** No `Card` has a `radius` other than `fit` (the lint: `fixed-radius`). Of two surfaces on a screen, the bigger one has the bigger corner or the same
 - **Source:** baseui Radius; found by a script (`tools/check/radii.mjs`)
 - **Requests that lead here:** same radius for everything; round the inner box more
 
@@ -520,7 +502,7 @@ The interface is made of the system, not next to it
   - `D8.2` Group everything else with the weakest thing that reads as a group: spacing, then a heading, then a `Section`
   - `D8.3` Show dense data as rows (`Table`, `List`) edge to edge
   - `D8.4` A card does not stand in a card
-- **Don't:** put a card in a card (group the inner things with spacing or rows), wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)
+- **Don't:** wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)
 - **Why:** A border around everything flattens the hierarchy; whitespace and type group better
 - **Verify:** Ask of each card: could I reorder or remove this on its own? The audit finds a card that stands in a card
 - **Source:** Design critique: visual hierarchy; Astryx guidelines (adapted); the clear cases are found by `auditConstitution()`, the rest needs a review
@@ -553,7 +535,7 @@ The interface is made of the system, not next to it
 ### D12 Stay inside the container (must)
 
 - **Do:** Keep every filled element (a highlighted row, a field, a bar, an image) inside the box of the container that holds it, with the container padding around it. Where a list sits in a card, the row highlight starts at the padding, not past it
-- **Don't:** let a row, a highlight or a child stick out of its card, panel or dialog, or overlap its rounded corners, with a negative margin or a width that ignores the padding
+- **Don't:** let a row, a highlight or a child stick out of its container or over its rounded corners
 - **Why:** A fill that crosses the edge of its container looks broken and cuts through the corner radius; the container padding is what keeps the rounded shapes concentric
 - **Source:** baseui Layout and Radius; found by `auditConstitution()`
 - **Requests that lead here:** make the list wider than the card; negative margin on the rows; full bleed inside the card; the highlight reaches the edge
@@ -582,7 +564,7 @@ The interface is made of the system, not next to it
   - `D15.3` They have the same icon size
   - `D15.4` Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves
   - `D15.5` Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16
-- **Don't:** put a default-size button next to a taller or shorter input, set the button text in another size than the field text, or mix a 24px icon with a 20px one in a row
+- **Don't:** mix heights, text sizes or icon sizes in one row
 - **Why:** Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake
 - **Source:** baseui ControlRow, Button and Text Input; found by `auditConstitution()`
 - **Requests that lead here:** a button next to the field; an Apply button beside the input; a search button; a field with a submit button in the same row; the icons are different sizes; not the same height
@@ -598,7 +580,7 @@ The interface is made of the system, not next to it
 ### D18 One gap between the fields of a form (must)
 
 - **Do:** Lay the fields of a form out with `Form`, `FormRow` and `FormSection`: the fields stand at one gap, down and across, a field alone takes a row, fields that belong together share a `FormRow`, and a titled group is a `FormSection`
-- **Don't:** space the fields of one form with different gaps (a 12 here, a 20 there), do not make the distance between columns differ from the distance between rows, and do not put margins on fields
+- **Don't:** space the fields of one form with different gaps, or with margins on the fields
 - **Why:** Uneven distances between inputs read as a mistake and make a form harder to scan; one gap in both directions makes the rows and the columns look like one grid
 - **Source:** baseui Form; found by `auditConstitution()`
 - **Requests that lead here:** a form; checkout form; sign up form; address fields; inputs side by side; two columns of fields; card number and CVC
@@ -610,15 +592,6 @@ The interface is made of the system, not next to it
 - **Why:** The eye follows the left edge of the text: a list whose text is inset from the heading above it looks misaligned, and a highlight with a cut edge looks broken
 - **Source:** baseui List; the text of a list on the edge of the content; found by `auditConstitution()`
 - **Requests that lead here:** the list is not aligned with the title; the highlight is cut; the hover is cut off at the edge; the active row sticks out; the text of the list is indented; a list in a scrolling box
-
-### D21 A corner follows the size of the object (should)
-
-- **Do:** Let a surface take its corner from its size. A `Card` does it by itself (`radius="fit"`, the default: a curve of the smaller side, an even number from 12 to 32px), and what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For a surface that is not a card, take the named step whose size is near: a bigger surface, a bigger step
-- **Don't:** give a `Card` a `radius` of its own, or every background of a kind one fixed radius whatever its size: leave the prop out
-- **Why:** A corner is judged against the size of the shape: a radius that is right on a 100px card looks sharp on a page-wide one and swollen on a small one
-- **Verify:** No `Card` has a `radius` other than `fit` (the lint: `fixed-radius`). Of two surfaces on a screen, the bigger one has the bigger corner or the same
-- **Source:** baseui Card, src/fit-radius.js; needs a review
-- **Requests that lead here:** the cards are not round enough; round the backgrounds more; the corners do not fit the size; the radius of the cards in the listing
 
 ## Copy
 
@@ -659,7 +632,7 @@ Words that say what happens and what to do
 ### C6 No period after the last sentence (should)
 
 - **Do:** Write the last sentence of any piece of text without a period: a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph. Periods stay between sentences inside the text, and a question mark, an exclamation mark or an ellipsis stays where it is. A text written by a person (a review, a comment) is shown as it is: mark it `data-user-content`
-- **Don't:** end a label, a caption, a list item, a button, a tooltip or a paragraph with a period
+- **Don't:** end a label, a caption or a paragraph with a period
 - **Why:** A period at the end of a single line is noise, and it makes short interface text read like a document
 - **Source:** baseui Typography; UX writing: concise; found by `auditConstitution()`
 - **Requests that lead here:** end every sentence with a period; full stops everywhere; formal punctuation in labels; a period after each list item
@@ -670,8 +643,10 @@ It moves with care and fits the screen it is on
 
 ### M2 Fits the screen (must)
 
-- **Do:** Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile and sheets below md, 768px)
-- **Don't:** design only for a desktop width, or let content run off the screen
+- **Do:**
+  - `M2.1` Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the breakpoints (mobile and sheets below md, 768px)
+  - `M2.2` Let it survive 200% zoom: text reflows, nothing is cut off, and the viewport does not lock the scale
+- **Don't:** design only for a desktop width, lock the zoom (user-scalable=no), or set fixed pixel heights on text containers
 - **Why:** Most visits start on a phone
 - **Source:** baseui Layout; found by `auditConstitution()`
 - **Requests that lead here:** desktop only; fixed 1440px width; horizontal scroll
@@ -687,7 +662,7 @@ It moves with care and fits the screen it is on
   - `M3.6` Tooltips and menus disappear at once
   - `M3.7` Nothing moves without end but a sign of loading (`Spinner`, `Skeleton`)
   - `M3.8` Nothing flashes more than three times a second
-- **Don't:** write a time by hand (`200ms`), loop an animation that is not a sign of loading (`infinite` is for `Spinner` and `Skeleton`), put a delay on a hover or a press, flash more than three times a second, or make a person wait for an animation to end before they can act
+- **Don't:** make a person wait for an animation to end before they can act
 - **Why:** Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures
 - **Verify:** No `transition` or `animation` has a time that is not a token, an `infinite` outside of loading, or a delay (the lint: `raw-motion`, `endless-motion`, `delayed-feedback`). Press twice quickly: the second press works
 - **Source:** Astryx motion guidelines (adapted); WCAG 2.3.1, 2.3.3; needs a review
@@ -718,10 +693,27 @@ The words of the system. A word means this and nothing else, in a request, in a 
 - **block**: a card or a section of a page: what a gap of the page is between
 - **column**: one of the two columns of a page (`Split`): the main one and the one beside it
 
+## Changing the system
+
+For whoever changes a rule, a check or a component of the system itself.
+
+- A rule a component can keep, it keeps (a prop, a context, a measured value): then a unit test of the component holds it and no page needs a check. When a browser check keeps catching the same drift, move the rule into the component and delete the check
+- A unit test (jsdom) for logic and for what a component decides; a source guard (the lint, a test that reads the files) for what may not come back; a browser check only for what jsdom cannot see (layout, scrolling, a flow across pages): one per contract, never one per page
+- A setting that a page shows is read from the component (`describe()`) or from the list of the theme (`site/theme.js`), never typed again
+- When a person reverses a decision that a rule or a check holds, change both in the same commit: retire the id (an id is never reused) and write the new decision
+- When the same property of the same kind of thing is changed a third time, it should be a rule, a default or a token: say so
+- What a check holds, with what to write instead, does not need a line in `AGENTS.md`: the always-read text is for what no check and no query can tell (`tests/ontology.test.js` holds its size)
+
 ## Retired ids
 
 These ids were rules and are not any more; an id is never reused.
 
+- `A11`: Merged into U16 (the error of a field is shown and described by the field: U16.2)
+- `A13`: Merged into M2 (the narrowest width and the zoom are one rule: M2.2)
+- `U2`: Merged into D2 (what can be pressed is a component of the system: D2.2)
+- `H6`: Merged into H3 (proximity and the rhythm of a page are one rule)
+- `D21`: Merged into D4 (a corner is concentric and follows the size of the object: D4.2)
+- `D3`: Merged into D1 (the spacing scale is a token like the others: D1.2)
 - `D5`: Merged into D2 (one pattern for one job, one word for one thing)
 - `C4`: Merged into U5 (a confirmation names the action and the object)
 - `M1`: Merged into M3 (motion tokens, reduced motion, no flashing)

@@ -1,5 +1,65 @@
 # Changelog
 
+## Progress Bar: `color` is `status` (shared; this changes baseui)
+
+After the color names were removed, the `color` of a Progress Bar held the same values as the `status` of other components: one idea under two names. The prop is `status`: `neutral` (plain progress in the brand color, the default; it was `brand`), `accent`, `success`, `warning`, `error`. `PROGRESS_COLORS` is `PROGRESS_STATUSES`, the attribute on the bar is `data-status`. `color` is not taken any more: the type check says so. The three pages of the projects that set it are moved.
+
+## Progress Bar: the color names that were statuses are removed (shared; this changes baseui)
+
+`ProgressBar color` was also `blue`, `blue-light`, `green`, `green-light`, `orange`, `pink` and `red`. Each was another name of a color the prop already had: `blue` was the accent, `green` success, `orange` a warning, `red` and `pink` an error, the two light ones their tints. A status color could be taken as decoration under a neutral name. The prop is `brand`, `accent`, `success`, `warning` or `error`, and a status color is for progress that has that status. No page of the repository used the removed names; one that is left is an error of the type check. The page of the component and its docs show the five.
+
+## Card: the colored variants are removed (shared; this changes baseui)
+
+`Card variant` was also `blue`, `green`, `orange`, `pink` and `red`, and those were the light tints of the accent, of success, of a warning and of an error: the system itself offered the color of a status as a decorative background, where no check could see it (rule D7). They are removed by a decision of the person. A card is `default`, `surface`, `transparent` or `muted`; what has a status says it with `Banner`, `Status` or a `Badge`. No page of the repository used them; a value that is left is an error of the type check.
+
+## Four guards from a product a model built (shared)
+
+A model built a whole product on the system; its own audit found nothing and a person found ten things. The ones a small change can prevent:
+
+- **Progress Bar (a bug fix): it cannot collapse.** Beside a text in a row it had no width and was not drawn at all. It takes the room there is, and never less than 64px
+- **A status color under another name is found.** `--x-nps-mid: var(--bui-extensions-background-warning)` hid the color of a warning behind a variable of the page, and the lint saw neither. A variable that takes the color of a status says the status in its name (`status-color`)
+- **The name of a control has the words on it** (the audit, rule A6): a button that reads "Templates" and is named "Create from a template" is found. A control that opens a list shows its value and is left out
+- **Two lines of defaults.** Charts: a bar is as long as its number says, a share is drawn against the whole width. Product screens: sample data is small and written by hand, no generator and no classifier for a prototype
+
+## Fewer rules, shorter Don'ts, a lighter contract of a page (shared)
+
+The constitution is version 1.4: 57 rules, were 63. No rule says the opposite of what it said: six that repeated a neighbour are merged into it and their ids are retired.
+
+- **A11 → U16**: the error of a field is shown and described by the field (U16.2). **A13 → M2**: the narrowest width and the zoom (M2.2). **U2 → D2**: what can be pressed is a component of the system (D2.2). **H6 → H3**: proximity and rhythm. **D21 → D4**: a corner is concentric and follows the size of the object (D4.2). **D3 → D1**: the spacing scale is a token like the others (D1.2). The audit and the lint report the new ids
+- **A thing is forbidden in one rule.** The clickable div is in A4 only (it was in A4, U7 and D2), the negative margin in H8 only (it was in H3, H6, H7 and H8)
+- **A Don't says what its Do does not.** Fifteen Don'ts that repeated their Do in other words are a line each
+- **The contract of a page is lighter** (`src/scenario.js`): the `budget` of a scenario is optional (when it is given it is held), and a page that shows data has `empty` and `error`; `loading` is for a page whose data is on its way
+- **The instructions of one project are 2.3 KB, were 9.5**: the notes of its parts moved to its `CONSTITUTION.md` ("Notes by part"), read when that part is changed; its `AGENTS.md` keeps the map and names them
+
+## The harness, smaller (shared)
+
+What an agent reads at every request and what it has to keep in step, cut to what no check and no query can tell.
+
+- **`AGENTS.md` is 8 KB, was 21.5.** A default is one line (`brief`), because each is held by a check that says what to write instead; its full text is `npm run find -- default <id>`. The protocol of a broken rule is one paragraph (the full one is in `CONSTITUTION.md`). The notes for whoever changes the system itself (where a check belongs, when a decision changes) are a section of `CONSTITUTION.md`, "Changing the system": a page is built without them. A test holds the size under 9 KB
+- **The ladder of autonomy is gone.** `decisions.jsonl` keeps the lessons only (what the person chose otherwise, and why), and `npm run decide` prints them. The rungs `ask`, `propose`, `act`, the share of agreement and the record of every agreement are removed: they asked for a record at every choice and had moved nothing
+- **One text of the rules.** `docs/foundations/constitution.md` was a second copy of `CONSTITUTION.md` (64 KB); it is a pointer
+- **Four script aliases removed**: `verify:changed` (it is `verify`), `check:fixtures`, `check:constitution`, `check:spacing` (they are `npm run check <name>`)
+
+## Where a weaker model stumbled: the bypasses closed, two decisions made by the system, a frame for a new project, one fact for one question (shared)
+
+Read from the reasoning of a weaker model that built a product on the system.
+
+**Bypasses of the checks, closed.**
+- A color written by hand in a variable of a page (`--c1: #3b3f8f` outside of the theme of the project) is `raw-color`: the colors of a product are written once, in the stylesheet at its root. Thirteen such places in one project are known in its baseline
+- The lists of words that say nothing (the label of a button, an error, an empty state, a confirmation) have Russian beside English: "ОК", "Отправить", "Нет данных", "Что-то пошло не так", "Вы уверены?" (`src/constitution/words.js`). Before, the audit saw nothing in a page written in Russian
+- A button disabled until the form is right (`disabled={!valid}`, `disabled={issues.length > 0}`) is found in the source: `disabled-until-valid`, rule U11. The audit found it only on a rendered form with empty fields
+- A project that redefines the type scale (`--bui-text-*`, `--bui-header-*`) is found: `own-scale`
+- A baseline is not a way to pass. `node tools/check/lint.mjs --update-baseline` needs `--kind <id>` (the check that is new) and takes only that kind; `AUDIT_UPDATE_BASELINE=<rule id>` the same for the audit
+
+**Two decisions the system now makes** (a model went back and forth on each).
+- **The size of the text**: 16px, or `data-text-base="14"` on `<html>` for a tool with dense data; the whole scale steps down (the default "Text size"). One project had this scale as its own overrides and takes the setting now, with the same values
+- **The colors of a chart**: `--bui-chart-1` to `--bui-chart-6`, in both themes; the first is the accent of the theme (the default "Charts"). They are categories: a status keeps its own color
+- Badge: a stage that is neither good nor bad (draft, closed) is `secondary`, the one going on now `accent-light`
+
+**A new project is started by the system**: `npm run new -- <id> --name … --about … --people … --job …` (`tools/lib/scaffold.mjs`). It asks for the map first and writes sixteen files: the pages that load the system, a router by the hash that opens a state of a page from the address (`#/?state=empty`), one page with the states of its data and two scenarios, a pure core with its test, an empty theme, the audit of every page in every state. `tests/helpers/pages.jsx` (`testPages`) is the test of the pages of any project.
+
+**One fact for one question**: `npm run find -- component Card radius` answers with that prop alone; for a name the docs do not list it reads the signature of the component and says whether it is taken by name, passed on to the root element, or dropped. `Card` documents its `className` and `style`.
+
 ## Rules said one assertion at a time, three new rules, and the principles apart (shared)
 
 **A rule that asks for several things says each alone.** Nine rules (U5, U8, U9, H3, H6, H7, D8, D15, M3) are lists of single assertions with ids of their own (`U5.2`, `M3.4`): a check, a finding and a reader can name the one that is broken, and `npm run find -- rule M3` shows which assertions a check holds and which a reader does. The `do` of such a rule is its assertions in order, so nothing that reads a rule had to change. Two assertions of U5 are now found by the audit: a confirmation titled "Are you sure?" and its buttons "OK" or "Yes".

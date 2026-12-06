@@ -97,16 +97,13 @@
     "lint": "node tools/check/lint.mjs",
     "tailwind": "node tools/build/tailwind.mjs",
     "constitution": "node tools/build/constitution.mjs && node tools/build/projects.mjs",
-    "check:fixtures": "node tools/check/fixtures.mjs",
-    "check:constitution": "node tools/check/constitution.mjs",
-    "check:spacing": "node tools/check/spacing.mjs",
     "check": "node tools/check/all.mjs",
     "verify": "node tools/check/plan.mjs --run",
     "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md project",
     "plan": "node tools/check/plan.mjs",
-    "verify:changed": "node tools/check/plan.mjs --run",
     "verify:full": "node tools/check/plan.mjs --full --run",
     "find": "node tools/find.mjs",
-    "decide": "node tools/decide.mjs"
+    "decide": "node tools/decide.mjs",
+    "new": "node tools/new.mjs"
   }
 }

@@ -14,7 +14,6 @@ import { useToast } from '../../../src/components/Toast.jsx';
 import { go, href, useMedia, openMiniCart } from './util.js';
 import { money, gameOf, GAME_TILES, EMOJI, sold, saleOf, wasPrice } from './data.js';
 
-const CARD_TONE = { blue: 'blue', 'blue-light': 'blue', green: 'green', orange: 'orange', pink: 'pink', red: 'red' };
 /** The side padding of a card of the pages (the page sets `--og-card-x`: 24 on a desktop, 20 on a phone); the top and the bottom stay 20. */
 export const CARD_X = { paddingInline: 'var(--og-card-x)' };
 /** The icon of a colored tag of an offer (the tag bar of its page and its snippet). */

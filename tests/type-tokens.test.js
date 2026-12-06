@@ -20,8 +20,12 @@ describe('type tokens', () => {
   test('every size has its line height, and the headers are xs to 3xl', () => {
     const sizes = names(/--bui-((?:text|header)-[a-z0-9]+):\s/g);
     expect(sizes.filter((n) => !tokens.includes(`--bui-${n}--line-height:`))).toEqual([]);
-    expect(names(/--bui-header-([a-z0-9]+):\s/g)).toEqual(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl']);
-    expect(names(/--bui-text-([a-z0-9]+):\s/g)).toEqual(['xs', 'sm', 'base', 'xl', '2xl']);
+    // the names of the scale, each once: the setting `data-text-base="14"` gives some of them another value and adds no name
+    const once = (list) => [...new Set(list)];
+    expect(once(names(/--bui-header-([a-z0-9]+):\s/g))).toEqual(['xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl']);
+    expect(once(names(/--bui-text-([a-z0-9]+):\s/g))).toEqual(['xs', 'sm', 'base', 'xl', '2xl']);
+    const dense = tokens.match(/\[data-text-base="14"\] \{([^}]*)\}/)[1];
+    expect([...dense.matchAll(/--bui-(text-base|header-lg):\s*(\d+)px/g)].map((m) => `${m[1]} ${m[2]}`)).toEqual(['text-base 14', 'header-lg 28']);
   });
   test('the composite tokens and the paragraph spacing do not exist, and nothing uses them', () => {
     expect(tokens).not.toMatch(/--bui-typography-(text|header|paragraph)-/);

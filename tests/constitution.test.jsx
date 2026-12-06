@@ -113,9 +113,9 @@ describe('constitution', () => {
       expect(audit('<div role="dialog"><p>Hello</p></div>').A10).toBeTruthy();
       expect(audit('<div role="dialog" aria-labelledby="t"><h2 id="t">Delete 3 files?</h2></div>').A10).toBeUndefined();
     });
-    test('A11: an invalid field points to its message', () => {
-      expect(audit('<label>Email <input aria-invalid="true"></label>').A11).toBeTruthy();
-      expect(audit('<label>Email <input aria-invalid="true" aria-describedby="e"></label><p id="e">Enter an address like name@site.com</p>').A11).toBeUndefined();
+    test('U16: an invalid field points to its message', () => {
+      expect(audit('<label>Email <input aria-invalid="true"></label>').U16).toBeTruthy();
+      expect(audit('<label>Email <input aria-invalid="true" aria-describedby="e"></label><p id="e">Enter an address like name@site.com</p>').U16).toBeUndefined();
     });
     test('U7: a link that goes nowhere is a button', () => {
       expect(audit('<a href="#">Delete</a>').U7).toBeTruthy();
@@ -162,6 +162,10 @@ describe('constitution', () => {
       expect(audit('<div role="alertdialog" aria-label="Are you sure?"><button>OK</button><button>Cancel</button></div>').U5.count).toBe(2);
       expect(audit('<div role="alertdialog" aria-labelledby="t"><h2 id="t">Delete 3 files?</h2><button>Delete files</button><button>Keep files</button></div>').U5).toBeUndefined();
     });
+    test('A6: the name of a control has the words a person sees on it', () => {
+      expect(audit('<button aria-label="Create from a template">Templates</button>').A6).toBeTruthy();
+      expect(audit('<button aria-label="Templates: create a survey">Templates</button><button aria-label="Close">×</button><button aria-label="Inbox, 3 new">Inbox 3</button>').A6).toBeUndefined();
+    });
     test('the empty state of a Table with no text of its own does not break C3', async () => {
       const { Table } = await import('../src/components/Table.jsx');
       const { container } = render(<Table data={[]} columns={[{ key: 'a', header: 'A' }]} caption="Things" />);
@@ -177,7 +181,7 @@ describe('constitution', () => {
           <Link href="/orders">Orders</Link>
         </main>,
       );
-      const found = auditConstitution(document.body, { touch: false }).map((f) => f.id).filter((id) => ['A4', 'A10', 'A11', 'U7', 'U10'].includes(id));
+      const found = auditConstitution(document.body, { touch: false }).map((f) => f.id).filter((id) => ['A4', 'A10', 'U16', 'U7', 'U10'].includes(id));
       expect(found).toEqual([]);
       expect(container).toBeTruthy();
     });
@@ -515,5 +519,16 @@ describe('retired rules', () => {
       expect(ALL.some((r) => r.id === id), id).toBe(false);
       expect(doc).toContain(`\`${id}\``);
     }
+  });
+});
+
+describe('the words that say nothing, in the languages of the products', () => {
+  const audit = (html) => { const host = document.createElement('div'); host.innerHTML = html; document.body.append(host); const found = Object.fromEntries(auditConstitution(host).map((v) => [v.id, v])); host.remove(); return found; };
+  test('Russian is read as English is', () => {
+    expect(audit('<button>ОК</button><button>Отправить</button>').C1.count).toBe(2);
+    expect(audit('<div role="alert">Что-то пошло не так</div>').C2).toBeTruthy();
+    expect(audit('<table><tbody><tr><td>Нет данных</td></tr></tbody></table>').C3).toBeTruthy();
+    expect(audit('<div role="alertdialog" aria-label="Вы уверены?"><button>Да</button><button>Нет</button></div>').U5.count).toBe(3);
+    expect(audit('<button>Сохранить изменения</button><div role="alert">Платёж отклонён. Попробуйте другую карту</div>').C1).toBeUndefined();
   });
 });

@@ -4,7 +4,7 @@
 // layout across pages), the eye judges a look. A tweak of one page costs seconds; a change of baseui runs everything, which is about two minutes.
 //
 //   node tools/check/plan.mjs                      # the plan for the files changed since HEAD
-//   node tools/check/plan.mjs --run                # and run it (npm run verify:changed)
+//   node tools/check/plan.mjs --run                # and run it (npm run verify)
 //   node tools/check/plan.mjs --full               # every check, whatever the tier (npm run verify:full)
 //   node tools/check/plan.mjs project/<id>/example/page.jsx src/components.css     # the plan for these files
 //

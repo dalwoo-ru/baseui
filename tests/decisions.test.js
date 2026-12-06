@@ -1,40 +1,20 @@
 // The decisions of the person (tools/lib/decisions.mjs): a class climbs by how often the agent chose the same, what cannot be taken back is always asked,
 // and the log in the repository is whole. Who holds a rule is read from the code (tools/lib/rule-holders.mjs), and the label of a rule does not lie about it.
 import { describe, expect, test } from 'vitest';
-import { CLASSES, PINNED, lessons, readLog, recordProblems, standing } from '../tools/lib/decisions.mjs';
+import { lessons, readLog, recordProblems } from '../tools/lib/decisions.mjs';
 import { holders, unheld } from '../tools/lib/rule-holders.mjs';
 import { PRINCIPLES, RULES, RULES_BY_ID } from '../src/constitution/rules.js';
 
-const many = (n, agreeEvery, cls = 'look') => Array.from({ length: n }, (_, i) => ({ date: '2026-01-01', class: cls, question: 'q', agent: 'a', person: 'p', agree: agreeEvery(i), ...(agreeEvery(i) ? {} : { why: 'w' }) }));
-
-describe('the ladder', () => {
-  test('a class starts at ask, and a few decisions do not move it whatever they are', () => {
-    expect(standing([], 'look').rung).toBe('ask');
-    expect(standing(many(9, () => true), 'look').rung).toBe('ask');
+describe('the lessons', () => {
+  test('a lesson has its reason, and a class that exists', () => {
+    expect(recordProblems({ date: 'd', class: 'look', question: 'q', agent: 'a', person: 'p' })).toEqual(['no why']);
+    expect(recordProblems({ date: 'd', class: 'taste', question: 'q', agent: 'a', person: 'p', why: 'w' })[0]).toMatch(/is not one of/);
   });
-  test('propose from 10 decisions with 80% the same, act from 20 with 95%', () => {
-    expect(standing(many(10, (i) => i > 1), 'look').rung).toBe('propose');
-    expect(standing(many(10, (i) => i > 2), 'look').rung).toBe('ask');
-    expect(standing(many(20, (i) => i > 0), 'look').rung).toBe('act');
-    expect(standing(many(20, (i) => i > 1), 'look').rung).toBe('propose');
-  });
-  test('the last 20 count: new disagreements bring a class down, old ones are left behind', () => {
-    const down = [...many(20, () => true), ...many(5, () => false)];
-    expect(standing(down, 'look').rung).toBe('ask');
-    const up = [...many(10, () => false), ...many(20, () => true)];
-    expect(standing(up, 'look').rung).toBe('act');
-  });
-  test('what cannot be taken back is always asked', () => {
-    for (const cls of PINNED) expect(standing(many(40, () => true, cls), cls)).toMatchObject({ rung: 'ask', pinned: true });
-  });
-  test('a disagreement has its reason, and it is the lesson of the class', () => {
-    expect(recordProblems({ date: 'd', class: 'look', question: 'q', agent: 'a', person: 'p', agree: false })).toEqual(['a disagreement has a `why`: it is the lesson']);
-    expect(recordProblems({ date: 'd', class: 'taste', question: 'q', agent: 'a', person: 'p', agree: true })[0]).toMatch(/is not one of/);
-    expect(lessons(many(4, (i) => i % 2 === 0), 'look').length).toBe(2);
-  });
-  test('the log of the repository is whole', () => {
-    for (const [i, r] of readLog().entries()) expect([i + 1, recordProblems(r)]).toEqual([i + 1, []]);
-    expect(Object.keys(CLASSES)).toEqual(expect.arrayContaining(PINNED));
+  test('the log of the repository is whole, and is read newest first, by class', () => {
+    const log = readLog();
+    for (const [i, r] of log.entries()) expect([i + 1, recordProblems(r)]).toEqual([i + 1, []]);
+    expect(lessons(log, 'next-step').every((r) => r.class === 'next-step')).toBe(true);
+    expect(lessons(log)[0]).toEqual(log[log.length - 1]);
   });
 });
 
@@ -47,7 +27,7 @@ describe('who holds a rule', () => {
     }
   });
   test('a rule that was read by eye alone says how it is tested', () => {
-    for (const id of ['A8', 'U2', 'U3', 'U8', 'H1', 'H4', 'D7', 'D8', 'D21', 'M3']) expect([id, typeof RULES.find((r) => r.id === id).verify]).toEqual([id, 'string']);
+    for (const id of ['A8', 'D2', 'U3', 'U8', 'H1', 'H4', 'D7', 'D8', 'D4', 'M3']) expect([id, typeof RULES.find((r) => r.id === id).verify]).toEqual([id, 'string']);
   });
   test('the rules a reader alone holds only get fewer', () => {
     // When one of them gets a check, take it out of this list. A new rule comes with its check, or is added here with a reason in the changelog.
@@ -58,7 +38,7 @@ describe('who holds a rule', () => {
 describe('the single assertions of a rule', () => {
   test('a rule that asks for several things says each alone, with an id, and its Do is those assertions', () => {
     const split = RULES.filter((r) => r.asserts);
-    expect(split.map((r) => r.id)).toEqual(expect.arrayContaining(['U5', 'U9', 'H3', 'H6', 'H7', 'D15', 'M3', 'U8', 'D8']));
+    expect(split.map((r) => r.id)).toEqual(expect.arrayContaining(['U5', 'U9', 'H3', 'H7', 'D15', 'M3', 'U8', 'D8', 'U16', 'M2', 'D2', 'D4', 'D1']));
     for (const r of split) {
       expect(r.asserts.map((a) => a.id)).toEqual(r.asserts.map((_, i) => `${r.id}.${i + 1}`));
       expect(r.do).toBe(r.asserts.map((a) => a.text).join('. '));

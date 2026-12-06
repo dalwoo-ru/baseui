@@ -12,7 +12,7 @@ import { projects, root } from '../lib/projects.mjs';
 import { CHECKS } from '../check/manifest.mjs';
 import { RULES } from '../../src/constitution/rules.js';
 import { rowsOf, findings } from '../lib/prop-names.mjs';
-import { readLog, standings } from '../lib/decisions.mjs';
+import { readLog, lessons } from '../lib/decisions.mjs';
 import { holders, unheld } from '../lib/rule-holders.mjs';
 import { TEMPLATES } from '../../src/templates/registry.js';
 import { pathToFileURL } from 'node:url';
@@ -150,9 +150,9 @@ if (what === 'system') {
       heldByAudit: Object.values(holders()).filter((h) => h.audit).length, heldByLint: Object.values(holders()).filter((h) => h.lint.length).length, readerAlone: unheld() },
     // how many of the templates can be opened in a state and are played as a scenario (src/scenario.js): the rest show the filled page only
     templates: { all: TEMPLATES.length, withStates: TEMPLATES.filter((t) => Object.keys(t.states).length).length, withScenarios: TEMPLATES.filter((t) => t.scenarios.length).length, scenarios: TEMPLATES.reduce((n, t) => n + t.scenarios.length, 0) },
-    // the decisions of the person by class (decisions.jsonl): how often the agent chose the same, and the rung that gives
-    decisions: standings(readLog()).filter((s) => s.count).map((s) => ({ class: s.class, count: s.count, agreement: s.agreement, rung: s.rung })),
-    instructions: { agentsLines: agents, constitutionLines: read('CONSTITUTION.md').split('\n').length },
+    // the lessons by class (decisions.jsonl): where the person chose otherwise than the agent recommended
+    lessons: Object.fromEntries(Object.entries(lessons(readLog()).reduce((n, r) => ({ ...n, [r.class]: (n[r.class] || 0) + 1 }), {}))),
+    instructions: { agentsLines: agents, agentsBytes: Buffer.byteLength(read('AGENTS.md')), constitutionLines: read('CONSTITUTION.md').split('\n').length },
     weight: { iconSetsKB: files('lib/icons', () => true).reduce((s, f) => s + kb(f), 0), libKB: files('lib', (f) => !f.startsWith('lib/icons')).reduce((s, f) => s + kb(f), 0), componentsCssKB: kb('src/components.css') },
     checks: { count: CHECKS.length, seconds: CHECKS.reduce((s, c) => s + (c.cost || 0), 0) },
     // where the system is fought: the components that are restyled from outside, in how many projects, and what is set on them.

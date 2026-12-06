@@ -7,7 +7,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Icon } from '../components/Icon.jsx';
 
-/** The page of a template: a column that is centered and at most `width` wide. The title belongs to the first block under it (rule H6): they are one group, 16px apart, and the other blocks are a section apart. */
+/** The page of a template: a column that is centered and at most `width` wide. The title belongs to the first block under it (rule H3): they are one group, 16px apart, and the other blocks are a section apart. */
 export function Page({ width = 1120, padding = 6, gap, children, ...rest }) {
   const kids = Children.toArray(children);
   // the header (with breadcrumbs above it) and the first block under it are one group; whatever came before it (a banner) stays apart

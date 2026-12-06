@@ -15,6 +15,9 @@ describe('the ontology', () => {
   test('stays short: a frame for thinking, not a second rulebook', () => {
     expect(sections(agents)[1].trim().split('\n').length).toBeLessThanOrEqual(25);
   });
+  test('the whole of AGENTS.md stays small: it is read at every request, so it carries only what no check and no query can tell', () => {
+    expect(Buffer.byteLength(agents)).toBeLessThan(9000);
+  });
   test('names every lens', () => {
     for (const l of LENSES) expect([l.id, agents.includes(`**${l.name}.**`)]).toEqual([l.id, true]);
   });

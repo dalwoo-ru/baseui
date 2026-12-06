@@ -66,7 +66,7 @@ function Sprint({ sp }) {
           <span className={over ? 'vd-num' : 'vd-dim'}>{sp.load} из {days(sp.capacity)}</span>
         </span>
       </header>
-      <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" color={over ? 'warning' : 'brand'} />
+      <ProgressBar aria-label={`Загрузка: ${sp.name}`} value={Math.min(sp.load, sp.capacity)} max={sp.capacity} size="sm" status={over ? 'warning' : 'neutral'} />
       {sp.items.length === 0
         ? <p className="vd-dim">Пока пусто: добавьте гипотезу из списка справа</p>
         : <ul className="vd-plan__list">{sp.items.map((h) => <PlanRow key={h.id} h={h} current={sp.id} />)}</ul>}

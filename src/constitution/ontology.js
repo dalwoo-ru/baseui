@@ -40,13 +40,10 @@ export function ontologyLines() {
 
 /** Where things live: the technical map, apart from the lenses. */
 export const WHERE = [
-  'The system: `src/` (components, the rules in `src/constitution/`), `tokens.css`, the docs site; a change is T3',
-  'A project: `project/<id>/` and its `project.json`; the map at the top of its `AGENTS.md` says what it is and lists its flows; a shared part of it is T2, one page T1',
-  'A flow: a line of the map of its project (the job of the person, its core and its pages); it has no folder of its own',
-  'What the system has for a task: ask it instead of reading it. `npm run find -- "<the task, in English>"` answers with the components, the rules, the defaults, the templates and the flows of the projects that fit; `npm run find -- component <Name>` gives one component with its usage, the rules that touch it and its props (`rule <id>`, `default <id>`, `template <id>`, `flow`, `term`; `--json`)',
-  'The states and the scenarios of a page: `src/scenario.js` (`states`, `scenarios`, `play()`); the templates that have them are the examples (`npm run find -- template searchable-table`), `tests/scenarios.test.jsx` renders every state and plays every scenario',
-  'What to improve, on request: `/improve system` or `/improve <project>` (`.claude/skills/improve`, signals by `tools/improve/signals.mjs`) gives problems and solutions by priority, and the person chooses',
-  'The full text of the rules is `CONSTITUTION.md` (and `project/<id>/CONSTITUTION.md`): read a rule when you need it; the defaults and the protocol below are the part to keep in mind',
+  'The system: `src/` (components, the rules in `src/constitution/`), `tokens.css`; a change is T3. A project: `project/<id>/`, the map at the top of its `AGENTS.md` (read it for any request about the project); a shared part of it is T2, one page T1. A flow is a line of that map, not a folder',
+  'Ask the system instead of reading it: `npm run find -- "<the task, in English>"` (the components, rules, defaults, templates and flows that fit), `npm run find -- component <Name> [<prop>]`, `rule <id>`, `default <id>`. Do not open the source of a component to learn what it takes',
+  'A new project: `npm run new -- <id> --name … --about … --people … --job …`, never a copy of another project',
+  'The rules in full are `CONSTITUTION.md`: read one when a choice touches it. What to improve, on request: `/improve system` or `/improve <project>`',
 ];
 
 /** The map of a project, from the `map` of its project.json: what an agent reads first about a project. */
@@ -66,10 +63,17 @@ export function projectMapLines(project) {
   ];
 }
 
-/** How the decisions of the person are kept and what the agent may decide alone (tools/lib/decisions.mjs holds the classes and the numbers). */
+/** The lessons: what the person chose otherwise (tools/lib/decisions.mjs). */
 export const DECISIONS = [
-  'When the person chooses among options, or takes or changes what you recommended, write it down in the same turn: `npm run decide -- add --class <class> --question … --agent "what you recommended" --person "what was chosen" --agree` (or `--disagree --why "the reason"`). A choice that changes your recommendation is a disagreement, and its `why` is the lesson',
-  'Before you recommend in a class, read its lessons: `npm run decide -- <class>`. Do not recommend again what a lesson says the person does not want',
-  'A class has a rung, set by how often you chose what the person chose (`npm run decide`): at `ask` you recommend and the person chooses; at `propose` you choose and say so in your answer; at `act` you choose and say so only when unsure. A class that cannot be taken back (a push, a release, a message to someone) is always asked',
-  'The rules a reader alone holds are the ones to turn into a check, a behavior of a component or nothing: `npm run find -- rule <id>` says who holds a rule, `/improve system` lists the ones held by a reader alone',
+  'When the person chooses otherwise than you recommended, write the lesson in the same turn: `npm run decide -- add --class <class> --question … --agent … --person … --why …`. Before you recommend what to do next or where a change goes, read the lessons: `npm run decide`',
+];
+
+/** For whoever changes the system itself (a rule, a check, a component): printed in CONSTITUTION.md, not in AGENTS.md, because a page is built without it. */
+export const CHANGING_THE_SYSTEM = [
+  'A rule a component can keep, it keeps (a prop, a context, a measured value): then a unit test of the component holds it and no page needs a check. When a browser check keeps catching the same drift, move the rule into the component and delete the check',
+  'A unit test (jsdom) for logic and for what a component decides; a source guard (the lint, a test that reads the files) for what may not come back; a browser check only for what jsdom cannot see (layout, scrolling, a flow across pages): one per contract, never one per page',
+  'A setting that a page shows is read from the component (`describe()`) or from the list of the theme (`site/theme.js`), never typed again',
+  'When a person reverses a decision that a rule or a check holds, change both in the same commit: retire the id (an id is never reused) and write the new decision',
+  'When the same property of the same kind of thing is changed a third time, it should be a rule, a default or a token: say so',
+  'What a check holds, with what to write instead, does not need a line in `AGENTS.md`: the always-read text is for what no check and no query can tell (`tests/ontology.test.js` holds its size)',
 ];

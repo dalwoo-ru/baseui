@@ -6,7 +6,8 @@
 //   node tools/check/lint.mjs                      # every scope
 //   node tools/check/lint.mjs project/<id>/example/page.jsx …   # these files only
 //   node tools/check/lint.mjs --known              # the baseline too: the debt, by finding
-//   node tools/check/lint.mjs --update-baseline    # take what is there now as known (a decision of the person, not a way to pass)
+//   node tools/check/lint.mjs --update-baseline --kind <id>[,<id>]   # when a check is new: take what it finds on the code made before it as known.
+//                                                  # Only the kinds named, only in a scope that had code before the check; never a way to pass with new code: fix it or keep it with `lint-ok`
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from '../lib/projects.mjs';
@@ -15,7 +16,13 @@ import { scopes, lintScope, againstBaseline, readBaseline, LINT } from '../lib/s
 const args = process.argv.slice(2);
 const update = args.includes('--update-baseline');
 const showKnown = args.includes('--known');
+const kindAt = args.indexOf('--kind');
+const kinds = kindAt >= 0 ? (args.splice(kindAt, 2)[1] || '').split(',').filter(Boolean) : [];
 const named = args.filter((a) => !a.startsWith('--'));
+if (update && (!kinds.length || kinds.some((k) => !LINT[k]))) {
+  console.error(`--update-baseline takes the findings of a check that is new, by name: --kind <id>[,<id>] (${Object.keys(LINT).join(', ')}).\nIt is for the code that was there before the check. New code is fixed, or keeps a finding with a comment: lint-ok <id>: <why>`);
+  process.exit(2);
+}
 const only = named.length ? new Set(named) : null;
 
 const NOTE = 'What the lint found when it came: known, so it does not fail. It only shrinks: a fixed finding leaves by itself (npm run lint), a new one is fixed, not added here.';
@@ -28,9 +35,12 @@ for (const scope of scopes()) {
   kept += r.kept;
   const base = readBaseline(scope);
   if (update && !only) {
-    const next = r.findings.map((f) => f.key).sort();
-    writeFileSync(join(root, scope.baseline), `${JSON.stringify({ note: NOTE, known: next }, null, 1)}\n`);
-    console.log(`${scope.baseline}: ${next.length} known`);
+    // what was known stays (less what is fixed), and the findings of the named kinds are added; any other new finding is still a problem
+    const { old } = againstBaseline(r.findings, base);
+    const add = r.findings.filter((f) => !old.includes(f) && kinds.includes(f.id));
+    const next = [...old, ...add].map((f) => f.key).sort();
+    if (next.length || base.length) writeFileSync(join(root, scope.baseline), `${JSON.stringify({ note: NOTE, known: next }, null, 1)}\n`);
+    console.log(`${scope.baseline}: ${next.length} known (${add.length} of ${kinds.join(', ')} taken)`);
     continue;
   }
   const { fresh, old, fixed } = againstBaseline(r.findings, base);
