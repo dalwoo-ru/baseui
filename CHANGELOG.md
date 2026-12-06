@@ -1,5 +1,9 @@
 # Changelog
 
+## The font files have plain names (shared)
+
+The three files of Geist in `fonts/` had a hash in their names (`geist-cyrillic-D_Kiv5N3.woff2`). They are `geist-cyrillic.woff2`, `geist-latin.woff2` and `geist-latin-ext.woff2`; `tokens.css` loads them by the new names. No file name of the repository has a hash any more.
+
 ## The files of `lib/` have plain names (shared)
 
 The bundle of the icons in `lib/` had a hash in every file name (`line-HpXc8B8J.js`, `Check-C6Isogov.js`): eighteen files. They are `line.js`, `solid.js`, `Check.js` and so on; the two that shared a name are `Heart.js` (the outline) and `Heart-solid.js`, and the filled star is `Star01-solid.js`. Nothing builds these files again, so the names stay. The entries of the package are `./lib/line.js` and `./lib/solid.js` (`baseui-kit/icons/line` and `/icons/solid` are the same).
