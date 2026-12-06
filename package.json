@@ -107,6 +107,7 @@
     "verify:changed": "node tools/check/plan.mjs --run",
     "verify:full": "node tools/check/plan.mjs --full --run",
     "find": "node tools/find.mjs",
-    "decide": "node tools/decide.mjs"
+    "decide": "node tools/decide.mjs",
+    "new": "node tools/new.mjs"
   }
 }

@@ -90,10 +90,26 @@ describe('the rules that were read by eye, in the form a lint can hold', () => {
   });
   test('U17: a button that works shows it, it is not disabled in silence', () => {
     expect(ids(lintJsx('p.jsx', `export const P = ({ saving }) => <Button label="Save changes" disabled={saving} />;`))).toEqual(['busy-disabled']);
-    expect(ids(lintJsx('p.jsx', `export const P = ({ saving, empty }) => <><Button label="Save changes" loading={saving} /><Button label="Next step" disabled={empty} /></>;`))).toEqual([]);
+    expect(ids(lintJsx('p.jsx', `export const P = ({ saving, last }) => <><Button label="Save changes" loading={saving} /><Button label="Next step" disabled={last} /></>;`))).toEqual([]);
   });
   test('U18: a field for an email or a phone says so', () => {
     expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" /><TextInput label="Phone" type="text" /></>;`))).toEqual(['field-type', 'field-type']);
     expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" type="email" /><TextInput label="Phone" type="tel" /><TextInput label="Name" /></>;`))).toEqual([]);
+  });
+});
+
+describe('the bypasses a model found', () => {
+  const ids = (r) => r.findings.map((f) => f.id).sort();
+  test('a color in a variable of a page is a color written by hand; the theme of the project is where it is written', () => {
+    expect(ids(lintCss('project/x/example/example.css', '.chart { --series-1: #5b46e8; }'))).toEqual(['raw-color']);
+    expect(ids(lintCss('project/x/x.css', ':root { --x-accent: #5b46e8; --bui-background-accent: var(--x-accent); }'))).toEqual([]);
+    expect(ids(lintCss('project/x/example/example.css', '.chart { --series-1: var(--bui-chart-1); --w: 40%; }'))).toEqual([]);
+  });
+  test('a project does not write a type scale of its own', () => {
+    expect(ids(lintCss('project/x/x.css', ':root { --bui-text-base: 14px; --bui-header-sm: 22px; }'))).toEqual(['own-scale', 'own-scale']);
+  });
+  test('U11 in the source: a button disabled until the form is right', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = ({ issues, valid }) => <><Button label="Publish survey" disabled={issues.length > 0} /><Button label="Save changes" disabled={!valid} /></>;`))).toEqual(['disabled-until-valid', 'disabled-until-valid']);
+    expect(ids(lintJsx('p.jsx', `export const P = ({ first, locked }) => <><Button label="Go back" disabled={first} /><Button label="Edit item" disabled={locked} /></>;`))).toEqual([]);
   });
 });

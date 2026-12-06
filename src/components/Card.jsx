@@ -14,6 +14,8 @@ const CARD_DOC = {
   minHeight: ['number | string', null, 'Number is px'],
   radius: ["'fit' | number | string", "'fit'", 'The corner: `fit` follows the size of the card (the smaller side: a big card is rounder than a small one, an even number from 12 to 32px), a number is px, a string is any CSS length. What stands inside takes `var(--bui-card-radius)` minus the padding'],
   children: ['ReactNode', null, 'Card content'],
+  className: ['string', null, 'Extra class on the card (merged)'],
+  style: ['CSSProperties', null, 'Extra inline style on the card (merged)'],
 };
 
 function cardProps({ variant = 'default', padding = 4, elevation, width, height, maxWidth, minHeight, className, style }, extra) {

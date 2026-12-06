@@ -157,6 +157,7 @@ export const USAGE = {
       'Badge only what a person needs to notice or act on: errors, warnings, items that wait for them',
       'Use success, warning and error variants only for system status; use the color variants to categorize (team, type, priority)',
       'Keep the label to one or two words',
+      'For a stage that is neither good nor bad (draft, closed, archived) take `secondary`; for the one that is going on now `accent-light`; keep success, warning and error for what went well or wrong',
       'Put a text label next to any icon',
     ],
     dont: [

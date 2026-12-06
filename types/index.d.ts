@@ -818,7 +818,7 @@ export interface CalendarProps extends Omit<ComponentProps<'div'>, "value" | "de
 /** A month grid for picking a date or a date range */
 export function Calendar(props: CalendarProps): ReactElement | null;
 
-export interface CardProps extends Omit<ComponentProps<'div'>, "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children"> {
+export interface CardProps extends Omit<ComponentProps<'div'>, "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children" | "className" | "style"> {
   /**
    * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
@@ -859,6 +859,14 @@ export interface CardProps extends Omit<ComponentProps<'div'>, "variant" | "padd
    * Card content
    */
   children?: ReactNode;
+  /**
+   * Extra class on the card (merged)
+   */
+  className?: string;
+  /**
+   * Extra inline style on the card (merged)
+   */
+  style?: CSSProperties;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
@@ -1160,7 +1168,7 @@ export interface ChoiceSheetProps {
 /** The bottom sheet with a list of options that a Select Input, a Combobox Input and a Dropdown open on a phone. It is their part: use those components, which open it by themselves; it is exported for a choice that has no field */
 export function ChoiceSheet(props: ChoiceSheetProps): ReactElement | null;
 
-export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" | "onClick" | "href" | "target" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children"> {
+export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" | "onClick" | "href" | "target" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children" | "className" | "style"> {
   /**
    * Accessible name
    */
@@ -1222,6 +1230,14 @@ export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" 
    * Card content
    */
   children?: ReactNode;
+  /**
+   * Extra class on the card (merged)
+   */
+  className?: string;
+  /**
+   * Extra inline style on the card (merged)
+   */
+  style?: CSSProperties;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }
@@ -3413,7 +3429,7 @@ export interface SegmentedControlProps extends Omit<ComponentProps<'div'>, "opti
 /** A control for switching between a few exclusive options */
 export function SegmentedControl(props: SegmentedControlProps): ReactElement | null;
 
-export interface SelectableCardProps extends Omit<ComponentProps<'div'>, "label" | "checked" | "defaultChecked" | "onCheckedChange" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children"> {
+export interface SelectableCardProps extends Omit<ComponentProps<'div'>, "label" | "checked" | "defaultChecked" | "onCheckedChange" | "disabled" | "variant" | "padding" | "elevation" | "width" | "height" | "maxWidth" | "minHeight" | "radius" | "children" | "className" | "style"> {
   /**
    * Accessible name
    */
@@ -3476,6 +3492,14 @@ export interface SelectableCardProps extends Omit<ComponentProps<'div'>, "label"
    * Card content
    */
   children?: ReactNode;
+  /**
+   * Extra class on the card (merged)
+   */
+  className?: string;
+  /**
+   * Extra inline style on the card (merged)
+   */
+  style?: CSSProperties;
   [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
   [ariaAttribute: `aria-${string}`]: string | number | boolean | undefined;
 }

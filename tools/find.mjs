@@ -4,6 +4,7 @@
 //   npm run find -- "a setting that applies at once"     what the system has for a task: components, rules, defaults, templates, flows of the projects
 //   npm run find -- component Switch                      one component: what it is, how to use it, the rules that touch it, its props
 //   npm run find -- component Switch --full               and the description of every prop
+//   npm run find -- component Card className radius       one fact: these props only, with their types, defaults and descriptions (a prop it has not got is said so)
 //   npm run find -- rule U8 | default forms | template checkout-form | flow | term pressed
 //   npm run find -- template searchable-table             one template: what it is made of, its states and its scenarios
 //   npm run find -- component                             the names of a kind
@@ -12,6 +13,9 @@
 // Ask in English: the texts of the system are English. The data is tools/lib/catalog.mjs (nothing is typed there again).
 import { KINDS, entry, loadCatalog, search, suggest } from './lib/catalog.mjs';
 import { heldBy, holders } from './lib/rule-holders.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { root } from './lib/projects.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (name) => { const i = argv.indexOf(name); if (i < 0) return false; argv.splice(i, 1); return true; };
@@ -61,6 +65,8 @@ const print = {
 
 if (KINDS.includes(argv[0])) {
   const [k, ...rest] = argv;
+  // a component may be asked for some of its props only: the words after its name
+  const asked = k === 'component' ? rest.splice(1) : [];
   const name = rest.join(' ');
   if (!name) {
     const names = catalog.entries.filter((e) => e.kind === k);
@@ -68,7 +74,18 @@ if (KINDS.includes(argv[0])) {
   } else {
     const e = entry(catalog, k, name);
     if (!e) fail(`ERR_UNKNOWN_${k.toUpperCase()}`, `No ${k} named "${name}"`, suggest(catalog, k, name));
-    out(`${k}.detail`, e.data, print[k](e.data));
+    if (asked.length) {
+      const c = e.data;
+      // a name the docs do not list: the signature of the component says whether it takes it by name, passes it on with the rest, or drops it
+      const signature = (readFileSync(join(root, c.file), 'utf8').match(new RegExp(`export function ${c.name}\\(\\{([\\s\\S]*?)\\}\\)\\s*\\{`)) || [])[1] || null;
+      const howOf = (p) => (signature == null ? 'not documented; its signature could not be read' : new RegExp(`(^|[\\s,])['"]?${p}['"]?\\s*[,=:]|(^|[\\s,])${p}\\s*$`).test(signature) ? 'taken by name, and not documented' : /\.\.\.\w+/.test(signature) ? 'not a prop of its own: it is passed on to the root element with the rest' : 'not taken: the component has no such prop and does not pass the rest on');
+      const props = asked.map((p) => c.props.find((x) => x.name.toLowerCase() === p.toLowerCase()) || { name: p, missing: true, how: howOf(p), near: c.props.map((x) => x.name).filter((x) => x.toLowerCase().includes(p.toLowerCase()) || p.toLowerCase().includes(x.toLowerCase())).slice(0, 4) });
+      out('component.props', { component: c.name, file: c.file, props }, [
+        ...props.map((p) => (p.missing
+          ? `${c.name} ${p.name}: ${p.how}${p.near.length ? ` (near: ${p.near.join(', ')})` : ''}`
+          : `${c.name} ${p.name}: ${p.type}${p.default != null ? ` = ${p.default}` : ''}${p.description ? `\n  ${p.description}` : ''}`)),
+      ]);
+    } else out(`${k}.detail`, e.data, print[k](e.data));
   }
 } else {
   const query = argv.join(' ');

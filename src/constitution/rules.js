@@ -796,6 +796,24 @@ export const AGENT_DEFAULTS = [
     ],
   },
   {
+    id: 'charts',
+    rules: ['D7', 'A8'],
+    title: 'Charts',
+    text: [
+      'The series of a chart take `var(--bui-chart-1)` to `var(--bui-chart-6)` in order (the first is the accent of the theme). Do not invent a palette for a chart, and do not take the color of a status for a series: a share that is good or bad by its meaning (the detractors of an NPS) is still a series',
+      'Every series has its name beside it (a legend or a label on the series), and a value has its number: a chart is never read by color alone',
+    ],
+  },
+  {
+    id: 'text-size',
+    rules: ['H2'],
+    title: 'Text size',
+    text: [
+      'The text of a product is 16px. A tool with dense data (tables, boards, builders) sets `data-text-base="14"` on `<html>`, and the whole scale steps down with it. Choose one of the two for the product; do not redefine `--bui-text-*` or `--bui-header-*` in a project',
+      'A screen that a person reads rather than works in (a question to answer, an article) keeps its text large inside a dense product by taking a bigger step of the scale (`--bui-text-xl`, a header), not another base',
+    ],
+  },
+  {
     id: 'product-screens',
     rules: ['U4'],
     title: 'Product screens',

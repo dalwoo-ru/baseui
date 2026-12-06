@@ -12,7 +12,8 @@ export const key = (r) => `${r.id.padEnd(4)} ${r.note}`;
 // A new check of the audit meets pages that were made before it. Their findings are written to `audit-baseline.json` beside the script that sweeps them, as
 // "<rule> <page @width>": they are reported as known and do not fail; a new page, or a known page that breaks another rule, fails. The file only shrinks:
 // a finding that is gone leaves it by itself on a run of every page. To take what is there now as known (a decision of the person, not a way to pass):
-//   AUDIT_UPDATE_BASELINE=1 node tools/check/all.mjs constitution
+//   AUDIT_UPDATE_BASELINE=<rule id>[,<rule id>] node tools/check/all.mjs constitution
+// Only the rules named are taken (the check that is new); what was known stays, and any other finding still fails.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -22,12 +23,13 @@ const NOTE = 'What the audit found on these pages when a check came: known, so i
 export function known(found, file, { full = true } = {}) {
   const path = typeof file === 'string' ? file : fileURLToPath(file);
   const entries = [...found].flatMap(([k, where]) => [...where].map((w) => `${k.slice(0, 4).trim()} ${w}`));
-  if (process.env.AUDIT_UPDATE_BASELINE && full) {
-    if (entries.length || existsSync(path)) writeFileSync(path, `${JSON.stringify({ note: NOTE, known: [...new Set(entries)].sort() }, null, 1)}\n`);
-    console.log(`${path.split('/').slice(-4).join('/')}: ${new Set(entries).size} known`);
-    return new Map();
+  let base = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).known : [];
+  const taken = (process.env.AUDIT_UPDATE_BASELINE || '').split(',').filter((id) => /^[A-Z]+\d+$/.test(id));
+  if (taken.length && full) {
+    base = [...new Set([...base.filter((b) => entries.includes(b)), ...entries.filter((e) => taken.includes(e.split(' ')[0]))])].sort();
+    if (base.length || existsSync(path)) writeFileSync(path, `${JSON.stringify({ note: NOTE, known: base }, null, 1)}\n`);
+    console.log(`${path.split('/').slice(-4).join('/')}: ${base.length} known (the rules taken: ${taken.join(', ')})`);
   }
-  const base = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).known : [];
   if (!base.length) return found;
   const left = new Map();
   let old = 0;

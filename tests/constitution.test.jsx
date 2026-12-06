@@ -517,3 +517,14 @@ describe('retired rules', () => {
     }
   });
 });
+
+describe('the words that say nothing, in the languages of the products', () => {
+  const audit = (html) => { const host = document.createElement('div'); host.innerHTML = html; document.body.append(host); const found = Object.fromEntries(auditConstitution(host).map((v) => [v.id, v])); host.remove(); return found; };
+  test('Russian is read as English is', () => {
+    expect(audit('<button>ОК</button><button>Отправить</button>').C1.count).toBe(2);
+    expect(audit('<div role="alert">Что-то пошло не так</div>').C2).toBeTruthy();
+    expect(audit('<table><tbody><tr><td>Нет данных</td></tr></tbody></table>').C3).toBeTruthy();
+    expect(audit('<div role="alertdialog" aria-label="Вы уверены?"><button>Да</button><button>Нет</button></div>').U5.count).toBe(3);
+    expect(audit('<button>Сохранить изменения</button><div role="alert">Платёж отклонён. Попробуйте другую карту</div>').C1).toBeUndefined();
+  });
+});

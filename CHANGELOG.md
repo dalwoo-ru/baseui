@@ -1,5 +1,25 @@
 # Changelog
 
+## Where a weaker model stumbled: the bypasses closed, two decisions made by the system, a frame for a new project, one fact for one question (shared)
+
+Read from the reasoning of a weaker model that built a product on the system.
+
+**Bypasses of the checks, closed.**
+- A color written by hand in a variable of a page (`--c1: #3b3f8f` outside of the theme of the project) is `raw-color`: the colors of a product are written once, in the stylesheet at its root. Thirteen such places in one project are known in its baseline
+- The lists of words that say nothing (the label of a button, an error, an empty state, a confirmation) have Russian beside English: "ОК", "Отправить", "Нет данных", "Что-то пошло не так", "Вы уверены?" (`src/constitution/words.js`). Before, the audit saw nothing in a page written in Russian
+- A button disabled until the form is right (`disabled={!valid}`, `disabled={issues.length > 0}`) is found in the source: `disabled-until-valid`, rule U11. The audit found it only on a rendered form with empty fields
+- A project that redefines the type scale (`--bui-text-*`, `--bui-header-*`) is found: `own-scale`
+- A baseline is not a way to pass. `node tools/check/lint.mjs --update-baseline` needs `--kind <id>` (the check that is new) and takes only that kind; `AUDIT_UPDATE_BASELINE=<rule id>` the same for the audit
+
+**Two decisions the system now makes** (a model went back and forth on each).
+- **The size of the text**: 16px, or `data-text-base="14"` on `<html>` for a tool with dense data; the whole scale steps down (the default "Text size"). One project had this scale as its own overrides and takes the setting now, with the same values
+- **The colors of a chart**: `--bui-chart-1` to `--bui-chart-6`, in both themes; the first is the accent of the theme (the default "Charts"). They are categories: a status keeps its own color
+- Badge: a stage that is neither good nor bad (draft, closed) is `secondary`, the one going on now `accent-light`
+
+**A new project is started by the system**: `npm run new -- <id> --name … --about … --people … --job …` (`tools/lib/scaffold.mjs`). It asks for the map first and writes sixteen files: the pages that load the system, a router by the hash that opens a state of a page from the address (`#/?state=empty`), one page with the states of its data and two scenarios, a pure core with its test, an empty theme, the audit of every page in every state. `tests/helpers/pages.jsx` (`testPages`) is the test of the pages of any project.
+
+**One fact for one question**: `npm run find -- component Card radius` answers with that prop alone; for a name the docs do not list it reads the signature of the component and says whether it is taken by name, passed on to the root element, or dropped. `Card` documents its `className` and `style`.
+
 ## Rules said one assertion at a time, three new rules, and the principles apart (shared)
 
 **A rule that asks for several things says each alone.** Nine rules (U5, U8, U9, H3, H6, H7, D8, D15, M3) are lists of single assertions with ids of their own (`U5.2`, `M3.4`): a check, a finding and a reader can name the one that is broken, and `npm run find -- rule M3` shows which assertions a check holds and which a reader does. The `do` of such a rule is its assertions in order, so nothing that reads a rule had to change. Two assertions of U5 are now found by the audit: a confirmation titled "Are you sure?" and its buttons "OK" or "Yes".
