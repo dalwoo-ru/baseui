@@ -113,9 +113,9 @@ describe('constitution', () => {
       expect(audit('<div role="dialog"><p>Hello</p></div>').A10).toBeTruthy();
       expect(audit('<div role="dialog" aria-labelledby="t"><h2 id="t">Delete 3 files?</h2></div>').A10).toBeUndefined();
     });
-    test('A11: an invalid field points to its message', () => {
-      expect(audit('<label>Email <input aria-invalid="true"></label>').A11).toBeTruthy();
-      expect(audit('<label>Email <input aria-invalid="true" aria-describedby="e"></label><p id="e">Enter an address like name@site.com</p>').A11).toBeUndefined();
+    test('U16: an invalid field points to its message', () => {
+      expect(audit('<label>Email <input aria-invalid="true"></label>').U16).toBeTruthy();
+      expect(audit('<label>Email <input aria-invalid="true" aria-describedby="e"></label><p id="e">Enter an address like name@site.com</p>').U16).toBeUndefined();
     });
     test('U7: a link that goes nowhere is a button', () => {
       expect(audit('<a href="#">Delete</a>').U7).toBeTruthy();
@@ -177,7 +177,7 @@ describe('constitution', () => {
           <Link href="/orders">Orders</Link>
         </main>,
       );
-      const found = auditConstitution(document.body, { touch: false }).map((f) => f.id).filter((id) => ['A4', 'A10', 'A11', 'U7', 'U10'].includes(id));
+      const found = auditConstitution(document.body, { touch: false }).map((f) => f.id).filter((id) => ['A4', 'A10', 'U16', 'U7', 'U10'].includes(id));
       expect(found).toEqual([]);
       expect(container).toBeTruthy();
     });

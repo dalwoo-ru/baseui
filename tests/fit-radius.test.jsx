@@ -1,4 +1,4 @@
-// The corner follows the size of the object (D21): bigger is rounder, between the limits, and a given radius wins
+// The corner follows the size of the object (D4): bigger is rounder, between the limits, and a given radius wins
 import { describe, expect, test } from 'vitest';
 import { render } from '@testing-library/react';
 import { Card } from '../src/components/Card.jsx';

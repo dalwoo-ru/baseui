@@ -137,7 +137,7 @@ export function search(items, query) {
 `);
   put('example/pages.js', `// The pages of the product, as data: the route of each, what it can look like (\`states\`: the page with other props) and what a person does on it
 // (\`scenarios\`: steps in the words on the page, with a budget of actions). src/scenario.js is the contract; app.jsx has the component of each id.
-// A page that shows data (\`data: true\`) has the states loading, empty and error. A state is opened from outside the page: example/#/<route>?state=<id>.
+// A page that shows data (\`data: true\`) has the states empty and error (and loading, when its data is on its way). A state is opened from outside the page: example/#/<route>?state=<id>.
 export const PAGES = [
   {
     id: 'home', route: '', title: 'Items',

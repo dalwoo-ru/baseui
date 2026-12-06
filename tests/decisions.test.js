@@ -27,7 +27,7 @@ describe('who holds a rule', () => {
     }
   });
   test('a rule that was read by eye alone says how it is tested', () => {
-    for (const id of ['A8', 'U2', 'U3', 'U8', 'H1', 'H4', 'D7', 'D8', 'D21', 'M3']) expect([id, typeof RULES.find((r) => r.id === id).verify]).toEqual([id, 'string']);
+    for (const id of ['A8', 'D2', 'U3', 'U8', 'H1', 'H4', 'D7', 'D8', 'D4', 'M3']) expect([id, typeof RULES.find((r) => r.id === id).verify]).toEqual([id, 'string']);
   });
   test('the rules a reader alone holds only get fewer', () => {
     // When one of them gets a check, take it out of this list. A new rule comes with its check, or is added here with a reason in the changelog.
@@ -38,7 +38,7 @@ describe('who holds a rule', () => {
 describe('the single assertions of a rule', () => {
   test('a rule that asks for several things says each alone, with an id, and its Do is those assertions', () => {
     const split = RULES.filter((r) => r.asserts);
-    expect(split.map((r) => r.id)).toEqual(expect.arrayContaining(['U5', 'U9', 'H3', 'H6', 'H7', 'D15', 'M3', 'U8', 'D8']));
+    expect(split.map((r) => r.id)).toEqual(expect.arrayContaining(['U5', 'U9', 'H3', 'H7', 'D15', 'M3', 'U8', 'D8', 'U16', 'M2', 'D2', 'D4', 'D1']));
     for (const r of split) {
       expect(r.asserts.map((a) => a.id)).toEqual(r.asserts.map((_, i) => `${r.id}.${i + 1}`));
       expect(r.do).toBe(r.asserts.map((a) => a.text).join('. '));

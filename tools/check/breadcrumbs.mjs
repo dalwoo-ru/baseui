@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A trail of breadcrumbs stays on one line (rule U15): on a phone, a long trail does not wrap, it scrolls sideways and starts at its end, and no part of it is cut off for good.
-// It opens the pages of the example that have a trail on a phone (390px) and on the narrowest one of the system (360px, rules M2 and A13).
+// It opens the pages of the example that have a trail on a phone (390px) and on the narrowest one of the system (360px, rule M2).
 //
 //   node tools/check/breadcrumbs.mjs http://localhost:8000
 import { launch, arg, ready } from '../lib/sweep.mjs';

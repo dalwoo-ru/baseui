@@ -32,9 +32,9 @@ export const LINT = {
   'raw-motion': { rule: 'M3', part: 'M3.1', fix: 'Take the time from the motion tokens: `var(--bui-duration-150)` for a hover or a press, `var(--bui-duration-300)` for a panel, `var(--bui-duration-500)` for a page' },
   'endless-motion': { rule: 'M3', part: 'M3.7', fix: 'Nothing moves without end but a sign that something loads (`Spinner`, `Skeleton`). Remove `infinite`, or keep the line with `lint-ok endless-motion: <what is loading>`' },
   'delayed-feedback': { rule: 'M3', part: 'M3.4', fix: 'A hover, a press and a focus answer at once: remove the delay' },
-  'no-states': { rule: 'U2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
+  'no-states': { rule: 'D2', part: 'D2.2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
   'control-for-choice': { rule: 'U8', fix: 'Match the control to the number of options: two are a `Switch`, a `Checkbox` or a `SegmentedControl`; 2 to 7 a `RadioGroup`; 2 to 5 views a `SegmentedControl`; more a `SelectInput`, a long list a `ComboboxInput`' },
-  'fixed-radius': { rule: 'D21', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
+  'fixed-radius': { rule: 'D4', part: 'D4.2', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
   'disabled-until-valid': { rule: 'U11', fix: 'Keep the button active. On press, show what is missing next to the fields (`validate` on a field, `useFieldErrors`), or list it beside the button, and move the focus to the first of them' },
   'busy-disabled': { rule: 'U17', part: 'U17.1', fix: 'A button that works shows it: `loading={…}` instead of `disabled={…}` (it keeps its label and its width, and cannot be pressed twice), or give the request to `clickAction` and the button shows it by itself' },
   'field-type': { rule: 'U18', part: 'U18.1', fix: 'Say what the field takes: `type="email"` for an email, `type="tel"` for a phone (a phone shows the right keyboard; the `Form` is `novalidate`, so no bubble of the browser appears)' },
@@ -268,7 +268,7 @@ export function lintCss(file, text) {
         && (COLOR.test(rest) || rest.trim().split(/\s+/).some((w) => NAMED_COLOR.test(w)))) add(at, 'raw-color', where, `\`${prop}: ${value}\` is a color written by hand`);
     }
   }
-  // U2: a class that is made pressable answers to the pointer and to the keyboard somewhere in the stylesheet
+  // D2.2: a class that is made pressable answers to the pointer and to the keyboard somewhere in the stylesheet
   const answers = (cls, state) => new RegExp(`\\.${cls}(?![\\w-])[^,{]*:${state}|:${state}[^,{]*\\.${cls}(?![\\w-])`).test(bare);
   for (const [cls, at, where] of pointers) {
     const missing = ['hover', 'focus-visible'].filter((s) => !answers(cls, s));

@@ -25,7 +25,7 @@
 
 const TOLERANCE = 1;
 const STEP = 4;
-// the spacing scale in px (D3): a suggestion is always a step of it
+// the spacing scale in px (D1): a suggestion is always a step of it
 const SCALE = [0, 2, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80];
 const ceilGrid = (px) => SCALE.find((v) => v >= px - 0.01) ?? Math.ceil(px / 16) * 16;
 const floorGrid = (px) => [...SCALE].reverse().find((v) => v <= px + 0.01) ?? 0;

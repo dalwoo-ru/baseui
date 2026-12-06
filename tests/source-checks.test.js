@@ -73,7 +73,7 @@ describe('the rules that were read by eye, in the form a lint can hold', () => {
     expect(ids(lintCss('p.css', '.a { transition: opacity 200ms; }\n.b { animation: spin 1s linear infinite; }\n.c:hover { transition-delay: 300ms; }'))).toEqual(['delayed-feedback', 'endless-motion', 'raw-motion', 'raw-motion']);
     expect(ids(lintCss('p.css', '.a { transition: opacity var(--bui-duration-150) var(--bui-ease-out); }\n.b { animation-delay: 0s; }'))).toEqual([]);
   });
-  test('U2: a class made pressable answers to the pointer and to the keyboard', () => {
+  test('D2: a class made pressable answers to the pointer and to the keyboard', () => {
     expect(ids(lintCss('p.css', '.tile { cursor: pointer; }\n.tile:hover { opacity: 0.8; }'))).toEqual(['no-states']);
     expect(ids(lintCss('p.css', '.tile { cursor: pointer; }\n.tile:hover { opacity: 0.8; }\n.tile:focus-visible { outline: 2px solid; }'))).toEqual([]);
   });
@@ -84,7 +84,7 @@ describe('the rules that were read by eye, in the form a lint can hold', () => {
     expect(ids(lintJsx('p.jsx', `export const P = () => <RadioGroup label="Day" options={[{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }, { value: 5 }, { value: 6 }, { value: 7 }, { value: 8 }]} />;`))).toEqual(['control-for-choice']);
     expect(ids(lintJsx('p.jsx', `export const P = ({ list }) => <SelectInput label="Ship" options={list} />;`))).toEqual([]);
   });
-  test('D21: a Card takes its corner from its size', () => {
+  test('D4: a Card takes its corner from its size', () => {
     expect(ids(lintJsx('p.jsx', `export const P = () => <Card radius={24}>x</Card>;`))).toEqual(['fixed-radius']);
     expect(ids(lintJsx('p.jsx', `export const P = () => <><Card>x</Card><Card radius="fit">y</Card></>;`))).toEqual([]);
   });

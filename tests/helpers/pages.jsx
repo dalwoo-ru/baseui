@@ -8,7 +8,7 @@ import { play, scenarioOf, scenarioProblems, stateProps } from '../../src/scenar
 import { auditConstitution } from '../../src/constitution/audit.js';
 
 /** The rules the audit can judge in jsdom (no layout, no styles). */
-const SEEN = ['A4', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'C1', 'C2', 'C3', 'C5', 'C6', 'D6', 'D8', 'D9', 'U1', 'U5', 'U7', 'U9', 'U10'];
+const SEEN = ['A4', 'A6', 'A7', 'A8', 'A9', 'A10', 'C1', 'C2', 'C3', 'C5', 'C6', 'D6', 'D8', 'D9', 'U1', 'U5', 'U7', 'U9', 'U10', 'U16'];
 
 export function testPages(name, PAGES, COMPONENTS, { wrap = (node) => node } = {}) {
   describe(`the pages of ${name}`, () => {

@@ -1,5 +1,15 @@
 # Changelog
 
+## Fewer rules, shorter Don'ts, a lighter contract of a page (shared)
+
+The constitution is version 1.4: 57 rules, were 63. No rule says the opposite of what it said: six that repeated a neighbour are merged into it and their ids are retired.
+
+- **A11 → U16**: the error of a field is shown and described by the field (U16.2). **A13 → M2**: the narrowest width and the zoom (M2.2). **U2 → D2**: what can be pressed is a component of the system (D2.2). **H6 → H3**: proximity and rhythm. **D21 → D4**: a corner is concentric and follows the size of the object (D4.2). **D3 → D1**: the spacing scale is a token like the others (D1.2). The audit and the lint report the new ids
+- **A thing is forbidden in one rule.** The clickable div is in A4 only (it was in A4, U7 and D2), the negative margin in H8 only (it was in H3, H6, H7 and H8)
+- **A Don't says what its Do does not.** Fifteen Don'ts that repeated their Do in other words are a line each
+- **The contract of a page is lighter** (`src/scenario.js`): the `budget` of a scenario is optional (when it is given it is held), and a page that shows data has `empty` and `error`; `loading` is for a page whose data is on its way
+- **The instructions of one project are 2.3 KB, were 9.5**: the notes of its parts moved to its `CONSTITUTION.md` ("Notes by part"), read when that part is changed; its `AGENTS.md` keeps the map and names them
+
 ## The harness, smaller (shared)
 
 What an agent reads at every request and what it has to keep in step, cut to what no check and no query can tell.

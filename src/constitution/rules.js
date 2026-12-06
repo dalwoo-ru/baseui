@@ -12,7 +12,7 @@
 // signals phrases in a request that lead to a violation; an agent matches them in any language.
 // source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
 
-export const CONSTITUTION_VERSION = '1.3';
+export const CONSTITUTION_VERSION = '1.4';
 
 export const CATEGORIES = [
   { id: 'A', title: 'Accessibility', lead: 'Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA' },
@@ -91,28 +91,12 @@ export const RULES = [
     signals: ['custom modal', 'popup on page load', 'modal that cannot be closed', 'fullscreen overlay with no close'],
   },
   {
-    id: 'A11', category: 'A', level: 'must', title: 'Errors are described',
-    do: 'Say in words which field failed and why, next to the field, and mark it invalid for assistive technology (status="error" on the field)',
-    dont: 'Do not show only a red border, or one generic "Something went wrong" at the top',
-    why: 'A person has to know what to fix',
-    source: 'WCAG 3.3.1', check: 'partial',
-    signals: ['only a red outline for errors', 'generic error banner for a form', 'no error text'],
-  },
-  {
     id: 'A12', category: 'A', level: 'should', title: 'Media and time',
     do: 'Start media only on request, give it controls, and let people extend or switch off any time limit',
     dont: 'Do not autoplay sound or video, and do not move a carousel on a timer without a pause',
     why: 'Moving or timed content cannot be read at one’s own pace',
     source: 'WCAG 1.4.2, 2.2.1, 2.2.2', check: 'partial',
     signals: ['autoplay', 'auto-advancing carousel', 'countdown that cannot be extended'],
-  },
-  {
-    id: 'A13', category: 'A', level: 'should', title: 'Zoom and reflow',
-    do: 'Let the layout survive 200% zoom and the narrowest width of the system, 360px (M2): text reflows, nothing is cut off',
-    dont: 'Do not lock the viewport scale (user-scalable=no), set fixed pixel heights on text containers, or clip overflowing text',
-    why: 'Low-vision users magnify the page',
-    source: 'baseui Layout: the narrowest width is one number, 360px, here and in M2', check: 'partial',
-    signals: ['disable zoom', 'fixed height text box', 'pixel-perfect only at one size'],
   },
   {
     id: 'A14', category: 'A', level: 'must', title: 'The focus is not covered',
@@ -128,26 +112,17 @@ export const RULES = [
   {
     id: 'U1', category: 'U', level: 'must', title: 'One primary action',
     do: 'Give a screen, a card or a dialog one primary action (Button variant primary). Other actions are secondary or ghost',
-    dont: 'Do not put several primary buttons side by side, or make every action look equally loud',
+    dont: 'Do not put two primary buttons in one place',
     why: 'When everything shouts, a person cannot tell what to do next',
     source: 'Design critique: usability', check: 'auto',
     signals: ['make all the buttons primary', 'three big CTAs', 'every button highlighted'],
   },
   {
-    id: 'U2', category: 'U', level: 'must', title: 'Interactive things look interactive',
-    do: 'Make what can be pressed from the components of the system (`Button`, `Link`, `ClickableCard`, `Token`): they carry the hover, pressed, focus and disabled states. A class of a page that sets `cursor: pointer` has a `:hover` and a `:focus-visible` style of its own',
-    dont: 'Do not put a click on a `div` or a text that has no states, style a link as plain text, or give plain text the look of a button: use `Button` (`variant="ghost"` for a quiet one) or `Link`',
-    why: 'People should not have to hover to find out what can be clicked, and a person with a keyboard must see where they are',
-    verify: 'Every class with `cursor: pointer` answers to `:hover` and to `:focus-visible` in the same stylesheet (the lint: `no-states`); a control drawn by hand is found by `native-control`',
-    source: 'Design critique: usability', check: 'review',
-    signals: ['links that look like text', 'flat text buttons everywhere', 'hidden controls'],
-  },
-  {
     id: 'U3', category: 'U', level: 'should', title: 'No needless steps',
-    do: 'Give every scenario of a page a budget: the number of things a person types or presses to reach the result (`budget` of a scenario, `src/scenario.js`). Ask only for what the result needs, fill what is known, and mark a field that may be left empty as optional',
+    do: 'Ask only for what the result needs, fill what is known, and mark a field that may be left empty as optional',
     dont: 'Do not add a step, a field or a confirmation that nothing depends on: a step that is added raises the budget of its scenario in the open, and a confirmation is for what cannot be undone (U5)',
     why: 'Every extra step loses people; a number that has to be raised shows the cost of a step at the moment it is added',
-    verify: 'Count what the person does in the scenario: it is no more than its budget (`scenarioProblems()` fails above it). For each field ask: what breaks if it is not asked?',
+    verify: 'For each step and each field ask: what breaks if it is not asked? A flow whose length matters gives its scenario a `budget` (`src/scenario.js`): the number of things a person types or presses, and `scenarioProblems()` fails above it',
     source: 'Design critique: usability', check: 'review',
     signals: ['ask for everything up front', 'ten-field sign-up', 'extra confirmation step'],
   },
@@ -185,7 +160,7 @@ export const RULES = [
   {
     id: 'U7', category: 'U', level: 'must', title: 'Links navigate, buttons act',
     do: 'Use a link (Link, or Button with `href`) to go to another place, and a button to do something: save, delete, submit, open a dialog',
-    dont: 'Do not make a button that only navigates, a link that performs an action, or a clickable div for either',
+    dont: 'Do not make a button that only navigates, or a link that performs an action',
     why: 'People and assistive technology expect a link to take them somewhere and a button to change something',
     source: 'WCAG 4.1.2; Astryx guidelines (adapted)', check: 'partial',
     signals: ['a button that goes to another page', 'a link that deletes', 'clickable text that submits'],
@@ -234,15 +209,19 @@ export const RULES = [
   {
     id: 'U11', category: 'U', level: 'must', title: 'Do not disable a button for empty fields',
     do: 'Keep the submit button active while the form is incomplete. On press, show the errors next to the fields that are empty or wrong, say what to fix, and move focus to the first of them',
-    dont: 'Do not disable a button because inputs are empty or invalid, and leave the person to guess why it does not work',
+    dont: 'Do not disable a button because fields are empty or wrong',
     why: 'A disabled button gives no reason and no way forward; an error next to the field does. Disabled is for an action that is not available, not for a form that is not filled',
     source: 'WCAG 3.3.1 and 3.3.3; UX writing and forms guidance', check: 'auto',
     signals: ['disable the button until the form is filled', 'the button is inactive while the fields are empty', 'enable the submit when valid'],
   },
   {
-    id: 'U16', category: 'U', level: 'must', title: 'Errors are shown by the component, not by the browser',
-    do: 'Show the errors of a form in the fields themselves (`validate` on the field, or the status and the caption of the field with `useFieldErrors` for what depends on several fields) and keep the form `novalidate` (the `Form` component does it)',
-    dont: 'Do not leave the validation of the browser on (required, pattern, type=email checked when the form is sent): it draws its own bubble over the page',
+    id: 'U16', category: 'U', level: 'must', title: 'Errors are shown and described by the field, not by the browser',
+    asserts: [
+      'Show the errors of a form in the fields themselves (`validate` on the field, or the status and the caption of the field with `useFieldErrors` for what depends on several fields)',
+      ['The message says in words which field failed and why, next to the field, and the field is marked invalid for assistive technology (`status="error"`)', 'audit'],
+      'Keep the form `novalidate` (the `Form` component does it)',
+    ],
+    dont: 'Do not show only a red border or one generic message at the top, or leave the validation of the browser on (required, pattern): it draws its own bubble over the page',
     why: 'The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field',
     source: 'WCAG 3.3.1 and 3.3.3; the forms of the system', check: 'auto',
     signals: ['required fields', 'validate the form', 'the browser shows Fill out this field', 'native validation', 'pattern on the input'],
@@ -254,7 +233,7 @@ export const RULES = [
       'It keeps its label and its width while it works',
       'It cannot start the same request a second time',
     ],
-    dont: 'Do not disable a button while it works and show nothing (`disabled={saving}`): use `loading={saving}`. Do not swap its label for "Loading…"',
+    dont: 'Do not disable a button while it works and show nothing (`disabled={saving}`), or swap its label for "Loading…"',
     why: 'A press with no answer is pressed again, and a disabled button does not say why',
     verify: 'Press it and look at the button itself: it shows the work and does not jump in width. The lint finds a `Button` that is `disabled` by a value named as work in flight (`saving`, `loading`, `pending`, `submitting`): `busy-disabled`',
     source: 'Loading state of an action; baseui Button', check: 'review',
@@ -267,7 +246,7 @@ export const RULES = [
       'A field a browser can fill has its `autoComplete` (`name`, `email`, `tel`, `street-address`, `postal-code`, `one-time-code`, `current-password`)',
       'A password is a `PasswordInput`, a one-time code an `OtpInput`, a number a `NumberInput`, a date a `DateInput`',
     ],
-    dont: 'Do not take a plain `TextInput` for an email or a phone, and do not switch the filling of the browser off to keep a field empty. A `Form` is `novalidate`, so a `type` brings the keyboard and never the bubble of the browser (U16)',
+    dont: 'Do not take a plain `TextInput` for an email or a phone, or switch the filling of the browser off',
     why: 'The right keyboard and a field the browser fills are the cheapest steps a person can be spared',
     verify: 'Open the form on a phone: an email field shows the @ key, a phone field the digits, and the browser offers what it knows. The lint finds a `TextInput` labelled as an email or a phone with no such `type`: `field-type`',
     source: 'Input types and autofill; baseui fields', check: 'review',
@@ -307,7 +286,7 @@ export const RULES = [
     signals: ['tiny text', '10px', '11px', 'small print everywhere', 'all caps paragraph', 'a small gray line under the title'],
   },
   {
-    id: 'H3', category: 'H', level: 'should', title: 'Proximity',
+    id: 'H3', category: 'H', level: 'should', title: 'Proximity and rhythm',
     asserts: [
       ['Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups', 'tool'],
       'The heavier the block above a new group (a card, a code block, a table), the more space before it',
@@ -315,8 +294,11 @@ export const RULES = [
       'Wrap a heading and its content in one container',
       'Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page',
       'Choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check/spacing.mjs)',
+      'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section',
+      'The gap below a heading is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it)',
+      'A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page',
     ],
-    dont: 'Do not space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing',
+    dont: 'Do not space everything evenly, put one big gap (48 or more) between all the blocks of a page, or put a heading as close to the block above as to its own text',
     why: 'Distance is how people read grouping before they read a word',
     source: 'Design critique: visual hierarchy', check: 'tool', tool: 'tools/check/spacing.mjs',
     signals: ['same gap everywhere', 'cram everything together', 'no whitespace', 'a heading in a flat list of blocks'],
@@ -334,27 +316,13 @@ export const RULES = [
   {
     id: 'H5', category: 'H', level: 'must', title: 'Primary text for the main text',
     do: 'Set the main text, the paragraphs, lists and descriptions a person has to read, in text-and-icon-primary. Use text-and-icon-secondary only for supporting text: captions, hints, metadata, timestamps, the helper line under a title',
-    dont: 'Do not set a paragraph, a list or any main text in Secondary to make it quieter, and do not use Disabled for anything but disabled controls',
+    dont: 'Do not set main text in Secondary to make it quieter, or use Disabled for anything but disabled controls',
     why: 'Secondary has less contrast: a page set in it is harder to read, and when everything is quiet nothing leads',
     source: 'baseui Typography; WCAG 1.4.3', check: 'auto',
     signals: ['make the text gray', 'softer text color', 'secondary color for the body text', 'muted paragraphs', 'light gray description'],
   },
 
   // ---------------------------------------------------------------- Design system
-  {
-    id: 'H6', category: 'H', level: 'should', title: 'Rhythm of the page, and what pulls close',
-    asserts: [
-      'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section',
-      'A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it)',
-      'The gap below a heading is smaller than the gap above it',
-      'A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page',
-      'Set these gaps with `Stack relation` and `Group`, or by putting the blocks in one container',
-    ],
-    dont: 'Do not put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to',
-    why: 'One gap for everything makes related things drift apart; the page then needs manual corrections block by block',
-    source: 'Design critique: spacing and rhythm; baseui Layout', check: 'tool', tool: 'tools/check/spacing.mjs',
-    signals: ['bring it closer', 'closer to the title', 'less space between them', 'move it up'],
-  },
   {
     id: 'H7', category: 'H', level: 'should', title: 'Align by the content, let the container reach out',
     asserts: [
@@ -365,7 +333,7 @@ export const RULES = [
       'The Navbar is pinned to the top and stays in view while the screen scrolls',
       'The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)',
     ],
-    dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar',
+    dont: 'Do not align the edge of a container instead of its content, or render a Navbar or a BottomBar inside a padded container',
     why: 'Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked',
     source: 'Design critique: alignment; baseui Layout', check: 'tool', tool: 'tools/check/spacing.mjs',
     signals: ['without side margins', 'to the edge of the screen', 'the cards are too far apart', 'scroll sideways'],
@@ -373,7 +341,7 @@ export const RULES = [
   {
     id: 'H8', category: 'H', level: 'should', title: 'Layout is relative, not fixed',
     do: 'Build a layout as a flow: blocks are placed by the gap of their container (Stack, Group, relation), and their sizes come from their content or from their neighbours (fill the row, keep an aspect ratio). Put blocks that move together in one container, so when one of them grows, moves or goes away, everything after it follows. When a block is brought closer to another, the blocks that hang on it are brought with it',
-    dont: 'Do not give a block a fixed height, an offset from the top or a margin made to match the position of a neighbour, and do not add a second gap to make up for the first: the next change will leave a hole or an overlap',
+    dont: 'Do not give a block a fixed height, an offset or a negative margin to match a neighbour, or add a second gap to make up for the first',
     why: 'A fixed number holds only for the layout it was measured on; a relation holds for every change',
     source: 'Layout: flow and constraints; baseui Layout', check: 'review',
     signals: ['it did not move with it', 'a gap is left', 'move it and the rest', 'fixed height', 'the content stayed'],
@@ -381,40 +349,45 @@ export const RULES = [
   {
     id: 'H9', category: 'H', level: 'should', title: 'Two weights: bold and regular',
     do: 'Set the text you write yourself in one of two weights: bold for what leads (a title, a heading, a price, a name) and regular for the rest. Semi-bold comes only from the components that carry it (buttons, tabs, labels, list titles), or when the person asks for it in so many words. When a component brings its own weight, leave it',
-    dont: 'Do not set semi-bold (500 or 600) on your own text, and do not add a third weight to make a line "a little" stronger or quieter: change its size or its color role instead',
+    dont: 'Do not set semi-bold (500 or 600) yourself: change the size or the color role instead',
     why: 'Two weights make the hierarchy readable at a glance; a third one blurs the line between a heading and a label and has to be told apart by eye',
     source: 'Design critique: type hierarchy; baseui Typography', check: 'review',
     signals: ['make it semibold', 'a bit bolder', 'slightly heavier', 'medium weight', 'not so bold'],
   },
   {
     id: 'D1', category: 'D', level: 'must', title: 'Tokens, not values',
-    do: 'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))',
-    dont: 'Do not write hex colors, arbitrary pixel gaps, custom fonts or one-off shadows',
+    asserts: [
+      'Take colors, type, spacing, radius, shadow and motion from the tokens (var(--bui-…))',
+      ['Spacing is counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px)', 'tool'],
+    ],
+    dont: 'Do not write hex colors, custom fonts, one-off shadows, or gaps off the scale (5px, 7px, 15px, 18px)',
     why: 'Tokens carry the themes, the dark mode and the contrast; a literal value breaks them',
-    source: 'Design system: token coverage', check: 'review',
+    source: 'Design system: token coverage', check: 'tool', tool: 'tools/check/spacing.mjs',
     signals: ['use this exact hex', 'custom font', 'my own colors', 'make the shadow bigger than the scale'],
   },
   {
     id: 'D2', category: 'D', level: 'must', title: 'Components, not lookalikes',
-    do: 'Use the system component when there is one: Button, Text Input, Select Input, Switch, Dialog, Tabs, Table. Use one pattern for one job everywhere in the product, and one word for one thing',
-    dont: 'Do not restyle a div into a button, write a second version of a component that exists, style two buttons that do the same differently, or call it "Delete" here and "Remove" there',
+    asserts: [
+      'Use the system component when there is one: Button, Text Input, Select Input, Switch, Dialog, Tabs, Table',
+      'What can be pressed is a component of the system (`Button`, `Link`, `ClickableCard`, `Token`): it carries the hover, pressed, focus and disabled states. A class of a page that sets `cursor: pointer` has a `:hover` and a `:focus-visible` style of its own',
+      'Use one pattern for one job everywhere in the product, and one word for one thing',
+    ],
+    dont: 'Do not write a second version of a component that exists, give plain text the look of a button, style two buttons that do the same differently, or call it "Delete" here and "Remove" there',
     why: 'The system keeps behavior, states and accessibility together',
+    verify: 'A control drawn by hand is found by the lint (`native-control`), and so is a class with `cursor: pointer` that does not answer to `:hover` and `:focus-visible` (`no-states`)',
     source: 'Design system: components', check: 'review',
     signals: ['build a custom dropdown', 'my own button style', 'recreate the component', 'make this one different', 'each screen its own style'],
   },
   {
-    id: 'D3', category: 'D', level: 'must', title: 'The spacing scale',
-    do: 'Use the spacing tokens, counted in gaps of 4px: 0.5, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20 (2px to 80px)',
-    dont: 'Do not use 5px, 7px, 15px or 18px gaps',
-    why: 'A scale makes rhythm; off-scale values make noise',
-    source: 'Design system: spacing', check: 'tool', tool: 'tools/check/spacing.mjs',
-    signals: ['add 15px padding', 'odd margins', 'pixel-nudge'],
-  },
-  {
-    id: 'D4', category: 'D', level: 'should', title: 'Concentric corners',
-    do: 'Make an inner radius the outer radius minus the gap between them (tools/check/radii.mjs). When the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)',
-    dont: 'Do not put a large radius inside a small one, or mix sharp and round on one surface',
+    id: 'D4', category: 'D', level: 'should', title: 'Corners: concentric, and by the size of the object',
+    asserts: [
+      ['An inner radius is the outer radius minus the gap between them (tools/check/radii.mjs); when the result is not on the radius scale, take the custom radius (10, 14, 20 or 28)', 'tool'],
+      'A surface takes its corner from its size: a `Card` does it by itself (`radius="fit"`, the default: an even number from 12 to 32px), and what stands inside takes `var(--bui-card-radius)` minus the padding',
+      'For a surface that is not a card, take the named step whose size is near: a bigger surface, a bigger step',
+    ],
+    dont: 'Do not put a large radius inside a small one, mix sharp and round on one surface, or give a `Card` a `radius` of its own',
     why: 'Mismatched corners look unfinished',
+    verify: 'No `Card` has a `radius` other than `fit` (the lint: `fixed-radius`). Of two surfaces on a screen, the bigger one has the bigger corner or the same',
     source: 'baseui Radius', check: 'tool', tool: 'tools/check/radii.mjs',
     signals: ['same radius for everything', 'round the inner box more'],
   },
@@ -444,7 +417,7 @@ export const RULES = [
       'Show dense data as rows (`Table`, `List`) edge to edge',
       ['A card does not stand in a card', 'audit'],
     ],
-    dont: 'Do not put a card in a card (group the inner things with spacing or rows), wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)',
+    dont: 'Do not wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)',
     why: 'A border around everything flattens the hierarchy; whitespace and type group better',
     verify: 'Ask of each card: could I reorder or remove this on its own? The audit finds a card that stands in a card',
     source: 'Design critique: visual hierarchy; Astryx guidelines (adapted)', check: 'partial',
@@ -477,7 +450,7 @@ export const RULES = [
   {
     id: 'D12', category: 'D', level: 'must', title: 'Stay inside the container',
     do: 'Keep every filled element (a highlighted row, a field, a bar, an image) inside the box of the container that holds it, with the container padding around it. Where a list sits in a card, the row highlight starts at the padding, not past it',
-    dont: 'Do not let a row, a highlight or a child stick out of its card, panel or dialog, or overlap its rounded corners, with a negative margin or a width that ignores the padding',
+    dont: 'Do not let a row, a highlight or a child stick out of its container or over its rounded corners',
     why: 'A fill that crosses the edge of its container looks broken and cuts through the corner radius; the container padding is what keeps the rounded shapes concentric',
     source: 'baseui Layout and Radius', check: 'auto',
     signals: ['make the list wider than the card', 'negative margin on the rows', 'full bleed inside the card', 'the highlight reaches the edge'],
@@ -507,7 +480,7 @@ export const RULES = [
       'Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves',
       'Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16',
     ],
-    dont: 'Do not put a default-size button next to a taller or shorter input, set the button text in another size than the field text, or mix a 24px icon with a 20px one in a row',
+    dont: 'Do not mix heights, text sizes or icon sizes in one row',
     why: 'Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake',
     source: 'baseui ControlRow, Button and Text Input', check: 'auto', tools: ['tools/check/sizes.mjs'],
     signals: ['a button next to the field', 'an Apply button beside the input', 'a search button', 'a field with a submit button in the same row', 'the icons are different sizes', 'not the same height'],
@@ -525,7 +498,7 @@ export const RULES = [
   {
     id: 'D18', category: 'D', level: 'must', title: 'One gap between the fields of a form',
     do: 'Lay the fields of a form out with `Form`, `FormRow` and `FormSection`: the fields stand at one gap, down and across, a field alone takes a row, fields that belong together share a `FormRow`, and a titled group is a `FormSection`',
-    dont: 'Do not space the fields of one form with different gaps (a 12 here, a 20 there), do not make the distance between columns differ from the distance between rows, and do not put margins on fields',
+    dont: 'Do not space the fields of one form with different gaps, or with margins on the fields',
     why: 'Uneven distances between inputs read as a mistake and make a form harder to scan; one gap in both directions makes the rows and the columns look like one grid',
     source: 'baseui Form', check: 'auto',
     signals: ['a form', 'checkout form', 'sign up form', 'address fields', 'inputs side by side', 'two columns of fields', 'card number and CVC'],
@@ -540,15 +513,6 @@ export const RULES = [
     signals: ['the list is not aligned with the title', 'the highlight is cut', 'the hover is cut off at the edge', 'the active row sticks out', 'the text of the list is indented', 'a list in a scrolling box'],
   },
 
-  {
-    id: 'D21', category: 'D', level: 'should', title: 'A corner follows the size of the object',
-    do: 'Let a surface take its corner from its size. A `Card` does it by itself (`radius="fit"`, the default: a curve of the smaller side, an even number from 12 to 32px), and what stands inside takes `var(--bui-card-radius)` minus the padding (D4). For a surface that is not a card, take the named step whose size is near: a bigger surface, a bigger step',
-    dont: 'Do not give a `Card` a `radius` of its own, or every background of a kind one fixed radius whatever its size: leave the prop out',
-    why: 'A corner is judged against the size of the shape: a radius that is right on a 100px card looks sharp on a page-wide one and swollen on a small one',
-    verify: 'No `Card` has a `radius` other than `fit` (the lint: `fixed-radius`). Of two surfaces on a screen, the bigger one has the bigger corner or the same',
-    source: 'baseui Card, src/fit-radius.js', check: 'review',
-    signals: ['the cards are not round enough', 'round the backgrounds more', 'the corners do not fit the size', 'the radius of the cards in the listing'],
-  },
 
   // ---------------------------------------------------------------- Copy
   {
@@ -587,7 +551,7 @@ export const RULES = [
   {
     id: 'C6', category: 'C', level: 'should', title: 'No period after the last sentence',
     do: 'Write the last sentence of any piece of text without a period: a caption, a hint, a description, a list item, a tooltip, a toast, a paragraph. Periods stay between sentences inside the text, and a question mark, an exclamation mark or an ellipsis stays where it is. A text written by a person (a review, a comment) is shown as it is: mark it `data-user-content`',
-    dont: 'Do not end a label, a caption, a list item, a button, a tooltip or a paragraph with a period',
+    dont: 'Do not end a label, a caption or a paragraph with a period',
     why: 'A period at the end of a single line is noise, and it makes short interface text read like a document',
     source: 'baseui Typography; UX writing: concise', check: 'auto',
     signals: ['end every sentence with a period', 'full stops everywhere', 'formal punctuation in labels', 'a period after each list item'],
@@ -596,8 +560,11 @@ export const RULES = [
   // ---------------------------------------------------------------- Motion and responsiveness
   {
     id: 'M2', category: 'M', level: 'must', title: 'Fits the screen',
-    do: 'Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the Tailwind breakpoints (mobile and sheets below md, 768px)',
-    dont: 'Do not design only for a desktop width, or let content run off the screen',
+    asserts: [
+      ['Make it work from 360px wide with no horizontal scroll, using the Layout tokens and the breakpoints (mobile and sheets below md, 768px)', 'audit'],
+      ['Let it survive 200% zoom: text reflows, nothing is cut off, and the viewport does not lock the scale', 'audit'],
+    ],
+    dont: 'Do not design only for a desktop width, lock the zoom (user-scalable=no), or set fixed pixel heights on text containers',
     why: 'Most visits start on a phone',
     source: 'baseui Layout', check: 'auto',
     signals: ['desktop only', 'fixed 1440px width', 'horizontal scroll'],
@@ -614,7 +581,7 @@ export const RULES = [
       'Nothing moves without end but a sign of loading (`Spinner`, `Skeleton`)',
       'Nothing flashes more than three times a second',
     ],
-    dont: 'Do not write a time by hand (`200ms`), loop an animation that is not a sign of loading (`infinite` is for `Spinner` and `Skeleton`), put a delay on a hover or a press, flash more than three times a second, or make a person wait for an animation to end before they can act',
+    dont: 'Do not make a person wait for an animation to end before they can act',
     why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures',
     verify: 'No `transition` or `animation` has a time that is not a token, an `infinite` outside of loading, or a delay (the lint: `raw-motion`, `endless-motion`, `delayed-feedback`). Press twice quickly: the second press works',
     source: 'Astryx motion guidelines (adapted); WCAG 2.3.1, 2.3.3', check: 'review',
@@ -641,6 +608,12 @@ for (const r of /** @type {any[]} */ (RULES)) {
 }
 
 export const RETIRED = {
+  A11: 'Merged into U16 (the error of a field is shown and described by the field: U16.2)',
+  A13: 'Merged into M2 (the narrowest width and the zoom are one rule: M2.2)',
+  U2: 'Merged into D2 (what can be pressed is a component of the system: D2.2)',
+  H6: 'Merged into H3 (proximity and the rhythm of a page are one rule)',
+  D21: 'Merged into D4 (a corner is concentric and follows the size of the object: D4.2)',
+  D3: 'Merged into D1 (the spacing scale is a token like the others: D1.2)',
   D5: 'Merged into D2 (one pattern for one job, one word for one thing)',
   C4: 'Merged into U5 (a confirmation names the action and the object)',
   M1: 'Merged into M3 (motion tokens, reduced motion, no flashing)',
@@ -657,7 +630,7 @@ export const PRINCIPLES = [
   { id: 'P1', title: 'The fewest steps to the result', text: 'A person came for a result. Every step, field and confirmation between them and it has to earn its place: ask what breaks if it is not there', through: ['U3', 'U5', 'U11', 'U18'] },
   { id: 'P2', title: 'One thing leads', text: 'A screen has one start: one title, one main action, one thing set largest. What does not lead is quieter by a step of size, weight or color, not by a little', through: ['H1', 'U1', 'H9'] },
   { id: 'P3', title: 'Color is scarce', text: 'Most of a screen is neutral. Color is spent where it means something: the main action, the current place, a status. A color that means nothing takes the meaning from the ones that do', through: ['D7', 'A8', 'D9'] },
-  { id: 'P4', title: 'The system draws it', text: 'What the system has, the system draws: a page is made of its components and tokens, and says what it needs with a prop. A thing drawn beside the system has to be kept right by hand, for ever', through: ['D1', 'D2', 'U2', 'D21'] },
+  { id: 'P4', title: 'The system draws it', text: 'What the system has, the system draws: a page is made of its components and tokens, and says what it needs with a prop. A thing drawn beside the system has to be kept right by hand, for ever', through: ['D1', 'D2', 'D4'] },
 ];
 
 export const RULES_BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]));
@@ -750,7 +723,7 @@ export const AGENT_DEFAULTS = [
   {
     id: 'spacing',
     brief: 'A gap says how closely blocks belong: `Stack relation` (pair 0, tight 8, related 16, group 24, section 40), not a number',
-    rules: ['H3', 'H6', 'H7', 'D3'],
+    rules: ['H3', 'H7', 'D1'],
     title: 'Spacing',
     text: [
       'Choose a gap by how closely the blocks belong together, not by one number for the page. Inside an element 4 to 8, a heading to its content 8 to 16 (farther than the blocks under it are from each other: the gaps get smaller with every level inside), related blocks 16, groups 24, sections 40. Use `Stack relation` and `Group` instead of a number',
@@ -829,12 +802,12 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'product-screens',
-    brief: 'No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has loading, empty and error',
+    brief: 'No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has empty and error',
     rules: ['U4'],
     title: 'Product screens',
     text: [
       'A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page',
-      'A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `loading`, `empty` and `error`; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: \'Send\' }`, `{ see: \'Message sent\' }`), and `play()` runs it in a test',
+      'A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `empty` and `error`, and `loading` when its data is on its way; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: \'Send\' }`, `{ see: \'Message sent\' }`), and `play()` runs it in a test',
     ],
   },
   {

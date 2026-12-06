@@ -37,11 +37,11 @@ describe('the states and scenarios of the templates', () => {
 
 describe('the contract', () => {
   test('a page that shows data has the states of the data', () => {
-    expect(scenarioProblems({ data: true, states: { loading: {} } })).toEqual(DATA_STATES.slice(1).map((s) => `shows data and has no state \`${s}\` (U4)`));
+    expect(scenarioProblems({ data: true, states: { empty: {} } })).toEqual(['shows data and has no state `error` (U4)']);
   });
   test('a scenario starts from a state the page has, is made of known steps and ends with what a person sees', () => {
     const problems = scenarioProblems({ scenarios: [{ id: 'a', title: 'A', state: 'gone', steps: [{ press: 'x' }, { click: 'Save' }] }] });
-    expect(problems.length).toBe(4);
+    expect(problems.length).toBe(3);
     expect(scenarioProblems({ scenarios: [{ id: 'a', title: 'A', budget: 1, steps: [{ click: 'Next' }, { click: 'Save' }, { see: 'Saved' }] }] })).toEqual(['the scenario `a` takes 2 actions and its budget is 1: take a step out or raise the budget in the open (U3)']);
   });
   test('a step that does not work says which and why, in words', async () => {

@@ -2,11 +2,12 @@
 //
 //   states     { id: props }: a state is the page with other props (`empty: { people: [] }`), like the args of a story. It is opened from outside the page
 //              (the frame of a template takes `?state=<id>`, a test renders it), so the page itself has no switch of states (the default "Product screens").
-//              `loading`, `empty` and `error` are the states of the data (rule U4): a page that shows data (`data: true`) has all three.
+//              `empty` and `error` are the states of the data (rule U4): a page that shows data (`data: true`) has both; `loading` is for a page
+//              whose data is on its way (a page of local data has none).
 //   scenarios  [{ id, title, state?, steps }]: a job a person does on the page, from a state to a result that can be seen. The steps are data, not code,
 //              so one scenario is played in a test (jsdom), in a browser and read by a person or an agent as the description of what the page must do.
-//              `budget` is how many things a person may have to do in it (the steps that type or press), rule U3: a step that is added later has to
-//              raise the number, in the open, and a scenario that needs fewer lowers it.
+//              `budget`, when a scenario has one, is how many things a person may have to do in it (the steps that type or press), rule U3:
+//              a step that is added later has to raise the number, in the open. For a flow whose length matters (a checkout, a sign-up).
 //
 // A step is one of: { type: 'text', into: 'the label of a field' } · { click: 'the name of a button, a link, a tab or an option' } ·
 // { see: 'a text that is on the page now' } · { gone: 'a text that is not on the page any more' }
@@ -14,7 +15,7 @@
 // No dependency: play() uses the DOM only.
 
 /** The states of the data a page that shows data has (rule U4); the filled one is the page with no state. */
-export const DATA_STATES = ['loading', 'empty', 'error'];
+export const DATA_STATES = ['empty', 'error'];
 export const STEP_KINDS = ['type', 'click', 'see', 'gone'];
 
 /** The states and scenarios of a page, made whole: `{ data, states: [{ id, props }], scenarios: [{ id, title, state, steps }] }`. */
@@ -47,8 +48,7 @@ export function scenarioProblems(meta = {}) {
     if (!s.steps?.length) out.push(`the scenario \`${s.id}\` has no steps`);
     for (const step of s.steps || []) if (STEP_KINDS.filter((k) => k in step).length !== 1) out.push(`the scenario \`${s.id}\` has a step that is not one of ${STEP_KINDS.join(', ')}: ${JSON.stringify(step)}`);
     const acts = actionsOf(s.steps);
-    if (!Number.isInteger(s.budget)) out.push(`the scenario \`${s.id}\` does not say how many actions it may take: \`budget: ${acts}\` is what it takes now (U3)`);
-    else if (acts > s.budget) out.push(`the scenario \`${s.id}\` takes ${acts} actions and its budget is ${s.budget}: take a step out or raise the budget in the open (U3)`);
+    if (Number.isInteger(s.budget) && acts > s.budget) out.push(`the scenario \`${s.id}\` takes ${acts} actions and its budget is ${s.budget}: take a step out or raise the budget in the open (U3)`);
     const last = s.steps?.[s.steps.length - 1];
     if (last && !('see' in last) && !('gone' in last)) out.push(`the scenario \`${s.id}\` does not end with what a person sees (\`see\` or \`gone\`)`);
   }
