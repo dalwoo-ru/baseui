@@ -1608,10 +1608,10 @@
 .bui-progress { --bui-progress-color: var(--bui-background-brand); }
 /* A bar has no width of its own: beside a text in a row it would collapse to nothing, so it takes the room there is and never less than a visible stub */
 .bui-progress { width: 100%; min-width: var(--bui-spacing-16); box-sizing: border-box; }
-.bui-progress[data-color="accent"] { --bui-progress-color: var(--bui-background-accent); }
-.bui-progress[data-color="success"] { --bui-progress-color: var(--bui-extensions-background-success); }
-.bui-progress[data-color="warning"] { --bui-progress-color: var(--bui-extensions-background-warning); }
-.bui-progress[data-color="error"] { --bui-progress-color: var(--bui-extensions-background-critical); }
+.bui-progress[data-status="accent"] { --bui-progress-color: var(--bui-background-accent); }
+.bui-progress[data-status="success"] { --bui-progress-color: var(--bui-extensions-background-success); }
+.bui-progress[data-status="warning"] { --bui-progress-color: var(--bui-extensions-background-warning); }
+.bui-progress[data-status="error"] { --bui-progress-color: var(--bui-extensions-background-critical); }
 /* sections: equal parts with a gap, each its own small track */
 .bui-progress__section .bui-progress__fill { display: block; }
 .bui-progress__track--sections { display: flex; gap: var(--bui-spacing-1); overflow: visible; background: none; }

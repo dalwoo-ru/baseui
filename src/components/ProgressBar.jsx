@@ -2,11 +2,11 @@ import { cx } from '../react.js';
 import { describe } from '../doc.js';
 import { formatNumber, FORMAT_DOC, LOCALE_DOC } from '../number-format.js';
 
-// The fill says what the bar is: the brand or the accent for plain progress, a status color only when the progress has that status (rule D7)
-export const PROGRESS_COLORS = ['brand', 'accent', 'success', 'warning', 'error'];
+// The state of the progress, the same values as the `status` of a Status: `neutral` is plain progress in the brand color, a status color is for progress that has that status (rule D7)
+export const PROGRESS_STATUSES = ['neutral', 'accent', 'success', 'warning', 'error'];
 export const MAX_SECTIONS = 8;
 
-export function ProgressBar({ value, min = 0, max = 100, format, locale, getAriaValueText, size = 'md', color = 'brand', sections = 1, label, showValue = false, className, ...rest }) {
+export function ProgressBar({ value, min = 0, max = 100, format, locale, getAriaValueText, size = 'md', status = 'neutral', sections = 1, label, showValue = false, className, ...rest }) {
   // no value (or null) is an indeterminate bar: something is going on, and how much is not known
   const determinate = typeof value === 'number';
   const pct = determinate ? Math.min(100, Math.max(0, ((value - min) / (max - min || 1)) * 100)) : undefined;
@@ -17,7 +17,7 @@ export function ProgressBar({ value, min = 0, max = 100, format, locale, getAria
   // section i covers [i, i + 1) of count: its fill is the part of the value inside that slice
   const fillOf = (i) => Math.min(100, Math.max(0, (pct * count) - i * 100));
   return (
-    <div data-slot="progress" data-size={size} data-color={color} className={cx('bui-progress', `bui-progress--${size}`, className)} {...rest}>
+    <div data-slot="progress" data-size={size} data-status={status} className={cx('bui-progress', `bui-progress--${size}`, className)} {...rest}>
       {(label || (showValue && determinate)) && (
         <div data-slot="progress-head" className="bui-progress__head">
           <span>{label}</span>
@@ -58,10 +58,10 @@ describe(ProgressBar, 'A linear progress indicator', {
   locale: LOCALE_DOC,
   getAriaValueText: ['(formatted: string, value: number) => string', null, 'What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format`'],
   size: ["'sm' | 'md'", "'md'", 'Bar thickness'],
-  color: [
-    "'brand' | 'accent' | 'success' | 'warning' | 'error'",
-    "'brand'",
-    'Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)',
+  status: [
+    "'neutral' | 'accent' | 'success' | 'warning' | 'error'",
+    "'neutral'",
+    'The state of the progress; it sets the color of the fill: `neutral` (the brand color) or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)',
   ],
   sections: ['1 | 2 | 3 | 4 | 5 | 6 | 7 | 8', '1', 'Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split'],
   label: ['ReactNode', null, 'Label above the bar'],

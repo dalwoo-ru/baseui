@@ -254,10 +254,10 @@ describe('ProgressBar', () => {
     const { container } = render(<ProgressBar value={10} sections={20} />);
     expect(container.querySelectorAll('.bui-progress__section')).toHaveLength(8);
   });
-  test('color is a data attribute; the bar stays one progressbar', () => {
-    render(<ProgressBar value={40} color="success" sections={2} label="Upload" />);
+  test('the status is a data attribute; the bar stays one progressbar', () => {
+    render(<ProgressBar value={40} status="success" sections={2} label="Upload" />);
     expect(screen.getByRole('progressbar', { name: 'Upload' })).toHaveAttribute('aria-valuenow', '40');
-    expect(document.querySelector('.bui-progress')).toHaveAttribute('data-color', 'success');
+    expect(document.querySelector('.bui-progress')).toHaveAttribute('data-status', 'success');
   });
 });
 

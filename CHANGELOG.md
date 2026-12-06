@@ -1,5 +1,9 @@
 # Changelog
 
+## Progress Bar: `color` is `status` (shared; this changes baseui)
+
+After the color names were removed, the `color` of a Progress Bar held the same values as the `status` of other components: one idea under two names. The prop is `status`: `neutral` (plain progress in the brand color, the default; it was `brand`), `accent`, `success`, `warning`, `error`. `PROGRESS_COLORS` is `PROGRESS_STATUSES`, the attribute on the bar is `data-status`. `color` is not taken any more: the type check says so. The three pages of the projects that set it are moved.
+
 ## Progress Bar: the color names that were statuses are removed (shared; this changes baseui)
 
 `ProgressBar color` was also `blue`, `blue-light`, `green`, `green-light`, `orange`, `pink` and `red`. Each was another name of a color the prop already had: `blue` was the accent, `green` success, `orange` a warning, `red` and `pink` an error, the two light ones their tints. A status color could be taken as decoration under a neutral name. The prop is `brand`, `accent`, `success`, `warning` or `error`, and a status color is for progress that has that status. No page of the repository used the removed names; one that is left is an error of the type check. The page of the component and its docs show the five.

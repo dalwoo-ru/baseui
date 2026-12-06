@@ -7,7 +7,7 @@ A linear progress indicator
 **Do**
 
 - Use a determinate bar when the amount of work is known, and an indeterminate one when it is not
-- Choose the color for the context: brand or accent for progress, success for done, warning or error for trouble
+- Set `status` by what the progress is: `neutral` or `accent` for plain progress, `success` for done, `warning` or `error` for trouble
 - Use `sections` for a process with named steps, like a password strength or a step 2 of 4
 - Give it a label
 
@@ -28,14 +28,14 @@ A linear progress indicator
 | `locale` | `Intl.LocalesArgument` | `the locale of the browser` | The locale of the number format |
 | `getAriaValueText` | `(formatted: string, value: number) => string` | — | What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format` |
 | `size` | `'sm' \| 'md'` | `'md'` | Bar thickness |
-| `color` | `'brand' \| 'accent' \| 'success' \| 'warning' \| 'error'` | `'brand'` | Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed) |
+| `status` | `'neutral' \| 'accent' \| 'success' \| 'warning' \| 'error'` | `'neutral'` | The state of the progress; it sets the color of the fill: `neutral` (the brand color) or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed) |
 | `sections` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8` | `1` | Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split |
 | `label` | `ReactNode` | — | Label above the bar |
 | `showValue` | `boolean` | `false` | Show the value: the percent of the way, or the number as `format` writes it |
 
 ## Examples
 
-- Colors
+- Statuses
 - Format
 - Indeterminate
 - Sections

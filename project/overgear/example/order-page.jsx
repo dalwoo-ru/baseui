@@ -68,7 +68,7 @@ const STEP_ICON = { placed: 'ReceiptCheck', addDeliveryDetails: 'Edit03', search
 function Tracker({ order, now }) {
   const line = stepLooks(order, now);
   if (!line) return null;
-  if (line.kind === 'bar') return <ProgressBar size="sm" color={line.tone} value={100} aria-label="Order progress" data-test-id="order-steps" />;
+  if (line.kind === 'bar') return <ProgressBar size="sm" status={line.tone} value={100} aria-label="Order progress" data-test-id="order-steps" />;
   const { steps, current } = line;
   return (
     <ol className="og-track" aria-label="Order progress" data-test-id="order-steps">

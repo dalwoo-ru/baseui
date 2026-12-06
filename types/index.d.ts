@@ -2969,7 +2969,7 @@ export interface ProductListingProps extends Omit<ComponentProps<'div'>, "items"
 /** A listing of products: the cards take the whole width of a row and the listing always shows whole rows. After the first rows come a "Show more" button (the default), an endless scroll or pagination, by setting */
 export function ProductListing(props: ProductListingProps): ReactElement | null;
 
-export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | "min" | "max" | "format" | "locale" | "getAriaValueText" | "size" | "color" | "sections" | "label" | "showValue" | "children"> {
+export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | "min" | "max" | "format" | "locale" | "getAriaValueText" | "size" | "status" | "sections" | "label" | "showValue" | "children"> {
   /**
    * Progress from `min` to `max` (0 to 100 by default); without it, or with null, the bar is indeterminate: something is going on, and how much is not known
    */
@@ -3003,10 +3003,10 @@ export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | 
    */
   size?: 'sm' | 'md';
   /**
-   * Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)
-   * @default 'brand'
+   * The state of the progress; it sets the color of the fill: `neutral` (the brand color) or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)
+   * @default 'neutral'
    */
-  color?: 'brand' | 'accent' | 'success' | 'warning' | 'error';
+  status?: 'neutral' | 'accent' | 'success' | 'warning' | 'error';
   /**
    * Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split
    * @default 1
