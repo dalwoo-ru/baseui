@@ -1612,13 +1612,6 @@
 .bui-progress[data-color="success"] { --bui-progress-color: var(--bui-extensions-background-success); }
 .bui-progress[data-color="warning"] { --bui-progress-color: var(--bui-extensions-background-warning); }
 .bui-progress[data-color="error"] { --bui-progress-color: var(--bui-extensions-background-critical); }
-.bui-progress[data-color="blue"] { --bui-progress-color: var(--bui-background-accent); }
-.bui-progress[data-color="blue-light"] { --bui-progress-color: var(--bui-extensions-background-light-accent); }
-.bui-progress[data-color="green"] { --bui-progress-color: var(--bui-extensions-background-success); }
-.bui-progress[data-color="green-light"] { --bui-progress-color: var(--bui-extensions-background-light-success); }
-.bui-progress[data-color="orange"] { --bui-progress-color: var(--bui-extensions-background-warning); }
-.bui-progress[data-color="pink"] { --bui-progress-color: var(--bui-extensions-background-light-critical); }
-.bui-progress[data-color="red"] { --bui-progress-color: var(--bui-extensions-background-critical); }
 /* sections: equal parts with a gap, each its own small track */
 .bui-progress__section .bui-progress__fill { display: block; }
 .bui-progress__track--sections { display: flex; gap: var(--bui-spacing-1); overflow: visible; background: none; }

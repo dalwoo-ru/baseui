@@ -2,7 +2,8 @@ import { cx } from '../react.js';
 import { describe } from '../doc.js';
 import { formatNumber, FORMAT_DOC, LOCALE_DOC } from '../number-format.js';
 
-export const PROGRESS_COLORS = ['brand', 'accent', 'success', 'warning', 'error', 'blue', 'blue-light', 'green', 'green-light', 'orange', 'pink', 'red'];
+// The fill says what the bar is: the brand or the accent for plain progress, a status color only when the progress has that status (rule D7)
+export const PROGRESS_COLORS = ['brand', 'accent', 'success', 'warning', 'error'];
 export const MAX_SECTIONS = 8;
 
 export function ProgressBar({ value, min = 0, max = 100, format, locale, getAriaValueText, size = 'md', color = 'brand', sections = 1, label, showValue = false, className, ...rest }) {
@@ -58,9 +59,9 @@ describe(ProgressBar, 'A linear progress indicator', {
   getAriaValueText: ['(formatted: string, value: number) => string', null, 'What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format`'],
   size: ["'sm' | 'md'", "'md'", 'Bar thickness'],
   color: [
-    "'brand' | 'accent' | 'success' | 'warning' | 'error' | 'blue' | 'blue-light' | 'green' | 'green-light' | 'orange' | 'pink' | 'red'",
+    "'brand' | 'accent' | 'success' | 'warning' | 'error'",
     "'brand'",
-    'Color of the fill, a color of the design system: the brand and accent backgrounds, the status colors or an accent color',
+    'Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)',
   ],
   sections: ['1 | 2 | 3 | 4 | 5 | 6 | 7 | 8', '1', 'Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split'],
   label: ['ReactNode', null, 'Label above the bar'],

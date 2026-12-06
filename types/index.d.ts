@@ -3003,10 +3003,10 @@ export interface ProgressBarProps extends Omit<ComponentProps<'div'>, "value" | 
    */
   size?: 'sm' | 'md';
   /**
-   * Color of the fill, a color of the design system: the brand and accent backgrounds, the status colors or an accent color
+   * Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed)
    * @default 'brand'
    */
-  color?: 'brand' | 'accent' | 'success' | 'warning' | 'error' | 'blue' | 'blue-light' | 'green' | 'green-light' | 'orange' | 'pink' | 'red';
+  color?: 'brand' | 'accent' | 'success' | 'warning' | 'error';
   /**
    * Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split
    * @default 1

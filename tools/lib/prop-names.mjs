@@ -30,7 +30,8 @@ export const UNIVERSE = {
   textSize: ['12', '14', '16', '20'],
 };
 /** Two names that share values and are two ideas. */
-export const DISTINCT = [['size', 'spacing'], ['headingLevel', 'length'], ['headingLevel', 'sections']];
+// `color` is the fill of a Progress Bar (the brand, the accent, or the color of a status the progress has); `status` is a state of a component
+export const DISTINCT = [['color', 'status'], ['badgeVariant', 'color'], ['size', 'spacing'], ['headingLevel', 'length'], ['headingLevel', 'sections']];
 
 const literals = (type) => {
   const parts = type.split('|').map((x) => x.trim());

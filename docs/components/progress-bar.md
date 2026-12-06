@@ -28,7 +28,7 @@ A linear progress indicator
 | `locale` | `Intl.LocalesArgument` | `the locale of the browser` | The locale of the number format |
 | `getAriaValueText` | `(formatted: string, value: number) => string` | — | What a screen reader says for the value ("3 of 12 files"); by default the percent, or the formatted number with `format` |
 | `size` | `'sm' \| 'md'` | `'md'` | Bar thickness |
-| `color` | `'brand' \| 'accent' \| 'success' \| 'warning' \| 'error' \| 'blue' \| 'blue-light' \| 'green' \| 'green-light' \| 'orange' \| 'pink' \| 'red'` | `'brand'` | Color of the fill, a color of the design system: the brand and accent backgrounds, the status colors or an accent color |
+| `color` | `'brand' \| 'accent' \| 'success' \| 'warning' \| 'error'` | `'brand'` | Color of the fill: `brand` or `accent` for plain progress; `success`, `warning` or `error` only when the progress has that status (a quota that is nearly full, an upload that failed) |
 | `sections` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| 7 \| 8` | `1` | Splits the bar into equal sections (1 to 8) with a gap; the value fills them one after another. Indeterminate bars are not split |
 | `label` | `ReactNode` | — | Label above the bar |
 | `showValue` | `boolean` | `false` | Show the value: the percent of the way, or the number as `format` writes it |

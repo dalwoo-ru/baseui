@@ -1,5 +1,9 @@
 # Changelog
 
+## Progress Bar: the color names that were statuses are removed (shared; this changes baseui)
+
+`ProgressBar color` was also `blue`, `blue-light`, `green`, `green-light`, `orange`, `pink` and `red`. Each was another name of a color the prop already had: `blue` was the accent, `green` success, `orange` a warning, `red` and `pink` an error, the two light ones their tints. A status color could be taken as decoration under a neutral name. The prop is `brand`, `accent`, `success`, `warning` or `error`, and a status color is for progress that has that status. No page of the repository used the removed names; one that is left is an error of the type check. The page of the component and its docs show the five.
+
 ## Card: the colored variants are removed (shared; this changes baseui)
 
 `Card variant` was also `blue`, `green`, `orange`, `pink` and `red`, and those were the light tints of the accent, of success, of a warning and of an error: the system itself offered the color of a status as a decorative background, where no check could see it (rule D7). They are removed by a decision of the person. A card is `default`, `surface`, `transparent` or `muted`; what has a status says it with `Banner`, `Status` or a `Badge`. No page of the repository used them; a value that is left is an error of the type check.
