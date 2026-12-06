@@ -259,11 +259,6 @@
 .bui-card--surface { background: var(--bui-extensions-background-surface); box-shadow: var(--bui-shadow-sm); }
 [data-theme="dark"] .bui-card--surface { box-shadow: none; }
 .bui-card--muted { background: color-mix(in srgb, var(--bui-background-secondary) 50%, var(--bui-background-primary)); }
-.bui-card--blue { background: var(--bui-extensions-background-light-accent); }
-.bui-card--green { background: var(--bui-extensions-background-light-success); }
-.bui-card--orange { background: var(--bui-extensions-background-light-warning); }
-.bui-card--pink { background: var(--bui-extensions-background-light-critical); }
-.bui-card--red { background: var(--bui-extensions-background-light-critical); }
 .bui-card__content { position: relative; z-index: 1; pointer-events: none; display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .bui-card__content a, .bui-card__content button, .bui-card__content input, .bui-card__content select, .bui-card__content textarea, .bui-card__content [role="button"] { pointer-events: auto; }
 .bui-card__hit { all: unset; position: absolute; inset: 0; z-index: 0; border-radius: inherit; cursor: pointer; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Card: the colored variants are removed (shared; this changes baseui)
+
+`Card variant` was also `blue`, `green`, `orange`, `pink` and `red`, and those were the light tints of the accent, of success, of a warning and of an error: the system itself offered the color of a status as a decorative background, where no check could see it (rule D7). They are removed by a decision of the person. A card is `default`, `surface`, `transparent` or `muted`; what has a status says it with `Banner`, `Status` or a `Badge`. No page of the repository used them; a value that is left is an error of the type check.
+
 ## Four guards from a product a model built (shared)
 
 A model built a whole product on the system; its own audit found nothing and a person found ten things. The ones a small change can prevent:

@@ -1,7 +1,7 @@
 import { Card } from '../components/Card.jsx';
 import { meta, playground, example, Row } from './_helpers.jsx';
 
-const VARIANTS = ['default', 'transparent', 'muted', 'blue', 'green', 'orange', 'pink', 'red'];
+const VARIANTS = ['default', 'surface', 'transparent', 'muted'];
 export default meta({
   title: 'Components/Card',
   component: Card,
@@ -32,7 +32,7 @@ export const Variants = example({
       ))}
     </Row>
   ),
-  source: `<Card variant="blue">Card content</Card>`,
+  source: `<Card variant="muted">Card content</Card>`,
 });
 export const Elevation = example({
   name: 'Elevation',

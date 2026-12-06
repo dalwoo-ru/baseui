@@ -823,7 +823,7 @@ export interface CardProps extends Omit<ComponentProps<'div'>, "variant" | "padd
    * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
@@ -1194,7 +1194,7 @@ export interface ClickableCardProps extends Omit<ComponentProps<'div'>, "label" 
    * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
@@ -3456,7 +3456,7 @@ export interface SelectableCardProps extends Omit<ComponentProps<'div'>, "label"
    * Background; surface is the Surface color of the theme (a shadow in the light theme, none in the dark one) for a card that holds Secondary elements: fields, avatars, a progress track
    * @default 'default'
    */
-  variant?: 'default' | 'surface' | 'transparent' | 'muted' | 'blue' | 'green' | 'orange' | 'pink' | 'red';
+  variant?: 'default' | 'surface' | 'transparent' | 'muted';
   /**
    * Inner padding in gaps (1 gap = 4px), a step of the spacing scale: 4 is 16px. `list` is for a card that holds a List: 16px above and below and 4px at the sides, because the rows reach 12px out of their box, so the icons stand 16px from the edge and the rows are 4px from it
    * @default 4
