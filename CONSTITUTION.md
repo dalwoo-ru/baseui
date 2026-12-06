@@ -728,6 +728,17 @@ The words of the system. A word means this and nothing else, in a request, in a 
 - **block**: a card or a section of a page: what a gap of the page is between
 - **column**: one of the two columns of a page (`Split`): the main one and the one beside it
 
+## Changing the system
+
+For whoever changes a rule, a check or a component of the system itself.
+
+- A rule a component can keep, it keeps (a prop, a context, a measured value): then a unit test of the component holds it and no page needs a check. When a browser check keeps catching the same drift, move the rule into the component and delete the check
+- A unit test (jsdom) for logic and for what a component decides; a source guard (the lint, a test that reads the files) for what may not come back; a browser check only for what jsdom cannot see (layout, scrolling, a flow across pages): one per contract, never one per page
+- A setting that a page shows is read from the component (`describe()`) or from the list of the theme (`site/theme.js`), never typed again
+- When a person reverses a decision that a rule or a check holds, change both in the same commit: retire the id (an id is never reused) and write the new decision
+- When the same property of the same kind of thing is changed a third time, it should be a rule, a default or a token: say so
+- What a check holds, with what to write instead, does not need a line in `AGENTS.md`: the always-read text is for what no check and no query can tell (`tests/ontology.test.js` holds its size)
+
 ## Retired ids
 
 These ids were rules and are not any more; an id is never reused.

@@ -1,5 +1,14 @@
 # Changelog
 
+## The harness, smaller (shared)
+
+What an agent reads at every request and what it has to keep in step, cut to what no check and no query can tell.
+
+- **`AGENTS.md` is 8 KB, was 21.5.** A default is one line (`brief`), because each is held by a check that says what to write instead; its full text is `npm run find -- default <id>`. The protocol of a broken rule is one paragraph (the full one is in `CONSTITUTION.md`). The notes for whoever changes the system itself (where a check belongs, when a decision changes) are a section of `CONSTITUTION.md`, "Changing the system": a page is built without them. A test holds the size under 9 KB
+- **The ladder of autonomy is gone.** `decisions.jsonl` keeps the lessons only (what the person chose otherwise, and why), and `npm run decide` prints them. The rungs `ask`, `propose`, `act`, the share of agreement and the record of every agreement are removed: they asked for a record at every choice and had moved nothing
+- **One text of the rules.** `docs/foundations/constitution.md` was a second copy of `CONSTITUTION.md` (64 KB); it is a pointer
+- **Four script aliases removed**: `verify:changed` (it is `verify`), `check:fixtures`, `check:constitution`, `check:spacing` (they are `npm run check <name>`)
+
 ## Where a weaker model stumbled: the bypasses closed, two decisions made by the system, a frame for a new project, one fact for one question (shared)
 
 Read from the reasoning of a weaker model that built a product on the system.

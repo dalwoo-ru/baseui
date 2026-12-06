@@ -696,11 +696,13 @@ export const AGENT_PROTOCOL = [
 /**
  * Defaults for an agent that generates an interface with baseui: what to reach for when nothing else is asked.
  * Printed on the Foundations pages they belong to, in CONSTITUTION.md and in AGENTS.md.
+ * `brief` is the one line of a default that AGENTS.md carries (the part an agent keeps in mind); the full text is read on demand (`npm run find -- default <id>`).
  * `rules` are the ids of the rules a default serves; a test keeps them real, so a default cannot outlive its rule.
  */
 export const AGENT_DEFAULTS = [
   {
     id: 'punctuation',
+    brief: 'No period after the last sentence of a text',
     rules: ['C6'],
     title: 'Final period',
     text: [
@@ -709,6 +711,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'typography',
+    brief: 'Main text is text-and-icon-primary; secondary is for captions, hints and metadata only',
     rules: ['H5'],
     title: 'Text color',
     text: [
@@ -718,6 +721,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'weight',
+    brief: 'Bold for what leads, regular for the rest; never set semi-bold yourself',
     rules: ['H9'],
     title: 'Font weight',
     text: [
@@ -726,6 +730,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'radius',
+    brief: 'Only the named radius scale; a custom radius only for concentric corners',
     rules: ['D4'],
     title: 'Radius',
     text: [
@@ -735,6 +740,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'layout',
+    brief: 'Place blocks by the gap of their container (`Stack`, `Group`), never by offsets or negative margins',
     rules: ['H8'],
     title: 'Relative layout',
     text: [
@@ -743,6 +749,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'spacing',
+    brief: 'A gap says how closely blocks belong: `Stack relation` (pair 0, tight 8, related 16, group 24, section 40), not a number',
     rules: ['H3', 'H6', 'H7', 'D3'],
     title: 'Spacing',
     text: [
@@ -754,6 +761,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'buttons',
+    brief: 'The buttons of one decision go in a `ButtonGroup`, with one primary',
     rules: ['U1'],
     title: 'Button groups',
     text: [
@@ -762,6 +770,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'forms',
+    brief: 'Fields go in `Form`, `FormRow`, `FormSection`; errors are shown by the fields (`validate`), never by the browser',
     rules: ['D18', 'U16'],
     title: 'Forms',
     text: [
@@ -771,6 +780,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'placeholders',
+    brief: 'No placeholder beside a label; a field with no visible label has a placeholder and a `label` for a screen reader',
     rules: ['A6', 'D14'],
     title: 'Placeholders',
     text: [
@@ -780,6 +790,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'hug-fill',
+    brief: 'A control hugs its content unless it is alone in its row; a row that does not fit on a phone scrolls as a whole in a `Bleed scroll`',
     rules: ['D15'],
     title: 'Hug and fill',
     text: [
@@ -789,6 +800,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'status-colors',
+    brief: 'Success is green, a warning yellow, an error red; a status color is never decoration',
     rules: ['D7'],
     title: 'Status colors',
     text: [
@@ -797,6 +809,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'charts',
+    brief: 'Series of a chart are `--bui-chart-1` to `-6` in order, each with its name beside it',
     rules: ['D7', 'A8'],
     title: 'Charts',
     text: [
@@ -806,6 +819,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'text-size',
+    brief: 'Text is 16px, or `data-text-base="14"` on `<html>` for a tool with dense data; no type scale of your own',
     rules: ['H2'],
     title: 'Text size',
     text: [
@@ -815,6 +829,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'product-screens',
+    brief: 'No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has loading, empty and error',
     rules: ['U4'],
     title: 'Product screens',
     text: [
@@ -824,6 +839,7 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'navbar-start',
+    brief: 'On a phone a page under a navbar starts right under it: no top padding',
     rules: ['U6'],
     title: 'Under a navbar',
     text: [
