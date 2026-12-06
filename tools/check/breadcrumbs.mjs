@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // A trail of breadcrumbs stays on one line (rule U15): on a phone, a long trail does not wrap, it scrolls sideways and starts at its end, and no part of it is cut off for good.
-// It opens the pages of the example that have a trail on a phone (390px) and on a narrow one (320px).
+// It opens the pages of the example that have a trail on a phone (390px) and on the narrowest one of the system (360px, rules M2 and A13).
 //
 //   node tools/check/breadcrumbs.mjs http://localhost:8000
 import { launch, arg, ready } from '../lib/sweep.mjs';
@@ -12,7 +12,7 @@ const browser = await launch().catch((e) => { console.error(e.message); process.
 const problems = [];
 
 for (const hash of PAGES) {
-  for (const width of [390, 320]) {
+  for (const width of [390, 360]) {
     const page = await (await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, reducedMotion: 'reduce' })).newPage();
     await page.goto(`${base}/${hash}`);
     await ready(page);

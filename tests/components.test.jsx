@@ -886,3 +886,19 @@ describe('an inline label (labelPlacement="inline")', () => {
     expect(screen.getByRole('combobox', { name: 'Team' })).toHaveTextContent('Team');
   });
 });
+
+describe('Token Group', () => {
+  test('wraps by default, and says so in the markup when it does not: the stylesheet keeps the line', async () => {
+    const { TokenGroup } = await import('../src/components/TokenGroup.jsx');
+    const options = [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }];
+    const { container, rerender } = render(<TokenGroup aria-label="Kind" options={options} />);
+    const group = container.querySelector('[data-slot="token-group"]');
+    expect(group.hasAttribute('data-wrap')).toBe(false);
+    rerender(<TokenGroup aria-label="Kind" options={options} wrap={false} />);
+    expect(group.getAttribute('data-wrap')).toBe('false');
+  });
+  test('a group in a Bleed that scrolls is one line by a rule of the system, not of a page', async () => {
+    const css = readFileSync('src/components.css', 'utf8');
+    expect(css).toContain('.bui-bleed[data-scroll] > .bui-token-group__field > .bui-token-group__list { flex-wrap: nowrap; }');
+  });
+});

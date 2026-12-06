@@ -60,4 +60,5 @@ export { ComboboxInput } from './components/ComboboxInput.jsx';
 
 export { RULES, CATEGORIES, AGENT_PROTOCOL, AGENT_DEFAULTS, CONSTITUTION_VERSION, rule, ruleText, dontBody } from './constitution/rules.js';
 export { auditConstitution } from './constitution/audit.js';
+export { play, scenarioOf, scenarioProblems, stateProps } from './scenario.js';
 export { auditTabs } from './constitution/audit-tabs.js';

@@ -27,15 +27,24 @@ const cols = [
   { key: 'amount', header: 'Revenue', width: proportional(1, { minWidth: 100 }), sortable: { sortKey: 'amount' }, renderCell: (r) => money(r.amount) },
 ];
 
-export function SearchableTable() {
+/**
+ * The states of the data are props (rule U4), so each one can be opened and tested: `loading` while the people are on their way,
+ * `error` when the request failed (with a way to try again), `people={[]}` when there is no one yet. A search that finds nothing is not
+ * the empty state: it says so and offers to clear the search.
+ */
+export function SearchableTable({ people = PEOPLE, loading = false, error = false, onRetry }) {
   const [q, setQ] = useState('');
-  const rows = PEOPLE.filter((p) => `${p.name} ${p.role} ${p.city}`.toLowerCase().includes(q.toLowerCase()));
+  const rows = people.filter((p) => `${p.name} ${p.role} ${p.city}`.toLowerCase().includes(q.toLowerCase()));
+  const none = !loading && !error && !people.length;
+  const listed = !loading && !error && people.length > 0;
   return (
     <Page>
-      <PageHeader title="People" subtitle={`${rows.length} of ${PEOPLE.length} shown`} actions={<Button variant="primary" label="Invite" size="sm" />} />
-      <SearchInput label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
-      <Table data={rows} columns={cols} caption="People" emptyState={<Status title="No one found" description="Try another name, team or city" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />} />
-      <Stack align="center"><Pagination page={1} total={5} onPageChange={() => {}} /></Stack>
+      <PageHeader title="People" subtitle={listed ? `${rows.length} of ${people.length} shown` : undefined} actions={none ? undefined : <Button variant="primary" label="Invite" size="sm" />} />
+      {listed && <SearchInput label="Search people" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />}
+      {error && <Status status="error" title="People did not load" description="The list could not be reached. Check the connection and try again" actionLabel="Try again" actionVariant="secondary" onAction={onRetry} />}
+      {none && <Status title="No people yet" description="Invite the first person to see the team here" actionLabel="Invite" onAction={() => {}} />}
+      {(loading || listed) && <Table data={rows} columns={cols} caption="People" loading={loading} emptyState={<Status title="No one found" description="Try another name, team or city" actionLabel="Clear search" actionVariant="secondary" onAction={() => setQ('')} />} />}
+      {listed && rows.length > 0 && <Stack align="center"><Pagination page={1} total={5} onPageChange={() => {}} /></Stack>}
     </Page>
   );
 }

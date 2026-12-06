@@ -45,6 +45,29 @@
   </div>
 </section>
 
+<!-- H1: the largest words of a screen are one thing, or the items of one set; a figure may stand as large -->
+<section data-case="H1 a title and a promo set equally large" data-expect="H1">
+  <h2 style="font-size:32px;color:var(--bui-text-and-icon-primary)">Your orders</h2>
+  <p class="promo" style="font-size:32px;color:var(--bui-text-and-icon-primary)">Free delivery this week</p>
+</section>
+<section data-case="H1 a title, a price as large, and tiles of one kind" data-expect="">
+  <h2 style="font-size:32px;color:var(--bui-text-and-icon-primary)">Heroic raid</h2>
+  <p class="price" style="font-size:32px;color:var(--bui-text-and-icon-primary)">$ 89</p>
+  <p class="tile" style="font-size:20px;color:var(--bui-text-and-icon-primary)">Loot run</p>
+  <p class="tile" style="font-size:20px;color:var(--bui-text-and-icon-primary)">Full clear</p>
+</section>
+
+<!-- H4: a paragraph of several lines is not wider than a line can be read; D8: a card does not stand in a card -->
+<section data-case="H4 a paragraph across the whole width" data-expect="H4" style="overflow:hidden">
+  <p style="width:1200px;font-size:12px;line-height:18px;color:var(--bui-text-and-icon-primary)">A long paragraph that runs the whole width of a wide screen is tiring to follow, because the eye has to travel a long way back to find the start of the next line, and it loses the place on the way there more often than not, which is why a column of text has a width of its own and does not simply fill whatever room the page happens to have at the moment</p>
+</section>
+<section data-case="H4 a paragraph in a column" data-expect="">
+  <p style="font-size:16px;line-height:24px;max-width:65ch;color:var(--bui-text-and-icon-primary)">A paragraph in a column of its own is easy to follow, because the eye finds the start of the next line at once, and it keeps its place on the way there</p>
+</section>
+<section data-case="D8 a card in a card" data-expect="D8">
+  <div class="bui-card" data-slot="card"><div class="bui-card" data-slot="card">Inner</div></div>
+</section>
+
 <!-- D18: one gap between the fields of a form -->
 <section data-case="D18 gaps of 12 and 24" data-expect="D18">
   <form novalidate>

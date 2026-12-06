@@ -207,6 +207,11 @@
           "target": "~/baseui/src/react.js"
         },
         {
+          "path": "src/scenario.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/scenario.js"
+        },
+        {
           "path": "src/theme-flags.js",
           "type": "registry:lib",
           "target": "~/baseui/src/theme-flags.js"
@@ -250,6 +255,11 @@
           "path": "src/constitution/vocabulary.js",
           "type": "registry:lib",
           "target": "~/baseui/src/constitution/vocabulary.js"
+        },
+        {
+          "path": "src/constitution/words.js",
+          "type": "registry:lib",
+          "target": "~/baseui/src/constitution/words.js"
         }
       ]
     },
@@ -1393,6 +1403,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/message-input.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1431,6 +1442,7 @@
         "https://baseuikit.vercel.app/r/icon.json",
         "https://baseuikit.vercel.app/r/layout.json",
         "https://baseuikit.vercel.app/r/message-input.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -1518,6 +1530,7 @@
         "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/status.json",
         "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token-group.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
@@ -1944,6 +1957,7 @@
         "https://baseuikit.vercel.app/r/rating.json",
         "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -2398,6 +2412,7 @@
         "https://baseuikit.vercel.app/r/table.json",
         "https://baseuikit.vercel.app/r/tabs.json",
         "https://baseuikit.vercel.app/r/text-area-input.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [
@@ -3419,6 +3434,7 @@
         "https://baseuikit.vercel.app/r/rating.json",
         "https://baseuikit.vercel.app/r/select-input.json",
         "https://baseuikit.vercel.app/r/tabs.json",
+        "https://baseuikit.vercel.app/r/text-input.json",
         "https://baseuikit.vercel.app/r/token.json"
       ],
       "files": [

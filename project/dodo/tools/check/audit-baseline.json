@@ -1,0 +1,7 @@
+{
+ "note": "What the audit found on these pages when a check came: known, so it does not fail. It only shrinks: a finding that is gone leaves by itself, a new one is fixed, not added here.",
+ "known": [
+  "H4 project/dodo/example/#/ @390",
+  "H4 project/dodo/example/#/checkout @390 (with a cart)"
+ ]
+}

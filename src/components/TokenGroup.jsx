@@ -7,6 +7,7 @@ import { describe } from '../doc.js';
 /**
  * A group of chips: a title, a wrapping container and a caption or an error. With `options` it is a Base UI ToggleGroup
  * (the value is the array of the selected `value`s); with `children` a free layout of chips.
+ * With `wrap={false}`, and in a `Bleed scroll` by itself, the tokens stand in one line and each one hugs its text: the line is what scrolls.
  */
 export function TokenGroup({
   title,
@@ -17,6 +18,7 @@ export function TokenGroup({
   defaultValue,
   onValueChange,
   multiple = false,
+  wrap = true,
   caption,
   status,
   className,
@@ -26,7 +28,7 @@ export function TokenGroup({
   const titleId = useId();
   const note = controlNote({ status, caption });
   return (
-    <div className={cx('bui-token-group__field', size === 'sm' && 'bui-token-group__small', className)}>
+    <div data-slot="token-group" data-wrap={wrap ? undefined : 'false'} className={cx('bui-token-group__field', size === 'sm' && 'bui-token-group__small', className)}>
       {title && (
         <div id={titleId} className="bui-token-group__title">
           {title}
@@ -73,6 +75,7 @@ describe(
     children: ['ReactNode', null, 'Chips of a free layout (without `options`)'],
     size: ["'sm' | 'md'", "'md'", 'Size of the chips and the title'],
     multiple: ['boolean', 'false', 'Several chips can be selected'],
+    wrap: ['boolean', 'true', 'The tokens go to the next line when they do not fit. `false` keeps them in one line, each as wide as its text: put the group in a `Bleed scroll` and the line scrolls sideways as a whole (there the group does not wrap by itself)'],
     value: ['string[]', null, 'Selected values (controlled)'],
     defaultValue: ['string[]', null, 'Initially selected values (uncontrolled)'],
     onValueChange: ['(value: string[], details: { reason: string; event?: Event }) => void', null, 'Called with the new array of selected values'],

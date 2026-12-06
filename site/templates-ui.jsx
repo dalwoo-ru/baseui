@@ -4,6 +4,7 @@ import { React } from '../src/react.js';
 import { Button } from '../src/components/Button.jsx';
 import { Token } from '../src/components/Token.jsx';
 import { TokenGroup } from '../src/components/TokenGroup.jsx';
+import { SegmentedControl } from '../src/components/SegmentedControl.jsx';
 import { BuiltinIcon } from '../src/builtin-icons.jsx';
 import { TEMPLATES, TEMPLATES_BY_ID, TEMPLATE_CATEGORIES } from '../src/templates/registry.js';
 
@@ -11,14 +12,14 @@ const { useState, useEffect, useRef, createContext, useContext } = React;
 
 export const AppContext = createContext({ theme: 'light', viewport: 'desktop', setTheme: () => {} });
 
-const frameSrc = (id, theme) => `templates/frame/?t=${id}&theme=${theme}`;
+const frameSrc = (id, theme, state) => `templates/frame/?t=${id}&theme=${theme}${state ? `&state=${state}` : ''}`;
 
 // names of the components in the registry -> the titles of their pages
 const PAGE_TITLE = { Dialog: 'Dialog', SelectInput: 'Select Input', ComboboxInput: 'Combobox Input', TextAreaInput: 'Text Area Input', DateInput: 'Date Input', SearchInput: 'Search Input', MessageInput: 'Message Input', TextInput: 'Text Input', Token: 'Token', TokenGroup: 'Token Group', RadioGroup: 'Radio', CheckboxGroup: 'Checkbox', Accordion: 'Accordion', Status: 'Status', ClickableCard: 'Clickable Card', Dropdown: 'Dropdown' };
 const kebab = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A live frame whose height follows its content. */
-function Frame({ id, theme, title, width = '100%', minHeight = 480 }) {
+function Frame({ id, theme, state, title, width = '100%', minHeight = 480 }) {
   const [height, setHeight] = useState(minHeight);
   const ref = useRef(null);
   useEffect(() => {
@@ -28,7 +29,7 @@ function Frame({ id, theme, title, width = '100%', minHeight = 480 }) {
     window.addEventListener('message', on);
     return () => window.removeEventListener('message', on);
   }, [id, minHeight]);
-  return <iframe ref={ref} className="tpl-frame" title={title} src={frameSrc(id, theme)} style={{ width, height }} />;
+  return <iframe ref={ref} className="tpl-frame" title={title} src={frameSrc(id, theme, state)} style={{ width, height }} />;
 }
 
 /** A small, lazy, non-interactive preview of a template at a desktop width. */
@@ -103,6 +104,10 @@ export function TemplatePage({ entry, routeOf, pages }) {
     );
   };
   const mobile = viewport === 'mobile';
+  // the states of the page are switched here, outside the page: the page has no switch of its own
+  const states = Object.keys(t.states);
+  const [state, setState] = useState('');
+  const shownState = states.includes(state) ? state : '';
   return (
     <article className="page page--template">
       <div className="eyebrow">{`Templates · ${t.category}`}</div>
@@ -110,13 +115,17 @@ export function TemplatePage({ entry, routeOf, pages }) {
       <p className="prose lead">{t.description}</p>
       <section className="section" id="preview" data-anchor="Preview">
         <div className="tpl-toolbar">
-          <span className="tpl-toolbar__hint">{mobile ? 'Mobile width, 390px' : 'Desktop width'}</span>
-          <Button variant="secondary" size="sm" href={frameSrc(t.id, theme)} icon={<BuiltinIcon name="chevronRight" size={20} />}>
+          {states.length ? (
+            <SegmentedControl size="sm" aria-label="State of the page" value={shownState} onValueChange={setState} options={[{ value: '', label: 'Filled' }, ...states.map((s) => ({ value: s, label: s[0].toUpperCase() + s.slice(1) }))]} />
+          ) : (
+            <span className="tpl-toolbar__hint">{mobile ? 'Mobile width, 390px' : 'Desktop width'}</span>
+          )}
+          <Button variant="secondary" size="sm" href={frameSrc(t.id, theme, shownState)} icon={<BuiltinIcon name="chevronRight" size={20} />}>
             Open in a new tab
           </Button>
         </div>
         <div className={`tpl-stage${mobile ? ' tpl-stage--mobile' : ''}`}>
-          <Frame id={t.id} theme={theme} title={`${t.title} template`} width={mobile ? 390 : '100%'} />
+          <Frame id={t.id} theme={theme} state={shownState} title={`${t.title} template`} width={mobile ? 390 : '100%'} />
         </div>
       </section>
       <section className="section" id="components" data-anchor="Components">

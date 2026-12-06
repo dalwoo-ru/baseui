@@ -1,5 +1,75 @@
 # Changelog
 
+## Rules said one assertion at a time, three new rules, and the principles apart (shared)
+
+**A rule that asks for several things says each alone.** Nine rules (U5, U8, U9, H3, H6, H7, D8, D15, M3) are lists of single assertions with ids of their own (`U5.2`, `M3.4`): a check, a finding and a reader can name the one that is broken, and `npm run find -- rule M3` shows which assertions a check holds and which a reader does. The `do` of such a rule is its assertions in order, so nothing that reads a rule had to change. Two assertions of U5 are now found by the audit: a confirmation titled "Are you sure?" and its buttons "OK" or "Yes".
+
+**Three new rules**, each with its check:
+- **A14 The focus is not covered** (must): the page keeps room for a bar pinned to the top or the bottom, so what gets the focus is scrolled out from under it. **This changes baseui:** the `Navbar` and the `BottomBar` now keep that room themselves (`scroll-padding` of the page). The audit finds a pinned bar of a page with no room kept
+- **U17 A button shows that it works** (must): `loading` or `clickAction`, not `disabled` in silence. The lint: `busy-disabled`
+- **U18 A field says what it takes** (should): `type="email"`, `type="tel"`, `autoComplete`, the input of its kind. The lint: `field-type`
+
+Two rules that an audit of other systems named as missing are not added: text contrast and the size of a touch target were rules A1 and A3 and were removed by a decision of the person.
+
+**The principles are apart from the rules** (`PRINCIPLES` in `src/constitution/rules.js`, the first section of `CONSTITUTION.md`, `npm run find -- principle P3`): the fewest steps to the result, one thing leads, color is scarce, the system draws it. A principle is an aim: nothing checks it, and it names the rules through which it is kept. "Everything else is neutral" left rule D7 for the principle P3, because nothing can test it.
+
+The constitution is version 1.3: 63 rules. A reader alone holds three of them: A2, U6, D10. Known and not failing: three fields of `field-type` in the baselines of the lint, three pinned bars of A14 in the baseline of the audit.
+
+## One narrowest width: 360px (shared)
+
+Rule A13 asked for a width of 320px and rule M2 for 360px. The narrowest width of the system is 360px in both, and the check of the breadcrumbs measures at 360 instead of 320. The line height of a paragraph stays 1.4 (H4). These are the numbers of the system: A13 no longer names an outside standard as its source.
+
+## Ten rules rewritten so that a check can hold them (shared)
+
+The rules that a reader alone held are written as what can be tested, the aim stays in `why`, every Don't names what to use instead, and each has a new line, `verify`: what a check reads and the question a reader asks of the screen (printed in `CONSTITUTION.md` and by `npm run find -- rule <id>`). The ids are the same: no rule says the opposite of what it said.
+
+- **D7 Color has a job**: a color of a status stands only where the status is named, in a component with a `status` or in a rule whose selector names it. The lint: `status-color`
+- **M3 Motion**: every time is a motion token, `infinite` is for loading, a hover and a press have no delay. The lint: `raw-motion`, `endless-motion`, `delayed-feedback`. A time written by hand was let through before: this is a new decision
+- **U2 Interactive things look interactive**: a class of a page with `cursor: pointer` has `:hover` and `:focus-visible`. The lint: `no-states`
+- **U8 The right control**: the numbers are in the rule (a Select Input from 3 options, a Radio Group to 7, a Segmented Control to 5). The lint: `control-for-choice`, where the source spells the list
+- **D21 A corner follows the size**: a `Card` has no `radius` of its own. The lint: `fixed-radius`
+- **U3 No needless steps**: a scenario has a `budget`, the number of things a person types or presses; `scenarioProblems()` fails above it, so a step that is added raises the number in the open
+- **A8 Not by color alone**: the audit finds an element marked with a status that has no text, no name and no text beside it
+- **H1 One focal point**: the largest words of a screen are one thing or the items of one set; a figure may stand as large. The audit measures the first screen
+- **H4 Line length**: the audit measures every paragraph of two lines or more (over 90 characters a line, or a line height under 1.4)
+- **D8 Cards**: the audit finds a card in a card
+
+A reader alone holds four rules of 60: A2, U5, U6, D10.
+
+**What a new check finds on pages made before it is known, not a failure.** The audit has a baseline as the lint has (`audit-baseline.json` beside the script that sweeps the pages, `tools/lib/constitution-audit.mjs`): 26 places of H4 in two projects. The baselines of the lint took 17 findings of the new kinds (`status-color` 6, `raw-motion` 5, `no-states` 3, and one each of `endless-motion`, `control-for-choice`, `fixed-radius`). Both only shrink.
+
+## Fewer rules held by a reader alone, and the decisions of the person kept (shared)
+
+**Who holds a rule is read from the code.** `tools/lib/rule-holders.mjs` says for every rule whether the audit reports it, which findings of the lint name it, which script and whether the contract of a page does; `npm run find -- rule <id>` prints it and `/improve system` lists the rules held by a reader alone. By their labels 30 rules of 60 needed a review; six of them the lint already held (D1, D2, D14, H8, H9, C1) and the label did not say so.
+
+**Nine rules are now found by the audit** in their clear cases (`check: 'partial'`): C1 a button named "OK" or "Submit", C2 an error that is "Something went wrong" or "Invalid input", C3 an empty state that is "No data", C5 a lorem ipsum, D6 an emoji for the icon of a button, D9 a badge that is pressed, A12 media that starts by itself, A13 a viewport that locks the zoom, U9 banners of one status stacked. The words are one list for the audit and the lint (`src/constitution/words.js`). **The lint finds `outline: none`** (A5, `no-outline`). A reader alone holds 14 rules now: A2, A8, U2, U3, U5, U6, U8, H1, H4, D7, D8, D10, D21, M3.
+
+**This changes baseui:** the empty state of a `Table` with none of its own is "Nothing here yet", not "No data", which rule C3 names as wrong.
+
+**The decisions of the person** are written to `decisions.jsonl` (`npm run decide -- add …`): what the agent recommended, what the person chose, whether it was the same, and why not. A class of decisions has a rung by the share of the last 20 in which the agent chose the same: `ask`, `propose` from 10 decisions and 80%, `act` from 20 and 95%; what cannot be taken back (`delivery`) is always asked. `npm run decide -- <class>` prints the lessons of a class, which the agent reads before it recommends. The log starts with the five decisions of the work that made it: `next-step` stands at 2 of 4, `level` at 0 of 1.
+
+## Token Group: one line that scrolls (shared; this changes baseui)
+
+The default "Hug and fill" asks that a row which does not fit on a phone scrolls sideways as a whole, in a `Bleed`, with every item hugging its content, and a Token Group could not do it: it always wrapped, so a page had to restyle its list and its tokens from outside. A Token Group has an optional `wrap` (default `true`, the old look); with `wrap={false}` the tokens stand in one line and each one is as wide as its text. In a `Bleed scroll` the group is one line by itself: this is a change of behavior there, and a group that wrapped in a Bleed that scrolls never scrolled. The group has `data-slot="token-group"`. The three rules that restyled it in a project are gone, and its lint baseline is three findings shorter.
+
+`/improve system` has a new signal, `gaps`: the components of the system that are restyled from outside, in how many projects, and which properties are set on them. It is how this one was found.
+
+## The states and the scenarios of a page (shared)
+
+A page says, as data beside it, what it can look like and what a person does on it (`src/scenario.js`). A **state** is the page with other props (`states: { empty: { people: [] } }`), opened from outside the page: the frame of a template takes `&state=<id>`, and the page of a template on the site has a switch of states in its toolbar, so the page itself has none. `loading`, `empty` and `error` are the states of the data: a template marked `data: true` has all three (rule U4, which a test now holds for it). A **scenario** is a job from a state to a result that can be seen, as steps in the words on the page: `{ type, into }`, `{ click }`, `{ see }`, `{ gone }`. `play(steps)` runs it with the DOM alone (a test, a browser), and answers with the first step that did not work and why. `scenarioProblems()` says what is wrong with a declaration. New exports: `play`, `scenarioOf`, `scenarioProblems`, `stateProps`.
+
+Two templates are the examples. Searchable Table takes `people`, `loading`, `error` and `onRetry`, and has the three states of the data and three scenarios; Contact Form takes `sent` and has two scenarios. `tests/scenarios.test.jsx` renders every state and plays every scenario; `npm run find -- template <id>` prints them; `/improve system` counts the templates that have them.
+
+Found by the scenarios, and fixed: the button of Contact Form did not send the form (it was not `type="submit"`), the form was sent empty (the name, the email and the message are now checked by the fields), and a Searchable Table with no people had two primary buttons.
+
+## Ask the system: `npm run find` (shared, a tool)
+
+An agent asks what the system has for a task instead of reading every file: `npm run find -- "confirm before deleting an account"` answers with the components, the rules, the defaults, the templates and the flows of the projects that fit, and `npm run find -- component Switch` gives one component with its usage, the rules that touch it and its props (`rule`, `default`, `template`, `flow`, `term`; `--json` answers as `{ type, data }`, an unknown name as `{ error, code, suggestions }`). Nothing is typed again: the catalog (`tools/lib/catalog.mjs`) is built from `describe()`, `src/usage.js`, the rules, the vocabulary, the template registry and the `project.json` of every project, and a rule is tied to a component by what their texts already say. `tests/find.test.js` holds eighteen briefs from products the repository does not have, in the words of a person.
+
+## Templates: the components a template is made of are real names (shared, a bug fix)
+
+43 entries of `uses` in the template registry were names the system no longer has (`TextField`, `Select`, `Chip`, `ChipGroup`, `Modal`, `Collapsible`), so the shadcn item of a template did not bring those components along. They are `TextInput`, `SelectInput`, `Token`, `TokenGroup`, `Dialog` and `Accordion` now (two templates that named `Collapsible` and do not use an accordion lost it), and a test fails when a template names a component that does not exist.
+
 ## Token: a status keeps its color under the pointer (shared, a bug fix)
 
 A `Token` with `status="success"` or `"error"` turned gray when the pointer was over it, because the plain hover of a filled token won over the status. The status color stays (the hover tint of that color when the theme has one).

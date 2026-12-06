@@ -105,6 +105,8 @@
     "check:generated": "npm run build && git diff --exit-code -- registry.json r types tailwind.css CONSTITUTION.md AGENTS.md CLAUDE.md project",
     "plan": "node tools/check/plan.mjs",
     "verify:changed": "node tools/check/plan.mjs --run",
-    "verify:full": "node tools/check/plan.mjs --full --run"
+    "verify:full": "node tools/check/plan.mjs --full --run",
+    "find": "node tools/find.mjs",
+    "decide": "node tools/decide.mjs"
   }
 }

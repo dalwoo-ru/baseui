@@ -2759,6 +2759,7 @@ export interface PasswordInputProps extends Omit<TextInputProps, "label" | "show
 export function PasswordInput(props: PasswordInputProps): ReactElement | null;
 
 export function pixel(...args: any[]): any;
+export function play(...args: any[]): any;
 export interface PopoverProps extends Omit<ComponentProps<'span'>, "trigger" | "children" | "panelClassName" | "matchWidth" | "open" | "defaultOpen" | "onOpenChange" | "placement" | "label" | "motion" | "glass"> {
   /**
    * Render function that receives the trigger props
@@ -3240,6 +3241,8 @@ export function RatingDisplay(props: RatingDisplayProps): ReactElement | null;
 export function registerIconMap(...args: any[]): any;
 export function rule(...args: any[]): any;
 export function ruleText(...args: any[]): any;
+export function scenarioOf(...args: any[]): any;
+export function scenarioProblems(...args: any[]): any;
 export interface SearchInputProps extends Omit<TextInputProps, "label" | "placeholder" | "actionLabel" | "startIcon" | "size" | "textSize" | "variant" | "value" | "defaultValue" | "onChange" | "onClear" | "loading" | "disabled" | "className" | "ref" | "children"> {
   /**
    * The accessible name of the field (it is not drawn); also the placeholder when there is none
@@ -3834,6 +3837,7 @@ export interface StackProps extends Omit<AllHTMLAttributes<HTMLElement>, "direct
 /** A flex container with a consistent gap */
 export function Stack(props: StackProps): ReactElement | null;
 
+export function stateProps(...args: any[]): any;
 export interface StatusProps extends Omit<ComponentProps<'div'>, "status" | "icon" | "title" | "description" | "action" | "actionLabel" | "actionVariant" | "onAction" | "children"> {
   /**
    * The state; it sets the color of the circle, the icon, the title and the description
@@ -4092,8 +4096,8 @@ export interface TableProps extends Omit<ComponentProps<'table'>, "data" | "colu
    */
   loading?: boolean;
   /**
-   * Shown when there are no rows
-   * @default 'No data'
+   * Shown when there are no rows. Give your own: a `Status` that says what the rows are, why there are none and how to add the first one (rule C3)
+   * @default 'Nothing here yet'
    */
   emptyState?: ReactNode;
   children?: ReactNode;
@@ -4608,7 +4612,7 @@ export interface TokenProps extends Omit<ButtonProps, "size" | "status" | "icon"
 /** A chip for selection or indication: a Base UI Toggle with a size, a status and slots. With `action` it is a button, removable or plain */
 export function Token(props: TokenProps): ReactElement | null;
 
-export interface TokenGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "children" | "size" | "multiple" | "value" | "defaultValue" | "onValueChange" | "status" | "caption" | "className" | "ref"> {
+export interface TokenGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "title" | "options" | "children" | "size" | "multiple" | "wrap" | "value" | "defaultValue" | "onValueChange" | "status" | "caption" | "className" | "ref"> {
   /**
    * Group title
    */
@@ -4631,6 +4635,11 @@ export interface TokenGroupProps extends Omit<AllHTMLAttributes<HTMLElement>, "t
    * @default false
    */
   multiple?: boolean;
+  /**
+   * The tokens go to the next line when they do not fit. `false` keeps them in one line, each as wide as its text: put the group in a `Bleed scroll` and the line scrolls sideways as a whole (there the group does not wrap by itself)
+   * @default true
+   */
+  wrap?: boolean;
   /**
    * Selected values (controlled)
    */

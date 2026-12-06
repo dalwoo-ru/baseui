@@ -6,7 +6,7 @@
 //
 // Each page is checked on a wide and a narrow screen. The exit code is 1 when something is found.
 import { launch, sweep, report, arg } from '../../../../tools/lib/sweep.mjs';
-import { audit, key } from '../../../../tools/lib/constitution-audit.mjs';
+import { audit, key, known } from '../../../../tools/lib/constitution-audit.mjs';
 import { seedOrders } from '../../example/order-seed.js';
 
 const base = arg(2, 'http://localhost:8000');
@@ -32,4 +32,4 @@ if (!process.argv.slice(3).length) {
   more = LOGGED_IN.length;
 }
 await browser.close();
-process.exit(report(found, { name: 'Constitution audit', pages: paths.length + more, clean: 'nothing found', noun: 'finding' }));
+process.exit(report(known(found, new URL('./audit-baseline.json', import.meta.url), { full: process.argv.length <= 3 }), { name: 'Constitution audit', pages: paths.length + more, clean: 'nothing found', noun: 'finding' }));

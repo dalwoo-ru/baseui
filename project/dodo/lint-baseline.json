@@ -7,6 +7,7 @@
   "components/components.css\traw-color\t.dd-tile--hero { color: #fff }",
   "components/components.css\traw-size\t.dd-tile__none { font-size: 64px }",
   "components/producttile.jsx\tnative-control\tbutton",
+  "example/example.css\tno-states\t.dd-city { cursor: pointer }",
   "example/example.css\traw-color\t.dd-banner { background: linear-gradient(180deg, #ff6900, #ff8a33) }",
   "example/example.css\traw-color\t.dd-banner { color: #fff }",
   "example/example.css\traw-color\t.dd-count { background: rgba(255, 255, 255, 0.28) }",

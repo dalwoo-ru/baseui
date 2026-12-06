@@ -326,8 +326,8 @@ export const USAGE = {
     dont: ['Use a token for a main action or for navigation: use Button or Link', 'Hide the label unless the icon is universally understood'],
   },
   TokenGroup: {
-    do: ['Use it for filters and tags a person can pick or remove', 'Keep a group to a handful of tokens; beyond that give it a search'],
-    dont: ['Mix tokens that do different things (filter, remove, status) in one group'],
+    do: ['Use it for filters and tags a person can pick or remove', 'Keep a group to a handful of tokens; beyond that give it a search', 'On a phone, when the tokens do not fit in a line, put the group in a `Bleed scroll`: it stands in one line and scrolls as a whole'],
+    dont: ['Mix tokens that do different things (filter, remove, status) in one group', 'Restyle the list or the tokens from a page to stop the wrapping: `wrap={false}` or a `Bleed scroll` does it'],
   },
   Calendar: {
     do: ['Limit the dates with `min`, `max` and constraints when only some are valid'],

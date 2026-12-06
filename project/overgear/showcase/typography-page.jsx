@@ -29,7 +29,8 @@ export function Typography() {
     <>
       <section className="ov-section">
         <h3 className="ov-h2">Apfel Grotezk</h3>
-        <div className="ov-mode" style={{ background: 'var(--bui-background-primary)' }}>
+        {/* a specimen of the type, not a screen: the audit does not read its sizes as the hierarchy of a page */}
+        <div className="ov-mode" data-constitution-example="" style={{ background: 'var(--bui-background-primary)' }}>
           <p className="ov-type-big" aria-label="Aa">Aa</p>
           <p className="ov-type-alphabet">{ALPHABET}</p>
           <div className="ov-type-weights">
@@ -44,7 +45,7 @@ export function Typography() {
       </section>
       <section className="ov-section">
         <h3 className="ov-h2">Headers</h3>
-        <div className="ov-type-list">
+        <div className="ov-type-list" data-constitution-example="">
           {all ? sizesOf(all, 'header-').map((t) => (
             <Row key={t.name} label={HEADER_SETTING} name={t.name} value={`${t.value} / ${lineOf(t.name)}`}
               style={{ fontWeight: 'var(--bui-font-weight-bold)', fontFamily: 'var(--bui-typography-headline-font-family, var(--bui-typography-font-family))', fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }} />
@@ -53,7 +54,7 @@ export function Typography() {
       </section>
       <section className="ov-section">
         <h3 className="ov-h2">Text</h3>
-        <div className="ov-type-list">
+        <div className="ov-type-list" data-constitution-example="">
           {all ? sizesOf(all, 'text-').map((t) => (
             <Row key={t.name} label={TEXT_SENTENCE} name={t.name} value={`${t.value} / ${lineOf(t.name)}`} style={{ fontSize: `var(--bui-${t.name})`, lineHeight: `var(--bui-${t.name}--line-height)` }} />
           )) : null}

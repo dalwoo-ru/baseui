@@ -7,9 +7,10 @@ export function ruleMarkdown(r) {
   return [
     `### ${r.id} ${r.title} (${r.level})`,
     '',
-    `- **Do:** ${r.do}`,
+    ...(r.asserts ? ['- **Do:**', ...r.asserts.map((a) => `  - \`${a.id}\` ${a.text}`)] : [`- **Do:** ${r.do}`]),
     `- **Don't:** ${dontBody(r)}`,
     `- **Why:** ${r.why}`,
+    ...(r.verify ? [`- **Verify:** ${r.verify}`] : []),
     `- **Source:** ${r.source}; ${CHECK[r.check]}${r.tool ? ` (\`${r.tool}\`)` : ''}`,
     `- **Requests that lead here:** ${r.signals.join('; ')}`,
     '',

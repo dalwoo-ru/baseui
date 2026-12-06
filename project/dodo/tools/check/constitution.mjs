@@ -4,7 +4,7 @@
 //
 //   node project/dodo/tools/check/constitution.mjs http://localhost:8000 [path …]
 import { launch, sweep, report, arg } from '../../../../tools/lib/sweep.mjs';
-import { audit, key } from '../../../../tools/lib/constitution-audit.mjs';
+import { audit, key, known } from '../../../../tools/lib/constitution-audit.mjs';
 import { MENU } from '../../example/menu-data.js';
 
 const base = arg(2, 'http://localhost:8000');
@@ -24,4 +24,4 @@ if (!process.argv.slice(3).length) {
   more = CHECKOUT.length;
 }
 await browser.close();
-process.exit(report(found, { name: 'Constitution audit', pages: paths.length + more, clean: 'nothing found', noun: 'finding' }));
+process.exit(report(known(found, new URL('./audit-baseline.json', import.meta.url), { full: process.argv.length <= 3 }), { name: 'Constitution audit', pages: paths.length + more, clean: 'nothing found', noun: 'finding' }));

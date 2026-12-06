@@ -27,7 +27,7 @@ a { color: inherit; }
 .og-sg__sub { font: var(--bui-font-weight-normal) var(--bui-text-xs) / var(--bui-text-xs--line-height) var(--bui-typography-font-family); color: var(--bui-text-and-icon-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .og-sg__row[data-kind="query"] .og-sg__name { font: var(--bui-font-weight-normal) var(--bui-text-sm) / var(--bui-text-sm--line-height) var(--bui-typography-font-family); }
 .og-searchscreen { position: fixed; inset: 0; z-index: calc(var(--bui-z-index-30) + 2); display: flex; flex-direction: column; background: var(--bui-background-primary); }
-.og-searchscreen .bui-field:not([data-control="select"]) .bui-field__cell:has(:is(input, textarea):focus) { outline: none; }   /* no ring round the field of the search screen: rule OG4 (the keyboard is open and the field is the only one) */
+.og-searchscreen .bui-field:not([data-control="select"]) .bui-field__cell:has(:is(input, textarea):focus) { outline: none; }   /* lint-ok no-outline: no ring round the field of the search screen, rule OG4 (the keyboard is open and the field is the only one) */
 .og-searchscreen .og-searchscreen__bar { padding-inline: var(--bui-spacing-4); }   /* the bar of the header (og-top, a ControlRow: one height and one icon size), with the margin of a phone */
 .og-searchscreen__body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 var(--bui-spacing-4) var(--bui-spacing-6); }
 .og-searchscreen .og-sg__row { padding-inline: 0; }   /* the pictures start on the left margin of the screen, where the back button starts */
@@ -169,11 +169,6 @@ a { color: inherit; }
 
 /* the pictures of the tiles line up with the page edge (and the tags), the card background reaches out by its padding; the tiles are 4px apart */
 
-
-/* the tags scroll sideways in one row, out to the edges of the screen */
-.og-chips .bui-token-group__field { display: flex; width: max-content; }
-.og-chips .bui-token-group__list { flex-wrap: nowrap; }
-.og-chips .bui-token { flex: none; }
 
 .og-hero__stats { align-items: center; }
 

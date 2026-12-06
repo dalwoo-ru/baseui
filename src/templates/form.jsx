@@ -22,21 +22,24 @@ import { Page, PageHeader, Panel, money } from './_kit.jsx';
 const opts = (...v) => v.map((x) => ({ value: x, label: x }));
 const COUNTRIES = opts('Germany', 'Japan', 'Spain', 'United States');
 
-export function ContactForm() {
-  const [sent, setSent] = useState(false);
+const need = (message) => (value) => (String(value ?? '').trim() ? null : message);
+
+/** `sent` is the state after the message has gone (a prop, so it can be opened and tested); the fields a reply needs say what is missing themselves. */
+export function ContactForm({ sent: sentAtStart = false }) {
+  const [sent, setSent] = useState(sentAtStart);
   return (
     <Page width={560}>
       <PageHeader title="Contact us" subtitle="We reply within one working day" />
       {sent && <Banner status="success" title="Message sent">Thank you, we will be in touch</Banner>}
       <Card variant="surface" padding={6}>
         <Form onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-            <TextInput label="Name" />
-            <TextInput label="Email" type="email" />
+            <TextInput label="Name" name="name" validate={need('Enter your name')} />
+            <TextInput label="Email" name="email" type="email" validate={need('Enter your email, so that we can reply')} />
             <SelectInput label="Topic" options={opts('Sales', 'Support', 'Press', 'Something else')} />
             <TokenGroup title="How did you hear about us?" options={opts('Search', 'Friend', 'Social', 'Event')} />
-            <TextAreaInput label="Message" minRows={4} />
+            <TextAreaInput label="Message" name="message" minRows={4} validate={need('Write your message')} />
             <Checkbox label="Send me product news" />
-            <Button variant="primary" label="Send message" width="100%" />
+            <Button type="submit" variant="primary" label="Send message" width="100%" />
         </Form>
       </Card>
     </Page>

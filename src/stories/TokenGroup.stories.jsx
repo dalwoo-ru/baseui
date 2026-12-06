@@ -1,5 +1,6 @@
 import { TokenGroup } from '../components/TokenGroup.jsx';
 import { Token } from '../components/Token.jsx';
+import { Bleed } from '../components/Layout.jsx';
 import { Avatar } from '../components/Avatar.jsx';
 import { Heart } from './_ui.jsx';
 import { meta, playground, example } from './_helpers.jsx';
@@ -13,10 +14,11 @@ const options = [
 export default meta({
   title: 'Components/TokenGroup',
   component: TokenGroup,
-  args: { title: 'Topics', options, multiple: true, defaultValue: ['design'], size: 'md', caption: '', status: 'normal' },
+  args: { title: 'Topics', options, multiple: true, wrap: true, defaultValue: ['design'], size: 'md', caption: '', status: 'normal' },
   argTypes: {
     title: { control: 'text' },
     multiple: { control: 'boolean' },
+    wrap: { control: 'boolean' },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     caption: { control: 'text' },
     status: { control: 'inline-radio', options: ['normal', 'error'], mapping: { normal: undefined }, title: 'state' },
@@ -36,6 +38,16 @@ export const CaptionAndError = story(
   { caption: 'Pick the topics you follow', status: 'normal' },
   `<TokenGroup options={options} status="error" caption="Pick at least one topic" />`,
 );
+export const OneLine = example({
+  name: 'One Line',
+  description: 'In a `Bleed scroll` the tokens stay in one line, each as wide as its text, and the line scrolls sideways as a whole. Outside of a Bleed, `wrap={false}` keeps the line',
+  render: () => (
+    <Bleed scroll outset={0} style={{ width: '100%' }}>
+      <TokenGroup aria-label="Team" defaultValue={['all']} options={['All', 'Design', 'Engineering', 'Research', 'Operations', 'Marketing', 'Support', 'Finance'].map((x) => ({ value: x.toLowerCase(), label: x }))} />
+    </Bleed>
+  ),
+  source: `<Bleed scroll>\n  <TokenGroup aria-label="Team" defaultValue={['all']} options={teams} />\n</Bleed>`,
+});
 export const Small = story('Small', 'Size `sm`', { size: 'sm' }, `<TokenGroup size="sm" options={options} />`);
 export const WithIcons = story(
   'With Icons',
@@ -65,4 +77,4 @@ export const FreeLayout = example({
   ),
   source: `<TokenGroup title="Tags"><Token action onAction={remove}>Design</Token></TokenGroup>`,
 });
-export const __namedExportsOrder = ['Playground', 'Single', 'CaptionAndError', 'Small', 'WithIcons', 'WithAvatars', 'FreeLayout'];
+export const __namedExportsOrder = ['Playground', 'Single', 'CaptionAndError', 'OneLine', 'Small', 'WithIcons', 'WithAvatars', 'FreeLayout'];

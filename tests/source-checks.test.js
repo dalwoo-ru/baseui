@@ -21,7 +21,7 @@ describe('lint of a page', () => {
     );`;
   const found = lintJsx('project/x/page.jsx', bad, { classes: new Set(['known']) });
   test('finds what the constitution forbids, each with its rule', () => {
-    expect(new Set(ids(found))).toEqual(new Set(['negative-margin', 'raw-size', 'raw-color', 'font-weight', 'native-control', 'placeholder-with-label', 'unlabelled-field', 'button-label', 'unknown-class']));
+    expect(new Set(ids(found))).toEqual(new Set(['negative-margin', 'raw-size', 'raw-color', 'font-weight', 'native-control', 'placeholder-with-label', 'unlabelled-field', 'button-label', 'unknown-class', 'field-type']));
     expect(found.findings.every((f) => f.line > 0 && f.message.length > 20)).toBe(true);
   });
   test('says what to write instead', () => {
@@ -29,7 +29,7 @@ describe('lint of a page', () => {
     expect(found.findings.find((f) => f.id === 'raw-color').message).toMatch(/--bui-text-and-icon/);
   });
   test('a good page passes, and an exception needs its reason', () => {
-    const good = `export const P = () => (<Stack relation="related"><TextInput label="Email" /><Button variant="primary" label="Save changes" /></Stack>);`;
+    const good = `export const P = () => (<Stack relation="related"><TextInput label="Email" type="email" /><Button variant="primary" label="Save changes" /></Stack>);`;
     expect(lintJsx('p.jsx', good, { classes: new Set() }).findings).toEqual([]);
     const kept = `// lint-ok native-control: a hidden trigger of a library\nexport const P = () => <button>x</button>;`;
     expect(lintJsx('p.jsx', kept).findings).toEqual([]);
@@ -46,7 +46,7 @@ describe('lint of a stylesheet', () => {
     .e { transition: opacity 0.2s }`;
   const found = lintCss('x.css', css);
   test('finds raw values and restyling of the system, and lets tokens and zeros pass', () => {
-    expect(ids(found).sort()).toEqual(['custom-radius', 'font-weight', 'negative-margin', 'raw-color', 'raw-color', 'raw-size', 'system-override'].sort());
+    expect(ids(found).sort()).toEqual(['custom-radius', 'font-weight', 'negative-margin', 'raw-color', 'raw-color', 'raw-motion', 'raw-size', 'system-override'].sort());   // a time written by hand was let through until rule M3 named the motion tokens as the only times
   });
 });
 
@@ -60,5 +60,40 @@ describe('the contract of the components for the code that uses them', () => {
   });
   test('what a component takes beside its props is not an error', async () => {
     expect(await run('<Stack><Card className="x" style={{ width: 4 }}>x</Card><Button label="Go" onClick={() => {}} type="submit" /></Stack>')).toEqual([]);
+  });
+});
+
+describe('the rules that were read by eye, in the form a lint can hold', () => {
+  const ids = (r) => r.findings.map((f) => f.id).sort();
+  test('D7: the color of a status stands where the selector names the status', () => {
+    expect(ids(lintCss('p.css', '.promo { color: var(--bui-extensions-text-and-icon-success); }'))).toEqual(['status-color']);
+    expect(ids(lintCss('p.css', '.row[data-status="success"], .row--error { color: var(--bui-extensions-text-and-icon-success); }\n.promo { color: var(--bui-text-and-icon-accent); }'))).toEqual([]);
+  });
+  test('M3: a time comes from the tokens, nothing moves without end, a hover does not wait', () => {
+    expect(ids(lintCss('p.css', '.a { transition: opacity 200ms; }\n.b { animation: spin 1s linear infinite; }\n.c:hover { transition-delay: 300ms; }'))).toEqual(['delayed-feedback', 'endless-motion', 'raw-motion', 'raw-motion']);
+    expect(ids(lintCss('p.css', '.a { transition: opacity var(--bui-duration-150) var(--bui-ease-out); }\n.b { animation-delay: 0s; }'))).toEqual([]);
+  });
+  test('U2: a class made pressable answers to the pointer and to the keyboard', () => {
+    expect(ids(lintCss('p.css', '.tile { cursor: pointer; }\n.tile:hover { opacity: 0.8; }'))).toEqual(['no-states']);
+    expect(ids(lintCss('p.css', '.tile { cursor: pointer; }\n.tile:hover { opacity: 0.8; }\n.tile:focus-visible { outline: 2px solid; }'))).toEqual([]);
+  });
+  test('U8: the control fits the number of options, where the source says the number', () => {
+    const two = `const yn = [{ value: 'y' }, { value: 'n' }];\nexport const P = () => <SelectInput label="Ship" options={yn} />;`;
+    expect(ids(lintJsx('p.jsx', two))).toEqual(['control-for-choice']);
+    expect(ids(lintJsx('p.jsx', `export const P = () => <RadioGroup options={[1, 2, 3, 4, 5, 6, 7, 8].map((v) => ({ value: v }))} />;`))).toEqual([]);   // not a list the source spells out
+    expect(ids(lintJsx('p.jsx', `export const P = () => <RadioGroup label="Day" options={[{ value: 1 }, { value: 2 }, { value: 3 }, { value: 4 }, { value: 5 }, { value: 6 }, { value: 7 }, { value: 8 }]} />;`))).toEqual(['control-for-choice']);
+    expect(ids(lintJsx('p.jsx', `export const P = ({ list }) => <SelectInput label="Ship" options={list} />;`))).toEqual([]);
+  });
+  test('D21: a Card takes its corner from its size', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = () => <Card radius={24}>x</Card>;`))).toEqual(['fixed-radius']);
+    expect(ids(lintJsx('p.jsx', `export const P = () => <><Card>x</Card><Card radius="fit">y</Card></>;`))).toEqual([]);
+  });
+  test('U17: a button that works shows it, it is not disabled in silence', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = ({ saving }) => <Button label="Save changes" disabled={saving} />;`))).toEqual(['busy-disabled']);
+    expect(ids(lintJsx('p.jsx', `export const P = ({ saving, empty }) => <><Button label="Save changes" loading={saving} /><Button label="Next step" disabled={empty} /></>;`))).toEqual([]);
+  });
+  test('U18: a field for an email or a phone says so', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" /><TextInput label="Phone" type="text" /></>;`))).toEqual(['field-type', 'field-type']);
+    expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" type="email" /><TextInput label="Phone" type="tel" /><TextInput label="Name" /></>;`))).toEqual([]);
   });
 });

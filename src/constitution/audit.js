@@ -2,6 +2,7 @@
 // (the rules with check: 'auto' in rules.js). It reads computed styles and geometry, so run it in a browser,
 // or in jsdom for the rules that do not need layout. It is a floor, not a review: a clean audit does not mean a good interface.
 import { RULES_BY_ID } from './rules.js';
+import { FILLER, VAGUE_ANSWERS, VAGUE_CONFIRM, VAGUE_EMPTY, VAGUE_ERRORS, VAGUE_LABELS, said } from './words.js';
 
 const MIN_FONT = 12;
 
@@ -324,6 +325,111 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     if (el.tagName === 'A' && !role && (!el.hasAttribute('href') || el.getAttribute('href') === '#' || /^javascript:/i.test(el.getAttribute('href')))) add('U7', el, `${describeEl(el)} is a link that goes nowhere; use a button for an action`);
     // U10 tooltips are hints: nothing to press inside
     if (role === 'tooltip' && el.querySelector('a, button, input, select, textarea, [tabindex]')) add('U10', el, `${describeEl(el)} is a tooltip with something to press inside it; a tooltip is a hint, put the control in the interface`);
+  }
+
+  // The words and the markup that a rule names as wrong, word for word (src/constitution/words.js): the clear cases of rules that are otherwise read by a person.
+  // An element is judged by its whole text, so a sentence that merely contains "error" is not found.
+  const errorIds = new Set(live.filter((el) => el.getAttribute('aria-invalid') === 'true').flatMap((el) => `${el.getAttribute('aria-describedby') || ''} ${el.getAttribute('aria-errormessage') || ''}`.split(/\s+/)).filter(Boolean));
+  for (const el of live) {
+    const role = el.getAttribute('role') || '';
+    const text = said(el.tagName === 'INPUT' ? el.getAttribute('value') : el.textContent);
+    const pressed = el.tagName === 'BUTTON' || /^(button|tab|menuitem)$/.test(role) || (el.tagName === 'A' && el.hasAttribute('data-variant')) || (el.tagName === 'INPUT' && /^(submit|button)$/.test(el.getAttribute('type') || ''));
+    // C1 buttons say the action
+    if (pressed && VAGUE_LABELS.has(text)) add('C1', el, `the button "${(el.textContent || el.getAttribute('value') || '').trim()}" does not say what it does; start with a verb and name the outcome ("Save changes")`);
+    // D6 icons: an emoji is not an icon of the catalog
+    if (pressed && text && /^(\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+$/u.test(el.textContent.trim())) add('D6', el, `${describeEl(el)} has an emoji for an icon; take the icon from the catalog (\`Icon\`)`);
+    // C2 errors: what, why, how to fix
+    if ((role === 'alert' || errorIds.has(el.id) || el.matches('[data-test="inputError"], [data-slot$="-error"]')) && VAGUE_ERRORS.has(text)) add('C2', el, `the error "${el.textContent.trim()}" does not say what happened or what to do`);
+    if (!el.children.length) {
+      // C3 empty states, C5 plain language
+      if (VAGUE_EMPTY.has(text)) add('C3', el, `"${el.textContent.trim()}" is an empty state that says nothing; say what the place is for and how to start`);
+      if (FILLER.test(el.textContent)) add('C5', el, `${describeEl(el)} has a filler text (lorem ipsum) where the words of the product should be`);
+    }
+    // D9 badges mark exceptions: a badge is a label, it is not pressed
+    if (el.matches('[data-slot="badge"], .bui-badge') && (/^(BUTTON|A)$/.test(el.tagName) || /^(button|link)$/.test(role) || el.hasAttribute('tabindex') || el.hasAttribute('onclick'))) add('D9', el, `${describeEl(el)} is a badge that can be pressed; a badge is a label, a thing to press is a \`Token\` or a \`Button\``);
+    // A12 media and time: nothing plays by itself with sound, nothing scrolls by itself
+    if ((el.tagName === 'VIDEO' && el.hasAttribute('autoplay') && !el.hasAttribute('muted')) || (el.tagName === 'AUDIO' && el.hasAttribute('autoplay')) || el.tagName === 'MARQUEE') add('A12', el, `${describeEl(el)} starts by itself; start media on request and give it controls`);
+  }
+  // A8 not by color alone: what is marked with a status says it in words too, by its own text or name, or by the text it stands beside
+  for (const el of live) {
+    if (!el.matches('[data-status]:not([data-status=""]):not([data-status="neutral"]):not([data-status="info"]), [aria-invalid="true"]') || el.matches('input, textarea, select')) continue;
+    const words = (node) => (node.textContent || '').trim() || node.getAttribute('aria-label') || node.getAttribute('title') || [...node.querySelectorAll('[aria-label], [title], img[alt]')].some((x) => (x.getAttribute('aria-label') || x.getAttribute('title') || x.getAttribute('alt') || '').trim());
+    if (!words(el) && !(el.parentElement && (el.parentElement.textContent || '').trim())) add('A8', el, `${describeEl(el)} shows the status ${el.getAttribute('data-status') || 'error'} by its color alone; say it in a word or a named icon`);
+  }
+  // H1 one focal point: the largest words of a screen are one thing, or the items of one set (the titles of a row of tiles). Two different things set
+  // equally large are two starts. Measured, so only where the styles are loaded
+  if (secondaryColor) {
+    /** @type {Array<{ size: number, el: Element }>} */
+    const sized = [];
+    for (const el of live) {
+      // the content of the screen: the bar of the site (its mark, its menu) and what is drawn, not written, do not compete with it
+      if (el.closest('[aria-hidden="true"], svg, [data-slot="avatar"], input, textarea, select, nav, footer, [role="banner"], [role="navigation"], body > header, #root > header, #root > * > header')) continue;
+      // words, not figures: a price, a total or a count may stand as large as the title of what it is the price of
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && /\p{L}{3,}/u.test(n.textContent))) continue;
+      const size = parseFloat(win.getComputedStyle(el).fontSize) || 0;
+      const box = el.getBoundingClientRect();
+      if (size && box.width > 0 && (root !== doc.body || box.top < win.innerHeight)) sized.push({ size, el });   // of a page, the first screen: what a person sees at once
+    }
+    const top = Math.max(0, ...sized.map((x) => x.size));
+    const kinds = new Map();
+    const largest = sized.filter((x) => x.size > top - 0.5).map((x) => x.el);
+    for (const el of largest.filter((x) => !largest.some((y) => y !== x && y.contains(x)))) kinds.set(`${el.tagName} ${typeof el.className === 'string' ? el.className : ''}`, el);
+    if (top >= 20 && kinds.size > 1) add('H1', [...kinds.values()][1], `${kinds.size} different things are set in the largest size of the screen (${top}px): ${[...kinds.values()].slice(0, 3).map(describeEl).join(', ')}; one of them leads`);
+  }
+  // H4 line length and leading: a paragraph of several lines has no more than 90 characters a line (the rule asks for 45 to 75, the rest is slack for
+  // a short last line) and a line height of 1.4 or more. Measured, so only where the styles are loaded
+  if (secondaryColor) {
+    for (const el of live) {
+      if (el.tagName !== 'P' || el.closest('[aria-hidden="true"]')) continue;
+      const text = (el.textContent || '').trim();
+      const cs = win.getComputedStyle(el);
+      const size = parseFloat(cs.fontSize);
+      const leading = parseFloat(cs.lineHeight);
+      const height = el.getBoundingClientRect().height;
+      if (!size || !leading || !height) continue;
+      const lines = Math.round(height / leading);
+      if (lines < 2) continue;
+      if (text.length / lines > 90) add('H4', el, `${describeEl(el)} runs to ${Math.round(text.length / lines)} characters a line; keep a paragraph to 45–75 (give it a max width of about 65ch)`);
+      else if (lines >= 3 && leading / size < 1.39) add('H4', el, `${describeEl(el)} has a line height of ${(leading / size).toFixed(2)}; a paragraph needs 1.4 or more`);
+    }
+  }
+  // D8 cards are for discrete things: a card does not stand in a card
+  for (const el of live) {
+    if (el.matches('[data-slot="card"], .bui-card') && el.parentElement?.closest('[data-slot="card"], .bui-card')) add('D8', el, `${describeEl(el)} is a card in a card; group the inner things with spacing, a heading or rows`);
+  }
+  // U5 destructive actions: a confirmation names the action and the object in its title (U5.2), and its buttons say what they do (U5.4)
+  for (const dialog of live.filter((el) => el.getAttribute('role') === 'alertdialog')) {
+    const title = (dialog.getAttribute('aria-labelledby') || '').split(/\s+/).map((id) => doc.getElementById(id)?.textContent || '').join(' ') || dialog.getAttribute('aria-label') || '';
+    if (VAGUE_CONFIRM.has(said(title).replace(/\?$/, ''))) add('U5', dialog, `the confirmation is titled "${title.trim()}"; title it with the action and the object ("Delete 3 files?")`);
+    for (const b of dialog.querySelectorAll('button')) if (VAGUE_ANSWERS.has(said(b.textContent))) add('U5', b, `the button "${b.textContent.trim()}" of a confirmation does not say what it does; label it with the verb ("Delete files", "Keep files")`);
+  }
+  // A14 the focus is not covered: a bar pinned to the top or the bottom of the screen has room kept for it, so what gets the focus is scrolled out from under it
+  if (root === doc.body && secondaryColor) {
+    const pad = (side) => parseFloat(win.getComputedStyle(doc.documentElement)[`scrollPadding${side}`]) || 0;
+    const scrolls = doc.documentElement.scrollHeight > win.innerHeight + 1;
+    for (const el of scrolls ? live : []) {
+      const cs = win.getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      const box = el.getBoundingClientRect();
+      if (box.width < win.innerWidth * 0.9 || box.height < 24 || box.height > win.innerHeight * 0.35 || el.closest('[role="dialog"], [role="alertdialog"]')) continue;
+      const side = box.top <= 1 ? 'Top' : box.bottom >= win.innerHeight - 1 ? 'Bottom' : null;
+      if (side && pad(side) < box.height - 1) add('A14', el, `${describeEl(el)} is pinned to the ${side.toLowerCase()} of the screen (${Math.round(box.height)}px) and the page keeps ${pad(side)}px for it; set \`scroll-padding-${side.toLowerCase()}\` on the page to its height`);
+    }
+  }
+  // U9 feedback in the right place: banners of one status are not stacked
+  const banners = new Map();
+  for (const b of live.filter((el) => el.matches('[data-slot="banner"]'))) {
+    const key = b.getAttribute('data-status');
+    const at = banners.get(b.parentElement) || {};
+    at[key] = [...(at[key] || []), b];
+    banners.set(b.parentElement, at);
+  }
+  for (const at of banners.values()) for (const [status, list] of Object.entries(at)) if (list.length > 1) add('U9', list[1], `${list.length} banners of the status ${status} are stacked; say it in one banner`);
+  // A13 zoom and reflow: the page does not lock the scale
+  if (root === doc.body) {
+    const viewport = doc.querySelector('meta[name="viewport"]')?.getAttribute('content') || '';
+    const max = Number((viewport.match(/maximum-scale\s*=\s*([\d.]+)/i) || [])[1] || 10);
+    if (/user-scalable\s*=\s*(no|0)/i.test(viewport) || max < 2) add('A13', doc.documentElement, `the viewport locks the zoom (${viewport}); let people zoom to 200%`);
   }
 
   // M4 a list of options is a sheet on a phone: no menu of options floats over the page while the window is narrower than 768px
