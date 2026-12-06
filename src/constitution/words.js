@@ -13,3 +13,7 @@ export const VAGUE_ERRORS = new Set(['error', 'an error occurred', 'an error has
 export const VAGUE_EMPTY = new Set(['no data', 'no data available', 'no results', 'no items', 'nothing to show', 'empty', 'n/a']);
 /** C5: a filler that stands where the words of the product should. */
 export const FILLER = /lorem ipsum|dolor sit amet/i;
+/** U5: a title of a confirmation that does not name the action and the object. */
+export const VAGUE_CONFIRM = new Set(['are you sure', 'are you sure?', 'confirm', 'confirmation', 'confirm action', 'warning', 'attention', 'please confirm']);
+/** U5: a button of a confirmation that does not say what it does. */
+export const VAGUE_ANSWERS = new Set(['ok', 'okay', 'yes', 'no', 'confirm', 'continue', 'proceed']);

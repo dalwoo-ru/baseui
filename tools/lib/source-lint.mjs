@@ -28,12 +28,14 @@ export const LINT = {
   'unknown-class': { rule: null, fix: 'No stylesheet defines it, so it does nothing. Use a class that exists or a component of the system (`Stack`, `Group`, `Grid`, `Bleed`); a new class is written in the CSS of the project first' },
   'system-override': { rule: 'D2', fix: 'A project does not restyle a component of the system from outside. Use a prop of the component; if there is none, add an optional prop or a class hook to the component (its default is the old look)' },
   'status-color': { rule: 'D7', fix: 'A color of a status (success, warning, error) stands only where the selector says which status it is (`[data-status="error"]`, `.x--success`, `[aria-invalid]`): name the status in the selector, or take a neutral or an accent token. A status that is one by its meaning keeps the line with `lint-ok status-color: <which status it shows>`' },
-  'raw-motion': { rule: 'M3', fix: 'Take the time from the motion tokens: `var(--bui-duration-150)` for a hover or a press, `var(--bui-duration-300)` for a panel, `var(--bui-duration-500)` for a page' },
-  'endless-motion': { rule: 'M3', fix: 'Nothing moves without end but a sign that something loads (`Spinner`, `Skeleton`). Remove `infinite`, or keep the line with `lint-ok endless-motion: <what is loading>`' },
-  'delayed-feedback': { rule: 'M3', fix: 'A hover, a press and a focus answer at once: remove the delay' },
+  'raw-motion': { rule: 'M3', part: 'M3.1', fix: 'Take the time from the motion tokens: `var(--bui-duration-150)` for a hover or a press, `var(--bui-duration-300)` for a panel, `var(--bui-duration-500)` for a page' },
+  'endless-motion': { rule: 'M3', part: 'M3.7', fix: 'Nothing moves without end but a sign that something loads (`Spinner`, `Skeleton`). Remove `infinite`, or keep the line with `lint-ok endless-motion: <what is loading>`' },
+  'delayed-feedback': { rule: 'M3', part: 'M3.4', fix: 'A hover, a press and a focus answer at once: remove the delay' },
   'no-states': { rule: 'U2', fix: 'What a page makes pressable with a class of its own (`cursor: pointer`) has a `:hover` and a `:focus-visible` style in the same stylesheet, or is a component of the system (`Button`, `Link`, `ClickableCard`)' },
   'control-for-choice': { rule: 'U8', fix: 'Match the control to the number of options: two are a `Switch`, a `Checkbox` or a `SegmentedControl`; 2 to 7 a `RadioGroup`; 2 to 5 views a `SegmentedControl`; more a `SelectInput`, a long list a `ComboboxInput`' },
   'fixed-radius': { rule: 'D21', fix: 'A surface takes its corner from its size: leave `radius` of a Card out (`fit`). A fixed corner is for a request of the person: keep the line with `lint-ok fixed-radius: <who asked>`' },
+  'busy-disabled': { rule: 'U17', part: 'U17.1', fix: 'A button that works shows it: `loading={…}` instead of `disabled={…}` (it keeps its label and its width, and cannot be pressed twice), or give the request to `clickAction` and the button shows it by itself' },
+  'field-type': { rule: 'U18', part: 'U18.1', fix: 'Say what the field takes: `type="email"` for an email, `type="tel"` for a phone (a phone shows the right keyboard; the `Form` is `novalidate`, so no bubble of the browser appears)' },
   'no-outline': { rule: 'A5', fix: 'Leave the focus ring of the system: remove `outline: none`. When the ring is drawn another way in that place, keep the line with `lint-ok no-outline: <how the focus is seen there>`' },
   important: { rule: 'D2', fix: 'Remove `!important`: make the selector as specific as it needs, or use a prop or a class hook of the component' },
 };
@@ -82,6 +84,8 @@ const NATIVE = {
 };
 const NATIVE_INPUT = { checkbox: 'Use `Checkbox` (`Switch` for a setting that applies at once)', radio: 'Use `RadioGroup`, or `SelectableCard` for a choice drawn as cards', range: 'Use `Slider`', search: 'Use `SearchInput`', number: 'Use `NumberInput`', date: 'Use `DateInput`' };
 const BAD_LABELS = VAGUE_LABELS;   // the same words the audit finds on a rendered page
+/** U17: a name that says work is in flight. */
+const BUSY = /\b(is)?(loading|saving|pending|submitting|sending|busy|fetching|paying|processing)\b/i;
 /** U8: how many options a control is for, [from, to, what to say]. */
 const CHOICE = {
   SelectInput: [3, Infinity, 'a list that opens is for one of many'],
@@ -157,6 +161,11 @@ export function lintJsx(file, text, { classes } = {}) {
       const tag = node.tagName.getText(sf);
       const attrs = attrsOf(node);
       if (CHOICE[tag] && attrs.options?.initializer && ts.isJsxExpression(attrs.options.initializer) && attrs.options.initializer.expression) choices.push([attrs.options, tag, attrs.options.initializer.expression]);
+      if ((tag === 'Button' || tag === 'IconButton') && !attrs.loading && attrs.disabled?.initializer && ts.isJsxExpression(attrs.disabled.initializer) && BUSY.test(attrs.disabled.initializer.getText(sf))) add(attrs.disabled, 'busy-disabled', `\`${tag}\` is disabled while it works (${attrs.disabled.getText(sf)}) and shows nothing`);
+      if (tag === 'TextInput' && typeof valueOf(attrs.label) === 'string') {
+        const want = /e-?mail|почт/i.test(valueOf(attrs.label)) ? 'email' : /\b(phone|mobile|telephone)\b|телефон/i.test(valueOf(attrs.label)) ? 'tel' : null;
+        if (want && valueOf(attrs.type) !== want && !attrs.type?.initializer?.expression) add(attrs.label, 'field-type', `The field "${valueOf(attrs.label)}" is a plain text field`, `Give it \`type="${want}"\``);
+      }
       if (/^(Card|ClickableCard|SelectableCard)$/.test(tag) && attrs.radius && valueOf(attrs.radius) !== 'fit') add(attrs.radius, 'fixed-radius', `\`${tag}\` has a corner of its own (${attrs.radius.getText(sf)}) whatever its size`);
       if (attrs.style?.initializer && ts.isJsxExpression(attrs.style.initializer) && attrs.style.initializer.expression) {
         const e = attrs.style.initializer.expression;

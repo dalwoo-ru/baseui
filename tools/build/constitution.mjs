@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, RETIRED, RULES } from '../../src/constitution/rules.js';
+import { AGENT_DEFAULTS, AGENT_PROTOCOL, CATEGORIES, CONSTITUTION_VERSION, PRINCIPLES, RETIRED, RULES } from '../../src/constitution/rules.js';
 import { ruleMarkdown } from './constitution-markdown.mjs';
 import { PRODUCT_LADDER, VOCABULARY_LINES } from '../../src/constitution/vocabulary.js';
 import { ontologyLines, WHERE, DECISIONS } from '../../src/constitution/ontology.js';
@@ -46,6 +46,7 @@ const md = [
   '> I built it as asked and put a banner across the top of the prototype. Compliant version: …',
   '',
 ];
+md.push('## Principles', '', 'What the rules are for. A principle is an aim: nothing checks it, it is kept through the rules named under it, and it is what decides where the rules are silent.', '', ...PRINCIPLES.flatMap((p) => [`- **${p.id} ${p.title}.** ${p.text}. Kept through ${p.through.join(', ')}`]), '');
 for (const c of CATEGORIES) {
   md.push(`## ${c.title}`, '', c.lead, '');
   for (const r of RULES.filter((x) => x.category === c.id)) {

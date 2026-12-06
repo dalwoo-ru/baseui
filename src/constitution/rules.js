@@ -12,7 +12,7 @@
 // signals phrases in a request that lead to a violation; an agent matches them in any language.
 // source  where the rule comes from: WCAG 2.1 AA, the baseui tokens, or the UX writing principles the system follows.
 
-export const CONSTITUTION_VERSION = '1.2';
+export const CONSTITUTION_VERSION = '1.3';
 
 export const CATEGORIES = [
   { id: 'A', title: 'Accessibility', lead: 'Everyone can see, reach and operate the interface. Based on WCAG 2.1 AA' },
@@ -114,6 +114,15 @@ export const RULES = [
     source: 'baseui Layout: the narrowest width is one number, 360px, here and in M2', check: 'partial',
     signals: ['disable zoom', 'fixed height text box', 'pixel-perfect only at one size'],
   },
+  {
+    id: 'A14', category: 'A', level: 'must', title: 'The focus is not covered',
+    do: 'Keep what has the focus in view: the page keeps room for a bar that is pinned to the top or the bottom of the screen (`scroll-padding` as high as the bar), so a field or a button that gets the focus is scrolled out from under it. The `Navbar` and the `BottomBar` keep that room by themselves',
+    dont: 'Do not pin a bar of your own over the content with no room kept for it: set `scroll-padding-top` or `scroll-padding-bottom` of the page to the height of the bar',
+    why: 'A person who moves with a keyboard loses the place when the focus goes under a bar',
+    verify: 'Tab through the screen: the focus ring is always in view. The audit finds a bar pinned to an edge of a page that scrolls, where the page keeps less room than the height of the bar',
+    source: 'Focus not obscured: a pinned bar and the focus', check: 'partial',
+    signals: ['a sticky header', 'pin the bar to the bottom', 'a fixed footer with the button', 'a floating bar over the page'],
+  },
 
   // ---------------------------------------------------------------- Usability
   {
@@ -152,10 +161,16 @@ export const RULES = [
   },
   {
     id: 'U5', category: 'U', level: 'must', title: 'Destructive actions',
-    do: 'Ask before deleting or overwriting, naming what will be lost, or offer an undo. Style the action as destructive. Title the dialog with the action and the object ("Delete 3 files?"), say what cannot be undone, and label the buttons with the verbs ("Delete files" / "Keep files")',
+    asserts: [
+      'Ask before deleting or overwriting, or offer an undo',
+      ['Title the dialog with the action and the object ("Delete 3 files?")', 'audit'],
+      'Say in the dialog what will be lost and what cannot be undone',
+      ['Label the buttons with the verbs ("Delete files" / "Keep files")', 'audit'],
+      'Style the action as destructive',
+    ],
     dont: 'Do not delete on one tap, or confirm with a bare "Are you sure?" and OK / Cancel',
     why: 'Mistakes happen, and some cannot be taken back',
-    source: 'UX writing: confirmation dialogs', check: 'review',
+    source: 'UX writing: confirmation dialogs', check: 'partial',
     signals: ['delete without confirmation', 'instant delete', 'one-tap irreversible action', 'are you sure', 'OK / Cancel dialog', 'generic confirmation'],
   },
   {
@@ -177,7 +192,15 @@ export const RULES = [
   },
   {
     id: 'U8', category: 'U', level: 'should', title: 'The right control for the choice',
-    do: 'Match the control to the number of options and to when the choice takes effect: `Switch` for an on or off that applies at once; `Checkbox` for an option of a form that is submitted; `RadioGroup` for one of 2–7; `SegmentedControl` for 2–5 views; `SelectInput` for one of 3 or more; `ComboboxInput` for 6 or more that are found by typing; `Dropdown` for actions',
+    asserts: [
+      '`Switch` for an on or off that applies at once',
+      '`Checkbox` for an option of a form that is submitted',
+      '`RadioGroup` for one of 2–7',
+      '`SegmentedControl` for 2–5 views',
+      '`SelectInput` for one of 3 or more',
+      '`ComboboxInput` for 6 or more that are found by typing',
+      '`Dropdown` for actions',
+    ],
     dont: 'Do not use a `SelectInput` for two options (use `SegmentedControl`, `RadioGroup` or a `Switch`), a `RadioGroup` for 8 or more (use `SelectInput`), a `SegmentedControl` for 6 or more (use `Tabs` or `SelectInput`), or a `Switch` in a form that needs a save (use `Checkbox`)',
     why: 'The shape of the control tells people how many choices there are and when the choice takes effect',
     verify: 'Count the options: the lint does it where the source spells the list (`control-for-choice`). For a list that comes from data, count the most it can hold',
@@ -186,7 +209,13 @@ export const RULES = [
   },
   {
     id: 'U9', category: 'U', level: 'must', title: 'Feedback in the right place',
-    do: 'Put a message where it belongs: validation next to the field, a short outcome in a Toast, a problem that needs action in a Banner, the state of a whole view in Status. Show Skeleton when the layout of what loads is known and Spinner when it is not',
+    asserts: [
+      'Put validation next to its field',
+      'Put a short outcome in a `Toast`',
+      ['Put a problem that needs action in a `Banner`, one banner for one status', 'audit'],
+      'Put the state of a whole view in `Status`',
+      'Show `Skeleton` when the layout of what loads is known and `Spinner` when it is not',
+    ],
     dont: 'Do not show form errors as toasts, block a person with a toast, stack banners of one status, or show a skeleton and a spinner on the same area',
     why: 'A toast disappears before it is read; a banner that stays is for what has to be dealt with',
     source: 'UX writing: error messages; Astryx guidelines (adapted)', check: 'partial',
@@ -217,6 +246,32 @@ export const RULES = [
     why: 'The bubble of the browser is drawn by the operating system, in another font, corner and color, in the language of the browser, and it replaces the error of the design system; it cannot be styled, and on a phone it hides the keyboard field',
     source: 'WCAG 3.3.1 and 3.3.3; the forms of the system', check: 'auto',
     signals: ['required fields', 'validate the form', 'the browser shows Fill out this field', 'native validation', 'pattern on the input'],
+  },
+  {
+    id: 'U17', category: 'U', level: 'must', title: 'A button shows that it works',
+    asserts: [
+      'A button that started a request shows it: `loading`, or the request given to `clickAction` so that the button shows it by itself',
+      'It keeps its label and its width while it works',
+      'It cannot start the same request a second time',
+    ],
+    dont: 'Do not disable a button while it works and show nothing (`disabled={saving}`): use `loading={saving}`. Do not swap its label for "Loading…"',
+    why: 'A press with no answer is pressed again, and a disabled button does not say why',
+    verify: 'Press it and look at the button itself: it shows the work and does not jump in width. The lint finds a `Button` that is `disabled` by a value named as work in flight (`saving`, `loading`, `pending`, `submitting`): `busy-disabled`',
+    source: 'Loading state of an action; baseui Button', check: 'review',
+    signals: ['disable the button while saving', 'grey out the button during the request', 'change the label to Loading', 'block the form while it submits'],
+  },
+  {
+    id: 'U18', category: 'U', level: 'should', title: 'A field says what it takes',
+    asserts: [
+      'A field for an email has `type="email"` and a field for a phone `type="tel"`: a phone shows the right keyboard',
+      'A field a browser can fill has its `autoComplete` (`name`, `email`, `tel`, `street-address`, `postal-code`, `one-time-code`, `current-password`)',
+      'A password is a `PasswordInput`, a one-time code an `OtpInput`, a number a `NumberInput`, a date a `DateInput`',
+    ],
+    dont: 'Do not take a plain `TextInput` for an email or a phone, and do not switch the filling of the browser off to keep a field empty. A `Form` is `novalidate`, so a `type` brings the keyboard and never the bubble of the browser (U16)',
+    why: 'The right keyboard and a field the browser fills are the cheapest steps a person can be spared',
+    verify: 'Open the form on a phone: an email field shows the @ key, a phone field the digits, and the browser offers what it knows. The lint finds a `TextInput` labelled as an email or a phone with no such `type`: `field-type`',
+    source: 'Input types and autofill; baseui fields', check: 'review',
+    signals: ['a text field for the phone', 'turn autocomplete off', 'a plain input for the email', 'a text field for the code from the sms'],
   },
   {
     id: 'U15', category: 'U', level: 'must', title: 'Breadcrumbs stay on one line',
@@ -253,7 +308,14 @@ export const RULES = [
   },
   {
     id: 'H3', category: 'H', level: 'should', title: 'Proximity',
-    do: 'Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups, and the heavier the block above a new group (a card, a code block, a table), the more space before it. A heading belongs to what follows it: more space above it than below it. Wrap a heading and its content in one container. Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page: choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check/spacing.mjs)',
+    asserts: [
+      ['Place related things closer than unrelated ones: the space inside a group is smaller than the space between groups', 'tool'],
+      'The heavier the block above a new group (a card, a code block, a table), the more space before it',
+      'A heading belongs to what follows it: more space above it than below it',
+      'Wrap a heading and its content in one container',
+      'Use a ladder of gaps, one step per level of grouping (8 inside a group, 16 between related groups, 24 between blocks, 40 between sections), and keep it the same on a page',
+      'Choose the step by how closely the blocks belong together (`Stack relation`, `Group`), not by a number (tools/check/spacing.mjs)',
+    ],
     dont: 'Do not space everything evenly, put a heading as close to the block above as to its own text, crowd unrelated blocks together, or push a part of a group away from the rest by raising every gap to separate one thing',
     why: 'Distance is how people read grouping before they read a word',
     source: 'Design critique: visual hierarchy', check: 'tool', tool: 'tools/check/spacing.mjs',
@@ -281,7 +343,13 @@ export const RULES = [
   // ---------------------------------------------------------------- Design system
   {
     id: 'H6', category: 'H', level: 'should', title: 'Rhythm of the page, and what pulls close',
-    do: 'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section. A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it), and it is smaller than the gap above it. A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page. Set that with `Stack relation` and `Group`, or by putting them in one container',
+    asserts: [
+      'Give a page two kinds of gap: a large one between sections (40, never 48 or more) and small ones inside a section',
+      'A heading belongs to its content: the gap below it is at most 60% of its font size, 16 at least (a 28px page title is 16 from the first block under it)',
+      'The gap below a heading is smaller than the gap above it',
+      'A line that explains or continues the block above (a rating under a headline, a counter under a rating, a title over its tiles, a button over the list it opens) takes a gap of 8 to 16 to it, never the gap of the page',
+      'Set these gaps with `Stack relation` and `Group`, or by putting the blocks in one container',
+    ],
     dont: 'Do not put one big gap (48 or more) between all the blocks of a page, and do not pull a block closer with a negative margin: the block belongs to another group, so wrap it in the group it belongs to',
     why: 'One gap for everything makes related things drift apart; the page then needs manual corrections block by block',
     source: 'Design critique: spacing and rhythm; baseui Layout', check: 'tool', tool: 'tools/check/spacing.mjs',
@@ -289,7 +357,14 @@ export const RULES = [
   },
   {
     id: 'H7', category: 'H', level: 'should', title: 'Align by the content, let the container reach out',
-    do: 'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge. A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text. When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`). The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it; the Navbar is pinned to the top and stays in view while the screen scrolls. The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)',
+    asserts: [
+      'Keep the first item of every row (a title, tags, the picture of a card) on the same left edge',
+      'A row that scrolls or a listing runs out to the screen edges with `Bleed`, and keeps the padding inside so its first item stands on the edge of the text',
+      'When a card has a background around its picture, the picture stands on the edge and the background reaches out by its padding (`Bleed outset`)',
+      'The top bar and the bottom bar of a screen span its whole width and sit outside the padded page, never inside it',
+      'The Navbar is pinned to the top and stays in view while the screen scrolls',
+      'The icon of an edge button of a bar stands on the margin of the content, so the button reaches past it (the Navbar does this itself)',
+    ],
     dont: 'Do not shift a row or a listing by hand with a negative margin or a copy of the page padding, do not align the edge of the container instead of its content, and do not render a Navbar or a BottomBar inside a padded container: its edges are eaten and it stops being a bar',
     why: 'Eyes follow the left edge of the content: a container that is flush while its picture is not looks crooked',
     source: 'Design critique: alignment; baseui Layout', check: 'tool', tool: 'tools/check/spacing.mjs',
@@ -353,7 +428,7 @@ export const RULES = [
   },
   {
     id: 'D7', category: 'D', level: 'should', title: 'Color has a job',
-    do: 'Use a color of a status (success, warning, error) only where the status is named: in a component with a `status` or a status `variant` (`Badge`, `Banner`, `Status`, a field), or in a rule of a stylesheet whose selector names the status (`[data-status="error"]`, `.row--success`). Use the accent for the main action and the current item. Everything else is neutral',
+    do: 'Use a color of a status (success, warning, error) only where the status is named: in a component with a `status` or a status `variant` (`Badge`, `Banner`, `Status`, a field), or in a rule of a stylesheet whose selector names the status (`[data-status="error"]`, `.row--success`). Use the accent for the main action and the current item',
     dont: 'Do not take a token of a status to decorate (a green price, a red headline, a yellow tag of a category): take a neutral or the accent, or a color variant of `Badge` for a category',
     why: 'When color means something, people can read it',
     verify: 'Every use of a `success`, `warning` or `error` token stands under a selector that names the status (the lint: `status-color`). Ask of each colored thing: which state would change this color?',
@@ -363,7 +438,12 @@ export const RULES = [
 
   {
     id: 'D8', category: 'D', level: 'should', title: 'Cards are for discrete things',
-    do: 'Use a `Card` for one thing you could reorder or remove on its own: a profile, a notification, a metric. Group everything else with the weakest thing that reads as a group: spacing, then a heading, then a `Section`; show dense data as rows (`Table`, `List`) edge to edge',
+    asserts: [
+      'Use a `Card` for one thing you could reorder or remove on its own: a profile, a notification, a metric',
+      'Group everything else with the weakest thing that reads as a group: spacing, then a heading, then a `Section`',
+      'Show dense data as rows (`Table`, `List`) edge to edge',
+      ['A card does not stand in a card', 'audit'],
+    ],
     dont: 'Do not put a card in a card (group the inner things with spacing or rows), wrap a page section or the groups of a form in cards (use `Section`, `FormSection`), or repeat identical cards of icon, heading and text (use a `List`)',
     why: 'A border around everything flattens the hierarchy; whitespace and type group better',
     verify: 'Ask of each card: could I reorder or remove this on its own? The audit finds a card that stands in a card',
@@ -420,7 +500,13 @@ export const RULES = [
   },
   {
     id: 'D15', category: 'D', level: 'must', title: 'Controls in one row match',
-    do: 'Controls that stand in one row (a button and an input, a search and a sort button, a row of chips and buttons) have the same height, the same text size and the same icon size. Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves. Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16, and every icon in the row is the same size',
+    asserts: [
+      ['Controls that stand in one row (a button and an input, a search and a sort button, a row of chips and buttons) have the same height', 'audit'],
+      ['They have the same text size', 'audit'],
+      ['They have the same icon size', 'audit'],
+      'Put them in a `ControlRow` with one tier (md or lg with a field): the controls take its height, its text size and its icon size by themselves',
+      'Without a ControlRow, set them by hand: an input of 56px with 16px text takes a button of size lg with textSize 16, an input of 48px with 16px text takes size md with textSize 16',
+    ],
     dont: 'Do not put a default-size button next to a taller or shorter input, set the button text in another size than the field text, or mix a 24px icon with a 20px one in a row',
     why: 'Controls in one row read as one line; a control that is shorter, set in another size or has a bigger icon looks like a mistake',
     source: 'baseui ControlRow, Button and Text Input', check: 'auto', tools: ['tools/check/sizes.mjs'],
@@ -518,7 +604,16 @@ export const RULES = [
   },
   {
     id: 'M3', category: 'M', level: 'must', title: 'Motion explains, never delays',
-    do: 'Take every time from the motion tokens (`--bui-duration-150` for a hover or a press, `-300` for a panel, `-500` for a page): the system switches them off for prefers-reduced-motion and the Animations setting. Animate what moves or rearranges: a panel opening, content expanding. A hover, a press and a focus answer at once, a closing panel leaves the way it came, tooltips and menus disappear at once',
+    asserts: [
+      'Take every time from the motion tokens (`--bui-duration-150` for a hover or a press, `-300` for a panel, `-500` for a page)',
+      'The system switches motion off for prefers-reduced-motion and the Animations setting: do not bring it back',
+      'Animate what moves or rearranges: a panel opening, content expanding',
+      'A hover, a press and a focus answer at once',
+      'A closing panel leaves the way it came',
+      'Tooltips and menus disappear at once',
+      'Nothing moves without end but a sign of loading (`Spinner`, `Skeleton`)',
+      'Nothing flashes more than three times a second',
+    ],
     dont: 'Do not write a time by hand (`200ms`), loop an animation that is not a sign of loading (`infinite` is for `Spinner` and `Skeleton`), put a delay on a hover or a press, flash more than three times a second, or make a person wait for an animation to end before they can act',
     why: 'Motion is there to show what changed; any that gets in the way of the next action is an obstacle, and flashing can cause nausea or seizures',
     verify: 'No `transition` or `animation` has a time that is not a token, an `infinite` outside of loading, or a delay (the lint: `raw-motion`, `endless-motion`, `delayed-feedback`). Press twice quickly: the second press works',
@@ -536,6 +631,15 @@ export const RULES = [
 ];
 
 /** Ids that were rules and are not any more (an id is never reused): the rule that took over their job. */
+// The single assertions of a rule: a rule that asks for several things says each of them alone, with an id of its own (`U5.2`), so that a check, a finding
+// and a reader can name the one that is broken. `asserts` is a list of texts, or of [text, who holds it: 'audit' | 'tool'] where a check holds that one
+// (a kind of finding of the lint names its assertion itself: `part` in tools/lib/source-lint.mjs). The `do` of such a rule is its assertions, in order.
+for (const r of /** @type {any[]} */ (RULES)) {
+  if (!r.asserts) continue;
+  r.asserts = r.asserts.map((a, i) => ({ id: `${r.id}.${i + 1}`, text: Array.isArray(a) ? a[0] : a, held: Array.isArray(a) ? a[1] : null }));
+  r.do = r.asserts.map((a) => a.text).join('. ');
+}
+
 export const RETIRED = {
   D5: 'Merged into D2 (one pattern for one job, one word for one thing)',
   C4: 'Merged into U5 (a confirmation names the action and the object)',
@@ -543,6 +647,18 @@ export const RETIRED = {
   A1: 'Removed: text contrast is not a rule of this system (and the audit of it is gone)',
   D20: 'Replaced by D21 (a corner follows the size of the object, not a role: the fixed radii of the surface and the block were removed)',
 };
+
+/**
+ * The principles: what the rules are for. A principle is an aim, so nothing checks it and nothing breaks it by itself: it is kept through the rules named in
+ * `through`, which a check can hold. When a rule cannot be written so that it is tested, its aim belongs here and its testable part stays a rule.
+ * An agent reads them to decide where the rules are silent (the judgment lens of AGENTS.md).
+ */
+export const PRINCIPLES = [
+  { id: 'P1', title: 'The fewest steps to the result', text: 'A person came for a result. Every step, field and confirmation between them and it has to earn its place: ask what breaks if it is not there', through: ['U3', 'U5', 'U11', 'U18'] },
+  { id: 'P2', title: 'One thing leads', text: 'A screen has one start: one title, one main action, one thing set largest. What does not lead is quieter by a step of size, weight or color, not by a little', through: ['H1', 'U1', 'H9'] },
+  { id: 'P3', title: 'Color is scarce', text: 'Most of a screen is neutral. Color is spent where it means something: the main action, the current place, a status. A color that means nothing takes the meaning from the ones that do', through: ['D7', 'A8', 'D9'] },
+  { id: 'P4', title: 'The system draws it', text: 'What the system has, the system draws: a page is made of its components and tokens, and says what it needs with a prop. A thing drawn beside the system has to be kept right by hand, for ever', through: ['D1', 'D2', 'U2', 'D21'] },
+];
 
 export const RULES_BY_ID = Object.fromEntries(RULES.map((r) => [r.id, r]));
 

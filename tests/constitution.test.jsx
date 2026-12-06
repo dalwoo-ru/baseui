@@ -158,6 +158,10 @@ describe('constitution', () => {
       expect(audit('<div><span data-status="error"></span> Payment failed</div>').A8).toBeUndefined();
       expect(audit('<div><span data-status="success" aria-label="Paid"></span></div><div data-status="warning">Low stock</div>').A8).toBeUndefined();
     });
+    test('U5: a confirmation names the action in its title and in its buttons', () => {
+      expect(audit('<div role="alertdialog" aria-label="Are you sure?"><button>OK</button><button>Cancel</button></div>').U5.count).toBe(2);
+      expect(audit('<div role="alertdialog" aria-labelledby="t"><h2 id="t">Delete 3 files?</h2><button>Delete files</button><button>Keep files</button></div>').U5).toBeUndefined();
+    });
     test('the empty state of a Table with no text of its own does not break C3', async () => {
       const { Table } = await import('../src/components/Table.jsx');
       const { container } = render(<Table data={[]} columns={[{ key: 'a', header: 'A' }]} caption="Things" />);

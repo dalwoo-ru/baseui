@@ -21,7 +21,7 @@ describe('lint of a page', () => {
     );`;
   const found = lintJsx('project/x/page.jsx', bad, { classes: new Set(['known']) });
   test('finds what the constitution forbids, each with its rule', () => {
-    expect(new Set(ids(found))).toEqual(new Set(['negative-margin', 'raw-size', 'raw-color', 'font-weight', 'native-control', 'placeholder-with-label', 'unlabelled-field', 'button-label', 'unknown-class']));
+    expect(new Set(ids(found))).toEqual(new Set(['negative-margin', 'raw-size', 'raw-color', 'font-weight', 'native-control', 'placeholder-with-label', 'unlabelled-field', 'button-label', 'unknown-class', 'field-type']));
     expect(found.findings.every((f) => f.line > 0 && f.message.length > 20)).toBe(true);
   });
   test('says what to write instead', () => {
@@ -29,7 +29,7 @@ describe('lint of a page', () => {
     expect(found.findings.find((f) => f.id === 'raw-color').message).toMatch(/--bui-text-and-icon/);
   });
   test('a good page passes, and an exception needs its reason', () => {
-    const good = `export const P = () => (<Stack relation="related"><TextInput label="Email" /><Button variant="primary" label="Save changes" /></Stack>);`;
+    const good = `export const P = () => (<Stack relation="related"><TextInput label="Email" type="email" /><Button variant="primary" label="Save changes" /></Stack>);`;
     expect(lintJsx('p.jsx', good, { classes: new Set() }).findings).toEqual([]);
     const kept = `// lint-ok native-control: a hidden trigger of a library\nexport const P = () => <button>x</button>;`;
     expect(lintJsx('p.jsx', kept).findings).toEqual([]);
@@ -87,5 +87,13 @@ describe('the rules that were read by eye, in the form a lint can hold', () => {
   test('D21: a Card takes its corner from its size', () => {
     expect(ids(lintJsx('p.jsx', `export const P = () => <Card radius={24}>x</Card>;`))).toEqual(['fixed-radius']);
     expect(ids(lintJsx('p.jsx', `export const P = () => <><Card>x</Card><Card radius="fit">y</Card></>;`))).toEqual([]);
+  });
+  test('U17: a button that works shows it, it is not disabled in silence', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = ({ saving }) => <Button label="Save changes" disabled={saving} />;`))).toEqual(['busy-disabled']);
+    expect(ids(lintJsx('p.jsx', `export const P = ({ saving, empty }) => <><Button label="Save changes" loading={saving} /><Button label="Next step" disabled={empty} /></>;`))).toEqual([]);
+  });
+  test('U18: a field for an email or a phone says so', () => {
+    expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" /><TextInput label="Phone" type="text" /></>;`))).toEqual(['field-type', 'field-type']);
+    expect(ids(lintJsx('p.jsx', `export const P = () => <><TextInput label="Email" type="email" /><TextInput label="Phone" type="tel" /><TextInput label="Name" /></>;`))).toEqual([]);
   });
 });

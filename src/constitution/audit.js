@@ -2,7 +2,7 @@
 // (the rules with check: 'auto' in rules.js). It reads computed styles and geometry, so run it in a browser,
 // or in jsdom for the rules that do not need layout. It is a floor, not a review: a clean audit does not mean a good interface.
 import { RULES_BY_ID } from './rules.js';
-import { FILLER, VAGUE_EMPTY, VAGUE_ERRORS, VAGUE_LABELS, said } from './words.js';
+import { FILLER, VAGUE_ANSWERS, VAGUE_CONFIRM, VAGUE_EMPTY, VAGUE_ERRORS, VAGUE_LABELS, said } from './words.js';
 
 const MIN_FONT = 12;
 
@@ -396,6 +396,25 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
   // D8 cards are for discrete things: a card does not stand in a card
   for (const el of live) {
     if (el.matches('[data-slot="card"], .bui-card') && el.parentElement?.closest('[data-slot="card"], .bui-card')) add('D8', el, `${describeEl(el)} is a card in a card; group the inner things with spacing, a heading or rows`);
+  }
+  // U5 destructive actions: a confirmation names the action and the object in its title (U5.2), and its buttons say what they do (U5.4)
+  for (const dialog of live.filter((el) => el.getAttribute('role') === 'alertdialog')) {
+    const title = (dialog.getAttribute('aria-labelledby') || '').split(/\s+/).map((id) => doc.getElementById(id)?.textContent || '').join(' ') || dialog.getAttribute('aria-label') || '';
+    if (VAGUE_CONFIRM.has(said(title).replace(/\?$/, ''))) add('U5', dialog, `the confirmation is titled "${title.trim()}"; title it with the action and the object ("Delete 3 files?")`);
+    for (const b of dialog.querySelectorAll('button')) if (VAGUE_ANSWERS.has(said(b.textContent))) add('U5', b, `the button "${b.textContent.trim()}" of a confirmation does not say what it does; label it with the verb ("Delete files", "Keep files")`);
+  }
+  // A14 the focus is not covered: a bar pinned to the top or the bottom of the screen has room kept for it, so what gets the focus is scrolled out from under it
+  if (root === doc.body && secondaryColor) {
+    const pad = (side) => parseFloat(win.getComputedStyle(doc.documentElement)[`scrollPadding${side}`]) || 0;
+    const scrolls = doc.documentElement.scrollHeight > win.innerHeight + 1;
+    for (const el of scrolls ? live : []) {
+      const cs = win.getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+      const box = el.getBoundingClientRect();
+      if (box.width < win.innerWidth * 0.9 || box.height < 24 || box.height > win.innerHeight * 0.35 || el.closest('[role="dialog"], [role="alertdialog"]')) continue;
+      const side = box.top <= 1 ? 'Top' : box.bottom >= win.innerHeight - 1 ? 'Bottom' : null;
+      if (side && pad(side) < box.height - 1) add('A14', el, `${describeEl(el)} is pinned to the ${side.toLowerCase()} of the screen (${Math.round(box.height)}px) and the page keeps ${pad(side)}px for it; set \`scroll-padding-${side.toLowerCase()}\` on the page to its height`);
+    }
   }
   // U9 feedback in the right place: banners of one status are not stacked
   const banners = new Map();

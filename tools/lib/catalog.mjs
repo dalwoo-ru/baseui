@@ -60,7 +60,7 @@ const first = (text) => String(text || '').split(/(?<=[a-z)])[.:;] /)[0].trim();
  *   rules, defaults, vocabulary, templates   the lists of the system
  *   projectList the projects (their `map`); a rule of a project is not read here
  */
-export function buildCatalog({ modules = [], usage = {}, rules = [], defaults = [], vocabulary = [], templates = [], projectList = [] }) {
+export function buildCatalog({ modules = [], usage = {}, rules = [], principles = [], defaults = [], vocabulary = [], templates = [], projectList = [] }) {
   const entries = [];
   const ruleIds = new Set(rules.map((r) => r.id));
   const ruleBody = (r) => `${r.do} ${r.dont}`;
@@ -86,6 +86,9 @@ export function buildCatalog({ modules = [], usage = {}, rules = [], defaults = 
       kind: 'rule', name: r.id, title: `${r.id} ${r.title}`, summary: `Do: ${r.do}`, data: r,
       fields: [[5, r.title], [3, (r.signals || []).join(' ')], [2, `${r.do} ${r.dont}`], [1, r.why]],
     });
+  }
+  for (const p of principles) {
+    entries.push({ kind: 'principle', name: p.id, title: `${p.id} ${p.title}`, summary: p.text, data: p, fields: [[5, p.title], [2, p.text]] });
   }
   for (const d of defaults) {
     entries.push({ kind: 'default', name: d.id, title: d.title, summary: first(d.text[0]), data: d, fields: [[5, `${d.title} ${d.id}`], [2, d.text.join(' ')]] });
@@ -120,9 +123,9 @@ export function buildCatalog({ modules = [], usage = {}, rules = [], defaults = 
 /** The synonyms by the stem of their word, as the words of a query are compared. */
 const BY_STEM = Object.fromEntries(Object.entries(SYNONYMS).map(([w, to]) => [stem(w), to]));
 
-export const KINDS = ['component', 'rule', 'default', 'template', 'flow', 'term'];
+export const KINDS = ['component', 'rule', 'principle', 'default', 'template', 'flow', 'term'];
 /** How many of a kind a search of everything shows: the parts first, then the floor, then what is ready. */
-const SHOWN = { component: 6, rule: 5, default: 3, template: 4, flow: 3, term: 2 };
+const SHOWN = { component: 6, rule: 5, principle: 1, default: 3, template: 4, flow: 3, term: 2 };
 
 /**
  * What the catalog has for a task, by kind. A query word scores by the weight of the field it is found in and by how rare it is;
@@ -183,6 +186,6 @@ export async function loadCatalog() {
     modules.push({ file: `src/components/${f}`, exports: await import(pathToFileURL(js).href) });
   }
   const at = (p) => import(pathToFileURL(join(root, p)).href);
-  const [{ USAGE }, { RULES, AGENT_DEFAULTS }, { VOCABULARY }, { TEMPLATES }] = await Promise.all([at('src/usage.js'), at('src/constitution/rules.js'), at('src/constitution/vocabulary.js'), at('src/templates/registry.js')]);
-  return buildCatalog({ modules, usage: USAGE, rules: RULES, defaults: AGENT_DEFAULTS, vocabulary: VOCABULARY, templates: TEMPLATES, projectList: projects() });
+  const [{ USAGE }, { RULES, AGENT_DEFAULTS, PRINCIPLES }, { VOCABULARY }, { TEMPLATES }] = await Promise.all([at('src/usage.js'), at('src/constitution/rules.js'), at('src/constitution/vocabulary.js'), at('src/templates/registry.js')]);
+  return buildCatalog({ modules, usage: USAGE, rules: RULES, principles: PRINCIPLES, defaults: AGENT_DEFAULTS, vocabulary: VOCABULARY, templates: TEMPLATES, projectList: projects() });
 }

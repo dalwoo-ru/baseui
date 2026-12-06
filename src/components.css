@@ -1467,6 +1467,9 @@
 
 /* ---------- Mobile navigation: Navbar, Bottom Bar ---------- */
 /* the navbar is pinned to the top of its screen (sticky: it stays in view while the page scrolls, and sits in the flow, as the bottom bar does at the bottom) */
+/* The page keeps room for a pinned bar, so what gets the focus (or an anchor) is scrolled out from under it (rule A14) */
+:root:has(.bui-navbar) { scroll-padding-top: 64px; }
+:root:has(.bui-bottombar) { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 .bui-navbar { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: var(--bui-spacing-2); box-sizing: border-box; min-height: 56px; padding: 0 var(--bui-layout-margin, var(--bui-spacing-4)); background: var(--bui-background-primary); color: var(--bui-text-and-icon-primary); }
 .bui-navbar__side { display: flex; align-items: center; gap: var(--bui-spacing-1); }
 .bui-navbar__side--end { justify-content: flex-end; }

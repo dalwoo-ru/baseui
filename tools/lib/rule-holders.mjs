@@ -19,6 +19,8 @@ export function holders() {
     lint: Object.entries(LINT).filter(([, x]) => x.rule === r.id).map(([kind]) => kind),
     tools: [r.tool, ...(r.tools || [])].filter(Boolean),
     contract: contract.has(r.id),
+    // the single assertions of the rule, each with what holds it: a kind of finding of the lint that names it, or what the rule says holds it
+    parts: (r.asserts || []).map((a) => ({ id: a.id, text: a.text, heldBy: [...Object.entries(LINT).filter(([, x]) => x.part === a.id).map(([kind]) => `the lint (${kind})`), ...(a.held ? [a.held === 'audit' ? 'the audit' : 'a script'] : [])] })),
   }]));
 }
 

@@ -46,7 +46,8 @@ const print = {
     if (!full) lines.push('', `The description of every prop: ${RUN} component ${c.name} --full`);
     return lines;
   },
-  rule: (r) => [`# ${r.id} ${r.title} (${r.level})`, '', `Do: ${r.do}`, `Don't: ${r.dont.replace(/^Do not /, '')}`, `Why: ${r.why}`, ...(r.verify ? [`Verify: ${r.verify}`] : []), `Held by: ${heldBy(holders()[r.id])} · Source: ${r.source}`, ...(r.signals?.length ? [`A request breaks it when it asks for: ${r.signals.join('; ')}`] : [])],
+  rule: (r) => [`# ${r.id} ${r.title} (${r.level})`, '', ...(r.asserts ? ['Do', ...holders()[r.id].parts.map((p) => `  ${p.id} ${p.text}${p.heldBy.length ? `  [${p.heldBy.join(', ')}]` : ''}`)] : [`Do: ${r.do}`]), `Don't: ${r.dont.replace(/^Do not /, '')}`, `Why: ${r.why}`, ...(r.verify ? [`Verify: ${r.verify}`] : []), `Held by: ${heldBy(holders()[r.id])} · Source: ${r.source}`, ...(r.signals?.length ? [`A request breaks it when it asks for: ${r.signals.join('; ')}`] : [])],
+  principle: (p) => [`# ${p.id} ${p.title}`, '', p.text, '', 'An aim: nothing checks it. It is kept through', ...p.through.map((id) => `- ${id} ${rule(id).title} (${heldBy(holders()[id])})`)],
   default: (d) => [`# ${d.title}`, '', ...d.text.map((x) => `- ${x}`), '', `Serves: ${d.rules.map((id) => `${id} ${rule(id)?.title || ''}`.trim()).join(', ')}`],
   term: (t) => [`# ${t.term}`, '', t.means, ...(t.not ? [`Not: ${t.not}`] : [])],
   template: (t) => [
@@ -72,7 +73,7 @@ if (KINDS.includes(argv[0])) {
 } else {
   const query = argv.join(' ');
   const found = search(catalog, query, { kind, limit });
-  const HEAD = { component: 'Components', rule: 'Rules (the floor: what must not break)', default: 'Defaults', template: 'Templates (a ready page to start from)', flow: 'Flows (how a project does a job like this)', term: 'Words' };
+  const HEAD = { component: 'Components', rule: 'Rules (the floor: what must not break)', principle: 'Principles (what the rules are for)', default: 'Defaults', template: 'Templates (a ready page to start from)', flow: 'Flows (how a project does a job like this)', term: 'Words' };
   const lines = [];
   for (const [k, list] of Object.entries(found.results)) {
     lines.push(`${HEAD[k]}`, ...list.map((r) => `  ${k === 'template' ? `${r.name}  ${r.title}` : k === 'flow' || k === 'default' ? r.name : r.title}: ${cut(r.summary)}`), `  → ${RUN} ${k} <name>`, '');

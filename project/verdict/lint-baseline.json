@@ -1,0 +1,6 @@
+{
+ "note": "What the lint found when it came: known, so it does not fail. It only shrinks: a fixed finding leaves by itself (npm run lint), a new one is fixed, not added here.",
+ "known": [
+  "example/login.jsx\tfield-type\tlabel=\"Почта\""
+ ]
+}

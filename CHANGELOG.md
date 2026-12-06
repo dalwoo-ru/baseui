@@ -1,5 +1,20 @@
 # Changelog
 
+## Rules said one assertion at a time, three new rules, and the principles apart (shared)
+
+**A rule that asks for several things says each alone.** Nine rules (U5, U8, U9, H3, H6, H7, D8, D15, M3) are lists of single assertions with ids of their own (`U5.2`, `M3.4`): a check, a finding and a reader can name the one that is broken, and `npm run find -- rule M3` shows which assertions a check holds and which a reader does. The `do` of such a rule is its assertions in order, so nothing that reads a rule had to change. Two assertions of U5 are now found by the audit: a confirmation titled "Are you sure?" and its buttons "OK" or "Yes".
+
+**Three new rules**, each with its check:
+- **A14 The focus is not covered** (must): the page keeps room for a bar pinned to the top or the bottom, so what gets the focus is scrolled out from under it. **This changes baseui:** the `Navbar` and the `BottomBar` now keep that room themselves (`scroll-padding` of the page). The audit finds a pinned bar of a page with no room kept
+- **U17 A button shows that it works** (must): `loading` or `clickAction`, not `disabled` in silence. The lint: `busy-disabled`
+- **U18 A field says what it takes** (should): `type="email"`, `type="tel"`, `autoComplete`, the input of its kind. The lint: `field-type`
+
+Two rules that an audit of other systems named as missing are not added: text contrast and the size of a touch target were rules A1 and A3 and were removed by a decision of the person.
+
+**The principles are apart from the rules** (`PRINCIPLES` in `src/constitution/rules.js`, the first section of `CONSTITUTION.md`, `npm run find -- principle P3`): the fewest steps to the result, one thing leads, color is scarce, the system draws it. A principle is an aim: nothing checks it, and it names the rules through which it is kept. "Everything else is neutral" left rule D7 for the principle P3, because nothing can test it.
+
+The constitution is version 1.3: 63 rules. A reader alone holds three of them: A2, U6, D10. Known and not failing: three fields of `field-type` in the baselines of the lint, three pinned bars of A14 in the baseline of the audit.
+
 ## One narrowest width: 360px (shared)
 
 Rule A13 asked for a width of 320px and rule M2 for 360px. The narrowest width of the system is 360px in both, and the check of the breadcrumbs measures at 360 instead of 320. The line height of a paragraph stays 1.4 (H4). These are the numbers of the system: A13 no longer names an outside standard as its source.

@@ -7,7 +7,7 @@ export function ruleMarkdown(r) {
   return [
     `### ${r.id} ${r.title} (${r.level})`,
     '',
-    `- **Do:** ${r.do}`,
+    ...(r.asserts ? ['- **Do:**', ...r.asserts.map((a) => `  - \`${a.id}\` ${a.text}`)] : [`- **Do:** ${r.do}`]),
     `- **Don't:** ${dontBody(r)}`,
     `- **Why:** ${r.why}`,
     ...(r.verify ? [`- **Verify:** ${r.verify}`] : []),
