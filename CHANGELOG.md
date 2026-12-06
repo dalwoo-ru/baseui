@@ -1,5 +1,14 @@
 # Changelog
 
+## Four guards from a product a model built (shared)
+
+A model built a whole product on the system; its own audit found nothing and a person found ten things. The ones a small change can prevent:
+
+- **Progress Bar (a bug fix): it cannot collapse.** Beside a text in a row it had no width and was not drawn at all. It takes the room there is, and never less than 64px
+- **A status color under another name is found.** `--x-nps-mid: var(--bui-extensions-background-warning)` hid the color of a warning behind a variable of the page, and the lint saw neither. A variable that takes the color of a status says the status in its name (`status-color`)
+- **The name of a control has the words on it** (the audit, rule A6): a button that reads "Templates" and is named "Create from a template" is found. A control that opens a list shows its value and is left out
+- **Two lines of defaults.** Charts: a bar is as long as its number says, a share is drawn against the whole width. Product screens: sample data is small and written by hand, no generator and no classifier for a prototype
+
 ## Fewer rules, shorter Don'ts, a lighter contract of a page (shared)
 
 The constitution is version 1.4: 57 rules, were 63. No rule says the opposite of what it said: six that repeated a neighbour are merged into it and their ids are retired.

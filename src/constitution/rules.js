@@ -782,12 +782,13 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'charts',
-    brief: 'Series of a chart are `--bui-chart-1` to `-6` in order, each with its name beside it',
+    brief: 'Series of a chart are `--bui-chart-1` to `-6` in order, each with its name; a bar is as long as its number says',
     rules: ['D7', 'A8'],
     title: 'Charts',
     text: [
       'The series of a chart take `var(--bui-chart-1)` to `var(--bui-chart-6)` in order (the first is the accent of the theme). Do not invent a palette for a chart, and do not take the color of a status for a series: a share that is good or bad by its meaning (the detractors of an NPS) is still a series',
       'Every series has its name beside it (a legend or a label on the series), and a value has its number: a chart is never read by color alone',
+      'A bar is as long as the number beside it says: a share of 100% is drawn against the whole width, not against the longest bar. A `ProgressBar` draws one share',
     ],
   },
   {
@@ -802,11 +803,12 @@ export const AGENT_DEFAULTS = [
   },
   {
     id: 'product-screens',
-    brief: 'No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has empty and error',
+    brief: 'No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has empty and error; sample data is small and written by hand',
     rules: ['U4'],
     title: 'Product screens',
     text: [
       'A product screen has no demo or debug controls: no strip to switch states, no sample-data labels, no notes for the designer. A state is reached by a real action or by a story, not by a switch on the page',
+      'Sample data is small and written by hand: three to seven items of a kind, each one different. Do not write a generator of data or a classifier for a prototype: it becomes the largest and the weakest part of it',
       'A state of a page is the page with other props, declared beside it (`states: { empty: { items: [] } }`, `src/scenario.js`) and opened from outside. A page that shows data has `empty` and `error`, and `loading` when its data is on its way; what a person does on it is a scenario, steps in the words on the page that end with what the person sees (`{ click: \'Send\' }`, `{ see: \'Message sent\' }`), and `play()` runs it in a test',
     ],
   },

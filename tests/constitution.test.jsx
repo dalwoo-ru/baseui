@@ -162,6 +162,10 @@ describe('constitution', () => {
       expect(audit('<div role="alertdialog" aria-label="Are you sure?"><button>OK</button><button>Cancel</button></div>').U5.count).toBe(2);
       expect(audit('<div role="alertdialog" aria-labelledby="t"><h2 id="t">Delete 3 files?</h2><button>Delete files</button><button>Keep files</button></div>').U5).toBeUndefined();
     });
+    test('A6: the name of a control has the words a person sees on it', () => {
+      expect(audit('<button aria-label="Create from a template">Templates</button>').A6).toBeTruthy();
+      expect(audit('<button aria-label="Templates: create a survey">Templates</button><button aria-label="Close">×</button><button aria-label="Inbox, 3 new">Inbox 3</button>').A6).toBeUndefined();
+    });
     test('the empty state of a Table with no text of its own does not break C3', async () => {
       const { Table } = await import('../src/components/Table.jsx');
       const { container } = render(<Table data={[]} columns={[{ key: 'a', header: 'A' }]} caption="Things" />);

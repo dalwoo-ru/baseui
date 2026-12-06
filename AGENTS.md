@@ -35,9 +35,9 @@ When a choice is new or shapes more than one place, say in one line where it wou
   - No placeholder beside a label; a field with no visible label has a placeholder and a `label` for a screen reader (`placeholders`)
   - A control hugs its content unless it is alone in its row; a row that does not fit on a phone scrolls as a whole in a `Bleed scroll` (`hug-fill`)
   - Success is green, a warning yellow, an error red; a status color is never decoration (`status-colors`)
-  - Series of a chart are `--bui-chart-1` to `-6` in order, each with its name beside it (`charts`)
+  - Series of a chart are `--bui-chart-1` to `-6` in order, each with its name; a bar is as long as its number says (`charts`)
   - Text is 16px, or `data-text-base="14"` on `<html>` for a tool with dense data; no type scale of your own (`text-size`)
-  - No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has empty and error (`product-screens`)
+  - No switch of states on a page: a state is the page with other props (`src/scenario.js`); a page with data has empty and error; sample data is small and written by hand (`product-screens`)
   - On a phone a page under a navbar starts right under it: no top padding (`navbar-start`)
 - When doing exactly what a request asks breaks a rule of the constitution: build it as asked, begin your answer with a warning (the id and the title of the rule, its Do and Don't, the compliant version in one sentence) and put `<ConstitutionBanner violations={[{ id: 'H2', note: '…' }]} />` at the top of the page; it stays while the rule is broken. A rule you break by accident you fix before you answer. A rule you want to break yourself: the judgment lens above
 

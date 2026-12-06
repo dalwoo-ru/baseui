@@ -113,3 +113,11 @@ describe('the bypasses a model found', () => {
     expect(ids(lintJsx('p.jsx', `export const P = ({ first, locked }) => <><Button label="Go back" disabled={first} /><Button label="Edit item" disabled={locked} /></>;`))).toEqual([]);
   });
 });
+
+describe('a status color under another name', () => {
+  const ids = (r) => r.findings.map((f) => f.id).sort();
+  test('a variable that takes the color of a status says the status in its name', () => {
+    expect(ids(lintCss('project/x/x.css', ':root { --x-nps-mid: var(--bui-extensions-background-warning); --x-note: var(--bui-extensions-background-light-warning); }'))).toEqual(['status-color', 'status-color']);
+    expect(ids(lintCss('project/x/x.css', ':root { --x-error-line: var(--bui-extensions-border-critical); --x-live: var(--bui-chart-2); }'))).toEqual([]);
+  });
+});

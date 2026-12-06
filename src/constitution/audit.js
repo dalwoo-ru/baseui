@@ -334,6 +334,10 @@ export function auditConstitution(root = typeof document === 'undefined' ? null 
     const role = el.getAttribute('role') || '';
     const text = said(el.tagName === 'INPUT' ? el.getAttribute('value') : el.textContent);
     const pressed = el.tagName === 'BUTTON' || /^(button|tab|menuitem)$/.test(role) || (el.tagName === 'A' && el.hasAttribute('data-variant')) || (el.tagName === 'INPUT' && /^(submit|button)$/.test(el.getAttribute('type') || ''));
+    // A6 the name of a control has the words on it (a control that opens a list shows its value, not its name, and is left out): a person who speaks to the screen says what they see, and a reader hears what a sighted person reads
+    const spoken = el.getAttribute('aria-label');
+    const shown = said((el.textContent || '').replace(/[\d\s·•+%]+$/, ''));
+    if (pressed && spoken && !el.hasAttribute('aria-haspopup') && role !== 'combobox' && /\p{L}{3,}/u.test(shown) && !said(spoken).includes(shown)) add('A6', el, `${describeEl(el)} reads "${el.textContent.trim()}" and is named "${spoken}"; the name starts with the words a person sees`);
     // C1 buttons say the action
     if (pressed && VAGUE_LABELS.has(text)) add('C1', el, `the button "${(el.textContent || el.getAttribute('value') || '').trim()}" does not say what it does; start with a verb and name the outcome ("Save changes")`);
     // D6 icons: an emoji is not an icon of the catalog
